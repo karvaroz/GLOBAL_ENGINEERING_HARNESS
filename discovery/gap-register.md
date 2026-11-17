@@ -1,6 +1,6 @@
 # Gap Register
 
-**As of:** 2026-11-17 (W7) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; no decision yet on the 4 open gaps
+**As of:** 2026-11-17 (W7) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; the 4 open gaps were accepted as open by Karina Vargas Rios on 2026-11-17 (D-42)
 
 | Status | Count |
 |---|---|

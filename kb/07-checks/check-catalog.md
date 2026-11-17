@@ -52,6 +52,8 @@ Three groups:
 | CHK-KB-PLAYBOOK-CONSISTENCY | Skill outputs and `depends_on` match the playbook body | Blocking | Blocking | — |
 | CHK-KB-OUTPUT-CHECKS | `check_outputs.py` self-test catches every planted violation | Blocking | Blocking | — |
 | CHK-KB-ADAPTERS | `dist/adapters` matches a fresh generation | Blocking | Blocking | — |
+| CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
+| CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
 
 ## B. Harness-output checks (§6.2)
 

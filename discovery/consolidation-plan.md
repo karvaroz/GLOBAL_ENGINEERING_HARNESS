@@ -717,3 +717,20 @@ All 12 §6.2 checks are implemented:
 ### W7 batch 2 — Technical debt, supply chain, dependency updates (2026-11-17, **approved D-41**)
 
 10 new rules: CQ-DEBT-001…004 (K031), SEC-SUPPLY-005…009 (K037), REL-DEPLOY-007 (K026). Gap register: 18 closed, 7 partly open, 4 open. **W7 exit criterion met** (exceptions exercised, D-40); K027 and K098 written; checks moved to blocking where the pilot supports it (K100). Open: the decision on the 4 remaining gaps.
+
+### W8 — Archive sources (executed 2026-11-17)
+
+The 13 prompts are in `archive/sources/`, byte-identical to the originals. **W8 exit criterion "hashes match `source-map.yaml`": met** (13 / 13), and now enforced on every KB check (CHK-KB-ARCHIVE-HASHES).
+
+### §8 "How we prove nothing was lost": status
+
+| # | Condition | Status | Evidence |
+|---|---|---|---|
+| 1 | Concept coverage | **Met** | 207 / 207: 198 mapped to rules, 9 dispositioned (1 deferred: C135 → K060). CHK-KB-CONCEPT-COVERAGE |
+| 2 | Heading coverage | **Met at section level** | §3 maps every one of the 13 sources by section; `source-map.yaml` holds all 260 headings. A heading-by-heading check is not automated. |
+| 3 | Unique-content checklists | **Met for the sample** | 58 / 58 sampled items present, now blocking (CHK-KB-RETENTION). A sample, not exhaustive proof. |
+| 4 | Conflict closure | **Met** | 19 / 19 conflicts decided; every rule approved (352 / 352) |
+| 5 | Hash integrity | **Met** | 13 / 13 archived originals match (CHK-KB-ARCHIVE-HASHES) |
+| 6 | Human review of playbooks against their sources | **Not done** | Agent reviews (W1–W3 independent review, W6 pilot) do not replace it. This is the one open condition. |
+
+**Roadmap status:** W0–W8 executed. The consolidation is complete except §8 item 6, which needs a person to compare the 12 playbooks with their source prompts.

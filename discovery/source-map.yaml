@@ -11,6 +11,7 @@ documents:
   - id: D01
     code: DCA
     path: "./DEAD CODE & UNWIRED FUNCTIONALITY AUDIT.txt"
+    archived_path: "./archive/sources/DEAD CODE & UNWIRED FUNCTIONALITY AUDIT.txt"
     sha256: 9101bc986c96c9365e351971736bac9b3f6eb9c5927668466d9396af8930543e
     size_bytes: 9447
     lines: 266
@@ -37,6 +38,7 @@ documents:
   - id: D02
     code: PLN
     path: "./PROJECT PLANNING.txt"
+    archived_path: "./archive/sources/PROJECT PLANNING.txt"
     sha256: ebda6d273b8c7e4d301bdf745bd881c256f609d243b5e5c210c56df33721e0da
     size_bytes: 11256
     lines: 359
@@ -72,6 +74,7 @@ documents:
   - id: D03
     code: CQA
     path: "./UNIVERSAL CODE QUALITY, SECURITY & ENGINEERING AUDIT.txt"
+    archived_path: "./archive/sources/UNIVERSAL CODE QUALITY, SECURITY & ENGINEERING AUDIT.txt"
     sha256: c11d9d79424cecc7c44423b5da430d9827ade844f785c01b56bd5752c858c6b5
     size_bytes: 11266
     lines: 373
@@ -108,6 +111,7 @@ documents:
   - id: D04
     code: ICR
     path: "./# Independent Code Review Validatio.txt"
+    archived_path: "./archive/sources/# Independent Code Review Validatio.txt"
     sha256: ddb528649cd5669040daf7a6f85418d04fe995c220331004888592586849b8b9
     size_bytes: 8570
     lines: 256
@@ -132,6 +136,7 @@ documents:
   - id: D05
     code: BFW
     path: "./# MASTER PROMPT — BUILD A PROJECT-S.txt"
+    archived_path: "./archive/sources/# MASTER PROMPT — BUILD A PROJECT-S.txt"
     sha256: 82a76717d0f002c2e1083163667c54b09ae513b401ce51af9c94d78b9a6b8253
     size_bytes: 16049
     lines: 606
@@ -160,6 +165,7 @@ documents:
   - id: D06
     code: GEF
     path: "./# MASTER PROMPT — GLOBAL ENGINEERIN.txt"
+    archived_path: "./archive/sources/# MASTER PROMPT — GLOBAL ENGINEERIN.txt"
     sha256: 816ca3ec1cd8d39e452b71456316c33a00b0ff1d3fd078e3c36aac45aee82e52
     size_bytes: 14639
     lines: 530
@@ -187,6 +193,7 @@ documents:
   - id: D07
     code: RQA
     path: "./# MASTER PROMPT — REQUIREMENTS TO C.txt"
+    archived_path: "./archive/sources/# MASTER PROMPT — REQUIREMENTS TO C.txt"
     sha256: 8a1b26f390f20daaccbdab235c32e4db7b8d5cd82c329b3c2a84986cad848d3f
     size_bytes: 11686
     lines: 377
@@ -214,6 +221,7 @@ documents:
   - id: D08
     code: SEC
     path: "./# ROLE Senior Application Security.txt"
+    archived_path: "./archive/sources/# ROLE Senior Application Security.txt"
     sha256: 89708eec9978ebcd60dd2a0a313d1debbefe45c9a5cd921b23af385d091564a0
     size_bytes: 10137
     lines: 315
@@ -244,6 +252,7 @@ documents:
   - id: D09
     code: WST
     path: "./# ROLE Senior Application Security 2.txt"
+    archived_path: "./archive/sources/# ROLE Senior Application Security 2.txt"
     sha256: c2142f8bab091f62bf2ea19418a841eb01e1e1b2d3723dc7d708962d5145b3f4
     size_bytes: 13489
     lines: 430
@@ -276,6 +285,7 @@ documents:
   - id: D10
     code: UEE
     path: "./# UNIVERSAL ENGINEERING EXCELLENCE.txt"
+    archived_path: "./archive/sources/# UNIVERSAL ENGINEERING EXCELLENCE.txt"
     sha256: 0403b457b8776f81ec10e8ee055f475e1db4641e35d306645b8b2243e4621264
     size_bytes: 16896
     lines: 666
@@ -305,6 +315,7 @@ documents:
   - id: D11
     code: SYS
     path: "./# UNIVERSAL MASTER PROMPT — SYSTEM.txt"
+    archived_path: "./archive/sources/# UNIVERSAL MASTER PROMPT — SYSTEM.txt"
     sha256: a9fc293161ae861eb20d9097cb749a1b12f05773e3c5f1abf935eabf00e00c46
     size_bytes: 12366
     lines: 450
@@ -330,6 +341,7 @@ documents:
   - id: D12
     code: UPA
     path: "./# UNIVERSAL PROJECT AUDIT & ENGINEE.txt"
+    archived_path: "./archive/sources/# UNIVERSAL PROJECT AUDIT & ENGINEE.txt"
     sha256: 589c6f951e710483395ec839917cf51f2a611a4fa6580aa3d6900219581f2154
     size_bytes: 9748
     lines: 265
@@ -358,6 +370,7 @@ documents:
   - id: D13
     code: UXA
     path: "./# UNIVERSAL UXUI & USER EXPERIENCE.txt"
+    archived_path: "./archive/sources/# UNIVERSAL UXUI & USER EXPERIENCE.txt"
     sha256: 970eccf5120060df788232c70eae56e7577c0af521def3bf029cfcc64ce0f7d6
     size_bytes: 10221
     lines: 267

@@ -741,3 +741,15 @@ Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004�
 | SEC-SUPPLY-009 (K037), REL-DEPLOY-007 (K026) | GAP-DEPS | Approved |
 
 All 10 are `origin: new` and name the approver. The KB sets no deadlines, cadences or intervals; projects set them. Gap register: 18 closed, 7 partly open, 4 open (GAP-STORY, GAP-FE, GAP-I18N, GAP-CODE). **No decision yet** on whether to fill or accept the 4 open gaps.
+
+---
+
+## D-42 — Open gaps accepted; W8 archive (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Decision:** accept the 4 remaining open gaps as open, and start W8.
+
+| Item | Result |
+|---|---|
+| GAP-STORY, GAP-FE, GAP-I18N, GAP-CODE | Accepted as open. They stay marked as gaps in K020, K042 and the gap register; GAP-CODE waits for stack profiles (K061). |
+| W8 archive | The 13 source prompts moved unchanged to `archive/sources/` (git renames). All 13 match their SHA-256 in `source-map.yaml`, which now also records each `archived_path`. |
+| New blocking KB checks | CHK-KB-ARCHIVE-HASHES (archived originals match their hashes) and CHK-KB-RETENTION (sampled unique content still present; it caught 3 items whose patterns no longer matched after D-37, all verified as retained in PLAN-001, PLAN-008 and INF-COST-003, and the patterns updated). |

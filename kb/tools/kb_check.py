@@ -521,6 +521,43 @@ def main():
                     perr.append(f"{d['id']}: depends_on {k} is neither in Required context nor an output schema")
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
 
+    # --- Archived source integrity (W8): archived originals match the hashes in discovery/source-map.yaml ---
+    import hashlib as _hl
+    _repo = os.path.dirname(os.path.dirname(a.register))
+    _smp = os.path.join(_repo, 'discovery', 'source-map.yaml')
+    if not os.path.exists(_smp):
+        rep.add('CHK-KB-ARCHIVE-HASHES', 'N/A', 'source-map.yaml not found', blocking=False)
+    else:
+        _sm = open(_smp, encoding='utf-8').read()
+        _ents = re.findall(r'- id: (D\d\d)\n(?:.*\n)*?    archived_path: "\./([^"]+)"\n    sha256: ([0-9a-f]{64})', _sm)
+        if not _ents:
+            rep.add('CHK-KB-ARCHIVE-HASHES', 'N/A', 'sources not archived yet', blocking=False)
+        else:
+            _bad = []
+            for _id, _rel, _h in _ents:
+                _fp = os.path.join(_repo, _rel)
+                if not os.path.exists(_fp):
+                    _bad.append(f"{_id}: {_rel} missing")
+                elif _hl.sha256(open(_fp, 'rb').read()).hexdigest() != _h:
+                    _bad.append(f"{_id}: hash differs from source-map.yaml")
+            rep.add('CHK-KB-ARCHIVE-HASHES', 'FAIL' if _bad else 'PASS',
+                    '; '.join(_bad) or f"{len(_ents)} archived sources match their SHA-256 in source-map.yaml")
+
+    # --- Unique-content retention (consolidation-plan §8 item 3; W8): sampled source phrases still present in kb/ ---
+    import subprocess as _sp
+    _rc = os.path.join(here, 'retention_check.py')
+    if not os.path.exists(_rc):
+        rep.add('CHK-KB-RETENTION', 'N/A', 'retention_check.py not present', blocking=False)
+    else:
+        _out = _sp.run([sys.executable, '-I', _rc], cwd=os.path.dirname(os.path.dirname(a.register)), capture_output=True, text=True).stdout
+        _m = re.search(r'retained (\d+)/(\d+)', _out)
+        _miss = [l.split('|')[2].strip() for l in _out.splitlines() if l.startswith('MISS')]
+        if not _m:
+            rep.add('CHK-KB-RETENTION', 'FAIL', 'retention_check.py produced no result')
+        else:
+            rep.add('CHK-KB-RETENTION', 'FAIL' if _miss else 'PASS',
+                    (f"missing: {', '.join(_miss)}" if _miss else f"{_m.group(1)}/{_m.group(2)} sampled unique-content items present (a sample, not exhaustive proof)"))
+
     # --- Harness-output checks self-test (W5 part 2, §6.2): check_outputs.py must catch every planted violation ---
     import importlib.util as _ilu, contextlib as _cl, io as _io
     _spec = _ilu.spec_from_file_location('check_outputs', os.path.join(here, 'check_outputs.py'))
