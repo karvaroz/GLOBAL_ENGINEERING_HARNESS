@@ -326,7 +326,29 @@ def main():
         covered = set()
         for r in rules:
             covered.update(split_list(r['fields'].get('Concepts', '')))
-        rep.add('CHK-KB-CONCEPT-COVERAGE', 'INFO', f"{len(covered & set(register))}/{len(register)} concepts mapped to rules (target 100% at end of W4)", blocking=False)
+        in_rules = covered & set(register)
+        # Concepts whose home is not a rule (vocabulary, schema, playbook, template, reference, deferred)
+        # are listed with their home in discovery/concept-dispositions.csv (consolidation-plan §8 item 1).
+        disp, derrs = {}, []
+        dpath = os.path.join(os.path.dirname(a.register), 'concept-dispositions.csv')
+        if os.path.exists(dpath):
+            for row in csv.DictReader(open(dpath, encoding='utf-8')):
+                cid, kid = row.get('concept_id', ''), row.get('home_kid', '')
+                if cid not in register:
+                    derrs.append(f"disposition for unknown concept {cid}")
+                elif cid in in_rules:
+                    derrs.append(f"{cid} is mapped to a rule and also dispositioned")
+                elif kid not in docs:
+                    derrs.append(f"{cid}: home {kid} not in catalog")
+                else:
+                    disp[cid] = row.get('disposition', '')
+        open_c = sorted(set(register) - in_rules - set(disp))
+        deferred = sorted(c for c, d in disp.items() if d == 'deferred')
+        msg = (f"{len(in_rules)}/{len(register)} concepts mapped to rules, {len(disp)} dispositioned to non-rule homes "
+               f"({len(deferred)} deferred: {', '.join(deferred) or 'none'}), {len(open_c)} open")
+        if open_c:
+            msg += f": {', '.join(open_c)}"
+        rep.add('CHK-KB-CONCEPT-COVERAGE', 'FAIL' if derrs else 'INFO', '; '.join(derrs) or msg, blocking=bool(derrs))
     else:
         rep.add('CHK-KB-CONCEPT-COVERAGE', 'N/A', 'concept register not found', blocking=False)
 

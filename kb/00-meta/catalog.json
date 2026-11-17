@@ -99,7 +99,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/requirements-engineering.md",
       "title": "Requirements engineering",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K021",
@@ -107,7 +107,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/acceptance-criteria-and-edge-cases.md",
       "title": "Acceptance criteria and edge cases",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K022",
@@ -123,7 +123,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/architecture-decision-records.md",
       "title": "Architecture decision records",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K024",
@@ -163,7 +163,7 @@
       "layer_order": 3,
       "path": "03-standards/architecture-and-system-design.md",
       "title": "Architecture and system design",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K031",
@@ -243,7 +243,7 @@
       "layer_order": 3,
       "path": "03-standards/api-engineering.md",
       "title": "API engineering",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K041",
@@ -251,7 +251,7 @@
       "layer_order": 3,
       "path": "03-standards/database-engineering.md",
       "title": "Database engineering",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K042",
@@ -259,7 +259,7 @@
       "layer_order": 3,
       "path": "03-standards/frontend-engineering.md",
       "title": "Frontend engineering",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K043",
@@ -267,7 +267,7 @@
       "layer_order": 3,
       "path": "03-standards/ux-ui-and-design-system.md",
       "title": "UX/UI and design system",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K044",
@@ -275,7 +275,7 @@
       "layer_order": 3,
       "path": "03-standards/accessibility.md",
       "title": "Accessibility",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K045",
@@ -291,7 +291,7 @@
       "layer_order": 3,
       "path": "03-standards/performance-and-scalability.md",
       "title": "Performance and scalability",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K047",
@@ -299,7 +299,7 @@
       "layer_order": 3,
       "path": "03-standards/observability-and-monitoring.md",
       "title": "Observability and monitoring",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K048",
@@ -315,7 +315,7 @@
       "layer_order": 3,
       "path": "03-standards/environments-and-infrastructure.md",
       "title": "Environments and infrastructure",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K050",
@@ -323,7 +323,7 @@
       "layer_order": 3,
       "path": "03-standards/privacy-and-data-protection.md",
       "title": "Privacy and data protection",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K051",
@@ -331,7 +331,7 @@
       "layer_order": 3,
       "path": "03-standards/documentation.md",
       "title": "Documentation",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K052",
@@ -339,7 +339,7 @@
       "layer_order": 3,
       "path": "03-standards/cost-and-provider-management.md",
       "title": "Cost and provider management",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K053",
@@ -363,7 +363,7 @@
       "layer_order": 3,
       "path": "03-standards/backend-engineering.md",
       "title": "Backend engineering",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K060",
@@ -379,7 +379,7 @@
       "layer_order": 4,
       "path": "04-profiles/_profile-template.md",
       "title": "Profile template",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K062",

@@ -629,3 +629,18 @@ The independent review found 92 findings (`w1-w3-independent-review.md`). All ar
 **Approval:** all 52 rules and K111 approved 2026-11-17 (D-35); see `w4-batch1-approval-pack.md`. Proposed follow-up edits to approved documents are listed in the pack.
 
 **Remaining W4:** K020, K021, K023, K030, K040–K044, K046, K047, K049–K052, K055, K061.
+
+### W4 batch 2 — Remaining standards (executed 2026-11-17, status: **written, approved 2026-11-17 (D-36)**)
+
+17 documents, 94 rules (62 source, 3 decision, 29 new), drafted by six parallel sessions from the source prompts:
+K020, K021, K023 (requirements, acceptance criteria, ADRs) · K030, K049, K052 (architecture, environments, cost) · K040, K055, K041 (API, backend, database) · K043, K044, K042 (UX/design system, accessibility, frontend) · K046, K047, K050 (performance, observability, privacy) · K051, K061 (documentation, profile template).
+
+**Review:** every origin-new and decision rule read; five source claims spot-checked (D06 premature optimization, D11 USD, D02 principle 5, D05 §11 templates, D13 §1 appearance), all matched. A scan for vendor names in universal rules found four "for example" mentions. To reconcile them with D-14, GOV-PROF-004 was reworded to allow non-binding examples, so the approved SEC-SECRETS-003 does not conflict.
+
+**Concept coverage (W4 exit criterion):** 197 / 207 mapped to rules; the other 10 are dispositioned to non-rule homes in `discovery/concept-dispositions.csv` (2 deferred: C135 → K060, C224 → K027). `kb_check.py` now validates that file. 0 concepts open.
+
+**Retention items now homed:** dashboards → K047 (OBS-MON-004); design tokens → K043 (UX-DS-001); 8 template types → K051 (DOC-ENG-005).
+
+**Results:** 335 rules in total; catalog and `gen_w1_data.py` mark all 17 documents written; `kb_check.py` 12 pass, 0 fail.
+
+**Approval:** all 94 rules and the concept dispositions approved 2026-11-17 (D-36); see `w4-batch2-approval-pack.md`. **W4 exit criterion met.**

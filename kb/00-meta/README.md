@@ -28,7 +28,8 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W2b | Gap documents: Definition of Done K014, code review K024, threat modeling K039, AI/LLM and agent security K054 | Written and all 35 rules approved 2026-11-17 (D-34). Document front-matter stays draft. |
 | W3 | Playbook skeleton K081, discovery module K070, playbooks K071–K080 | Written, draft. Independent-review fixes applied. |
 | W4 batch 1 | Agent conduct K053, planning K022, code quality K031, CI/CD K048, release K026, tooling catalog K111 | Written and all 52 rules approved 2026-11-17 (D-35). Document front-matter stays draft. |
-| W4 (rest)–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
+| W4 batch 2 | The remaining 17 W4 documents (K020, K021, K023, K030, K040–K044, K046, K047, K049–K052, K055, K061) | Written and all 94 rules approved 2026-11-17 (D-36). All 207 concepts accounted for. Document front-matter stays draft. |
+| W5–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
 
 `00-meta/catalog.json` lists all 74 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
 

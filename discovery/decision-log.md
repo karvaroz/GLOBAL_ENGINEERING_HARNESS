@@ -631,3 +631,25 @@ All 35 rules are `origin: new`; each names the approver in its Note.
 Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004…006); each names the approver in its Note. 41 are source, 3 decision.
 
 **Not covered:** document front-matter status (stays `draft`); the five follow-up edits to approved documents listed in the pack (K062, K077, K054, K000, K071), which need their own decision.
+
+---
+
+## D-36 — W4 batch 2 approval (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w4-batch2-approval-pack.md` · **Decision:** approve everything in the pack, with no changes and no exceptions.
+
+| Item | Result |
+|---|---|
+| K020 REQ-ENG-001…008, K021 REQ-AC-001…006, K023 ARC-ADR-001…005 | Approved |
+| K030 ARC-DES-001…010, K049 INF-ENV-001…003, K052 INF-COST-001…004 | Approved |
+| K040 API-ENG-001…004, K055 BE-ENG-001…005, K041 DB-ENG-001…003 | Approved |
+| K043 UX-UI-001…009 and UX-DS-001…002, K044 UX-A11Y-001…003, K042 FE-ENG-001 | Approved |
+| K046 PERF-ENG-001…007, K047 OBS-MON-001…008, K050 PRIV-DATA-001…006 | Approved |
+| K051 DOC-ENG-001…006, K061 GOV-PROF-001…004 | Approved, including GOV-PROF-004 as reworded in review (vendor names allowed only as non-binding examples) |
+| `discovery/concept-dispositions.csv` (10 concepts to non-rule homes, 2 deferred) | Approved |
+
+94 rules in total: 62 source, 3 decision, 29 new. Each origin-new rule names the approver in its Note.
+
+**Consequence:** all 335 KB rules are approved. All 207 source concepts are accounted for: 197 in rules, 10 dispositioned. **W4 exit criterion met.**
+
+**Not covered:** document front-matter status (stays `draft`); the follow-up edits to approved documents listed in the W4 batch 1 and batch 2 packs (11 in total), which need their own decision.

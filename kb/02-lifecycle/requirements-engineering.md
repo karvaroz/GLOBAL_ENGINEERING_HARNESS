@@ -1,0 +1,143 @@
+---
+id: K020
+title: Requirements Engineering
+layer: lifecycle
+domains: [REQ]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-17
+depends_on: [K012, K013, K016]
+related: [K021, K022, K023, K045, K076, K077, K093]
+sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, discovery/missing-coverage.md GAP-REQ]
+supersedes: []
+---
+
+# Requirements Engineering
+
+## Purpose
+
+This document covers how requirements are gathered, recorded and checked before they are planned (K022) and tested (K045). The sources only analyse requirements documents that already exist (D02 §2, D07 §1–2). Producing requirements for greenfield or new-feature work, statement quality, non-functional targets and change control were missing (GAP-REQ); the rules for them are `origin: new`.
+
+Rules that apply here without being repeated:
+
+| Rule | Topic |
+|---|---|
+| PLAN-001 | Project-understanding questions that precede requirements work |
+| GOV-PRIN-002 | Never invent requirements, business rules or user roles |
+| GOV-TRC-004 | Preserve original requirement IDs and source references |
+| GOV-TRC-001 | Every requirement links to a test case or a named blocker |
+| GOV-EVID-003, GOV-EVID-004 | Code or documentation existing does not mean a requirement is met |
+| GOV-EVID-014 | Track implementation progress separately from verification |
+| GOV-VOC-002, GOV-VOC-003 | Requirements use the P0–P3 priority scale, assigned by judgement |
+| QA-DEF-001 | Defect and gap register, including requirement defects |
+| QA-NFR-001 | Non-functional tests are measurable and use documented targets only |
+
+Acceptance criteria and edge cases are covered in K021. The requirement record format is `06-schemas/requirement.schema.json` (K093).
+
+**Open gap — user stories and use cases (GAP-STORY).** No story or use-case format is defined yet. Until one is, record requirements with K093 and describe user flows as journeys (QA-JRN-001).
+
+## Rules
+
+### REQ-ENG-001 · MUST
+
+Start requirements analysis by locating all documents that state requirements, in any format, and reading them in full. Decide which one is authoritative when they disagree. From each, extract all of the following it contains: requirements, business rules, constraints, dependencies, assumptions and acceptance criteria.
+
+- **Concepts:** —
+- **Sources:** D07§1
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Requirements inventory lists its source documents and the primary source of truth.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+
+### REQ-ENG-002 · MUST
+
+Record each requirement with the requirement schema (K093). Capture, where the information exists: name and description, business objective, expected behaviour, user roles involved, preconditions, current status, dependencies, technical considerations, acceptance criteria, testing requirements, security implications, evidence required, priority, estimated effort and outstanding questions. Record a missing item as an outstanding question rather than leaving it out silently.
+
+- **Concepts:** C271
+- **Sources:** D02§2; D07§2; D07§1
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Schema validation of the requirements inventory (K093).
+- **Enforceability:** E-DET
+- **Checks:** CHK-SCHEMA-VALID
+
+### REQ-ENG-003 · MUST
+
+Identify requirement defects: missing, ambiguous, duplicate, conflicting, insufficiently detailed, undocumented, dependent on an external decision, and technically infeasible or risky. Record each defect on the requirement (`quality_issues`) and in the defect and gap register (QA-DEF-001).
+
+- **Concepts:** C272
+- **Sources:** D02§2; D07§1
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Requirements review; every defect appears in both places.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+
+### REQ-ENG-004 · MUST
+
+Keep business requirements separate from technical implementation decisions. A requirement states what is needed and why. How it will be built goes in the requirement's technical considerations or in a decision record (K023).
+
+- **Concepts:** —
+- **Sources:** D02 OPERATING PRINCIPLES 5
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Requirements review.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** The source states the separation; where technical decisions are recorded is added here.
+
+### REQ-ENG-005 · MUST
+
+For greenfield and new-feature work, take requirements from identified sources: named stakeholders, documents or recorded decisions. Record each requirement's source in `source_ref`. An agent may propose a candidate requirement, but it is labelled as proposed (GOV-EVID-002) and is not planned or implemented until a human confirms it.
+
+- **Concepts:** C271
+- **Sources:** missing-coverage.md GAP-REQ
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Every requirement has a `source_ref`; proposed requirements are not linked to tasks.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Elicitation process (GAP-REQ). Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).
+
+### REQ-ENG-006 · SHOULD
+
+Write each requirement statement so that it is necessary, singular (one requirement per statement), unambiguous (one possible interpretation), feasible, verifiable and traceable to a business objective.
+
+- **Concepts:** C272
+- **Sources:** missing-coverage.md GAP-REQ
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Requirements review against the listed qualities.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Statement-quality criteria (GAP-REQ). Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).
+
+### REQ-ENG-007 · MUST
+
+A non-functional requirement states a measurable target and where the target comes from: a stakeholder, a contract, a regulation, a service-level objective or a measured baseline. A non-functional requirement without a sourced target is recorded as an outstanding question. Its target is never filled with an invented number.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-REQ; D07§9
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Every NFR has a target with a source, or an outstanding question.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** NFR target sourcing (GAP-REQ); complements QA-NFR-001 on the requirement side. Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).
+
+### REQ-ENG-008 · MUST
+
+Once a requirement has been accepted, record every later change to it: what changed, why, who approved the change, and when. Keep its ID. Re-check the tasks and test cases linked to it, and update or re-open them as needed.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-REQ
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Requirement change history; linked tasks and tests show a re-check after each change.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Change control (GAP-REQ). Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).

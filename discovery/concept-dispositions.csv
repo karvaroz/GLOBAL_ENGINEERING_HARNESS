@@ -1,0 +1,11 @@
+concept_id,disposition,home_kid,home_detail,reason
+C046,vocabulary,K013,vocabularies.json provenance,"A value set, not a rule; enforced through GOV-VOC-001"
+C047,vocabulary,K013,vocabularies.json disposition; finding.schema.json dead_code extension,"A value set, not a rule; used by K074 and CQ-DEAD-004"
+C053,schema,K090,finding.schema.json,"Record fields; enforced through GOV-EVID-001 and schema validation"
+C055,schema,K095,control-assessment.schema.json,"Table columns decided in D-04; enforced through schema validation"
+C061,vocabulary,K013,vocabularies.json applicability,"A value set, not a rule; enforced through GOV-VOC-001"
+C070,playbook,K070,project-discovery.md core inventory,"A procedure checklist; playbooks hold procedures, standards hold rules"
+C075,template,K099,report-templates.md T1,"A report structure; templates hold structures"
+C092,reference,K111,tooling-catalog.md SonarQube rows,"Tool-specific; D-15 (revised) makes it optional and never a gate"
+C135,deferred,K060,04-profiles/supabase-postgresql.md (deferred),"Technology profile deferred by D-14"
+C224,deferred,K027,02-lifecycle/incident-response.md (planned-gap),"Named only in the sources (GAP-IR); scheduled for W7"
