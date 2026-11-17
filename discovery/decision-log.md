@@ -612,3 +612,22 @@ Source: `discovery/w1-w3-independent-review.md` §2. The user accepted all recom
 All 35 rules are `origin: new`; each names the approver in its Note.
 
 **Not covered:** document front-matter status (stays `draft`); the open items in the W2b execution log (task.schema `dod` field, K017 entry for the threat model, K053 handoff schema).
+
+---
+
+## D-35 — W4 batch 1 approval (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w4-batch1-approval-pack.md` · **Decision:** approve everything in the pack, with no changes and no exceptions.
+
+| Item | Result |
+|---|---|
+| K053 Agent conduct and orchestration: AI-CONDUCT-001…003, AI-INSTR-001…002, AI-SKILL-001…003, AI-ORCH-001…007 | Approved. AI-ORCH-001 keeps origin *source*. |
+| K022 Planning and work breakdown: PLAN-001…011 | Approved; PLAN-003 is the rule home for D-18 |
+| K031 Code quality: CQ-QUAL-001…006, CQ-DEAD-001…005 | Approved |
+| K048 CI/CD and automation: CICD-PIPE-001…009 | Approved, including the D-30 MUST grades of CICD-PIPE-003, -007, -009 |
+| K026 Release, deployment and rollback: REL-DEPLOY-001…006 | Approved; the release record (REL-DEPLOY-002) stays SHOULD |
+| K111 Tooling catalog (reference, no rules) | Approved as written; unverified licences stay marked "not verified" |
+
+Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004…006); each names the approver in its Note. 41 are source, 3 decision.
+
+**Not covered:** document front-matter status (stays `draft`); the five follow-up edits to approved documents listed in the pack (K062, K077, K054, K000, K071), which need their own decision.

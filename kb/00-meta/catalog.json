@@ -115,7 +115,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/planning-and-work-breakdown.md",
       "title": "Planning and work breakdown",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K023",
@@ -147,7 +147,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/release-deployment-and-rollback.md",
       "title": "Release, deployment and rollback",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K027",
@@ -171,7 +171,7 @@
       "layer_order": 3,
       "path": "03-standards/code-quality-and-maintainability.md",
       "title": "Code quality and maintainability",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K032",
@@ -307,7 +307,7 @@
       "layer_order": 3,
       "path": "03-standards/ci-cd-and-automation.md",
       "title": "CI/CD and automation",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K049",
@@ -347,7 +347,7 @@
       "layer_order": 3,
       "path": "03-standards/ai-agent-conduct-and-orchestration.md",
       "title": "AI agent conduct and orchestration",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K054",
@@ -603,7 +603,7 @@
       "layer_order": 8,
       "path": "08-references/tooling-catalog.md",
       "title": "Tooling catalog",
-      "status": "planned"
+      "status": "written"
     }
   ]
 }

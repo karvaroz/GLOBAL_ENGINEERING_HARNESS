@@ -1,0 +1,245 @@
+---
+id: K053
+title: AI Agent Conduct and Orchestration
+layer: standard
+domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-17
+depends_on: [K010, K011, K012, K014, K022]
+related: [K054, K096, K025, K024, K077, K081, K099, K000]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH]
+supersedes: []
+---
+
+# AI Agent Conduct and Orchestration
+
+## Purpose
+
+This standard governs how AI agents behave while working on a project and how several agents are coordinated. It covers agent conduct (D06 §12, D05 §10), agent instruction files (D05 §10, D06 §4, D-06), skills (D05 §10, D10 §10, D-07), delegation and handoff (D02 §6), and implementation reporting (D06 §14). The orchestration protocol (file ownership, escalation, retry, context loading) is a gap in the sources (GAP-ORCH); those rules are `origin: new`.
+
+**Split of C264 (delegation) with K022.** K022 owns the *planning* half: classifying tasks as parallel, sequential, shared or blocked, and recording the shared artifacts each one touches (PLAN-005). This document owns the *execution* half: the assignment record handed to an agent, keeping concurrent assignments apart, escalation and handoff.
+
+## Agent conduct: where each source rule lives
+
+D06 §12 lists what agents must and must never do. Almost every item is already a rule elsewhere; this table points to it instead of repeating it.
+
+| D06 §12 item | Home rule |
+|---|---|
+| Inspect files before modifying them | GOV-PRIN-001 |
+| Understand existing conventions; search for existing implementations; avoid duplicating business logic | GOV-PRIN-008 |
+| Explain proposed changes; review security implications | AI-CONDUCT-002 |
+| Work in small, reviewable increments; run relevant tests | GOV-PRIN-004 |
+| Document significant decisions | GOV-PRIN-009 |
+| Report changed files, test results and unresolved risks | AI-CONDUCT-003 |
+| Never invent project architecture | GOV-PRIN-002 |
+| Never delete existing functionality without authorization | GOV-AUTH-005 |
+| Never replace working implementations unnecessarily | GOV-PRIN-003 |
+| Never change database schemas without authorization | GOV-AUTH-008 |
+| Never introduce dependencies without justification | GOV-PRIN-005 |
+| Never hardcode secrets | SEC-SECRETS-001 |
+| Never claim tests passed without executing them | GOV-EVID-006 |
+| Never suppress security findings to pass | GOV-PRIN-010, GOV-EXC-002 |
+
+Security of the agents themselves (prompt injection, tool permissions, secrets in context, audit log, run limits) is in K054.
+
+## Rules
+
+### AI-CONDUCT-001 · MUST
+
+An agent reads the project's engineering standards (this KB and the project's own standards documents) and follows them before it implements any change.
+
+- **Concepts:** C261
+- **Sources:** D05§10
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Session log shows the required context was loaded (AI-ORCH-005).
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+
+### AI-CONDUCT-002 · MUST
+
+An agent explains each change it proposes and reviews that change's security implications, using the applicable security standards (K032–K039, K054).
+
+- **Concepts:** C261
+- **Sources:** D06§12
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Proposal or pull-request description contains the explanation and a security note.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+
+### AI-CONDUCT-003 · MUST
+
+An agent ends each implementation batch with an implementation report in the T3 format of K099. The report lists the files created and modified, configuration changes, commands executed, tests performed with their results and evidence references, outstanding risks and remaining tasks.
+
+- **Concepts:** C056, C261
+- **Sources:** D06§12; D06§14
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Report review against template T3.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+
+### AI-INSTR-001 · MUST
+
+The harness generates the agent instruction files from this KB: `AGENTS.md` as the canonical, tool-neutral file and `CLAUDE.md` as a thin adapter derived from it. Neither is edited by hand. Other tool files (`.github/copilot-instructions.md`, `.cursor/rules/`) are not generated for now; adding one later needs only a new adapter template, never a change to KB content.
+
+- **Concepts:** C260
+- **Sources:** D05§10; D06§4; decision-log D-06
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** Regenerating the files from the KB produces no diff.
+- **Enforceability:** E-DET
+- **Checks:** —
+- **Note:** The generator is W5 work (consolidation-plan §7).
+
+### AI-INSTR-002 · MUST
+
+Create instruction files only for the coding agents the project actually uses. Where a project already has an equivalent instruction file, do not add a second, duplicate or conflicting one: integrate with the existing file, keeping it the owner (GOV-SSOT-002).
+
+- **Concepts:** C260
+- **Sources:** D05§10; D06§4
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Repository review for duplicate or conflicting instruction files.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** How generated content is merged into an existing hand-written file (for example a delimited generated section) is not yet specified; it belongs to the W5 adapter design.
+
+### AI-SKILL-001 · MUST
+
+Define every skill with the fields of the skill schema (K096) and validate it against that schema: purpose, when to use, required context, inspection procedure, required evidence, applicable standards, allowed actions, prohibited actions, execution steps, validation requirements, expected report format, acceptance criteria, inputs, outputs and dependencies.
+
+- **Concepts:** C060
+- **Sources:** D05§10; D10§10; decision-log D-07
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** skill.schema.json validation.
+- **Enforceability:** E-DET
+- **Checks:** CHK-SCHEMA-VALID
+
+### AI-SKILL-002 · SHOULD
+
+Provide specialized skills for the engineering areas the project actually has. The D05 §10 and D10 §10 catalogues (discovery, architecture, code quality, security, database, performance, testing, UX/UI, API, privacy, documentation, deployment, technical debt, operations) are the candidate list, not a required set.
+
+- **Concepts:** C263
+- **Sources:** D05§10; D10§10
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Skill inventory compared with the project's discovered stack.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+
+### AI-SKILL-003 · SHOULD
+
+Avoid redundant skills, and generic instructions that do not improve actual development quality.
+
+- **Concepts:** C263
+- **Sources:** D10§10
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Skill inventory review for overlap.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+
+### AI-ORCH-001 · MUST
+
+Every piece of delegated work is handed over as an assignment record. The record is the handoff message that AI-LLMSEC-007 refers to and contains:
+
+- the assignee (agent or role);
+- the task IDs (K091) and the approval ID it operates under (K088);
+- responsibilities and scope boundaries, including what is out of scope;
+- the required context to load;
+- expected deliverables and acceptance criteria;
+- dependencies on other assignments;
+- the files and modules it may change;
+- how and when to report back (AI-CONDUCT-003).
+
+- **Concepts:** C264
+- **Sources:** D02§6; missing-coverage.md GAP-ORCH
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Assignment records validate against the field list.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written.
+
+### AI-ORCH-002 · MUST
+
+Concurrent assignments never modify the same shared file, database schema, API contract or common component. Work that must touch the same artifact is sequenced or merged into one assignment.
+
+- **Concepts:** C264
+- **Sources:** D02§6; D10§15
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Compare the declared file scopes of concurrently active assignments.
+- **Enforceability:** E-DET
+- **Checks:** —
+
+### AI-ORCH-003 · MUST
+
+An agent changes only the files that its assignment record lists. The orchestrator records which active assignment owns each listed file until that assignment ends. If the agent finds it needs a file outside its list, it stops changing files and escalates (AI-ORCH-004) instead of widening its own scope.
+
+- **Concepts:** C264
+- **Sources:** missing-coverage.md GAP-ORCH
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Diff of the assignment's changes compared with its declared file list.
+- **Enforceability:** E-DET
+- **Checks:** —
+- **Note:** Ownership and locking model (GAP-ORCH). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack).
+
+### AI-ORCH-004 · MUST
+
+An agent escalates to a human instead of proceeding when: it needs to act outside its assignment; an action needs an approval it does not hold (K011); it reaches a run limit (AI-LLMSEC-009); or a step still fails after its retries (AI-ORCH-006). The escalation states the task ID, what is blocked, the options considered and the evidence. The task becomes BLOCKED with the blocker named, and the agent continues with any work the blocker does not affect.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-ORCH
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Escalation records carry the listed fields; task status is BLOCKED.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Escalation protocol (GAP-ORCH). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack).
+
+### AI-ORCH-005 · MUST
+
+Each agent session loads its context explicitly: the always-loaded governance documents and the transitive `depends_on` closure of its playbook, as listed in K000, plus its assignment record. It does not rely on another session's conversation history for facts it acts on.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-ORCH
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Session log lists the documents loaded.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Codifies the loading order in K000 as a rule (GAP-ORCH). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack).
+
+### AI-ORCH-006 · MUST
+
+Retry a failing step only with a changed approach or new information, never by repeating the identical action, and within the retry limit set under AI-LLMSEC-009. When the limit is reached, the agent stops and escalates (AI-ORCH-004). Changes left unfinished are reported as unverified (GOV-DOD-003); they are never presented as complete.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-ORCH
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Session log review of retried steps.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Retry and abandon rules (GAP-ORCH). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack).
+
+### AI-ORCH-007 · MUST
+
+Where the platform supports subagents, delegate through bounded assignments (AI-ORCH-001). Where it does not, write each assignment as a self-contained brief that a separate development session can carry out on its own.
+
+- **Concepts:** C264
+- **Sources:** D02§6
+- **Origin:** source
+- **Status:** approved
+- **Verification:** Assignment records or briefs exist for every delegated task.
+- **Enforceability:** E-STRUCT
+- **Checks:** —

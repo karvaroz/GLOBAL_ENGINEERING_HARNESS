@@ -608,3 +608,24 @@ The independent review found 92 findings (`w1-w3-independent-review.md`). All ar
 - K017 has no registry entry for the threat model artifact yet; K039 uses the D-08 default `docs/security/threat-model.md`.
 - The handoff schema that AI-LLMSEC-007 relies on belongs to K053 (W4).
 - Approval: all 35 rules, X1 and X2 approved 2026-11-17 (D-34); see `w2b-approval-pack.md`. **W2b exit criterion met.**
+
+### W4 batch 1 — Standards the playbooks already route to (executed 2026-11-17, status: **written, approved 2026-11-17 (D-35)**)
+
+| Artifact | Path | Rules |
+|---|---|---|
+| K053 | `kb/03-standards/ai-agent-conduct-and-orchestration.md` | 15 (AI-CONDUCT, AI-INSTR, AI-SKILL, AI-ORCH); 4 origin new (GAP-ORCH: ownership, escalation, context loading, retry) |
+| K022 | `kb/02-lifecycle/planning-and-work-breakdown.md` | 11 (PLAN); D-18 sequencing now has its rule home (PLAN-003) |
+| K031 | `kb/03-standards/code-quality-and-maintainability.md` | 11 (CQ-QUAL, CQ-DEAD); the dead-code method stays in K074 |
+| K048 | `kb/03-standards/ci-cd-and-automation.md` | 9 (CICD-PIPE); platform-neutral, K062 is the GitHub implementation |
+| K026 | `kb/02-lifecycle/release-deployment-and-rollback.md` | 6 (REL-DEPLOY); 3 origin new (GAP-REL) |
+| K111 | `kb/08-references/tooling-catalog.md` | reference, no rules; unverified licences marked "not verified" |
+
+**Method:** drafted by three parallel sessions from the source prompts; reviewed by reading all 52 statements and spot-checking five source claims (D10 §14 "should", D06 §5 auto-fix, D02 deadlines, D05 exit codes, D-06) and the one quoted price (OUT-16). All matched.
+
+**Results:** 241 rules in total; concepts mapped 163 / 207; `kb_check.py` 12 pass, 0 fail. Catalog and `gen_w1_data.py` mark the six documents written.
+
+**Retention items now homed:** local scripts and exit codes, CI quality gates, CI stage placement → K048; release record → K026; SonarQube for IDE and database-native tools → K111.
+
+**Approval:** all 52 rules and K111 approved 2026-11-17 (D-35); see `w4-batch1-approval-pack.md`. Proposed follow-up edits to approved documents are listed in the pack.
+
+**Remaining W4:** K020, K021, K023, K030, K040–K044, K046, K047, K049–K052, K055, K061.
