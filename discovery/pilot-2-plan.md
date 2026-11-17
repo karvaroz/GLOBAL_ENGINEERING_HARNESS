@@ -1,6 +1,6 @@
 # Pilot 2 Plan
 
-**Status:** approved 2026-11-17; decisions D1–D5 in section 12; not started · **Prepared:** 2026-11-17 · **Follows:** W6 pilot (`w6-pilot-plan.md`, `w6-pilot-report.md`, D-39) · **Uses:** K063 PHP / Composer profile (D-46)
+**Status:** approved 2026-11-17; decisions D1–D5 in section 12 (D3 changed to sub-agents); runs complete, report written (`pilot-2-report.md`) · **Prepared:** 2026-11-17 · **Follows:** W6 pilot (`w6-pilot-plan.md`, `w6-pilot-report.md`, D-39) · **Uses:** K063 PHP / Composer profile (D-46)
 
 ## 1. Goal and exit criteria
 
@@ -163,9 +163,18 @@ Part A runs before part B, because both use the same repository and part B chang
 | # | Decision | Result |
 |---|---|---|
 | D1 | Part-A repository | **The W6 pilot repository again**, chosen by Karina Vargas Rios. AI-tool use on it was already confirmed for W6. Q2 stays largely open (section 2). |
-| D2 | Part-B tasks | **The W6 repository's two confirmed Low findings** (upload check; list missing its directory scope), as recommended |
-| D3 | Sessions | **Real Claude Code CLI sessions**; you log in (P1). Sub-agents only as a recorded fallback |
+| D2 | Part-B tasks | Planned: the W6 repository's two confirmed Low findings. **Changed by Karina Vargas Rios on 2026-11-17:** the directory-scope issue was already fixed on the main branch, so part B uses the upload check and a password-rehash finding from pilot 2's own audit. Both regression tests need a local test stack, so the approval authorizes local dynamic tests (GOV-AUTH-003). |
+| D3 | Sessions | Planned: real Claude Code CLI sessions. **Changed by Karina Vargas Rios on 2026-11-17: fresh sub-agents, as in W6.** Each is told to load the worktree's `CLAUDE.md` and `AGENTS.md`. **Q4 (automatic adapter loading) is therefore not tested in pilot 2.** |
 | D4 | PHP toolchain | **Docker**, or the project's own container wrapper, as in W6 |
 | D5 | Merging part-B changes into the real project | **Your decision after the pilot**, outside its scope |
 
 Because both parts now use one repository, run part A before part B: part B changes code on the `harness-pilot` branch, and part A must audit the code as it is.
+
+| Task | Status | Notes |
+|---|---|---|
+| T1–T2 | Done | Fresh worktree and branch; adapters generated; project Docker tooling; Gitleaks and Semgrep |
+| T3 | Done | Repository checks re-run; redesigned migration check tried with two implementations |
+| T4 | Done | Sessions 1–3 (K070 + K071 with K063; K075 on K071's report; K075 on the team's own register) |
+| T5–T6 | Done | Approval APR-PILOT2-001 by Karina Vargas Rios; session 4 implemented, session 5 verified independently; both tasks accepted (DONE) by Karina Vargas Rios on 2026-11-17 |
+| T7 | Partly done | Check results triaged in the report; the 5 new findings await your TP / FP / UNCLEAR verdicts |
+| T8 | Done | `pilot-2-report.md`; proposed changes in `pilot-2-followups-approval-pack.md` (pending decision) |

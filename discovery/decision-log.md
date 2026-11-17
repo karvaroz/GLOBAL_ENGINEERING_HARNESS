@@ -825,3 +825,17 @@ Unit and integration test frameworks, code coverage and build validation have no
 | Catalog | 75 documents |
 
 Facts verified 2026-11-17: PHP supported branches 8.2–8.5 (php.net), Composer 2.11.2 and `composer audit`, PER Coding Style 3.1 replacing PSR-12, and the PHP manual pages each rule cites. Next useful step: a second pilot on a PHP repository, which can exercise K063 and the report-only checks.
+
+---
+
+## D-47 — Pilot 2 follow-ups (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `pilot-2-report.md`, `pilot-2-followups-approval-pack.md` · **Decision:** approve every recommended option ("approve all recommended").
+
+| Item | Decision |
+|---|---|
+| A1 | Write a draft implementation-and-verification playbook (K082) for review; its text needs a later approval |
+| A2 | Option a: JSON sidecar records under `docs/registers/` that point to the owner-register entry they mirror (`owner_ref`) |
+| A3–A11 | Approved as proposed |
+
+Pilot 2 outcome recorded: K071 precision 15 of 16, 0 false positives; 2 of 2 approved tasks reached DONE through independent verification and the user's acceptance; Q2 and Q4 still open. Implementation of D-47 is recorded below when done.
