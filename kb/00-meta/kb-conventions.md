@@ -1,0 +1,110 @@
+---
+id: K001
+title: KB Authoring Conventions
+layer: meta
+domains: [GOV, DOC]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-12
+depends_on: []
+related: [K097, K013]
+sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3]
+supersedes: []
+---
+
+# KB Authoring Conventions
+
+These conventions apply to every file under `kb/`. The machine-checkable parts are enforced by `kb/tools/kb_check.py`.
+
+## 1. File format
+
+- **Markdown documents** start with a front-matter block between `---` lines.
+- **Data files** are JSON:
+  - `catalog.json`
+  - `vocabularies.json`
+  - `*.schema.json` (JSON Schema draft 2020-12)
+
+### Deviation from `knowledge-architecture.md`
+
+`knowledge-architecture.md` planned `vocabularies.yaml` and YAML rule blocks. W1 uses **JSON data files** and a **restricted front-matter syntax** instead. The reason is that the environment has no YAML or JSON-Schema library, and the operating principles forbid adding unjustified dependencies (GOV-PRIN-005). JSON needs no dependency, and the core KB checker uses only the Python standard library.
+
+Schema validation against fixtures uses `jsonschema` 4.23.0, a dev-only dependency approved on 2026-11-12. It is pinned in `kb/tools/requirements-dev.txt` and installed in the project-local `.venv`.
+
+## 2. Front-matter (restricted YAML subset)
+
+- One `key: value` pair per line.
+- Lists use the flow form, for example `[a, b]`.
+- No nesting.
+- No commas inside list items.
+
+| Key | Required | Values |
+|---|---|---|
+| id | yes | `K###` |
+| title | yes | text |
+| layer | yes | `vocabularies.json` → layer |
+| domains | yes | list of domain codes |
+| scope | yes | `vocabularies.json` → scope |
+| modes | yes | list from `vocabularies.json` → mode |
+| status | yes | `vocabularies.json` → doc_status |
+| version | yes | semver |
+| owner | yes | role, or `unassigned` |
+| last_reviewed | yes | `YYYY-MM-DD` |
+| depends_on | yes | list of K-IDs, which must respect layer order |
+| related | yes | list of K-IDs |
+| sources | yes | list of provenance references |
+| supersedes | yes | list of K-IDs |
+
+## 3. Rule format
+
+Every normative statement is a rule in the document's `## Rules` section, written in exactly this shape:
+
+```
+### <RULE-ID> · <MUST|SHOULD|MAY>
+
+<statement: one or more paragraphs>
+
+- **Concepts:** C###, ...            (discovery/concept-register.csv)
+- **Sources:** D## §..; ...           (original corpus sections, or decision-log D-xx)
+- **Origin:** source | decision | new
+- **Status:** draft | approved | deprecated
+- **Verification:** <how compliance is checked>
+- **Enforceability:** E-DET | E-TOOL | E-STRUCT | E-JUDG
+- **Checks:** CHK-... | —
+- **Note:** optional
+```
+
+**Rule ID format:** `<DOMAIN>[-<SUB>]-<NNN>`, for example `GOV-EVID-004`. IDs are unique across the KB and are never reused.
+
+**Origin:**
+- `source`: stated in the corpus.
+- `decision`: from `discovery/decision-log.md`.
+- `new`: neither of the above. It must be approved by a named human before its status becomes `approved`.
+
+## 4. Normative language
+
+`MUST`, `SHOULD` and `MAY` follow RFC 2119.
+
+**Grading source wording (D-30):**
+
+| Source wording | Grade |
+|---|---|
+| Plain, unqualified imperative ("Do X", "Never Y") | MUST |
+| "should", "prefer", "where practical", "when practical", "consider" | SHOULD |
+| "may", "optional" | MAY |
+
+**Further rules:**
+- A source grade is never changed silently. Upgrading or downgrading it needs a recorded decision (consolidation rule 4).
+- **Requirement vs assessment (D-25):** a rule is a requirement only where a source states it as a property or principle. Items that appear only in "Consider / Evaluate / Inspect" lists are written as "Assess …" or "Verify …" rules.
+- `INFO` labels non-normative example content. It is never a rule level.
+
+## 5. One rule, one home
+
+A rule is stated in exactly one document. Other documents cite it by ID and do not restate its text.
+
+## 6. Naming
+
+- Files and folders use lower-kebab case.
+- The only exception is `README.md`.

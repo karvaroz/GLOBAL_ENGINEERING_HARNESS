@@ -1,0 +1,87 @@
+---
+id: K099
+title: Report Templates
+layer: schema
+domains: [GOV, DOC]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-12
+depends_on: [K012, K013]
+related: [K095, K070, K071]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8]
+supersedes: []
+---
+
+# Report Templates
+
+## Purpose
+
+These are the canonical section structures for reports produced by playbooks. They consolidate `discovery/duplicate-analysis.md` SC-07. Every report:
+- uses the vocabularies in K013;
+- separates facts, assumptions and recommendations (GOV-EVID-002);
+- includes a Limitations section (GOV-PRIN-020).
+
+## T1 — Discovery report (from D06 §3, 15 sections)
+
+1. Project overview
+2. Actual technology stack
+3. Architecture and component inventory
+4. Database architecture
+5. API inventory
+6. Authentication and authorization model
+7. Security controls already implemented
+8. Existing testing infrastructure
+9. Deployment and hosting architecture
+10. Code-quality baseline
+11. Performance considerations
+12. Technical debt
+13. Missing engineering capabilities
+14. Infrastructure limitations
+15. Risks and recommendations
+
+Every finding has evidence, affected files, severity and confidence.
+
+## T2 — Audit report (union of D12 §6 and D03 §10)
+
+1. Executive summary
+2. Project architecture and technology stack
+3. Scope, methodology and exclusions
+4. Detailed results: control assessment table (K095)
+5. Findings, by domain (K090)
+6. Outstanding risks
+7. Recommended improvements
+8. Prioritized remediation plan (tasks, K091)
+9. Testing and verification results, with environment per D-02
+10. Automation recommendations: local, IDE, pre-commit and CI; free vs paid (D03 §7, GOV-PRIN-021)
+11. Limitations, missing access and dependencies
+12. Files reviewed (D12 §8)
+
+## T3 — Implementation report (from D06 §14)
+
+1. Executive summary
+2. Files created
+3. Files modified
+4. Configuration changes
+5. Commands executed
+6. Tests performed
+7. Results and evidence (evidence references), including a control-assessment table (K095) for verified controls (D06 §14)
+8. Outstanding risks
+9. Remaining tasks
+10. Recommended next steps
+
+## T4 — Executive summary block (union of D03 §11, D08 §9, D09 §9, D07 FINAL REPORT)
+
+- Totals by severity
+- Confirmed vs likely vs unverified
+- Coverage, stated with numerator and denominator (GOV-EVID-011)
+- Most important risks or attack paths
+- Gaps and missing controls
+- Items requiring access or decisions
+- Recommended immediate actions
+
+## T5 — Traceability appendix (from D04 §8)
+
+A matrix that maps each original or source item to its validation result and to the corresponding task, or to its disposition (GOV-TRC-002).

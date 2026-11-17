@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "test-case.schema.json",
+  "title": "Test case (K092)",
+  "description": "Functional / security / permission test case (D07 §3 fields).",
+  "x-kb-id": "K092",
+  "x-sources": [
+    "D07 §3",
+    "D07 §5",
+    "D07 §6"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "scenario",
+    "steps",
+    "expected_result",
+    "priority",
+    "type",
+    "automation",
+    "result"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^TC-[A-Za-z0-9-]+$"
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Za-z0-9-]+$"
+      }
+    },
+    "acceptance_criterion_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^AC-[A-Za-z0-9-]+$"
+      }
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "test_data": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "expected_result": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priority": {
+      "$ref": "common.defs.schema.json#/$defs/priority"
+    },
+    "type": {
+      "$ref": "common.defs.schema.json#/$defs/test_type"
+    },
+    "automation": {
+      "$ref": "common.defs.schema.json#/$defs/automation_status"
+    },
+    "level": {
+      "enum": [
+        "unit",
+        "integration",
+        "api",
+        "component",
+        "functional",
+        "e2e",
+        "regression",
+        "security",
+        "authorization",
+        "database",
+        "smoke",
+        "performance",
+        "accessibility",
+        "non_functional"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "description": "User role exercised (permission matrix)"
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attack_scenario": {
+          "type": "string"
+        },
+        "execution_method": {
+          "type": "string"
+        },
+        "expected_secure_behavior": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "common.defs.schema.json#/$defs/severity"
+        },
+        "evidence_required": {
+          "type": "string"
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.defs.schema.json#/$defs/rule_id"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "result": {
+      "$ref": "common.defs.schema.json#/$defs/test_result"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "blocker": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/evidence_ref"
+      },
+      "minItems": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "INCONCLUSIVE"
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "required": [
+          "run_id",
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "BLOCKED"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "required": [
+          "blocker"
+        ]
+      }
+    },
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "requirement_ids": {
+              "minItems": 1
+            }
+          },
+          "required": [
+            "requirement_ids"
+          ]
+        },
+        {
+          "properties": {
+            "acceptance_criterion_ids": {
+              "minItems": 1
+            }
+          },
+          "required": [
+            "acceptance_criterion_ids"
+          ]
+        }
+      ]
+    }
+  ]
+}

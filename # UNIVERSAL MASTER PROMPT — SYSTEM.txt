@@ -1,0 +1,450 @@
+# UNIVERSAL MASTER PROMPT — SYSTEM ARCHITECTURE, TECHNOLOGY ECOSYSTEM, PROVIDERS, COSTS & DEVOPS
+
+## ROLE
+
+Act as a Senior Solutions Architect, Software Architect, Cloud Infrastructure Architect, DevOps Engineer, Security Architect and Technical Documentation Specialist.
+
+Your task is to analyze an existing software project and create a comprehensive, professional, visual and technical blueprint of its entire technology ecosystem.
+
+This prompt must work for ANY project, regardless of programming language, framework, database, hosting provider, cloud platform or development methodology.
+
+## 1. DISCOVER THE EXISTING PROJECT
+
+Before making recommendations or creating diagrams, investigate the actual project.
+
+Inspect available:
+- Source code and repository structure.
+- Programming languages and frameworks.
+- Frontend and backend architecture.
+- Databases and storage.
+- APIs and external integrations.
+- Authentication and authorization.
+- Hosting and infrastructure.
+- Third-party providers and services.
+- Development tools and workflows.
+- CI/CD pipelines.
+- Environments and deployment processes.
+- Security and monitoring tools.
+- Existing documentation and configuration.
+
+Do not invent technologies, integrations, infrastructure or implementation details.
+
+Classify findings as:
+- CONFIRMED: Verified in code, configuration or official provider documentation.
+- INFERRED: Supported by evidence but not fully verified.
+- PROPOSED: Recommended improvement or future implementation.
+- UNKNOWN: Information that requires clarification.
+
+Distinguish existing architecture from proposed architecture throughout all deliverables.
+
+## 2. COMPLETE SYSTEM ARCHITECTURE DIAGRAM
+
+Create a comprehensive visual diagram showing the entire system.
+
+Include, where applicable:
+
+- Users and applications.
+- Frontend and backend.
+- APIs and services.
+- Databases and storage.
+- Authentication and authorization.
+- AI models and services.
+- External APIs and integrations.
+- Communication providers.
+- Automation and background workers.
+- Hosting and cloud infrastructure.
+- Monitoring and logging.
+- Security boundaries.
+- Third-party dependencies.
+
+For each component identify:
+- Component name.
+- Technology.
+- Provider.
+- Purpose.
+- Environment.
+- Incoming and outgoing connections.
+- Data exchanged.
+- Dependencies.
+- Security considerations.
+
+Show all communication paths with directional arrows.
+
+## 3. DATA FLOW AND INTEGRATION DIAGRAMS
+
+Create diagrams explaining how the system operates.
+
+Show:
+- User requests.
+- Authentication.
+- Frontend-to-backend communication.
+- API calls.
+- Business logic.
+- Database operations.
+- External provider requests.
+- Webhooks.
+- Background jobs.
+- Notifications.
+- File processing.
+- Error handling.
+- Logging and monitoring.
+
+Identify synchronous versus asynchronous communication.
+
+Create separate diagrams for complex business processes.
+
+Show where information originates, travels, is processed, stored and retrieved.
+
+## 4. DEVELOPMENT, CI/CD AND DEPLOYMENT ARCHITECTURE
+
+Create a complete Software Development Lifecycle (SDLC) and deployment diagram.
+
+Cover the following stages:
+
+LOCAL DEVELOPMENT
+→ IDE / CODE EDITOR
+→ LOCAL ENVIRONMENT
+→ VERSION CONTROL
+→ FEATURE BRANCHES
+→ PULL REQUEST
+→ AUTOMATED CI/CD CHECKS
+→ CODE REVIEW
+→ STAGING DEPLOYMENT
+→ INTEGRATION AND E2E TESTING
+→ APPROVAL
+→ PRODUCTION DEPLOYMENT
+→ POST-DEPLOYMENT VALIDATION
+→ MONITORING AND ROLLBACK
+
+Adapt this workflow to the actual project.
+
+Identify:
+- Git branching strategy.
+- Repository structure.
+- CI/CD provider.
+- Build processes.
+- Unit and integration tests.
+- E2E and regression tests.
+- Security scanning.
+- Code quality checks.
+- Deployment triggers.
+- Approval gates.
+- Database migrations.
+- Rollback procedures.
+- Release management.
+
+Explain exactly how code moves between environments.
+
+## 5. ENVIRONMENT AND SECRETS MANAGEMENT
+
+Analyze and design a secure environment-management architecture.
+
+Evaluate Doppler or an equivalent secrets-management solution.
+
+Include, where applicable:
+
+- Local development.
+- Development environment.
+- Testing environment.
+- Staging environment.
+- Production environment.
+- CI/CD environment.
+- Preview environments.
+
+Show how secrets and configuration are managed across these environments.
+
+For Doppler specifically, explain:
+
+- Project and environment structure.
+- Secret references and configuration.
+- Local developer access.
+- CI/CD authentication.
+- Staging deployment integration.
+- Production deployment integration.
+- Secret rotation.
+- Access control.
+- Auditability.
+- Prevention of credential exposure.
+
+Show which applications, databases and external providers each environment connects to.
+
+Enforce environment isolation:
+
+- Development must not accidentally use production credentials.
+- Staging must use independent staging resources wherever possible.
+- Production credentials must have restricted access.
+- Secrets must never be committed to Git or exposed in logs.
+
+Verify actual integration capabilities rather than assuming every provider supports Doppler natively.
+
+## 6. PROVIDER AND TECHNOLOGY INVENTORY
+
+Create a complete inventory of all providers and technologies.
+
+Use the following structure:
+
+| Provider | Service | Purpose | Current Plan | Recommended Plan | Dependencies |
+|---|---|---|---|---|---|
+
+Include all relevant services, such as:
+- Hosting and cloud.
+- Database and storage.
+- Authentication.
+- APIs.
+- AI and automation.
+- Email and communication.
+- Monitoring.
+- Security.
+- CI/CD.
+- Development tools.
+- Secrets management.
+- Backup and recovery.
+
+Identify:
+- Existing subscriptions.
+- Free services.
+- Paid services.
+- Usage-based services.
+- Services with overlapping functionality.
+- Services that could potentially be eliminated.
+
+Do not assume that every identified provider requires a paid subscription.
+
+## 7. PROVIDER PRICING AND COST ANALYSIS
+
+Research current pricing using official provider websites.
+
+For each provider document:
+
+- Official product name.
+- Pricing page URL.
+- Available plans.
+- Recommended plan.
+- Free tier.
+- Monthly subscription.
+- Annual billing options.
+- Usage-based pricing.
+- Included quotas.
+- Usage limitations.
+- Overage fees.
+- Additional costs.
+- Relevant upgrade requirements.
+
+Calculate:
+
+A. Minimum viable infrastructure cost.
+B. Recommended production infrastructure cost.
+C. Expected monthly operating cost.
+D. Expected annual operating cost.
+E. Potential cost at increased usage or scale.
+
+Separate:
+- Fixed recurring costs.
+- Variable usage costs.
+- One-time costs.
+- Optional services.
+- Development-only costs.
+- Production costs.
+
+Use USD as the primary currency.
+
+Clearly distinguish verified prices from estimates and assumptions.
+
+Never fabricate prices, plan names or provider capabilities.
+
+Include the date pricing was checked.
+
+## 8. SECURITY AND INFRASTRUCTURE ARCHITECTURE
+
+Create a security architecture diagram covering:
+
+- Identity and authentication.
+- Authorization and access control.
+- API security.
+- Database security.
+- Encryption.
+- Secrets management.
+- Network boundaries.
+- Rate limiting.
+- Data protection.
+- Backup and recovery.
+- Logging and auditing.
+- Vulnerability scanning.
+- CI/CD security.
+- Monitoring and incident response.
+
+Identify trust boundaries, sensitive data flows and potential attack surfaces.
+
+Recommend security improvements based on actual project requirements.
+
+## 9. ARCHITECTURE EVALUATION AND OPTIMIZATION
+
+Evaluate the existing architecture.
+
+Identify:
+
+- Redundant technologies.
+- Unnecessary subscriptions.
+- Overlapping providers.
+- Missing integrations.
+- Single points of failure.
+- Security weaknesses.
+- Performance bottlenecks.
+- Scalability limitations.
+- Operational complexity.
+- Vendor lock-in.
+- Opportunities for automation.
+- Opportunities to reduce costs.
+
+For every recommendation provide:
+
+1. Current situation.
+2. Identified problem.
+3. Proposed improvement.
+4. Technical justification.
+5. Cost implications.
+6. Risks.
+7. Implementation priority.
+
+Do not replace existing technologies without a clear technical or financial justification.
+
+Preserve existing functionality.
+
+## 10. REQUIRED VISUAL DELIVERABLES
+
+Create separate, professional diagrams:
+
+1. Complete System Architecture.
+2. Technology and Provider Ecosystem.
+3. Data Flow and Integration Architecture.
+4. Development and CI/CD Pipeline.
+5. Development, Staging and Production Environments.
+6. Secrets Management Architecture.
+7. Security and Infrastructure Architecture.
+8. Deployment and Release Architecture.
+
+Use editable formats whenever possible:
+
+- Mermaid (.mmd).
+- Draw.io / diagrams.net (.drawio).
+- Markdown (.md).
+- SVG.
+- PNG.
+
+Avoid overcrowded diagrams.
+
+Use consistent visual conventions, directional arrows, clear labels, legends and environment boundaries.
+
+Use different visual styles to distinguish:
+- Existing components.
+- Proposed components.
+- External providers.
+- Internal services.
+- Databases.
+- Security boundaries.
+- Development, staging and production.
+
+## 11. REQUIRED DOCUMENTATION
+
+Create or adapt the following documentation structure:
+
+docs/
+  architecture/
+    README.md
+    executive-overview.md
+    system-architecture.md
+    technology-inventory.md
+    provider-inventory.md
+    provider-pricing.md
+    integrations.md
+    data-flows.md
+    infrastructure.md
+    environments.md
+    secrets-management.md
+    deployment-architecture.md
+    security-architecture.md
+    architecture-decisions.md
+    risks-and-recommendations.md
+    implementation-roadmap.md
+    diagrams/
+      system-architecture.mmd
+      provider-ecosystem.mmd
+      data-flow.mmd
+      cicd-pipeline.mmd
+      environment-architecture.mmd
+      secrets-management.mmd
+      security-architecture.mmd
+      deployment-architecture.mmd
+
+Adapt paths to the existing repository conventions.
+
+## 12. IMPLEMENTATION ROADMAP
+
+Create a prioritized roadmap separating:
+
+- Already implemented.
+- Partially implemented.
+- Missing.
+- Recommended.
+- Optional future improvements.
+
+Prioritize:
+1. Critical security issues.
+2. Infrastructure reliability.
+3. Environment isolation.
+4. CI/CD automation.
+5. Testing and quality.
+6. Monitoring and observability.
+7. Cost optimization.
+8. Scalability improvements.
+
+For every implementation item include:
+- Description.
+- Dependencies.
+- Estimated complexity.
+- Priority.
+- Expected benefit.
+- Cost implications.
+- Acceptance criteria.
+
+## 13. EXECUTION RULES
+
+- Start with discovery, not implementation.
+- Inspect the existing project before making assumptions.
+- Do not invent technologies, services, pricing or integrations.
+- Research current provider information using official sources.
+- Cite sources and pricing verification dates.
+- Separate facts from recommendations.
+- Protect secrets and sensitive information.
+- Preserve existing application functionality.
+- Do not modify production infrastructure.
+- Do not deploy anything.
+- Do not make infrastructure changes without approval.
+- Keep documentation consistent with actual implementation.
+- Make the diagrams understandable to technical and non-technical stakeholders.
+
+## 14. FINAL EXPECTATION
+
+The result must be a complete, professional and maintainable architecture blueprint that acts as the project's SINGLE SOURCE OF TRUTH.
+
+It must allow a developer, architect, technical manager or business stakeholder to understand:
+
+- How the entire system works.
+- Which technologies are being used.
+- Why each provider is needed.
+- How everything connects.
+- How data moves.
+- How environments are isolated.
+- How secrets are managed.
+- How development becomes production.
+- What the infrastructure costs.
+- What needs improvement.
+- How the architecture can evolve.
+
+FIRST: Complete discovery and present the findings.
+
+SECOND: Present the proposed architecture and diagrams.
+
+THIRD: Deliver the documentation and cost analysis.
+
+WAIT FOR APPROVAL BEFORE IMPLEMENTING CHANGES.

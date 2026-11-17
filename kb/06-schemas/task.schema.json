@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task.schema.json",
+  "title": "Task (K091)",
+  "description": "Implementation/remediation task. Decisions D-01b, D-03, D-05, D-11, D-16, D-22, D-23.",
+  "x-kb-id": "K091",
+  "x-sources": [
+    "D01 §5E",
+    "D02 §5",
+    "D03 §9",
+    "D04 §7",
+    "D05 §14",
+    "D06 §11",
+    "D08 §5",
+    "D09 §10",
+    "D11 §12",
+    "D13 §7"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "objective",
+    "type",
+    "priority",
+    "complexity",
+    "effort",
+    "work_status",
+    "proposed_solution",
+    "acceptance_criteria",
+    "affected_files"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^TASK-[A-Za-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "$ref": "common.defs.schema.json#/$defs/task_type"
+    },
+    "domain": {
+      "$ref": "common.defs.schema.json#/$defs/domain"
+    },
+    "priority": {
+      "$ref": "common.defs.schema.json#/$defs/priority"
+    },
+    "priority_rationale": {
+      "type": "string",
+      "description": "Factors, expected benefit and cost implications (D02 §4, D11 §12, D13 §8)."
+    },
+    "complexity": {
+      "$ref": "common.defs.schema.json#/$defs/complexity"
+    },
+    "effort": {
+      "$ref": "common.defs.schema.json#/$defs/effort"
+    },
+    "work_status": {
+      "$ref": "common.defs.schema.json#/$defs/work_status"
+    },
+    "blocker": {
+      "type": "string"
+    },
+    "justification": {
+      "type": "string"
+    },
+    "evidence_level": {
+      "$ref": "common.defs.schema.json#/$defs/evidence_level"
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Za-z0-9-]+$"
+      }
+    },
+    "finding_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^FND-[A-Za-z0-9-]+$"
+      }
+    },
+    "milestone_id": {
+      "type": "string"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[A-Za-z0-9-]+$"
+      }
+    },
+    "affected_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "proposed_solution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "validation_command": {
+      "type": "string"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "regression_risk": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Role or agent"
+    },
+    "author": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "accepted_by": {
+      "type": "string"
+    },
+    "approval_id": {
+      "type": "string",
+      "pattern": "^APR-[A-Za-z0-9-]+$"
+    },
+    "waiver_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^WVR-[A-Za-z0-9-]+$"
+      }
+    },
+    "deletions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "ref"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "file",
+              "function",
+              "endpoint",
+              "db_object",
+              "permission",
+              "config",
+              "dependency",
+              "other"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/evidence_ref"
+      },
+      "minItems": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "BUGFIX",
+              "SECURITY_FIX"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "tests": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "tests"
+            ]
+          },
+          {
+            "properties": {
+              "waiver_ids": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "waiver_ids"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "REMOVAL"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "deletions"
+        ],
+        "properties": {
+          "deletions": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_status": {
+            "const": "BLOCKED"
+          }
+        },
+        "required": [
+          "work_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "blocker"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_status": {
+            "const": "NOT_APPLICABLE"
+          }
+        },
+        "required": [
+          "work_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "justification"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_status": {
+            "enum": [
+              "IN_PROGRESS",
+              "IN_REVIEW",
+              "IMPLEMENTED_UNVERIFIED",
+              "VERIFIED",
+              "DONE"
+            ]
+          },
+          "type": {
+            "not": {
+              "const": "AUDIT"
+            }
+          }
+        },
+        "required": [
+          "work_status",
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "approval_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_status": {
+            "enum": [
+              "VERIFIED",
+              "DONE"
+            ]
+          }
+        },
+        "required": [
+          "work_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence",
+          "evidence_level"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1,
+            "contains": {
+              "$ref": "common.defs.schema.json#/$defs/verification_evidence"
+            }
+          },
+          "evidence_level": {
+            "enum": [
+              "VERIFIED_LOCAL",
+              "VERIFIED_TEST",
+              "VERIFIED_STAGING",
+              "VERIFIED_PRODUCTION"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_status": {
+            "enum": [
+              "VERIFIED",
+              "DONE"
+            ]
+          },
+          "type": {
+            "not": {
+              "enum": [
+                "AUDIT",
+                "DOCS"
+              ]
+            }
+          }
+        },
+        "required": [
+          "work_status",
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewer",
+          "author"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_status": {
+            "const": "DONE"
+          }
+        },
+        "required": [
+          "work_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "accepted_by"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_level": {
+            "enum": [
+              "VERIFIED_LOCAL",
+              "VERIFIED_TEST",
+              "VERIFIED_STAGING",
+              "VERIFIED_PRODUCTION"
+            ]
+          }
+        },
+        "required": [
+          "evidence_level"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_level": {
+            "const": "VERIFIED_PRODUCTION"
+          }
+        },
+        "required": [
+          "evidence_level"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1,
+            "contains": {
+              "$ref": "common.defs.schema.json#/$defs/production_evidence"
+            }
+          }
+        }
+      }
+    },
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "requirement_ids": {
+              "minItems": 1
+            }
+          },
+          "required": [
+            "requirement_ids"
+          ]
+        },
+        {
+          "properties": {
+            "finding_ids": {
+              "minItems": 1
+            }
+          },
+          "required": [
+            "finding_ids"
+          ]
+        }
+      ]
+    }
+  ]
+}

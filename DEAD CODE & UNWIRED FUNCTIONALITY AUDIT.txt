@@ -1,0 +1,266 @@
+# GENERIC PROMPT — FULL REPOSITORY DEAD CODE & UNWIRED FUNCTIONALITY AUDIT
+
+## 1. OBJECTIVE
+
+Perform a comprehensive investigation of the existing codebase to identify dead code, unused functionality, disconnected components, incomplete implementations, missing interfaces, and broken integrations.
+
+The ultimate goal is to ensure that every component retained in the system has a clear, justified purpose and that all intended business functionality is properly connected and operational.
+
+**Important:** Do not assume that unused code is unnecessary. A component without an apparent caller may indicate missing functionality, an incomplete workflow, a missing UI, a missing integration, or an undocumented operational process.
+
+We want to understand WHY something is unused before deciding WHAT to do with it.
+
+## 2. SCOPE OF INVESTIGATION
+
+Inspect the entire repository, including but not limited to:
+
+- Frontend pages, screens, components, hooks, and routes.
+- Backend APIs, endpoints, services, controllers, and functions.
+- Database tables, views, functions, procedures, triggers, and permissions.
+- RPCs and server-side operations.
+- Background workers, queues, scheduled jobs, and cron tasks.
+- External APIs, webhooks, and third-party integrations.
+- Authentication, authorization, and security mechanisms.
+- Feature flags and configuration.
+- Utility functions, helpers, libraries, and shared modules.
+- Scripts, CLI tools, and automation.
+- Tests, CI/CD workflows, and performance monitoring.
+- Documentation, runbooks, and operational procedures.
+
+Include dynamically invoked functions, indirect dependencies, generated code, and externally invoked interfaces.
+
+## 3. INVESTIGATION METHODOLOGY
+
+### A. Identify potentially unused components
+
+Find components that:
+- Have no identifiable callers.
+- Have no identifiable readers or consumers.
+- Are defined but never executed.
+- Are implemented but have no user interface.
+- Have a UI but no functioning backend.
+- Have a backend but no integration with the intended workflow.
+- Are partially implemented.
+- Are duplicated or superseded.
+- Are referenced only by obsolete code.
+- Have feature flags but no corresponding functionality.
+- Have implementation code but no feature-flag integration where one is intended.
+- Are documented but not implemented.
+- Are implemented but undocumented.
+
+### B. Perform bidirectional dependency tracing
+
+Do not rely exclusively on grep, static references, or automated dead-code detection.
+
+**Forward tracing:**
+
+Start from each potentially unused component and identify:
+- Direct and indirect callers.
+- Dependencies and consumers.
+- Dynamic references.
+- Event-driven execution.
+- Database dependencies.
+- Scheduled execution.
+- External integrations.
+- Expected outputs and side effects.
+
+**Reverse tracing:**
+
+Start from each major business workflow and identify:
+- Its entry point.
+- Its frontend interface.
+- Its backend implementation.
+- Its database dependencies.
+- Its integrations.
+- Its expected results.
+- Missing or disconnected steps.
+
+Determine whether the component is actually unused or whether the connection is missing.
+
+### C. Investigate the intended business purpose
+
+For every finding, determine:
+
+1. What was this component originally designed to do?
+2. Which business requirement does it support?
+3. Is that requirement still relevant?
+4. Is the functionality available elsewhere?
+5. Is there an existing interface that should use it?
+6. Is a new interface justified?
+7. Is a background process or external integration missing?
+8. Is the functionality intentionally manual or internal?
+9. Was implementation started but never completed?
+10. Is the component obsolete or genuinely unnecessary?
+
+Use repository evidence, commit history when available, documentation, migrations, tests, and existing architectural patterns.
+
+Do not invent business requirements or intended functionality.
+
+## 4. CLASSIFY EVERY FINDING
+
+Assign one primary classification:
+
+| Classification | Meaning |
+|---|---|
+| CONNECTED | Functionality is implemented and properly connected. |
+| MISSING_UI | Backend exists but a justified user interface is missing. |
+| MISSING_CALLER | Required application or integration caller is missing. |
+| MISSING_WORKER | Background processing or scheduled execution is missing. |
+| INCOMPLETE | Implementation or workflow is unfinished. |
+| MANUAL | Intentionally operated manually. |
+| DUPLICATE | Redundant implementation exists. |
+| OBSOLETE | Superseded or no longer required. |
+| DEAD | Confirmed unnecessary functionality. |
+| UNCLEAR | Insufficient evidence to determine its purpose. |
+
+Also assign a confidence level: HIGH, MEDIUM, or LOW.
+
+Never classify something as dead simply because an automated search finds no references.
+
+## 5. REQUIRED INVESTIGATION REPORT
+
+Create:
+
+`docs/review/dead-code-investigation.md`
+
+Include:
+
+### A. Executive summary
+
+Report:
+- Total components investigated.
+- Confirmed working components.
+- Missing interfaces.
+- Missing integrations and callers.
+- Incomplete workflows.
+- Manual operations.
+- Duplicates and obsolete components.
+- Confirmed dead code.
+- Unresolved findings.
+
+### B. Master findings table
+
+Use this format:
+
+| # | Component | Intended purpose | Current usage | Missing connection / root cause | Classification | Confidence | Recommended action |
+|---|---|---|---|---|---|---|---|
+
+Include every finding.
+
+Provide actual file paths, references, database definitions, and test evidence wherever possible.
+
+### C. Missing functionality
+
+Identify:
+- Missing screens or interfaces.
+- Missing backend connections.
+- Missing integrations.
+- Missing background processes.
+- Incomplete business workflows.
+- Missing automation.
+- Missing monitoring or operational procedures.
+
+Explain what is missing and why it matters.
+
+### D. Redundancy and removal opportunities
+
+Identify:
+- Duplicate implementations.
+- Unnecessary abstractions.
+- Obsolete functions.
+- Unused dependencies.
+- Dead files.
+- Unnecessary database objects.
+
+Explain dependencies, compatibility risks, and removal requirements.
+
+### E. Prioritized implementation backlog
+
+Organize findings into:
+
+- P0: Critical security, data integrity, or business functionality.
+- P1: Broken or incomplete core workflows.
+- P2: Missing interfaces and integrations.
+- P3: Optimization, redundancy, and cleanup.
+
+For each task, include:
+- Unique ID.
+- Problem.
+- Proposed solution.
+- Files/components affected.
+- Dependencies.
+- Acceptance criteria.
+- Required tests.
+- Risks.
+
+## 6. IMPLEMENTATION RULES
+
+After completing the investigation:
+
+1. Do not immediately delete potentially unused code.
+2. Do not create interfaces without identifying a real user or business need.
+3. Prefer connecting existing functionality over rebuilding it.
+4. Reuse existing architecture, components, services, and utilities.
+5. Avoid unnecessary dependencies and infrastructure.
+6. Preserve existing functionality and backward compatibility.
+7. Maintain security, authorization, and data-integrity controls.
+8. Add appropriate tests for every meaningful change.
+9. Use migrations only when justified and follow existing conventions.
+10. Document functionality intentionally retained for manual or external use.
+
+Implement in small, independently verifiable batches.
+
+Before each batch, explain what will change and why.
+
+After each batch:
+- Run relevant tests.
+- Run linting and type checks where available.
+- Run builds where applicable.
+- Review the Git diff.
+- Verify that existing functionality still works.
+- Update the investigation report.
+
+Never claim functionality is operational merely because it compiles.
+
+Do not perform destructive production operations or irreversible changes without explicit approval.
+
+## 7. COMPLETION CRITERIA
+
+The objective is to achieve 100% disposition coverage.
+
+This means:
+
+- Every finding has been investigated.
+- Every retained component has a justified purpose.
+- Every required workflow has a verified connection or a tracked implementation task.
+- Missing interfaces and integrations are identified.
+- Manual operations are documented.
+- Confirmed dead code is safely removed.
+- Tests validate the intended functionality.
+- Unresolved items have explicit explanations and owners or next steps.
+
+**Do not target 100% artificial code utilization.** Some components legitimately exist for internal, administrative, security, external integration, or operational purposes.
+
+The target is a clean, understandable, maintainable, secure, and fully connected system.
+
+## 8. EXECUTION INSTRUCTIONS
+
+Start with repository discovery and investigation.
+
+Do not make changes during the initial audit.
+
+First deliver the complete investigation report and prioritized implementation backlog.
+
+After reviewing the findings, proceed with implementation in manageable batches.
+
+If evidence is insufficient, explain what is missing instead of guessing.
+
+At the end, provide a summary of:
+- What was found.
+- Why components were unused or disconnected.
+- What functionality was missing.
+- What was implemented.
+- What was removed.
+- What was retained intentionally.
+- What remains unresolved.
+- Test results and verification evidence.

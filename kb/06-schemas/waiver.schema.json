@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "waiver.schema.json",
+  "title": "Waiver (K089)",
+  "description": "Exception to a MUST rule (GOV-EXC-001, GOV-EXC-006, D-24). approver/expires_at/review_at are from D05 §13; rule_ids/scope/justification/risk_accepted are origin new (GOV-EXC-006).",
+  "x-kb-id": "K089",
+  "x-sources": [
+    "D05 §4",
+    "D05 §13",
+    "decision-log D-24"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "rule_ids",
+    "scope",
+    "justification",
+    "risk_accepted",
+    "approver",
+    "granted_at",
+    "expires_at",
+    "review_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^WVR-[A-Za-z0-9-]+$"
+    },
+    "rule_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/rule_id"
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "justification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risk_accepted": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_at": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

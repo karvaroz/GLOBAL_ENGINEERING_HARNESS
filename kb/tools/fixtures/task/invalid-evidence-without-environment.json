@@ -1,0 +1,36 @@
+{
+  "id": "TASK-010",
+  "title": "Add ownership check to GET /orders/:id",
+  "objective": "Close FND-001",
+  "type": "SECURITY_FIX",
+  "domain": "SEC-AUTHZ",
+  "priority": "P0",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "VERIFIED",
+  "finding_ids": [
+    "FND-001"
+  ],
+  "affected_files": [
+    "src/api/orders.ts",
+    "tests/api/orders.test.ts"
+  ],
+  "proposed_solution": "Filter by owner_id from session.",
+  "acceptance_criteria": [
+    "Non-owner receives 404",
+    "Owner receives order"
+  ],
+  "tests": [
+    "TC-014"
+  ],
+  "approval_id": "APR-001",
+  "author": "agent:impl-1",
+  "reviewer": "agent:review-2",
+  "evidence_level": "VERIFIED_LOCAL",
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "RUN-1"
+    }
+  ]
+}

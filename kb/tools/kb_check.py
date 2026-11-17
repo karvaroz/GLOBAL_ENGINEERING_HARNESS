@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""KB integrity checks (consolidation-plan.md §6.3). Python standard library only.
+
+Usage:  python -I kb/tools/kb_check.py [--kb PATH] [--register PATH]
+Exit code: 0 = no blocking failures, 1 = at least one blocking failure, 2 = checker error.
+Report-only checks print WARN/INFO but never fail the run (C233: report-only before blocking).
+"""
+import argparse, csv, json, os, re, sys
+
+RULE_HDR = re.compile(r'^### ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}) · (MUST|SHOULD|MAY)\s*$')
+BULLET = re.compile(r'^- \*\*([A-Za-z ]+):\*\* (.*)$')
+RULE_FIELDS = ['Concepts', 'Sources', 'Origin', 'Status', 'Verification', 'Enforceability', 'Checks']
+FM_REQUIRED = ['id', 'title', 'layer', 'domains', 'scope', 'modes', 'status', 'version', 'owner',
+               'last_reviewed', 'depends_on', 'related', 'sources', 'supersedes']
+FM_LISTS = {'domains', 'modes', 'depends_on', 'related', 'sources', 'supersedes'}
+DOMAIN_RE = re.compile(r'^(GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|PLAN|CQ)(-[A-Z0-9]+)*$')
+RULE_REF = re.compile(r'\b((?:GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|PLAN|CQ)(?:-[A-Z0-9]+)*-[0-9]{3})\b')
+
+
+class Report:
+    def __init__(self):
+        self.results = []
+
+    def add(self, check, status, msg, blocking=True):
+        self.results.append((check, status, msg, blocking))
+
+    def failed(self):
+        return any(s == 'FAIL' and b for _, s, _, b in self.results)
+
+    def print(self):
+        for check, status, msg, blocking in self.results:
+            mode = '' if blocking else ' (report-only)'
+            print(f"[{status:4}] {check}{mode}: {msg}")
+        n = {s: sum(1 for r in self.results if r[1] == s) for s in ('PASS', 'FAIL', 'WARN', 'INFO', 'N/A')}
+        print(f"\nSummary: {n['PASS']} pass, {n['FAIL']} fail, {n['WARN']} warn, {n['INFO']} info, {n['N/A']} n/a")
+
+
+def parse_front_matter(text):
+    if not text.startswith('---\n'):
+        return None, text
+    end = text.find('\n---\n', 4)
+    if end < 0:
+        return None, text
+    fm = {}
+    for line in text[4:end].splitlines():
+        if not line.strip():
+            continue
+        if ':' not in line:
+            raise ValueError(f"bad front-matter line: {line!r}")
+        k, v = line.split(':', 1)
+        k, v = k.strip(), v.strip()
+        if k in FM_LISTS:
+            if not (v.startswith('[') and v.endswith(']')):
+                raise ValueError(f"'{k}' must be a flow list")
+            inner = v[1:-1].strip()
+            fm[k] = [x.strip().strip('"').strip("'") for x in inner.split(',')] if inner else []
+        else:
+            fm[k] = v
+    return fm, text[end + 5:]
+
+
+def parse_rules(body):
+    rules, lines, i = [], body.splitlines(), 0
+    while i < len(lines):
+        m = RULE_HDR.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        rule = {'id': m.group(1), 'level': m.group(2), 'statement_lines': [], 'fields': {}}
+        i += 1
+        while i < len(lines) and not lines[i].startswith('### ') and not lines[i].startswith('## '):
+            b = BULLET.match(lines[i])
+            if b and b.group(1) in RULE_FIELDS + ['Note']:
+                rule['fields'][b.group(1)] = b.group(2).strip()
+            elif not rule['fields']:
+                rule['statement_lines'].append(lines[i])
+            i += 1
+        rule['statement'] = "\n".join(rule['statement_lines']).strip()
+        rules.append(rule)
+    return rules
+
+
+def split_list(v):
+    return [] if v in ('—', '-', '') else [x.strip() for x in re.split(r'[;,]', v) if x.strip()]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap.add_argument('--kb', default=os.path.dirname(here))
+    ap.add_argument('--register', default=os.path.join(os.path.dirname(os.path.dirname(here)), 'discovery', 'concept-register.csv'))
+    a = ap.parse_args()
+    kb, rep = a.kb, Report()
+
+    # --- JSON well-formedness ---
+    data, bad = {}, []
+    for dp, _, fs in os.walk(kb):
+        for f in fs:
+            if f.endswith('.json'):
+                p = os.path.join(dp, f)
+                try:
+                    data[os.path.relpath(p, kb).replace('\\', '/')] = json.load(open(p, encoding='utf-8'))
+                except Exception as e:
+                    bad.append(f"{p}: {e}")
+    rep.add('CHK-KB-JSON-WELLFORMED', 'FAIL' if bad else 'PASS', '; '.join(bad) or f"{len(data)} JSON files parse")
+    if bad:
+        rep.print(); return 1
+
+    catalog = data.get('00-meta/catalog.json')
+    vocab = data.get('01-governance/vocabularies.json')
+    defs = data.get('06-schemas/common.defs.schema.json')
+    if not (catalog and vocab and defs):
+        print('catalog.json, vocabularies.json or common.defs.schema.json missing'); return 2
+    V = {k: set(v['values']) for k, v in vocab['vocabularies'].items()}
+    docs = {d['id']: d for d in catalog['documents']}
+
+    # --- Catalog consistency ---
+    errs = []
+    for d in catalog['documents']:
+        exists = os.path.exists(os.path.join(kb, d['path']))
+        if d['status'] == 'written' and not exists:
+            errs.append(f"{d['id']} marked written but {d['path']} missing")
+        if d['status'] != 'written' and exists:
+            errs.append(f"{d['id']} exists but catalog status is {d['status']}")
+    md_files = []
+    for dp, _, fs in os.walk(kb):
+        rel = os.path.relpath(dp, kb).replace('\\', '/')
+        if rel == 'tools' or rel.startswith('tools/'):
+            continue
+        for f in fs:
+            if f.endswith('.md'):
+                md_files.append(os.path.relpath(os.path.join(dp, f), kb).replace('\\', '/'))
+    paths = {d['path'] for d in catalog['documents']}
+    for f in md_files:
+        if f not in paths:
+            errs.append(f"{f} not registered in catalog.json")
+    rep.add('CHK-KB-CATALOG', 'FAIL' if errs else 'PASS', '; '.join(errs) or f"{len(docs)} artifacts catalogued, {sum(1 for d in docs.values() if d['status']=='written')} written")
+
+    # --- Front-matter + rules ---
+    fm_errs, rules, doc_fm, bodies = [], [], {}, {}
+    for f in sorted(md_files):
+        text = open(os.path.join(kb, f), encoding='utf-8').read().replace('\r\n', '\n')
+        try:
+            fm, body = parse_front_matter(text)
+        except ValueError as e:
+            fm_errs.append(f"{f}: {e}"); continue
+        if fm is None:
+            fm_errs.append(f"{f}: no front-matter"); continue
+        bodies[f] = body
+        for k in FM_REQUIRED:
+            if k not in fm:
+                fm_errs.append(f"{f}: missing '{k}'")
+        did = fm.get('id', '')
+        doc_fm[did] = fm
+        cat = docs.get(did)
+        if not cat:
+            fm_errs.append(f"{f}: id {did} not in catalog")
+        elif cat['path'] != f:
+            fm_errs.append(f"{f}: id {did} catalogued at {cat['path']}")
+        elif cat['layer'] != fm.get('layer'):
+            fm_errs.append(f"{f}: layer {fm.get('layer')} != catalog {cat['layer']}")
+        for k, voc in (('layer', 'layer'), ('scope', 'scope'), ('status', 'doc_status')):
+            if fm.get(k) not in V[voc]:
+                fm_errs.append(f"{f}: {k}={fm.get(k)!r} not in vocabulary")
+        for m in fm.get('modes', []):
+            if m not in V['mode']:
+                fm_errs.append(f"{f}: mode {m!r} invalid")
+        for dmn in fm.get('domains', []):
+            if not DOMAIN_RE.match(dmn):
+                fm_errs.append(f"{f}: domain {dmn!r} invalid")
+        if not re.match(r'^\d+\.\d+\.\d+$', fm.get('version', '')):
+            fm_errs.append(f"{f}: version not semver")
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', fm.get('last_reviewed', '')):
+            fm_errs.append(f"{f}: last_reviewed not YYYY-MM-DD")
+        if not fm.get('sources'):
+            fm_errs.append(f"{f}: sources empty")
+        for r in parse_rules(body):
+            r['doc'] = f
+            rules.append(r)
+    rep.add('CHK-KB-FRONTMATTER', 'FAIL' if fm_errs else 'PASS', '; '.join(fm_errs) or f"{len(doc_fm)} documents valid")
+
+    # --- Layer direction + cycles ---
+    lerrs = []
+    graph = {}
+    for did, fm in doc_fm.items():
+        me = docs.get(did)
+        if not me:
+            continue
+        graph[did] = fm.get('depends_on', [])
+        for dep in fm.get('depends_on', []):
+            dd = docs.get(dep)
+            if not dd:
+                lerrs.append(f"{did} depends on unknown {dep}"); continue
+            if me['layer'] == 'schema':
+                if dd['layer_order'] > 1:
+                    lerrs.append(f"{did} (schema) depends on {dep} (layer {dd['layer']}); schemas may depend on layers 0-1 only")
+            elif me['layer'] == 'reference':
+                lerrs.append(f"{did} (reference) must be a leaf but depends on {dep}")
+            elif dd['layer'] == 'reference' and me['layer'] not in ('standard', 'profile', 'playbook'):
+                lerrs.append(f"{did} (layer {me['layer']}) may not cite reference {dep}; references are cited by layers 3-5 only")
+            elif dd['layer_order'] > me['layer_order'] and dd['layer'] not in ('schema', 'reference'):
+                lerrs.append(f"{did} (layer {me['layer']}) depends on lower layer {dep} ({dd['layer']})")
+    seen, stack = set(), set()
+    def visit(n, path):
+        if n in stack:
+            lerrs.append('cycle: ' + ' -> '.join(path + [n])); return
+        if n in seen:
+            return
+        seen.add(n); stack.add(n)
+        for m in graph.get(n, []):
+            visit(m, path + [n])
+        stack.discard(n)
+    for n in graph:
+        visit(n, [])
+    rep.add('CHK-KB-LAYER-DIRECTION', 'FAIL' if lerrs else 'PASS', '; '.join(lerrs) or 'depends_on respects layer order; no cycles')
+
+    # --- Rule format, uniqueness, vocab ---
+    register = {}
+    if os.path.exists(a.register):
+        register = {r['concept_id']: r for r in csv.DictReader(open(a.register, encoding='utf-8'))}
+    rerrs, ids = [], {}
+    for r in rules:
+        rid = r['id']
+        if rid in ids:
+            rerrs.append(f"duplicate rule id {rid} ({ids[rid]}, {r['doc']})")
+        ids[rid] = r['doc']
+        if not r['statement']:
+            rerrs.append(f"{rid}: empty statement")
+        for fld in RULE_FIELDS:
+            if fld not in r['fields']:
+                rerrs.append(f"{rid}: missing field {fld}")
+        fl = r['fields']
+        if fl.get('Origin') not in V['rule_origin']:
+            rerrs.append(f"{rid}: origin {fl.get('Origin')!r} invalid")
+        if fl.get('Status') not in V['rule_status']:
+            rerrs.append(f"{rid}: status {fl.get('Status')!r} invalid")
+        if fl.get('Enforceability') not in V['enforceability']:
+            rerrs.append(f"{rid}: enforceability {fl.get('Enforceability')!r} invalid")
+        for c in split_list(fl.get('Concepts', '')):
+            if register and c not in register:
+                rerrs.append(f"{rid}: unknown concept {c}")
+        for c in split_list(fl.get('Checks', '')):
+            if not re.match(r'^CHK-[A-Z0-9-]+$', c):
+                rerrs.append(f"{rid}: bad check id {c}")
+    rep.add('CHK-KB-RULE-ID-UNIQUE', 'FAIL' if rerrs else 'PASS', '; '.join(rerrs) or f"{len(rules)} rules, all well-formed and unique")
+
+    # --- Provenance ---
+    perrs, pending_new = [], []
+    for r in rules:
+        fl = r['fields']
+        if not split_list(fl.get('Sources', '')):
+            perrs.append(f"{r['id']}: no sources")
+        if fl.get('Origin') == 'new':
+            if fl.get('Status') == 'approved' and 'approved by' not in fl.get('Note', '').lower():
+                perrs.append(f"{r['id']}: origin new approved without named approver in Note")
+            pending_new.append(r['id'])
+    rep.add('CHK-KB-PROVENANCE', 'FAIL' if perrs else 'PASS', '; '.join(perrs) or 'every rule has sources')
+    if pending_new:
+        rep.add('CHK-KB-PROVENANCE', 'WARN', f"origin=new rules awaiting human approver: {', '.join(pending_new)}", blocking=False)
+    drafts = sum(1 for r in rules if r['fields'].get('Status') == 'draft')
+    if drafts:
+        rep.add('CHK-KB-PROVENANCE', 'INFO', f"{drafts}/{len(rules)} rules still status=draft (awaiting review)", blocking=False)
+
+    # --- Links ---
+    kerrs, fwd = [], set()
+    for f, body in bodies.items():
+        for k in set(re.findall(r'\bK[0-9]{3}\b', body)):
+            if k not in docs:
+                kerrs.append(f"{f}: unknown {k}")
+        for ref in set(RULE_REF.findall(body)):
+            if ref not in ids:
+                if ref.startswith('GOV-'):
+                    kerrs.append(f"{f}: reference to undefined rule {ref}")
+                else:
+                    fwd.add(ref)
+    for did, fm in doc_fm.items():
+        for k in fm.get('related', []) + fm.get('supersedes', []):
+            if k not in docs:
+                kerrs.append(f"{did}: related/supersedes unknown {k}")
+    rep.add('CHK-KB-LINKS', 'FAIL' if kerrs else 'PASS', '; '.join(kerrs) or 'all K-IDs and governance rule references resolve')
+    if fwd:
+        rep.add('CHK-KB-LINKS', 'INFO', f"forward references to rules in unwritten layers: {', '.join(sorted(fwd))}", blocking=False)
+
+    # --- Vocabulary <-> schema defs sync ---
+    verrs = []
+    D = defs.get('$defs', {})
+    for k, v in vocab['vocabularies'].items():
+        if k == 'domain':
+            continue
+        if k not in D or D[k].get('enum') != v['values']:
+            verrs.append(f"$defs/{k} differs from vocabularies.json")
+    for k in D:
+        if 'enum' in D[k] and k not in vocab['vocabularies']:
+            verrs.append(f"$defs/{k} has no vocabulary entry")
+    rep.add('CHK-KB-VOCAB-SYNC', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or 'common.defs enums match vocabularies.json')
+
+    # --- Schema $ref resolution ---
+    serrs = []
+    def walk(o, f):
+        if isinstance(o, dict):
+            for kk, vv in o.items():
+                if kk == '$ref' and isinstance(vv, str):
+                    tgt, _, frag = vv.partition('#')
+                    tdoc = data.get('06-schemas/' + tgt) if tgt else data.get(f)
+                    node = tdoc
+                    for part in [p for p in frag.split('/') if p]:
+                        node = node.get(part) if isinstance(node, dict) else None
+                    if node is None:
+                        serrs.append(f"{f}: unresolved $ref {vv}")
+                else:
+                    walk(vv, f)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x, f)
+    for f, o in data.items():
+        if f.startswith('06-schemas/'):
+            walk(o, f)
+            kid = o.get('x-kb-id')
+            if kid and (kid not in docs or docs[kid]['path'] != f):
+                serrs.append(f"{f}: x-kb-id {kid} does not match catalog")
+    rep.add('CHK-KB-SCHEMA-REFS', 'FAIL' if serrs else 'PASS', '; '.join(serrs) or 'all $ref resolve; x-kb-id matches catalog')
+
+    # --- Concept coverage (report-only until W4) ---
+    if register:
+        covered = set()
+        for r in rules:
+            covered.update(split_list(r['fields'].get('Concepts', '')))
+        rep.add('CHK-KB-CONCEPT-COVERAGE', 'INFO', f"{len(covered & set(register))}/{len(register)} concepts mapped to rules (target 100% at end of W4)", blocking=False)
+    else:
+        rep.add('CHK-KB-CONCEPT-COVERAGE', 'N/A', 'concept register not found', blocking=False)
+
+    # --- Schema metaschema + sample fixtures (needs dev deps: kb/tools/requirements-dev.txt) ---
+    fixtures_dir = os.path.join(here, 'fixtures')
+    try:
+        import jsonschema
+        from referencing import Registry, Resource
+    except ImportError:
+        rep.add('CHK-KB-SCHEMA-SAMPLES', 'N/A', 'jsonschema not installed; run with .venv/Scripts/python (see requirements-dev.txt)', blocking=False)
+    else:
+        schemas = {f.split('/', 1)[1]: o for f, o in data.items() if f.startswith('06-schemas/') and f.endswith('.schema.json')}
+        registry = Registry().with_resources([(name, Resource.from_contents(o)) for name, o in schemas.items()])
+        xerrs, n_ok = [], 0
+        for name, o in schemas.items():
+            try:
+                jsonschema.Draft202012Validator.check_schema(o)
+            except jsonschema.exceptions.SchemaError as e:
+                xerrs.append(f"{name}: invalid schema: {e.message}")
+        counts = {'valid': 0, 'invalid': 0}
+        for stem in sorted(os.listdir(fixtures_dir)) if os.path.isdir(fixtures_dir) else []:
+            sname = stem + '.schema.json'
+            if sname not in schemas:
+                xerrs.append(f"fixtures/{stem}: no schema {sname}"); continue
+            validator = jsonschema.Draft202012Validator(schemas[sname], registry=registry)
+            for fx in sorted(os.listdir(os.path.join(fixtures_dir, stem))):
+                inst = json.load(open(os.path.join(fixtures_dir, stem, fx), encoding='utf-8'))
+                errors = list(validator.iter_errors(inst))
+                kind = 'valid' if fx.startswith('valid') else 'invalid'
+                counts[kind] += 1
+                if kind == 'valid' and errors:
+                    xerrs.append(f"{stem}/{fx} should pass: {errors[0].message[:120]}")
+                elif kind == 'invalid' and not errors:
+                    xerrs.append(f"{stem}/{fx} should fail but passed")
+                else:
+                    n_ok += 1
+        for name in schemas:
+            stem = name[:-len('.schema.json')]
+            if stem not in ('common.defs', 'kb-document-and-rule') and not os.path.isdir(os.path.join(fixtures_dir, stem)):
+                xerrs.append(f"{name}: no fixtures")
+        rep.add('CHK-KB-SCHEMA-SAMPLES', 'FAIL' if xerrs else 'PASS', '; '.join(xerrs) or
+                f"{len(schemas)} schemas valid against draft 2020-12; {counts['valid']} valid fixtures pass, {counts['invalid']} invalid fixtures rejected")
+
+    # --- Not yet applicable ---
+    playbooks = [d for d in docs.values() if d['layer'] == 'playbook' and d['status'] == 'written']
+
+    # --- Playbook skill blocks (K096) ---
+    if not playbooks:
+        rep.add('CHK-KB-SKILL-BLOCKS', 'N/A', 'no playbooks written yet', blocking=False)
+    else:
+        kerrs2, n_sk = [], 0
+        skill_schema = data.get('06-schemas/skill.schema.json')
+        try:
+            import jsonschema
+            from referencing import Registry, Resource
+            reg2 = Registry().with_resources([(f.split('/', 1)[1], Resource.from_contents(o)) for f, o in data.items() if f.startswith('06-schemas/')])
+            sv = jsonschema.Draft202012Validator(skill_schema, registry=reg2)
+        except ImportError:
+            sv = None
+        for d in playbooks:
+            fm = doc_fm.get(d['id'], {})
+            if fm.get('scope') == 'template':
+                continue
+            blocks = re.findall(r'```json skill\n(.*?)\n```', bodies.get(d['path'], ''), re.S)
+            if len(blocks) != 1:
+                kerrs2.append(f"{d['id']}: expected 1 skill block, found {len(blocks)}"); continue
+            try:
+                sk = json.loads(blocks[0])
+            except json.JSONDecodeError as e:
+                kerrs2.append(f"{d['id']}: skill block not JSON: {e}"); continue
+            n_sk += 1
+            if sv:
+                for e in sv.iter_errors(sk):
+                    kerrs2.append(f"{d['id']}: skill schema: {e.message[:100]}")
+            for rid in sk.get('applicable_standards', []):
+                if rid not in ids:
+                    kerrs2.append(f"{d['id']}: applicable_standards cites undefined rule {rid}")
+            for k in sk.get('required_context', []) + sk.get('depends_on', []):
+                if k not in docs:
+                    kerrs2.append(f"{d['id']}: unknown KB id {k}")
+            if sorted(sk.get('depends_on', [])) != sorted(fm.get('depends_on', [])):
+                kerrs2.append(f"{d['id']}: skill depends_on differs from front-matter")
+            if sorted(sk.get('modes', [])) != sorted(fm.get('modes', [])):
+                kerrs2.append(f"{d['id']}: skill modes differ from front-matter")
+            for o in sk.get('outputs', []):
+                if o.startswith('report-templates.md#'):
+                    tmpl = o.split('#', 1)[1]
+                    if f"## {tmpl} " not in bodies.get('06-schemas/report-templates.md', ''):
+                        kerrs2.append(f"{d['id']}: report template {o} not found")
+                elif '06-schemas/' + o not in data:
+                    kerrs2.append(f"{d['id']}: output schema {o} not found")
+            body_rules = set(RULE_REF.findall(bodies.get(d['path'], '').split('```json skill')[0]))
+            if body_rules - set(sk.get('applicable_standards', [])):
+                pass  # rules mentioned in procedure text but not governing are allowed
+        rep.add('CHK-KB-SKILL-BLOCKS', 'FAIL' if kerrs2 else 'PASS', '; '.join(kerrs2) or
+                f"{n_sk} playbook skill blocks valid{' against skill.schema.json' if sv else ' (schema validation skipped: no jsonschema)'}; cited rules and KB ids resolve")
+
+    # --- No restatement of rule text in playbooks ---
+    if not playbooks:
+        rep.add('CHK-KB-NO-RESTATE', 'N/A', 'no playbooks written yet', blocking=False)
+    else:
+        def words(t):
+            return re.findall(r"[a-z0-9']+", t.lower())
+        N = 10
+        shingles = {}
+        for r in rules:
+            w = words(r['statement'])
+            for i in range(len(w) - N + 1):
+                shingles.setdefault(' '.join(w[i:i + N]), r['id'])
+        hits = []
+        for d in playbooks:
+            w = words(bodies.get(d['path'], '').split('```json skill')[0])
+            found = set()
+            for i in range(len(w) - N + 1):
+                rid = shingles.get(' '.join(w[i:i + N]))
+                if rid:
+                    found.add(rid)
+            if found:
+                hits.append(f"{d['id']} restates text of {', '.join(sorted(found))}")
+        rep.add('CHK-KB-NO-RESTATE', 'FAIL' if hits else 'PASS', '; '.join(hits) or f"no {N}-word run of any rule statement appears in {len(playbooks)} playbooks")
+    k110 = docs.get('K110')
+    if k110['status'] != 'written':
+        rep.add('CHK-KB-VERSIONS-PINNED', 'N/A', 'K110 not written yet', blocking=False)
+    else:
+        body = bodies.get(k110['path'], '')
+        sect = body.split('## Pinned versions', 1)[-1].split('\n## ', 1)[0]
+        rows = [l for l in sect.splitlines() if l.startswith('| ') and not l.startswith('| Standard') and not l.startswith('|---')]
+        unpinned, verrs = [], []
+        if 'verified_on: ' not in sect:
+            verrs.append('pinned-versions section lacks verified_on date')
+        for l in rows:
+            cells = [c.strip() for c in l.strip('|').split('|')]
+            if len(cells) < 2 or not cells[1]:
+                verrs.append(f"row without version: {cells[0] if cells else l}")
+            elif '**' not in cells[1]:
+                unpinned.append(cells[0])
+        # Universal standards must not cite core security/accessibility standards without a version.
+        unversioned = re.compile(r'OWASP (Top 10|ASVS|WSTG|API Security Top 10)(?!:?\s*(?:20\d\d|v?\d|for ))')
+        for f, b in bodies.items():
+            if f == k110['path']:
+                continue
+            for m in unversioned.finditer(b):
+                verrs.append(f"{f}: unversioned reference '{m.group(0)}'")
+        rep.add('CHK-KB-VERSIONS-PINNED', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or f"{len(rows)} standards listed with verified_on; no unversioned OWASP references in other documents")
+        if unpinned:
+            rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
+
+    rep.print()
+    return 1 if rep.failed() else 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except Exception as e:  # checker error, not a KB failure
+        print(f"checker error: {e}")
+        sys.exit(2)

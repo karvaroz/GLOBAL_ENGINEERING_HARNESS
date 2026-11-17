@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "control-assessment.schema.json",
+  "title": "Control assessment (K095)",
+  "description": "Control-assessment table, 7 columns: # | Rule ID | Control | Verdict | Evidence level | Evidence | Description (D-04). PASS per D-23.",
+  "x-kb-id": "K095",
+  "x-sources": [
+    "D06 §14",
+    "D08 §7",
+    "D12 §6",
+    "decision-log D-04 D-23"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "scope",
+    "rows"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "n",
+          "rule_id",
+          "control",
+          "verdict",
+          "evidence_level",
+          "evidence",
+          "description"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rule_id": {
+            "$ref": "common.defs.schema.json#/$defs/rule_id"
+          },
+          "control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applicability": {
+            "$ref": "common.defs.schema.json#/$defs/applicability"
+          },
+          "verdict": {
+            "$ref": "common.defs.schema.json#/$defs/verdict"
+          },
+          "evidence_level": {
+            "$ref": "common.defs.schema.json#/$defs/evidence_level"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "common.defs.schema.json#/$defs/evidence_ref"
+            },
+            "minItems": 0
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "justification": {
+            "type": "string"
+          },
+          "security": {
+            "type": "boolean",
+            "description": "True for security controls (D06 §14)."
+          },
+          "severity": {
+            "$ref": "common.defs.schema.json#/$defs/severity"
+          },
+          "remediation_status": {
+            "$ref": "common.defs.schema.json#/$defs/work_status"
+          },
+          "standard_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "verdict": {
+                  "const": "PASS"
+                }
+              },
+              "required": [
+                "verdict"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence_level": {
+                  "enum": [
+                    "IMPLEMENTED_IN_CODE",
+                    "VERIFIED_LOCAL",
+                    "VERIFIED_TEST",
+                    "VERIFIED_STAGING",
+                    "VERIFIED_PRODUCTION"
+                  ]
+                },
+                "evidence": {
+                  "minItems": 1,
+                  "contains": {
+                    "$ref": "common.defs.schema.json#/$defs/verification_evidence"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_level": {
+                  "enum": [
+                    "VERIFIED_LOCAL",
+                    "VERIFIED_TEST",
+                    "VERIFIED_STAGING",
+                    "VERIFIED_PRODUCTION"
+                  ]
+                }
+              },
+              "required": [
+                "evidence_level"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_level": {
+                  "const": "VERIFIED_PRODUCTION"
+                }
+              },
+              "required": [
+                "evidence_level"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1,
+                  "contains": {
+                    "$ref": "common.defs.schema.json#/$defs/production_evidence"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "verdict": {
+                  "const": "NOT_APPLICABLE"
+                }
+              },
+              "required": [
+                "verdict"
+              ]
+            },
+            "then": {
+              "required": [
+                "justification"
+              ],
+              "properties": {
+                "justification": {
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "security": {
+                  "const": true
+                }
+              },
+              "required": [
+                "security"
+              ]
+            },
+            "then": {
+              "required": [
+                "severity",
+                "remediation_status"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  }
+}

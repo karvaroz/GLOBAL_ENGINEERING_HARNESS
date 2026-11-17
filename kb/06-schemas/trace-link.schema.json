@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trace-link.schema.json",
+  "title": "Trace link (K094)",
+  "description": "Typed edge of the traceability graph (K016).",
+  "x-kb-id": "K094",
+  "x-sources": [
+    "D04 §8",
+    "D05 §9",
+    "D06 §7",
+    "D07 §2",
+    "D10 §11",
+    "D02 §10"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "from",
+    "to",
+    "type"
+  ],
+  "properties": {
+    "from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "$ref": "common.defs.schema.json#/$defs/trace_link_type"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

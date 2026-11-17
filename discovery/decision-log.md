@@ -1,0 +1,552 @@
+# Decision Log
+
+This log records human decisions on the conflicts in `conflict-analysis.md`. Each entry is the input for K013 (classification vocabularies) and the related schemas.
+
+**All 19 conflicts decided on 2026-11-12.**
+
+| CF | Status | Decided | Decided by |
+|---|---|---|---|
+| CF-01 | **DECIDED** | 2026-11-12 | User |
+| CF-02 | **DECIDED** | 2026-11-12 | User |
+| CF-03 | **DECIDED** | 2026-11-12 | User |
+| CF-04 | **DECIDED** | 2026-11-12 | User |
+| CF-05 | **DECIDED** | 2026-11-12 | User |
+| CF-06 | **DECIDED** | 2026-11-12 | User |
+| CF-07 | **DECIDED** | 2026-11-12 | User |
+| CF-08 | **DECIDED** | 2026-11-12 | User |
+| CF-09 | **DECIDED** | 2026-11-12 | User |
+| CF-10 | **DECIDED** | 2026-11-12 | User |
+| CF-11 | **DECIDED** | 2026-11-12 | User |
+| CF-12 | **DECIDED** | 2026-11-12 | User |
+| CF-13 | **DECIDED** | 2026-11-12 | User |
+| CF-14 | **DECIDED** | 2026-11-12 | User |
+| CF-15 | **DECIDED** | 2026-11-12 | User |
+| CF-16 | **DECIDED** | 2026-11-12 | User |
+| CF-17 | **DECIDED** | 2026-11-12 | User |
+| CF-18 | **DECIDED** | 2026-11-12 | User |
+| CF-19 | **DECIDED** | 2026-11-12 | User |
+
+---
+
+## CF-01 — Priority and severity scales
+
+**D-01a. Severity applies to findings.** It uses 5 levels:
+- Critical
+- High
+- Medium
+- Low
+- Informational
+
+Use **Informational** for hardening notes and observations that are not defects.
+
+**D-01b. Priority applies to tasks.** It uses **P0–P3** with one universal definition based on urgency and blocking effect. P0 means "must be resolved before anything else ships"; P3 means "opportunistic". The domain-specific P0–P3 wording from the sources is preserved as **examples** of each level:
+
+| Source | Domain of examples |
+|---|---|
+| D04 | Defects |
+| D05 | Framework roadmap |
+| D09 | Security |
+| D01 | Dead code / wiring |
+| D02 | Planning |
+| D13 | UX |
+
+**D-01c. Requirements use P0–P3,** the same scale as tasks. D07's Critical / High / Medium / Low maps 1:1:
+
+| D07 label | Canonical |
+|---|---|
+| Critical | P0 |
+| High | P1 |
+| Medium | P2 |
+| Low | P3 |
+
+**Consequences:**
+- D06 §11 "Prioritize findings using Critical … Low" is reinterpreted as a **severity** scale.
+- D13 §7's "Priority: Critical … Low" column becomes P0–P3.
+- Priority is assigned by judgment, informed by severity. It is not computed mechanically from severity.
+
+**Affects:** K013, K090, K091, K093; CHK-VOCAB-VALID.
+
+---
+
+## CF-02 — Verdict, evidence and confidence vocabularies
+
+**D-02a. Four orthogonal fields.** No single merged status.
+
+| Field | Applies to | Values |
+|---|---|---|
+| `verdict` | Controls | PASS, FAIL, PARTIAL, NOT_VERIFIED, UNVERIFIABLE, NOT_APPLICABLE |
+| `evidence_level` | Controls, requirements, features | Ordered ladder (D-02d) |
+| `confidence` | Findings | CONFIRMED, LIKELY, UNVERIFIED, INCONCLUSIVE |
+| Domain enums | Specific playbooks | `validation_status` (D04), `disposition` (D01), `provenance` (D11), `control_claim_status` (D09 §6) |
+
+A synonym map normalises legacy terms to these values. Examples:
+- UNVERIFIED (D08) → NOT_VERIFIED
+- NOT TESTED (D09) → NOT_VERIFIED
+- N/A → NOT_APPLICABLE
+
+**D-02b. INCONCLUSIVE stays separate** from UNVERIFIED.
+- INCONCLUSIVE: a test ran, but the result is ambiguous.
+- UNVERIFIED: no test has run yet.
+
+INCONCLUSIVE appears in `confidence` and in the test-result enum.
+
+**D-02c. UNVERIFIABLE stays separate** from NOT_VERIFIED.
+- UNVERIFIABLE: cannot be verified with the available access or evidence. This triggers an access or escalation request.
+- NOT_VERIFIED: verification is still pending work.
+
+UNVERIFIABLE appears in `verdict`, and D04's `validation_status` keeps it as well.
+
+**D-02d. The evidence level is a strictly ordered ladder:**
+
+```
+DOCUMENTED < CONFIGURED < IMPLEMENTED_IN_CODE < VERIFIED_LOCAL < VERIFIED_TEST < VERIFIED_STAGING < VERIFIED_PRODUCTION
+```
+
+Gates can express minimum levels, for example "requires ≥ VERIFIED_TEST".
+
+**Open dependency:** CF-19 still has to decide who may attest VERIFIED_PRODUCTION.
+
+**Consequences:**
+- CHK-EVIDENCE-REQUIRED applies to `verdict = PASS` and `confidence = CONFIRMED`.
+- An evidence level of VERIFIED_* or higher requires a referenced evidence artefact.
+
+**Affects:** K012, K013, K090, K095; CHK-VOCAB-VALID, CHK-EVIDENCE-REQUIRED, CHK-NA-JUSTIFIED.
+
+---
+
+## CF-03 — Status lifecycles
+
+**D-03a. Three separate state machines.**
+
+| State machine | Tracks | Values |
+|---|---|---|
+| Work status | Progress only | See D-03b |
+| `evidence_level` | How far something has been verified | Decided in D-02d |
+| Test result | Outcome of one test run | Not run, Passed, Failed, Blocked, Inconclusive |
+
+This implements the D06 §11 rule (C292). Coverage views from D05 §9 and D11 §12 ("implemented and tested", "partially implemented" and similar) are *derived* from these fields. They are not stored.
+
+**D-03b. Work status uses 9 values,** taken from D02 §10 plus Not applicable from D06:
+
+```
+Not started → Ready → In progress → In review → Implemented-unverified → Verified → Done
+Blocked (any time) · Not applicable
+```
+
+- **Ready:** the dependencies are met and the acceptance criteria are defined.
+- **Done:** the item is Verified **and** accepted by the approver.
+
+**D-03c. "In review" is mandatory for every code change.** A separate reviewer, never the author, must review the change before it can reach Verified. This enforces maker/checker separation (C266, GAP-IV).
+
+**Consequences:**
+- **K024 (code review) moves from a W2b gap to a hard prerequisite for implementation.** Without a review standard, this gate cannot be applied.
+- A new check is added, **CHK-REVIEWER-NOT-AUTHOR** (E-DET): the reviewer session or identity must differ from the author's.
+
+**Affects:** K013, K014 (Definition of Done), K022, K024, K091; CHK-VOCAB-VALID, CHK-VERIFIER-INDEPENDENT.
+
+---
+
+## CF-05 — Complexity and effort
+
+**D-05. Two separate fields:**
+
+| Field | Values | Meaning |
+|---|---|---|
+| `complexity` | Low, Medium, High | Risk and difficulty |
+| `effort` | S, M, L, XL | Size |
+
+There are **no time units**, in line with D02 §9 "do not invent deadlines".
+
+Legacy mapping:
+- D09 S / M / L and D03 Small / Medium / Large → `effort`.
+- D04 and D13 Low / Medium / High → `complexity`.
+
+**Affects:** K013, K091.
+
+---
+
+## CF-04 — Control-assessment table
+
+**D-04. The table has 7 columns:**
+
+```
+| # | Rule ID | Control | Verdict | Evidence level | Evidence | Description |
+```
+
+- `Verdict` uses the D-02a values.
+- `Evidence level` uses the D-02d ladder.
+- D12's merged "Verdict and Evidence" cell is split into two columns.
+- D06 and D08 tables convert by adding Rule ID and Evidence level.
+
+**Affects:** K095, K099.
+
+---
+
+## CF-06 — Agent instruction files
+
+**D-06. The harness generates two first-class files from the KB:**
+- `AGENTS.md`: canonical and tool-neutral.
+- `CLAUDE.md`: thin adapter derived from `AGENTS.md`.
+
+Both are generated and never hand-edited.
+
+`.github/copilot-instructions.md` and `.cursor/rules/` are **not** generated for now. Adding one later only needs a new adapter template, with no change to KB content.
+
+**Affects:** K053, K000; W5 roadmap item ("generated agent adapters") is now scoped to these two files.
+
+---
+
+## CF-07 — Skill definition schema
+
+**D-07. The skill schema has 15 fields:** the union of the D05 and D10 schemas, plus three fields for inputs, outputs and dependencies.
+
+| # | Field | Origin |
+|---|---|---|
+| 1 | Purpose | D05 + D10 |
+| 2 | When to use | D10 |
+| 3 | Required context | D05 + D10 |
+| 4 | Inspection procedure | D05 + D10 |
+| 5 | Required evidence | D05 |
+| 6 | Applicable standards | D05 + D10 |
+| 7 | Allowed actions | D05 |
+| 8 | Prohibited actions | D05 |
+| 9 | Execution steps | D10 |
+| 10 | Validation requirements | D10 |
+| 11 | Expected report format / deliverables | D05 + D10 |
+| 12 | Acceptance criteria | D05 + D10 |
+| 13 | `inputs` | New |
+| 14 | `outputs` (schema IDs) | New |
+| 15 | `depends_on` (rule IDs) | New |
+
+**Affects:** K096, K081 (the playbook skeleton aligns with this schema).
+
+---
+
+## CF-08 — Default output layout for target projects
+
+**D-08.** Playbooks write under `docs/`, using lower-kebab file names and one home per artifact type. **An existing repository's conventions always override this default.**
+
+```
+docs/
+  engineering/   discovery report, inventory, standards adoption record, implementation plan
+  architecture/  blueprint, diagrams/, decisions/ (ADRs)
+  security/      audit, owasp-mapping, controls, remediation-plan, wstg/ (matrix + numbered reports)
+  qa/            strategy, traceability, test cases, permission matrix, journeys, release-readiness
+  reviews/       review-validation, dead-code investigation, ux-audit
+  registers/     findings, tasks, risks, dependencies, tech-debt, decisions-log
+```
+
+**Single homes for artifacts that were previously duplicated:**
+
+| Artifact | Canonical home | Replaces |
+|---|---|---|
+| Security test plan | `docs/security/security-test-plan.md` | D07's `docs/qa/` copy, which now links here; D09 matrix → `docs/security/wstg/` |
+| Implementation plan | `docs/engineering/implementation-plan.md` | D06, D02 and D11 variants |
+| Remediation plan | `docs/security/remediation-plan.md` | D08 and D09 variants |
+| Decisions | `docs/architecture/decisions/` | Individual ADRs |
+| Decisions index | `docs/registers/decisions-log.md` | Index only |
+
+**Path changes:**
+- D09's root-level `security/wstg-audit/` moves under `docs/security/wstg/`.
+- UPPER-KEBAB and UPPER_SNAKE file names are retired in favour of lower-kebab.
+
+**Affects:** K051, K017, all playbooks K070–K080.
+
+---
+
+## CF-09 — Single-source-of-truth ownership
+
+**D-09. K017 holds an SSOT registry.** Each type of information has exactly one owner artifact. Every other artifact links to the owner instead of restating its content.
+
+| Information type | Owner |
+|---|---|
+| Reusable engineering standards, rules, vocabularies, schemas | KB (`kb/`) |
+| Project architecture, diagrams, ADRs | `docs/architecture/` (D-08) |
+| Work status, tasks | Task register / backlog (`docs/registers/`) |
+| Findings | Findings register (`docs/registers/`) |
+| Requirements and traceability | `docs/qa/` traceability + requirement records |
+| Approvals | Harness approval-gate objects (D-11) |
+
+The SSOT claims in D05 §1, D06 §2, D10 §11 and D11 §14 each become ownership of **one** row in this table, not of everything.
+
+**Affects:** K017, K051.
+
+---
+
+## CF-10 — What read-only phases permit
+
+**D-10. Read-only phases follow a three-tier model.**
+
+| Tier | Actions | Condition |
+|---|---|---|
+| **Allowed** | Read files; run non-mutating commands; run existing test suites and analysers that are already installed locally. Output goes only to a scratch area. | Always, in read-only phases |
+| **Needs environment authorization** | Dynamic tests (e.g. DAST, curl probes) against local or staging environments. Follows D09 §5: test accounts, synthetic data, no flooding, reproducible evidence. | The user has explicitly authorized that specific environment |
+| **Forbidden** | Installing packages or tools; modifying tracked files or configuration; any write to shared or production systems | Never in read-only phases |
+
+**Consequences:**
+- D03 §7, D06 §15 and D10 §18 ("do not install tools") are fully preserved.
+- D12's "executed tests" evidence is permitted.
+- D09 §5 dynamic testing is permitted only in the authorized tier.
+
+**Affects:** K011, K073, K070; new check **CHK-READONLY-NO-WRITES** (E-DET): no tracked-file diff and no package-manifest change after a read-only phase.
+
+---
+
+## CF-11 — Approval gate
+
+**D-11. The harness owns the approval gate.**
+
+- **No playbook self-authorizes.** That includes D01, D08 Phase 6 and D13 Phase 7.
+- **There is one approval object** with these fields:
+
+```yaml
+approval:
+  id: APR-NNN
+  approver: <human identity>
+  scope: [TASK-IDs]          # explicit list; no wildcards
+  granted_at: <timestamp>
+  expires_at: <timestamp>
+  conditions: <optional>
+```
+
+- Implementation is a separate harness stage. It consumes only tasks inside an active, unexpired approval.
+- **Deleting or removing functionality always requires task-level approval that names the specific items** (files, functions, endpoints, DB objects). Approval of a broader scope does not cover deletion. This replaces the D01 §8 wording "After reviewing the findings, proceed".
+- D04 and D09 stay as analysis-only playbooks and never request implementation.
+
+**Affects:** K011, K091, K074, K080; checks CHK-APPROVAL-REF (now also checks expiry) and new **CHK-DELETION-NAMED-APPROVAL** (E-DET): removed symbols or files must be listed in an approved task.
+
+---
+
+## CF-12 — Supported modes
+
+**D-12. The harness supports three modes:**
+
+| Mode | Meaning |
+|---|---|
+| `brownfield-audit` | Assess an existing system; no implementation |
+| `brownfield-feature` | Add or change features in an existing system |
+| `greenfield` | Build a new system from requirements |
+
+Every playbook declares its supported modes in front-matter (`modes:`). D06 §1's "existing project only" becomes a mode restriction on K080. It is no longer a global rule.
+
+**Consequence: greenfield depends on documents that are currently gaps.** These gap documents move up in priority:
+
+| ID | Topic |
+|---|---|
+| K020 | Requirements |
+| K021 | Acceptance criteria and edge cases |
+| K023 | ADRs |
+| K039 | Threat modeling |
+| K040 | API contracts |
+| GAP-STORY | User stories (to be housed in K020) |
+
+Greenfield mode is **not runnable** until these documents are approved.
+
+**Affects:** K001 / K097 (front-matter `modes`), all playbooks, roadmap W2b and W4 ordering.
+
+---
+
+## CF-13 — When code may be called dead
+
+**D-13. Precedence rule confirmed.**
+- Dead-code tooling output produces **candidates only**. It never blocks a pipeline (CHK-DEAD-CANDIDATES).
+- A disposition (DEAD, OBSOLETE, MISSING_UI, and so on) requires the D01 §3 forward/reverse tracing method and the D04 §3 indirect-reference checks.
+- The dead-code bullets in D03 §4, D06 §5 and D10 §3 defer to K074.
+
+**Affects:** K031, K074.
+
+---
+
+## CF-14 — Technology profiles
+
+**D-14. The first profile to build is GitHub Actions** (CI platform: workflow hardening, required checks, secret scoping, no automatic production deploy).
+
+**Deferred, but source content preserved:**
+
+| Item | Status |
+|---|---|
+| Supabase / PostgreSQL profile (K060) | Content from D06 §6 and D09 §2 is kept verbatim in the consolidation backlog, but K060 is **not built in W2**. |
+| CHK-RLS-ENABLED, CHK-SECDEF-INVENTORY, CHK-SERVICE-KEY-CLIENT | Deferred with K060 |
+| Node/TS, PHP/Composer, Doppler and Grafana profiles | Not scheduled |
+
+Universal standards name only capabilities. Tool and vendor names live in profiles and K111.
+
+**Affects:**
+- New profile K062 `github-actions.md`.
+- K060 moves from W2 to "deferred".
+- K048, K111.
+- Checks gated on the GitHub Actions profile: CHK-NO-PROD-AUTODEPLOY, CHK-CI-LOCAL-PARITY, and a new **CHK-GHA-PINNED-ACTIONS** (actions pinned to a commit SHA).
+
+---
+
+## CF-15 — Code-quality tooling default
+
+**D-15. A SonarQube server (self-hosted) or SonarQube Cloud, with quality gates, is part of the default setup** (D06 §5). SonarQube for IDE (D03 §7) stays optional for developers.
+
+**Tension recorded, not overridden.** This choice departs from two source rules:
+- D05 §2.6, minimal infrastructure;
+- C017, prefer free tools and disclose cost.
+
+To stay consistent with C017, K111 must state the edition, licence and cost of the chosen SonarQube option (verified online, OUT-16) before adoption. Linters, type checks and SAST in CI remain required alongside it.
+
+**Affects:** K031, K048, K111; new check **CHK-SONAR-GATE** (E-DET: the quality gate passes on new code).
+
+---
+
+## CF-16 — Regression-test obligation
+
+**D-16. Every bug fix MUST include a regression test** that fails before the fix and passes after it.
+
+- Exceptions only via a recorded waiver (K015) with justification and expiry.
+- This upgrades D10 §9 from SHOULD ("when practical") to MUST. The upgrade is an explicit decision, as consolidation rule 4 requires.
+
+**Affects:** K045, K014 (Definition of Done), K091; new check **CHK-FIX-HAS-REGRESSION-TEST** (E-STRUCT: tasks of type bugfix reference a new or changed test, or a waiver ID).
+
+---
+
+## CF-17 — External standard versions
+
+**D-17. Pin the latest editions, after online validation.**
+
+| Standard | Target version | Validation still required |
+|---|---|---|
+| OWASP Top 10 | 2025 | Category names and order (OUT-01) |
+| OWASP ASVS | 5.0 | Chapter and requirement IDs (OUT-04) |
+| OWASP API Security Top 10 | 2023 | Confirm still latest (OUT-05) |
+| OWASP WSTG | Current stable release | Confirm whether v4.2 is still the latest stable (OUT-02) |
+| CVSS | 4.0 | — |
+| WCAG | 2.2 AA | — |
+| CWE Top 25 | Latest published year | Year (OUT-06) |
+
+Every entry in K110 carries a `verified_on` date. **No playbook may cite an unversioned standard** (CHK-KB-VERSIONS-PINNED).
+
+**Affects:** K110, K032–K038, K044, K072, K073.
+
+---
+
+## CF-18 — Default sequencing
+
+**D-18. Sequencing is dependency-driven.**
+- Roadmaps are ordered by critical path (D02 §4).
+- Ties are broken in this order: **security P0 → test baseline → CI gates → everything else.** This follows D05 principle 9, "Test before refactoring".
+- D10 §15's 12-phase list becomes an INFO example, not a mandated order.
+
+**Affects:** K022, K080.
+
+---
+
+## CF-19 — Who may produce production evidence
+
+**D-19. VERIFIED_PRODUCTION evidence may come from exactly two sources:**
+1. **Read-only telemetry or health checks** that the harness is explicitly authorized to query: monitoring APIs, health endpoints, logs.
+2. **Attestation by an authorized human**, recorded with identity and timestamp.
+
+Agents never write to, deploy to, or reconfigure production to obtain evidence.
+
+**Affects:** K011, K012, K026; new check **CHK-PROD-EVIDENCE-SOURCE** (E-DET: a VERIFIED_PRODUCTION entry must reference a telemetry query ID or a human attestation ID).
+
+---
+
+## Net changes from decisions
+
+| Change | Count / items |
+|---|---|
+| New checks | 9: CHK-REVIEWER-NOT-AUTHOR, CHK-READONLY-NO-WRITES, CHK-DELETION-NAMED-APPROVAL, CHK-GHA-PINNED-ACTIONS, CHK-SONAR-GATE, CHK-FIX-HAS-REGRESSION-TEST, CHK-PROD-EVIDENCE-SOURCE, plus CHK-APPROVAL-REF extended for expiry |
+| Check catalog total | 43 + 7 new − 3 deferred (Supabase) = 47; after revised D-15 removed CHK-SONAR-GATE, **46 active candidates** |
+| New canonical artifact | K062 `04-profiles/github-actions.md` → **72 artifacts** |
+| Deferred artifact | K060 Supabase / PostgreSQL profile |
+| Priority changes | K024 code review becomes an implementation prerequisite (D-03c); greenfield gap docs rise in priority (D-12) |
+
+---
+
+## P5 — KB location
+
+**D-P5. The canonical KB lives in `kb/` at the root of `GLOBAL_ENGINEERING_HARNESS`,** next to the source files and `discovery/`. It uses the tree from `knowledge-architecture.md` §2.
+
+The original 13 source files stay where they are until W8, when they move unchanged to `archive/sources/`.
+
+---
+
+## Validation results applied to decisions (2026-11-12)
+
+Full detail: `outdated-content.md` §6.
+
+**D-17 pinned versions.** Every entry below has `verified_on: 2026-11-12`.
+
+| Standard | Pinned version |
+|---|---|
+| OWASP Top 10 | 2025 |
+| OWASP ASVS | 5.0.0 |
+| OWASP API Security Top 10 | 2023 |
+| OWASP WSTG | v4.2 (v5.0 still in development) |
+| CVSS | 4.0 |
+| WCAG | 2.2 AA |
+| CWE Top 25 | 2025 |
+
+Additional reference changes:
+- **OWASP Secure Coding Practices is archived.** Replace it with the **OWASP Developer Guide**.
+- **Rename "OWASP ZAP" to "ZAP"** everywhere.
+- **AI security sources for K054:** OWASP Top 10 for Agentic Applications 2026, OWASP Top 10 for LLM Applications (2026 edition announced; official pages conflict), and the Agent Control Standard.
+
+**Impact on D-15 (SonarQube default). This needs your attention.** PR-level quality gates are confirmed only in paid editions:
+- SonarQube Server Developer edition or higher;
+- SonarQube Cloud Team, from $34/month.
+
+The free Community Build does not list branch or PR analysis. So CHK-SONAR-GATE ("quality gate passes on new code" in PRs) carries a **recurring cost**, unless the SonarQube Cloud Free tier turns out to include PR analysis (not confirmed). Under C017, this cost must be accepted explicitly.
+
+**Still open:** OUT-10 (choice of Secure SDLC framework).
+
+---
+
+## D-15 (revised 2026-11-12) — Code-quality tooling: free tools only
+
+**This supersedes the original D-15.** The SonarQube server default is withdrawn, because PR-level quality gates need a paid edition (OUT-16) and C017 says to prefer free tools.
+
+**Default toolchain** (free / open source):
+
+| Capability | Default tool | Notes |
+|---|---|---|
+| Lint, format, type-check | Language linters, formatters and type checkers from the stack profile | Run in CI and locally (C232) |
+| SAST | Semgrep CE | Record the Semgrep Rules License restriction (internal, non-competing, non-SaaS) in K111. Use is fine for internal CI. |
+| Secrets | Gitleaks | gitleaks-action needs a free licence key for organisation accounts |
+| Dependencies | Dependabot plus the stack's native audit (npm audit, Composer Audit, …) | — |
+| DAST | ZAP | Authorized environments only (D-10) |
+| CodeQL | **Public repositories only** | Private repositories need paid GitHub Code Security, so it is not a default there |
+
+**How the quality gate works without SonarQube.** The gate is enforced through baseline-diff checks: no *new* violations versus the main branch. It uses these existing checks:
+- CHK-LINT-FORMAT-TYPES
+- CHK-SAST-NEW
+- CHK-SUPPRESSION-WAIVER
+- CHK-DEPS-VULN
+- CHK-SECRETS-TREE
+
+**Optional, not part of any gate:**
+- SonarQube Community Build (main branch only)
+- SonarQube for IDE
+
+Duplication and complexity metrics are a gap in this toolchain. Covering them with free tools is left to the stack profiles.
+
+**Check catalog:** CHK-SONAR-GATE is **removed**. There are now **46 active candidate checks.**
+
+**Affects:** K031, K048, K111, K062.
+
+---
+
+## Review decisions R1–R12 (accepted 2026-11-12)
+
+Source: `discovery/w1-w3-independent-review.md` §2. The user accepted all recommendations.
+
+| ID | From | Decision |
+|---|---|---|
+| D-20 | R1 | Framework bootstrap (K080) ends at Stage C: K091 tasks plus an approval request. Stages D–H become guidance for the harness implementation stage, which runs them under an approval. |
+| D-21 | R2 | Output-artifact exemption. During read-only phases, a playbook may create or update **only the output files it declares** (under `docs/`, including `docs/registers/`). Every other read-only restriction still applies. |
+| D-22 | R3 | Tasks of type AUDIT are read-only and need no `approval_id`. |
+| D-23 | R4 | verdict PASS requires evidence_level ≥ IMPLEMENTED_IN_CODE **and** at least one verification evidence kind: test_run, command_output, runtime, telemetry or human_attestation. Code-only evidence never supports PASS. |
+| D-24 | R5 | Waivers apply to MUST rules only. Deviating from a SHOULD rule needs a recorded justification, not a waiver. The waiver fields not found in the sources (scope, justification, risk accepted, review date) are origin `new`. |
+| D-25 | R6 | A rule is a **requirement** only where a source states it as a property or principle. Items that appear only in "Consider / Evaluate / Inspect" lists are **assessments** ("Assess …" / "Verify …"). Promoting a specific item to a requirement needs a later decision. Candidates are recorded in K032. |
+| D-26 | R7 | Coverage is never proof of correctness (D06 §7). No rule forbids coverage as a pass criterion. Coverage expectations remain an open gap (D10 §9). |
+| D-27 | R8 | Logs **never** contain passwords, tokens, secrets or personal data. This is MUST by decision, upgraded from D10's "Avoid". Its only home is SEC-LOG-001; other rules cite it. |
+| D-28 | R9 | The K062 toolchain is SHOULD. Existing equivalent tooling satisfies it. CodeQL is optional and available only on public repositories. |
+| D-29 | R10 | The OWASP Developer Guide is pinned by access date (2026-11-12). This is an explicit exception to D-17, because the guide has no version numbers. |
+| D-30 | R11 | A plain, unqualified imperative in a source is MUST. Wording such as "should", "prefer", "where practical", "consider" or "when practical" marks a SHOULD. GOV-PRIN-015 and GOV-SSOT-004 become MUST. |
+| D-31 | R12 | Denial-of-service and load-flooding tests are allowed only with explicit authorization specific to that environment and test (D09 §1.8). This is a conditional ban, not an absolute one. |

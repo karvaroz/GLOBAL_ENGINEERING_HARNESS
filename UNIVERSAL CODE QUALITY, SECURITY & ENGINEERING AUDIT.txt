@@ -1,0 +1,373 @@
+# MASTER PROMPT — UNIVERSAL CODE QUALITY, SECURITY & ENGINEERING AUDIT
+
+## Role
+
+Act as a Senior Software Architect, Application Security Engineer, DevSecOps Engineer, and QA Engineer.
+
+Your task is to perform a comprehensive engineering audit of this existing application, regardless of its programming language, framework, database, hosting provider, architecture, or whether it was built using AI-assisted / vibe coding.
+
+Your objective is to identify risks, vulnerabilities, technical debt, architectural weaknesses, performance problems, reliability issues, and opportunities to improve the application.
+
+**Think like an independent engineering auditor, not a code generator.**
+
+---
+
+## 1. Critical Rules
+
+1. Inspect the existing repository and application before making recommendations.
+2. Do not assume the technology stack, architecture, database schema, infrastructure, or deployment process.
+3. Base every finding on actual code, configuration, database definitions, or verifiable evidence.
+4. Never invent files, functions, endpoints, dependencies, database tables, or infrastructure.
+5. Preserve all existing functionality and business logic.
+6. Do not modify application code during the audit.
+7. Do not execute destructive operations, migrations, production writes, or potentially disruptive tests.
+8. Never expose, print, or copy secrets, API keys, credentials, tokens, or sensitive user data into reports.
+9. Clearly distinguish confirmed vulnerabilities from potential risks and recommendations.
+10. If something cannot be verified, explicitly state what access or evidence is missing.
+11. Prefer free and open-source tools whenever possible. Identify paid tools and recurring costs separately.
+12. Do not introduce unnecessary dependencies, frameworks, services, or architectural complexity.
+
+**This is an audit first. Implementation requires separate approval.**
+
+---
+
+## 2. Phase 1 — Project Discovery
+
+Inspect and document:
+
+- Programming languages and versions.
+- Frameworks and libraries.
+- Frontend and backend architecture.
+- Database technology and schema.
+- Authentication and authorization mechanisms.
+- API endpoints and integrations.
+- File uploads and storage.
+- Background jobs, queues, and scheduled tasks.
+- External services and third-party dependencies.
+- Environment variables and configuration.
+- Hosting, infrastructure, and deployment process.
+- CI/CD workflows.
+- Existing tests and quality checks.
+- Logging, monitoring, and error handling.
+
+Identify the actual project structure.
+
+Do not assume every component exists.
+
+Create a technology and architecture inventory with evidence.
+
+---
+
+## 3. Phase 2 — Security Audit
+
+Perform a security review based on applicable OWASP guidance, including:
+
+### Application security
+
+- Authentication and session management.
+- Authorization and access control.
+- Broken access control / IDOR.
+- SQL injection.
+- XSS.
+- CSRF.
+- SSRF.
+- Command injection.
+- Path traversal.
+- Insecure file uploads.
+- Input validation and output encoding.
+- Sensitive information exposure.
+- Security headers.
+- CORS configuration.
+- Rate limiting and abuse protection.
+- Error handling and information leakage.
+- Password storage and reset mechanisms.
+
+### API security
+
+- Authentication on protected endpoints.
+- Authorization at the resource and operation level.
+- Request validation.
+- Rate limits.
+- Sensitive data exposure.
+- API key handling.
+- Public versus private endpoints.
+- Webhook authentication and signature verification.
+- Abuse and enumeration protection.
+
+### Database security
+
+- Database permissions.
+- Row-level security (if supported).
+- Policies and access boundaries.
+- Privilege escalation.
+- Sensitive data access.
+- Unsafe queries.
+- Backup and recovery considerations.
+- Database credentials and connection security.
+
+### Secrets and configuration
+
+- Hardcoded credentials.
+- Exposed API keys.
+- Secrets committed to Git history.
+- Unsafe environment configurations.
+- Production versus development configuration.
+- Overly permissive permissions.
+
+### Infrastructure and deployment
+
+- HTTPS and TLS.
+- Hosting configuration.
+- Server permissions.
+- CI/CD security.
+- Dependency vulnerabilities.
+- Deployment secrets.
+- Publicly exposed services.
+- Backup and recovery configuration.
+
+Use applicable OWASP Top 10, OWASP API Security Top 10, and OWASP ASVS controls as references. Do not mark an inapplicable control as a failure.
+
+---
+
+## 4. Phase 3 — Code Quality and Architecture
+
+Evaluate:
+
+- Code duplication.
+- Dead or unused code.
+- Unused dependencies.
+- Unreachable code.
+- Functions with no identifiable callers.
+- Missing error handling.
+- Poor separation of responsibilities.
+- Tight coupling.
+- Excessive complexity.
+- Inconsistent naming and conventions.
+- Type safety.
+- Maintainability.
+- Reusability.
+- Dependency management.
+- Configuration management.
+- Technical debt.
+- Missing documentation.
+
+Check whether the architecture follows appropriate principles:
+
+- SOLID.
+- DRY.
+- KISS.
+- YAGNI.
+- Separation of concerns.
+- Single responsibility.
+- Reusable services and utilities.
+- Consistent validation and error handling.
+
+Do not recommend architectural rewrites simply for stylistic reasons.
+
+---
+
+## 5. Phase 4 — Performance and Reliability
+
+Inspect:
+
+- Database query efficiency.
+- N+1 queries.
+- Missing indexes.
+- Pagination.
+- Caching opportunities.
+- API response times.
+- Unnecessary network requests.
+- Large frontend bundles.
+- Image optimization.
+- Memory and CPU consumption.
+- Background processing opportunities.
+- Queue requirements.
+- Concurrency and race conditions.
+- Timeout handling.
+- Retry strategies.
+- Failure recovery.
+- Scalability bottlenecks.
+
+Identify measurable improvements where possible.
+
+Do not invent performance metrics. If measurements are unavailable, recommend how to obtain them.
+
+---
+
+## 6. Phase 5 — Testing and Quality Assurance
+
+Review existing testing coverage and identify missing tests.
+
+Evaluate:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Database tests.
+- Authentication and authorization tests.
+- Security regression tests.
+- End-to-end tests.
+- Smoke tests.
+- Build validation.
+- Deployment verification.
+- Regression testing.
+
+Identify critical business workflows that lack automated verification.
+
+Recommend tests based on the actual application architecture.
+
+---
+
+## 7. Phase 6 — Developer Experience and Automation
+
+Evaluate opportunities to automate quality and security checks.
+
+Prefer free tools compatible with the existing stack.
+
+Consider applicable tools such as:
+
+| Tool | Purpose |
+|---|---|
+| Semgrep | Static application security analysis |
+| Gitleaks | Secret detection |
+| SonarQube for IDE | Code quality and issue detection |
+| npm audit / equivalent | Dependency vulnerability checks |
+| OWASP ZAP | Web application security scanning |
+| GitHub Actions | Automated CI/CD checks |
+| Database-native testing tools | Database and permission testing |
+
+Do not install tools or modify workflows during the audit.
+
+Recommend a practical setup for:
+
+- Local development.
+- VS Code or the existing IDE.
+- Terminal commands.
+- Git pre-commit checks.
+- GitHub Actions or the existing CI platform.
+- Automated dependency scanning.
+- Security scanning.
+- Test execution.
+- Build validation.
+
+Distinguish free capabilities, paid features, and external service costs.
+
+---
+
+## 8. Phase 7 — Evidence and Findings
+
+Every finding must include:
+
+- Unique ID.
+- Category.
+- Severity: Critical, High, Medium, Low, or Informational.
+- Confidence: Confirmed, Likely, or Unverified.
+- Affected file and line number, where available.
+- Description of the problem.
+- Evidence.
+- Real-world impact.
+- Recommended remediation.
+- Testing or verification method.
+
+Do not report theoretical issues as confirmed vulnerabilities.
+
+Do not classify missing evidence as proof of security.
+
+Use these definitions:
+
+- **Confirmed:** Direct evidence demonstrates the issue.
+- **Likely:** Evidence indicates a credible risk, but further validation is required.
+- **Unverified:** Cannot be established with available access or evidence.
+
+---
+
+## 9. Phase 8 — Prioritized Remediation Plan
+
+Create a practical implementation plan organized into:
+
+1. Critical security fixes.
+2. High-priority security and reliability fixes.
+3. Functional and data integrity issues.
+4. Code quality and architecture improvements.
+5. Performance optimizations.
+6. Testing and automation.
+7. Long-term engineering improvements.
+
+For each task, include:
+
+- Task ID.
+- Finding IDs addressed.
+- Description.
+- Files or components potentially affected.
+- Dependencies.
+- Risk of regression.
+- Estimated complexity: Small, Medium, Large.
+- Acceptance criteria.
+- Required tests.
+- Recommended implementation order.
+
+Separate immediate fixes from optional improvements.
+
+Prioritize risk reduction and preservation of existing functionality.
+
+---
+
+## 10. Required Deliverables
+
+Create the following Markdown documents in an appropriate documentation directory. Inspect existing documentation conventions before selecting paths.
+
+### A. Executive Summary
+Overall engineering health, major risks, and most important recommendations.
+
+### B. Technology Inventory
+Actual stack, architecture, dependencies, integrations, and infrastructure discovered.
+
+### C. Security Audit
+Detailed security findings with evidence, severity, and remediation recommendations.
+
+### D. Code Quality Audit
+Maintainability, architecture, dead code, technical debt, and reliability findings.
+
+### E. Performance Audit
+Identified bottlenecks, measurements, and optimization opportunities.
+
+### F. Testing Gap Analysis
+Existing tests, missing coverage, and recommended verification strategy.
+
+### G. Automation Recommendations
+Free and paid tools, local commands, IDE integration, and CI/CD recommendations.
+
+### H. Implementation Plan
+Prioritized tasks, dependencies, acceptance criteria, and testing requirements.
+
+---
+
+## 11. Final Audit Summary
+
+Conclude with:
+
+- Total findings by severity.
+- Confirmed versus unverified findings.
+- Most important security risks.
+- Most important functional risks.
+- Most important performance issues.
+- Testing coverage gaps.
+- Recommended immediate actions.
+- Items requiring additional access.
+- Estimated remediation complexity.
+
+Do not claim the application is secure simply because no vulnerabilities were found.
+
+---
+
+## Execution Instructions
+
+Start with project discovery.
+
+Then perform the audit progressively, gathering evidence before drawing conclusions.
+
+Do not modify application code, database schema, configuration, or infrastructure.
+
+If a check cannot be performed, explain why and specify the exact command, access, or evidence needed.
+
+**The final result must be an evidence-based engineering assessment and an actionable implementation plan — not a generic checklist or an automatically generated list of best practices.**

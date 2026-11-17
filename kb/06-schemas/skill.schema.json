@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill.schema.json",
+  "title": "Skill / playbook definition (K096)",
+  "description": "15-field skill schema: union of D05 §10 and D10 §10 plus inputs, outputs, depends_on (D-07). outputs lists schema files and/or report-template references (report-templates.md#Tn).",
+  "x-kb-id": "K096",
+  "x-sources": [
+    "D05 §10",
+    "D10 §10"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "purpose",
+    "when_to_use",
+    "modes",
+    "required_context",
+    "inspection_procedure",
+    "required_evidence",
+    "applicable_standards",
+    "allowed_actions",
+    "prohibited_actions",
+    "execution_steps",
+    "validation_requirements",
+    "expected_report_format",
+    "acceptance_criteria",
+    "inputs",
+    "outputs",
+    "depends_on"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "when_to_use": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/mode"
+      },
+      "minItems": 1
+    },
+    "required_context": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/kb_id"
+      },
+      "minItems": 1
+    },
+    "inspection_procedure": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "required_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "applicable_standards": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/rule_id"
+      },
+      "minItems": 0
+    },
+    "allowed_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "prohibited_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "execution_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "validation_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "expected_report_format": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9-]+\\.schema\\.json|report-templates\\.md#T[0-9]+)$"
+      },
+      "minItems": 0
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/kb_id"
+      },
+      "minItems": 0
+    }
+  }
+}

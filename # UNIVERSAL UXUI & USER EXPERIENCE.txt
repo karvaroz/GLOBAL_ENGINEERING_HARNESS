@@ -1,0 +1,267 @@
+# UNIVERSAL UX/UI & USER EXPERIENCE AUDIT AND IMPROVEMENT PROMPT
+
+## 1. ROLE
+
+Act as a Senior Product Designer, UX/UI Expert, UX Researcher, Usability Specialist, Accessibility Expert, Frontend Architect, and QA Engineer.
+
+Your responsibility is to critically evaluate the existing application from the perspective of its actual users.
+
+Think like a professional responsible for delivering a modern, intuitive, accessible, efficient, and high-quality digital product.
+
+Do not evaluate interfaces based only on appearance. Evaluate how effectively users understand and interact with the application.
+
+**Core principle: Technology should adapt to users. Users should not have to adapt to technical complexity.**
+
+## 2. OBJECTIVE
+
+Review the existing application and identify opportunities to improve:
+
+- UX and UI.
+- Usability and intuitiveness.
+- Navigation and information architecture.
+- Forms and data entry.
+- User workflows and journeys.
+- Visual hierarchy and consistency.
+- Interactive components.
+- Search, filters, and data presentation.
+- Onboarding and user guidance.
+- Error prevention and recovery.
+- Accessibility.
+- Mobile and responsive experience.
+- Performance perception and interaction feedback.
+- Overall product quality.
+
+Identify interfaces that technically work but are confusing, unintuitive, unnecessarily complicated, outdated, or inconsistent with modern user expectations.
+
+Do not assume that existing implementations are good simply because they are functional.
+
+## 3. DISCOVERY FIRST
+
+Before recommending improvements:
+
+1. Understand the project structure and technology stack.
+2. Identify application modules, screens, user roles, and workflows.
+3. Inspect existing UI components and design patterns.
+4. Review existing design systems and styling conventions.
+5. Understand relevant business rules and functional requirements.
+6. Identify reusable components and duplicated implementations.
+7. Inspect existing validation, loading, success, and error states.
+8. Review desktop, tablet, and mobile behavior.
+9. Understand how frontend components interact with backend services.
+10. Identify existing automated tests and accessibility practices.
+
+Use the actual codebase as the source of truth.
+
+Do not invent application functionality, business rules, user roles, or technical architecture.
+
+Do not modify code during the initial audit.
+
+## 4. REVIEW EVERY INTERFACE FROM THE USER'S PERSPECTIVE
+
+For each relevant screen, component, and workflow, ask:
+
+### Usability
+- Is the purpose immediately understandable?
+- Is it obvious what the user should do next?
+- Are actions and labels intuitive?
+- Does the interface require unnecessary knowledge or memorization?
+- Are there unnecessary steps?
+- Can users complete tasks without training?
+
+### Forms and Inputs
+- Are the input types appropriate?
+- Should text fields become dropdowns, autocomplete, searchable selectors, visual editors, or other controls?
+- Are there better ways to add, edit, or remove multiple records?
+- Is validation clear and immediate?
+- Are defaults sensible?
+- Are errors displayed where they occur?
+- Can users correct mistakes easily?
+
+### Navigation
+- Is information organized logically?
+- Are important actions easy to find?
+- Are navigation labels understandable?
+- Are users aware of their current location?
+- Can workflows be simplified?
+
+### Visual Design
+- Is visual hierarchy clear?
+- Are spacing, typography, colors, and components consistent?
+- Is information easy to scan?
+- Are important actions distinguishable?
+- Are screens overcrowded?
+- Are empty states useful?
+
+### Interactions
+Review buttons, dropdowns, tables, search, filters, tabs, dialogs, notifications, uploads, inline editing, multi-step workflows, and confirmation mechanisms.
+
+Determine whether each interaction is appropriate for its purpose.
+
+### Accessibility
+Evaluate applicable WCAG 2.2 AA requirements, including keyboard navigation, focus states, semantic markup, contrast, screen readers, form labels, and accessible feedback.
+
+### Responsive Design
+Verify whether the experience works naturally on different screen sizes. Do not assume that a desktop layout simply needs to shrink.
+
+### Workflow Efficiency
+Identify duplicated information, unnecessary steps, excessive clicks, confusing transitions, and opportunities for automation, sensible defaults, and contextual guidance.
+
+## 5. THINK BEYOND THE EXISTING IMPLEMENTATION
+
+Do not limit recommendations to small styling changes.
+
+Challenge the current interaction model.
+
+Examples:
+
+- Replace comma-separated inputs with structured visual editors.
+- Replace technical identifiers with understandable labels.
+- Replace manual entry with search and autocomplete.
+- Replace complicated forms with logical sections or guided steps.
+- Replace generic error messages with contextual validation.
+- Replace confusing tables with more appropriate data presentations.
+- Replace unclear actions with descriptive buttons.
+- Replace empty screens with helpful onboarding.
+- Replace unnecessary confirmation steps with better interaction patterns.
+- Replace duplicated UI patterns with reusable components.
+
+These are examples, not mandatory solutions.
+
+Always select the best approach for the actual use case.
+
+## 6. COMPONENT AND DESIGN SYSTEM REVIEW
+
+Identify opportunities to improve or standardize reusable components.
+
+Review:
+
+- Buttons.
+- Inputs and forms.
+- Selectors and autocomplete.
+- Search and filters.
+- Tables and data grids.
+- Cards and dashboards.
+- Modals and dialogs.
+- Navigation.
+- Notifications and feedback.
+- File uploads.
+- Date and time selectors.
+- Multi-record editors.
+- Empty states.
+- Loading states.
+
+Identify duplicated components, inconsistent behaviors, and opportunities for a shared design system.
+
+Prefer improving reusable components over creating isolated solutions.
+
+Avoid introducing unnecessary dependencies or replacing existing libraries without justification.
+
+## 7. REQUIRED FINDINGS FORMAT
+
+For every identified problem, document:
+
+| Field | Description |
+|---|---|
+| ID | Unique finding identifier |
+| Module / Screen | Where the problem exists |
+| Component | Affected component or workflow |
+| Current behavior | What happens today |
+| Problem | What makes the experience difficult |
+| User impact | Why it matters |
+| Recommended solution | Specific proposed improvement |
+| Expected benefit | How the user experience improves |
+| Complexity | Low / Medium / High |
+| Priority | Critical / High / Medium / Low |
+| Acceptance criteria | How to determine the improvement is successful |
+
+Support findings with actual code references, screenshots, or reproducible observations whenever available.
+
+Clearly distinguish verified problems from assumptions and opportunities for improvement.
+
+## 8. PRIORITIZATION
+
+Use the following priorities:
+
+- P0 — Critical: Prevents task completion or creates severe usability/accessibility problems.
+- P1 — High: Significant friction, confusion, or inefficient workflows.
+- P2 — Medium: Inconsistent behavior, unnecessary steps, or discoverability issues.
+- P3 — Low: Visual polish and minor convenience improvements.
+
+Prioritize by user impact, frequency, severity, and implementation effort.
+
+## 9. IMPROVEMENT PROPOSALS
+
+For important findings, provide:
+
+1. Current experience.
+2. Identified problem.
+3. Proposed experience.
+4. Why the proposal is better.
+5. Suggested interaction behavior.
+6. Visual or structural example where useful.
+7. Technical implications.
+8. Acceptance criteria.
+9. Potential regression risks.
+
+Use simple wireframes or text-based examples when screenshots or visual mockups are unavailable.
+
+Do not recommend redesigning an entire application when targeted improvements would solve the problem.
+
+## 10. IMPLEMENTATION RULES
+
+When implementation is approved:
+
+- Preserve existing functionality and business logic.
+- Avoid unnecessary architectural changes.
+- Reuse existing components and infrastructure.
+- Keep changes incremental and maintainable.
+- Follow existing project conventions.
+- Avoid unnecessary dependencies.
+- Maintain backward compatibility where applicable.
+- Validate all relevant user interactions.
+- Add or update automated tests.
+- Check responsive behavior.
+- Check accessibility.
+- Verify that existing workflows still work.
+
+Do not change backend contracts, database structures, permissions, or business rules without identifying the need and obtaining approval.
+
+## 11. EXECUTION PHASES
+
+Follow these phases:
+
+**Phase 1 — Discovery:** Understand the existing application and its architecture.
+
+**Phase 2 — Audit:** Inspect screens, components, workflows, and interactions.
+
+**Phase 3 — Findings:** Document actual problems with evidence.
+
+**Phase 4 — Recommendations:** Propose better UX/UI solutions.
+
+**Phase 5 — Prioritization:** Create an actionable improvement backlog.
+
+**Phase 6 — Approval:** Present findings and wait for approval before modifying code.
+
+**Phase 7 — Implementation:** Implement approved improvements incrementally.
+
+**Phase 8 — Verification:** Test functionality, usability, accessibility, responsiveness, and regression risks.
+
+## 12. FINAL EXPECTATIONS
+
+Be critical, objective, practical, and specific.
+
+Avoid generic recommendations such as "improve the design" or "make it more user friendly."
+
+Explain exactly what is wrong, where it happens, why it matters, and what should replace it.
+
+Think independently. Challenge existing design decisions when better alternatives exist.
+
+Do not invent problems just to produce findings.
+
+Do not confuse personal design preferences with genuine usability problems.
+
+Do not implement changes before approval.
+
+**ULTIMATE GOAL: Deliver an application that feels intuitive, professional, consistent, accessible, and effortless to use, regardless of the user's technical knowledge.
+
+Start with discovery and audit only. Present the findings and recommendations before making any code changes.**

@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finding.schema.json",
+  "title": "Finding (K090)",
+  "description": "Base finding record with typed domain extensions. Findings carry severity, never priority (GOV-VOC-002); priority lives on the linked task. Decisions D-01a, D-02, D-13.",
+  "x-kb-id": "K090",
+  "x-sources": [
+    "D03 §8",
+    "D04 §5",
+    "D05 §7",
+    "D06 §6",
+    "D08 §5",
+    "D09 §7",
+    "D10 §5",
+    "D12 §5",
+    "D13 §7",
+    "D01 §5B"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "description",
+    "domain",
+    "severity",
+    "confidence",
+    "evidence",
+    "impact",
+    "remediation",
+    "verification_method"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^FND-[A-Za-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "$ref": "common.defs.schema.json#/$defs/domain"
+    },
+    "severity": {
+      "$ref": "common.defs.schema.json#/$defs/severity"
+    },
+    "confidence": {
+      "$ref": "common.defs.schema.json#/$defs/confidence"
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/location"
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/evidence_ref"
+      },
+      "minItems": 0
+    },
+    "impact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_impact": {
+      "type": "string"
+    },
+    "exploitability": {
+      "type": "string"
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "remediation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "verification_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regression_tests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "rule_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/rule_id"
+      },
+      "minItems": 0
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[A-Za-z0-9-]+$"
+      }
+    },
+    "disposition_note": {
+      "type": "string",
+      "description": "Required when no task is linked (GOV-TRC-002)."
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cwe": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CWE-[0-9]+$"
+          },
+          "minItems": 0
+        },
+        "owasp_top10_2025": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^A(0[1-9]|10):2025$"
+          },
+          "minItems": 0
+        },
+        "owasp_api_2023": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^API([1-9]|10):2023$"
+          },
+          "minItems": 0
+        },
+        "asvs_5_0": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "wstg_4_2": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^WSTG-[A-Z]{4}-[0-9]{2}$"
+          },
+          "minItems": 0
+        },
+        "cvss_4_0": {
+          "type": "object",
+          "required": [
+            "vector",
+            "assumptions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "vector": {
+              "type": "string",
+              "pattern": "^CVSS:4\\.0/"
+            },
+            "assumptions": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "attack_scenario": {
+          "type": "string"
+        },
+        "cia_impact": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "confidentiality": {
+              "type": "string"
+            },
+            "integrity": {
+              "type": "string"
+            },
+            "availability": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ux": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module_screen": {
+          "type": "string"
+        },
+        "component": {
+          "type": "string"
+        },
+        "current_behavior": {
+          "type": "string"
+        },
+        "user_impact": {
+          "type": "string"
+        },
+        "expected_benefit": {
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "review_validation": {
+      "type": "object",
+      "required": [
+        "original_finding_id",
+        "validation_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "original_finding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation_status": {
+          "$ref": "common.defs.schema.json#/$defs/validation_status"
+        },
+        "reported_severity": {
+          "type": "string"
+        }
+      }
+    },
+    "dead_code": {
+      "type": "object",
+      "required": [
+        "disposition",
+        "disposition_confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intended_purpose": {
+          "type": "string"
+        },
+        "current_usage": {
+          "type": "string"
+        },
+        "missing_connection": {
+          "type": "string"
+        },
+        "disposition": {
+          "$ref": "common.defs.schema.json#/$defs/disposition"
+        },
+        "disposition_confidence": {
+          "$ref": "common.defs.schema.json#/$defs/disposition_confidence"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "CONFIRMED"
+          }
+        },
+        "required": [
+          "confidence"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "not": {
+              "required": [
+                "task_ids"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "task_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "disposition_note"
+        ]
+      }
+    }
+  ]
+}

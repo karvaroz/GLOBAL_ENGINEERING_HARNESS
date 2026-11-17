@@ -1,0 +1,3 @@
+# Source prompts are provenance records hashed in discovery/source-map.yaml.
+# Store them byte-for-byte (keep CRLF) so the hashes stay valid.
+*.txt -text

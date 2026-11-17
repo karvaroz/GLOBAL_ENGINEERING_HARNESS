@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "description": "Canonical closed vocabularies (K013). Single source of truth for every enum used by schemas and agent outputs. See classification-vocabularies.md for definitions.",
+  "last_reviewed": "2026-11-12",
+  "vocabularies": {
+    "severity": {
+      "values": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Informational"
+      ],
+      "applies_to": "finding",
+      "decision": "D-01a"
+    },
+    "priority": {
+      "values": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "applies_to": "task, requirement",
+      "decision": "D-01b, D-01c"
+    },
+    "verdict": {
+      "values": [
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "NOT_VERIFIED",
+        "UNVERIFIABLE",
+        "NOT_APPLICABLE"
+      ],
+      "applies_to": "control assessment",
+      "decision": "D-02a, D-02c"
+    },
+    "evidence_level": {
+      "values": [
+        "DOCUMENTED",
+        "CONFIGURED",
+        "IMPLEMENTED_IN_CODE",
+        "VERIFIED_LOCAL",
+        "VERIFIED_TEST",
+        "VERIFIED_STAGING",
+        "VERIFIED_PRODUCTION"
+      ],
+      "ordered": true,
+      "applies_to": "control, requirement, feature",
+      "decision": "D-02d"
+    },
+    "confidence": {
+      "values": [
+        "CONFIRMED",
+        "LIKELY",
+        "UNVERIFIED",
+        "INCONCLUSIVE"
+      ],
+      "applies_to": "finding",
+      "decision": "D-02a, D-02b"
+    },
+    "work_status": {
+      "values": [
+        "NOT_STARTED",
+        "READY",
+        "IN_PROGRESS",
+        "IN_REVIEW",
+        "IMPLEMENTED_UNVERIFIED",
+        "VERIFIED",
+        "DONE",
+        "BLOCKED",
+        "NOT_APPLICABLE"
+      ],
+      "applies_to": "task, requirement",
+      "decision": "D-03b"
+    },
+    "test_result": {
+      "values": [
+        "NOT_RUN",
+        "PASSED",
+        "FAILED",
+        "BLOCKED",
+        "INCONCLUSIVE"
+      ],
+      "applies_to": "test case run",
+      "decision": "D-03a"
+    },
+    "complexity": {
+      "values": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "applies_to": "task",
+      "decision": "D-05"
+    },
+    "effort": {
+      "values": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "applies_to": "task",
+      "decision": "D-05"
+    },
+    "applicability": {
+      "values": [
+        "MANDATORY",
+        "RECOMMENDED",
+        "OPTIONAL",
+        "NOT_APPLICABLE"
+      ],
+      "applies_to": "control",
+      "source": "D05 §13"
+    },
+    "test_type": {
+      "values": [
+        "POSITIVE",
+        "NEGATIVE",
+        "EDGE_CASE"
+      ],
+      "applies_to": "test case",
+      "source": "D07 §3"
+    },
+    "automation_status": {
+      "values": [
+        "MANUAL",
+        "AUTOMATED",
+        "CANDIDATE"
+      ],
+      "applies_to": "test case",
+      "source": "D07 §3"
+    },
+    "validation_status": {
+      "values": [
+        "CONFIRMED",
+        "PARTIALLY_CONFIRMED",
+        "FALSE_POSITIVE",
+        "ALREADY_FIXED",
+        "UNVERIFIABLE",
+        "OUT_OF_SCOPE"
+      ],
+      "applies_to": "external finding (review validation)",
+      "source": "D04 §3"
+    },
+    "disposition": {
+      "values": [
+        "CONNECTED",
+        "MISSING_UI",
+        "MISSING_CALLER",
+        "MISSING_WORKER",
+        "INCOMPLETE",
+        "MANUAL",
+        "DUPLICATE",
+        "OBSOLETE",
+        "DEAD",
+        "UNCLEAR"
+      ],
+      "applies_to": "dead-code finding",
+      "source": "D01 §4"
+    },
+    "disposition_confidence": {
+      "values": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "applies_to": "dead-code finding",
+      "source": "D01 §4"
+    },
+    "provenance": {
+      "values": [
+        "CONFIRMED",
+        "INFERRED",
+        "PROPOSED",
+        "UNKNOWN"
+      ],
+      "applies_to": "architecture fact",
+      "source": "D11 §1"
+    },
+    "control_claim_status": {
+      "values": [
+        "CONFIRMED",
+        "PARTIALLY_CONFIRMED",
+        "NOT_CONFIRMED",
+        "NOT_TESTED",
+        "NOT_APPLICABLE"
+      ],
+      "applies_to": "documented security control",
+      "source": "D09 §6"
+    },
+    "task_type": {
+      "values": [
+        "FEATURE",
+        "BUGFIX",
+        "SECURITY_FIX",
+        "REFACTOR",
+        "REMOVAL",
+        "DOCS",
+        "AUDIT",
+        "CHORE"
+      ],
+      "applies_to": "task",
+      "origin": "new (W1), pending approval",
+      "note": "Required by task.schema.json so D-16, D-11 and D-22 can be enforced; the values themselves still need human approval."
+    },
+    "mode": {
+      "values": [
+        "greenfield",
+        "brownfield-feature",
+        "brownfield-audit"
+      ],
+      "applies_to": "playbook, KB document",
+      "decision": "D-12"
+    },
+    "normativity": {
+      "values": [
+        "MUST",
+        "SHOULD",
+        "MAY",
+        "INFO"
+      ],
+      "applies_to": "content labelling",
+      "source": "taxonomy.md dim. 3 (RFC 2119)",
+      "note": "Rules use MUST, SHOULD or MAY only. INFO labels non-normative example content in documents and is never a rule level (K001 §4)."
+    },
+    "enforceability": {
+      "values": [
+        "E-DET",
+        "E-TOOL",
+        "E-STRUCT",
+        "E-JUDG"
+      ],
+      "applies_to": "rule",
+      "source": "taxonomy.md dim. 7"
+    },
+    "layer": {
+      "values": [
+        "meta",
+        "governance",
+        "lifecycle",
+        "standard",
+        "profile",
+        "playbook",
+        "schema",
+        "check",
+        "reference"
+      ],
+      "applies_to": "KB document",
+      "source": "knowledge-architecture.md §1.2"
+    },
+    "doc_status": {
+      "values": [
+        "draft",
+        "approved",
+        "gap",
+        "deprecated"
+      ],
+      "applies_to": "KB document",
+      "source": "knowledge-architecture.md §3.1"
+    },
+    "scope": {
+      "values": [
+        "universal",
+        "tech",
+        "template"
+      ],
+      "applies_to": "KB document",
+      "source": "taxonomy.md dim. 4"
+    },
+    "rule_status": {
+      "values": [
+        "draft",
+        "approved",
+        "deprecated"
+      ],
+      "applies_to": "rule"
+    },
+    "rule_origin": {
+      "values": [
+        "source",
+        "decision",
+        "new"
+      ],
+      "applies_to": "rule",
+      "note": "source = stated in corpus; decision = decision-log entry; new = not in corpus, needs approver"
+    },
+    "trace_link_type": {
+      "values": [
+        "SATISFIES",
+        "IMPLEMENTS",
+        "VERIFIES",
+        "EVIDENCES",
+        "ADDRESSES",
+        "DEPENDS_ON",
+        "BLOCKS",
+        "DERIVED_FROM",
+        "SUPERSEDES",
+        "PART_OF",
+        "RELEASED_IN"
+      ],
+      "applies_to": "trace link",
+      "source": "K016"
+    },
+    "domain": {
+      "values": [
+        "GOV",
+        "REQ",
+        "ARC",
+        "SEC",
+        "BE",
+        "FE",
+        "API",
+        "DB",
+        "UX",
+        "QA",
+        "CICD",
+        "INF",
+        "REL",
+        "PERF",
+        "OBS",
+        "DOC",
+        "AI",
+        "PRIV",
+        "PLAN",
+        "CQ"
+      ],
+      "applies_to": "finding, task, KB document",
+      "source": "taxonomy.md dim. 1",
+      "note": "Sub-domain codes (e.g. SEC-AUTHZ) are allowed as '<DOMAIN>-<SUB>'."
+    }
+  },
+  "synonyms": {
+    "verdict": {
+      "UNVERIFIED": "NOT_VERIFIED",
+      "NOT VERIFIED": "NOT_VERIFIED",
+      "NOT TESTED": "NOT_VERIFIED",
+      "N/A": "NOT_APPLICABLE",
+      "NOT APPLICABLE": "NOT_APPLICABLE",
+      "INCONCLUSIVE (D09 test result)": "NOT_VERIFIED on control rows; confidence=INCONCLUSIVE applies to findings only",
+      "UNVERIFIABLE (D04)": "UNVERIFIABLE",
+      "PARTIALLY CONFIRMED (D12)": "PARTIAL",
+      "FAILED (D12)": "FAIL",
+      "CONFIRMED (D12, about a control)": "PASS, with evidence_level set from the verification environment (D-23)",
+      "CONFIRMED (D09 §6 documented control)": "control_claim_status=CONFIRMED"
+    },
+    "confidence": {
+      "Confirmed": "CONFIRMED",
+      "Likely": "LIKELY",
+      "Unverified": "UNVERIFIED",
+      "Potential (D09)": "LIKELY",
+      "Inconclusive (D09)": "INCONCLUSIVE"
+    },
+    "evidence_level": {
+      "IMPLEMENTED IN CODE (D12)": "IMPLEMENTED_IN_CODE",
+      "CONFIGURED (D12)": "CONFIGURED",
+      "DOCUMENTED (D12)": "DOCUMENTED",
+      "Tested locally": "VERIFIED_LOCAL",
+      "Tested in staging": "VERIFIED_STAGING",
+      "Production verified": "VERIFIED_PRODUCTION"
+    },
+    "priority": {
+      "Critical (requirement, D07)": "P0",
+      "High (requirement, D07)": "P1",
+      "Medium (requirement, D07)": "P2",
+      "Low (requirement, D07)": "P3",
+      "Critical (D13 §7 priority)": "P0",
+      "High (D13 §7 priority)": "P1",
+      "Medium (D13 §7 priority)": "P2",
+      "Low (D13 §7 priority)": "P3"
+    },
+    "severity": {
+      "Critical/High/Medium/Low (D06 §11 'priority')": "same severity value"
+    },
+    "work_status": {
+      "Not Started": "NOT_STARTED",
+      "In Progress": "IN_PROGRESS",
+      "Implemented — Unverified": "IMPLEMENTED_UNVERIFIED",
+      "Implemented, unverified": "IMPLEMENTED_UNVERIFIED",
+      "Implemented (D10)": "IN_PROGRESS or IN_REVIEW (D10 'Implemented' does not imply review passed)",
+      "Tested locally": "evidence_level=VERIFIED_LOCAL; work_status follows review and acceptance criteria (VERIFIED only after IN_REVIEW passed and AC met)",
+      "Tested in staging": "evidence_level=VERIFIED_STAGING; work_status as for 'Tested locally'",
+      "Production verified": "evidence_level=VERIFIED_PRODUCTION (evidence per GOV-AUTH-009); work_status as for 'Tested locally'",
+      "In review": "IN_REVIEW",
+      "Done": "DONE (requires accepted_by)"
+    },
+    "test_result": {
+      "Not run": "NOT_RUN",
+      "Pass": "PASSED",
+      "Fail": "FAILED",
+      "not executed (D10)": "NOT_RUN",
+      "blocked by missing infrastructure (D10)": "BLOCKED",
+      "implemented (D10)": "not a result: the test exists; record its result separately",
+      "executed (D10)": "not a result: use PASSED / FAILED / INCONCLUSIVE"
+    },
+    "effort": {
+      "Small": "S",
+      "Medium": "M",
+      "Large": "L"
+    },
+    "complexity": {
+      "Low": "LOW",
+      "Medium": "MEDIUM",
+      "High": "HIGH"
+    }
+  }
+}

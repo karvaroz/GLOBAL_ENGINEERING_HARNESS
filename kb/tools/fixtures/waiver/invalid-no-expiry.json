@@ -1,0 +1,14 @@
+{
+  "id": "WVR-002",
+  "rule_ids": [
+    "QA-STRAT-007"
+  ],
+  "scope": [
+    "TASK-031"
+  ],
+  "justification": "x",
+  "risk_accepted": "y",
+  "approver": "z",
+  "granted_at": "2026-11-12",
+  "review_at": "2027-01-12"
+}

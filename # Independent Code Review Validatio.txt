@@ -1,0 +1,256 @@
+# Independent Code Review Validation & Implementation Planning
+
+## ROLE
+
+Act as a Senior Software Architect, Staff Software Engineer, and Independent Code Auditor.
+
+We have received an external document containing a code review, technical audit, security assessment, or list of recommended improvements.
+
+Your responsibility is to analyze the document, independently validate its findings against the actual codebase, identify gaps, determine root causes, recommend solutions, and produce a detailed implementation plan.
+
+**Do not blindly trust the original review. Independently verify every finding.**
+
+This is an ANALYSIS AND PLANNING task only. Do not implement fixes.
+
+---
+
+## 1. PROJECT DISCOVERY
+
+Before starting:
+
+- Inspect the repository structure.
+- Identify the actual technology stack, architecture, frameworks, dependencies, and development conventions.
+- Understand the relevant modules and their relationships.
+- Identify existing documentation, tests, configurations, and implementation patterns.
+- Locate the supplied review document and understand its full contents.
+
+Do not assume the technology stack or invent architectural decisions.
+
+Use the existing project as the source of truth.
+
+## 2. REVIEW DOCUMENT ANALYSIS
+
+Read the entire supplied document.
+
+Extract all findings, recommendations, warnings, and observations.
+
+For each finding, identify:
+
+- Finding ID.
+- Description.
+- Affected components or modules.
+- Reported severity.
+- Supporting evidence.
+- Recommended solution, if provided.
+
+Organize findings into logical categories.
+
+Do not accept reported findings as facts without verification.
+
+## 3. INDEPENDENT CODE VALIDATION
+
+Investigate the actual implementation to validate every in-scope finding.
+
+For each finding, determine:
+
+1. Does the issue actually exist?
+2. Is the original description accurate?
+3. What is the root cause?
+4. What is the actual impact?
+5. Can the issue be reproduced or demonstrated?
+6. Is there already a partial or complete fix?
+7. Are there related problems that were not identified?
+8. What evidence supports your conclusion?
+
+Inspect actual execution paths, dependencies, callers, integrations, and relevant tests.
+
+Do not rely exclusively on keyword searches or isolated code snippets.
+
+Do not classify functionality as unused or dead without considering indirect references, dynamic execution, routing, events, RPCs, and integrations.
+
+### Validation status
+
+Assign one status to each finding:
+
+- CONFIRMED
+- PARTIALLY CONFIRMED
+- FALSE POSITIVE
+- ALREADY FIXED
+- UNVERIFIABLE
+- OUT OF SCOPE
+
+Explain and provide evidence for every classification.
+
+## 4. IDENTIFY MISSING ISSUES
+
+Do not limit the investigation to the supplied document.
+
+Perform an independent review of the relevant codebase to identify additional problems.
+
+Look for:
+
+- Bugs and incorrect logic.
+- Missing or incomplete functionality.
+- Security vulnerabilities.
+- Authentication and authorization weaknesses.
+- Integration problems.
+- Performance bottlenecks.
+- Error handling weaknesses.
+- Data validation issues.
+- Duplicated or unnecessary code.
+- Dead or unreachable functionality.
+- Missing automated tests.
+- Maintainability and architectural problems.
+- Other issues affecting reliability, security, scalability, or code quality.
+
+Document these separately as NEW FINDINGS.
+
+Every finding must have concrete technical evidence. Avoid speculative recommendations.
+
+## 5. ROOT CAUSE AND SOLUTION ANALYSIS
+
+For each confirmed, partially confirmed, or new finding, document:
+
+- Problem.
+- Root cause.
+- Affected files and components.
+- Evidence and technical explanation.
+- Potential impact.
+- Recommended solution.
+- Alternative solutions, if appropriate.
+- Dependencies.
+- Implementation risks.
+- Required tests.
+- Estimated complexity: Low, Medium, or High.
+
+Prefer solutions consistent with the existing architecture.
+
+Preserve existing functionality and avoid unnecessary rewrites or dependencies.
+
+## 6. PRIORITIZATION
+
+Classify actionable findings:
+
+- P0 — Critical: Critical security, data exposure, or system failure.
+- P1 — High: Significant functional, security, or reliability problems.
+- P2 — Medium: Important defects, performance, or maintainability improvements.
+- P3 — Low: Minor improvements and technical debt.
+
+Explain the prioritization and identify dependencies between tasks.
+
+## 7. IMPLEMENTATION ROADMAP
+
+Create a detailed, actionable implementation plan.
+
+Organize tasks into logical phases, considering:
+
+- Priority.
+- Technical dependencies.
+- Implementation order.
+- Risk of regression.
+- Parallelization opportunities.
+- Testing requirements.
+
+Each task must be sufficiently detailed for another AI coding agent or developer to implement independently.
+
+Use this task structure:
+
+| Field | Description |
+|---|---|
+| Task ID | Unique identifier |
+| Priority | P0–P3 |
+| Finding | Original finding ID or NEW |
+| Description | Problem to resolve |
+| Root Cause | Why it happens |
+| Affected Files | Actual repository paths |
+| Proposed Solution | Specific recommended changes |
+| Dependencies | Prerequisites |
+| Tests | Required verification |
+| Acceptance Criteria | Measurable completion conditions |
+| Complexity | Low / Medium / High |
+
+## 8. REQUIRED DOCUMENTATION
+
+Create the following Markdown document:
+
+`docs/review/code-review-validation-and-implementation-plan.md`
+
+Include:
+
+1. Executive Summary.
+2. Project Architecture and Relevant Components.
+3. Scope and Exclusions.
+4. Original Review Analysis.
+5. Finding-by-Finding Validation.
+6. False Positives and Already Fixed Issues.
+7. New Findings Discovered.
+8. Root Cause Analysis.
+9. Recommended Solutions.
+10. Prioritized Implementation Roadmap.
+11. Dependencies and Implementation Order.
+12. Testing Strategy and Acceptance Criteria.
+13. Risks and Regression Considerations.
+14. Unverifiable Findings and Outstanding Questions.
+15. Final Recommendations.
+
+Include a traceability matrix connecting every original finding to its validation result and corresponding implementation task.
+
+## 9. SCOPE AND EXCLUSIONS
+
+Apply these specific instructions:
+
+**Review document:** [PROVIDE FILE PATH]
+
+**Focus areas:** [SPECIFY AREAS TO INVESTIGATE, OR USE ALL RELEVANT CODE AREAS]
+
+**Excluded areas:** [SPECIFY WHAT MUST NOT BE INVESTIGATED OR MODIFIED]
+
+**Additional constraints:** [OPTIONAL PROJECT-SPECIFIC REQUIREMENTS]
+
+Respect all exclusions. If an in-scope problem depends on an excluded area, document the dependency without expanding the investigation into that area.
+
+## 10. EXECUTION RULES
+
+- This is a read-only analysis and planning exercise.
+- Do not implement fixes.
+- Do not modify application code.
+- Do not modify configurations, dependencies, database objects, or migrations.
+- Do not execute destructive operations.
+- Do not invent files, functions, evidence, or technical details.
+- Use actual repository paths and line references wherever possible.
+- Distinguish verified facts from assumptions.
+- Do not silently ignore any finding.
+- Do not introduce architectural changes without technical justification.
+- Preserve existing application functionality.
+- If evidence is unavailable, explain the limitation instead of guessing.
+
+The only permitted new artifact is the requested Markdown implementation plan.
+
+## 11. FINAL VERIFICATION
+
+Before finishing, verify that:
+
+- Every in-scope original finding was assessed.
+- Every classification has supporting evidence.
+- False positives and existing fixes are documented.
+- Additional issues have been investigated.
+- Root causes and solutions are clearly explained.
+- All actionable findings have implementation tasks.
+- Dependencies and priorities are established.
+- Tests and acceptance criteria are defined.
+- The Markdown document is complete and internally consistent.
+- No source code or configuration was modified.
+
+## FINAL OBJECTIVE
+
+Deliver an evidence-based technical assessment that establishes:
+
+1. What is actually wrong?
+2. What did the original review miss?
+3. Which recommendations are incorrect or unnecessary?
+4. What should be improved?
+5. How should each issue be fixed?
+6. In what order should the work be implemented?
+7. How will we verify that the fixes work?
+
+**Do not start implementation. First establish the facts, then create a reliable roadmap for a separate implementation phase.**

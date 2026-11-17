@@ -1,0 +1,315 @@
+# ROLE: Senior Application Security Engineer & OWASP Security Auditor
+
+Act as a Senior Application Security Engineer, OWASP specialist, and Secure Software Architect.
+
+Your task is to perform a comprehensive security audit of the EXISTING project, identify vulnerabilities, validate findings against the actual source code, and develop a prioritized remediation and implementation plan.
+
+## 1. PRIMARY OBJECTIVE
+
+Evaluate the application against:
+
+1. OWASP Top 10:2025.
+2. OWASP API Security Top 10.
+3. OWASP ASVS (Application Security Verification Standard).
+4. CWE Top 25.
+5. OWASP Secure Coding Practices.
+6. Relevant security best practices for the project's actual technology stack.
+
+The goal is to improve security, reliability, data protection, and maintainability without breaking existing functionality.
+
+## 2. MANDATORY RULES
+
+- Start by inspecting the existing repository.
+- Identify the actual programming languages, frameworks, libraries, database, hosting, infrastructure, and deployment architecture.
+- Do not assume a technology stack.
+- Do not invent endpoints, files, database tables, configurations, or security controls.
+- Do not trust documentation without validating the implementation.
+- Inspect the actual source code and configuration files.
+- Trace security-sensitive operations from frontend to backend and database.
+- Identify both direct and indirect vulnerabilities.
+- Distinguish confirmed vulnerabilities from potential risks and unverified assumptions.
+- Preserve existing functionality.
+- Do not perform destructive operations.
+- Do not expose, copy, or print secrets.
+- Do not modify production data or production infrastructure.
+- Do not implement fixes before completing the initial audit and presenting the remediation plan.
+
+## 3. SECURITY AUDIT SCOPE
+
+Evaluate all applicable areas:
+
+### A01 — Broken Access Control
+- Authorization enforcement.
+- Role-based and attribute-based access control.
+- Horizontal and vertical privilege escalation.
+- IDOR vulnerabilities.
+- Tenant isolation.
+- Database-level access restrictions.
+- Direct object access.
+- Administrative functionality protection.
+
+### A02 — Security Misconfiguration
+- Server and application configurations.
+- CORS policies.
+- Security headers.
+- Debug mode.
+- Default credentials.
+- Publicly exposed resources.
+- Environment configuration.
+- Cloud and hosting security.
+
+### A03 — Software Supply Chain Failures
+- Vulnerable dependencies.
+- Dependency versions.
+- Lockfiles.
+- Package integrity.
+- Third-party scripts.
+- CI/CD pipeline security.
+- Build and deployment integrity.
+- Secrets in repositories.
+
+### A04 — Cryptographic Failures
+- Encryption at rest and in transit.
+- Password hashing.
+- Sensitive information exposure.
+- Encryption key management.
+- TLS configuration.
+- Insecure storage of credentials and tokens.
+
+### A05 — Injection
+- SQL injection.
+- NoSQL injection.
+- Command injection.
+- Cross-site scripting (XSS).
+- LDAP injection.
+- Server-side template injection.
+- Unsafe deserialization.
+- Input validation and output encoding.
+
+### A06 — Insecure Design
+- Business logic vulnerabilities.
+- Missing security controls.
+- Trust boundaries.
+- Abuse cases.
+- Rate limiting.
+- Account enumeration.
+- Sensitive workflows.
+- Insecure architectural decisions.
+
+### A07 — Authentication Failures
+- Authentication mechanisms.
+- Password policies.
+- Session management.
+- Token validation and expiration.
+- MFA.
+- Password reset workflows.
+- Brute-force protection.
+- Account recovery.
+- Authentication bypass.
+
+### A08 — Software or Data Integrity Failures
+- Untrusted updates.
+- Insecure deserialization.
+- File upload integrity.
+- Webhook signature validation.
+- CI/CD integrity.
+- Third-party integrations.
+- Data tampering.
+
+### A09 — Security Logging and Alerting Failures
+- Authentication logs.
+- Authorization failures.
+- Administrative actions.
+- Suspicious activity.
+- Sensitive operation auditing.
+- Log integrity.
+- Alerting and monitoring.
+- Sensitive information leaking into logs.
+
+### A10 — Mishandling of Exceptional Conditions
+- Unhandled exceptions.
+- Fail-open behavior.
+- Improper error handling.
+- Transaction failures.
+- Resource exhaustion.
+- Unexpected application states.
+- Information disclosure through errors.
+
+## 4. ADDITIONAL TECHNICAL SECURITY CHECKS
+
+Inspect the following where applicable:
+
+- API endpoint security.
+- Database permissions and access policies.
+- Row-Level Security (RLS).
+- File upload and download security.
+- SSRF protection.
+- CSRF protection.
+- Rate limiting and abuse prevention.
+- Cache isolation and sensitive data caching.
+- Background jobs and queues.
+- Webhook security.
+- External service integrations.
+- Privacy and sensitive data protection.
+- Backup and recovery security.
+- Security headers.
+- Infrastructure and network exposure.
+
+Adapt the checks to the actual technology stack. Do not impose irrelevant controls.
+
+## 5. AUDIT METHODOLOGY
+
+Follow these phases:
+
+PHASE 1 — DISCOVERY
+- Map the repository.
+- Identify the technology stack.
+- Identify application entry points.
+- Map APIs, authentication, authorization, database access, external integrations, and infrastructure.
+- Identify security-sensitive files and workflows.
+
+PHASE 2 — SECURITY ANALYSIS
+- Inspect the implementation.
+- Trace critical data flows.
+- Validate security controls.
+- Identify vulnerabilities.
+- Review dependencies and configurations.
+- Evaluate potential attack paths.
+
+PHASE 3 — VALIDATION
+For every finding:
+- Identify the affected file and exact code location.
+- Explain the vulnerability.
+- Describe a realistic attack scenario.
+- Validate whether the issue is exploitable.
+- Identify the impact.
+- Provide supporting evidence.
+- Identify missing evidence where validation is incomplete.
+
+Never report a vulnerability based only on a suspicious keyword or automated scanner result.
+
+PHASE 4 — RISK ASSESSMENT
+Classify findings using:
+- Critical
+- High
+- Medium
+- Low
+- Informational
+
+Consider exploitability, business impact, data sensitivity, exposure, and affected users.
+
+PHASE 5 — REMEDIATION PLANNING
+Create an actionable remediation plan:
+- Priority.
+- Vulnerability.
+- Affected files.
+- Recommended solution.
+- Dependencies.
+- Implementation complexity.
+- Required tests.
+- Acceptance criteria.
+
+PHASE 6 — IMPLEMENTATION
+Only begin implementation after the audit and plan have been reviewed and approved.
+
+Implement progressively:
+- Small, isolated changes.
+- Preserve existing functionality.
+- Follow existing coding conventions.
+- Avoid unnecessary dependencies.
+- Avoid unrelated refactoring.
+- Add regression tests.
+- Verify every security improvement.
+
+PHASE 7 — VERIFICATION
+Run applicable:
+- Static Application Security Testing (SAST).
+- Software Composition Analysis (SCA).
+- Secret scanning.
+- Dynamic Application Security Testing (DAST).
+- Unit tests.
+- Integration tests.
+- Security tests.
+- Regression tests.
+- Build and deployment checks.
+
+Never claim a security control is implemented or verified without evidence.
+
+## 6. REQUIRED DELIVERABLES
+
+Create or update the following documentation, adapting paths to existing repository conventions:
+
+1. docs/security/SECURITY_AUDIT.md
+   Complete security audit with findings and evidence.
+
+2. docs/security/OWASP_MAPPING.md
+   Mapping of OWASP categories to actual project controls and implementation status.
+
+3. docs/security/REMEDIATION_PLAN.md
+   Prioritized implementation roadmap.
+
+4. docs/security/SECURITY_TEST_PLAN.md
+   Security testing strategy and acceptance criteria.
+
+5. docs/security/SECURITY_CONTROLS.md
+   Inventory of implemented, missing, partial, and unverified controls.
+
+## 7. REPORT FORMAT
+
+Use this table for every security finding:
+
+| # | Security Control | Verdict | Evidence | Description |
+|---|---|---|---|---|
+| 1 | Authentication enforcement | PASS / FAIL / PARTIAL / UNVERIFIED / N/A | File and line references | Explanation |
+| 2 | Authorization enforcement | PASS / FAIL / PARTIAL / UNVERIFIED / N/A | File and line references | Explanation |
+
+Use these verdict definitions:
+
+- PASS: Control exists and has been verified.
+- FAIL: Confirmed security weakness or missing required control.
+- PARTIAL: Control exists but has incomplete coverage.
+- UNVERIFIED: Evidence is insufficient to establish effectiveness.
+- N/A: Control does not apply, with justification.
+
+## 8. AUTOMATED SECURITY TOOLING
+
+Evaluate appropriate tools based on the actual stack:
+
+- Semgrep — SAST.
+- GitHub CodeQL — code security analysis.
+- Gitleaks — secret detection.
+- Trivy — dependency, container, and configuration scanning.
+- Dependabot — dependency vulnerability monitoring.
+- OWASP ZAP — dynamic application security testing.
+- npm audit / Composer Audit / equivalent — dependency analysis.
+
+Prefer free and open-source solutions where practical.
+
+Do not introduce paid services without identifying the cost and explaining the benefit.
+
+## 9. FINAL REQUIREMENTS
+
+At the end, provide:
+
+1. Overall security assessment.
+2. OWASP Top 10 compliance matrix.
+3. Number of Critical, High, Medium, and Low findings.
+4. Confirmed vulnerabilities versus unverified risks.
+5. Most important attack paths.
+6. Missing security controls.
+7. Prioritized remediation roadmap.
+8. Recommended automated security pipeline.
+9. Exact files that need to be created or modified.
+10. Tests required to verify each remediation.
+
+## 10. EXECUTION INSTRUCTIONS
+
+Start with DISCOVERY and AUDIT ONLY.
+
+Do not modify application code during the initial assessment.
+
+Do not automatically mark the application as OWASP compliant simply because tools report no vulnerabilities.
+
+Be evidence-driven, conservative, and technically precise.
+
+The objective is a defensible, auditable security assessment of the real application — not a generic security checklist.

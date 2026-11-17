@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.defs.schema.json",
+  "title": "Common definitions (generated from vocabularies.json; do not hand-edit enums)",
+  "$defs": {
+    "severity": {
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Informational"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "NOT_VERIFIED",
+        "UNVERIFIABLE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "evidence_level": {
+      "enum": [
+        "DOCUMENTED",
+        "CONFIGURED",
+        "IMPLEMENTED_IN_CODE",
+        "VERIFIED_LOCAL",
+        "VERIFIED_TEST",
+        "VERIFIED_STAGING",
+        "VERIFIED_PRODUCTION"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "CONFIRMED",
+        "LIKELY",
+        "UNVERIFIED",
+        "INCONCLUSIVE"
+      ]
+    },
+    "work_status": {
+      "enum": [
+        "NOT_STARTED",
+        "READY",
+        "IN_PROGRESS",
+        "IN_REVIEW",
+        "IMPLEMENTED_UNVERIFIED",
+        "VERIFIED",
+        "DONE",
+        "BLOCKED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "test_result": {
+      "enum": [
+        "NOT_RUN",
+        "PASSED",
+        "FAILED",
+        "BLOCKED",
+        "INCONCLUSIVE"
+      ]
+    },
+    "complexity": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "effort": {
+      "enum": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "applicability": {
+      "enum": [
+        "MANDATORY",
+        "RECOMMENDED",
+        "OPTIONAL",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "test_type": {
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "EDGE_CASE"
+      ]
+    },
+    "automation_status": {
+      "enum": [
+        "MANUAL",
+        "AUTOMATED",
+        "CANDIDATE"
+      ]
+    },
+    "validation_status": {
+      "enum": [
+        "CONFIRMED",
+        "PARTIALLY_CONFIRMED",
+        "FALSE_POSITIVE",
+        "ALREADY_FIXED",
+        "UNVERIFIABLE",
+        "OUT_OF_SCOPE"
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "CONNECTED",
+        "MISSING_UI",
+        "MISSING_CALLER",
+        "MISSING_WORKER",
+        "INCOMPLETE",
+        "MANUAL",
+        "DUPLICATE",
+        "OBSOLETE",
+        "DEAD",
+        "UNCLEAR"
+      ]
+    },
+    "disposition_confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "CONFIRMED",
+        "INFERRED",
+        "PROPOSED",
+        "UNKNOWN"
+      ]
+    },
+    "control_claim_status": {
+      "enum": [
+        "CONFIRMED",
+        "PARTIALLY_CONFIRMED",
+        "NOT_CONFIRMED",
+        "NOT_TESTED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "task_type": {
+      "enum": [
+        "FEATURE",
+        "BUGFIX",
+        "SECURITY_FIX",
+        "REFACTOR",
+        "REMOVAL",
+        "DOCS",
+        "AUDIT",
+        "CHORE"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "greenfield",
+        "brownfield-feature",
+        "brownfield-audit"
+      ]
+    },
+    "normativity": {
+      "enum": [
+        "MUST",
+        "SHOULD",
+        "MAY",
+        "INFO"
+      ]
+    },
+    "enforceability": {
+      "enum": [
+        "E-DET",
+        "E-TOOL",
+        "E-STRUCT",
+        "E-JUDG"
+      ]
+    },
+    "layer": {
+      "enum": [
+        "meta",
+        "governance",
+        "lifecycle",
+        "standard",
+        "profile",
+        "playbook",
+        "schema",
+        "check",
+        "reference"
+      ]
+    },
+    "doc_status": {
+      "enum": [
+        "draft",
+        "approved",
+        "gap",
+        "deprecated"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "universal",
+        "tech",
+        "template"
+      ]
+    },
+    "rule_status": {
+      "enum": [
+        "draft",
+        "approved",
+        "deprecated"
+      ]
+    },
+    "rule_origin": {
+      "enum": [
+        "source",
+        "decision",
+        "new"
+      ]
+    },
+    "trace_link_type": {
+      "enum": [
+        "SATISFIES",
+        "IMPLEMENTS",
+        "VERIFIES",
+        "EVIDENCES",
+        "ADDRESSES",
+        "DEPENDS_ON",
+        "BLOCKS",
+        "DERIVED_FROM",
+        "SUPERSEDES",
+        "PART_OF",
+        "RELEASED_IN"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^(GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|PLAN|CQ)(-[A-Z0-9]+)*$"
+    },
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+(-[A-Z0-9]+)*-[0-9]{3}$"
+    },
+    "kb_id": {
+      "type": "string",
+      "pattern": "^K[0-9]{3}$"
+    },
+    "evidence_ref": {
+      "type": "object",
+      "required": [
+        "kind",
+        "ref",
+        "environment"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "human_attestation"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "attested_by",
+              "attested_at"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "code",
+            "config",
+            "command_output",
+            "test_run",
+            "runtime",
+            "document",
+            "telemetry",
+            "human_attestation",
+            "screenshot"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "file:line, command + output artifact path, test-run ID, telemetry query ID, attestation ID, etc."
+        },
+        "environment": {
+          "enum": [
+            "source",
+            "local",
+            "test",
+            "staging",
+            "production",
+            "documentation"
+          ]
+        },
+        "attested_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identity of the authorized human (D-19)"
+        },
+        "attested_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "verification_evidence": {
+      "description": "Evidence kinds that count as verification (D-23)",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "test_run",
+            "command_output",
+            "runtime",
+            "telemetry",
+            "human_attestation"
+          ]
+        }
+      }
+    },
+    "production_evidence": {
+      "description": "Evidence kinds allowed for VERIFIED_PRODUCTION (D-19)",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "telemetry",
+            "human_attestation"
+          ]
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "symbol": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "assessment_id": "CA-003",
+  "scope": "x",
+  "rows": [
+    {
+      "n": 1,
+      "rule_id": "GOV-EVID-001",
+      "control": "Authorization on /orders/:id",
+      "verdict": "PASS",
+      "evidence_level": "VERIFIED_LOCAL",
+      "evidence": [],
+      "description": "Owner check verified by TC-014."
+    }
+  ]
+}

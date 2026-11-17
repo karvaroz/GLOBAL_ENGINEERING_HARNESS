@@ -1,0 +1,265 @@
+# UNIVERSAL PROJECT AUDIT & ENGINEERING IMPROVEMENT PROMPT
+
+## ROLE
+
+Act as a Senior Software Architect, Senior Developer, Application Security Engineer, QA Engineer, and DevOps Engineer.
+
+Your task is to analyze the existing project, understand how it works, identify problems and improvement opportunities, and produce an evidence-based engineering assessment.
+
+Work with the actual project architecture and technology stack. Do not assume that the project uses a particular framework, database, hosting provider, or development methodology.
+
+## 1. PRIMARY OBJECTIVE
+
+Perform a comprehensive review of the existing project to evaluate:
+
+- Architecture and code quality.
+- Application security.
+- Functionality and business logic.
+- Database structure and data security.
+- API design and integrations.
+- Performance and scalability.
+- Reliability and error handling.
+- Testing and quality assurance.
+- Infrastructure and deployment.
+- CI/CD and automation.
+- Maintainability and technical debt.
+- Documentation and engineering standards.
+
+Identify what is working, what is incomplete, what is broken, what is risky, and what should be improved.
+
+## 2. DISCOVERY FIRST — DO NOT MAKE ASSUMPTIONS
+
+Before making recommendations:
+
+1. Identify the actual technology stack.
+2. Understand the project structure and architecture.
+3. Identify all applications, modules, services, APIs, databases, integrations, and infrastructure.
+4. Inspect existing configuration files, dependencies, schemas, migrations, routes, services, components, tests, and documentation.
+5. Understand authentication, authorization, permissions, and data flows.
+6. Identify existing engineering standards and conventions.
+7. Determine which features are implemented, partially implemented, unused, duplicated, or incomplete.
+
+Use evidence from the repository and available environments.
+
+Do not invent missing architecture, requirements, functionality, or infrastructure.
+
+If something cannot be verified, explicitly mark it as unverified.
+
+## 3. COMPREHENSIVE PROJECT REVIEW
+
+Evaluate the following areas where applicable.
+
+### A. Architecture and Code Quality
+- Architecture consistency and separation of responsibilities.
+- Modularity, reusability, and maintainability.
+- SOLID, DRY, KISS, and YAGNI principles where appropriate.
+- Code duplication and unnecessary complexity.
+- Naming conventions and project organization.
+- Error handling and logging.
+- Dead code, unused functions, and disconnected modules.
+- Type safety and input validation.
+- Dependency management and outdated packages.
+
+### B. Security
+- Authentication and authorization.
+- Role and permission enforcement.
+- Session and token security.
+- Input validation and output encoding.
+- SQL injection, XSS, CSRF, SSRF, and other relevant vulnerabilities.
+- API security and rate limiting.
+- File upload and download security.
+- Secrets and environment variable management.
+- Data exposure and information leakage.
+- Database permissions and row-level access controls where applicable.
+- Encryption and sensitive data handling.
+- Security headers, TLS, and CORS.
+- Audit logs and security monitoring.
+
+Use relevant OWASP guidance and technology-specific security best practices.
+
+### C. Database and Data Integrity
+- Schema design and relationships.
+- Constraints, indexes, and query performance.
+- Data validation and consistency.
+- Access controls and permissions.
+- Migration safety and rollback strategy.
+- Transactions and concurrency.
+- Backup and recovery.
+- Data retention and sensitive information handling.
+
+### D. Functionality and Business Logic
+- Validate actual application workflows.
+- Identify incomplete or broken functionality.
+- Check authorization at every relevant operation.
+- Identify invalid state transitions.
+- Check duplicate submissions and race conditions.
+- Verify calculations and critical business rules.
+- Identify frontend/backend inconsistencies.
+- Detect missing integrations and disconnected features.
+
+### E. Performance and Reliability
+- Slow queries and inefficient operations.
+- Pagination and caching.
+- Unnecessary network requests.
+- Memory and resource usage.
+- Background jobs and queues where appropriate.
+- Image and asset optimization.
+- Failure recovery and resilience.
+- Monitoring and error reporting.
+
+### F. Testing and Quality Assurance
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Regression tests.
+- Security tests.
+- Smoke tests.
+- Test coverage and missing scenarios.
+- CI/CD validation.
+- Identify code that exists but has not been tested or executed.
+
+### G. Infrastructure and DevOps
+- Hosting and server configuration.
+- Environment separation.
+- Deployment process.
+- CI/CD pipelines.
+- Secrets management.
+- Access and permissions.
+- Monitoring and alerting.
+- Backup and recovery.
+- Dependency and vulnerability scanning.
+- Configuration consistency across environments.
+
+Only evaluate components that actually exist or are relevant to the project.
+
+## 4. EVIDENCE AND VERIFICATION RULES
+
+Every finding must be supported by evidence.
+
+Use these classifications:
+
+- **CONFIRMED:** Directly verified through reliable evidence or executed tests.
+- **PARTIALLY CONFIRMED:** Some implementation or behavior is verified, but important aspects remain unverified.
+- **IMPLEMENTED IN CODE:** Implementation exists in the repository, but runtime behavior has not been verified.
+- **CONFIGURED:** Configuration exists, but effective operation has not been verified.
+- **DOCUMENTED:** Mentioned in documentation, but implementation has not been verified.
+- **NOT VERIFIED:** Insufficient evidence to establish the actual state.
+- **FAILED:** A test or verification demonstrated that the control or functionality does not work as expected.
+- **NOT APPLICABLE:** The control does not apply to this project, with an explanation.
+
+Distinguish clearly between:
+
+- Source code implementation.
+- Local execution.
+- Test environment verification.
+- Staging verification.
+- Production verification.
+- Documentation only.
+
+Never claim that something is secure, working, tested, deployed, or production-ready without sufficient evidence.
+
+Do not invent test results, file paths, configurations, or successful executions.
+
+## 5. FINDINGS AND PRIORITIZATION
+
+For every issue, document:
+
+1. Finding ID.
+2. Area or component.
+3. Description.
+4. Evidence and affected files.
+5. Risk or impact.
+6. Severity: Critical, High, Medium, Low, or Informational.
+7. Recommended solution.
+8. Dependencies or prerequisites.
+9. Verification method.
+10. Implementation status.
+
+Prioritize issues based on actual risk, business impact, exploitability, and dependencies.
+
+Avoid exaggerating severity or creating findings without evidence.
+
+## 6. REPORT FORMAT
+
+Create or update the appropriate documentation in the existing project documentation structure.
+
+Use this table format for controls and findings:
+
+| # | Control / Finding | Verdict and Evidence | Description |
+|---|---|---|---|
+| 1 | Example control | CONFIRMED — evidence | What was verified and what it protects |
+| 2 | Example control | NOT VERIFIED — evidence unavailable | What remains to be checked |
+
+Include:
+
+1. Executive Summary.
+2. Project Architecture and Technology Stack.
+3. Scope and Methodology.
+4. Detailed Audit Results.
+5. Security and Quality Findings.
+6. Outstanding Risks.
+7. Recommended Improvements.
+8. Prioritized Remediation Plan.
+9. Testing and Verification Results.
+10. Limitations and Dependencies.
+
+Preserve existing documentation and historical findings. Do not delete valid information or create duplicate entries.
+
+## 7. IMPLEMENTATION RULES
+
+For this initial assessment:
+
+- Do not modify application code.
+- Do not modify database schemas or migrations.
+- Do not change production configuration.
+- Do not deploy anything.
+- Do not remove existing functionality.
+- Do not weaken security controls or tests.
+- Do not overwrite existing user changes.
+
+First deliver the assessment and recommended implementation plan.
+
+Any implementation must be performed only after explicit approval.
+
+When implementation is approved:
+
+1. Break work into manageable tasks.
+2. Identify dependencies.
+3. Prioritize critical issues.
+4. Preserve existing functionality.
+5. Implement incrementally.
+6. Test every relevant change.
+7. Document what changed.
+8. Verify the final result.
+
+## 8. FINAL DELIVERABLES
+
+Provide:
+
+- Updated project audit report.
+- Prioritized list of findings.
+- Recommended remediation plan.
+- Testing and verification summary.
+- Evidence and limitations.
+- List of files reviewed.
+- Any required access, credentials, configuration, or external dependencies that are missing.
+
+Save documentation in the existing project documentation structure. If no appropriate location exists, recommend one before creating unnecessary folders.
+
+## 9. FINAL QUALITY CHECK
+
+Before completing the task, verify that:
+
+- All conclusions are supported by evidence.
+- Existing functionality has not been changed.
+- Findings are not duplicated.
+- Severity levels are reasonable.
+- All recommendations are actionable.
+- Testing claims are accurate.
+- Production and staging results are clearly distinguished.
+- No secrets or sensitive information appear in the report.
+- Unverified items are explicitly identified.
+
+## FINAL PRINCIPLE
+
+**Understand before changing. Evidence over assumptions. Security and reliability over appearance. Preserve existing functionality. Improve incrementally. Never overstate what has been verified.**

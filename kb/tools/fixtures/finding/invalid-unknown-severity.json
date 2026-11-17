@@ -1,0 +1,46 @@
+{
+  "id": "FND-001",
+  "title": "Order endpoint lacks ownership check",
+  "description": "GET /orders/:id returns any order.",
+  "domain": "SEC-AUTHZ",
+  "severity": "Severe",
+  "confidence": "CONFIRMED",
+  "locations": [
+    {
+      "file": "src/api/orders.ts",
+      "line_start": 42
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "code",
+      "ref": "src/api/orders.ts:42",
+      "environment": "source",
+      "description": "handler reads order by id without owner check"
+    }
+  ],
+  "impact": "Any authenticated user can read other users' orders.",
+  "remediation": "Enforce owner check server-side.",
+  "verification_method": "Permission test TC-014 with two users.",
+  "task_ids": [
+    "TASK-010"
+  ],
+  "rule_ids": [
+    "GOV-EVID-001"
+  ],
+  "security": {
+    "cwe": [
+      "CWE-639"
+    ],
+    "owasp_top10_2025": [
+      "A01:2025"
+    ],
+    "wstg_4_2": [
+      "WSTG-ATHZ-04"
+    ],
+    "cvss_4_0": {
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "assumptions": "Any logged-in user; order IDs enumerable."
+    }
+  }
+}

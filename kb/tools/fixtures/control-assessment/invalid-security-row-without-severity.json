@@ -1,0 +1,22 @@
+{
+  "assessment_id": "CA-009",
+  "scope": "x",
+  "rows": [
+    {
+      "n": 1,
+      "rule_id": "GOV-EVID-001",
+      "control": "Authorization on /orders/:id",
+      "verdict": "PASS",
+      "evidence_level": "VERIFIED_LOCAL",
+      "evidence": [
+        {
+          "kind": "test_run",
+          "ref": "RUN-2026-11-12-03",
+          "environment": "local"
+        }
+      ],
+      "description": "Owner check verified by TC-014.",
+      "security": true
+    }
+  ]
+}

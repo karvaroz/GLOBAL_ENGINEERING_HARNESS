@@ -1,0 +1,18 @@
+{
+  "id": "TASK-020",
+  "title": "Run engineering audit",
+  "objective": "Audit",
+  "type": "AUDIT",
+  "priority": "P1",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "work_status": "IN_PROGRESS",
+  "proposed_solution": "K071",
+  "acceptance_criteria": [
+    "Report delivered"
+  ],
+  "affected_files": [],
+  "requirement_ids": [
+    "REQ-001"
+  ]
+}

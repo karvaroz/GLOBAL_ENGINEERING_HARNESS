@@ -1,0 +1,18 @@
+{
+  "id": "TASK-011",
+  "title": "Plan",
+  "objective": "x",
+  "type": "FEATURE",
+  "priority": "P2",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "work_status": "NOT_STARTED",
+  "proposed_solution": "y",
+  "acceptance_criteria": [
+    "z"
+  ],
+  "affected_files": [],
+  "requirement_ids": [
+    "REQ-007"
+  ]
+}

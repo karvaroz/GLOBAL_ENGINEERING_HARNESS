@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "description": "Machine-readable catalog of all canonical KB artifacts (knowledge-architecture.md + decision-log.md). Status: written | planned | planned-gap | deferred.",
+  "layers": {
+    "0": "meta",
+    "1": "governance",
+    "2": "lifecycle",
+    "3": "standard",
+    "4": "profile",
+    "5": "playbook",
+    "6": "schema",
+    "7": "check",
+    "8": "reference"
+  },
+  "documents": [
+    {
+      "id": "K000",
+      "layer": "meta",
+      "layer_order": 0,
+      "path": "00-meta/README.md",
+      "title": "KB index",
+      "status": "written"
+    },
+    {
+      "id": "K001",
+      "layer": "meta",
+      "layer_order": 0,
+      "path": "00-meta/kb-conventions.md",
+      "title": "KB authoring conventions",
+      "status": "written"
+    },
+    {
+      "id": "K010",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/operating-principles.md",
+      "title": "Operating principles",
+      "status": "written"
+    },
+    {
+      "id": "K011",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/authority-and-approval-gates.md",
+      "title": "Authority and approval gates",
+      "status": "written"
+    },
+    {
+      "id": "K012",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/evidence-and-verification-model.md",
+      "title": "Evidence and verification model",
+      "status": "written"
+    },
+    {
+      "id": "K013",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/classification-vocabularies.md",
+      "title": "Classification vocabularies",
+      "status": "written"
+    },
+    {
+      "id": "K014",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/definition-of-done.md",
+      "title": "Definition of Done",
+      "status": "planned-gap"
+    },
+    {
+      "id": "K015",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/exceptions-and-waivers.md",
+      "title": "Exceptions and waivers",
+      "status": "written"
+    },
+    {
+      "id": "K016",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/traceability-model.md",
+      "title": "Traceability model",
+      "status": "written"
+    },
+    {
+      "id": "K017",
+      "layer": "governance",
+      "layer_order": 1,
+      "path": "01-governance/ssot-registry.md",
+      "title": "SSOT registry",
+      "status": "written"
+    },
+    {
+      "id": "K020",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/requirements-engineering.md",
+      "title": "Requirements engineering",
+      "status": "planned"
+    },
+    {
+      "id": "K021",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/acceptance-criteria-and-edge-cases.md",
+      "title": "Acceptance criteria and edge cases",
+      "status": "planned"
+    },
+    {
+      "id": "K022",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/planning-and-work-breakdown.md",
+      "title": "Planning and work breakdown",
+      "status": "planned"
+    },
+    {
+      "id": "K023",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/architecture-decision-records.md",
+      "title": "Architecture decision records",
+      "status": "planned"
+    },
+    {
+      "id": "K024",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/code-review.md",
+      "title": "Code review",
+      "status": "planned-gap"
+    },
+    {
+      "id": "K025",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/independent-verification.md",
+      "title": "Independent verification",
+      "status": "written"
+    },
+    {
+      "id": "K026",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/release-deployment-and-rollback.md",
+      "title": "Release, deployment and rollback",
+      "status": "planned"
+    },
+    {
+      "id": "K027",
+      "layer": "lifecycle",
+      "layer_order": 2,
+      "path": "02-lifecycle/incident-response.md",
+      "title": "Incident response",
+      "status": "planned-gap"
+    },
+    {
+      "id": "K030",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/architecture-and-system-design.md",
+      "title": "Architecture and system design",
+      "status": "planned"
+    },
+    {
+      "id": "K031",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/code-quality-and-maintainability.md",
+      "title": "Code quality and maintainability",
+      "status": "planned"
+    },
+    {
+      "id": "K032",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/security-baseline.md",
+      "title": "Security baseline",
+      "status": "written"
+    },
+    {
+      "id": "K033",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/authentication-and-sessions.md",
+      "title": "Authentication and sessions",
+      "status": "written"
+    },
+    {
+      "id": "K034",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/authorization-and-access-control.md",
+      "title": "Authorization and access control",
+      "status": "written"
+    },
+    {
+      "id": "K035",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/input-handling-and-injection.md",
+      "title": "Input handling and injection",
+      "status": "written"
+    },
+    {
+      "id": "K036",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/secrets-cryptography-and-environments.md",
+      "title": "Secrets, cryptography and environments",
+      "status": "written"
+    },
+    {
+      "id": "K037",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/supply-chain-security.md",
+      "title": "Supply-chain security",
+      "status": "written"
+    },
+    {
+      "id": "K038",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/logging-errors-and-abuse-resistance.md",
+      "title": "Logging, errors and abuse resistance",
+      "status": "written"
+    },
+    {
+      "id": "K039",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/security/threat-modeling.md",
+      "title": "Threat modeling",
+      "status": "planned-gap"
+    },
+    {
+      "id": "K040",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/api-engineering.md",
+      "title": "API engineering",
+      "status": "planned"
+    },
+    {
+      "id": "K041",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/database-engineering.md",
+      "title": "Database engineering",
+      "status": "planned"
+    },
+    {
+      "id": "K042",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/frontend-engineering.md",
+      "title": "Frontend engineering",
+      "status": "planned"
+    },
+    {
+      "id": "K043",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/ux-ui-and-design-system.md",
+      "title": "UX/UI and design system",
+      "status": "planned"
+    },
+    {
+      "id": "K044",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/accessibility.md",
+      "title": "Accessibility",
+      "status": "planned"
+    },
+    {
+      "id": "K045",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/testing-and-quality-assurance.md",
+      "title": "Testing and QA",
+      "status": "written"
+    },
+    {
+      "id": "K046",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/performance-and-scalability.md",
+      "title": "Performance and scalability",
+      "status": "planned"
+    },
+    {
+      "id": "K047",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/observability-and-monitoring.md",
+      "title": "Observability and monitoring",
+      "status": "planned"
+    },
+    {
+      "id": "K048",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/ci-cd-and-automation.md",
+      "title": "CI/CD and automation",
+      "status": "planned"
+    },
+    {
+      "id": "K049",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/environments-and-infrastructure.md",
+      "title": "Environments and infrastructure",
+      "status": "planned"
+    },
+    {
+      "id": "K050",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/privacy-and-data-protection.md",
+      "title": "Privacy and data protection",
+      "status": "planned"
+    },
+    {
+      "id": "K051",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/documentation.md",
+      "title": "Documentation",
+      "status": "planned"
+    },
+    {
+      "id": "K052",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/cost-and-provider-management.md",
+      "title": "Cost and provider management",
+      "status": "planned"
+    },
+    {
+      "id": "K053",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/ai-agent-conduct-and-orchestration.md",
+      "title": "AI agent conduct and orchestration",
+      "status": "planned"
+    },
+    {
+      "id": "K054",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/ai-llm-and-agent-security.md",
+      "title": "AI/LLM and agent security",
+      "status": "planned-gap"
+    },
+    {
+      "id": "K055",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/backend-engineering.md",
+      "title": "Backend engineering",
+      "status": "planned"
+    },
+    {
+      "id": "K060",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/supabase-postgresql.md",
+      "title": "Supabase/PostgreSQL profile",
+      "status": "deferred"
+    },
+    {
+      "id": "K061",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/_profile-template.md",
+      "title": "Profile template",
+      "status": "planned"
+    },
+    {
+      "id": "K062",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/github-actions.md",
+      "title": "GitHub Actions profile",
+      "status": "written"
+    },
+    {
+      "id": "K070",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/project-discovery.md",
+      "title": "Project discovery",
+      "status": "written"
+    },
+    {
+      "id": "K071",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/engineering-audit.md",
+      "title": "Engineering audit",
+      "status": "written"
+    },
+    {
+      "id": "K072",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/security-audit-owasp-standards.md",
+      "title": "Security audit (OWASP standards)",
+      "status": "written"
+    },
+    {
+      "id": "K073",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/security-testing-wstg.md",
+      "title": "Security testing (WSTG)",
+      "status": "written"
+    },
+    {
+      "id": "K074",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/dead-code-and-wiring-audit.md",
+      "title": "Dead code and wiring audit",
+      "status": "written"
+    },
+    {
+      "id": "K075",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/review-validation.md",
+      "title": "Review validation",
+      "status": "written"
+    },
+    {
+      "id": "K076",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/requirements-to-qa-plan.md",
+      "title": "Requirements to QA plan",
+      "status": "written"
+    },
+    {
+      "id": "K077",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/project-planning.md",
+      "title": "Project planning",
+      "status": "written"
+    },
+    {
+      "id": "K078",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/architecture-blueprint.md",
+      "title": "Architecture blueprint",
+      "status": "written"
+    },
+    {
+      "id": "K079",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/ux-audit.md",
+      "title": "UX audit",
+      "status": "written"
+    },
+    {
+      "id": "K080",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/framework-bootstrap.md",
+      "title": "Framework bootstrap",
+      "status": "written"
+    },
+    {
+      "id": "K081",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/_playbook-skeleton.md",
+      "title": "Playbook skeleton",
+      "status": "written"
+    },
+    {
+      "id": "K088",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/approval.schema.json",
+      "title": "Approval schema",
+      "status": "written"
+    },
+    {
+      "id": "K089",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/waiver.schema.json",
+      "title": "Waiver schema",
+      "status": "written"
+    },
+    {
+      "id": "K090",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/finding.schema.json",
+      "title": "Finding schema",
+      "status": "written"
+    },
+    {
+      "id": "K091",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/task.schema.json",
+      "title": "Task schema",
+      "status": "written"
+    },
+    {
+      "id": "K092",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/test-case.schema.json",
+      "title": "Test-case schema",
+      "status": "written"
+    },
+    {
+      "id": "K093",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/requirement.schema.json",
+      "title": "Requirement schema",
+      "status": "written"
+    },
+    {
+      "id": "K094",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/trace-link.schema.json",
+      "title": "Trace-link schema",
+      "status": "written"
+    },
+    {
+      "id": "K095",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/control-assessment.schema.json",
+      "title": "Control-assessment schema",
+      "status": "written"
+    },
+    {
+      "id": "K096",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/skill.schema.json",
+      "title": "Skill schema",
+      "status": "written"
+    },
+    {
+      "id": "K097",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/kb-document-and-rule.schema.json",
+      "title": "KB document and rule schema",
+      "status": "written"
+    },
+    {
+      "id": "K098",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/adr.template.md",
+      "title": "ADR template",
+      "status": "planned-gap"
+    },
+    {
+      "id": "K099",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/report-templates.md",
+      "title": "Report templates",
+      "status": "written"
+    },
+    {
+      "id": "K100",
+      "layer": "check",
+      "layer_order": 7,
+      "path": "07-checks/check-catalog.md",
+      "title": "Check catalog",
+      "status": "planned"
+    },
+    {
+      "id": "K110",
+      "layer": "reference",
+      "layer_order": 8,
+      "path": "08-references/external-standards-map.md",
+      "title": "External standards map",
+      "status": "written"
+    },
+    {
+      "id": "K111",
+      "layer": "reference",
+      "layer_order": 8,
+      "path": "08-references/tooling-catalog.md",
+      "title": "Tooling catalog",
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "REQ-007",
+  "source_ref": "SRS-4.2",
+  "name": "Users see only their orders",
+  "description": "x",
+  "priority": "P0",
+  "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_PRODUCTION",
+  "test_case_ids": [
+    "TC-014"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-007-1",
+      "text": "Non-owner gets 404"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "human_attestation",
+      "ref": "ATT-1",
+      "environment": "production",
+      "attested_by": "human:ops-lead",
+      "attested_at": "2026-11-12T10:00:00Z"
+    }
+  ]
+}

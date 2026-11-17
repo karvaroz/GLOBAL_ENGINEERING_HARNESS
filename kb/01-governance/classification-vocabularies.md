@@ -1,0 +1,200 @@
+---
+id: K013
+title: Classification Vocabularies
+layer: governance
+domains: [GOV]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-12
+depends_on: [K001]
+related: [K012, K090, K091, K093, K095]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05]
+supersedes: []
+---
+
+# Classification Vocabularies
+
+## Purpose
+
+This document defines one canonical set of values for every classification field. It resolves CF-01, CF-02, CF-03 and CF-05.
+
+**Machine-readable source:** `vocabularies.json`. That file holds the values and the synonym map. This document gives their meanings. `06-schemas/common.defs.schema.json` mirrors the enums, and `kb_check.py` verifies that the two stay in sync.
+
+## Severity (findings) — D-01a
+
+
+The sources name the five levels (D03 §8, D08 §5, D09 §7, D12 §5) but never define them. The definitions below are **origin new and need approval**.
+
+| Severity | Definition |
+|---|---|
+| Critical | Exploitable or already-occurring issue with severe impact: unauthorized data exposure, authentication or authorization bypass, data loss or corruption, exposed secrets, or system-wide failure |
+| High | Significant security, functional or reliability impact that is likely to be exploited or encountered |
+| Medium | Real defect with limited impact, or one that needs uncommon conditions to occur |
+| Low | Minor impact |
+| Informational | No direct impact: a hardening note or observation |
+
+**Factors to weigh** (sources: D08 §5 PHASE 4 "exploitability, business impact, data sensitivity, exposure, and affected users"; D12 §5 "actual risk, business impact, exploitability, and dependencies"):
+- exploitability;
+- business impact;
+- data sensitivity;
+- exposure;
+- affected users;
+- dependencies.
+
+## Priority (tasks and requirements) — D-01b, D-01c
+
+
+| Priority | Universal definition (origin: decision D-01b; wording is new and needs approval) | Domain examples (verbatim, kept per D-01b) |
+|---|---|---|
+| P0 | Must be resolved before anything else ships. Covers active critical exposure, data-integrity or data-loss risk, exposed secrets, or a blocker that prevents all other work. | Defects D04: "Critical security, data exposure, or system failure." · Security D09: "Critical security exposure." · Dead code D01: "Critical security, data integrity, or business functionality." · Planning D02: "Security vulnerabilities, critical failures, and essential blockers." · UX D13: "Prevents task completion or creates severe usability/accessibility problems." · Roadmap D05: "Critical security, data loss, exposed secrets, or severe reliability risks." |
+| P1 | Required for core functionality, or a foundation that unblocks significant later work. High-severity issues. | D04: "Significant functional, security, or reliability problems." · D09: "High-risk vulnerabilities." · D01: "Broken or incomplete core workflows." · D02: "Core functionality and foundational dependencies." · D13: "Significant friction, confusion, or inefficient workflows." · D05: "Essential quality, security, and testing foundations." |
+| P2 | Important improvements and medium-severity issues, scheduled after P0 and P1 | D04: "Important defects, performance, or maintainability improvements." · D09: "Medium-risk vulnerabilities." · D01: "Missing interfaces and integrations." · D02: "Important functionality and improvements." · D13: "Inconsistent behavior, unnecessary steps, or discoverability issues." · D05: "Architecture, automation, performance, and maintainability." |
+| P3 | Opportunistic enhancements, optimization and cleanup | D04: "Minor improvements and technical debt." · D09: "Low-risk weaknesses and hardening." · D01: "Optimization, redundancy, and cleanup." · D02: "Enhancements and optimizations." · D13: "Visual polish and minor convenience improvements." · D05: "Optimization and continuous improvement." |
+
+D07's requirement priorities map one-to-one onto P0–P3: Critical = P0, High = P1, Medium = P2, Low = P3.
+
+## Verdict, evidence level and confidence — D-02
+
+See K012 for the definitions and the minimum evidence each claim needs.
+
+| Confidence | Meaning (sources: D03 §8, D09 §7) |
+|---|---|
+| CONFIRMED | Direct evidence demonstrates the issue |
+| LIKELY | Evidence shows a credible risk, but more validation is needed |
+| UNVERIFIED | No test or check has been run yet (D-02b). If the issue *cannot* be verified with the available access, use verdict UNVERIFIABLE on the control instead (D-02c). |
+| INCONCLUSIVE | Tested, but the result is ambiguous (D-02b) |
+
+## Work status — D-03b
+
+| Value | Meaning |
+|---|---|
+| NOT_STARTED | No work begun |
+| READY | Dependencies are met and acceptance criteria are defined |
+| IN_PROGRESS | Being implemented |
+| IN_REVIEW | Under review by a reviewer who is not the author (GOV-AUTH-011) |
+| IMPLEMENTED_UNVERIFIED | Review passed; verification still pending |
+| VERIFIED | Acceptance criteria met, with evidence (GOV-EVID-013) |
+| DONE | VERIFIED and accepted by the approver, recorded in `accepted_by` |
+| BLOCKED | Waiting on a decision, access or dependency. The blocker must be named. |
+| NOT_APPLICABLE | Not applicable. The `justification` field is required. |
+
+## Test result — D-03a
+
+NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
+
+## Complexity and effort — D-05
+
+- **complexity:** LOW, MEDIUM, HIGH. Measures risk and difficulty.
+- **effort:** S, M, L, XL. Measures size. No time units.
+
+## Domain enumerations (kept verbatim from their sources)
+
+| Field | Source | Values |
+|---|---|---|
+| validation_status | D04 §3 | CONFIRMED, PARTIALLY_CONFIRMED, FALSE_POSITIVE, ALREADY_FIXED, UNVERIFIABLE, OUT_OF_SCOPE |
+| disposition | D01 §4 | See the table below |
+| disposition_confidence | D01 §4 | HIGH, MEDIUM, LOW |
+| provenance | D11 §1 | CONFIRMED, INFERRED, PROPOSED, UNKNOWN |
+| control_claim_status | D09 §6 | CONFIRMED, PARTIALLY_CONFIRMED, NOT_CONFIRMED, NOT_TESTED, NOT_APPLICABLE |
+| applicability | D05 §13 | MANDATORY, RECOMMENDED, OPTIONAL, NOT_APPLICABLE |
+| test_type | D07 §3 | POSITIVE, NEGATIVE, EDGE_CASE |
+
+## Disposition meanings (D01 §4, verbatim)
+
+| Value | Meaning |
+|---|---|
+| CONNECTED | Functionality is implemented and properly connected. |
+| MISSING_UI | Backend exists but a justified user interface is missing. |
+| MISSING_CALLER | Required application or integration caller is missing. |
+| MISSING_WORKER | Background processing or scheduled execution is missing. |
+| INCOMPLETE | Implementation or workflow is unfinished. |
+| MANUAL | Intentionally operated manually. |
+| DUPLICATE | Redundant implementation exists. |
+| OBSOLETE | Superseded or no longer required. |
+| DEAD | Confirmed unnecessary functionality. |
+| UNCLEAR | Insufficient evidence to determine its purpose. |
+
+## New in W1 (needs approval)
+
+**task_type:** FEATURE, BUGFIX, SECURITY_FIX, REFACTOR, REMOVAL, DOCS, AUDIT, CHORE.
+
+This field is needed to apply three decisions:
+- D-16: every bug fix has a regression test.
+- D-11: removals need named approval.
+- D-22: AUDIT tasks need no approval.
+
+`task.schema.json` already requires the field so these decisions can be enforced. The values themselves are still **pending your approval**.
+
+## Rules
+
+### GOV-VOC-001 · MUST
+
+Every enumerated field in a harness artifact (finding, task, requirement, test case, control assessment, report, KB document) uses only the values defined in `vocabularies.json`. Legacy terms are converted with the synonym map before they are stored.
+
+- **Concepts:** C040, C048, C049, C050, C051, C052
+- **Sources:** D06§14; D08§7; D03§8; D06§11; D07§2; D08§5P4; D09§7; D12§5; D01§5E; D02§4; D04§6; D05§14; D09§10; D13§8; D02§10; D05§9; D10§11; D07§3; D10§9; D03§9; D04§5; D10§15; D13§7; decision-log D-01 D-02 D-03 D-05
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Schema enum validation.
+- **Enforceability:** E-DET
+- **Checks:** CHK-VOCAB-VALID, CHK-KB-VOCAB-SYNC
+
+### GOV-VOC-002 · MUST
+
+Severity applies to findings, and priority applies to tasks and requirements. Never use a severity value as a priority, or a priority value as a severity.
+
+- **Concepts:** C048, C049
+- **Sources:** D03§8; D06§11; D07§2; D08§5P4; D09§7; D12§5; D01§5E; D02§4; D04§6; D05§14; D09§10; D13§8; decision-log D-01
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Schema: finding has severity, task has priority.
+- **Enforceability:** E-DET
+- **Checks:** CHK-SCHEMA-VALID
+
+### GOV-VOC-003 · MUST
+
+Assign priority by judgment, informed by severity, dependencies (critical path) and business value. It is not computed mechanically from severity.
+
+- **Concepts:** C274
+- **Sources:** D02§4; D04§6; decision-log D-01b
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Review.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+
+### GOV-VOC-004 · MUST
+
+Record complexity (risk and difficulty) and effort (size) as separate fields. Effort never uses time units.
+
+- **Concepts:** C052, C277
+- **Sources:** D03§9; D04§5; D09§10; D10§15; D13§7; D02§9; decision-log D-05
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Schema.
+- **Enforceability:** E-DET
+- **Checks:** CHK-SCHEMA-VALID
+
+### GOV-VOC-005 · MUST
+
+Work status follows this lifecycle:
+
+NOT_STARTED → READY → IN_PROGRESS → IN_REVIEW → IMPLEMENTED_UNVERIFIED → VERIFIED → DONE
+
+BLOCKED and NOT_APPLICABLE may be entered from any state.
+
+- READY requires the dependencies to be met and the acceptance criteria to be defined.
+- BLOCKED requires the blocker to be named.
+- NOT_APPLICABLE requires a justification.
+- DONE requires VERIFIED **and** acceptance by the approver (`accepted_by`).
+
+- **Concepts:** C050
+- **Sources:** D02§10; D05§9; D06§11; D10§11; decision-log D-03b
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Status transition validation.
+- **Enforceability:** E-DET
+- **Checks:** —

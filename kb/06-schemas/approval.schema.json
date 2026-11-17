@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approval.schema.json",
+  "title": "Approval (K088)",
+  "description": "Harness-owned approval object (GOV-AUTH-004, D-11). Playbooks may request but never create one.",
+  "x-kb-id": "K088",
+  "x-sources": [
+    "decision-log D-11",
+    "D05 §15 Stage C",
+    "D06 §15"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "approver",
+    "scope",
+    "granted_at",
+    "expires_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^APR-[A-Za-z0-9-]+$"
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[A-Za-z0-9-]+$"
+      },
+      "minItems": 1
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "conditions": {
+      "type": "string"
+    }
+  }
+}

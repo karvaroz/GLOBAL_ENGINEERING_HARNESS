@@ -1,0 +1,54 @@
+{
+  "id": "SK-review-validation",
+  "name": "Review validation",
+  "purpose": "Validate an external review.",
+  "when_to_use": "A review document is supplied.",
+  "modes": [
+    "brownfield-audit"
+  ],
+  "required_context": [
+    "K010",
+    "K011",
+    "K012",
+    "K013",
+    "K025"
+  ],
+  "inspection_procedure": [
+    "Read review",
+    "Trace each finding"
+  ],
+  "required_evidence": [
+    "file:line per finding"
+  ],
+  "applicable_standards": [
+    "GOV-EVID-015"
+  ],
+  "allowed_actions": [
+    "read files",
+    "run existing tests"
+  ],
+  "execution_steps": [
+    "..."
+  ],
+  "validation_requirements": [
+    "every finding has validation_status"
+  ],
+  "expected_report_format": "report-templates.md T2 + T5",
+  "acceptance_criteria": [
+    "100% findings dispositioned"
+  ],
+  "inputs": [
+    {
+      "name": "review_path",
+      "description": "Path to review",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "finding.schema.json",
+    "task.schema.json"
+  ],
+  "depends_on": [
+    "K025"
+  ]
+}

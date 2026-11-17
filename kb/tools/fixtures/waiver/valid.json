@@ -1,0 +1,15 @@
+{
+  "id": "WVR-001",
+  "rule_ids": [
+    "QA-STRAT-007"
+  ],
+  "scope": [
+    "TASK-031"
+  ],
+  "justification": "Legacy module has no test harness yet",
+  "risk_accepted": "Regression undetected until TASK-040",
+  "approver": "human:approver-1",
+  "granted_at": "2026-11-12",
+  "expires_at": "2027-02-12",
+  "review_at": "2027-01-12"
+}

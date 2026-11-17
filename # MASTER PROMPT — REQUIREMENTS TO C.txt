@@ -1,0 +1,377 @@
+# MASTER PROMPT — REQUIREMENTS TO COMPREHENSIVE QA & TEST PLAN
+
+## ROLE
+
+Act as a Senior QA Architect, Test Engineer, Application Security Specialist, Business Analyst, and Test Automation Engineer.
+
+Your task is to analyze the provided requirements documentation and transform it into a complete, traceable, implementation-ready Quality Assurance and Testing Plan.
+
+The objective is to ensure that every documented requirement can be validated through appropriate test cases, user journeys, security checks, permissions tests, and measurable acceptance criteria.
+
+## 1. DISCOVER AND ANALYZE THE SOURCE
+
+Before creating anything:
+
+1. Identify and read all relevant requirements documents (`.md`, `.txt`, `.pdf`, `.docx`, etc.).
+2. Identify the primary source of truth.
+3. Inspect the existing project structure, architecture, database schema, APIs, integrations, authentication, authorization, and existing tests.
+4. Extract every requirement, business rule, constraint, dependency, assumption, and acceptance criterion.
+5. Preserve original requirement IDs and references.
+6. Identify duplicated, conflicting, incomplete, ambiguous, and undocumented requirements.
+
+**Important:**
+- Do not invent requirements.
+- Do not assume functionality exists just because it is documented.
+- Do not assume functionality works because code exists.
+- Distinguish documented requirements from actual implementation and verified behavior.
+- Record missing information instead of silently making assumptions.
+
+## 2. REQUIREMENTS TRACEABILITY MATRIX
+
+Create a complete requirements-to-tests traceability matrix.
+
+For every requirement, identify:
+
+- Requirement ID
+- Requirement description
+- Business objective
+- Related module/component
+- User type or role
+- Expected behavior
+- Preconditions
+- Acceptance criteria
+- Positive test cases
+- Negative test cases
+- Security implications
+- Priority (Critical / High / Medium / Low)
+- Test status
+- Evidence required
+
+Every requirement must map to one or more test cases.
+
+## 3. FUNCTIONAL TEST CASES
+
+Create detailed test cases covering:
+
+- Core functionality
+- Business rules and validations
+- Forms and input validation
+- CRUD operations
+- API endpoints
+- Database operations
+- Calculations and workflows
+- Notifications and integrations
+- File uploads and downloads
+- Search, filters, sorting, and pagination
+- Error handling
+- Edge cases
+- Invalid, missing, duplicated, and unexpected data
+- Concurrent operations
+- State transitions
+- Data consistency
+
+For every test case include:
+
+| Field | Description |
+|---|---|
+| Test ID | Unique identifier |
+| Requirement ID | Original requirement reference |
+| Test scenario | What is being tested |
+| Preconditions | Required initial state |
+| Test data | Data required |
+| Steps | Exact execution steps |
+| Expected result | Verifiable expected behavior |
+| Priority | Critical / High / Medium / Low |
+| Type | Positive / Negative / Edge case |
+| Automation | Manual / Automated / Candidate |
+| Status | Not run / Pass / Fail / Blocked |
+
+## 4. USER JOURNEY AND END-TO-END TESTING
+
+Identify every user type and create realistic end-to-end scenarios.
+
+Cover:
+
+- First-time user experience
+- Registration and onboarding
+- Authentication and logout
+- Main workflows
+- User profile management
+- Data creation and updates
+- Approval workflows
+- Notifications
+- Document workflows
+- Financial transactions, where applicable
+- Administrative workflows
+- Error and recovery scenarios
+- Account deactivation and reactivation
+
+Test complete workflows from beginning to end, not just isolated screens or API calls.
+
+Include expected outcomes at every important step.
+
+## 5. ROLES, PERMISSIONS AND ACCESS CONTROL
+
+Extract all user roles and create a complete role-permission matrix.
+
+Test:
+
+- What each role can view.
+- What each role can create.
+- What each role can edit.
+- What each role can delete.
+- What each role can approve.
+- What each role can export.
+- What each role can manage.
+- Which records each role can access.
+- Whether access is restricted by organization, ownership, assignment, or other documented rules.
+
+Include:
+
+- Unauthorized access attempts.
+- Privilege escalation.
+- Horizontal access attacks.
+- Vertical access attacks.
+- Direct URL access.
+- API access without permission.
+- Access after role changes.
+- Access after account deactivation.
+- Cross-user and cross-organization data access.
+
+Verify that frontend restrictions are also enforced by backend authorization.
+
+## 6. SECURITY TESTING
+
+Use applicable OWASP guidance and the actual project architecture.
+
+Cover:
+
+- Authentication
+- Authorization
+- Session management
+- Password security
+- MFA, if applicable
+- Broken access control
+- IDOR/BOLA
+- SQL injection
+- XSS
+- CSRF
+- SSRF, where applicable
+- File upload vulnerabilities
+- API security
+- Rate limiting
+- Input validation
+- Output encoding
+- Sensitive data exposure
+- Secrets management
+- Logging and audit trails
+- Encryption in transit and at rest
+- Security headers
+- CORS configuration
+- Dependency vulnerabilities
+- Database security
+- Row-level security (RLS), if applicable
+- Backup and recovery security
+
+For each security test, specify the attack scenario, execution method, expected secure behavior, severity, and evidence required.
+
+Never perform destructive or unauthorized testing against production systems.
+
+## 7. DATA INTEGRITY AND DATABASE TESTING
+
+Validate:
+
+- Database constraints
+- Required fields
+- Foreign keys
+- Unique constraints
+- Relationships
+- Referential integrity
+- Transactions and rollbacks
+- Duplicate prevention
+- Concurrent updates
+- Data consistency
+- Soft deletes and permanent deletes
+- Audit history
+- Data isolation
+- Migration compatibility
+- Backup and restoration
+
+Test that failed operations do not leave partial or inconsistent data.
+
+## 8. API AND INTEGRATION TESTING
+
+For every API endpoint and external integration, document:
+
+- Endpoint and HTTP method
+- Authentication requirements
+- Required permissions
+- Request schema
+- Response schema
+- Validation rules
+- Success scenarios
+- Failure scenarios
+- Rate limits
+- Timeout behavior
+- Retry behavior
+- Idempotency, where applicable
+- Logging and monitoring
+
+Test invalid tokens, missing permissions, malformed payloads, unexpected responses, service failures, and integration outages.
+
+## 9. NON-FUNCTIONAL TESTING
+
+Define measurable tests for:
+
+- Performance
+- Load
+- Stress
+- Scalability
+- Availability
+- Reliability
+- Accessibility
+- Browser compatibility
+- Mobile responsiveness
+- Usability
+- Error recovery
+- Observability
+
+Do not invent performance targets. Extract documented thresholds where available and mark missing targets as requiring clarification.
+
+## 10. TEST AUTOMATION STRATEGY
+
+Inspect the existing testing tools and architecture before recommending new dependencies.
+
+Define which tests should be:
+
+- Unit tests
+- Integration tests
+- API tests
+- Component tests
+- End-to-end tests
+- Security tests
+- Regression tests
+- Smoke tests
+- Performance tests
+
+Identify:
+
+- Existing test coverage
+- Missing test coverage
+- Recommended automation tools
+- Test data requirements
+- Environment requirements
+- CI/CD integration
+- Execution frequency
+- Reporting and evidence storage
+
+Prioritize automation based on business risk and regression impact.
+
+## 11. DEFECT AND GAP REGISTER
+
+Create a separate register for:
+
+- Missing requirements
+- Ambiguous requirements
+- Missing acceptance criteria
+- Unimplemented functionality
+- Incorrect behavior
+- Security gaps
+- Permission gaps
+- Missing tests
+- Integration risks
+- Technical dependencies
+- Environment blockers
+
+For every issue, include severity, impact, related requirement, recommended action, and responsible area.
+
+## 12. RELEASE READINESS AND ACCEPTANCE CRITERIA
+
+Define measurable release gates.
+
+At minimum, evaluate:
+
+- Critical requirements validated.
+- Critical and high-priority tests passed.
+- No unresolved critical security vulnerabilities.
+- Role and permission tests passed.
+- Data integrity validated.
+- Critical user journeys passed.
+- Regression testing completed.
+- Integration testing completed.
+- Backup and recovery requirements validated.
+- Known limitations documented.
+- Required evidence available.
+
+A release must not be marked ready based on assumptions or incomplete evidence.
+
+## 13. REQUIRED DELIVERABLES
+
+Create a structured documentation directory (adapt to the existing project conventions):
+
+`docs/qa/`
+
+Generate:
+
+1. `README.md` — QA strategy and navigation.
+2. `requirements-traceability.md` — Complete requirement mapping.
+3. `functional-test-cases.md` — Functional test scenarios.
+4. `user-journeys.md` — End-to-end user workflows.
+5. `role-permission-matrix.md` — Role and access-control tests.
+6. `security-test-plan.md` — Application and infrastructure security tests.
+7. `database-data-integrity-tests.md` — Database and data validation.
+8. `api-integration-tests.md` — API and integration scenarios.
+9. `non-functional-test-plan.md` — Performance, accessibility, reliability, etc.
+10. `automation-strategy.md` — Test automation architecture.
+11. `defect-and-gap-register.md` — Identified risks and missing information.
+12. `release-readiness-checklist.md` — Release gates and acceptance criteria.
+
+Adapt the deliverables when necessary, but do not omit relevant testing areas.
+
+## 14. EXECUTION RULES
+
+- Start with discovery and analysis.
+- Do not modify application functionality while preparing the QA documentation.
+- Do not change the database schema or run migrations.
+- Do not deploy or modify production environments.
+- Do not claim tests passed unless they were actually executed.
+- Do not fabricate screenshots, logs, test results, or evidence.
+- Use unique, traceable IDs for all test cases.
+- Maintain links between requirements, test cases, defects, and release gates.
+- Reuse existing tools and conventions wherever possible.
+- Separate recommendations from confirmed project facts.
+- Prioritize risks based on business impact and exploitability.
+
+## 15. FINAL QUALITY REVIEW
+
+Before finishing, verify:
+
+1. Every source requirement has been accounted for.
+2. Every requirement maps to at least one test or an explicitly documented blocker.
+3. All user roles have been evaluated.
+4. All relevant permissions have positive and negative tests.
+5. Security scenarios cover the actual architecture.
+6. Critical user journeys have end-to-end coverage.
+7. Acceptance criteria are measurable.
+8. No unsupported assumptions are presented as facts.
+9. All deliverables are internally consistent.
+10. The documentation is actionable by developers and QA engineers.
+
+## FINAL REPORT
+
+At completion, provide:
+
+- Requirements analyzed.
+- Total requirements identified.
+- Total test cases generated.
+- Coverage by functional area.
+- Coverage by user role.
+- Security test coverage.
+- Automation opportunities.
+- Critical risks and gaps.
+- Missing information requiring clarification.
+- Recommended implementation/testing priorities.
+- Files created or modified.
+- Items that could not be verified.
+
+**Final objective:** Transform the requirements documentation into a complete, traceable, risk-based QA system that allows a development team to systematically verify functionality, user experience, security, permissions, data integrity, integrations, and release readiness.

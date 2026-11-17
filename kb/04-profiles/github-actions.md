@@ -1,0 +1,146 @@
+---
+id: K062
+title: GitHub Actions Profile
+layer: profile
+domains: [CICD]
+scope: tech
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-12
+depends_on: [K048, K061, K037]
+related: [K111, K011]
+sources: [D06 §8, D03 §7, decision-log D-14 D-15]
+supersedes: []
+---
+
+# GitHub Actions Profile
+
+## Purpose
+
+This is the first technology profile (D-14). It applies when a project uses GitHub Actions for CI/CD. It extends the CI/CD standard (K048, not written yet) and the supply-chain standard (K037).
+
+A profile may only make rules stricter. It never relaxes a universal MUST.
+
+## Rules
+
+### CICD-GHA-001 · MUST
+
+Run workflows on pull requests and relevant branches covering:
+
+1. code quality;
+2. security scanning;
+3. dependency auditing;
+4. automated tests;
+5. build validation;
+6. secret detection.
+
+- **Concepts:** C230
+- **Sources:** D05§6; D06§8; D10§4
+- **Origin:** source
+- **Status:** draft
+- **Verification:** Workflow inventory.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+
+### CICD-GHA-002 · MUST
+
+No workflow deploys to production automatically. A production deployment job requires a manual human approval step.
+
+- **Concepts:** C234
+- **Sources:** D06§8; decision-log D-14
+- **Origin:** source
+- **Status:** draft
+- **Verification:** Parse workflow YAML for production deploy jobs and approval gating.
+- **Enforceability:** E-DET
+- **Checks:** CHK-NO-PROD-AUTODEPLOY
+- **Note:** Mechanism example (origin new, needs approval): a GitHub environment with required reviewers.
+
+### CICD-GHA-003 · MUST
+
+Pin every third-party action to a full commit SHA.
+
+- **Concepts:** —
+- **Sources:** decision-log D-14
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Regex over uses: lines.
+- **Enforceability:** E-DET
+- **Checks:** CHK-GHA-PINNED-ACTIONS
+
+### CICD-GHA-004 · MUST
+
+Provide secrets through GitHub encrypted secrets or environments, scoped to the jobs that need them (logging: SEC-LOG-001). Declare least-privilege `permissions` for the workflow token in every workflow.
+
+- **Concepts:** C125
+- **Sources:** D03§3; D06§6; D08§3A03; D11§5; D12§3B; decision-log D-14 (secret scoping)
+- **Origin:** new
+- **Status:** draft
+- **Verification:** Workflow review.
+- **Enforceability:** E-DET
+- **Checks:** —
+- **Note:** Least-privilege token permissions are new in W2 (derived from SEC-AUTHZ-003). Needs approver.
+
+### CICD-GHA-005 · SHOULD
+
+Use the free default toolchain (D-15 revised). Existing equivalent tooling satisfies this rule (D-28):
+
+- Gitleaks for secrets (organization accounts need a free licence key for gitleaks-action);
+- Semgrep CE for SAST (rules licensed for internal, non-SaaS use);
+- Dependabot plus the stack's native audit for dependencies;
+- CodeQL optionally, on public repositories only.
+
+- **Concepts:** C017, C142
+- **Sources:** D03§1.11; D05§6; D06§2.9; D06§8; D08§8; D10§4; D03§7; D06§6; D09§5; decision-log D-15 (revised); decision-log D-28; outdated-content.md §6.2
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Workflow inventory vs. tooling catalog (K111).
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+
+### CICD-GHA-006 · MUST
+
+Protect the default branch: merging requires the CICD-GHA-001 checks to pass as required status checks.
+
+- **Concepts:** C230
+- **Sources:** D05§6; D06§8; D10§4; decision-log D-14 (required checks); D11 §4
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Repository branch-protection settings.
+- **Enforceability:** E-DET
+- **Checks:** —
+
+### CICD-GHA-007 · MUST
+
+CI workflows run the same checks as the project's local check scripts, with clear output and meaningful exit codes.
+
+- **Concepts:** C232
+- **Sources:** D05§6; decision-log D-14
+- **Origin:** source
+- **Status:** draft
+- **Verification:** Compare workflow steps with local script.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-CI-LOCAL-PARITY
+
+### CICD-GHA-008 · MUST
+
+Quality gates block a merge when any of these is true:
+
+- a new lint, format or type violation compared with the default branch;
+- a new SAST finding at blocking severity;
+- a suppression added without a waiver;
+- a new critical dependency vulnerability;
+- an exposed secret;
+- a failing critical test;
+- a failing build.
+
+Existing violations are baselined, not hidden (GOV-PRIN-010).
+
+- **Concepts:** C230, C233
+- **Sources:** D05§6; D06§8; D10§4; D05§13; D10§3; decision-log D-15 (revised)
+- **Origin:** decision
+- **Status:** draft
+- **Verification:** Workflow inspection; gate run results.
+- **Enforceability:** E-DET
+- **Checks:** CHK-LINT-FORMAT-TYPES, CHK-SAST-NEW, CHK-SUPPRESSION-WAIVER, CHK-DEPS-VULN, CHK-SECRETS-TREE, CHK-TESTS-CRITICAL, CHK-BUILD

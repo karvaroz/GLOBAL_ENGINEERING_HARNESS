@@ -1,0 +1,388 @@
+# source-map.yaml — generated from the 13 source files (read-only).
+# Headings are copied verbatim (line numbers are 1-based, as in the source).
+# canonical_targets reference document IDs defined in knowledge-architecture.md.
+schema_version: 1
+generated: 2026-11-12
+source_root: "."
+requested_extension: .md
+observed_extension: .txt
+note: "No .md files exist in the source root. All 13 files are .txt containing Markdown syntax and were treated as the corpus."
+documents:
+  - id: D01
+    code: DCA
+    path: "./DEAD CODE & UNWIRED FUNCTIONALITY AUDIT.txt"
+    sha256: 9101bc986c96c9365e351971736bac9b3f6eb9c5927668466d9396af8930543e
+    size_bytes: 9447
+    lines: 266
+    read_status: READ_FULL
+    canonical_targets: [K074, K012, K013, K022, K031]
+    headings:
+      - {line: 1, level: 1, text: "GENERIC PROMPT — FULL REPOSITORY DEAD CODE & UNWIRED FUNCTIONALITY AUDIT"}
+      - {line: 3, level: 2, text: "1. OBJECTIVE"}
+      - {line: 13, level: 2, text: "2. SCOPE OF INVESTIGATION"}
+      - {line: 32, level: 2, text: "3. INVESTIGATION METHODOLOGY"}
+      - {line: 34, level: 3, text: "A. Identify potentially unused components"}
+      - {line: 51, level: 3, text: "B. Perform bidirectional dependency tracing"}
+      - {line: 80, level: 3, text: "C. Investigate the intended business purpose"}
+      - {line: 99, level: 2, text: "4. CLASSIFY EVERY FINDING"}
+      - {line: 120, level: 2, text: "5. REQUIRED INVESTIGATION REPORT"}
+      - {line: 128, level: 3, text: "A. Executive summary"}
+      - {line: 141, level: 3, text: "B. Master findings table"}
+      - {line: 152, level: 3, text: "C. Missing functionality"}
+      - {line: 165, level: 3, text: "D. Redundancy and removal opportunities"}
+      - {line: 177, level: 3, text: "E. Prioritized implementation backlog"}
+      - {line: 196, level: 2, text: "6. IMPLEMENTATION RULES"}
+      - {line: 227, level: 2, text: "7. COMPLETION CRITERIA"}
+      - {line: 246, level: 2, text: "8. EXECUTION INSTRUCTIONS"}
+  - id: D02
+    code: PLN
+    path: "./PROJECT PLANNING.txt"
+    sha256: ebda6d273b8c7e4d301bdf745bd881c256f609d243b5e5c210c56df33721e0da
+    size_bytes: 11256
+    lines: 359
+    read_status: READ_FULL
+    canonical_targets: [K077, K022, K020, K016, K013, K053]
+    headings:
+      - {line: 1, level: 1, text: "UNIVERSAL PROJECT PLANNING & EXECUTION STRATEGY"}
+      - {line: 3, level: 2, text: "ROLE"}
+      - {line: 15, level: 2, text: "1. UNDERSTAND THE PROJECT"}
+      - {line: 43, level: 2, text: "2. ANALYZE REQUIREMENTS"}
+      - {line: 77, level: 2, text: "3. IDENTIFY PROJECT WORKSTREAMS"}
+      - {line: 108, level: 2, text: "4. DEFINE PRIORITIES"}
+      - {line: 132, level: 2, text: "5. BREAK DOWN WORK INTO ACTIONABLE TASKS"}
+      - {line: 158, level: 2, text: "6. PLAN DELEGATION AND PARALLEL EXECUTION"}
+      - {line: 186, level: 2, text: "7. IDENTIFY EVERYTHING NEEDED"}
+      - {line: 217, level: 2, text: "8. IDENTIFY RISKS AND MITIGATION STRATEGIES"}
+      - {line: 240, level: 2, text: "9. DEFINE MILESTONES AND EXECUTION SEQUENCE"}
+      - {line: 262, level: 2, text: "10. DEFINE PROJECT TRACKING"}
+      - {line: 283, level: 2, text: "11. REQUIRED PLANNING DELIVERABLES"}
+      - {line: 302, level: 2, text: "12. FINAL REPORT"}
+      - {line: 306, level: 3, text: "A. Project understanding"}
+      - {line: 309, level: 3, text: "B. Current state assessment"}
+      - {line: 312, level: 3, text: "C. Requirements analysis"}
+      - {line: 315, level: 3, text: "D. Workstreams and priorities"}
+      - {line: 318, level: 3, text: "E. Task breakdown"}
+      - {line: 321, level: 3, text: "F. Delegation strategy"}
+      - {line: 324, level: 3, text: "G. Dependencies and blockers"}
+      - {line: 327, level: 3, text: "H. Risks"}
+      - {line: 330, level: 3, text: "I. Execution roadmap"}
+      - {line: 333, level: 3, text: "J. Immediate next steps"}
+      - {line: 336, level: 3, text: "K. Questions and decisions required"}
+      - {line: 341, level: 2, text: "OPERATING PRINCIPLES"}
+  - id: D03
+    code: CQA
+    path: "./UNIVERSAL CODE QUALITY, SECURITY & ENGINEERING AUDIT.txt"
+    sha256: c11d9d79424cecc7c44423b5da430d9827ade844f785c01b56bd5752c858c6b5
+    size_bytes: 11266
+    lines: 373
+    read_status: READ_FULL
+    canonical_targets: [K071, K070, K031, K032, K040, K041, K046, K045, K048, K111, K012]
+    headings:
+      - {line: 1, level: 1, text: "MASTER PROMPT — UNIVERSAL CODE QUALITY, SECURITY & ENGINEERING AUDIT"}
+      - {line: 3, level: 2, text: "Role"}
+      - {line: 15, level: 2, text: "1. Critical Rules"}
+      - {line: 34, level: 2, text: "2. Phase 1 — Project Discovery"}
+      - {line: 61, level: 2, text: "3. Phase 2 — Security Audit"}
+      - {line: 65, level: 3, text: "Application security"}
+      - {line: 85, level: 3, text: "API security"}
+      - {line: 97, level: 3, text: "Database security"}
+      - {line: 108, level: 3, text: "Secrets and configuration"}
+      - {line: 117, level: 3, text: "Infrastructure and deployment"}
+      - {line: 132, level: 2, text: "4. Phase 3 — Code Quality and Architecture"}
+      - {line: 169, level: 2, text: "5. Phase 4 — Performance and Reliability"}
+      - {line: 197, level: 2, text: "6. Phase 5 — Testing and Quality Assurance"}
+      - {line: 221, level: 2, text: "7. Phase 6 — Developer Experience and Automation"}
+      - {line: 257, level: 2, text: "8. Phase 7 — Evidence and Findings"}
+      - {line: 284, level: 2, text: "9. Phase 8 — Prioritized Remediation Plan"}
+      - {line: 315, level: 2, text: "10. Required Deliverables"}
+      - {line: 319, level: 3, text: "A. Executive Summary"}
+      - {line: 322, level: 3, text: "B. Technology Inventory"}
+      - {line: 325, level: 3, text: "C. Security Audit"}
+      - {line: 328, level: 3, text: "D. Code Quality Audit"}
+      - {line: 331, level: 3, text: "E. Performance Audit"}
+      - {line: 334, level: 3, text: "F. Testing Gap Analysis"}
+      - {line: 337, level: 3, text: "G. Automation Recommendations"}
+      - {line: 340, level: 3, text: "H. Implementation Plan"}
+      - {line: 345, level: 2, text: "11. Final Audit Summary"}
+      - {line: 363, level: 2, text: "Execution Instructions"}
+  - id: D04
+    code: ICR
+    path: "./# Independent Code Review Validatio.txt"
+    sha256: ddb528649cd5669040daf7a6f85418d04fe995c220331004888592586849b8b9
+    size_bytes: 8570
+    lines: 256
+    read_status: READ_FULL
+    canonical_targets: [K075, K025, K012, K013, K016, K022]
+    headings:
+      - {line: 1, level: 1, text: "Independent Code Review Validation & Implementation Planning"}
+      - {line: 3, level: 2, text: "ROLE"}
+      - {line: 17, level: 2, text: "1. PROJECT DISCOVERY"}
+      - {line: 31, level: 2, text: "2. REVIEW DOCUMENT ANALYSIS"}
+      - {line: 50, level: 2, text: "3. INDEPENDENT CODE VALIDATION"}
+      - {line: 71, level: 3, text: "Validation status"}
+      - {line: 84, level: 2, text: "4. IDENTIFY MISSING ISSUES"}
+      - {line: 110, level: 2, text: "5. ROOT CAUSE AND SOLUTION ANALYSIS"}
+      - {line: 130, level: 2, text: "6. PRIORITIZATION"}
+      - {line: 141, level: 2, text: "7. IMPLEMENTATION ROADMAP"}
+      - {line: 172, level: 2, text: "8. REQUIRED DOCUMENTATION"}
+      - {line: 198, level: 2, text: "9. SCOPE AND EXCLUSIONS"}
+      - {line: 212, level: 2, text: "10. EXECUTION RULES"}
+      - {line: 229, level: 2, text: "11. FINAL VERIFICATION"}
+      - {line: 244, level: 2, text: "FINAL OBJECTIVE"}
+  - id: D05
+    code: BFW
+    path: "./# MASTER PROMPT — BUILD A PROJECT-S.txt"
+    sha256: 82a76717d0f002c2e1083163667c54b09ae513b401ce51af9c94d78b9a6b8253
+    size_bytes: 16049
+    lines: 606
+    read_status: READ_FULL
+    canonical_targets: [K080, K010, K011, K014, K015, K016, K048, K053, K061, K096, K097, K041, K046, K045]
+    headings:
+      - {line: 1, level: 1, text: "MASTER PROMPT — BUILD A PROJECT-SPECIFIC GLOBAL ENGINEERING FRAMEWORK"}
+      - {line: 2, level: 2, text: "Your Engineering Standards, Automation, Code Quality & AI Development System"}
+      - {line: 4, level: 3, text: "1. MISSION"}
+      - {line: 30, level: 3, text: "2. NON-NEGOTIABLE PRINCIPLES"}
+      - {line: 51, level: 3, text: "3. PHASE 1 — COMPLETE PROJECT DISCOVERY"}
+      - {line: 87, level: 3, text: "4. PHASE 2 — DESIGN THE ENGINEERING FRAMEWORK"}
+      - {line: 131, level: 3, text: "5. PHASE 3 — TECHNOLOGY-SPECIFIC PROFILES"}
+      - {line: 165, level: 3, text: "6. PHASE 4 — CODE QUALITY AND AUTOMATION"}
+      - {line: 205, level: 3, text: "7. PHASE 5 — SECURITY ENGINEERING"}
+      - {line: 249, level: 3, text: "8. PHASE 6 — DATABASE AND PERFORMANCE ENGINEERING"}
+      - {line: 294, level: 3, text: "9. PHASE 7 — TESTING AND QUALITY ASSURANCE"}
+      - {line: 330, level: 3, text: "10. PHASE 8 — AI AGENT INSTRUCTIONS AND SKILLS"}
+      - {line: 381, level: 3, text: "11. PHASE 9 — TRACKING AND GOVERNANCE"}
+      - {line: 430, level: 3, text: "12. PHASE 10 — REPOSITORY AND DOCUMENTATION STRUCTURE"}
+      - {line: 456, level: 3, text: "13. PHASE 11 — STRICT ENFORCEMENT"}
+      - {line: 487, level: 3, text: "14. PHASE 12 — IMPLEMENTATION ROADMAP"}
+      - {line: 517, level: 3, text: "15. EXECUTION RULES"}
+      - {line: 557, level: 3, text: "16. FINAL DELIVERABLES"}
+      - {line: 589, level: 2, text: "FINAL OBJECTIVE"}
+  - id: D06
+    code: GEF
+    path: "./# MASTER PROMPT — GLOBAL ENGINEERIN.txt"
+    sha256: 816ca3ec1cd8d39e452b71456316c33a00b0ff1d3fd078e3c36aac45aee82e52
+    size_bytes: 14639
+    lines: 530
+    read_status: READ_FULL
+    canonical_targets: [K080, K010, K011, K031, K032, K060, K045, K048, K046, K047, K013, K053, K095, K111, K110]
+    headings:
+      - {line: 1, level: 1, text: "MASTER PROMPT — GLOBAL ENGINEERING FRAMEWORK"}
+      - {line: 2, level: 2, text: "Code Quality | Security | Testing | Automation | Monitoring | AI Engineering"}
+      - {line: 4, level: 3, text: "1. ROLE AND OBJECTIVE"}
+      - {line: 26, level: 3, text: "2. NON-NEGOTIABLE ENGINEERING PRINCIPLES"}
+      - {line: 59, level: 3, text: "3. PHASE 1 — PROJECT DISCOVERY"}
+      - {line: 116, level: 3, text: "4. PHASE 2 — ENGINEERING STANDARDS"}
+      - {line: 142, level: 3, text: "5. PHASE 3 — CODE QUALITY"}
+      - {line: 183, level: 3, text: "6. PHASE 4 — SECURITY ENGINEERING"}
+      - {line: 254, level: 3, text: "7. PHASE 5 — AUTOMATED TESTING"}
+      - {line: 282, level: 3, text: "8. PHASE 6 — CI/CD AND AUTOMATION"}
+      - {line: 312, level: 3, text: "9. PHASE 7 — PERFORMANCE ENGINEERING"}
+      - {line: 344, level: 3, text: "10. PHASE 8 — MONITORING AND OBSERVABILITY"}
+      - {line: 375, level: 3, text: "11. PHASE 9 — ENGINEERING TRACKING"}
+      - {line: 415, level: 3, text: "12. PHASE 10 — AI ENGINEERING WORKFLOW"}
+      - {line: 445, level: 3, text: "13. IMPLEMENTATION EXECUTION RULES"}
+      - {line: 472, level: 3, text: "14. REQUIRED REPORTING FORMAT"}
+      - {line: 504, level: 3, text: "15. FIRST ACTION — DISCOVERY ONLY"}
+      - {line: 524, level: 3, text: "FINAL OBJECTIVE"}
+  - id: D07
+    code: RQA
+    path: "./# MASTER PROMPT — REQUIREMENTS TO C.txt"
+    sha256: 8a1b26f390f20daaccbdab235c32e4db7b8d5cd82c329b3c2a84986cad848d3f
+    size_bytes: 11686
+    lines: 377
+    read_status: READ_FULL
+    canonical_targets: [K076, K020, K021, K045, K034, K040, K041, K016, K092, K093]
+    headings:
+      - {line: 1, level: 1, text: "MASTER PROMPT — REQUIREMENTS TO COMPREHENSIVE QA & TEST PLAN"}
+      - {line: 3, level: 2, text: "ROLE"}
+      - {line: 11, level: 2, text: "1. DISCOVER AND ANALYZE THE SOURCE"}
+      - {line: 29, level: 2, text: "2. REQUIREMENTS TRACEABILITY MATRIX"}
+      - {line: 52, level: 2, text: "3. FUNCTIONAL TEST CASES"}
+      - {line: 89, level: 2, text: "4. USER JOURNEY AND END-TO-END TESTING"}
+      - {line: 113, level: 2, text: "5. ROLES, PERMISSIONS AND ACCESS CONTROL"}
+      - {line: 143, level: 2, text: "6. SECURITY TESTING"}
+      - {line: 180, level: 2, text: "7. DATA INTEGRITY AND DATABASE TESTING"}
+      - {line: 202, level: 2, text: "8. API AND INTEGRATION TESTING"}
+      - {line: 222, level: 2, text: "9. NON-FUNCTIONAL TESTING"}
+      - {line: 241, level: 2, text: "10. TEST AUTOMATION STRATEGY"}
+      - {line: 270, level: 2, text: "11. DEFECT AND GAP REGISTER"}
+      - {line: 288, level: 2, text: "12. RELEASE READINESS AND ACCEPTANCE CRITERIA"}
+      - {line: 308, level: 2, text: "13. REQUIRED DELIVERABLES"}
+      - {line: 331, level: 2, text: "14. EXECUTION RULES"}
+      - {line: 345, level: 2, text: "15. FINAL QUALITY REVIEW"}
+      - {line: 360, level: 2, text: "FINAL REPORT"}
+  - id: D08
+    code: SEC
+    path: "./# ROLE Senior Application Security.txt"
+    sha256: 89708eec9978ebcd60dd2a0a313d1debbefe45c9a5cd921b23af385d091564a0
+    size_bytes: 10137
+    lines: 315
+    read_status: READ_FULL
+    canonical_targets: [K072, K032, K033, K034, K035, K036, K037, K038, K110, K111, K095]
+    headings:
+      - {line: 1, level: 1, text: "ROLE: Senior Application Security Engineer & OWASP Security Auditor"}
+      - {line: 7, level: 2, text: "1. PRIMARY OBJECTIVE"}
+      - {line: 20, level: 2, text: "2. MANDATORY RULES"}
+      - {line: 37, level: 2, text: "3. SECURITY AUDIT SCOPE"}
+      - {line: 41, level: 3, text: "A01 — Broken Access Control"}
+      - {line: 51, level: 3, text: "A02 — Security Misconfiguration"}
+      - {line: 61, level: 3, text: "A03 — Software Supply Chain Failures"}
+      - {line: 71, level: 3, text: "A04 — Cryptographic Failures"}
+      - {line: 79, level: 3, text: "A05 — Injection"}
+      - {line: 89, level: 3, text: "A06 — Insecure Design"}
+      - {line: 99, level: 3, text: "A07 — Authentication Failures"}
+      - {line: 110, level: 3, text: "A08 — Software or Data Integrity Failures"}
+      - {line: 119, level: 3, text: "A09 — Security Logging and Alerting Failures"}
+      - {line: 129, level: 3, text: "A10 — Mishandling of Exceptional Conditions"}
+      - {line: 138, level: 2, text: "4. ADDITIONAL TECHNICAL SECURITY CHECKS"}
+      - {line: 160, level: 2, text: "5. AUDIT METHODOLOGY"}
+      - {line: 238, level: 2, text: "6. REQUIRED DELIVERABLES"}
+      - {line: 257, level: 2, text: "7. REPORT FORMAT"}
+      - {line: 274, level: 2, text: "8. AUTOMATED SECURITY TOOLING"}
+      - {line: 290, level: 2, text: "9. FINAL REQUIREMENTS"}
+      - {line: 305, level: 2, text: "10. EXECUTION INSTRUCTIONS"}
+  - id: D09
+    code: WST
+    path: "./# ROLE Senior Application Security 2.txt"
+    sha256: c2142f8bab091f62bf2ea19418a841eb01e1e1b2d3723dc7d708962d5145b3f4
+    size_bytes: 13489
+    lines: 430
+    read_status: READ_FULL
+    canonical_targets: [K073, K032, K033, K034, K035, K036, K038, K012, K110, K025]
+    headings:
+      - {line: 1, level: 1, text: "ROLE: Senior Application Security Auditor — OWASP WSTG"}
+      - {line: 19, level: 2, text: "1. NON-NEGOTIABLE RULES"}
+      - {line: 37, level: 2, text: "2. PHASE 1 — REPOSITORY DISCOVERY"}
+      - {line: 90, level: 2, text: "3. PHASE 2 — BUILD THE OWASP WSTG TEST MATRIX"}
+      - {line: 96, level: 3, text: "4.1 Information Gathering"}
+      - {line: 103, level: 3, text: "4.2 Configuration and Deployment Management"}
+      - {line: 113, level: 3, text: "4.3 Identity Management"}
+      - {line: 120, level: 3, text: "4.4 Authentication"}
+      - {line: 130, level: 3, text: "4.5 Authorization"}
+      - {line: 140, level: 3, text: "4.6 Session Management"}
+      - {line: 150, level: 3, text: "4.7 Input Validation"}
+      - {line: 165, level: 3, text: "4.8 Error Handling"}
+      - {line: 172, level: 3, text: "4.9 Weak Cryptography"}
+      - {line: 180, level: 3, text: "4.10 Business Logic"}
+      - {line: 191, level: 3, text: "4.11 Client-side Testing"}
+      - {line: 218, level: 2, text: "4. PHASE 3 — STATIC SECURITY AUDIT"}
+      - {line: 257, level: 2, text: "5. PHASE 4 — DYNAMIC SECURITY VALIDATION"}
+      - {line: 286, level: 2, text: "6. PHASE 5 — VALIDATE EXISTING SECURITY CONTROLS"}
+      - {line: 310, level: 2, text: "7. PHASE 6 — FINDING CLASSIFICATION"}
+      - {line: 345, level: 2, text: "8. PHASE 7 — REQUIRED REPORTS"}
+      - {line: 365, level: 2, text: "9. EXECUTIVE SUMMARY"}
+      - {line: 384, level: 2, text: "10. REMEDIATION PLANNING"}
+      - {line: 410, level: 2, text: "11. FINAL EXECUTION RULES"}
+  - id: D10
+    code: UEE
+    path: "./# UNIVERSAL ENGINEERING EXCELLENCE.txt"
+    sha256: 0403b457b8776f81ec10e8ee055f475e1db4641e35d306645b8b2243e4621264
+    size_bytes: 16896
+    lines: 666
+    read_status: READ_FULL
+    canonical_targets: [K080, K030, K031, K048, K032, K041, K046, K043, K045, K053, K016, K051, K047, K026, K052]
+    headings:
+      - {line: 1, level: 1, text: "UNIVERSAL ENGINEERING EXCELLENCE FRAMEWORK"}
+      - {line: 2, level: 2, text: "Software Quality, Architecture, Automation, Security, Performance & AI Engineering"}
+      - {line: 16, level: 1, text: "1. PROJECT DISCOVERY AND TECHNICAL ASSESSMENT"}
+      - {line: 47, level: 1, text: "2. SOFTWARE ARCHITECTURE AND SYSTEM DESIGN"}
+      - {line: 88, level: 1, text: "3. CODE QUALITY AND ENGINEERING STANDARDS"}
+      - {line: 125, level: 1, text: "4. AUTOMATION AND CI/CD"}
+      - {line: 173, level: 1, text: "5. SECURITY ENGINEERING — DEVSECOPS"}
+      - {line: 224, level: 1, text: "6. DATABASE ENGINEERING"}
+      - {line: 260, level: 1, text: "7. PERFORMANCE ENGINEERING"}
+      - {line: 289, level: 1, text: "8. FRONTEND, UX/UI AND DESIGN SYSTEM"}
+      - {line: 335, level: 1, text: "9. TESTING AND QUALITY ASSURANCE"}
+      - {line: 372, level: 1, text: "10. AI ENGINEERING SKILLS AND DEVELOPMENT STANDARDS"}
+      - {line: 442, level: 1, text: "11. PROJECT TRACKING AND TRACEABILITY"}
+      - {line: 483, level: 1, text: "12. DOCUMENTATION AND KNOWLEDGE MANAGEMENT"}
+      - {line: 509, level: 1, text: "13. OBSERVABILITY AND OPERATIONS"}
+      - {line: 531, level: 1, text: "14. DEPLOYMENT AND RELEASE ENGINEERING"}
+      - {line: 561, level: 1, text: "15. IMPLEMENTATION ROADMAP"}
+      - {line: 597, level: 1, text: "16. ENGINEERING RULES — NON-NEGOTIABLE"}
+      - {line: 619, level: 1, text: "17. REQUIRED FINAL DELIVERABLES"}
+      - {line: 641, level: 1, text: "18. EXECUTION INSTRUCTIONS"}
+  - id: D11
+    code: SYS
+    path: "./# UNIVERSAL MASTER PROMPT — SYSTEM.txt"
+    sha256: a9fc293161ae861eb20d9097cb749a1b12f05773e3c5f1abf935eabf00e00c46
+    size_bytes: 12366
+    lines: 450
+    read_status: READ_FULL
+    canonical_targets: [K078, K030, K049, K036, K052, K026, K048, K039, K051]
+    headings:
+      - {line: 1, level: 1, text: "UNIVERSAL MASTER PROMPT — SYSTEM ARCHITECTURE, TECHNOLOGY ECOSYSTEM, PROVIDERS, COSTS & DEVOPS"}
+      - {line: 3, level: 2, text: "ROLE"}
+      - {line: 11, level: 2, text: "1. DISCOVER THE EXISTING PROJECT"}
+      - {line: 40, level: 2, text: "2. COMPLETE SYSTEM ARCHITECTURE DIAGRAM"}
+      - {line: 73, level: 2, text: "3. DATA FLOW AND INTEGRATION DIAGRAMS"}
+      - {line: 98, level: 2, text: "4. DEVELOPMENT, CI/CD AND DEPLOYMENT ARCHITECTURE"}
+      - {line: 138, level: 2, text: "5. ENVIRONMENT AND SECRETS MANAGEMENT"}
+      - {line: 180, level: 2, text: "6. PROVIDER AND TECHNOLOGY INVENTORY"}
+      - {line: 213, level: 2, text: "7. PROVIDER PRICING AND COST ANALYSIS"}
+      - {line: 257, level: 2, text: "8. SECURITY AND INFRASTRUCTURE ARCHITECTURE"}
+      - {line: 280, level: 2, text: "9. ARCHITECTURE EVALUATION AND OPTIMIZATION"}
+      - {line: 313, level: 2, text: "10. REQUIRED VISUAL DELIVERABLES"}
+      - {line: 347, level: 2, text: "11. REQUIRED DOCUMENTATION"}
+      - {line: 381, level: 2, text: "12. IMPLEMENTATION ROADMAP"}
+      - {line: 410, level: 2, text: "13. EXECUTION RULES"}
+      - {line: 426, level: 2, text: "14. FINAL EXPECTATION"}
+  - id: D12
+    code: UPA
+    path: "./# UNIVERSAL PROJECT AUDIT & ENGINEE.txt"
+    sha256: 589c6f951e710483395ec839917cf51f2a611a4fa6580aa3d6900219581f2154
+    size_bytes: 9748
+    lines: 265
+    read_status: READ_FULL
+    canonical_targets: [K071, K012, K013, K051, K010]
+    headings:
+      - {line: 1, level: 1, text: "UNIVERSAL PROJECT AUDIT & ENGINEERING IMPROVEMENT PROMPT"}
+      - {line: 3, level: 2, text: "ROLE"}
+      - {line: 11, level: 2, text: "1. PRIMARY OBJECTIVE"}
+      - {line: 30, level: 2, text: "2. DISCOVERY FIRST — DO NOT MAKE ASSUMPTIONS"}
+      - {line: 48, level: 2, text: "3. COMPREHENSIVE PROJECT REVIEW"}
+      - {line: 52, level: 3, text: "A. Architecture and Code Quality"}
+      - {line: 63, level: 3, text: "B. Security"}
+      - {line: 80, level: 3, text: "C. Database and Data Integrity"}
+      - {line: 90, level: 3, text: "D. Functionality and Business Logic"}
+      - {line: 100, level: 3, text: "E. Performance and Reliability"}
+      - {line: 110, level: 3, text: "F. Testing and Quality Assurance"}
+      - {line: 121, level: 3, text: "G. Infrastructure and DevOps"}
+      - {line: 135, level: 2, text: "4. EVIDENCE AND VERIFICATION RULES"}
+      - {line: 163, level: 2, text: "5. FINDINGS AND PRIORITIZATION"}
+      - {line: 182, level: 2, text: "6. REPORT FORMAT"}
+      - {line: 208, level: 2, text: "7. IMPLEMENTATION RULES"}
+      - {line: 235, level: 2, text: "8. FINAL DELIVERABLES"}
+      - {line: 249, level: 2, text: "9. FINAL QUALITY CHECK"}
+      - {line: 263, level: 2, text: "FINAL PRINCIPLE"}
+  - id: D13
+    code: UXA
+    path: "./# UNIVERSAL UXUI & USER EXPERIENCE.txt"
+    sha256: 970eccf5120060df788232c70eae56e7577c0af521def3bf029cfcc64ce0f7d6
+    size_bytes: 10221
+    lines: 267
+    read_status: READ_FULL
+    canonical_targets: [K079, K043, K044, K042, K013]
+    headings:
+      - {line: 1, level: 1, text: "UNIVERSAL UX/UI & USER EXPERIENCE AUDIT AND IMPROVEMENT PROMPT"}
+      - {line: 3, level: 2, text: "1. ROLE"}
+      - {line: 15, level: 2, text: "2. OBJECTIVE"}
+      - {line: 38, level: 2, text: "3. DISCOVERY FIRST"}
+      - {line: 59, level: 2, text: "4. REVIEW EVERY INTERFACE FROM THE USER'S PERSPECTIVE"}
+      - {line: 63, level: 3, text: "Usability"}
+      - {line: 71, level: 3, text: "Forms and Inputs"}
+      - {line: 80, level: 3, text: "Navigation"}
+      - {line: 87, level: 3, text: "Visual Design"}
+      - {line: 95, level: 3, text: "Interactions"}
+      - {line: 100, level: 3, text: "Accessibility"}
+      - {line: 103, level: 3, text: "Responsive Design"}
+      - {line: 106, level: 3, text: "Workflow Efficiency"}
+      - {line: 109, level: 2, text: "5. THINK BEYOND THE EXISTING IMPLEMENTATION"}
+      - {line: 132, level: 2, text: "6. COMPONENT AND DESIGN SYSTEM REVIEW"}
+      - {line: 159, level: 2, text: "7. REQUIRED FINDINGS FORMAT"}
+      - {line: 181, level: 2, text: "8. PRIORITIZATION"}
+      - {line: 192, level: 2, text: "9. IMPROVEMENT PROPOSALS"}
+      - {line: 210, level: 2, text: "10. IMPLEMENTATION RULES"}
+      - {line: 229, level: 2, text: "11. EXECUTION PHASES"}
+      - {line: 249, level: 2, text: "12. FINAL EXPECTATIONS"}
+totals: {documents: 13, bytes: 155770}

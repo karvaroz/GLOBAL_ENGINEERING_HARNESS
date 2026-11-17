@@ -1,0 +1,78 @@
+---
+id: K000
+title: Engineering Knowledge Base — Index
+layer: meta
+domains: [GOV]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-12
+depends_on: []
+related: [K001, K010, K013]
+sources: [discovery/knowledge-architecture.md]
+supersedes: []
+---
+
+# Engineering Knowledge Base
+
+This knowledge base is the canonical, agent-agnostic source for the Global Engineering Harness. It was consolidated from 13 source prompts (D01–D13); `discovery/` holds the audit trail.
+
+## Status
+
+| Wave | Content | Status |
+|---|---|---|
+| W1 | Governance layer, vocabularies, schemas, KB checks | Written, draft. Independent-review fixes applied. |
+| W2 | Security standards K032–K038, testing K045, independent verification K025, GitHub Actions profile K062, standards map K110 | Written, draft. Independent-review fixes applied. |
+| W3 | Playbook skeleton K081, discovery module K070, playbooks K071–K080 | Written, draft. Independent-review fixes applied. |
+| W4–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
+
+`00-meta/catalog.json` lists all 74 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
+
+## Layers
+
+Each layer may depend only on layers above it:
+
+| # | Layer | Folder |
+|---|---|---|
+| 0 | Meta | `00-meta/` |
+| 1 | Governance | `01-governance/` |
+| 2 | Lifecycle | `02-lifecycle/` |
+| 3 | Domain standards | `03-standards/` |
+| 4 | Technology profiles | `04-profiles/` |
+| 5 | Playbooks | `05-playbooks/` |
+| 6 | Schemas | `06-schemas/` (may depend on 0–1 only) |
+| 7 | Checks | `07-checks/` |
+| 8 | References | `08-references/` |
+
+## How agents load context
+
+1. Always load K010 (principles), K011 (authority), K012 (evidence) and K013 (vocabularies).
+2. Load the playbook for the current stage and mode, then the transitive `depends_on` closure of that playbook.
+3. Validate every output against the schemas in `06-schemas/`.
+
+## Integrity
+
+Run the full KB checks, including schema validation against fixtures, with:
+
+```bash
+.venv/Scripts/python -I kb/tools/kb_check.py
+```
+
+`.venv` is a project-local environment. Its pinned dev-only dependencies are listed in `kb/tools/requirements-dev.txt`. The same command run with plain `python` runs every other check and reports schema validation as N/A.
+
+## Written in W1
+
+| ID | Document |
+|---|---|
+| K001 | `00-meta/kb-conventions.md` |
+| K010 | `01-governance/operating-principles.md` |
+| K011 | `01-governance/authority-and-approval-gates.md` |
+| K012 | `01-governance/evidence-and-verification-model.md` |
+| K013 | `01-governance/classification-vocabularies.md` + `vocabularies.json` |
+| K015 | `01-governance/exceptions-and-waivers.md` |
+| K016 | `01-governance/traceability-model.md` |
+| K017 | `01-governance/ssot-registry.md` |
+| K088–K097 | `06-schemas/*.schema.json` (+ `common.defs.schema.json`) |
+| K099 | `06-schemas/report-templates.md` |

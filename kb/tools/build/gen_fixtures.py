@@ -1,0 +1,105 @@
+"""Write schema sample fixtures: kb/tools/fixtures/<schema-stem>/{valid,invalid}-<name>.json.
+Each invalid fixture targets one rule; its name says which."""
+import json, os, sys
+base = os.path.join(sys.argv[1], 'tools', 'fixtures')
+def W(schema, name, obj):
+    d = os.path.join(base, schema); os.makedirs(d, exist_ok=True)
+    json.dump(obj, open(os.path.join(d, name + '.json'), 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)
+
+ev = [{"kind": "code", "ref": "src/api/orders.ts:42", "environment": "source", "description": "handler reads order by id without owner check"}]
+finding = {"id": "FND-001", "title": "Order endpoint lacks ownership check", "description": "GET /orders/:id returns any order.",
+           "domain": "SEC-AUTHZ", "severity": "High", "confidence": "CONFIRMED", "locations": [{"file": "src/api/orders.ts", "line_start": 42}],
+           "evidence": ev, "impact": "Any authenticated user can read other users' orders.", "remediation": "Enforce owner check server-side.",
+           "verification_method": "Permission test TC-014 with two users.", "task_ids": ["TASK-010"], "rule_ids": ["GOV-EVID-001"],
+           "security": {"cwe": ["CWE-639"], "owasp_top10_2025": ["A01:2025"], "wstg_4_2": ["WSTG-ATHZ-04"],
+                        "cvss_4_0": {"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N", "assumptions": "Any logged-in user; order IDs enumerable."}}}
+W('finding', 'valid-security', finding)
+W('finding', 'valid-dead-code-no-task', {"id": "FND-002", "title": "exportLegacy() has no caller", "description": "Function never invoked.", "domain": "CQ-DEAD",
+    "severity": "Low", "confidence": "LIKELY", "evidence": [], "impact": "Maintenance cost.", "remediation": "Trace per K074 before any removal.",
+    "verification_method": "Forward/reverse trace.", "disposition_note": "Awaiting D01 tracing; no task yet.",
+    "dead_code": {"disposition": "UNCLEAR", "disposition_confidence": "LOW"}})
+W('finding', 'invalid-confirmed-without-evidence', {**finding, "evidence": []})
+W('finding', 'invalid-unknown-severity', {**finding, "severity": "Severe"})
+W('finding', 'invalid-no-task-no-disposition', {k: v for k, v in finding.items() if k != 'task_ids'})
+W('finding', 'invalid-cvss-without-assumptions', {**finding, "security": {"cvss_4_0": {"vector": "CVSS:4.0/AV:N"}}})
+
+task = {"id": "TASK-010", "title": "Add ownership check to GET /orders/:id", "objective": "Close FND-001", "type": "SECURITY_FIX", "domain": "SEC-AUTHZ",
+        "priority": "P0", "complexity": "LOW", "effort": "S", "work_status": "VERIFIED", "finding_ids": ["FND-001"],
+        "affected_files": ["src/api/orders.ts", "tests/api/orders.test.ts"], "proposed_solution": "Filter by owner_id from session.",
+        "acceptance_criteria": ["Non-owner receives 404", "Owner receives order"], "tests": ["TC-014"], "approval_id": "APR-001",
+        "author": "agent:impl-1", "reviewer": "agent:review-2", "evidence_level": "VERIFIED_LOCAL",
+        "evidence": [{"kind": "test_run", "ref": "RUN-2026-11-12-03", "environment": "local"}]}
+W('task', 'valid-security-fix-verified', task)
+W('task', 'valid-not-started', {"id": "TASK-011", "title": "Plan", "objective": "x", "type": "FEATURE", "priority": "P2", "complexity": "MEDIUM", "effort": "M",
+    "work_status": "NOT_STARTED", "proposed_solution": "y", "acceptance_criteria": ["z"], "affected_files": [], "requirement_ids": ["REQ-007"]})
+W('task', 'valid-audit-in-progress-no-approval', {"id": "TASK-020", "title": "Run engineering audit", "objective": "Audit", "type": "AUDIT", "priority": "P1", "complexity": "MEDIUM", "effort": "M",
+    "work_status": "IN_PROGRESS", "proposed_solution": "K071", "acceptance_criteria": ["Report delivered"], "affected_files": [], "requirement_ids": ["REQ-001"]})
+W('task', 'valid-removal-not-started-no-approval', {"id": "TASK-021", "title": "Remove exportLegacy()", "objective": "Remove dead code", "type": "REMOVAL", "priority": "P3", "complexity": "LOW", "effort": "S",
+    "work_status": "NOT_STARTED", "proposed_solution": "Delete after approval", "acceptance_criteria": ["Build passes"], "affected_files": ["src/export.ts"], "finding_ids": ["FND-002"],
+    "deletions": [{"kind": "function", "ref": "src/export.ts:exportLegacy"}]})
+W('task', 'valid-done', {**task, "work_status": "DONE", "accepted_by": "human:approver-1"})
+W('task', 'invalid-bugfix-no-test-no-waiver', {**{k: v for k, v in task.items() if k != 'tests'}, "type": "BUGFIX"})
+W('task', 'invalid-removal-without-deletions', {**task, "type": "REMOVAL"})
+W('task', 'invalid-in-progress-without-approval', {**{k: v for k, v in task.items() if k not in ('approval_id',)}, "work_status": "IN_PROGRESS"})
+W('task', 'invalid-verified-without-reviewer', {k: v for k, v in task.items() if k != 'reviewer'})
+W('task', 'invalid-effort-time-unit', {**task, "effort": "3 days"})
+W('task', 'invalid-blocked-without-blocker', {**task, "work_status": "BLOCKED"})
+W('task', 'invalid-no-requirement-or-finding-link', {k: v for k, v in task.items() if k != 'finding_ids'})
+W('task', 'invalid-verified-code-only-evidence', {**task, "evidence": [{"kind": "code", "ref": "src/api/orders.ts:42", "environment": "source"}]})
+W('task', 'invalid-done-without-accepted-by', {**task, "work_status": "DONE"})
+W('task', 'invalid-na-without-justification', {**task, "work_status": "NOT_APPLICABLE"})
+W('task', 'invalid-production-level-with-test-evidence', {**task, "evidence_level": "VERIFIED_PRODUCTION"})
+W('task', 'invalid-evidence-without-environment', {**task, "evidence": [{"kind": "test_run", "ref": "RUN-1"}]})
+
+tc = {"id": "TC-014", "requirement_ids": ["REQ-007"], "scenario": "Non-owner reads order", "steps": ["Login as B", "GET /orders/{A's id}"],
+      "expected_result": "404", "priority": "P0", "type": "NEGATIVE", "automation": "AUTOMATED", "level": "authorization", "role": "customer",
+      "result": "PASSED", "run_id": "RUN-2026-11-12-03", "evidence": [{"kind": "test_run", "ref": "RUN-2026-11-12-03", "environment": "local"}]}
+W('test-case', 'valid-passed', tc)
+W('test-case', 'invalid-passed-without-evidence', {k: v for k, v in tc.items() if k not in ('evidence', 'run_id')})
+W('test-case', 'invalid-no-requirement-link', {k: v for k, v in tc.items() if k != 'requirement_ids'})
+W('test-case', 'valid-blocked', {**{k: v for k, v in tc.items() if k not in ('evidence', 'run_id')}, "result": "BLOCKED", "blocker": "No staging environment"})
+W('test-case', 'invalid-blocked-without-blocker', {**{k: v for k, v in tc.items() if k not in ('evidence', 'run_id')}, "result": "BLOCKED"})
+
+req = {"id": "REQ-007", "source_ref": "SRS-4.2", "name": "Users see only their orders", "description": "x", "priority": "P0", "work_status": "VERIFIED",
+       "evidence_level": "VERIFIED_LOCAL", "test_case_ids": ["TC-014"], "acceptance_criteria": [{"id": "AC-007-1", "text": "Non-owner gets 404"}],
+       "evidence": [{"kind": "test_run", "ref": "RUN-2026-11-12-03", "environment": "local"}]}
+W('requirement', 'valid', req)
+W('requirement', 'valid-blocked', {**{k: v for k, v in req.items() if k != 'test_case_ids'}, "blocker": "Awaiting role matrix from product"})
+W('requirement', 'invalid-no-test-no-blocker', {k: v for k, v in req.items() if k != 'test_case_ids'})
+W('requirement', 'invalid-critical-priority-label', {**req, "priority": "Critical"})
+W('requirement', 'invalid-verified-level-without-evidence', {k: v for k, v in req.items() if k != 'evidence'})
+W('requirement', 'valid-production-attested', {**req, "evidence_level": "VERIFIED_PRODUCTION", "evidence": [{"kind": "human_attestation", "ref": "ATT-1", "environment": "production", "attested_by": "human:ops-lead", "attested_at": "2026-11-12T10:00:00Z"}]})
+W('requirement', 'invalid-attestation-without-attester', {**req, "evidence_level": "VERIFIED_PRODUCTION", "evidence": [{"kind": "human_attestation", "ref": "ATT-1", "environment": "production"}]})
+
+W('trace-link', 'valid', {"from": "TC-014", "to": "REQ-007", "type": "VERIFIES"})
+W('trace-link', 'invalid-type', {"from": "TC-014", "to": "REQ-007", "type": "TESTS"})
+
+row = {"n": 1, "rule_id": "GOV-EVID-001", "control": "Authorization on /orders/:id", "verdict": "PASS", "evidence_level": "VERIFIED_LOCAL",
+       "evidence": [{"kind": "test_run", "ref": "RUN-2026-11-12-03", "environment": "local"}], "description": "Owner check verified by TC-014."}
+W('control-assessment', 'valid', {"assessment_id": "CA-001", "scope": "orders API", "rows": [row,
+    {"n": 2, "rule_id": "GOV-AUTH-006", "control": "No auto prod deploy", "verdict": "NOT_APPLICABLE", "evidence_level": "DOCUMENTED", "evidence": [],
+     "description": "No CI/CD exists.", "justification": "Project has no pipeline yet."}]})
+W('control-assessment', 'invalid-pass-on-documented', {"assessment_id": "CA-002", "scope": "x", "rows": [{**row, "evidence_level": "DOCUMENTED"}]})
+W('control-assessment', 'invalid-pass-without-evidence', {"assessment_id": "CA-003", "scope": "x", "rows": [{**row, "evidence": []}]})
+W('control-assessment', 'invalid-na-without-justification', {"assessment_id": "CA-004", "scope": "x", "rows": [{**row, "verdict": "NOT_APPLICABLE"}]})
+W('control-assessment', 'invalid-pass-code-only-evidence', {"assessment_id": "CA-006", "scope": "x", "rows": [{**row, "evidence_level": "IMPLEMENTED_IN_CODE", "evidence": [{"kind": "code", "ref": "src/x.ts:1", "environment": "source"}]}]})
+W('control-assessment', 'valid-pass-code-plus-test', {"assessment_id": "CA-007", "scope": "x", "rows": [{**row, "evidence_level": "IMPLEMENTED_IN_CODE", "evidence": [{"kind": "code", "ref": "src/x.ts:1", "environment": "source"}, {"kind": "test_run", "ref": "RUN-9", "environment": "local"}]}]})
+W('control-assessment', 'invalid-fail-verified-level-no-evidence', {"assessment_id": "CA-008", "scope": "x", "rows": [{**row, "verdict": "FAIL", "evidence_level": "VERIFIED_TEST", "evidence": []}]})
+W('control-assessment', 'invalid-security-row-without-severity', {"assessment_id": "CA-009", "scope": "x", "rows": [{**row, "security": True}]})
+W('control-assessment', 'invalid-merged-verdict-evidence', {"assessment_id": "CA-005", "scope": "x", "rows": [{**{k: v for k, v in row.items() if k != 'verdict'}, "verdict_and_evidence": "PASS — src/x.ts:1"}]})
+
+skill = {"id": "SK-review-validation", "name": "Review validation", "purpose": "Validate an external review.", "when_to_use": "A review document is supplied.",
+         "modes": ["brownfield-audit"], "required_context": ["K010", "K011", "K012", "K013", "K025"], "inspection_procedure": ["Read review", "Trace each finding"],
+         "required_evidence": ["file:line per finding"], "applicable_standards": ["GOV-EVID-015"], "allowed_actions": ["read files", "run existing tests"],
+         "prohibited_actions": ["modify code"], "execution_steps": ["..."], "validation_requirements": ["every finding has validation_status"],
+         "expected_report_format": "report-templates.md T2 + T5", "acceptance_criteria": ["100% findings dispositioned"],
+         "inputs": [{"name": "review_path", "description": "Path to review", "required": True}], "outputs": ["finding.schema.json", "task.schema.json"], "depends_on": ["K025"]}
+W('skill', 'valid', skill)
+W('skill', 'invalid-missing-prohibited-actions', {k: v for k, v in skill.items() if k != 'prohibited_actions'})
+W('approval', 'valid', {"id": "APR-001", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z"})
+W('approval', 'invalid-wildcard-scope', {"id": "APR-002", "approver": "human:approver-1", "scope": ["*"], "granted_at": "2026-11-12T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z"})
+W('approval', 'invalid-no-expiry', {"id": "APR-003", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z"})
+W('waiver', 'valid', {"id": "WVR-001", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "Legacy module has no test harness yet", "risk_accepted": "Regression undetected until TASK-040",
+    "approver": "human:approver-1", "granted_at": "2026-11-12", "expires_at": "2027-02-12", "review_at": "2027-01-12"})
+W('waiver', 'invalid-no-expiry', {"id": "WVR-002", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "x", "risk_accepted": "y", "approver": "z", "granted_at": "2026-11-12", "review_at": "2027-01-12"})
+print('ok')

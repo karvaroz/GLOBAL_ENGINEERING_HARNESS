@@ -1,0 +1,31 @@
+{
+  "assessment_id": "CA-001",
+  "scope": "orders API",
+  "rows": [
+    {
+      "n": 1,
+      "rule_id": "GOV-EVID-001",
+      "control": "Authorization on /orders/:id",
+      "verdict": "PASS",
+      "evidence_level": "VERIFIED_LOCAL",
+      "evidence": [
+        {
+          "kind": "test_run",
+          "ref": "RUN-2026-11-12-03",
+          "environment": "local"
+        }
+      ],
+      "description": "Owner check verified by TC-014."
+    },
+    {
+      "n": 2,
+      "rule_id": "GOV-AUTH-006",
+      "control": "No auto prod deploy",
+      "verdict": "NOT_APPLICABLE",
+      "evidence_level": "DOCUMENTED",
+      "evidence": [],
+      "description": "No CI/CD exists.",
+      "justification": "Project has no pipeline yet."
+    }
+  ]
+}

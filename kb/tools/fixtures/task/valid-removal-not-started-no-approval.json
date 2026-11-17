@@ -1,0 +1,26 @@
+{
+  "id": "TASK-021",
+  "title": "Remove exportLegacy()",
+  "objective": "Remove dead code",
+  "type": "REMOVAL",
+  "priority": "P3",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "NOT_STARTED",
+  "proposed_solution": "Delete after approval",
+  "acceptance_criteria": [
+    "Build passes"
+  ],
+  "affected_files": [
+    "src/export.ts"
+  ],
+  "finding_ids": [
+    "FND-002"
+  ],
+  "deletions": [
+    {
+      "kind": "function",
+      "ref": "src/export.ts:exportLegacy"
+    }
+  ]
+}

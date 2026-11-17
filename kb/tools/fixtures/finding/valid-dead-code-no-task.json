@@ -1,0 +1,17 @@
+{
+  "id": "FND-002",
+  "title": "exportLegacy() has no caller",
+  "description": "Function never invoked.",
+  "domain": "CQ-DEAD",
+  "severity": "Low",
+  "confidence": "LIKELY",
+  "evidence": [],
+  "impact": "Maintenance cost.",
+  "remediation": "Trace per K074 before any removal.",
+  "verification_method": "Forward/reverse trace.",
+  "disposition_note": "Awaiting D01 tracing; no task yet.",
+  "dead_code": {
+    "disposition": "UNCLEAR",
+    "disposition_confidence": "LOW"
+  }
+}
