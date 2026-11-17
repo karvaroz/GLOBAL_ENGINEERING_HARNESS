@@ -648,3 +648,28 @@ K020, K021, K023 (requirements, acceptance criteria, ADRs) · K030, K049, K052 (
 ### Follow-ups to approved documents (2026-11-17, D-37)
 
 Ten of the eleven proposed follow-up edits from the W4 packs were applied; the `adr_status` vocabulary is deferred to W7 with K098. Playbooks K071, K077, K078 and K079 now cite the W4 rules instead of paraphrasing the sources, and are frozen against regeneration. `kb_check.py`: 12 pass, 0 fail. Full rebuild reproduces `kb/`.
+
+### W5 part 1 — Generated agent adapters (executed 2026-11-17, status: **approved 2026-11-17 (D-38)**)
+
+| Artifact | Path | Purpose |
+|---|---|---|
+| Manifest | `kb/tools/adapters/manifest.json` | Which documents and rules go into AGENTS.md |
+| Generator | `kb/tools/gen_adapters.py` | Standard library only; `--out DIR` writes or merges, `--check DIR` reports drift; `--kb-ref`, `--kb-path` describe where the KB lives |
+| Reference output | `dist/adapters/AGENTS.md`, `dist/adapters/CLAUDE.md` | 315 + 10 lines |
+| KB check | CHK-KB-ADAPTERS in `kb_check.py` | **Blocking**: fails when dist/adapters differs from a fresh generation, or when a selected rule is not approved |
+
+**Design (D-06, AI-INSTR-001, AI-INSTR-002):**
+- AGENTS.md is canonical and tool-neutral. It contains the K000 loading steps, an index of the 11 playbooks with their "when to use" text, and 57 approved rules quoted verbatim with IDs: K010 (21), K011 (11), K053 (15) and K054 Part A (10).
+- CLAUDE.md is a thin adapter that imports AGENTS.md with Claude Code's `@AGENTS.md` import. Copilot and Cursor adapters stay deferred (D-06).
+- Generated content sits between BEGIN/END markers. An existing file keeps everything outside the markers; a file without markers gets the block appended. This settles the merge question left open in AI-INSTR-002's Note.
+- Determinism: no timestamps; the fingerprint is a hash of the generated content and the manifest.
+
+**Verified:** all 57 rules present once and verbatim; re-running is idempotent; hand-written CLAUDE.md content kept; tampering inside the block detected and repaired; content after the block kept; a draft rule makes the generator refuse and the check fail; fresh output is byte-identical to `dist/adapters`. **W5 exit criterion "adapters regenerate deterministically from the KB": met** (approved D-38).
+
+**Approved in D-38:**
+- K054 Part A (AI-LLMSEC-001…010) is included although knowledge-architecture §7 names only K010, K011 and K053.
+- The marker-based merge rule (fills AI-INSTR-002's open Note).
+
+**Found during W5:** K080's `when_to_use` still says greenfield mode is "not runnable until the greenfield gap documents (K020, K021, K023, K039, K040) are approved (D-12)". All five were approved on 2026-11-17 (D-34, D-36), so the statement is stale. Updating it would enable greenfield mode and needs a decision.
+
+**Remaining W5:** the harness-output checks in §6.2.

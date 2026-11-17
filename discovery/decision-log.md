@@ -675,3 +675,18 @@ Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004�
 | 11 | K013 `adr_status` vocabulary | **Deferred** as proposed: added together with K098 (ADR template) in W7 |
 
 **Consequences:** the four edited playbooks are frozen in `gen_w3_playbooks.py` (see `kb/tools/build/README.md`). The schema and fixture changes were made in the generators, so a full rebuild reproduces `kb/` exactly. Fixture validation (CHK-KB-SCHEMA-SAMPLES) was not run: `jsonschema` is not installed in this environment.
+
+---
+
+## D-38 — W5 agent adapter design (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** W5 part 1 in `consolidation-plan.md` · **Decision:** approve the adapter design as built.
+
+| Item | Result |
+|---|---|
+| `AGENTS.md` content (`kb/tools/adapters/manifest.json`) | Approved: K000 loading steps, playbook index, and the approved rules of K010, K011, K053 **and K054 Part A (AI-LLMSEC-001…010)**. The K054 addition extends knowledge-architecture §7, which named only K010, K011 and K053. |
+| `CLAUDE.md` | Approved as a thin adapter that imports `AGENTS.md` (`@AGENTS.md`), per D-06 |
+| Merge rule | Approved: generated content lives between BEGIN/END markers; content outside them is never changed; a file without markers gets the block appended. Settles the open Note of AI-INSTR-002. |
+| CHK-KB-ADAPTERS | Approved as a blocking check |
+
+**Not covered:** K080's stale greenfield statement (needs its own decision); the §6.2 harness-output checks.

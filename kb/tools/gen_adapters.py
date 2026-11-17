@@ -1,0 +1,165 @@
+"""Generate agent instruction files (AGENTS.md, CLAUDE.md) from the KB.
+
+D-06 / AI-INSTR-001: AGENTS.md is the canonical, tool-neutral file; CLAUDE.md is a thin
+adapter that imports it. Both are generated, never edited by hand. Output is deterministic:
+the same KB always produces the same bytes (no timestamps; the fingerprint is a content hash).
+
+Generated content sits between BEGIN/END markers. If a target file already exists, only the
+marked block is replaced; a file without markers keeps its content and gets the block appended
+(AI-INSTR-002: integrate with an existing instruction file instead of replacing it).
+
+Usage:
+  python -I kb/tools/gen_adapters.py --out DIR [--kb-ref TEXT] [--kb-path PATH]   write/merge DIR/AGENTS.md and DIR/CLAUDE.md
+  python -I kb/tools/gen_adapters.py --check DIR [--kb-ref TEXT] [--kb-path PATH]  exit 1 if DIR differs from a fresh generation
+Standard library only.
+"""
+import argparse, hashlib, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+KB = os.path.dirname(HERE)
+BEGIN = '<!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->'
+END = '<!-- END GENERATED: engineering-harness adapter -->'
+RULE_HDR = re.compile(r'^### ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}) · (MUST|SHOULD|MAY)\s*$', re.M)
+DEFAULT_KB_REF = 'the Global Engineering Harness knowledge base (`kb/`)'
+
+
+def read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def catalog():
+    c = json.loads(read(os.path.join(KB, '00-meta', 'catalog.json')))
+    return {d['id']: d for d in c['documents']}
+
+
+def rules_of(path):
+    """Return [(id, level, statement, status)] in document order, from the ## Rules section."""
+    text = read(os.path.join(KB, path))
+    body = text.split('\n## Rules', 1)[1] if '\n## Rules' in text else ''
+    heads = list(RULE_HDR.finditer(body))
+    out = []
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
+        block = body[m.end():end]
+        # statement = text before the first field bullet; stop at any sub-heading
+        stmt = re.split(r'^- \*\*Concepts:\*\*', block, maxsplit=1, flags=re.M)[0]
+        stmt = re.split(r'^#{2,3} ', stmt, maxsplit=1, flags=re.M)[0].strip()
+        st = re.search(r'^- \*\*Status:\*\* (\w+)', block, re.M)
+        out.append((m.group(1), m.group(2), stmt, st.group(1) if st else ''))
+    return out
+
+
+def loading_steps(docs, kid):
+    text = read(os.path.join(KB, docs[kid]['path']))
+    m = re.search(r'## How agents load context\n\n(.*?)\n\n## ', text, re.S)
+    if not m:
+        sys.exit(f'{kid}: section "How agents load context" not found')
+    return m.group(1).strip()
+
+
+def playbook_index(docs, kb_path):
+    rows = []
+    for kid in sorted(docs):
+        d = docs[kid]
+        if d.get('layer') != 'playbook' or d.get('status') != 'written':
+            continue
+        text = read(os.path.join(KB, d['path']))
+        m = re.search(r'```json skill\n(.*?)\n```', text, re.S)
+        if not m:
+            continue  # the skeleton template has no skill block
+        sk = json.loads(m.group(1))
+        rows.append(f"| {kid} | `{kb_path}/{d['path']}` | {sk['when_to_use']} |")
+    return rows
+
+
+def build(kb_ref, kb_path='kb'):
+    man = json.loads(read(os.path.join(HERE, 'adapters', 'manifest.json')))
+    docs = catalog()
+    parts = [
+        '# Engineering rules for coding agents',
+        '',
+        f'This file is generated from {kb_ref}. The KB is the single source of truth: every rule below is quoted '
+        'verbatim with its ID, and the KB holds its sources, verification method and checks. '
+        'If this file and the KB disagree, the KB wins and this file must be regenerated.',
+        '',
+        '## How to load context',
+        '',
+        loading_steps(docs, man['loading_section_from']),
+        '',
+    ]
+    if man.get('include_playbook_index'):
+        parts += ['## Playbooks', '', 'Pick the playbook for the current stage and load it with its `depends_on` closure.', '',
+                  '| ID | File | When to use |', '|---|---|---|'] + playbook_index(docs, kb_path) + ['']
+    parts += ['## Rules', '', 'MUST, SHOULD and MAY follow RFC 2119. Only approved KB rules are included.', '']
+    for sec in man['sections']:
+        d = docs[sec['doc']]
+        rules = rules_of(d['path'])
+        want = sec.get('rule_ids')
+        if want:
+            missing = sorted(set(want) - {r[0] for r in rules})
+            if missing:
+                sys.exit(f"manifest: {sec['doc']} has no rules {missing}")
+            rules = [r for r in rules if r[0] in want]
+        unapproved = [r[0] for r in rules if r[3] != 'approved']
+        if unapproved:
+            sys.exit(f"refusing to generate: rules not approved: {unapproved}")
+        parts += [f"### {sec['title']} ({sec['doc']}, `{kb_path}/{d['path']}`)", '']
+        for rid, lvl, stmt, _ in rules:
+            parts += [f'#### {rid} · {lvl}', '', stmt, '']
+    agents_body = '\n'.join(parts).rstrip() + '\n'
+    fp = hashlib.sha256((agents_body + json.dumps(man, sort_keys=True)).encode('utf-8')).hexdigest()[:16]
+    agents = f'{BEGIN}\n<!-- fingerprint: {fp} -->\n\n{agents_body}\n{END}\n'
+    claude = (f'{BEGIN}\n<!-- fingerprint: {fp} -->\n\n'
+              '# Claude Code adapter\n\n'
+              'The canonical, tool-neutral agent instructions for this project are in `AGENTS.md` (D-06). '
+              'Claude Code loads them through the import below; do not duplicate them here.\n\n'
+              '@AGENTS.md\n'
+              f'\n{END}\n')
+    return {'AGENTS.md': agents, 'CLAUDE.md': claude}
+
+
+def merge(existing, block):
+    """Replace the marked block in existing text, or append the block if there are no markers."""
+    if existing is None:
+        return block
+    if BEGIN in existing and END in existing:
+        pre, rest = existing.split(BEGIN, 1)
+        post = rest.split(END, 1)[1]
+        return pre + block.rstrip('\n') + post if post.strip() else pre + block
+    return existing.rstrip('\n') + '\n\n' + block
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument('--out')
+    g.add_argument('--check')
+    ap.add_argument('--kb-ref', default=DEFAULT_KB_REF)
+    ap.add_argument('--kb-path', default='kb', help='where the KB lives relative to the target project')
+    a = ap.parse_args()
+    files = build(a.kb_ref, a.kb_path.rstrip('/'))
+    target = a.out or a.check
+    drift = []
+    for name, block in files.items():
+        p = os.path.join(target, name)
+        old = read(p) if os.path.exists(p) else None
+        new = merge(old, block)
+        if a.check:
+            if old != new:
+                drift.append(name)
+        else:
+            os.makedirs(target, exist_ok=True)
+            with open(p, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(new)
+            print(f"{'updated' if old is not None else 'created'} {p}")
+    if a.check:
+        if drift:
+            print(f"adapters out of date in {target}: {', '.join(drift)} (run gen_adapters.py --out {target})")
+            return 1
+        print(f'adapters up to date in {target}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

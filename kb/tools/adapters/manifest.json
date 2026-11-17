@@ -1,0 +1,14 @@
+{
+  "description": "What gen_adapters.py puts into AGENTS.md (D-06, AI-INSTR-001). AGENTS.md is canonical; CLAUDE.md imports it. Only rules with Status: approved are included, verbatim.",
+  "sources": "knowledge-architecture.md §7 (K010, K011, K053), extended with K054 Part A by D-38.",
+  "loading_section_from": "K000",
+  "include_playbook_index": true,
+  "sections": [
+    {"title": "Operating principles", "doc": "K010"},
+    {"title": "Authority and approval gates", "doc": "K011"},
+    {"title": "Agent conduct and orchestration", "doc": "K053"},
+    {"title": "Agent security (harness)", "doc": "K054",
+     "rule_ids": ["AI-LLMSEC-001", "AI-LLMSEC-002", "AI-LLMSEC-003", "AI-LLMSEC-004", "AI-LLMSEC-005",
+                  "AI-LLMSEC-006", "AI-LLMSEC-007", "AI-LLMSEC-008", "AI-LLMSEC-009", "AI-LLMSEC-010"]}
+  ]
+}

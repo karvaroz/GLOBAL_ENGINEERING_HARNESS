@@ -496,6 +496,27 @@ def main():
         if unpinned:
             rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
 
+    # --- Generated agent adapters (W5, D-06, AI-INSTR-001): dist/adapters must match a fresh generation ---
+    dist = os.path.join(os.path.dirname(os.path.dirname(here)), 'dist', 'adapters')
+    if not os.path.isdir(dist):
+        rep.add('CHK-KB-ADAPTERS', 'N/A', 'dist/adapters not generated yet', blocking=False)
+    else:
+        import importlib.util, contextlib, io
+        spec = importlib.util.spec_from_file_location('gen_adapters', os.path.join(here, 'gen_adapters.py'))
+        ga = importlib.util.module_from_spec(spec); spec.loader.exec_module(ga)
+        aerrs = []
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                files = ga.build(ga.DEFAULT_KB_REF)
+            for name, block in files.items():
+                pth = os.path.join(dist, name)
+                old = open(pth, encoding='utf-8').read() if os.path.exists(pth) else None
+                if old != ga.merge(old, block):
+                    aerrs.append(f"{name} out of date (run: python -I kb/tools/gen_adapters.py --out dist/adapters)")
+        except SystemExit as e:
+            aerrs.append(f"generator refused: {e}")
+        rep.add('CHK-KB-ADAPTERS', 'FAIL' if aerrs else 'PASS', '; '.join(aerrs) or f"dist/adapters matches a fresh generation ({', '.join(sorted(files))})")
+
     rep.print()
     return 1 if rep.failed() else 0
 
