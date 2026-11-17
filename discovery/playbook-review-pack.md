@@ -1,6 +1,6 @@
 # Playbook Review Pack — consolidation-plan §8 item 6
 
-**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (in progress: K080, K071, K077, K078, K079, K075, K070, K072, K073, K074 done 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
+**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (all 12 sections reviewed and signed off 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
 
 Agents have already reviewed the playbooks (W1–W3 independent review) and the W6 pilot ran three of them. This review is different: **you** judge whether your prompts' intent survived, because you wrote them.
 
@@ -439,26 +439,26 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| ROLE | K076 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §1 DISCOVER AND ANALYZE THE SOURCE | K020, K076, K012 | C005, C006, C272 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 REQUIREMENTS TRACEABILITY MATRIX | K016, K093, K045 | C058, C202, C271 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 FUNCTIONAL TEST CASES | K092, K045, K021 | C197, C198 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 USER JOURNEY AND END-TO-END TESTING | K045 | C200 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 ROLES, PERMISSIONS AND ACCESS CONTROL | K034, K045 | C117, C118, C199 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 SECURITY TESTING | K032–K038, K045 | C140 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 DATA INTEGRITY AND DATABASE TESTING | K041, K045 | C173, C174 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 API AND INTEGRATION TESTING | K040, K045 | C160 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 NON-FUNCTIONAL TESTING | K045, K046, K044 | C201 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 TEST AUTOMATION STRATEGY | K045, K048 | C190 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 DEFECT AND GAP REGISTER | K045, K020 | C203 | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 RELEASE READINESS AND ACCEPTANCE CRITERIA | K026, K045 | C204 | ☐ Kept ☐ Changed ☐ Lost | |
-| §13 REQUIRED DELIVERABLES (docs/qa/) | K076, K051 (CF-08) | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §14 EXECUTION RULES | K011, K010 | C010, C151 | ☐ Kept ☐ Changed ☐ Lost | |
-| §15 FINAL QUALITY REVIEW; FINAL REPORT | K076, K099 | C202 | ☐ Kept ☐ Changed ☐ Lost | |
+| ROLE | K076 | — | ☑ Kept ☐ Changed ☐ Lost | The role titles are not kept as a list. |
+| §1 DISCOVER AND ANALYZE THE SOURCE | K020, K076, K012 | C005, C006, C272 | ☑ Kept ☐ Changed ☐ Lost | Kept under K070. |
+| §2 REQUIREMENTS TRACEABILITY MATRIX | K016, K093, K045 | C058, C202, C271 | ☑ Kept ☐ Changed ☐ Lost | Critical/High/Medium/Low maps to P0–P3 (K013). |
+| §3 FUNCTIONAL TEST CASES | K092, K045, K021 | C197, C198 | ☑ Kept ☐ Changed ☐ Lost | Status values became test_result (NOT_RUN/PASSED/FAILED/BLOCKED/INCONCLUSIVE). |
+| §4 USER JOURNEY AND END-TO-END TESTING | K045 | C200 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 ROLES, PERMISSIONS AND ACCESS CONTROL | K034, K045 | C117, C118, C199 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §6 SECURITY TESTING | K032–K038, K045 | C140 | ☑ Kept ☐ Changed ☐ Lost | The 26 areas are not listed in QA-SEC-001; it points to K032–K038. |
+| §7 DATA INTEGRITY AND DATABASE TESTING | K041, K045 | C173, C174 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 API AND INTEGRATION TESTING | K040, K045 | C160 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 NON-FUNCTIONAL TESTING | K045, K046, K044 | C201 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 TEST AUTOMATION STRATEGY | K045, K048 | C190 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §11 DEFECT AND GAP REGISTER | K045, K020 | C203 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §12 RELEASE READINESS AND ACCEPTANCE CRITERIA | K026, K045 | C204 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §13 REQUIRED DELIVERABLES (docs/qa/) | K076, K051 (CF-08) | — | ☑ Kept ☐ Changed ☐ Lost | Per D-08: security test plan moved to docs/security/ (shared with K072); defect register to docs/registers/. |
+| §14 EXECUTION RULES | K011, K010 | C010, C151 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §15 FINAL QUALITY REVIEW; FINAL REPORT | K076, K099 | C202 | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): 12 deliverables; final quality review; failed ops no partial data; no invented NFR targets.
 
-**Overall for K076:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K076:** ☑ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 16 sections, 16 Kept, 0 Changed, 0 Lost. No follow-ups. 
 
 ---
 
@@ -468,9 +468,9 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 **Check:** that the skeleton's sections (purpose, when to use, parameters, required context, governing rules, allowed and prohibited actions, procedure, outputs, completion criteria, final report, skill block) match the structure your prompts shared (`document-catalog.md` Q5) and the 15-field skill schema you decided in D-07.
 
-**Verdict:** ☐ Kept ☐ Changed ☐ Lost — *Notes:* 
+**Verdict:** ☐ Kept ☑ Changed ☐ Lost — *Notes:* The skeleton follows the shared prompt pattern (Q5). Its mapping table names 12 of the 15 D-07 skill fields; required_evidence, acceptance_criteria and depends_on are not mapped to a section. skill.schema.json has 18 fields: D-07's 15 plus id, name and modes, which D-07 does not mention. The author rules do not say that rule rows belong only in the Governing rules table. 
 
-**Overall for K081:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K081:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17. Follow-ups: complete the mapping table (required_evidence, acceptance_criteria, depends_on); record id, name and modes against D-07; add the author rule "rule rows go only in the Governing rules table". 
 
 ---
 
@@ -478,9 +478,9 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | | |
 |---|---|
-| Reviewer | |
-| Date | |
-| All 12 playbooks reviewed | ☐ |
-| Rows marked Changed or Lost | |
+| Reviewer | Karina Vargas Rios |
+| Date | 2026-11-17 |
+| All 12 playbooks reviewed | ☑ |
+| Rows marked Changed or Lost | 19 Changed, 0 Lost (of 205 rows; 186 Kept). Playbooks: 5 Accept, 7 Accept with follow-ups, 0 Needs rework. |
 
 When signed, ask Claude to "apply the playbook review". Kept-only results close §8 item 6; Changed or Lost rows become a follow-up approval pack.
