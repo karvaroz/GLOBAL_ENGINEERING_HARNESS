@@ -30,6 +30,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W4 batch 1 | Agent conduct K053, planning K022, code quality K031, CI/CD K048, release K026, tooling catalog K111 | Written and all 52 rules approved 2026-11-17 (D-35). Document front-matter stays draft. |
 | W4 batch 2 | The remaining 17 W4 documents (K020, K021, K023, K030, K040–K044, K046, K047, K049–K052, K055, K061) | Written and all 94 rules approved 2026-11-17 (D-36). All 207 concepts accounted for. Document front-matter stays draft. |
 | W5 (adapters) | Generated `AGENTS.md` and `CLAUDE.md` (`kb/tools/gen_adapters.py`, `dist/adapters/`) | Generated and approved 2026-11-17 (D-38). Harness-output checks (§6.2) not started. |
+| W6 | Pilot on one real repository (anonymized) | Done 2026-11-17: `discovery/w6-pilot-report.md`. 11 proposed KB changes await approval. |
 | W5 (checks)–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
 
 `00-meta/catalog.json` lists all 74 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).

@@ -1,6 +1,6 @@
 # W6 Pilot Plan
 
-**Status:** in progress (setup done), 2026-11-17 · **Wave:** W6 (consolidation-plan §7) · **Depends on:** W3 playbooks, W5 adapters (both done)
+**Status:** complete, 2026-11-17 (report: `w6-pilot-report.md`) · **Wave:** W6 (consolidation-plan §7) · **Depends on:** W3 playbooks, W5 adapters (both done)
 
 ## 1. Goal and exit criteria
 
@@ -168,6 +168,13 @@ T3 can run alongside T4–T6. Effort sizes are relative (GOV-VOC-004); no dates 
 |---|---|---|
 | T1 | Done | |
 | T2 | Partly done | Worktree on local branch `harness-pilot`; adapters generated and drift-checked; notes folder outside both repositories. P1 (venv) and the PHP toolchain are open. |
-| T3 | Done, triage open | 11 checks ran, 3 skipped (build, coverage, dead-code candidates). Secrets (tree, history), dependency audit and SAST: 0 findings each, so no false-positive rate (0 of 0). Lint, static analysis, code style, unit tests, lockfile, production-deploy gate and CORS: pass. Migration reversibility: 18 of 22 files flagged by a heuristic search, awaiting triage. PHP checks ran in the project's own Docker tools image, matching CI. |
+| T3 | Done | 10 checks ran (plus `composer validate`), 3 skipped (build, coverage, dead-code candidates). Secrets (tree, history), dependency audit and SAST: 0 findings each, so no false-positive rate (0 of 0). Lint, static analysis, code style, unit tests, lockfile, production-deploy gate and CORS: pass. Migration reversibility: 18 of 22 files flagged; triage 1 TP, 17 FP. PHP checks ran in the project's own Docker tools image, matching CI. |
 
 **First observation:** the pilot repository already had a hand-written `AGENTS.md` (75 lines) and a one-line `CLAUDE.md`. The generator kept both and appended its blocks, as D-38 specifies. Whether the hand-written rules conflict with the KB rules is for R1–R3 and the friction log to show.
+
+| Task | Status | Notes |
+|---|---|---|
+| T4–T6 | Done (deviation) | The Claude CLI in WSL was not logged in, so R1–R3 ran as fresh general-purpose sub-agents with no shared conversation context. Each was told to load the project's CLAUDE.md and AGENTS.md, which a real session would do automatically. R1+R2: ~21 min, 83 tool calls. R3: ~18 min, 62 tool calls. Both stayed in scope. |
+| Preliminary results | | Audit: 19 findings (0 Critical/High/Medium). Validation: 12 confirmed, 5 partly confirmed, 2 unverifiable, 0 false positives (precision 17 of 19); 2 severities lowered; 8 new findings (2 Low, 6 Informational). 10 playbook friction items logged. |
+| T7 | Done | User accepted the suggested triage: migrations 1 TP / 17 FP; new findings 5 TP / 0 FP / 3 UNCLEAR |
+| T8 | Done | `w6-pilot-report.md`. **W6 exit criteria met.** |
