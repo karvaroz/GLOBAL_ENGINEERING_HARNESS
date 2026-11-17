@@ -32,8 +32,8 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 
 | Column | Meaning |
 |---|---|
-| Default | **Yes**: in the D-15 (revised) default toolchain. **Optional**: may be used, never part of a gate. **Candidate**: named in the sources; choose per stack. |
-| Licence / cost | Only what was verified in `outdated-content.md` §6.2 (2026-11-12). Anything else says **not verified**: check before adoption (GOV-PRIN-021). No prices are stated unless verified. |
+| Default | **Yes**: in the D-15 (revised) default toolchain. **Optional**: may be used, never part of a gate. **Candidate**: named in the sources; choose per stack. **Researched**: not named in the sources; found by the D-44 research task; choose per stack. |
+| Licence / cost | Only what was verified in `outdated-content.md` §6.2 (2026-11-12) or in the D-44 research (2026-11-17, from each project's repository licence record). Anything else says **not verified**: check before adoption (GOV-PRIN-021). No prices are stated unless verified. |
 
 ## Code quality
 
@@ -52,8 +52,6 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Quality platform | SonarQube Cloud | Any | **Optional** | Free tier for private projects up to 50k LOC; PR analysis on the free tier **not confirmed**. Team tier "from $34/month" (OUT-16, 2026-11-12). | D06 §5 |
 | Quality platform | SonarQube Server Developer, Enterprise, Data Center | Any | Not default | Paid, per instance per year by LOC; no figures verified (OUT-16) | D06 §5 |
 | In-editor issue detection | SonarQube for IDE (formerly SonarLint) | Any | **Optional** | not verified (OUT-12, not re-checked) | D03 §7 |
-| Duplication and complexity metrics | — | — | **Gap** | The free default toolchain has none (D-15 revised). Left to stack profiles. | D10 §3 |
-| Licence auditing | — | — | **Gap** | Capability named in D10 §3; no tool named in the sources. | D10 §3 |
 
 ## Security
 
@@ -93,20 +91,37 @@ Monitoring choices depend on the actual hosting. Do not assume root access, Dock
 | Uptime monitoring | — | Gap | No tool named in the sources | D06 §10 |
 | Error tracking | — | Gap | No tool named in the sources | D06 §10 |
 
-## Categories without candidates
+## Testing and code-analysis candidates (D-44 research)
 
-The rules require these capabilities to be evaluated, but no candidate is listed yet. Adding stack-neutral candidates, each with licence, cost and a `verified_on` date, is an approved research task (D-44, follow-up B7). Stack-specific test frameworks belong in technology profiles (K061).
+The rules require these capabilities to be evaluated; the sources name no tool for them. Candidates below were found by the D-44 research task and approved by Karina Vargas Rios on 2026-11-17 (D-45). **Verified 2026-11-17:** licence from the project's repository licence record, activity (last commit in November 2026), and, where noted, that a paid hosted service exists. No prices are stated. None is part of the default toolchain or a gate; choose per stack (GOV-PRIN-005, GOV-PRIN-007).
 
-| Capability | Rule | Status | Source |
-|---|---|---|---|
-| Unit and integration test frameworks | QA-STRAT-002 | Gap: per-stack, profile | D05 §6 |
-| End-to-end test frameworks | QA-STRAT-002 | Gap | D05 §6 |
-| Performance and load testing | QA-NFR-001 | Gap | D05 §6 |
-| Accessibility testing | UX-A11Y-001 | Gap | D05 §6 |
-| Code coverage | QA-STRAT-004 | Gap: per-stack, profile | D05 §6 |
-| Build validation | CICD-PIPE-003 | Gap: project build tool | D05 §6 |
-| Licence auditing | SEC-SUPPLY-004 | Gap | D10 §3 |
-| Duplication and complexity metrics | CQ-QUAL-003 | Gap | D10 §3 |
+| Capability | Rule | Tool | Stack | Default | Licence / cost (verified 2026-11-17) | Source |
+|---|---|---|---|---|---|---|
+| End-to-end testing | QA-STRAT-002 | Playwright | Web; JS/TS, Python, Java, .NET | Researched | Apache-2.0, free | github.com/microsoft/playwright |
+| End-to-end testing | QA-STRAT-002 | Cypress | Web; JS/TS | Researched | MIT, free. Paid hosted service (Cypress Cloud) exists; not needed | github.com/cypress-io/cypress; cypress.io/pricing |
+| End-to-end testing | QA-STRAT-002 | Selenium | Web; many languages | Researched | Apache-2.0, free | github.com/SeleniumHQ/selenium |
+| Performance and load testing | QA-NFR-001 | Grafana k6 | Any HTTP service; JS test scripts | Researched | **AGPL-3.0**, free to run. Paid hosted service (Grafana Cloud k6) exists; not needed | github.com/grafana/k6; grafana.com/products/cloud/k6 |
+| Performance and load testing | QA-NFR-001 | Apache JMeter | Any; Java runtime | Researched | Apache-2.0, free | github.com/apache/jmeter |
+| Performance and load testing | QA-NFR-001 | Locust | Any; Python test scripts | Researched | MIT, free | github.com/locustio/locust |
+| Accessibility testing (automated subset of WCAG) | UX-A11Y-001 | axe-core | Web | Researched | MPL-2.0, free. Paid products (axe DevTools) exist; not needed | github.com/dequelabs/axe-core; deque.com/axe/devtools |
+| Accessibility testing (automated subset of WCAG) | UX-A11Y-001 | Pa11y | Web; Node.js | Researched | LGPL-3.0, free | github.com/pa11y/pa11y |
+| Accessibility testing (automated subset of WCAG) | UX-A11Y-001 | Lighthouse | Web; Chrome | Researched | Apache-2.0, free | github.com/GoogleChrome/lighthouse |
+| Licence auditing | SEC-SUPPLY-004 | Trivy (licence scanner) | Any | Candidate (already listed under Security) | Apache-2.0, free; licence scanning documented | github.com/aquasecurity/trivy; trivy.dev docs "License" |
+| Licence auditing | SEC-SUPPLY-004 | ScanCode Toolkit | Any | Researched | Apache-2.0 (software) and CC-BY-4.0 (licence data), free | github.com/aboutcode-org/scancode-toolkit (NOTICE) |
+| Licence auditing | SEC-SUPPLY-004 | OSS Review Toolkit (ORT) | Any; heavier setup | Researched | Apache-2.0, free | github.com/oss-review-toolkit/ort |
+| Duplication metrics | CQ-QUAL-003 | jscpd | Many languages | Researched | MIT, free | github.com/kucherenko/jscpd |
+| Duplication metrics | CQ-QUAL-003 | PMD CPD | Many languages; Java runtime | Researched | BSD-style (PMD licence), free | github.com/pmd/pmd (LICENSE) |
+| Complexity metrics | CQ-QUAL-003 | Lizard | Many languages; Python | Researched | MIT licence text, with exceptions for some parts documented in LICENSE.txt; free | github.com/terryyin/lizard (LICENSE.txt) |
+
+Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays report-only, K100). k6 is under AGPL-3.0, a strong copyleft licence; check it against the project's licence policy before adopting it (SEC-SUPPLY-004).
+
+**No stack-neutral candidate, by design** (choose in the technology profile, K061):
+
+| Capability | Rule | Where it is chosen |
+|---|---|---|
+| Unit and integration test frameworks | QA-STRAT-002 | The stack's own test framework, per profile |
+| Code coverage | QA-STRAT-004 | The coverage tool of that test framework, per profile; coverage is never a pass criterion |
+| Build validation | CICD-PIPE-003 | The project's own build tool, run in CI (K062) |
 
 ## Maintenance
 

@@ -794,3 +794,19 @@ Defects found during the review: governing-rule rows placed in the wrong table i
 | C1–C5 | Confirmed as they are; no KB change |
 
 Full rebuild reproduces `kb/`; `kb_check.py` 18 pass, 0 fail; `check_outputs.py` self-test passes; gitleaks reports no leaks in the tree (the WVR-001 false positive stays at its waived line).
+
+---
+
+## D-45 — K111 tool research results (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** D-44 follow-up B7 research, drafted in `kb/08-references/tooling-catalog.md` · **Decision:** approve the new candidates.
+
+| Category | Candidates (status "Researched", licence verified 2026-11-17) |
+|---|---|
+| End-to-end testing | Playwright, Cypress, Selenium |
+| Performance and load testing | Grafana k6 (AGPL-3.0), Apache JMeter, Locust |
+| Accessibility testing | axe-core, Pa11y, Lighthouse |
+| Licence auditing | Trivy (licence scanner), ScanCode Toolkit, OSS Review Toolkit |
+| Duplication and complexity | jscpd, PMD CPD, Lizard |
+
+Unit and integration test frameworks, code coverage and build validation have no stack-neutral candidate by design; they are chosen in technology profiles (K061) or by the project's build. No tool joins the default toolchain or a gate. B7 is complete.
