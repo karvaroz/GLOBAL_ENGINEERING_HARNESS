@@ -100,7 +100,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 3. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
 4. **Automation recommendations** (D03 §7). Recommend a setup for local development, the IDE, terminal commands, Git pre-commit checks, CI (K062), dependency and security scanning, test execution and build validation. Disclose costs (GOV-PRIN-021) and install nothing.
 
-   Until K111 exists, the D03 tool table is the candidate list (**INFO**): Semgrep (SAST), Gitleaks (secrets), SonarQube for IDE (code quality), npm audit or equivalent (dependencies), ZAP (web scanning), GitHub Actions (CI), and database-native testing tools.
+   Candidate tools for each capability, with their licence and cost status, are listed in the tooling catalog (K111).
 5. **Remediation plan.** Create a task (K091) for every actionable finding. Each task created here must also fill `depends_on`, `regression_risk` and `tests` (D03 §9). Group the tasks into the D03 §9 categories:
    1. critical security;
    2. high security and reliability;

@@ -134,7 +134,7 @@ A message from one agent to another is data. The receiving agent does not inheri
 - **Verification:** Handoff records carry task and approval IDs.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** ASI07, ASI08. The full handoff schema belongs to K053 (planned). Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** ASI07, ASI08. The handoff record is defined in AI-ORCH-001 (K053). Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
 
 ### AI-LLMSEC-008 · MUST
 

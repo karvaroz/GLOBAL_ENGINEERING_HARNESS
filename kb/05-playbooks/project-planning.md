@@ -8,7 +8,7 @@ modes: [greenfield, brownfield-feature, brownfield-audit]
 status: draft
 version: 0.1.0
 owner: unassigned
-last_reviewed: 2026-11-12
+last_reviewed: 2026-11-17
 depends_on: [K070, K020, K022, K053, K013, K016, K091, K093]
 related: [K076, K080]
 sources: [D02]
@@ -75,30 +75,22 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Procedure
 
-1. **Understand the project.** Run K070 with the `planning` extension, then answer these questions:
-   1. What is the project trying to accomplish?
-   2. What problem does it solve?
-   3. Who are its users?
-   4. What functionality is required?
-   5. What already exists?
-   6. What is missing?
-   7. What needs improvement?
-   8. What decisions or information are still needed?
-2. **Analyse the requirements** (K093). Flag requirements that are missing, ambiguous, duplicated, conflicting, under-detailed, dependent on external decisions, or infeasible. Existing code is not a completed requirement (GOV-EVID-003). Keep business requirements separate from technical implementation decisions.
-3. **Workstreams and epics.** Examples include core logic, frontend/UX, backend/APIs, data, authentication and authorization, security and privacy, integrations, automation/AI, performance, testing, observability and documentation (**INFO**: adapt them to the project). For each, record objective, scope, deliverables, related requirements, dependencies, risks and completion criteria.
-4. **Priorities.** Weigh business impact, user value, risk, dependencies, complexity, cost, urgency and cross-stream impact. Assign P0–P3 (K013) with a rationale. Identify the critical path and the tasks that unblock the most work.
-5. **Task breakdown** (K091). Avoid vague tasks such as "Improve backend".
-6. **Delegation.** Classify each task as parallel, sequential, shared or blocked. For each delegation, record: role or agent, task IDs, responsibilities, scope boundaries, required context, deliverables, dependencies, files or modules touched, acceptance criteria, and reporting. Never let two delegations modify the same shared files, schemas, APIs or components at the same time. If subagents are available, prepare bounded assignments; otherwise, produce instructions suitable for separate development sessions.
-7. **Dependency and readiness register.** For each need (information, decision, credential or access, integration, infrastructure, environment, test data, approval, stakeholder, cost), record why it is needed, what it blocks, who provides it, any alternative, and whether work can continue without it.
-8. **Risk register.** Evaluate technical, security and privacy, data-integrity, integration, performance, scalability, maintenance, cost and delivery risks. For each, record description, likelihood, impact, affected streams, mitigation and contingency.
-9. **Milestones.** Record objective, streams, task IDs, dependencies, deliverables, acceptance criteria, verification, effort and Definition of Done. Give no dates without capacity data. Identify the minimum viable sequence. Order by critical path, with the D-18 tie-break: security P0 → test baseline → CI gates → everything else.
-10. **Tracking.** Use existing project-management tools and documentation where possible. Use the work_status lifecycle (K013). Record progress, blockers, decisions and scope changes.
+1. **Understand the project.** Run K070 with the `planning` extension, then answer the project-understanding questions (PLAN-001).
+2. **Analyse the requirements** (K093). Read, record and check them per REQ-ENG-001…004. Existing code is not a completed requirement (GOV-EVID-003).
+3. **Workstreams and epics** (PLAN-002). Typical streams include core logic, frontend/UX, backend/APIs, data, authentication and authorization, security and privacy, integrations, automation/AI, performance, testing, observability and documentation (**INFO**: adapt them to the project).
+4. **Priorities** (PLAN-003, GOV-VOC-003). Assign P0–P3 (K013) with a rationale; identify the critical path and apply the D-18 tie-break.
+5. **Task breakdown** (PLAN-004, K091).
+6. **Delegation.** Classify each task (PLAN-005). Hand each delegation over as an assignment record (AI-ORCH-001), with no overlapping file scopes (AI-ORCH-002), as subagent assignments or self-contained briefs (AI-ORCH-007).
+7. **Dependency and readiness register** (PLAN-006).
+8. **Risk register** (PLAN-007).
+9. **Milestones** (PLAN-008), each with a Definition of Done (K014). Large programmes are phased (PLAN-011).
+10. **Tracking** (PLAN-009), using the work_status lifecycle (GOV-VOC-005).
 
-The outputs below are **suggested**, not mandatory. Reuse existing documentation and avoid duplication (GOV-SSOT-002).
+The outputs below are the suggested set from PLAN-010. Reuse existing documentation and avoid duplication (GOV-SSOT-002).
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Project overview | Markdown | `docs/engineering/project-overview.md` |
 | Requirements inventory | K093 | `docs/qa/requirements-traceability.md` |
@@ -126,6 +118,25 @@ Report sections A–K (D02 §12):
 | B | Current state |
 | C | Requirements analysis |
 | D | Workstreams and priorities |
+| PLAN-001 | project-understanding questions |
+| PLAN-002 | workstreams |
+| PLAN-003 | prioritization and critical path |
+| PLAN-004 | task breakdown |
+| PLAN-005 | task classification |
+| PLAN-006 | dependency register |
+| PLAN-007 | risk register |
+| PLAN-008 | milestones, no invented dates |
+| PLAN-009 | tracking |
+| PLAN-010 | planning outputs |
+| PLAN-011 | phased programmes |
+| REQ-ENG-001 | read all requirement sources |
+| REQ-ENG-002 | requirement record |
+| REQ-ENG-003 | requirement defects |
+| REQ-ENG-004 | business vs technical |
+| AI-ORCH-001 | assignment record |
+| AI-ORCH-002 | no concurrent edits |
+| AI-ORCH-007 | subagents or briefs |
+| GOV-VOC-005 | work status lifecycle |
 | E | Task breakdown |
 | F | Delegation strategy |
 | G | Dependencies and blockers |
@@ -181,7 +192,26 @@ Report sections A–K (D02 §12):
     "GOV-VOC-003",
     "GOV-VOC-004",
     "GOV-TRC-003",
-    "GOV-TRC-004"
+    "GOV-TRC-004",
+    "PLAN-001",
+    "PLAN-002",
+    "PLAN-003",
+    "PLAN-004",
+    "PLAN-005",
+    "PLAN-006",
+    "PLAN-007",
+    "PLAN-008",
+    "PLAN-009",
+    "PLAN-010",
+    "PLAN-011",
+    "REQ-ENG-001",
+    "REQ-ENG-002",
+    "REQ-ENG-003",
+    "REQ-ENG-004",
+    "AI-ORCH-001",
+    "AI-ORCH-002",
+    "AI-ORCH-007",
+    "GOV-VOC-005"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",

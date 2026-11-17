@@ -8,7 +8,7 @@ modes: [brownfield-audit, brownfield-feature]
 status: draft
 version: 0.1.0
 owner: unassigned
-last_reviewed: 2026-11-12
+last_reviewed: 2026-11-17
 depends_on: [K070, K030, K049, K052, K036, K048, K026, K017]
 related: [K039, K023]
 sources: [D11]
@@ -80,21 +80,14 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Discover** (K070 with the `architecture` extension). Classify every fact as CONFIRMED, INFERRED, PROPOSED or UNKNOWN (`provenance`, K013).
-2. **System architecture.** For each component, record: name, technology, provider, purpose, environment, inbound and outbound connections, data exchanged, dependencies and security considerations. Show every path with directional arrows.
-3. **Data flows.** Cover user requests, authentication, frontend↔backend, APIs, business logic, database, external providers, webhooks, jobs, notifications, file processing, errors, and logging. Mark each flow as synchronous or asynchronous. Show where information originates, travels, is processed, stored and retrieved. Use separate diagrams for complex processes.
-4. **SDLC and deployment.** Local development → IDE → local environment → version control → feature branches → pull request → automated CI checks → code review → staging → integration and E2E tests → approval → production → post-deployment validation → monitoring and rollback. Adapt the flow to the project. Identify the branching strategy, CI provider, builds, tests, scans, triggers, approval gates, migrations, rollback and release management.
-5. **Environments and secrets.** Map local, development, test, staging, production, CI and preview environments to the resources and providers they use. Describe the secrets-manager design (SEC-SECRETS-003). If the project uses Doppler, cover project and environment structure, references, developer access, CI authentication, staging and production integration, rotation, access control, auditability and leak prevention. Verify integration capabilities; do not assume them.
-6. **Provider inventory:** Provider | Service | Purpose | Current Plan | Recommended Plan | Dependencies. Mark each as free, paid or usage-based, and note overlaps and elimination candidates.
-7. **Pricing**, from official sources only. Record: product, pricing URL, plans, recommended plan, free tier, monthly and annual price, usage pricing, quotas, limits, overages, extras, and upgrade triggers. Calculate:
-   - A. minimum viable cost;
-   - B. recommended production cost;
-   - C. monthly operating cost;
-   - D. annual operating cost;
-   - E. cost at scale.
-
-   Separate fixed, variable, one-time, optional, development-only and production costs. Use USD. Date every price and mark it as verified or estimated.
-8. **Security architecture.** Cover identity, authorization, API, database, encryption, secrets, network boundaries, rate limiting, data protection, backup, logging, scanning, CI/CD security and incident response. Mark trust boundaries, sensitive data flows and attack surfaces (input to K039).
-9. **Optimization review.** Look for redundant technologies, unnecessary subscriptions, overlaps, missing integrations, single points of failure, security weaknesses, bottlenecks, scalability limits, complexity, vendor lock-in, and opportunities for automation and cost reduction. For each recommendation, record: current situation, problem, proposal, justification, cost, risks and priority. Do not replace existing technologies without a clear technical or financial justification.
+2. **System architecture.** Record every component with the attributes in ARC-DES-004. Draw existing and proposed architecture per ARC-DES-006 and ARC-DES-007.
+3. **Data flows** (ARC-DES-005). Use separate diagrams for complex processes.
+4. **SDLC and deployment.** Document the flow between environments (CICD-PIPE-007) and assess the pipeline (CICD-PIPE-008) and the deployment process (REL-DEPLOY-003).
+5. **Environments and secrets.** Map environments to resources and providers (INF-ENV-001), verifying integration capabilities rather than assuming them (INF-ENV-002). Describe the secrets-manager design (SEC-SECRETS-003). Which product to use is settled in a technology profile (GOV-PROF-004).
+6. **Provider inventory** (INF-COST-001). Note overlaps and elimination candidates.
+7. **Pricing and cost scenarios**, from official sources only (INF-COST-002), with the scenarios in INF-COST-003 and the cost classes in INF-COST-004.
+8. **Security architecture** (INF-ENV-003). Mark trust boundaries, sensitive data flows and attack surfaces as input to the threat model (K039, SEC-TM-001).
+9. **Optimization review** (ARC-DES-008). Record each recommendation in the ARC-DES-009 format. Keep existing technologies unless ARC-DES-010's justification exists.
 10. **Roadmap.** Separate items that are already implemented, partially implemented, missing, recommended, and optional future work. Turn every actionable item into a K091 task, with expected benefit and cost implications in `priority_rationale`. Default priority order is by dependency (D-18).
 
 ## Outputs
@@ -113,6 +106,24 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | Roadmap tasks | K091 | `docs/engineering/implementation-plan.md` (single home, D-08); `docs/architecture/implementation-roadmap.md` is a link stub only |
 | Risks and recommendations | Register | `docs/registers/risks.md` (K017); `docs/architecture/risks-and-recommendations.md` is a link stub only |
 | Decisions | ADR (K023) | `docs/architecture/decisions/` |
+| ARC-DES-004 | component attributes |
+| ARC-DES-005 | data flows |
+| ARC-DES-006 | existing vs proposed diagrams |
+| ARC-DES-007 | diagram formats |
+| ARC-DES-008 | optimization review |
+| ARC-DES-009 | recommendation record |
+| ARC-DES-010 | keep technologies without justification |
+| CICD-PIPE-007 | environment flow |
+| CICD-PIPE-008 | pipeline assessment |
+| REL-DEPLOY-003 | deployment assessment |
+| INF-ENV-001 | environment map |
+| INF-ENV-002 | verify integrations |
+| INF-ENV-003 | security architecture view |
+| INF-COST-001 | provider inventory |
+| INF-COST-002 | official pricing |
+| INF-COST-003 | cost scenarios |
+| INF-COST-004 | cost classes |
+| SEC-TM-001 | threat-model triggers |
 
 ## Completion criteria
 
@@ -173,7 +184,25 @@ Present the work in this order: **first** discovery findings, **then** the propo
     "SEC-ENV-001",
     "SEC-SECRETS-001",
     "SEC-SECRETS-003",
-    "SEC-BASE-011"
+    "SEC-BASE-011",
+    "ARC-DES-004",
+    "ARC-DES-005",
+    "ARC-DES-006",
+    "ARC-DES-007",
+    "ARC-DES-008",
+    "ARC-DES-009",
+    "ARC-DES-010",
+    "CICD-PIPE-007",
+    "CICD-PIPE-008",
+    "REL-DEPLOY-003",
+    "INF-ENV-001",
+    "INF-ENV-002",
+    "INF-ENV-003",
+    "INF-COST-001",
+    "INF-COST-002",
+    "INF-COST-003",
+    "INF-COST-004",
+    "SEC-TM-001"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",

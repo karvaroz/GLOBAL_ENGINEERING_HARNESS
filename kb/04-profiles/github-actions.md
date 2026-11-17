@@ -19,9 +19,35 @@ supersedes: []
 
 ## Purpose
 
-This is the first technology profile (D-14). It applies when a project uses GitHub Actions for CI/CD. It extends the CI/CD standard (K048, not written yet) and the supply-chain standard (K037).
+This is the first technology profile (D-14). It applies when a project uses GitHub Actions for CI/CD. It implements the platform-neutral CI/CD standard (K048) and the supply-chain standard (K037) for GitHub Actions, following the profile template (K061).
 
-A profile may only make rules stricter. It never relaxes a universal MUST.
+A profile may only make rules stricter. It never relaxes a universal MUST (GOV-PROF-003).
+
+## Implements
+
+| Universal rule | Implemented or tightened by |
+|---|---|
+| CICD-PIPE-002 (CI runs the same checks as local scripts) | CICD-GHA-007 |
+| CICD-PIPE-003 (checks by stage) | CICD-GHA-001, CICD-GHA-005 |
+| CICD-PIPE-004 (mandatory controls with automated enforcement) | CICD-GHA-006, CICD-GHA-008 |
+| GOV-AUTH-006 (no automatic production deployment) | CICD-GHA-002 |
+| SEC-SUPPLY-002 (no new critical vulnerability at merge) | CICD-GHA-008 |
+| SEC-SUPPLY-003 (CI/CD pipeline integrity) | CICD-GHA-003 |
+| SEC-SECRETS-001, SEC-AUTHZ-003 (secrets handling, least privilege) | CICD-GHA-004 |
+| GOV-PRIN-006 (prefer free tools) | CICD-GHA-005 |
+
+## Profile sections (K061)
+
+| Section | Content |
+|---|---|
+| Recommended architecture | NOT_APPLICABLE: a CI platform has no application architecture. |
+| Coding standards | NOT_APPLICABLE: workflow files follow the project's existing formatting; no GitHub-specific conventions are defined by the sources. |
+| Security requirements | CICD-GHA-002, CICD-GHA-003, CICD-GHA-004. |
+| Testing strategy | CICD-GHA-001 runs the project's tests (K045) on pull requests; no further GitHub-specific testing rules. |
+| Performance considerations | NOT_APPLICABLE: no performance rules for the CI platform itself in the sources. |
+| Recommended tooling | CICD-GHA-005; licences and cost classes in K111. |
+| Automated checks | CHK-NO-PROD-AUTODEPLOY, CHK-GHA-PINNED-ACTIONS, CHK-CI-LOCAL-PARITY, and the CICD-GHA-008 gate checks. They are planned harness checks (W5): report-only first, blocking from W7 (CICD-PIPE-005). |
+| Compatibility requirements | Open: runner types (GitHub-hosted or self-hosted) and version constraints are not covered by the sources. |
 
 ## Rules
 

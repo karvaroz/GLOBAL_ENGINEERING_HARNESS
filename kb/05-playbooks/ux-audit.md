@@ -8,7 +8,7 @@ modes: [brownfield-audit]
 status: draft
 version: 0.1.0
 owner: unassigned
-last_reviewed: 2026-11-12
+last_reviewed: 2026-11-17
 depends_on: [K070, K043, K044, K042, K013, K090, K091, K110]
 related: [K071]
 sources: [D13, D10 §8]
@@ -81,10 +81,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
    - **Navigation:** Is the structure logical? Are key actions findable? Are labels clear? Does the user know where they are? Can the flow be simplified?
    - **Visual:** Is the hierarchy clear? Are spacing, typography, colour and components consistent? Is it scannable? Are actions distinct? Is anything overcrowded? Are empty states useful?
    - **Interactions:** buttons, dropdowns, tables, search, filters, tabs, dialogs, notifications, uploads, inline editing, multi-step flows, confirmations. Is each interaction appropriate for its purpose? Is feedback immediate, and is perceived performance acceptable?
-   - **Accessibility:** WCAG 2.2 AA (K110): keyboard, focus, semantics, contrast, screen readers, labels, accessible feedback.
-   - **Responsive:** Does the experience work naturally at each size, rather than being a shrunken desktop layout?
+   - **Accessibility:** assess per UX-A11Y-001 (WCAG 2.2 AA, K110).
+   - **Responsive:** assess per UX-UI-003.
    - **Efficiency:** duplicated information, unnecessary steps, excessive clicks, confusing transitions; opportunities for automation, defaults and guidance.
-3. **Think beyond the current implementation** (**INFO**, not mandatory solutions, D13 §5):
+3. **Think beyond the current implementation** (UX-UI-005). Example patterns (**INFO**, not mandatory solutions, D13 §5):
    - structured editors instead of comma-separated input;
    - readable labels instead of technical IDs;
    - search or autocomplete instead of manual entry;
@@ -95,8 +95,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
    - onboarding on empty screens;
    - better patterns than unnecessary confirmations;
    - reusable components instead of duplicated ones.
-4. **Component review:** buttons, inputs, selectors, search and filters, tables and grids, cards and dashboards, modals, navigation, notifications, uploads, date/time pickers, multi-record editors, and empty and loading states. Identify duplicated components and inconsistent behaviours. Prefer improving shared components, and do not replace existing libraries without justification.
-5. **Findings** to K090 with the `ux` extension. Each finding gets a **severity** (K013). Every UX finding gets a K091 task, which carries the P0–P3 priority (using the UX examples in K013) and the complexity. Base `priority_rationale` on user impact, frequency, severity and implementation effort (D13 §8).
+4. **Component review:** buttons, inputs, selectors, search and filters, tables and grids, cards and dashboards, modals, navigation, notifications, uploads, date/time pickers, multi-record editors, and empty and loading states. Identify duplicated components and inconsistent behaviours. Shared components and existing libraries: UX-DS-002.
+5. **Findings** per UX-UI-007, each with a K091 task that carries the priority and complexity. Base `priority_rationale` on user impact, frequency, severity and implementation effort (D13 §8).
 6. **Proposals** for important findings: current experience, problem, proposed experience, why it is better, interaction behaviour, a wireframe or text mock-up, technical implications, acceptance criteria and regression risks.
 7. **Backlog** (K091), then request approval. Every task's acceptance criteria include: existing functionality and workflows preserved; backward compatibility where applicable; automated tests added or updated; responsive and accessibility behaviour checked; no unnecessary architectural changes. Implementation and verification happen in later stages.
 
@@ -107,6 +107,20 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | UX audit report | K099 T2 | `docs/reviews/ux-audit.md` |
 | UX findings | K090 `ux` extension | `docs/registers/findings` |
 | UX backlog | K091 | `docs/registers/tasks` |
+| UX-UI-001 | judge effectiveness, not appearance |
+| UX-UI-002 | assessment areas |
+| UX-UI-003 | responsive design |
+| UX-UI-004 | loading, empty, error and success states |
+| UX-UI-005 | challenge the interaction model |
+| UX-UI-006 | targeted improvements |
+| UX-UI-007 | UX findings and priorities |
+| UX-UI-008 | specific recommendations |
+| UX-UI-009 | verifying UX changes |
+| UX-DS-001 | design-system contents |
+| UX-DS-002 | shared components |
+| UX-A11Y-001 | WCAG 2.2 AA assessment |
+| UX-A11Y-002 | accessibility check per UI change |
+| UX-A11Y-003 | name the success criterion |
 
 ## Completion criteria
 
@@ -162,7 +176,21 @@ Present the findings and recommendations before any code change. Cover each work
     "GOV-PRIN-004",
     "GOV-PRIN-005",
     "GOV-PRIN-008",
-    "GOV-VOC-002"
+    "GOV-VOC-002",
+    "UX-UI-001",
+    "UX-UI-002",
+    "UX-UI-003",
+    "UX-UI-004",
+    "UX-UI-005",
+    "UX-UI-006",
+    "UX-UI-007",
+    "UX-UI-008",
+    "UX-UI-009",
+    "UX-DS-001",
+    "UX-DS-002",
+    "UX-A11Y-001",
+    "UX-A11Y-002",
+    "UX-A11Y-003"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",

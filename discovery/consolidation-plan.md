@@ -644,3 +644,7 @@ K020, K021, K023 (requirements, acceptance criteria, ADRs) · K030, K049, K052 (
 **Results:** 335 rules in total; catalog and `gen_w1_data.py` mark all 17 documents written; `kb_check.py` 12 pass, 0 fail.
 
 **Approval:** all 94 rules and the concept dispositions approved 2026-11-17 (D-36); see `w4-batch2-approval-pack.md`. **W4 exit criterion met.**
+
+### Follow-ups to approved documents (2026-11-17, D-37)
+
+Ten of the eleven proposed follow-up edits from the W4 packs were applied; the `adr_status` vocabulary is deferred to W7 with K098. Playbooks K071, K077, K078 and K079 now cite the W4 rules instead of paraphrasing the sources, and are frozen against regeneration. `kb_check.py`: 12 pass, 0 fail. Full rebuild reproduces `kb/`.

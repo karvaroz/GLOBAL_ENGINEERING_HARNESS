@@ -10,6 +10,9 @@ def FM(**kw):
 def rules_list(pairs):
     return "\n".join(f"| {r} | {t} |" for r, t in pairs)
 
+# Playbooks edited directly in kb/ (decision-log D-37). kb/ is their source of truth now.
+FROZEN = {'engineering-audit.md', 'project-planning.md', 'architecture-blueprint.md', 'ux-audit.md'}
+
 def PB(kid, fname, title, domains, modes, depends, related, sources, purpose, when, params, context, governing, allowed, prohibited, procedure, outputs, completion, report, skill_extra):
     body = f"# {title}\n\n## Purpose\n\n{purpose.strip()}\n\n## When to use\n\n{when.strip()}\n\n**Modes:** {', '.join(modes)}\n\n"
     body += "## Parameters\n\n| Name | Required | Description |\n|---|---|---|\n" + "\n".join(f"| `{n}` | {'yes' if req else 'no'} | {d} |" for n, req, d in params) + "\n\n"
@@ -32,6 +35,8 @@ def PB(kid, fname, title, domains, modes, depends, related, sources, purpose, wh
     fm = FM(id=kid, title=title, layer='playbook', domains=domains, scope='universal', modes=modes, status='draft', version='0.1.0',
             owner='unassigned', last_reviewed='2026-11-12', depends_on=depends, related=related, sources=sources, supersedes=[])
     p = os.path.join(kb, '05-playbooks', fname); os.makedirs(os.path.dirname(p), exist_ok=True)
+    if fname in FROZEN and os.path.exists(p):
+        print(f"skip 05-playbooks/{fname}: edited in kb/ under D-37, edit it there"); return
     open(p, 'w', encoding='utf-8', newline='\n').write(fm + "\n" + body)
 
 READONLY_ALLOWED = ["Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)", "Dynamic tests only in local or staging environments the user authorized (GOV-AUTH-003)"]

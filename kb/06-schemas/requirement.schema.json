@@ -85,8 +85,38 @@
           "text": {
             "type": "string",
             "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "approved"
+            ],
+            "description": "REQ-AC-005: proposed until a human approves"
+          },
+          "approved_by": {
+            "type": "string",
+            "minLength": 1
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "approved_by"
+              ]
+            }
+          }
+        ]
       },
       "minItems": 0
     },
@@ -165,6 +195,39 @@
     },
     "blocker": {
       "type": "string"
+    },
+    "change_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "change",
+          "reason",
+          "approved_by"
+        ],
+        "additionalProperties": false,
+        "description": "REQ-ENG-008: changes after acceptance",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approved_by": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
     }
   },
   "allOf": [

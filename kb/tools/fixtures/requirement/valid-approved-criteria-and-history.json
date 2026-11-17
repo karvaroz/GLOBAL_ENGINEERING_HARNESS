@@ -1,0 +1,40 @@
+{
+  "id": "REQ-007",
+  "source_ref": "SRS-4.2",
+  "name": "Users see only their orders",
+  "description": "x",
+  "priority": "P0",
+  "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "test_case_ids": [
+    "TC-014"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "text": "Owner can read own order",
+      "status": "approved",
+      "approved_by": "product owner"
+    },
+    {
+      "id": "AC-002",
+      "text": "Non-owner gets 404",
+      "status": "proposed"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "RUN-2026-11-12-03",
+      "environment": "local"
+    }
+  ],
+  "change_history": [
+    {
+      "date": "2026-11-17",
+      "change": "Added AC-002",
+      "reason": "Security review",
+      "approved_by": "product owner"
+    }
+  ]
+}

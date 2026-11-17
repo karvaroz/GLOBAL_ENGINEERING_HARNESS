@@ -52,7 +52,7 @@ Each layer may depend only on layers above it:
 ## How agents load context
 
 1. Always load K010 (principles), K011 (authority), K012 (evidence) and K013 (vocabularies).
-2. Load the playbook for the current stage and mode, then the transitive `depends_on` closure of that playbook.
+2. Load the playbook for the current stage and mode, then the transitive `depends_on` closure of that playbook, plus the assignment record (AI-ORCH-005).
 3. Validate every output against the schemas in `06-schemas/`.
 
 ## Integrity

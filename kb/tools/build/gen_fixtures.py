@@ -68,6 +68,14 @@ W('requirement', 'valid-blocked', {**{k: v for k, v in req.items() if k != 'test
 W('requirement', 'invalid-no-test-no-blocker', {k: v for k, v in req.items() if k != 'test_case_ids'})
 W('requirement', 'invalid-critical-priority-label', {**req, "priority": "Critical"})
 W('requirement', 'invalid-verified-level-without-evidence', {k: v for k, v in req.items() if k != 'evidence'})
+W('requirement', 'valid-approved-criteria-and-history', {**req,
+    "acceptance_criteria": [{"id": "AC-001", "text": "Owner can read own order", "status": "approved", "approved_by": "product owner"},
+                            {"id": "AC-002", "text": "Non-owner gets 404", "status": "proposed"}],
+    "change_history": [{"date": "2026-11-17", "change": "Added AC-002", "reason": "Security review", "approved_by": "product owner"}]})
+W('requirement', 'invalid-approved-criterion-without-approver', {**req,
+    "acceptance_criteria": [{"id": "AC-001", "text": "Owner can read own order", "status": "approved"}]})
+W('requirement', 'invalid-change-without-approver', {**req,
+    "change_history": [{"date": "2026-11-17", "change": "Added AC-002", "reason": "Security review"}]})
 W('requirement', 'valid-production-attested', {**req, "evidence_level": "VERIFIED_PRODUCTION", "evidence": [{"kind": "human_attestation", "ref": "ATT-1", "environment": "production", "attested_by": "human:ops-lead", "attested_at": "2026-11-12T10:00:00Z"}]})
 W('requirement', 'invalid-attestation-without-attester', {**req, "evidence_level": "VERIFIED_PRODUCTION", "evidence": [{"kind": "human_attestation", "ref": "ATT-1", "environment": "production"}]})
 

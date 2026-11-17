@@ -653,3 +653,25 @@ Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004�
 **Consequence:** all 335 KB rules are approved. All 207 source concepts are accounted for: 197 in rules, 10 dispositioned. **W4 exit criterion met.**
 
 **Not covered:** document front-matter status (stays `draft`); the follow-up edits to approved documents listed in the W4 batch 1 and batch 2 packs (11 in total), which need their own decision.
+
+---
+
+## D-37 — Follow-up edits to approved documents (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** the follow-up lists in `w4-batch1-approval-pack.md` and `w4-batch2-approval-pack.md` · **Decision:** apply them.
+
+| # | Edit | Result |
+|---|---|---|
+| 1 | K054 AI-LLMSEC-007 Note | Points to AI-ORCH-001 (K053) instead of "K053 (planned)" |
+| 2 | K000 context loading | Step 2 also loads the assignment record (AI-ORCH-005) |
+| 3 | K071 engineering-audit | Tool list replaced by a pointer to the tooling catalog (K111) |
+| 4 | K032 index row for K050 | "planned" → written, gaps in K050 |
+| 5 | SEC-BASE-014 | "K040 will reference this rule" → "references". No change in obligation. |
+| 6 | K062 GitHub Actions profile | Purpose updated (K048 written, follows K061); new **Implements** table mapping each CICD-GHA rule to the universal rule it implements; K061 section table (architecture, coding and performance NOT_APPLICABLE; compatibility open) |
+| 7 | K077 project-planning playbook | Steps 1–10 cite PLAN-001…011, REQ-ENG-001…004 and AI-ORCH-001/002/007 instead of paraphrasing D02; 19 rules added to its governing table and skill block |
+| 8 | K078 architecture-blueprint playbook | Steps 2–9 cite ARC-DES, CICD-PIPE, REL-DEPLOY, INF-ENV, INF-COST and SEC-TM-001; 18 rules added |
+| 9 | K079 ux-audit playbook | Accessibility, responsive, component and findings steps cite UX-A11Y-001, UX-UI-003/005/007, UX-DS-002; question lists stay (UX-UI-002 places them here); 14 rules added |
+| 10 | requirement.schema.json (K093) | Optional acceptance-criterion `status` (proposed/approved) with `approved_by` required when approved (REQ-AC-005), and `change_history` entries with date, change, reason, approver (REQ-ENG-008). Three new fixtures. |
+| 11 | K013 `adr_status` vocabulary | **Deferred** as proposed: added together with K098 (ADR template) in W7 |
+
+**Consequences:** the four edited playbooks are frozen in `gen_w3_playbooks.py` (see `kb/tools/build/README.md`). The schema and fixture changes were made in the generators, so a full rebuild reproduces `kb/` exactly. Fixture validation (CHK-KB-SCHEMA-SAMPLES) was not run: `jsonschema` is not installed in this environment.
