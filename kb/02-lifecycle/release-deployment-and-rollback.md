@@ -133,3 +133,16 @@ Choose and record a deployment strategy for each deployable service (for example
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Progressive delivery and the feature-flag lifecycle are new (GAP-REL, OUT-20). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack).
+
+### REL-DEPLOY-007 · SHOULD
+
+Version releases with a documented scheme. By default use semantic versioning, so that a version number shows whether a release breaks compatibility for its consumers.
+
+- **Concepts:** C240
+- **Sources:** D10§14; missing-coverage.md GAP-DEPS
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Release record versions follow the documented scheme.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** GAP-DEPS (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).

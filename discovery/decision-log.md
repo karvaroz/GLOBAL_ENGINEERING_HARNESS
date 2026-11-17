@@ -727,3 +727,17 @@ Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004�
 | WVR-001 | Granted: Gitleaks false positive at `kb/tools/build/gen_w3_playbooks.py:generic-api-key:634`; expires 2027-05-17, review 2027-02-17. Suppression in `.gitleaksignore` references it. **First use of the exceptions process (W7 exit criterion met).** |
 | GOV-EXC-005 | Clarifying Note: a verified false positive is not an exposure; suppressing it needs a waiver under GOV-EXC-002 |
 | Gap register | Assessment accepted (15 closed, 9 partly open, 5 open). **Which gaps to fill next: not yet chosen.** |
+
+---
+
+## D-41 — W7 batch 2: technical debt, supply chain, dependency updates (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w7-batch2-approval-pack.md` · **Decision:** fill GAP-DEBT, GAP-SUPPLY and GAP-DEPS (chosen after D-40) and approve all 10 rules, with no changes.
+
+| Rules | Gap | Result |
+|---|---|---|
+| CQ-DEBT-001…004 (K031) | GAP-DEBT | Approved |
+| SEC-SUPPLY-005…008 (K037) | GAP-SUPPLY | Approved |
+| SEC-SUPPLY-009 (K037), REL-DEPLOY-007 (K026) | GAP-DEPS | Approved |
+
+All 10 are `origin: new` and name the approver. The KB sets no deadlines, cadences or intervals; projects set them. Gap register: 18 closed, 7 partly open, 4 open (GAP-STORY, GAP-FE, GAP-I18N, GAP-CODE). **No decision yet** on whether to fill or accept the 4 open gaps.

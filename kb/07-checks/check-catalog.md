@@ -81,8 +81,8 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | Blocking after a second pilot with no unresolved false positive |
 | CHK-SECRETS-HISTORY | SEC-SECRETS-001 | Report-only | Report-only | Same |
 | CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same |
-| CHK-LOCKFILE | SEC-SUPPLY-001 | Report-only | Report-only | Same |
-| CHK-NEW-DEP-JUSTIFIED | GOV-PRIN-005 | Not run | Report-only | Implement first |
+| CHK-LOCKFILE | SEC-SUPPLY-005 | Report-only | Report-only | Same |
+| CHK-NEW-DEP-JUSTIFIED | GOV-PRIN-005, SEC-SUPPLY-006 | Not run | Report-only | Implement first |
 | CHK-LICENSE | SEC-SUPPLY-004 | Not run | Report-only | Needs a licence policy |
 | CHK-LINT-FORMAT-TYPES | CQ-QUAL-002 | Report-only | **Follow the project's own CI mode** | — |
 | CHK-SUPPRESSION-WAIVER | GOV-EXC-002 | Not run | Report-only | Implement first |

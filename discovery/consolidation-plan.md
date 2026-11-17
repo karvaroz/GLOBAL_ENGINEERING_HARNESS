@@ -713,3 +713,7 @@ All 12 §6.2 checks are implemented:
 - Gap register (`gap-register.md`): 15 closed, 9 partly open, 5 open.
 - Proposed first waiver WVR-001 (Gitleaks false positive) and a clarifying Note on GOV-EXC-005.
 - Approval: D-40. Seven output checks are blocking under `check_outputs.py --strict`; WVR-001 granted and referenced by `.gitleaksignore`; this repository scans clean. **W7 exit criterion (exceptions process exercised) met.** Gap selection still open.
+
+### W7 batch 2 — Technical debt, supply chain, dependency updates (2026-11-17, **approved D-41**)
+
+10 new rules: CQ-DEBT-001…004 (K031), SEC-SUPPLY-005…009 (K037), REL-DEPLOY-007 (K026). Gap register: 18 closed, 7 partly open, 4 open. **W7 exit criterion met** (exceptions exercised, D-40); K027 and K098 written; checks moved to blocking where the pilot supports it (K100). Open: the decision on the 4 remaining gaps.

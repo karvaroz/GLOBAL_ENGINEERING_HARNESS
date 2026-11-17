@@ -1,12 +1,12 @@
 # Gap Register
 
-**As of:** 2026-11-17 (W7) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** Claude's assessment from the KB documents, for your review
+**As of:** 2026-11-17 (W7) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; no decision yet on the 4 open gaps
 
 | Status | Count |
 |---|---|
-| Closed: the KB now covers it | 15 |
-| Partly open: covered, with explicitly marked open parts | 9 |
-| Open: no KB content yet | 5 |
+| Closed: the KB now covers it | 18 |
+| Partly open: covered, with explicitly marked open parts | 7 |
+| Open: no KB content yet | 4 |
 
 ## Closed
 
@@ -27,6 +27,9 @@
 | GAP-DOD Definition of Done | K014 |
 | GAP-DOCSTD Documentation standard | K051 |
 | GAP-OBS Monitoring | K047 (SLOs, log format and alert ownership as lean rules) |
+| GAP-DEBT Technical debt | K031 CQ-DEBT-001…004 (W7 batch 2, D-41) |
+| GAP-SUPPLY Supply chain | K037 SEC-SUPPLY-005…008, AI-LLMSEC-005 (W7 batch 2, D-41) |
+| GAP-DEPS Dependency updates | K037 SEC-SUPPLY-009, K026 REL-DEPLOY-007 (W7 batch 2, D-41) |
 
 ## Partly open
 
@@ -39,8 +42,6 @@
 | GAP-TEST Test strategy | K045 | Coverage expectations (D-26 leaves them open) |
 | GAP-PRIV Privacy | K050 | Consent, privacy impact assessments, cross-border transfers |
 | GAP-BE Backend | K055 | Concrete values for timeouts, retries, cache lifetimes (deliberately project-set) |
-| GAP-SUPPLY Supply chain | K037, AI-LLMSEC-005 | SBOM, build provenance, artifact signing |
-| GAP-DEPS Dependency updates | K037 (vulnerabilities) | Update cadence and versioning policy |
 
 ## Open
 
@@ -48,7 +49,6 @@
 |---|---|
 | GAP-STORY User stories and use cases | Marked as a gap in K020 |
 | GAP-FE Frontend architecture | K042 states it remains open (architecture, state management, performance budgets) |
-| GAP-DEBT Technical debt management | A register is required (C290, DOC-ENG-003); no classification, interest model or review cadence |
 | GAP-I18N Internationalisation | Not covered |
 | GAP-CODE Coding conventions | Belongs in technology profiles (K061); only the GitHub Actions profile exists |
 

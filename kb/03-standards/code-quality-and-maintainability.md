@@ -187,3 +187,55 @@ Do not create an interface for unused functionality without identifying a real u
 - **Verification:** Retained-for-manual-use items appear in the report or project documentation.
 - **Enforceability:** E-JUDG
 - **Checks:** —
+
+### CQ-DEBT-001 · MUST
+
+Record each known piece of technical debt in the debt register (DOC-ENG-003) with: a description and location; a category (code, design or architecture, dependency or end-of-life, test, documentation, infrastructure); whether it was taken on deliberately or arose unnoticed; its impact, meaning what it slows down or puts at risk; the estimated effort to remove it (GOV-VOC-004); and an owner.
+
+- **Concepts:** C290
+- **Sources:** D05§4; missing-coverage.md GAP-DEBT
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Debt register entries have every field.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** GAP-DEBT (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
+
+### CQ-DEBT-002 · MUST
+
+When debt is taken on deliberately, record it when the shortcut is made, with the reason and the condition for paying it back. Recording debt never covers a breach of a MUST rule: that needs a waiver (K015).
+
+- **Concepts:** C290
+- **Sources:** missing-coverage.md GAP-DEBT
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Shortcut tasks link to a debt entry; no debt entry stands in for a waiver.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** GAP-DEBT (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
+
+### CQ-DEBT-003 · SHOULD
+
+Prioritize debt by its impact (the cost of keeping it) against the effort to remove it. Debt that creates a security, data or reliability risk is also recorded as a finding with a severity (K090), so it is ranked with other risks.
+
+- **Concepts:** C290
+- **Sources:** missing-coverage.md GAP-DEBT
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Debt entries with risk link to findings.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** GAP-DEBT (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
+
+### CQ-DEBT-004 · SHOULD
+
+Review the debt register on a cadence the project records (for example at each milestone), and plan capacity for paying debt back alongside new work (PLAN-008).
+
+- **Concepts:** C290
+- **Sources:** missing-coverage.md GAP-DEBT
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Register shows the date of its last review.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** GAP-DEBT (W7). The cadence is set by the project. Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
