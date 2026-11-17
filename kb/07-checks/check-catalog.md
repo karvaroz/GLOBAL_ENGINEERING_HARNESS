@@ -1,0 +1,108 @@
+---
+id: K100
+title: Check Catalog
+layer: check
+domains: [GOV, CICD, QA]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-17
+depends_on: [K011, K012, K013, K015, K048]
+related: [K062, K111, K045, K025]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233]
+supersedes: []
+---
+
+# Check Catalog
+
+## Purpose
+
+The single list of the harness's automated checks: what each checks, which rule it enforces, where it is implemented, and its **mode** (report-only or blocking) with the condition for moving to blocking. It is the harness's own instance of CICD-PIPE-006. New checks start report-only and become blocking progressively (CICD-PIPE-005); a blocking check can be bypassed only through a waiver (K015), never by editing the check.
+
+Three groups:
+
+| Group | Runs on | Implementation |
+|---|---|---|
+| A. KB checks | This knowledge base | `kb/tools/kb_check.py` |
+| B. Harness-output checks | A project's harness registers and reports | `kb/tools/check_outputs.py` (`--strict` makes FAIL exit 1) |
+| C. Project checks | A target repository | Project tooling, chosen from K111; harness implementation planned |
+
+**Mode columns:** *Before D-40* is the mode until 2026-11-17; *Mode* is the mode approved in D-40 and now in effect. Evidence for each change comes from the W6 pilot (`discovery/w6-pilot-report.md`). Blocking harness-output checks are enforced by `check_outputs.py --strict`.
+
+## A. KB checks
+
+| Check | Checks | Before D-40 | Mode | Condition |
+|---|---|---|---|---|
+| CHK-KB-JSON-WELLFORMED | JSON files parse | Blocking | Blocking | — |
+| CHK-KB-CATALOG | Catalog matches files on disk | Blocking | Blocking | — |
+| CHK-KB-FRONTMATTER | Front-matter valid (K097) | Blocking | Blocking | — |
+| CHK-KB-LAYER-DIRECTION | `depends_on` follows layer order, no cycles | Blocking | Blocking | — |
+| CHK-KB-RULE-ID-UNIQUE | Rule IDs and fields well-formed and unique | Blocking | Blocking | — |
+| CHK-KB-PROVENANCE | Every rule has sources; approved new rules name an approver | Blocking (pending-approver list report-only) | Same | — |
+| CHK-KB-LINKS | K-IDs and rule references resolve | Blocking | Blocking | — |
+| CHK-KB-VOCAB-SYNC | `common.defs` enums match `vocabularies.json` | Blocking | Blocking | — |
+| CHK-KB-SCHEMA-REFS | Schema `$ref`s resolve; `x-kb-id` matches catalog | Blocking | Blocking | — |
+| CHK-KB-CONCEPT-COVERAGE | Concepts mapped to rules or dispositioned | Report-only (FAIL on bad dispositions) | Same | Blocking once K060 is built and no concept is deferred |
+| CHK-KB-SCHEMA-SAMPLES | Schemas accept valid and reject invalid fixtures | Blocking where jsonschema is installed; N/A without it | Same (confirmed in D-40) | Install jsonschema wherever the checks run (kb/tools/requirements-dev.txt) |
+| CHK-KB-SKILL-BLOCKS | Playbook skill blocks valid and consistent | Blocking | Blocking | — |
+| CHK-KB-NO-RESTATE | No rule text restated in playbooks | Blocking | Blocking | — |
+| CHK-KB-VERSIONS-PINNED | External standards pinned with verified-on dates | Blocking | Blocking | — |
+| CHK-KB-PLAYBOOK-CONSISTENCY | Skill outputs and `depends_on` match the playbook body | Blocking | Blocking | — |
+| CHK-KB-OUTPUT-CHECKS | `check_outputs.py` self-test catches every planted violation | Blocking | Blocking | — |
+| CHK-KB-ADAPTERS | `dist/adapters` matches a fresh generation | Blocking | Blocking | — |
+
+## B. Harness-output checks (§6.2)
+
+W6 pilot: 67 records, 0 FAIL, 0 false positives.
+
+| Check | Rule | Before D-40 | Mode | Condition |
+|---|---|---|---|---|
+| CHK-SCHEMA-VALID | GOV-VOC-001 | Report-only | **Blocking** where jsonschema is installed | — |
+| CHK-VOCAB-VALID | GOV-VOC-001 | Report-only | **Blocking** | — |
+| CHK-EVIDENCE-REQUIRED | GOV-EVID-013, -016 | Report-only | **Blocking** (unresolved-path WARN stays a warning) | — |
+| CHK-NA-JUSTIFIED | GOV-EVID-008 | Report-only | **Blocking** | — |
+| CHK-TEST-CLAIM-BACKED | GOV-EVID-006, GOV-TRC-005 | Report-only | Report-only | Blocking after one implementation-stage run with no false positive (not exercised in W6) |
+| CHK-RTM-COMPLETE | GOV-TRC-001 | Report-only | Report-only | Same as above |
+| CHK-TASK-COMPLETE | PLAN-004 | Report-only | **Blocking** | — |
+| CHK-FINDING-DISPOSITION | GOV-TRC-002 | Report-only | **Blocking** | — |
+| CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | Report-only | Blocking after one implementation-stage run (not exercised in W6) |
+| CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) |
+| CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — |
+| CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | Report-only | Blocking after an implementation-stage run, and once session identity is recorded |
+
+## C. Project checks (§6.1)
+
+W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candidates (94% false positives, since redesigned). The checks that found nothing cannot be graded from one repository.
+
+| Check | Rule | Before D-40 | Mode | Condition |
+|---|---|---|---|---|
+| CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | Blocking after a second pilot with no unresolved false positive |
+| CHK-SECRETS-HISTORY | SEC-SECRETS-001 | Report-only | Report-only | Same |
+| CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same |
+| CHK-LOCKFILE | SEC-SUPPLY-001 | Report-only | Report-only | Same |
+| CHK-NEW-DEP-JUSTIFIED | GOV-PRIN-005 | Not run | Report-only | Implement first |
+| CHK-LICENSE | SEC-SUPPLY-004 | Not run | Report-only | Needs a licence policy |
+| CHK-LINT-FORMAT-TYPES | CQ-QUAL-002 | Report-only | **Follow the project's own CI mode** | — |
+| CHK-SUPPRESSION-WAIVER | GOV-EXC-002 | Not run | Report-only | Implement first |
+| CHK-SAST-NEW | SEC-BASE-010 | Report-only | Report-only | Second pilot |
+| CHK-BUILD | CICD-PIPE-003 | Not run | **Follow the project's own CI mode** | — |
+| CHK-TESTS-CRITICAL | QA-STRAT-003 | Report-only | **Follow the project's own CI mode** | — |
+| CHK-COVERAGE-REPORT | QA-STRAT-004 | Not run | Report-only, permanently | Never a pass criterion (QA-STRAT-004) |
+| CHK-CI-LOCAL-PARITY | CICD-PIPE-002 | Not run | Report-only | Implement first |
+| CHK-NO-PROD-AUTODEPLOY | GOV-AUTH-006 | Report-only | Report-only | Second pilot (live environment setting not verifiable from the repository) |
+| CHK-MIGRATION-REVERSIBLE | REL-DEPLOY-005 | Report-only | Report-only | Re-pilot with the redesigned definition (D-39) |
+| CHK-SEC-HEADERS | SEC-BASE-003 | Not run | Report-only | Needs an authorized environment (GOV-AUTH-003) |
+| CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Second pilot |
+| CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL) |
+| CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | Implement first |
+| CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
+| CHK-RLS-ENABLED, CHK-SECDEF-INVENTORY, CHK-SERVICE-KEY-CLIENT | K060 profile | Deferred | Deferred | K060 (D-14) |
+
+## How a check moves to blocking
+
+1. It has run report-only on real outputs, and every result was triaged (TP / FP / UNCLEAR).
+2. Its false-positive rate is recorded with counts (GOV-EVID-011) and accepted by a named human.
+3. The change of mode is recorded here and in the decision log.
+4. Existing violations are fixed or covered by waivers (K015) before the switch, so the first blocking run is green.

@@ -1,10 +1,11 @@
 """Harness-output checks (consolidation-plan §6.2): run against a project's harness outputs.
 
 Reads the JSON registers the harness writes (DOC-ENG-007: one JSON file per record) and checks them
-against the KB rules. Report-only by default (CICD-PIPE-005); --strict exits 1 on any FAIL.
+against the KB rules. Report-only by default (CICD-PIPE-005). --strict exits 1 when a blocking check
+(K100, D-40) fails; --strict-all exits 1 on any FAIL.
 
   python -I kb/tools/check_outputs.py --root PROJECT [--registers docs/registers] [--outputs docs]
-         [--diff-base REF --task TASK-ID] [--today YYYY-MM-DD] [--strict] [--json FILE]
+         [--diff-base REF --task TASK-ID] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
   python -I kb/tools/check_outputs.py --self-test
 
 Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
@@ -22,6 +23,9 @@ FOLDERS = {  # register folder name(s) -> schema stem
     'control-assessment': ['controls', 'control-assessments'],
 }
 VERIFICATION_KINDS = {'test_run', 'command_output', 'runtime', 'telemetry', 'human_attestation'}
+# Checks whose FAIL blocks under --strict (K100, decision-log D-40). The others stay report-only.
+BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK-NA-JUSTIFIED',
+            'CHK-TASK-COMPLETE', 'CHK-FINDING-DISPOSITION', 'CHK-NO-SECRETS-IN-OUTPUTS'}
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 SECRET_PATTERNS = [  # fallback when gitleaks is not installed: high-signal patterns only
@@ -39,12 +43,13 @@ class Report:
     def add(self, cid, status, msg):
         self.rows.append({'check': cid, 'status': status, 'message': msg})
 
-    def failed(self):
-        return any(r['status'] == 'FAIL' for r in self.rows)
+    def failed(self, only=None):
+        return any(r['status'] == 'FAIL' and (only is None or r['check'] in only) for r in self.rows)
 
     def print(self):
         for r in self.rows:
-            print(f"[{r['status']:<4}] {r['check']}: {r['message']}")
+            tag = '' if r['check'] in BLOCKING else ' (report-only)'
+            print(f"[{r['status']:<4}] {r['check']}{tag}: {r['message']}")
         c = {s: sum(1 for r in self.rows if r['status'] == s) for s in ('PASS', 'FAIL', 'WARN', 'N/A')}
         print(f"\nSummary: {c['PASS']} pass, {c['FAIL']} fail, {c['WARN']} warn, {c['N/A']} n/a")
 
@@ -382,6 +387,10 @@ def self_test():
               'CHK-TEST-CLAIM-BACKED': 'FAIL', 'CHK-RTM-COMPLETE': 'FAIL', 'CHK-TASK-COMPLETE': 'FAIL',
               'CHK-FINDING-DISPOSITION': 'FAIL', 'CHK-APPROVAL-REF': 'FAIL', 'CHK-DIFF-IN-SCOPE': 'WARN',
               'CHK-NO-SECRETS-IN-OUTPUTS': 'FAIL', 'CHK-VERIFIER-INDEPENDENT': 'FAIL'}
+    if good.failed(BLOCKING):
+        problems.append('good: a blocking check fails, so --strict would exit 1')
+    if not bad.failed(BLOCKING):
+        problems.append('bad: no blocking check fails, so --strict would exit 0')
     got = {}
     for r in bad.rows:
         got.setdefault(r['check'], set()).add(r['status'])
@@ -399,7 +408,8 @@ def main():
     ap.add_argument('--diff-base')
     ap.add_argument('--task')
     ap.add_argument('--today', default=datetime.date.today().isoformat())
-    ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--strict', action='store_true', help='exit 1 if a blocking check (K100, D-40) fails')
+    ap.add_argument('--strict-all', action='store_true', help='exit 1 if any check fails, including report-only ones')
     ap.add_argument('--json')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
@@ -414,7 +424,9 @@ def main():
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:
             json.dump(rep.rows, f, indent=2)
-    return 1 if (a.strict and rep.failed()) else 0
+    if a.strict_all:
+        return 1 if rep.failed() else 0
+    return 1 if (a.strict and rep.failed(BLOCKING)) else 0
 
 
 if __name__ == '__main__':

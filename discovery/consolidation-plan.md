@@ -704,3 +704,12 @@ All 12 §6.2 checks are implemented:
 **Limitations:** CHK-VERIFIER-INDEPENDENT compares recorded identities only: the schemas have no session identity, so "different session" (CQ-REVIEW-007) is not machine-checkable yet. CHK-SCHEMA-VALID was not exercised here (jsonschema missing in WSL).
 
 **W5 status:** both parts done (adapters D-38; output checks report-only). Moving checks to blocking is W7.
+
+### W7 batch 1 — Gap documents, check catalog, first waiver (executed 2026-11-17, status: **approved (D-40)**)
+
+- K027 incident response (6 rules, origin new); C224 is now mapped to rules, so its deferred disposition was removed (198 / 207 mapped, 9 dispositioned, 1 deferred: C135).
+- K098 ADR template and the `adr_status` vocabulary (generated into `vocabularies.json` and `common.defs`; documented in K013).
+- K100 check catalog: 17 KB, 12 output and 23 project checks with current and proposed modes.
+- Gap register (`gap-register.md`): 15 closed, 9 partly open, 5 open.
+- Proposed first waiver WVR-001 (Gitleaks false positive) and a clarifying Note on GOV-EXC-005.
+- Approval: D-40. Seven output checks are blocking under `check_outputs.py --strict`; WVR-001 granted and referenced by `.gitleaksignore`; this repository scans clean. **W7 exit criterion (exceptions process exercised) met.** Gap selection still open.

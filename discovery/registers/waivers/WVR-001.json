@@ -1,0 +1,15 @@
+{
+  "id": "WVR-001",
+  "rule_ids": [
+    "SEC-SECRETS-001"
+  ],
+  "scope": [
+    "kb/tools/build/gen_w3_playbooks.py:generic-api-key:634"
+  ],
+  "justification": "Gitleaks generic-api-key false positive: the matched text is a rule ID and topic string, not a credential. Verified by reading the line on 2026-11-17.",
+  "risk_accepted": "A real secret added at this exact fingerprint would not be reported. Mitigated by the fingerprint being line-specific: any change to the line produces a new fingerprint that is scanned.",
+  "approver": "Karina Vargas Rios",
+  "granted_at": "2026-11-17",
+  "expires_at": "2027-05-17",
+  "review_at": "2027-02-17"
+}

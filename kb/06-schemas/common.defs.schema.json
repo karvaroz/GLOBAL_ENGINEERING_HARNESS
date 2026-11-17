@@ -20,6 +20,15 @@
         "P3"
       ]
     },
+    "adr_status": {
+      "enum": [
+        "PROPOSED",
+        "ACCEPTED",
+        "REJECTED",
+        "SUPERSEDED",
+        "DEPRECATED"
+      ]
+    },
     "verdict": {
       "enum": [
         "PASS",

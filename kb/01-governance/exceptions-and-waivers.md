@@ -134,4 +134,4 @@ A waiver never covers exposing secrets or skipping authorization enforcement. Th
 - **Verification:** Waiver validation rejects these rule IDs.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** New in W1: derived from GOV-PRIN-012 and GOV-PRIN-017. Approved by Karina Vargas Rios on 2026-11-17 (D-32, W1 approval pack).
+- **Note:** New in W1: derived from GOV-PRIN-012 and GOV-PRIN-017. Approved by Karina Vargas Rios on 2026-11-17 (D-32, W1 approval pack). Clarification (D-40): a scanner finding verified as containing no secret is not an exposure; suppressing it is allowed with a waiver under GOV-EXC-002 that records the verification (first case: WVR-001). This rule still forbids waiving a real secret.

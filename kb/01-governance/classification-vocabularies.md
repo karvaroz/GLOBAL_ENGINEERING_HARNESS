@@ -117,6 +117,18 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 | DEAD | Confirmed unnecessary functionality. |
 | UNCLEAR | Insufficient evidence to determine its purpose. |
 
+## ADR status — W7 (approved 2026-11-17, D-40)
+
+Used by architecture decision records (ARC-ADR-003; template K098).
+
+| Value | Meaning |
+|---|---|
+| PROPOSED | Written, awaiting a decision |
+| ACCEPTED | Approved by a named human; binds later work (ARC-ADR-004) |
+| REJECTED | Not adopted; kept for the record |
+| SUPERSEDED | Replaced by a later ADR, which is linked |
+| DEPRECATED | No longer applies and has no replacement |
+
 ## New in W1 (approved 2026-11-17, D-32)
 
 **task_type:** FEATURE, BUGFIX, SECURITY_FIX, REFACTOR, REMOVAL, DOCS, AUDIT, CHORE.

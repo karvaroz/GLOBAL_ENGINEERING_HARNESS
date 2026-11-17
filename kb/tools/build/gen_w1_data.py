@@ -22,7 +22,7 @@ cat = [
  ("K024",2,"02-lifecycle/code-review.md","Code review","written"),
  ("K025",2,"02-lifecycle/independent-verification.md","Independent verification","planned"),
  ("K026",2,"02-lifecycle/release-deployment-and-rollback.md","Release, deployment and rollback","written"),
- ("K027",2,"02-lifecycle/incident-response.md","Incident response","planned-gap"),
+ ("K027",2,"02-lifecycle/incident-response.md","Incident response","written"),
  ("K030",3,"03-standards/architecture-and-system-design.md","Architecture and system design","written"),
  ("K031",3,"03-standards/code-quality-and-maintainability.md","Code quality and maintainability","written"),
  ("K032",3,"03-standards/security/security-baseline.md","Security baseline","planned"),
@@ -74,9 +74,9 @@ cat = [
  ("K095",6,"06-schemas/control-assessment.schema.json","Control-assessment schema","written"),
  ("K096",6,"06-schemas/skill.schema.json","Skill schema","written"),
  ("K097",6,"06-schemas/kb-document-and-rule.schema.json","KB document and rule schema","written"),
- ("K098",6,"06-schemas/adr.template.md","ADR template","planned-gap"),
+ ("K098",6,"06-schemas/adr.template.md","ADR template","written"),
  ("K099",6,"06-schemas/report-templates.md","Report templates","written"),
- ("K100",7,"07-checks/check-catalog.md","Check catalog","planned"),
+ ("K100",7,"07-checks/check-catalog.md","Check catalog","written"),
  ("K110",8,"08-references/external-standards-map.md","External standards map","planned"),
  ("K111",8,"08-references/tooling-catalog.md","Tooling catalog","written"),
 ]
@@ -92,6 +92,7 @@ def E(values, **kw):
 V = {
  "severity": E(["Critical","High","Medium","Low","Informational"], applies_to="finding", decision="D-01a"),
  "priority": E(["P0","P1","P2","P3"], applies_to="task, requirement", decision="D-01b, D-01c"),
+ "adr_status": E(["PROPOSED","ACCEPTED","REJECTED","SUPERSEDED","DEPRECATED"], applies_to="ADR", decision="ARC-ADR-003; W7 (D-40)"),
  "verdict": E(["PASS","FAIL","PARTIAL","NOT_VERIFIED","UNVERIFIABLE","NOT_APPLICABLE"], applies_to="control assessment", decision="D-02a, D-02c"),
  "evidence_level": E(["DOCUMENTED","CONFIGURED","IMPLEMENTED_IN_CODE","VERIFIED_LOCAL","VERIFIED_TEST","VERIFIED_STAGING","VERIFIED_PRODUCTION"], ordered=True, applies_to="control, requirement, feature", decision="D-02d"),
  "confidence": E(["CONFIRMED","LIKELY","UNVERIFIED","INCONCLUSIVE"], applies_to="finding", decision="D-02a, D-02b"),

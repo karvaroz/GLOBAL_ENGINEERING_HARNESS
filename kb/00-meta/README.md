@@ -32,7 +32,8 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W5 (adapters) | Generated `AGENTS.md` and `CLAUDE.md` (`kb/tools/gen_adapters.py`, `dist/adapters/`) | Generated and approved 2026-11-17 (D-38). Harness-output checks (§6.2) not started. |
 | W5 (output checks) | §6.2 harness-output checks (`kb/tools/check_outputs.py`) | Built 2026-11-17, report-only; self-test wired into kb_check. |
 | W6 | Pilot on one real repository (anonymized) | Done 2026-11-17: `discovery/w6-pilot-report.md`. Follow-up KB changes approved and applied (D-39). |
-| W5 (checks)–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
+| W7 batch 1 | Incident response K027, ADR template K098, check catalog K100, first waiver | Approved 2026-11-17 (D-40). Exceptions process exercised (WVR-001). |
+| W7 (remaining gaps)–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
 
 `00-meta/catalog.json` lists all 74 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
 

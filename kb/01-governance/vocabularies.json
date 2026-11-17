@@ -24,6 +24,17 @@
       "applies_to": "task, requirement",
       "decision": "D-01b, D-01c"
     },
+    "adr_status": {
+      "values": [
+        "PROPOSED",
+        "ACCEPTED",
+        "REJECTED",
+        "SUPERSEDED",
+        "DEPRECATED"
+      ],
+      "applies_to": "ADR",
+      "decision": "ARC-ADR-003; W7 (D-40)"
+    },
     "verdict": {
       "values": [
         "PASS",

@@ -155,7 +155,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/incident-response.md",
       "title": "Incident response",
-      "status": "planned-gap"
+      "status": "written"
     },
     {
       "id": "K030",
@@ -571,7 +571,7 @@
       "layer_order": 6,
       "path": "06-schemas/adr.template.md",
       "title": "ADR template",
-      "status": "planned-gap"
+      "status": "written"
     },
     {
       "id": "K099",
@@ -587,7 +587,7 @@
       "layer_order": 7,
       "path": "07-checks/check-catalog.md",
       "title": "Check catalog",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "K110",

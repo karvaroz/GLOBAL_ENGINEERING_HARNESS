@@ -711,3 +711,19 @@ Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004�
 | P11 | K080: greenfield mode is runnable | Applied: **greenfield mode is now enabled** |
 
 **Consequence:** `dist/adapters` regenerated (GOV-AUTH-001/002 and K080's "when to use" appear in AGENTS.md). Playbook edits live in `gen_w3_playbooks.py` for unfrozen playbooks and in `kb/` for the four frozen ones; a full rebuild reproduces `kb/`.
+
+---
+
+## D-40 — W7 batch 1 (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w7-batch1-approval-pack.md` · **Decision:** approve everything proposed.
+
+| Item | Result |
+|---|---|
+| K027 Incident response: OBS-IR-001…006 (origin new) | Approved; approver named in each Note. C224 is now mapped to rules. |
+| K098 ADR template; `adr_status` vocabulary (PROPOSED, ACCEPTED, REJECTED, SUPERSEDED, DEPRECATED) | Approved; generated into `vocabularies.json` and `common.defs`, documented in K013 |
+| K100 Check catalog | Approved |
+| Modes | **Blocking:** CHK-SCHEMA-VALID, CHK-VOCAB-VALID, CHK-EVIDENCE-REQUIRED, CHK-NA-JUSTIFIED, CHK-TASK-COMPLETE, CHK-FINDING-DISPOSITION, CHK-NO-SECRETS-IN-OUTPUTS (`check_outputs.py --strict`). **Follow the project's CI:** CHK-LINT-FORMAT-TYPES, CHK-BUILD, CHK-TESTS-CRITICAL. All other checks stay report-only with the conditions in K100. CHK-KB-SCHEMA-SAMPLES was already blocking where jsonschema is installed (K100 corrected). |
+| WVR-001 | Granted: Gitleaks false positive at `kb/tools/build/gen_w3_playbooks.py:generic-api-key:634`; expires 2027-05-17, review 2027-02-17. Suppression in `.gitleaksignore` references it. **First use of the exceptions process (W7 exit criterion met).** |
+| GOV-EXC-005 | Clarifying Note: a verified false positive is not an exposure; suppressing it needs a waiver under GOV-EXC-002 |
+| Gap register | Assessment accepted (15 closed, 9 partly open, 5 open). **Which gaps to fill next: not yet chosen.** |

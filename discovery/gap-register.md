@@ -1,0 +1,55 @@
+# Gap Register
+
+**As of:** 2026-11-17 (W7) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** Claude's assessment from the KB documents, for your review
+
+| Status | Count |
+|---|---|
+| Closed: the KB now covers it | 15 |
+| Partly open: covered, with explicitly marked open parts | 9 |
+| Open: no KB content yet | 5 |
+
+## Closed
+
+| Gap | Home |
+|---|---|
+| GAP-REQ Requirements engineering | K020 |
+| GAP-AC Acceptance criteria | K021 |
+| GAP-EDGE Edge-case discovery | K021 (REQ-AC-006) |
+| GAP-ADR Architecture decisions | K023, K098 |
+| GAP-TM Threat modeling | K039 |
+| GAP-CR Code review | K024 |
+| GAP-IV Independent verification | K025 (AI-VERIFY-001), CQ-REVIEW-007 |
+| GAP-CICD CI/CD | K048, K062 |
+| GAP-REL Deployment and rollback | K026 |
+| GAP-IR Incident response | K027 (W7, pending approval) |
+| GAP-AISEC AI / LLM / agent security | K054 |
+| GAP-ORCH Agent orchestration | K053 |
+| GAP-DOD Definition of Done | K014 |
+| GAP-DOCSTD Documentation standard | K051 |
+| GAP-OBS Monitoring | K047 (SLOs, log format and alert ownership as lean rules) |
+
+## Partly open
+
+| Gap | Covered by | Still open |
+|---|---|---|
+| GAP-SECREQ Security requirements | K039 (threats → requirements), K032–K038 | Selecting an ASVS 5.0.0 level per project; positive "the system MUST" security requirements per feature |
+| GAP-UXSPEC UX/UI specifications | K043, K044 | UX spec format, token specification, component acceptance checklist, usability-testing method; WCAG 2.2 success-criteria checklist |
+| GAP-API API contracts | K040 | Prescribed design conventions (versioning, error format, pagination): K040 records the project's own instead |
+| GAP-DB Database design | K041 | Design rules (normalization, naming, key strategy) |
+| GAP-TEST Test strategy | K045 | Coverage expectations (D-26 leaves them open) |
+| GAP-PRIV Privacy | K050 | Consent, privacy impact assessments, cross-border transfers |
+| GAP-BE Backend | K055 | Concrete values for timeouts, retries, cache lifetimes (deliberately project-set) |
+| GAP-SUPPLY Supply chain | K037, AI-LLMSEC-005 | SBOM, build provenance, artifact signing |
+| GAP-DEPS Dependency updates | K037 (vulnerabilities) | Update cadence and versioning policy |
+
+## Open
+
+| Gap | Note |
+|---|---|
+| GAP-STORY User stories and use cases | Marked as a gap in K020 |
+| GAP-FE Frontend architecture | K042 states it remains open (architecture, state management, performance budgets) |
+| GAP-DEBT Technical debt management | A register is required (C290, DOC-ENG-003); no classification, interest model or review cadence |
+| GAP-I18N Internationalisation | Not covered |
+| GAP-CODE Coding conventions | Belongs in technology profiles (K061); only the GitHub Actions profile exists |
+
+GAP-CODE is open in the KB on purpose: coding conventions are stack-specific and belong in technology profiles (D-14, K061).

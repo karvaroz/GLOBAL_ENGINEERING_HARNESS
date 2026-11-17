@@ -8,4 +8,3 @@ C070,playbook,K070,project-discovery.md core inventory,"A procedure checklist; p
 C075,template,K099,report-templates.md T1,"A report structure; templates hold structures"
 C092,reference,K111,tooling-catalog.md SonarQube rows,"Tool-specific; D-15 (revised) makes it optional and never a gate"
 C135,deferred,K060,04-profiles/supabase-postgresql.md (deferred),"Technology profile deferred by D-14"
-C224,deferred,K027,02-lifecycle/incident-response.md (planned-gap),"Named only in the sources (GAP-IR); scheduled for W7"

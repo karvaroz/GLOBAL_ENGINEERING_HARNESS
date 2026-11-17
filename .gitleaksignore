@@ -1,0 +1,2 @@
+# Each suppression references a waiver (GOV-EXC-002). Waivers: discovery/registers/waivers/
+kb/tools/build/gen_w3_playbooks.py:generic-api-key:634
