@@ -65,6 +65,7 @@ cat = [
  ("K079",5,"05-playbooks/ux-audit.md","UX audit","planned"),
  ("K080",5,"05-playbooks/framework-bootstrap.md","Framework bootstrap","planned"),
  ("K081",5,"05-playbooks/_playbook-skeleton.md","Playbook skeleton","planned"),
+ ("K082",5,"05-playbooks/implementation-and-verification.md","Implementation and verification","planned"),
  ("K088",6,"06-schemas/approval.schema.json","Approval schema","written"),
  ("K089",6,"06-schemas/waiver.schema.json","Waiver schema","written"),
  ("K090",6,"06-schemas/finding.schema.json","Finding schema","written"),
@@ -84,7 +85,7 @@ cat = [
 catalog = {"schema_version":1,"description":"Machine-readable catalog of all canonical KB artifacts (knowledge-architecture.md + decision-log.md). Status: written | planned | planned-gap | deferred.",
   "layers":{str(k):v for k,v in L.items()},
   "documents":[{"id":i,"layer":L[l],"layer_order":l,"path":p,"title":t,"status":s} for i,l,p,t,s in cat]}
-assert len(cat)==75
+assert len(cat)==76
 os.makedirs(os.path.join(kb,'00-meta'),exist_ok=True)
 json.dump(catalog,open(os.path.join(kb,'00-meta','catalog.json'),'w',encoding='utf-8',newline='\n'),indent=2,ensure_ascii=False)
 

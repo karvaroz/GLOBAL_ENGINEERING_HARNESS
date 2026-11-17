@@ -1,8 +1,8 @@
 # DRAFT — K082 Implementation and Verification (for review)
 
-**Status:** draft for review (D-47 A1 approved writing this draft; its text needs a separate approval before it enters `kb/05-playbooks/`) · **Prepared:** 2026-11-17 · **Basis:** pilot 2 sessions 4 and 5 (21 friction items)
+**Status:** approved by Karina Vargas Rios on 2026-11-17 (D-48) and added as `kb/05-playbooks/implementation-and-verification.md` (K082). This file is kept as the review record. · **Prepared:** 2026-11-17 · **Basis:** pilot 2 sessions 4 and 5 (21 friction items)
 
-This draft follows the playbook skeleton (K081). It cites rules by ID and restates none. Lines marked **[new]** describe practice no rule covers yet; they would become rule changes or playbook-only guidance when approved.
+This draft follows the playbook skeleton (K081). It cites rules by ID and restates none. Lines marked *(guidance)* are practice no rule requires; by decision 2 below they stay playbook guidance.
 
 ---
 
@@ -24,7 +24,7 @@ After an approver has granted an approval record (K088) whose scope names the ta
 | `task_ids` | yes | Tasks in the approval's scope to carry out in this run |
 | `role` | yes | `implementer` or `verifier`. One session never takes both roles for the same task (GOV-AUTH-011, AI-VERIFY-001) |
 | `session_id` | yes | The identity this session records as `author` or `reviewer` |
-| `evidence_dir` | no | Where run outputs are stored; default `docs/test-runs/` **[new]** |
+| `evidence_dir` | no | Where run outputs are stored; default `docs/test-runs/`, unless the project already keeps test evidence elsewhere (GOV-SSOT-002) |
 
 ## Required context
 
@@ -68,9 +68,9 @@ K010, K011, K012, K013, K014, K016, K024, K025, K045, K091, K092, K088, plus the
 
 1. **Check the approval** is unexpired and names the task; stop otherwise.
 2. **Plan batches.** For each batch, write what it changes and why before starting (GOV-PRIN-004), in the run log under `evidence_dir`.
-3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as `RUN-<date>-<nn>` (K016). Do not commit a failing test on its own **[new: practice]**.
+3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as `RUN-<date>-<nn>` (K016). Do not commit a failing test on its own (guidance).
 4. **Green.** Make the change. Rerun the test and the suites the approval names; store each output as a run.
-5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place and leave them uncommitted, and say so in the report **[new: practice]**.
+5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place and leave them uncommitted, and say so in the report (guidance).
 6. **Record** in the owner register and the sidecar:
    - `work_status` IN_REVIEW (GOV-VOC-005);
    - `author` = `session_id`; `approval_id`;
@@ -81,8 +81,8 @@ K010, K011, K012, K013, K014, K016, K024, K025, K045, K091, K092, K088, plus the
 
 ## Procedure — verifier (a different session)
 
-1. **Check independence:** your `session_id` differs from the task's `author`, and you have not seen the author's context.
-2. **Review** the change (K024: CQ-REVIEW-* including the security pass CQ-REVIEW-004). Local runs count for CQ-REVIEW-002 when CI has not run; record that **[new]**.
+1. **Check independence:** your `session_id` differs from the task's `author`, and you have not seen the author's context. One non-author session may do both the review and the verification (GOV-VOC-005).
+2. **Review** the change (K024: CQ-REVIEW-* including the security pass CQ-REVIEW-004). Local runs count for CQ-REVIEW-002 when CI has not run; record that (guidance).
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment (a separate worktree or a read-only overlay of the old files). Store the output as a run.
 4. **Verify** (K025): rerun the tests and suites; check each acceptance criterion; check the files changed against the approval.
 5. **Decide:**
@@ -99,9 +99,9 @@ Read both reports. Accept (`accepted_by`, DONE) or send back (IN_PROGRESS with r
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Code and tests | Commits on the approved branch | repository |
-| Run outputs and run log | `RUN-` files (K016) | `docs/test-runs/` **[new]** |
+| Run outputs and run log | `RUN-` files (K016) | `docs/test-runs/` |
 | Task and test-case records | Owner register + K091 / K092 sidecars with `owner_ref` | owner register; `docs/registers/` |
-| Implementation and verification reports | K099 T3 | `docs/reviews/implementation-<task-id>.md` **[new]** |
+| Implementation and verification reports | K099 T3 | `docs/reviews/implementation-<task-id>.md` |
 
 ## Completion criteria
 
@@ -111,9 +111,13 @@ Read both reports. Accept (`accepted_by`, DONE) or send back (IN_PROGRESS with r
 - [ ] `check_outputs.py --root <project>` shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept
 - [ ] Tasks end VERIFIED (DONE only by the approver)
 
-## Open questions for your review
+## Decisions on the open questions (Karina Vargas Rios, 2026-11-17)
 
-1. Should `docs/test-runs/` be the default evidence location, or should evidence live next to each project's own quality records?
-2. Should the "commit test with fix" practice and the "leave others' uncommitted register edits uncommitted" practice become rules or stay playbook guidance?
-3. Should one non-author session be allowed to both review and verify (GOV-VOC-005 now says yes), or should larger tasks require two sessions?
-4. Should the harness record session identity itself (it was done by hand in pilot 2), which CHK-VERIFIER-INDEPENDENT needs before it can block?
+| # | Question | Decision |
+|---|---|---|
+| 1 | Evidence location | `docs/test-runs/` by default; a project's existing evidence location owns it instead (GOV-SSOT-002) |
+| 2 | Commit-test-with-fix and uncommitted-register-edits practices | Playbook guidance, not rules |
+| 3 | One session for review and verification | Allowed (GOV-VOC-005 as amended in D-47) |
+| 4 | Session identity | Planned harness work: the runner records session ID and start time in each record; manual labels until then. CHK-VERIFIER-INDEPENDENT stays report-only until it exists |
+
+The text was approved on 2026-11-17 (D-48).

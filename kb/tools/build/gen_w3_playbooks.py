@@ -1,4 +1,4 @@
-"""One-time generator for W3 playbooks K070-K081. Playbooks cite rule IDs; they never restate rule text."""
+"""One-time generator for W3 playbooks K070-K081, plus K082 (D-48). Playbooks cite rule IDs; they never restate rule text."""
 import json, os, sys
 root = sys.argv[1]; kb = os.path.join(root, 'kb')
 ALL = ['greenfield', 'brownfield-feature', 'brownfield-audit']
@@ -758,6 +758,80 @@ At Stage C, present the A–L assessment with the task list. The implementation 
 """,
    {"inspection": ["K070 framework extension", "Existing standards and tools"], "evidence": ["file per adoption decision", "check command outputs"], "steps": ["A Discovery", "A2 Assessment", "B Design", "C Tasks and approval request"],
     "report_format": "A–L presentation + report-templates.md T3 (implementation stage)", "acceptance": ["Completion criteria met"], "schemas": ["task.schema.json", "approval.schema.json", "control-assessment.schema.json", "report-templates.md#T1"]})
+
+# ---------------- K082 implementation and verification (D-48; from pilot 2, D-47 A1) ----------------
+PB('K082', 'implementation-and-verification.md', 'Implementation and Verification', ['GOV', 'AI-VERIFY', 'QA', 'CQ'], ALL,
+   ['K010', 'K011', 'K012', 'K013', 'K014', 'K016', 'K024', 'K025', 'K045', 'K088', 'K091', 'K092'], ['K061', 'K099', 'K100', 'K081'],
+   ['discovery/pilot-2-report.md', 'discovery/k082-implementation-playbook-draft.md', 'decision-log D-47', 'decision-log D-48'],
+   """
+Carry approved tasks through implementation, review, independent verification and acceptance, leaving evidence that the harness-output checks can read. This is the stage every other playbook hands over to (GOV-AUTH-004).
+""",
+   """
+After an approver has granted an approval record (K088) whose scope names the tasks. Never without one.
+""",
+   [("approval_id", True, "The approval record (K088) that authorizes the work"),
+    ("task_ids", True, "Tasks in the approval's scope to carry out in this run"),
+    ("role", True, "`implementer` or `verifier`. One session never takes both roles for the same task (GOV-AUTH-011, AI-VERIFY-001)"),
+    ("session_id", True, "The identity this session records as `author` or `reviewer`. Recorded by hand until the harness records it (D-48)"),
+    ("evidence_dir", False, "Where run outputs are stored. Default `docs/test-runs/`, unless the project already keeps test evidence elsewhere (GOV-SSOT-002)")],
+   ['K010', 'K011', 'K012', 'K013', 'K014', 'K016', 'K024', 'K025', 'K045', 'K088', 'K091', 'K092'],
+   [("GOV-AUTH-004", "approval before implementation"), ("GOV-AUTH-003", "dynamic tests only where authorized"),
+    ("GOV-AUTH-006", "no production changes"), ("GOV-AUTH-007", "no destructive changes"), ("GOV-AUTH-011", "author is not the verifier"),
+    ("GOV-PRIN-004", "stated, verified batches"), ("GOV-PRIN-003", "preserve functionality"), ("QA-STRAT-007", "regression test fails then passes"),
+    ("GOV-EVID-006", "no pass claim without a run"), ("GOV-EVID-001", "evidence for every claim"), ("GOV-VOC-005", "work status and roles"),
+    ("GOV-TRC-003", "task traceability"), ("GOV-TRC-005", "test traceability"), ("CQ-REVIEW-002", "checks before review"),
+    ("CQ-REVIEW-004", "security review pass"), ("CQ-REVIEW-007", "read-only reviewer"), ("AI-VERIFY-001", "independent verification"),
+    ("DOC-ENG-007", "sidecar records"), ("GOV-DOD-002", "Definition of Done in the task"), ("AI-LLMSEC-008", "log modifying commands")],
+   ["Change only the files the approval's conditions name, on the branch it names",
+    "Run the tests and dynamic tests the approval authorizes (GOV-AUTH-003)",
+    "Restore tracked files the project's own tooling changed, and record it (GOV-AUTH-001)",
+    "Write task, test-case and evidence records: the owner register plus sidecars (DOC-ENG-007)"],
+   ["Anything outside the approval's scope, files or branch; widening scope needs a new approval",
+    "Pushing, merging or deploying, unless the approval says so",
+    "An implementer setting VERIFIED or DONE; a verifier changing application code",
+    "Printing or copying secrets or personal data (GOV-PRIN-017)"],
+   """
+### Implementer
+
+1. **Check the approval** is unexpired and names the task. Stop otherwise.
+2. **Plan batches.** Before each batch, write what it changes and why (GOV-PRIN-004) in the run log under `evidence_dir`.
+3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*.
+4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run.
+5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
+6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005); `author` set to `session_id`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
+7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
+
+### Verifier (a different session)
+
+1. **Check independence.** Your `session_id` differs from the task's `author`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
+2. **Review** the change (K024), including the security pass. When CI has not run, local runs stand in for CQ-REVIEW-002; record that *(guidance)*.
+3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, such as a separate worktree or a read-only overlay of the old files. Store the output as a run.
+4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval.
+5. **Decide.** Changes requested: set IN_PROGRESS with the reasons and stop. Pass: set IMPLEMENTED_UNVERIFIED, then VERIFIED, with `reviewer` set to `session_id`, the evidence level and the environment (GOV-VOC-005).
+6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3.
+
+### Approver
+
+Read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
+""",
+   [("Code and tests", "Commits on the approved branch", "the repository"),
+    ("Run outputs and run log", "`RUN-` files (K016)", "`docs/test-runs/`"),
+    ("Task records", "Owner register + K091 sidecars with `owner_ref`", "owner register; `docs/registers/tasks`"),
+    ("Test-case records", "Owner register + K092 sidecars with `owner_ref`", "owner register; `docs/registers/test-cases`"),
+    ("Implementation and verification reports", "K099 T3", "`docs/reviews/implementation-<task-id>.md`")],
+   ["Every changed file is in the approval's conditions",
+    "Each fix has a regression test with a stored failing run and a stored passing run",
+    "Author and reviewer are recorded and differ",
+    "check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
+    "Tasks end VERIFIED; DONE only by the approver"],
+   """
+Use **T3** for each role's report. The implementer lists batches, commits, the before and after runs and any deviation. The verifier lists each claim checked and its result, every concern with its severity, and the resulting status. The approver's acceptance is recorded in the task (`accepted_by`).
+""",
+   {"inspection": ["Approval check", "Batch plan", "Red run", "Green run", "Independent reproduction", "Review", "Verification"],
+    "evidence": ["stored RUN- output for every pass or fail claim", "commit hashes", "author and reviewer identities"],
+    "steps": ["Check approval", "Plan batches", "Red", "Green", "Commit", "Record", "Report", "Verify", "Accept"],
+    "report_format": "report-templates.md T3",
+    "acceptance": ["Completion criteria met"], "schemas": ["task.schema.json", "test-case.schema.json"]})
 
 cp = os.path.join(kb, '00-meta', 'catalog.json'); cat = json.load(open(cp, encoding='utf-8'))
 for d in cat['documents']:
