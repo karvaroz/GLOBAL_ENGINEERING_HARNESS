@@ -1,0 +1,13 @@
+{
+  "id": "FND-002",
+  "title": "Unused helper",
+  "description": "d",
+  "domain": "CQ-DEAD",
+  "severity": "Low",
+  "confidence": "LIKELY",
+  "evidence": [],
+  "impact": "i",
+  "remediation": "r",
+  "verification_method": "v",
+  "disposition_note": "Trace per K074 first."
+}

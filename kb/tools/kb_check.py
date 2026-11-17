@@ -521,6 +521,18 @@ def main():
                     perr.append(f"{d['id']}: depends_on {k} is neither in Required context nor an output schema")
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
 
+    # --- Harness-output checks self-test (W5 part 2, §6.2): check_outputs.py must catch every planted violation ---
+    import importlib.util as _ilu, contextlib as _cl, io as _io
+    _spec = _ilu.spec_from_file_location('check_outputs', os.path.join(here, 'check_outputs.py'))
+    if _spec is None or not os.path.exists(os.path.join(here, 'check_outputs.py')):
+        rep.add('CHK-KB-OUTPUT-CHECKS', 'N/A', 'check_outputs.py not present', blocking=False)
+    else:
+        _co = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_co)
+        with _cl.redirect_stdout(_io.StringIO()):
+            _probs = _co.self_test()
+        rep.add('CHK-KB-OUTPUT-CHECKS', 'FAIL' if _probs else 'PASS',
+                '; '.join(_probs[:10]) or 'check_outputs.py self-test: good fixture clean, every planted violation caught')
+
     # --- Generated agent adapters (W5, D-06, AI-INSTR-001): dist/adapters must match a fresh generation ---
     dist = os.path.join(os.path.dirname(os.path.dirname(here)), 'dist', 'adapters')
     if not os.path.isdir(dist):

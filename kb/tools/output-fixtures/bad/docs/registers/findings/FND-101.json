@@ -1,0 +1,15 @@
+{
+  "id": "FND-101",
+  "title": "t",
+  "description": "d",
+  "domain": "SEC",
+  "severity": "Severe",
+  "confidence": "CONFIRMED",
+  "evidence": [],
+  "impact": "i",
+  "remediation": "r",
+  "verification_method": "v",
+  "task_ids": [
+    "TASK-001"
+  ]
+}

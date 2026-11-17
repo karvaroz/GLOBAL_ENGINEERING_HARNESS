@@ -1,0 +1,12 @@
+{
+  "id": "TC-101",
+  "scenario": "s",
+  "steps": [
+    "x"
+  ],
+  "expected_result": "y",
+  "priority": "P2",
+  "type": "POSITIVE",
+  "automation": "MANUAL",
+  "result": "PASSED"
+}

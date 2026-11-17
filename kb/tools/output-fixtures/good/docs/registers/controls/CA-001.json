@@ -1,0 +1,37 @@
+{
+  "assessment_id": "CA-001",
+  "scope": "orders API",
+  "rows": [
+    {
+      "n": 1,
+      "rule_id": "SEC-AUTHZ-001",
+      "control": "Object-level authorization",
+      "verdict": "PASS",
+      "evidence_level": "VERIFIED_LOCAL",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "src/orders.php:42",
+          "environment": "source",
+          "description": "handler"
+        },
+        {
+          "kind": "test_run",
+          "ref": "docs/test-runs/run-001.txt",
+          "environment": "local",
+          "description": "unit suite"
+        }
+      ],
+      "description": "Checked by TC-001"
+    },
+    {
+      "n": 2,
+      "rule_id": "SEC-BASE-013",
+      "control": "Network exposure",
+      "verdict": "NOT_APPLICABLE",
+      "evidence_level": "DOCUMENTED",
+      "evidence": [],
+      "description": "No network layer in scope."
+    }
+  ]
+}

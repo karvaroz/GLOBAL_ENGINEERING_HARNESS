@@ -1,0 +1,12 @@
+{
+  "id": "FND-102",
+  "title": "t",
+  "description": "d",
+  "domain": "CQ",
+  "severity": "Low",
+  "confidence": "LIKELY",
+  "evidence": [],
+  "impact": "i",
+  "remediation": "r",
+  "verification_method": "v"
+}

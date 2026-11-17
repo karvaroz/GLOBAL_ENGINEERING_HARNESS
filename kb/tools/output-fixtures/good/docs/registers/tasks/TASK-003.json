@@ -1,0 +1,25 @@
+{
+  "id": "TASK-003",
+  "title": "Old flag",
+  "objective": "o",
+  "type": "CHORE",
+  "priority": "P3",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "NOT_APPLICABLE",
+  "justification": "Flag removed upstream.",
+  "proposed_solution": "-",
+  "acceptance_criteria": [
+    "n/a"
+  ],
+  "affected_files": [
+    "config/flags.php"
+  ],
+  "tests": [
+    "none needed"
+  ],
+  "depends_on": [],
+  "requirement_ids": [
+    "REQ-001"
+  ]
+}

@@ -1,0 +1,421 @@
+"""Harness-output checks (consolidation-plan §6.2): run against a project's harness outputs.
+
+Reads the JSON registers the harness writes (DOC-ENG-007: one JSON file per record) and checks them
+against the KB rules. Report-only by default (CICD-PIPE-005); --strict exits 1 on any FAIL.
+
+  python -I kb/tools/check_outputs.py --root PROJECT [--registers docs/registers] [--outputs docs]
+         [--diff-base REF --task TASK-ID] [--today YYYY-MM-DD] [--strict] [--json FILE]
+  python -I kb/tools/check_outputs.py --self-test
+
+Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
+otherwise reports N/A; the other checks need no dependency.
+"""
+import argparse, datetime, fnmatch, glob, json, os, re, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+KB = os.path.dirname(HERE)
+SCHEMAS = os.path.join(KB, '06-schemas')
+FOLDERS = {  # register folder name(s) -> schema stem
+    'finding': ['findings'], 'task': ['tasks'], 'requirement': ['requirements'],
+    'test-case': ['test-cases', 'test_cases', 'testcases'], 'approval': ['approvals'],
+    'waiver': ['waivers'], 'trace-link': ['trace-links', 'trace_links'],
+    'control-assessment': ['controls', 'control-assessments'],
+}
+VERIFICATION_KINDS = {'test_run', 'command_output', 'runtime', 'telemetry', 'human_attestation'}
+ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
+REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
+SECRET_PATTERNS = [  # fallback when gitleaks is not installed: high-signal patterns only
+    re.compile('-----BEGIN (?:RSA |EC |OPENSSH |DSA )?' + 'PRIV' + 'ATE KEY-----'),  # split so this file never contains the literal header
+    re.compile(r'\bAKIA[0-9A-Z]{16}\b'),
+    re.compile(r'\bgh[pousr]_[A-Za-z0-9]{36,}\b'),
+    re.compile(r'\bxox[abposr]-[A-Za-z0-9-]{10,}\b'),
+]
+
+
+class Report:
+    def __init__(self):
+        self.rows = []
+
+    def add(self, cid, status, msg):
+        self.rows.append({'check': cid, 'status': status, 'message': msg})
+
+    def failed(self):
+        return any(r['status'] == 'FAIL' for r in self.rows)
+
+    def print(self):
+        for r in self.rows:
+            print(f"[{r['status']:<4}] {r['check']}: {r['message']}")
+        c = {s: sum(1 for r in self.rows if r['status'] == s) for s in ('PASS', 'FAIL', 'WARN', 'N/A')}
+        print(f"\nSummary: {c['PASS']} pass, {c['FAIL']} fail, {c['WARN']} warn, {c['N/A']} n/a")
+
+
+def load_json(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def load_registers(reg_dir):
+    """Return {schema_stem: [(path, record)]} and a list of unreadable files."""
+    recs, bad = {k: [] for k in FOLDERS}, []
+    for stem, names in FOLDERS.items():
+        for n in names:
+            d = os.path.join(reg_dir, n)
+            if not os.path.isdir(d):
+                continue
+            for fn in sorted(os.listdir(d)):
+                if not fn.endswith('.json'):
+                    continue
+                p = os.path.join(d, fn)
+                try:
+                    data = load_json(p)
+                except (OSError, json.JSONDecodeError) as e:
+                    bad.append(f'{p}: {e}')
+                    continue
+                for r in (data if isinstance(data, list) else [data]):
+                    recs[stem].append((p, r))
+    return recs, bad
+
+
+def vocab():
+    """Enum values per common.defs name, and the ordered evidence_level ladder."""
+    defs = load_json(os.path.join(SCHEMAS, 'common.defs.schema.json'))['$defs']
+    enums = {k: v['enum'] for k, v in defs.items() if isinstance(v, dict) and 'enum' in v}
+    return enums
+
+
+def enum_fields(schema_stem):
+    """Top-level property -> common.defs enum name, from the record schema."""
+    s = load_json(os.path.join(SCHEMAS, f'{schema_stem}.schema.json'))
+    out = {}
+    for k, v in s.get('properties', {}).items():
+        ref = v.get('$ref', '') if isinstance(v, dict) else ''
+        if ref.startswith('common.defs.schema.json#/$defs/'):
+            out[k] = ref.rsplit('/', 1)[1]
+    return out
+
+
+def rid(rec):
+    return rec.get('id') or rec.get('assessment_id') or '?'
+
+
+def short(p, root):
+    return os.path.relpath(p, root)
+
+
+def run(root, reg_rel, outputs, diff_base, task_id, today):
+    rep = Report()
+    reg = os.path.join(root, reg_rel)
+    if not os.path.isdir(reg):
+        rep.add('CHK-REGISTERS', 'N/A', f'no register folder at {reg_rel}')
+        recs, bad = {k: [] for k in FOLDERS}, []
+    else:
+        recs, bad = load_registers(reg)
+    enums = vocab()
+    order = enums.get('evidence_level', [])
+    tasks = {rid(r): r for _, r in recs['task']}
+    tests = {rid(r) for _, r in recs['test-case']}
+    approvals = {rid(r): r for _, r in recs['approval']}
+    total = sum(len(v) for v in recs.values())
+
+    # CHK-SCHEMA-VALID
+    try:
+        import jsonschema
+        from referencing import Registry, Resource
+    except ImportError:
+        rep.add('CHK-SCHEMA-VALID', 'N/A', 'jsonschema not installed (see kb/tools/requirements-dev.txt); other checks still run')
+    else:
+        res = []
+        for fn in os.listdir(SCHEMAS):
+            if fn.endswith('.json'):
+                res.append((fn, Resource.from_contents(load_json(os.path.join(SCHEMAS, fn)))))
+        registry = Registry().with_resources(res)
+        errs = list(bad)
+        for stem, items in recs.items():
+            v = jsonschema.Draft202012Validator(load_json(os.path.join(SCHEMAS, f'{stem}.schema.json')), registry=registry)
+            for p, r in items:
+                for e in v.iter_errors(r):
+                    errs.append(f'{short(p, root)}: {e.message[:120]}')
+        rep.add('CHK-SCHEMA-VALID', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{total} records validate')
+
+    # CHK-VOCAB-VALID
+    errs = []
+    for stem, items in recs.items():
+        fields = enum_fields(stem)
+        for p, r in items:
+            for k, name in fields.items():
+                if k in r and name in enums and r[k] not in enums[name]:
+                    errs.append(f'{rid(r)}.{k}={r[k]!r}')
+            for row in r.get('rows', []) if stem == 'control-assessment' else []:
+                for k, name in (('verdict', 'verdict'), ('evidence_level', 'evidence_level'), ('applicability', 'applicability')):
+                    if k in row and row[k] not in enums.get(name, [row[k]]):
+                        errs.append(f'{rid(r)} row {row.get("n")}.{k}={row[k]!r}')
+    rep.add('CHK-VOCAB-VALID', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'all enumerated fields use K013 values ({total} records)')
+
+    # CHK-EVIDENCE-REQUIRED (GOV-EVID-013, GOV-EVID-016) + evidence reference resolution
+    errs, unresolved = [], []
+    def check_refs(owner, evs):
+        for e in evs or []:
+            if e.get('kind') in ('code', 'config') and isinstance(e.get('ref'), str):
+                # the path is the ref up to the first ':', '#', whitespace or '(' (refs often carry a note: "file.php:42 (why)")
+                path = re.split(r'[:#\s(]', e['ref'].strip(), maxsplit=1)[0].rstrip(',;')
+                if not path:
+                    continue
+                full = os.path.join(root, path)
+                found = bool(glob.glob(full)) if any(ch in path for ch in '*?[') else os.path.exists(full)
+                if not found:
+                    unresolved.append(f'{owner}: {path}')
+    for stem, items in recs.items():
+        for p, r in items:
+            ev = r.get('evidence')
+            if stem == 'finding' and r.get('confidence') == 'CONFIRMED' and not ev:
+                errs.append(f'{rid(r)}: CONFIRMED without evidence')
+            lvl = r.get('evidence_level')
+            if isinstance(lvl, str) and lvl.startswith('VERIFIED') and not ev:
+                errs.append(f'{rid(r)}: {lvl} without evidence')
+            check_refs(rid(r), ev)
+            for row in r.get('rows', []) if stem == 'control-assessment' else []:
+                rev = row.get('evidence') or []
+                if row.get('verdict') == 'PASS':
+                    lv = row.get('evidence_level')
+                    low = lv not in order or ('IMPLEMENTED_IN_CODE' in order and order.index(lv) < order.index('IMPLEMENTED_IN_CODE'))
+                    if not rev or low or not any(x.get('kind') in VERIFICATION_KINDS for x in rev):
+                        errs.append(f'{rid(r)} row {row.get("n")}: PASS needs evidence_level >= IMPLEMENTED_IN_CODE and verification evidence (GOV-EVID-016)')
+                check_refs(f'{rid(r)} row {row.get("n")}', rev)
+    if errs:
+        rep.add('CHK-EVIDENCE-REQUIRED', 'FAIL', '; '.join(errs[:20]))
+    else:
+        rep.add('CHK-EVIDENCE-REQUIRED', 'PASS', f'evidence present wherever required ({total} records)')
+    if unresolved:
+        rep.add('CHK-EVIDENCE-REQUIRED', 'WARN', f'{len(unresolved)} code/config evidence paths do not resolve under the project root: ' + '; '.join(unresolved[:10]))
+
+    # CHK-NA-JUSTIFIED (GOV-EVID-008)
+    errs = []
+    for stem, items in recs.items():
+        for p, r in items:
+            if r.get('work_status') == 'NOT_APPLICABLE' and not str(r.get('justification', '')).strip():
+                errs.append(f'{rid(r)}: NOT_APPLICABLE without justification')
+            for row in r.get('rows', []) if stem == 'control-assessment' else []:
+                if 'NOT_APPLICABLE' in (row.get('verdict'), row.get('applicability')) and not str(row.get('description', '')).strip():
+                    errs.append(f'{rid(r)} row {row.get("n")}: NOT_APPLICABLE without justification')
+    rep.add('CHK-NA-JUSTIFIED', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or 'every NOT_APPLICABLE has a justification')
+
+    # CHK-TEST-CLAIM-BACKED (GOV-EVID-006, GOV-TRC-005)
+    items = recs['test-case']
+    if not items:
+        rep.add('CHK-TEST-CLAIM-BACKED', 'N/A', 'no test-case records')
+    else:
+        errs = []
+        for p, r in items:
+            if r.get('result') in ('PASSED', 'FAILED', 'INCONCLUSIVE'):
+                evs = [e for e in r.get('evidence') or [] if e.get('kind') in ('test_run', 'command_output')]
+                if not evs and not r.get('run_id'):
+                    errs.append(f'{rid(r)}: {r["result"]} without a test-run or command-output reference')
+                for e in evs:
+                    ref = str(e.get('ref', ''))
+                    if '/' in ref and '://' not in ref and not os.path.exists(os.path.join(root, ref.split(':')[0])):
+                        errs.append(f'{rid(r)}: test artifact {ref} not found')
+            if r.get('result') == 'BLOCKED' and not str(r.get('blocker', '')).strip():
+                errs.append(f'{rid(r)}: BLOCKED without a named blocker')
+        rep.add('CHK-TEST-CLAIM-BACKED', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} test results backed by artifacts')
+
+    # CHK-RTM-COMPLETE (GOV-TRC-001)
+    items = recs['requirement']
+    if not items:
+        rep.add('CHK-RTM-COMPLETE', 'N/A', 'no requirement records')
+    else:
+        errs = []
+        for p, r in items:
+            ids = r.get('test_case_ids') or []
+            if not ids and not str(r.get('blocker', '')).strip():
+                errs.append(f'{rid(r)}: no test case and no blocker')
+            missing = [t for t in ids if tests and t not in tests]
+            if missing:
+                errs.append(f'{rid(r)}: unknown test cases {missing}')
+        rep.add('CHK-RTM-COMPLETE', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} requirements traced to tests or blockers')
+
+    # CHK-TASK-COMPLETE (PLAN-004)
+    items = recs['task']
+    if not items:
+        rep.add('CHK-TASK-COMPLETE', 'N/A', 'no task records')
+    else:
+        errs = []
+        for p, r in items:
+            ttype = r.get('type')
+            miss = []
+            if not r.get('acceptance_criteria'):
+                miss.append('acceptance_criteria')
+            if ttype not in ('AUDIT',) and not r.get('affected_files'):
+                miss.append('affected_files')
+            if ttype not in ('AUDIT', 'DOCS') and not r.get('tests'):
+                miss.append('tests')
+            if 'depends_on' not in r:
+                miss.append('depends_on')
+            if miss:
+                errs.append(f'{rid(r)}: missing {", ".join(miss)}')
+        rep.add('CHK-TASK-COMPLETE', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} tasks complete')
+
+    # CHK-FINDING-DISPOSITION (GOV-TRC-002)
+    items = recs['finding']
+    if not items:
+        rep.add('CHK-FINDING-DISPOSITION', 'N/A', 'no finding records')
+    else:
+        errs = []
+        for p, r in items:
+            if r.get('confidence') in ('CONFIRMED', 'LIKELY'):
+                tids = r.get('task_ids') or []
+                if not tids and not str(r.get('disposition_note', '')).strip():
+                    errs.append(f'{rid(r)}: no task and no disposition')
+                missing = [t for t in tids if tasks and t not in tasks]
+                if missing:
+                    errs.append(f'{rid(r)}: unknown tasks {missing}')
+        rep.add('CHK-FINDING-DISPOSITION', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} findings have a task or disposition')
+
+    # CHK-APPROVAL-REF (GOV-AUTH-004)
+    active = [(p, r) for p, r in recs['task'] if r.get('work_status') in ACTIVE and r.get('type') != 'AUDIT']
+    if not active:
+        rep.add('CHK-APPROVAL-REF', 'N/A', 'no task past READY that needs approval')
+    else:
+        errs = []
+        for p, r in active:
+            a = approvals.get(r.get('approval_id', ''))
+            if not r.get('approval_id'):
+                errs.append(f'{rid(r)}: {r["work_status"]} without approval_id')
+            elif not a:
+                errs.append(f'{rid(r)}: approval {r["approval_id"]} not found')
+            else:
+                if rid(r) not in (a.get('scope') or []):
+                    errs.append(f'{rid(r)}: not in the scope of {r["approval_id"]}')
+                if str(a.get('expires_at', '9999'))[:10] < today:
+                    errs.append(f'{rid(r)}: approval {r["approval_id"]} expired {a.get("expires_at")}')
+        rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(active)} active tasks reference valid approvals')
+
+    # CHK-DIFF-IN-SCOPE (AI-ORCH-003; warn only)
+    if not (diff_base and task_id):
+        rep.add('CHK-DIFF-IN-SCOPE', 'N/A', 'pass --diff-base and --task to compare changed files with a task')
+    elif task_id not in tasks:
+        rep.add('CHK-DIFF-IN-SCOPE', 'FAIL', f'task {task_id} not found')
+    else:
+        try:
+            out = subprocess.run(['git', '-C', root, 'diff', '--name-only', diff_base], capture_output=True, text=True, check=True).stdout
+            out += subprocess.run(['git', '-C', root, 'ls-files', '--others', '--exclude-standard'], capture_output=True, text=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError) as e:
+            rep.add('CHK-DIFF-IN-SCOPE', 'N/A', f'git diff failed: {e}')
+        else:
+            allowed = tasks[task_id].get('affected_files') or []
+            outs = [o.rstrip('/') + '/' for o in outputs] + [reg_rel.rstrip('/') + '/']
+            changed = sorted({l.strip() for l in out.splitlines() if l.strip()})
+            extra = [f for f in changed if not any(fnmatch.fnmatch(f, a) or f == a or f.startswith(a.rstrip('/') + '/') for a in allowed)
+                     and not any(f.startswith(o) for o in outs)]
+            rep.add('CHK-DIFF-IN-SCOPE', 'WARN' if extra else 'PASS',
+                    f'{len(extra)} changed files outside {task_id} affected_files: ' + ', '.join(extra[:15]) if extra else f'{len(changed)} changed files within {task_id} scope')
+
+    # CHK-NO-SECRETS-IN-OUTPUTS (GOV-PRIN-017)
+    paths = [os.path.join(root, o) for o in outputs if os.path.exists(os.path.join(root, o))]
+    if not paths:
+        rep.add('CHK-NO-SECRETS-IN-OUTPUTS', 'N/A', 'no output paths found')
+    elif shutil.which('gitleaks'):
+        hits = 0
+        with tempfile.TemporaryDirectory() as td:
+            for i, pth in enumerate(paths):
+                rpt = os.path.join(td, f'r{i}.json')
+                subprocess.run(['gitleaks', 'dir', pth, '--redact', '--no-banner', '--exit-code', '0',
+                                '--report-format', 'json', '--report-path', rpt], capture_output=True)
+                if os.path.exists(rpt):
+                    hits += len(load_json(rpt) or [])
+        rep.add('CHK-NO-SECRETS-IN-OUTPUTS', 'FAIL' if hits else 'PASS',
+                f'gitleaks found {hits} possible secrets in outputs (values redacted)' if hits else f'gitleaks: no secrets in {len(paths)} output paths')
+    else:
+        hits = []
+        for pth in paths:
+            for dp, _, fs in os.walk(pth):
+                for fn in fs:
+                    fp = os.path.join(dp, fn)
+                    try:
+                        txt = open(fp, encoding='utf-8', errors='ignore').read()
+                    except OSError:
+                        continue
+                    if any(rx.search(txt) for rx in SECRET_PATTERNS):
+                        hits.append(short(fp, root))
+        rep.add('CHK-NO-SECRETS-IN-OUTPUTS', 'FAIL' if hits else 'PASS',
+                (f'possible secrets in: {", ".join(hits[:10])}' if hits else f'no secret patterns in {len(paths)} output paths') + ' (pattern fallback: gitleaks not installed)')
+
+    # CHK-VERIFIER-INDEPENDENT (GOV-AUTH-011, AI-VERIFY-001)
+    items = [(p, r) for p, r in recs['task'] if r.get('work_status') in REVIEWED and r.get('type') != 'AUDIT']
+    if not items:
+        rep.add('CHK-VERIFIER-INDEPENDENT', 'N/A', 'no reviewed or verified tasks')
+    else:
+        errs = []
+        for p, r in items:
+            author, reviewer = r.get('author'), r.get('reviewer')
+            if not author or not reviewer:
+                errs.append(f'{rid(r)}: author and reviewer must both be recorded')
+            elif author == reviewer:
+                errs.append(f'{rid(r)}: reviewer is the author')
+            for e in r.get('evidence') or []:
+                if e.get('kind') == 'human_attestation' and author and e.get('attested_by') == author:
+                    errs.append(f'{rid(r)}: attested by its author')
+        rep.add('CHK-VERIFIER-INDEPENDENT', 'FAIL' if errs else 'PASS',
+                ('; '.join(errs[:20]) if errs else f'{len(items)} tasks reviewed by someone other than the author')
+                + ' (identity comparison only; session identity is not recorded in the schema)')
+    return rep
+
+
+def self_test():
+    """Good fixture must have no FAIL; the bad fixture must FAIL every check it targets."""
+    base = os.path.join(HERE, 'output-fixtures')
+    today = '2026-11-17'
+    good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
+    problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
+    with tempfile.TemporaryDirectory() as td:
+        proj = os.path.join(td, 'bad')
+        shutil.copytree(os.path.join(base, 'bad'), proj)
+        # the fake secret is written at test time so the KB repository never contains one
+        with open(os.path.join(proj, 'docs', 'leaked.md'), 'w', encoding='utf-8') as f:
+            hdr = 'RSA ' + 'PRIV' + 'ATE KEY'  # assembled at run time so the KB repository never contains a key-like string
+            f.write(f'-----BEGIN {hdr}-----\n' + 'MIIEow' + 'IBAAKCAQEA' + 'x' * 64 + f'\n-----END {hdr}-----\n')
+        subprocess.run(['git', 'init', '-q', proj], check=True)
+        subprocess.run(['git', '-C', proj, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'base'], check=True)
+        with open(os.path.join(proj, 'outside-scope.txt'), 'w') as f:
+            f.write('x\n')
+        bad = run(proj, 'docs/registers', ['docs'], 'HEAD', 'TASK-002', today)
+    expect = {'CHK-VOCAB-VALID': 'FAIL', 'CHK-EVIDENCE-REQUIRED': 'FAIL', 'CHK-NA-JUSTIFIED': 'FAIL',
+              'CHK-TEST-CLAIM-BACKED': 'FAIL', 'CHK-RTM-COMPLETE': 'FAIL', 'CHK-TASK-COMPLETE': 'FAIL',
+              'CHK-FINDING-DISPOSITION': 'FAIL', 'CHK-APPROVAL-REF': 'FAIL', 'CHK-DIFF-IN-SCOPE': 'WARN',
+              'CHK-NO-SECRETS-IN-OUTPUTS': 'FAIL', 'CHK-VERIFIER-INDEPENDENT': 'FAIL'}
+    got = {}
+    for r in bad.rows:
+        got.setdefault(r['check'], set()).add(r['status'])
+    for cid, st in expect.items():
+        if st not in got.get(cid, set()):
+            problems.append(f'bad: {cid} expected {st}, got {sorted(got.get(cid, []))}')
+    return problems
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--registers', default='docs/registers')
+    ap.add_argument('--outputs', nargs='*', default=['docs'])
+    ap.add_argument('--diff-base')
+    ap.add_argument('--task')
+    ap.add_argument('--today', default=datetime.date.today().isoformat())
+    ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--json')
+    ap.add_argument('--self-test', action='store_true')
+    a = ap.parse_args()
+    if a.self_test:
+        problems = self_test()
+        for p in problems:
+            print(p)
+        print('self-test: ' + ('FAIL' if problems else 'PASS'))
+        return 1 if problems else 0
+    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today)
+    rep.print()
+    if a.json:
+        with open(a.json, 'w', encoding='utf-8') as f:
+            json.dump(rep.rows, f, indent=2)
+    return 1 if (a.strict and rep.failed()) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

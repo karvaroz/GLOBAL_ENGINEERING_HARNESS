@@ -1,0 +1,20 @@
+{
+  "id": "TASK-002",
+  "title": "Audit",
+  "objective": "o",
+  "type": "AUDIT",
+  "priority": "P2",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "DONE",
+  "proposed_solution": "K071",
+  "acceptance_criteria": [
+    "Report delivered"
+  ],
+  "affected_files": [],
+  "depends_on": [],
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "accepted_by": "owner"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "APR-101",
+  "approver": "owner",
+  "scope": [
+    "TASK-002"
+  ],
+  "granted_at": "2026-10-01",
+  "expires_at": "2026-12-31"
+}

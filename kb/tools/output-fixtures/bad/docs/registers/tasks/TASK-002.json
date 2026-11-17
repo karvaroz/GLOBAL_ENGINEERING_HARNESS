@@ -1,0 +1,27 @@
+{
+  "id": "TASK-002",
+  "title": "t",
+  "objective": "o",
+  "type": "FEATURE",
+  "priority": "P2",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "VERIFIED",
+  "proposed_solution": "p",
+  "acceptance_criteria": [
+    "a"
+  ],
+  "affected_files": [
+    "src/a.php"
+  ],
+  "tests": [
+    "TC-101"
+  ],
+  "depends_on": [],
+  "finding_ids": [
+    "FND-101"
+  ],
+  "author": "agent-a",
+  "reviewer": "agent-a",
+  "approval_id": "APR-101"
+}

@@ -673,3 +673,34 @@ Ten of the eleven proposed follow-up edits from the W4 packs were applied; the `
 **Found during W5:** K080's `when_to_use` still says greenfield mode is "not runnable until the greenfield gap documents (K020, K021, K023, K039, K040) are approved (D-12)". All five were approved on 2026-11-17 (D-34, D-36), so the statement is stale. Updating it would enable greenfield mode and needs a decision.
 
 **Remaining W5:** the harness-output checks in §6.2.
+
+### W5 part 2 — Harness-output checks §6.2 (executed 2026-11-17, status: **built, report-only**)
+
+| Artifact | Path |
+|---|---|
+| Checker | `kb/tools/check_outputs.py` (standard library; jsonschema optional) |
+| Fixture projects | `kb/tools/output-fixtures/good`, `…/bad` (one planted violation per check; the fake secret is written to a temp folder at test time, never committed) |
+| KB check | CHK-KB-OUTPUT-CHECKS in `kb_check.py` (blocking): the checker's self-test must pass |
+
+All 12 §6.2 checks are implemented:
+
+| Check | What it checks | Rule |
+|---|---|---|
+| CHK-SCHEMA-VALID | Every register record against its schema (needs jsonschema; N/A without) | GOV-VOC-001 |
+| CHK-VOCAB-VALID | Enumerated fields, including control rows, use K013 values | GOV-VOC-001 |
+| CHK-EVIDENCE-REQUIRED | CONFIRMED / VERIFIED_* need evidence; PASS rows need ≥ IMPLEMENTED_IN_CODE plus verification evidence; WARN for code/config paths that do not resolve | GOV-EVID-013, -016 |
+| CHK-NA-JUSTIFIED | NOT_APPLICABLE has a justification | GOV-EVID-008 |
+| CHK-TEST-CLAIM-BACKED | PASSED / FAILED / INCONCLUSIVE reference a run; BLOCKED names a blocker | GOV-EVID-006, GOV-TRC-005 |
+| CHK-RTM-COMPLETE | Requirements link to existing test cases or a blocker | GOV-TRC-001 |
+| CHK-TASK-COMPLETE | Tasks have acceptance criteria, affected files, tests and depends_on (type-aware) | PLAN-004 |
+| CHK-FINDING-DISPOSITION | CONFIRMED / LIKELY findings link to existing tasks or a disposition | GOV-TRC-002 |
+| CHK-APPROVAL-REF | Tasks past READY (not AUDIT) cite an existing, unexpired approval that lists them | GOV-AUTH-004 |
+| CHK-DIFF-IN-SCOPE | Changed files ⊆ the task's affected files (WARN) | AI-ORCH-003 |
+| CHK-NO-SECRETS-IN-OUTPUTS | Gitleaks on output folders (redacted), pattern fallback without it | GOV-PRIN-017 |
+| CHK-VERIFIER-INDEPENDENT | Reviewer recorded and different from author; attestations not by the author | GOV-AUTH-011, AI-VERIFY-001 |
+
+**Run on the W6 pilot outputs (67 records):** 6 pass, 0 fail, 0 warn, 6 n/a (no test cases, requirements, approvals or verified tasks in an audit-only run; no jsonschema). A first run showed 4 unresolved-evidence warnings that were the checker's own false positives (refs with notes or globs); the parser was fixed and the self-test re-run.
+
+**Limitations:** CHK-VERIFIER-INDEPENDENT compares recorded identities only: the schemas have no session identity, so "different session" (CQ-REVIEW-007) is not machine-checkable yet. CHK-SCHEMA-VALID was not exercised here (jsonschema missing in WSL).
+
+**W5 status:** both parts done (adapters D-38; output checks report-only). Moving checks to blocking is W7.

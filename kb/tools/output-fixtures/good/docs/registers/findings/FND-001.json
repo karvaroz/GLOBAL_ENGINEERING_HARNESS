@@ -1,0 +1,22 @@
+{
+  "id": "FND-001",
+  "title": "Order read lacks owner check",
+  "description": "d",
+  "domain": "SEC-AUTHZ",
+  "severity": "High",
+  "confidence": "CONFIRMED",
+  "evidence": [
+    {
+      "kind": "code",
+      "ref": "src/orders.php:42",
+      "environment": "source",
+      "description": "handler"
+    }
+  ],
+  "impact": "i",
+  "remediation": "r",
+  "verification_method": "v",
+  "task_ids": [
+    "TASK-001"
+  ]
+}

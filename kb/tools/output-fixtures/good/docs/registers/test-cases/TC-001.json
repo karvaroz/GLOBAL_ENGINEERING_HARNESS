@@ -1,0 +1,23 @@
+{
+  "id": "TC-001",
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "scenario": "Non-owner reads order",
+  "steps": [
+    "GET /orders/1 as B"
+  ],
+  "expected_result": "404",
+  "priority": "P1",
+  "type": "NEGATIVE",
+  "automation": "AUTOMATED",
+  "result": "PASSED",
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "docs/test-runs/run-001.txt",
+      "environment": "local",
+      "description": "unit suite"
+    }
+  ]
+}

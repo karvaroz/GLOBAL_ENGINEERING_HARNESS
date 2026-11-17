@@ -1,0 +1,21 @@
+{
+  "id": "TASK-001",
+  "title": "t",
+  "objective": "o",
+  "type": "FEATURE",
+  "priority": "P1",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "IN_PROGRESS",
+  "proposed_solution": "p",
+  "acceptance_criteria": [
+    "a"
+  ],
+  "affected_files": [
+    "src/a.php"
+  ],
+  "depends_on": [],
+  "finding_ids": [
+    "FND-101"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "assessment_id": "CA-101",
+  "scope": "s",
+  "rows": [
+    {
+      "n": 1,
+      "rule_id": "SEC-AUTHZ-001",
+      "control": "c",
+      "verdict": "PASS",
+      "evidence_level": "IMPLEMENTED_IN_CODE",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "src/orders.php:42",
+          "environment": "source",
+          "description": "handler"
+        }
+      ],
+      "description": "code only"
+    }
+  ]
+}

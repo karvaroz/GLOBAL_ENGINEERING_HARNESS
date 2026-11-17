@@ -1,0 +1,19 @@
+{
+  "id": "REQ-001",
+  "name": "Owner-only order read",
+  "description": "d",
+  "priority": "P1",
+  "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "docs/test-runs/run-001.txt",
+      "environment": "local",
+      "description": "unit suite"
+    }
+  ],
+  "test_case_ids": [
+    "TC-001"
+  ]
+}

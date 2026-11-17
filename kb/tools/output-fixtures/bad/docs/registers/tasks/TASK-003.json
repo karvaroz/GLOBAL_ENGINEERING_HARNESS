@@ -1,0 +1,21 @@
+{
+  "id": "TASK-003",
+  "title": "t",
+  "objective": "o",
+  "type": "CHORE",
+  "priority": "P3",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "NOT_APPLICABLE",
+  "proposed_solution": "-",
+  "acceptance_criteria": [
+    "a"
+  ],
+  "affected_files": [
+    "x"
+  ],
+  "tests": [
+    "t"
+  ],
+  "depends_on": []
+}
