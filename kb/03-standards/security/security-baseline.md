@@ -80,7 +80,7 @@ Do not cite an unversioned standard.
 - **Concepts:** C110, C111, C112, C113, C114, C115
 - **Sources:** D08§3; unversioned refs D03§3; D06§2; D07§6; D10§5; D12§3B; D08§1; D03§3; D06§6; D09§3; decision-log D-17; decision-log D-29; outdated-content.md §6
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Findings and reports cite versioned references.
 - **Enforceability:** E-DET
 - **Checks:** CHK-KB-VERSIONS-PINNED
@@ -101,7 +101,7 @@ Assess the security configuration:
 - **Concepts:** C124
 - **Sources:** D03§3; D05§7; D06§6; D07§6; D08§3A02; D09§3(4.2); D10§5; D12§3B; D09 §3 4.2
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment (K095).
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -113,7 +113,7 @@ Assess transport and browser-facing configuration: HTTPS enforcement, TLS config
 - **Concepts:** C124
 - **Sources:** D03§3; D05§7; D06§6; D07§6; D08§3A02; D09§3(4.2); D10§5; D12§3B; D09 §3 4.2
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Configuration review; dynamic check in an authorized environment (GOV-AUTH-003).
 - **Enforceability:** E-DET
 - **Checks:** CHK-SEC-HEADERS, CHK-CORS-POLICY
@@ -125,7 +125,7 @@ Assess backup and recovery security: backup access, backup exposure, and the abi
 - **Concepts:** C145
 - **Sources:** D03§3; D05§7; D07§6; D08§4; D10§5; D12§3G
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -137,7 +137,7 @@ Assess cache isolation and whether sensitive data is cached (server, CDN or brow
 - **Concepts:** C133
 - **Sources:** D08§4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -157,7 +157,7 @@ Every security finding records the following, using the `security` extension of 
 - **Concepts:** C136
 - **Sources:** D06§6; D08§5P3; D09§7; D05 §7; D10 §5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema validation of findings (exploitability and business_impact fields).
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -169,7 +169,7 @@ Use CVSS 4.0 only where a meaningful score can be established. Record the vector
 - **Concepts:** C065
 - **Sources:** D09§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** K090 requires vector + assumptions when cvss_4_0 is present.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -181,7 +181,7 @@ Keep three kinds of result separate: confirmed vulnerabilities, potential risks 
 - **Concepts:** C004
 - **Sources:** D02§1; D03§1.9; D04§10; D07§14; D08§2; D09§1.6; D11§1; D12§4; D13§7; D09 §7; D03 §1
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Finding confidence and severity (Informational for hardening).
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -193,7 +193,7 @@ Do not stop after automated scanners. Assess every applicable control even when 
 - **Concepts:** C138
 - **Sources:** D09§5; D09§11; D09 §3
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment covers all applicable K110 entries.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -212,7 +212,7 @@ Verify security with the techniques that apply:
 - **Concepts:** C143
 - **Sources:** D08§5P7; D08 §5 PHASE 7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Report lists techniques executed and their evidence.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -224,7 +224,7 @@ Assess security-sensitive operations end to end: trace each one from the fronten
 - **Concepts:** C144, C073
 - **Sources:** D08§9; D09§2; D11§8; D08§5P1; D08 §2
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Discovery report trust-boundary section; attack paths in executive summary.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -236,7 +236,7 @@ Base security assessments on the actual architecture and code. A generic OWASP c
 - **Concepts:** C018
 - **Sources:** D03§3; D05§2.3; D05§4; D06§2; D08§4; D12§3; D08 §10; D09 §11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Every assessment row cites implementation evidence or NOT_VERIFIED.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -248,7 +248,7 @@ Assess infrastructure and network exposure: publicly exposed services, server pe
 - **Concepts:** C124
 - **Sources:** D03§3; D05§7; D06§6; D07§6; D08§3A02; D09§3(4.2); D10§5; D12§3B; D03 §3 Infrastructure and deployment; D08 §4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -271,7 +271,7 @@ Map findings to the OWASP API Security Top 10 2023 (K110). The API engineering s
 - **Concepts:** C161
 - **Sources:** D03§3; D03 §3 API security; D08 §4; D08 §1 (API Security Top 10)
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment per endpoint group.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -290,7 +290,7 @@ Assess information-gathering exposure:
 - **Concepts:** C073
 - **Sources:** D08§5P1; D09§2; D11§8; D09 §3 4.1; D09 §3 4.2; WSTG v4.2 (K110)
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-INFO tests; WSTG-CONF-06.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -302,7 +302,7 @@ Assess security design: missing security controls, abuse cases, sensitive workfl
 - **Concepts:** C144
 - **Sources:** D08§9; D09§2; D11§8; D08 §3 A06
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment; abuse-case review.
 - **Enforceability:** E-JUDG
 - **Checks:** —

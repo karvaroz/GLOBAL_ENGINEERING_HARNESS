@@ -39,7 +39,7 @@ Assess whether every protected endpoint and operation requires authentication.
 - **Concepts:** C116
 - **Sources:** D03§3; D06§6; D07§6; D08§3A07; D09§3(4.3,4.4); D06 §6 Application security; D03 §3 API security
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Route/handler inventory vs. authentication middleware; negative tests without credentials.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -51,7 +51,7 @@ Assess the protection of authentication against brute force.
 - **Concepts:** C116, C123
 - **Sources:** D03§3; D06§6; D07§6; D08§3A07; D09§3(4.3,4.4); D05§7; D08§3A06; D09§3(4.10); D10§5; D12§3B; D06 §6 Application security; D09 §3 4.4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Lock-out / throttling test (WSTG-ATHN-03).
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -75,7 +75,7 @@ Browser cache weaknesses are assessed under SEC-BASE-005.
 - **Concepts:** C116, C126
 - **Sources:** D03§3; D06§6; D07§6; D08§3A07; D09§3(4.3,4.4); D05§7; D08§3A04; D09§3(4.9); D09 §3 4.4; WSTG v4.2 (K110)
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment; WSTG-ATHN tests.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -95,7 +95,7 @@ Assess identity management:
 - **Concepts:** C116
 - **Sources:** D03§3; D06§6; D07§6; D08§3A07; D09§3(4.3,4.4); D09 §3 4.3; D07 §4; WSTG v4.2 (K110)
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-IDNT tests.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -117,7 +117,7 @@ Assess session and token management:
 - **Concepts:** C119
 - **Sources:** D05§7; D07§6; D08§3A07; D09§3(4.6); D09 §3 4.6; WSTG v4.2 (K110)
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-SESS tests.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -130,7 +130,7 @@ Assess CSRF protection on state-changing requests wherever the authentication me
 - **Concepts:** C119
 - **Sources:** D05§7; D07§6; D08§3A07; D09§3(4.6); D06 §6 Application security ("CSRF protection where applicable"); D09 §3 4.6
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-SESS-05; code review of state-changing routes.
 - **Enforceability:** E-TOOL
 - **Checks:** —

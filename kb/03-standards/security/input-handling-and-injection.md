@@ -39,7 +39,7 @@ Assess input validation at trust boundaries and output encoding for the context 
 - **Concepts:** C120
 - **Sources:** D03§3; D06§6; D08§3A05; D09§3(4.7); D06 §6 Application security; D05 §7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Code review; INPV/CLNT tests.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -61,7 +61,7 @@ Assess injection:
 - **Concepts:** C120
 - **Sources:** D03§3; D06§6; D08§3A05; D09§3(4.7); D09 §3 4.7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** SAST candidates + traced confirmation (GOV-EVID-009); WSTG-INPV tests.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-SAST-NEW
@@ -73,7 +73,7 @@ Where the system makes outbound requests influenced by input, assess server-side
 - **Concepts:** C121
 - **Sources:** D03§3; D05§7; D07§6; D08§4; D09§3; D10§5; D12§3B
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-INPV-19.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -85,7 +85,7 @@ Assess file upload and download security: validation, type and content checks, s
 - **Concepts:** C122
 - **Sources:** D03§3; D05§7; D06§6; D07§6; D08§4; D09§3; D10§5; D12§3B; D06 §6 Application security ("File upload validation"); D08 §3 A08
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-BUSL-08/09; code review.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -107,7 +107,7 @@ CORS is assessed under SEC-BASE-003.
 - **Concepts:** C132
 - **Sources:** D09§3(4.11); D09 §3 4.11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-CLNT tests.
 - **Enforceability:** E-TOOL
 - **Checks:** —

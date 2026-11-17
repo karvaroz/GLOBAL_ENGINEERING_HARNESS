@@ -39,7 +39,7 @@ A code change is verified by an agent session or person other than its author. T
 - **Concepts:** C266
 - **Sources:** D04§ROLE; D09§6; decision-log D-03c; consolidation-plan §6.2 CHK-VERIFIER-INDEPENDENT
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Session/identity comparison.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VERIFIER-INDEPENDENT
@@ -60,7 +60,7 @@ For every in-scope finding from an external review or audit, answer all of these
 - **Concepts:** C044
 - **Sources:** D04§3
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Review-validation extension of K090.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -72,7 +72,7 @@ Give every external finding a validation_status (K013) with supporting evidence.
 - **Concepts:** C044
 - **Sources:** D04§3; D04 §10
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Traceability appendix (report template T5).
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-FINDING-DISPOSITION
@@ -84,7 +84,7 @@ Do not limit verification to the supplied document. Review the relevant code ind
 - **Concepts:** C266
 - **Sources:** D04§ROLE; D09§6; D04 §4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** New-findings section present.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -106,7 +106,7 @@ Record the result as control_claim_status (K013).
 - **Concepts:** C045, C006
 - **Sources:** D09§6; D07§1; D08§2; D09§1.3; D10§1; D12§4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Existing-controls validation report.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -118,7 +118,7 @@ A passing unit test does not by itself establish that a control is secure in pro
 - **Concepts:** C192
 - **Sources:** D06§7; D09§6
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** evidence_level per control.
 - **Enforceability:** E-DET
 - **Checks:** —

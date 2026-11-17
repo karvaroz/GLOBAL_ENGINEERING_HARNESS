@@ -39,7 +39,7 @@ Run workflows on pull requests and relevant branches covering:
 - **Concepts:** C230
 - **Sources:** D05§6; D06§8; D10§4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Workflow inventory.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -51,11 +51,11 @@ No workflow deploys to production automatically. A production deployment job req
 - **Concepts:** C234
 - **Sources:** D06§8; decision-log D-14
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Parse workflow YAML for production deploy jobs and approval gating.
 - **Enforceability:** E-DET
 - **Checks:** CHK-NO-PROD-AUTODEPLOY
-- **Note:** Mechanism example (origin new, needs approval): a GitHub environment with required reviewers.
+- **Note:** Mechanism example (origin new; approved by Karina Vargas Rios on 2026-11-17, D-33): a GitHub environment with required reviewers.
 
 ### CICD-GHA-003 · MUST
 
@@ -64,7 +64,7 @@ Pin every third-party action to a full commit SHA.
 - **Concepts:** —
 - **Sources:** decision-log D-14
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Regex over uses: lines.
 - **Enforceability:** E-DET
 - **Checks:** CHK-GHA-PINNED-ACTIONS
@@ -76,11 +76,11 @@ Provide secrets through GitHub encrypted secrets or environments, scoped to the 
 - **Concepts:** C125
 - **Sources:** D03§3; D06§6; D08§3A03; D11§5; D12§3B; decision-log D-14 (secret scoping)
 - **Origin:** new
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Workflow review.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** Least-privilege token permissions are new in W2 (derived from SEC-AUTHZ-003). Needs approver.
+- **Note:** Least-privilege token permissions are new in W2 (derived from SEC-AUTHZ-003). Approved by Karina Vargas Rios on 2026-11-17 (D-33, W2 approval pack).
 
 ### CICD-GHA-005 · SHOULD
 
@@ -94,7 +94,7 @@ Use the free default toolchain (D-15 revised). Existing equivalent tooling satis
 - **Concepts:** C017, C142
 - **Sources:** D03§1.11; D05§6; D06§2.9; D06§8; D08§8; D10§4; D03§7; D06§6; D09§5; decision-log D-15 (revised); decision-log D-28; outdated-content.md §6.2
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Workflow inventory vs. tooling catalog (K111).
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -106,7 +106,7 @@ Protect the default branch: merging requires the CICD-GHA-001 checks to pass as 
 - **Concepts:** C230
 - **Sources:** D05§6; D06§8; D10§4; decision-log D-14 (required checks); D11 §4
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Repository branch-protection settings.
 - **Enforceability:** E-DET
 - **Checks:** —
@@ -118,7 +118,7 @@ CI workflows run the same checks as the project's local check scripts, with clea
 - **Concepts:** C232
 - **Sources:** D05§6; decision-log D-14
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Compare workflow steps with local script.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-CI-LOCAL-PARITY
@@ -140,7 +140,7 @@ Existing violations are baselined, not hidden (GOV-PRIN-010).
 - **Concepts:** C230, C233
 - **Sources:** D05§6; D06§8; D10§4; D05§13; D10§3; decision-log D-15 (revised)
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Workflow inspection; gate run results.
 - **Enforceability:** E-DET
 - **Checks:** CHK-LINT-FORMAT-TYPES, CHK-SAST-NEW, CHK-SUPPRESSION-WAIVER, CHK-DEPS-VULN, CHK-SECRETS-TREE, CHK-TESTS-CRITICAL, CHK-BUILD

@@ -39,7 +39,7 @@ Verify that authorization is enforced server-side on every sensitive operation, 
 - **Concepts:** C117
 - **Sources:** D03§3; D07§5; D09§4; D10§5; D06§6; D06 §6 Application security
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Trace per protected operation (SEC-AUTHZ-005); permission tests (K045).
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -51,7 +51,7 @@ Verify that the backend enforces every restriction the frontend shows. Frontend 
 - **Concepts:** C117
 - **Sources:** D03§3; D07§5; D09§4; D10§5; D06§6; D09 §3 4.11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Negative API tests bypassing the UI.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -63,7 +63,7 @@ Grant least-privilege permissions to users, roles, service accounts, API keys an
 - **Concepts:** C118
 - **Sources:** D03§3; D07§5; D08§3A01; D09§3(4.5); D10§5; D06 §2; D06 §6 Application security
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Role/grant inventory review.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -86,7 +86,7 @@ Directory traversal and file include are assessed under SEC-INPUT-002.
 - **Concepts:** C118
 - **Sources:** D03§3; D07§5; D08§3A01; D09§3(4.5); D10§5; D09 §3 4.5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-ATHZ tests; role-permission matrix (QA-PERM-001).
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -98,7 +98,7 @@ For each protected operation, trace the request lifecycle. Determine the actual 
 - **Concepts:** C117
 - **Sources:** D03§3; D07§5; D09§4; D10§5; D06§6
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Trace evidence attached to the control assessment.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -117,7 +117,7 @@ Assess database access controls:
 - **Concepts:** C134
 - **Sources:** D03§3; D06§6; D07§6; D08§4; D09§2; D12§3B; D03 §3 Database security
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Catalog queries per database; Supabase specifics in K060 (deferred).
 - **Enforceability:** E-TOOL
 - **Checks:** —

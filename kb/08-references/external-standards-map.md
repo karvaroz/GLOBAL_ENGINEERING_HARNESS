@@ -113,7 +113,7 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 
 ## Rule → standard mapping
 
-**Status: analyst mapping (origin new, draft). Needs human review before use in compliance reporting.**
+**Status: analyst mapping (origin new). Approved by Karina Vargas Rios on 2026-11-17 (D-33).** The three rows marked † were verified that day against the CWE lists on the official Top 10:2025 category pages (top10.owasp.org/2025).
 
 - Top 10 and ASVS mappings are at **category / chapter level** only. ASVS requirement-level IDs are not mapped yet.
 - WSTG IDs are taken from the verified v4.2 list above.
@@ -138,9 +138,9 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 | SEC-AUTHZ-006 | A01 | V8 | — |
 | SEC-INPUT-001…002 | A05, A08 (deserialization) | V1, V2 | WSTG-INPV-01…18, CLNT-01, ATHZ-01 (path traversal) |
 | SEC-INPUT-003 | A01; API7:2023 | V1 | WSTG-INPV-19 |
-| SEC-INPUT-004 | A05, A08 (review: A06?) | V5 | WSTG-BUSL-08, BUSL-09 |
-| SEC-CLIENT-001 | A05 (review: A02/A06 for clickjacking) | V3 | WSTG-CLNT-01…06, CLNT-08…13 |
-| SEC-SECRETS-001…002 | A04, A02 (review: D08 files secrets in repos under A03) | V13, V11 | — |
+| SEC-INPUT-004 † | A05, A06 (CWE-434), A08 | V5 | WSTG-BUSL-08, BUSL-09 |
+| SEC-CLIENT-001 † | A05; A06 for clickjacking (CWE-1021) | V3 | WSTG-CLNT-01…06, CLNT-08…13 |
+| SEC-SECRETS-001…002 † | A07 (CWE-798, CWE-259), A04 (CWE-321), A02 (CWE-260, CWE-547). A03 lists no secrets CWE; its prevention guidance ("not checking in secrets") makes it related, as D08 files it. | V13, V11 | — |
 | SEC-ENV-001…002 | A02 | V13 | WSTG-CONF-02 |
 | SEC-CRYPTO-001 | A04 | V11, V12, V14 | WSTG-CRYP-01…04, ATHN-01 |
 | SEC-SUPPLY-001…003 | A03, A08 | V15 | — |

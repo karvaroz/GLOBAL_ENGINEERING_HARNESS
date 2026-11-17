@@ -51,7 +51,7 @@ Design the testing strategy for the project's actual architecture. Inspect the e
 - **Concepts:** C190, C022
 - **Sources:** D03§6; D05§9; D06§7; D07§10; D10§9; D12§3F; D01§6; D06§3; D07§14; D13§6; D13§10
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Automation strategy section cites existing tooling.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -68,7 +68,7 @@ Consider every applicable test level and record the reason for any level that is
 - **Concepts:** C190
 - **Sources:** D03§6; D05§9; D06§7; D07§10; D10§9; D12§3F
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Strategy table, one row per level.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -80,7 +80,7 @@ Identify critical business workflows and security-sensitive components, and cove
 - **Concepts:** C191
 - **Sources:** D03§6; D05§9; D06§7; D10§9; D12 §3F
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Coverage matrix of critical workflows.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-TESTS-CRITICAL
@@ -92,7 +92,7 @@ Measure coverage, but never treat a coverage percentage as proof of correctness.
 - **Concepts:** C192
 - **Sources:** D06§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Coverage reports state what they measure.
 - **Enforceability:** E-DET
 - **Checks:** CHK-COVERAGE-REPORT
@@ -104,7 +104,7 @@ Never replace working functionality with mocks just to make tests pass.
 - **Concepts:** C193
 - **Sources:** D06§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Code review of test doubles.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -116,7 +116,7 @@ Tests never modify production data. Dynamic tests also follow GOV-AUTH-003.
 - **Concepts:** C194
 - **Sources:** D06§7; D07§14
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Test environment configuration review.
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -128,7 +128,7 @@ Every bug fix includes a regression test that fails before the fix and passes af
 - **Concepts:** C195
 - **Sources:** D10§9; D08§5P6; D09§7; decision-log D-16
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Task schema requires tests or a waiver for BUGFIX and SECURITY_FIX.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-FIX-HAS-REGRESSION-TEST, CHK-SCHEMA-VALID
@@ -140,7 +140,7 @@ Every new feature has documented acceptance criteria and the appropriate automat
 - **Concepts:** C196
 - **Sources:** D10§9
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Requirement and task records.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-TASK-COMPLETE
@@ -152,7 +152,7 @@ Track whether each test is implemented (exists) separately from its result. Reco
 - **Concepts:** C205, C051
 - **Sources:** D10§9; D07§3
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema validation.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VOCAB-VALID
@@ -164,7 +164,7 @@ Write test cases to K092: unique ID, requirement link, scenario, preconditions, 
 - **Concepts:** C197, C198
 - **Sources:** D07§3
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema validation.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -193,7 +193,7 @@ Functional test design covers:
 - **Concepts:** C198
 - **Sources:** D07§3
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Coverage by functional area in the QA report.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -215,7 +215,7 @@ Test every permission positively and negatively, including:
 - **Concepts:** C199
 - **Sources:** D07§5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Matrix + test cases with role field.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -241,7 +241,7 @@ For every user type, test complete end-to-end journeys with an expected outcome 
 - **Concepts:** C200
 - **Sources:** D07§4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Journey catalogue with E2E test IDs.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -253,7 +253,7 @@ Each security test case states the attack scenario, execution method, expected s
 - **Concepts:** C140
 - **Sources:** D07§6; D09§5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Test-case security extension (K092).
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -280,7 +280,7 @@ Verify that a failed operation never leaves partial or inconsistent data.
 - **Concepts:** C173, C174
 - **Sources:** D07§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** DB integrity test suite.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -303,7 +303,7 @@ Test invalid tokens, missing permissions, malformed payloads, unexpected respons
 - **Concepts:** C160
 - **Sources:** D07§8
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** API test catalogue.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -317,7 +317,7 @@ Use only documented thresholds. Record any missing target as requiring clarifica
 - **Concepts:** C201, C213
 - **Sources:** D07§9; D03§5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** NFR plan lists target source or "clarification required".
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -339,7 +339,7 @@ Prioritize automation by business risk and regression impact.
 - **Concepts:** C190, C191
 - **Sources:** D03§6; D05§9; D06§7; D07§10; D10§9; D12§3F
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Automation strategy document.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -363,7 +363,7 @@ Each entry records severity, impact, the related requirement, the recommended ac
 - **Concepts:** C203
 - **Sources:** D07§11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Register at docs/registers/defects-and-gaps.md (K017).
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -389,7 +389,7 @@ Never mark a release ready on assumptions or incomplete evidence.
 - **Concepts:** C204
 - **Sources:** D07§12; D06§8; D10§14
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Release readiness checklist with evidence per gate.
 - **Enforceability:** E-STRUCT
 - **Checks:** —

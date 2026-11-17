@@ -568,3 +568,28 @@ Source: `discovery/w1-w3-independent-review.md` §2. The user accepted all recom
 **Not covered:** the W1 documents' own front-matter status stays `draft` (only their rules and the listed wording were reviewed); the W1 schemas K088–K099; CICD-GHA-004 and the K110 mapping (W2); OUT-10.
 
 **Consequence:** the seven `kb/01-governance/*.md` files and `kb/00-meta/README.md` are now the source of truth. `gen_w1_docs.py` no longer overwrites them (`FROZEN`, see `kb/tools/build/README.md`).
+
+---
+
+## D-33 — W2 standards approval (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w2-approval-pack.md` · **Decision:** approve everything in the pack; verify the three open K110 rows (Q1–Q3) and apply the verified answers.
+
+| Item | Result |
+|---|---|
+| All 84 W2 rules in K025, K032–K038, K045, K062 (75 source, 8 decision, 1 new) | `Status: approved` |
+| CICD-GHA-004 (origin new: least-privilege workflow token permissions) | Approved; approver named in its Note |
+| CICD-GHA-002 mechanism example (GitHub environment with required reviewers) | Approved as an example, not the only allowed mechanism |
+| K110 rule → standard mapping | Approved, with Q1–Q3 resolved as below |
+
+**Q1–Q3 verification.** Checked on 2026-11-17 against the "List of Mapped CWEs" on the official Top 10:2025 pages (top10.owasp.org/2025: A02, A03, A04, A06, A07).
+
+| Q | Rule | Was | Now | Evidence |
+|---|---|---|---|---|
+| Q1 | SEC-INPUT-004 | A05, A08 (review: A06?) | A05, A06, A08 | CWE-434 Unrestricted Upload is mapped to A06 Insecure Design |
+| Q2 | SEC-CLIENT-001 | A05 (review: A02/A06 for clickjacking) | A05; A06 for clickjacking | CWE-1021 is mapped to A06, not A02 |
+| Q3 | SEC-SECRETS-001…002 | A04, A02 (review: A03?) | A07, A04, A02; A03 related | CWE-798 and CWE-259 → A07; CWE-321 → A04; CWE-260 and CWE-547 → A02. A03 maps no secrets CWE; its prevention guidance says "not checking in secrets". |
+
+**Not covered:** document front-matter status (stays `draft`); OUT-10; W3 playbooks.
+
+**Consequence:** every file `gen_w2_docs.py` writes is now frozen (`FROZEN_ALL`, see `kb/tools/build/README.md`).

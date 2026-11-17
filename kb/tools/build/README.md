@@ -4,7 +4,9 @@ These scripts generated `kb/`. They are kept so the KB can be regenerated reprod
 
 **Rule:** once a human edits or approves a file in `kb/`, that file becomes the source of truth. Do **not** regenerate over approved content.
 
-**Frozen files (D-32, 2026-11-17):** the seven `kb/01-governance/*.md` documents and `kb/00-meta/README.md`. `gen_w1_docs.py` skips them (`FROZEN`), so any change to them is made in `kb/` directly. The other W1 outputs (`vocabularies.json`, the schemas) still regenerate, and the generators reproduce them byte-for-byte as of commit `cbde57a`.
+**Frozen files (D-32, 2026-11-17):** the seven `kb/01-governance/*.md` documents and `kb/00-meta/README.md`. `gen_w1_docs.py` skips them (`FROZEN`), so any change to them is made in `kb/` directly.
+
+**Frozen files (D-33, 2026-11-17):** every file `gen_w2_docs.py` writes (K025, K032–K038, K045, K062, K110). It skips them when they exist (`FROZEN_ALL`). The other W1 outputs (`vocabularies.json`, the schemas) still regenerate, and the generators reproduce them byte-for-byte as of commit `cbde57a`.
 
 ## Rebuild order
 

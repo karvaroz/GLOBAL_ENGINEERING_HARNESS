@@ -506,7 +506,7 @@ The consolidation is complete only when all of the following hold:
 - OWASP Top 10:2025 categories.
 - ASVS 5.0.0 chapters, taken from the v5.0.0 tag.
 - The full **WSTG v4.2 test-ID list, from the v4.2 tag's `checklist/checklist.json`.** This was verified because `master` already uses different IDs (`INJT` instead of `INPV`, a new `SESS-10` JWT test).
-- A rule → standard mapping. **This mapping is an analyst mapping (origin new) and needs your review.**
+- A rule → standard mapping. **This mapping is an analyst mapping (origin new) and needs your review.** *Approved 2026-11-17 (D-33), three rows corrected after CWE verification.*
 
 **Results:**
 - **79 new rules**, 145 in total, all draft.
@@ -585,4 +585,4 @@ The independent review found 92 findings (`w1-w3-independent-review.md`). All ar
 - **Decisions:** D-20 … D-31 (`decision-log.md`).
 - **Method:** the generators were patched and `kb/` was regenerated, so the earlier hand edits and the new fixes stay consistent.
 - **Result:** 154 rules; 74 catalogued artifacts (new K088 approval schema and K089 waiver schema); `kb_check.py` 13 pass / 0 fail; 53 fixtures (18 valid, 35 invalid) behave as intended; retention 58 / 58.
-- **Pending your approval (origin new):** ~~GOV-EXC-002, GOV-EXC-005, GOV-EXC-006; the `task_type` values; the severity and priority definition wording~~ (approved 2026-11-17, D-32); CICD-GHA-004; the K110 mapping.
+- **Pending your approval (origin new):** ~~GOV-EXC-002, GOV-EXC-005, GOV-EXC-006; the `task_type` values; the severity and priority definition wording~~ (approved 2026-11-17, D-32); ~~CICD-GHA-004; the K110 mapping~~ (approved 2026-11-17, D-33).

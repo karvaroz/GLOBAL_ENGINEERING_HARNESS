@@ -49,7 +49,7 @@ Assess dependencies: known vulnerable packages, outdated dependencies, unmaintai
 - **Concepts:** C131
 - **Sources:** D06§6; D08§3A03; D08§3A08; D06 §6 Dependency auditing
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** SCA + manual review of flagged packages.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-DEPS-VULN, CHK-LOCKFILE
@@ -61,7 +61,7 @@ Before merging, review dependency vulnerabilities. A change must not introduce a
 - **Concepts:** C131, C230
 - **Sources:** D06§6; D08§3A03; D08§3A08; D05§6; D06§8; D10§4; D06 §8 quality gates
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** CI dependency gate.
 - **Enforceability:** E-DET
 - **Checks:** CHK-DEPS-VULN
@@ -73,7 +73,7 @@ Assess CI/CD pipeline security and build and deployment integrity, including unt
 - **Concepts:** C131
 - **Sources:** D06§6; D08§3A03; D08§3A08
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Pipeline review; CI profile rules (K062).
 - **Enforceability:** E-TOOL
 - **Checks:** —
@@ -85,7 +85,7 @@ Inventory and audit dependency licences.
 - **Concepts:** C074
 - **Sources:** D10§1; D10§3
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Licence report.
 - **Enforceability:** E-DET
 - **Checks:** CHK-LICENSE

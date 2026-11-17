@@ -39,7 +39,7 @@ Never commit secrets or credentials to source control, including history, and ne
 - **Concepts:** C125
 - **Sources:** D03§3; D06§6; D08§3A03; D11§5; D12§3B; D06 §2 principle 11; D03 §3 Secrets and configuration
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Secret scanning of tree and history.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SECRETS-TREE, CHK-SECRETS-HISTORY
@@ -51,7 +51,7 @@ Assess whether privileged keys (service-role, admin or server API keys) are expo
 - **Concepts:** C125
 - **Sources:** D03§3; D06§6; D08§3A03; D11§5; D12§3B; D06 §6 Secret scanning; D06 §6 Supabase (service-role key exposure)
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Secret scanning; client bundle and public env-var review.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SECRETS-TREE
@@ -63,7 +63,7 @@ Manage secrets with a secrets manager that supports per-environment scoping, CI/
 - **Concepts:** C147
 - **Sources:** D11§5; decision-log D-14
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Environment architecture review (K049).
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -79,7 +79,7 @@ Isolate environments:
 - **Concepts:** C146
 - **Sources:** D11§5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Environment/secret mapping review.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -91,7 +91,7 @@ Assess configuration risks: unsafe environment configurations, differences betwe
 - **Concepts:** C125
 - **Sources:** D03§3; D06§6; D08§3A03; D11§5; D12§3B; D03 §3 Secrets and configuration
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessment.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -113,7 +113,7 @@ Assess cryptography:
 - **Concepts:** C126
 - **Sources:** D05§7; D08§3A04; D09§3(4.9); D09 §3 4.9; D07 §6
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** WSTG-CRYP tests; code and config review.
 - **Enforceability:** E-TOOL
 - **Checks:** —

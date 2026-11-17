@@ -32,7 +32,14 @@ def FM(**kw):
     lines = ["---"] + [f"{k}: [{', '.join(v)}]" if isinstance(v, list) else f"{k}: {v}" for k, v in kw.items()] + ["---"]
     return "\n".join(lines) + "\n"
 
+# Every file this script writes was approved by a human (decision-log D-33). kb/ is now
+# their source of truth; regenerating must not overwrite them. Edit them in kb/ directly.
+FROZEN_ALL = True
+
 def write(rel, fm, body, rules=None):
+    if FROZEN_ALL and os.path.exists(os.path.join(kb, rel)):
+        print(f"skip {rel}: approved, edit kb/ directly (D-33)")
+        return
     p = os.path.join(kb, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     txt = fm + "\n" + body.strip() + "\n"
     if rules: txt += "\n## Rules\n\n" + "\n".join(rules)
