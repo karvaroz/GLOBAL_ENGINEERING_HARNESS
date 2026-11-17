@@ -36,7 +36,7 @@ When a project needs an architecture and cost baseline, before infrastructure de
 
 ## Required context
 
-Load these KB documents, plus their `depends_on` closure: K070, K030, K049, K052, K036, K017.
+Load these KB documents, plus their `depends_on` closure: K070, K030, K049, K052, K036, K048, K026, K017.
 
 ## Governing rules
 
@@ -92,7 +92,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Diagram: system architecture | Mermaid (.mmd), editable; legend required | `docs/architecture/diagrams/system-architecture.mmd` |
 | Diagram: provider ecosystem | Mermaid (.mmd), editable; legend required | `docs/architecture/diagrams/provider-ecosystem.mmd` |
@@ -155,6 +157,8 @@ Present the work in this order: **first** discovery findings, **then** the propo
     "K049",
     "K052",
     "K036",
+    "K048",
+    "K026",
     "K017"
   ],
   "inspection_procedure": [

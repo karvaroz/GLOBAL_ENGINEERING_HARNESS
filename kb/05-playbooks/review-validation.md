@@ -76,13 +76,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
 - Forbidden-tier actions from GOV-AUTH-002
 - Implementing fixes: implementation is a separate harness stage gated by GOV-AUTH-004
 - Printing or copying secrets or personal data (GOV-PRIN-017)
-- Any artifact other than the validation report and its registers
+- Any artifact other than the validation report and its registers (in-place updates of the reviewed findings and tasks are part of the registers)
 
 ## Procedure
 
-1. **Discovery.** Run K070 with the `review` extension.
+1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on; otherwise run K070 with the `review` extension.
 2. **Analyse the review document.** Extract every finding with its ID, description, affected components, reported severity, evidence and proposed solution. Group the findings into categories. None of them is a fact yet.
-3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests.
+3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests. Where the reviewed finding is already a register record, record the validation in that record (its `review_validation` block and any corrected fields) and update its tasks in place (GOV-PRIN-019); create a new record only for a finding that has none. Re-check control-assessment rows that relate to a finding; list the other rows as not re-validated in the report's limitations.
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
 5. **Root cause and solution.** For each confirmed, partially confirmed or new finding, record: problem, root cause, files, evidence, impact, solution, alternatives, dependencies, risks, tests, and complexity. Prefer solutions consistent with the existing architecture.
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
@@ -90,10 +90,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Validation report and plan | K099 T2 + T5 | `docs/reviews/code-review-validation-and-implementation-plan.md` |
 | Findings | K090 with `review_validation` extension | `docs/registers/findings` |
+| Trace links | K094 | rows of the T5 matrix in the validation report |
 | Tasks | K091 | `docs/registers/tasks` |
 
 ## Completion criteria
@@ -195,7 +198,7 @@ Add the **T5** traceability matrix.
     "Forbidden-tier actions from GOV-AUTH-002",
     "Implementing fixes: implementation is a separate harness stage gated by GOV-AUTH-004",
     "Printing or copying secrets or personal data (GOV-PRIN-017)",
-    "Any artifact other than the validation report and its registers"
+    "Any artifact other than the validation report and its registers (in-place updates of the reviewed findings and tasks are part of the registers)"
   ],
   "execution_steps": [
     "Discovery",

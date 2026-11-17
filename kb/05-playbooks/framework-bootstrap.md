@@ -23,7 +23,7 @@ Plan the adoption of this knowledge base as a project's engineering framework, a
 
 ## When to use
 
-When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is **not runnable** until the greenfield gap documents (K020, K021, K023, K039, K040) are approved (D-12).
+When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36).
 
 **Modes:** greenfield, brownfield-feature, brownfield-audit
 
@@ -138,12 +138,14 @@ Stages follow D05 §15 and GOV-AUTH-010:
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Discovery report | K099 T1 | `docs/engineering/discovery-report.md` |
 | Standards adoption record | Table: standard × applicability × rationale | `docs/engineering/standards-adoption.md` |
 | Planned for the implementation stage (tasks only) | K091 | `AGENTS.md`, `CLAUDE.md`, registers (K017), local checks + CI workflows, implementation report (T3) |
-| Assessment reports | K071 / K072 / K073 / K078 / K079 outputs | their declared locations |
+| Assessment reports | K071 / K072 / K073 / K078 / K079 outputs, including K095 control assessments | their declared locations |
 | Approval request | K091 tasks + K088 request | `docs/engineering/implementation-plan.md` |
 
 ## Completion criteria
@@ -186,7 +188,7 @@ At Stage C, present the A–L assessment with the task list. The implementation 
   "id": "SK-framework-bootstrap",
   "name": "Engineering Framework Bootstrap",
   "purpose": "Plan the adoption of this knowledge base as a project's engineering framework, adapted to its actual stack. That means: assess the project, decide which standards and profiles apply, and produce an approved plan (K091 tasks) to generate the agent instruction files, set up local and CI checks, set up tracking, and roll out enforcement progressively, all without breaking existing functionality. This playbook ends at Stage C (D-20); the harness implementation stage executes the approved tasks.",
-  "when_to_use": "When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is **not runnable** until the greenfield gap documents (K020, K021, K023, K039, K040) are approved (D-12).",
+  "when_to_use": "When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36).",
   "modes": [
     "greenfield",
     "brownfield-feature",

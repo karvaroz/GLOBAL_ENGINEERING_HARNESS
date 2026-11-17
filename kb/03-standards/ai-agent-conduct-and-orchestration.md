@@ -166,7 +166,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - **Verification:** Assignment records validate against the field list.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written.
+- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written. Scope (W6 pilot, D-39): the assignment record is required when work is delegated to another session or agent that can change files. A read-only helper inside one session (for example a sub-agent that only reads code) needs only a one-line brief in the run report: what it read and why.
 
 ### AI-ORCH-002 · MUST
 

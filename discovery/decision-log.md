@@ -690,3 +690,24 @@ Eight rules are `origin: new` (AI-ORCH-003…006, CICD-PIPE-006, REL-DEPLOY-004�
 | CHK-KB-ADAPTERS | Approved as a blocking check |
 
 **Not covered:** K080's stale greenfield statement (needs its own decision); the §6.2 harness-output checks.
+
+---
+
+## D-39 — W6 pilot follow-ups (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w6-followups-approval-pack.md` (from `w6-pilot-report.md` §7) · **Decision:** approve everything, with no changes.
+
+| # | Change | Result |
+|---|---|---|
+| A1 | GOV-AUTH-001: read-only phases may run the project's own defined tooling (wrapper scripts, container images) and write declared outputs to the project's owner artifact; GOV-AUTH-002: installing tools excludes that tooling | Applied; both rules stay approved, with an amendment Note |
+| P1 | All 11 playbooks write to the project's owner register when one exists | Applied |
+| P2 | DOC-ENG-007 (origin new): one JSON file per record, named by ID, for harness-created registers | Approved |
+| P3, P4, P9 | K075: in-place validation of reviewed records; reuse of a same-revision discovery report; only control rows tied to findings re-checked | Applied |
+| P5 | CHK-KB-PLAYBOOK-CONSISTENCY (blocking), plus the fixes it forced in K072, K073, K075, K078, K080 | Applied |
+| P6 | Covered by A1 | — |
+| P7 | K071: ASVS and WSTG references for security findings, from K110 | Applied |
+| P8 | Scope Notes on AI-ORCH-001 and AI-LLMSEC-008 (rule text unchanged) | Applied |
+| P10 | CHK-MIGRATION-REVERSIBLE accepts a central rollback record, excludes non-migrations, report-only until re-piloted | Applied |
+| P11 | K080: greenfield mode is runnable | Applied: **greenfield mode is now enabled** |
+
+**Consequence:** `dist/adapters` regenerated (GOV-AUTH-001/002 and K080's "when to use" appear in AGENTS.md). Playbook edits live in `gen_w3_playbooks.py` for unfrozen playbooks and in `kb/` for the four frozen ones; a full rebuild reproduces `kb/`.

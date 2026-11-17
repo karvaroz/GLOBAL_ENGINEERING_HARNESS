@@ -149,3 +149,16 @@ Every engineering standard a project adopts or writes for itself defines: its ob
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** KB documents themselves follow K001, which expresses the same content as graded rules (MUST, SHOULD, MAY) with verification fields.
+
+### DOC-ENG-007 · MUST
+
+When the harness creates a register under the default layout (DOC-ENG-001), it stores one JSON file per record, named after the record's ID (for example `docs/registers/findings/FND-001.json`), and each file validates against the record's schema (K089–K095). A register that a project already owns keeps its own format (GOV-SSOT-002).
+
+- **Concepts:** —
+- **Sources:** w6-pilot-report.md F1
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Schema validation of every file in the register folders.
+- **Enforceability:** E-DET
+- **Checks:** CHK-SCHEMA-VALID
+- **Note:** Codifies the format both pilot sessions chose independently. Approved by Karina Vargas Rios on 2026-11-17 (D-39, W6 follow-ups pack).

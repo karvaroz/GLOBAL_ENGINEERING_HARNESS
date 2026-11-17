@@ -114,7 +114,9 @@ Also record where the documentation and the implementation disagree.
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Discovery report | K099 T1 | `docs/engineering/discovery-report.md` |
 | Inventory facts | Report tables with provenance | same file |

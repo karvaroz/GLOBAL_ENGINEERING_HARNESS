@@ -99,13 +99,16 @@ Do not mark the application as OWASP compliant because tools report nothing (GOV
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Security audit | K099 T2 | `docs/security/security-audit.md` |
 | OWASP mapping and compliance matrix | K095 grouped by Top 10:2025 category | `docs/security/owasp-mapping.md` |
 | Remediation plan | K091 tasks | `docs/security/remediation-plan.md` |
 | Security test plan | K092 cases | `docs/security/security-test-plan.md` |
 | Security controls inventory | K095 (implemented / missing / partial / unverified) | `docs/security/security-controls.md` |
+| Findings | K090 with `security` extension | `docs/registers/findings` |
 
 ## Completion criteria
 

@@ -85,7 +85,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. Run **K070** with the `audit` extension.
-2. Assess each area, recording controls with K095 and problems with K090.
+2. Assess each area, recording controls with K095 and problems with K090. For security findings, take the ASVS 5.0.0 chapter and WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006).
 
 | Area | What to assess | Standards |
 |---|---|---|
@@ -116,7 +116,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
+| SEC-BASE-006 | security finding references |
 |---|---|---|
 | Audit report | K099 T2 | `docs/reviews/engineering-audit.md` |
 | Findings | K090 | `docs/registers/findings` |
@@ -214,7 +217,8 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "SEC-SECRETS-001",
     "SEC-ENV-002",
     "QA-STRAT-003",
-    "GOV-TRC-002"
+    "GOV-TRC-002",
+    "SEC-BASE-006"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",

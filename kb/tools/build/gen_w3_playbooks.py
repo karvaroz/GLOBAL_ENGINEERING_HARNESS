@@ -20,7 +20,7 @@ def PB(kid, fname, title, domains, modes, depends, related, sources, purpose, wh
     body += "## Governing rules\n\nThis playbook applies the rules below. Their text lives only in the referenced standards.\n\n| Rule | Topic |\n|---|---|\n" + rules_list(governing) + "\n\n"
     body += "## Allowed actions\n\n" + "\n".join(f"- {a}" for a in allowed) + "\n\n## Prohibited actions\n\n" + "\n".join(f"- {a}" for a in prohibited) + "\n\n"
     body += "## Procedure\n\n" + procedure.strip() + "\n\n"
-    body += "## Outputs\n\n| Output | Format / schema | Default location (D-08) |\n|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in outputs) + "\n\n"
+    body += "## Outputs\n\nDefault locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).\n\n| Output | Format / schema | Default location (DOC-ENG-001) |\n|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in outputs) + "\n\n"
     body += "## Completion criteria\n\n" + "\n".join(f"- [ ] {c}" for c in completion) + "\n\n"
     body += "## Final report\n\n" + report.strip() + "\n\n"
     skill = {"id": "SK-" + fname.replace('.md', ''), "name": title, "purpose": " ".join(purpose.split()),
@@ -228,7 +228,8 @@ Do not mark the application as OWASP compliant because tools report nothing (GOV
 """,
    [("Security audit", "K099 T2", "`docs/security/security-audit.md`"), ("OWASP mapping and compliance matrix", "K095 grouped by Top 10:2025 category", "`docs/security/owasp-mapping.md`"),
     ("Remediation plan", "K091 tasks", "`docs/security/remediation-plan.md`"), ("Security test plan", "K092 cases", "`docs/security/security-test-plan.md`"),
-    ("Security controls inventory", "K095 (implemented / missing / partial / unverified)", "`docs/security/security-controls.md`")],
+    ("Security controls inventory", "K095 (implemented / missing / partial / unverified)", "`docs/security/security-controls.md`"),
+    ("Findings", "K090 with `security` extension", "`docs/registers/findings`")],
    ["Every Top 10:2025 category assessed or justified as N/A", "Every finding validated with location and evidence", "Confirmed vs unverified counts reported", "Every remediation task has the tests required to verify it"],
    """
 Use **T2** + **T4**. Include all of D08 §9:
@@ -300,7 +301,7 @@ PB('K073', 'security-testing-wstg.md', 'Security Testing — OWASP WSTG v4.2', [
 6. **Classification.** Record findings to K090 per SEC-BASE-006, SEC-BASE-007 and SEC-BASE-008, adding the WSTG v4.2 ID. For every false positive, explain why it is not exploitable.
 7. **Remediation planning.** Write P0–P3 tasks (K091) with finding reference, affected files, dependencies, tests, acceptance criteria and regression risks. D09's S/M/L estimate maps to `effort` (D-05). Wait for approval.
 """,
-   [(f"{n}", "Markdown", f"`docs/security/wstg/{n}`") for n in ["README.md", "01-repository-discovery.md", "02-wstg-test-matrix.md", "03-static-analysis.md", "04-dynamic-testing.md", "05-security-findings.md",
+   [(f"{n}", {"05-security-findings.md": "Markdown + K090 findings", "06-existing-controls-validation.md": "Markdown + K095 control assessment", "09-remediation-plan.md": "Markdown + K091 tasks"}.get(n, "Markdown"), f"`docs/security/wstg/{n}`") for n in ["README.md", "01-repository-discovery.md", "02-wstg-test-matrix.md", "03-static-analysis.md", "04-dynamic-testing.md", "05-security-findings.md",
      "06-existing-controls-validation.md", "07-coverage-gaps.md", "08-risk-assessment.md", "09-remediation-plan.md", "10-retest-report.md"]],
    ["Matrix covers every applicable WSTG v4.2 test", "Only files supported by actual work are created; if dynamic testing was not done, its report is marked pending", "Every finding has a WSTG ID, location and evidence", "Coverage percentage states its denominator"],
    """
@@ -426,17 +427,17 @@ PB('K075', 'review-validation.md', 'Review Validation', ['GOV', 'AI-VERIFY'], AU
    ['K070', 'K025', 'K012', 'K013', 'K016'],
    GOV_CORE + [("GOV-PRIN-003", "preserve functionality"), ("GOV-PRIN-005", "justified dependencies"), ("GOV-PRIN-016", "no stylistic rewrites"), ("GOV-PRIN-018", "no exaggerated severity"), ("GOV-EVID-009", "trace, not keywords"), ("AI-VERIFY-002", "eight validation questions"), ("AI-VERIFY-003", "status for every finding"), ("AI-VERIFY-004", "find missing issues"), ("GOV-EVID-015", "never trust reports"),
                ("GOV-PRIN-014", "respect exclusions"), ("GOV-TRC-002", "finding disposition")],
-   READONLY_ALLOWED, READONLY_PROHIBITED + ["Any artifact other than the validation report and its registers"],
+   READONLY_ALLOWED, READONLY_PROHIBITED + ["Any artifact other than the validation report and its registers (in-place updates of the reviewed findings and tasks are part of the registers)"],
    """
-1. **Discovery.** Run K070 with the `review` extension.
+1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on; otherwise run K070 with the `review` extension.
 2. **Analyse the review document.** Extract every finding with its ID, description, affected components, reported severity, evidence and proposed solution. Group the findings into categories. None of them is a fact yet.
-3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests.
+3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests. Where the reviewed finding is already a register record, record the validation in that record (its `review_validation` block and any corrected fields) and update its tasks in place (GOV-PRIN-019); create a new record only for a finding that has none. Re-check control-assessment rows that relate to a finding; list the other rows as not re-validated in the report's limitations.
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
 5. **Root cause and solution.** For each confirmed, partially confirmed or new finding, record: problem, root cause, files, evidence, impact, solution, alternatives, dependencies, risks, tests, and complexity. Prefer solutions consistent with the existing architecture.
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
 7. **Roadmap.** Group tasks (K091) into phases by priority, dependencies, implementation order, regression risk, parallelization and testing. Each task must be implementable by another agent without rediscovery.
 """,
-   [("Validation report and plan", "K099 T2 + T5", "`docs/reviews/code-review-validation-and-implementation-plan.md`"), ("Findings", "K090 with `review_validation` extension", "`docs/registers/findings`"), ("Tasks", "K091", "`docs/registers/tasks`")],
+   [("Validation report and plan", "K099 T2 + T5", "`docs/reviews/code-review-validation-and-implementation-plan.md`"), ("Findings", "K090 with `review_validation` extension", "`docs/registers/findings`"), ("Trace links", "K094", "rows of the T5 matrix in the validation report"), ("Tasks", "K091", "`docs/registers/tasks`")],
    ["Every in-scope original finding assessed", "Every classification has evidence", "False positives and existing fixes documented", "Additional issues investigated", "Root causes and solutions clearly explained", "Dependencies and priorities established", "Every actionable finding has a task with tests and acceptance criteria", "Traceability matrix complete", "Report complete and internally consistent", "No source code or configuration modified"],
    """
 Report sections, following D04 §8:
@@ -671,7 +672,7 @@ PB('K080', 'framework-bootstrap.md', 'Engineering Framework Bootstrap', ['GOV', 
    ['K070', 'K010', 'K011', 'K012', 'K013', 'K015', 'K016', 'K017', 'K022', 'K045', 'K048', 'K053', 'K061', 'K062', 'K071', 'K072', 'K073', 'K079', 'K078', 'K110', 'K111'], ['K077', 'K100'],
    ['D05', 'D06', 'D10', 'duplicate-analysis DUP-01', 'decision-log D-06 D-12 D-18 D-20'],
    "Plan the adoption of this knowledge base as a project's engineering framework, adapted to its actual stack. That means: assess the project, decide which standards and profiles apply, and produce an approved plan (K091 tasks) to generate the agent instruction files, set up local and CI checks, set up tracking, and roll out enforcement progressively, all without breaking existing functionality. This playbook ends at Stage C (D-20); the harness implementation stage executes the approved tasks.",
-   "When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is **not runnable** until the greenfield gap documents (K020, K021, K023, K039, K040) are approved (D-12).",
+   "When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36).",
    [("repo_path", True, "Project root"), ("agent_tools", False, "Defaults to AGENTS.md + CLAUDE.md (D-06)")],
    ['K070', 'K010', 'K011', 'K012', 'K013', 'K015', 'K016', 'K017', 'K022', 'K045', 'K048', 'K053', 'K061', 'K062', 'K071', 'K072', 'K073', 'K078', 'K079', 'K110', 'K111'],
    GOV_CORE + [("GOV-PRIN-003", "preserve functionality"), ("GOV-AUTH-006", "no production changes"), ("GOV-AUTH-007", "no destructive operations"), ("GOV-AUTH-008", "schema/contract changes approved"), ("GOV-AUTH-011", "reviewer is not author"), ("GOV-EVID-006", "no claim without execution"), ("GOV-EVID-014", "progress vs verification"), ("QA-STRAT-007", "regression test per fix"), ("GOV-TRC-006", "feature traceability"), ("GOV-AUTH-004", "approval before implementation"), ("GOV-AUTH-010", "staged authority"), ("GOV-PRIN-004", "small verified batches"), ("GOV-PRIN-005", "justified dependencies"),
@@ -728,7 +729,7 @@ Stages follow D05 §15 and GOV-AUTH-010:
 """,
    [("Discovery report", "K099 T1", "`docs/engineering/discovery-report.md`"), ("Standards adoption record", "Table: standard × applicability × rationale", "`docs/engineering/standards-adoption.md`"),
     ("Planned for the implementation stage (tasks only)", "K091", "`AGENTS.md`, `CLAUDE.md`, registers (K017), local checks + CI workflows, implementation report (T3)"),
-    ("Assessment reports", "K071 / K072 / K073 / K078 / K079 outputs", "their declared locations"), ("Approval request", "K091 tasks + K088 request", "`docs/engineering/implementation-plan.md`")],
+    ("Assessment reports", "K071 / K072 / K073 / K078 / K079 outputs, including K095 control assessments", "their declared locations"), ("Approval request", "K091 tasks + K088 request", "`docs/engineering/implementation-plan.md`")],
    ["Every created or modified file has a stated purpose", "Every automated check has an exact command", "Completed work is separated from proposed work", "No success is claimed without verification",
     "Cost analysis distinguishes free tools, usage limits and paid services"],
    """

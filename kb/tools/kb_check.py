@@ -496,6 +496,31 @@ def main():
         if unpinned:
             rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
 
+    # --- Playbook consistency (W6 pilot F5/F6, D-39): skill outputs vs Outputs table; depends_on vs context + outputs ---
+    if playbooks:
+        perr = []
+        schema_kid = {d['path'].split('/', 1)[1]: k for k, d in docs.items() if d['path'].startswith('06-schemas/')}
+        for d in playbooks:
+            fm = doc_fm.get(d['id'], {})
+            if fm.get('scope') == 'template':
+                continue
+            body = bodies.get(d['path'], '')
+            blocks = re.findall(r'```json skill\n(.*?)\n```', body, re.S)
+            if len(blocks) != 1:
+                continue
+            sk = json.loads(blocks[0])
+            outsec = body.split('## Outputs', 1)[-1].split('\n## ', 1)[0]
+            out_kids = set(re.findall(r'\bK[0-9]{3}\b', outsec))
+            for o in sk.get('outputs', []):
+                k = schema_kid.get(o)
+                if k and k not in out_kids:
+                    perr.append(f"{d['id']}: skill output {o} ({k}) missing from Outputs table")
+            ctx = set(sk.get('required_context', []))
+            for k in fm.get('depends_on', []):
+                if k not in ctx and k not in out_kids:
+                    perr.append(f"{d['id']}: depends_on {k} is neither in Required context nor an output schema")
+        rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
+
     # --- Generated agent adapters (W5, D-06, AI-INSTR-001): dist/adapters must match a fresh generation ---
     dist = os.path.join(os.path.dirname(os.path.dirname(here)), 'dist', 'adapters')
     if not os.path.isdir(dist):

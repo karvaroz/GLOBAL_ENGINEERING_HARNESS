@@ -90,6 +90,8 @@ The outputs below are the suggested set from PLAN-010. Reuse existing documentat
 
 ## Outputs
 
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Project overview | Markdown | `docs/engineering/project-overview.md` |

@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 4ed065cd786cf26e -->
+<!-- fingerprint: c9a533287edcd31e -->
 
 # Engineering rules for coding agents
 
@@ -27,7 +27,7 @@ Pick the playbook for the current stage and load it with its `depends_on` closur
 | K077 | `kb/05-playbooks/project-planning.md` | At project start, at a major scope change, or before delegating work to several agents. |
 | K078 | `kb/05-playbooks/architecture-blueprint.md` | When a project needs an architecture and cost baseline, before infrastructure decisions, or when onboarding stakeholders. |
 | K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort. |
-| K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is **not runnable** until the greenfield gap documents (K020, K021, K023, K039, K040) are approved (D-12). |
+| K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36). |
 
 ## Rules
 
@@ -135,15 +135,15 @@ Discovery, audit and planning phases are **read-only**. In a read-only phase an 
 
 - read files;
 - run non-mutating commands;
-- run existing test suites and analysers that are already installed locally, writing their output only to a scratch area;
+- run existing test suites and analysers that the project already defines, including through its own wrapper scripts or container images, writing their output only to a scratch area or the tools' ignored caches;
 - run dynamic tests under GOV-AUTH-003;
-- create or update **only the output files the playbook declares**, under `docs/` including `docs/registers/` (D-21).
+- create or update **only the output files the playbook declares**: by default under `docs/` including `docs/registers/` (D-21), or in the project's existing owner artifact for that information type (GOV-SSOT-002).
 
 #### GOV-AUTH-002 · MUST
 
 In a read-only phase, an agent must not:
 
-- install packages or tools;
+- install packages or tools, other than running the project's own defined tooling as GOV-AUTH-001 allows;
 - modify tracked files or configuration, other than the declared outputs allowed by GOV-AUTH-001;
 - alter database schemas;
 - write to any shared or production system.

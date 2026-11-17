@@ -106,7 +106,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | QA strategy and navigation | Markdown | `docs/qa/README.md` |
 | Requirements traceability | K093 + K094 | `docs/qa/requirements-traceability.md` |

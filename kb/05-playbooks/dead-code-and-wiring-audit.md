@@ -141,7 +141,9 @@ Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not 
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Investigation report | K099 T2 + master table | `docs/reviews/dead-code-investigation.md` |
 | Findings | K090 with `dead_code` extension | `docs/registers/findings` |

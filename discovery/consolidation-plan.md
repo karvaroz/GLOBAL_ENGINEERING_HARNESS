@@ -362,7 +362,7 @@ These candidates come from rules found in the corpus. Each is tagged with taxono
 | CHK-COVERAGE-REPORT | Coverage is reported, never used as a pass criterion | C192 | E-DET | Report only |
 | CHK-CI-LOCAL-PARITY | Local check script runs the same set as CI | C232 | E-STRUCT | Report |
 | CHK-NO-PROD-AUTODEPLOY | CI config has no production deploy without a manual approval step | C234, C012 | E-DET | Blocking |
-| CHK-MIGRATION-REVERSIBLE | Each migration has a rollback, or is declared irreversible with an approval reference | C172 | E-STRUCT | Blocking |
+| CHK-MIGRATION-REVERSIBLE | Each applied migration step has a rollback note, in the migration file **or a central upgrade script or migrations index**, or is declared irreversible with an approval reference. Excludes schema dumps, one-off runner scripts and documentation copies (W6 pilot: 94% false positives with the per-file version, D-39) | C172 | E-STRUCT | Report only until re-piloted |
 | CHK-SEC-HEADERS | Required security headers present (authorized environment only) | C124 | E-DET | Report |
 | CHK-CORS-POLICY | No wildcard origin combined with credentials | C124 | E-DET | Blocking |
 | CHK-RLS-ENABLED *(Supabase profile)* | Every table in exposed schemas has RLS enabled | C135 | E-DET | Blocking |

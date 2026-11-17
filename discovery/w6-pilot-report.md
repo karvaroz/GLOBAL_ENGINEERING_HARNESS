@@ -1,6 +1,6 @@
 # W6 Pilot Report
 
-**Date:** 2026-11-17 · **Plan:** `w6-pilot-plan.md` · **Status:** complete, awaiting decisions on the proposed KB changes (section 7)
+**Date:** 2026-11-17 · **Plan:** `w6-pilot-plan.md` · **Status:** complete; the proposed KB changes in section 7 were approved and applied on 2026-11-17 (D-39)
 
 This report is anonymized. The pilot repository's name, code, findings text and file paths stay with that repository. Only counts, patterns and KB problems are recorded here.
 

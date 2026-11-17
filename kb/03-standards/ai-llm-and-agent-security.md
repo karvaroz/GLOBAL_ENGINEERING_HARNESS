@@ -147,7 +147,7 @@ Log every agent tool call that modifies files, runs a command or reaches the net
 - **Verification:** Audit-log sample review.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** ASI10. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** ASI10. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Scope (W6 pilot, D-39): where the agent platform keeps no per-tool-call log, the run report lists the commands that modified files or reached the network, and states that a full log was not available (GOV-PRIN-020).
 
 ### AI-LLMSEC-009 · MUST
 

@@ -131,18 +131,20 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Outputs
 
-| Output | Format / schema | Default location (D-08) |
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | README.md | Markdown | `docs/security/wstg/README.md` |
 | 01-repository-discovery.md | Markdown | `docs/security/wstg/01-repository-discovery.md` |
 | 02-wstg-test-matrix.md | Markdown | `docs/security/wstg/02-wstg-test-matrix.md` |
 | 03-static-analysis.md | Markdown | `docs/security/wstg/03-static-analysis.md` |
 | 04-dynamic-testing.md | Markdown | `docs/security/wstg/04-dynamic-testing.md` |
-| 05-security-findings.md | Markdown | `docs/security/wstg/05-security-findings.md` |
-| 06-existing-controls-validation.md | Markdown | `docs/security/wstg/06-existing-controls-validation.md` |
+| 05-security-findings.md | Markdown + K090 findings | `docs/security/wstg/05-security-findings.md` |
+| 06-existing-controls-validation.md | Markdown + K095 control assessment | `docs/security/wstg/06-existing-controls-validation.md` |
 | 07-coverage-gaps.md | Markdown | `docs/security/wstg/07-coverage-gaps.md` |
 | 08-risk-assessment.md | Markdown | `docs/security/wstg/08-risk-assessment.md` |
-| 09-remediation-plan.md | Markdown | `docs/security/wstg/09-remediation-plan.md` |
+| 09-remediation-plan.md | Markdown + K091 tasks | `docs/security/wstg/09-remediation-plan.md` |
 | 10-retest-report.md | Markdown | `docs/security/wstg/10-retest-report.md` |
 
 ## Completion criteria
