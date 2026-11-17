@@ -1,6 +1,6 @@
 # Playbook Review Pack — consolidation-plan §8 item 6
 
-**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (in progress: K080, K071, K077, K078, K079 done 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
+**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (in progress: K080, K071, K077, K078, K079, K075, K070, K072, K073, K074 done 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
 
 Agents have already reviewed the playbooks (W1–W3 independent review) and the W6 pilot ran three of them. This review is different: **you** judge whether your prompts' intent survived, because you wrote them.
 
@@ -287,22 +287,22 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| ROLE | K075, K025 | C266 | ☐ Kept ☐ Changed ☐ Lost | |
-| §1 PROJECT DISCOVERY | K070 | C070 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 REVIEW DOCUMENT ANALYSIS | K075 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 INDEPENDENT CODE VALIDATION + Validation status | K025, K013, K031 (CF-13) | C044, C102 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 IDENTIFY MISSING ISSUES | K075, K090 | C003 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 ROOT CAUSE AND SOLUTION ANALYSIS | K090, K091 | C053 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 PRIORITIZATION | K013 (CF-01) | C049 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 IMPLEMENTATION ROADMAP (task table) | K091, K022 | C054, C265 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 REQUIRED DOCUMENTATION (15 sections + traceability matrix) | K075, K016, K099 | C058 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 SCOPE AND EXCLUSIONS (placeholders) | K075 (parameters), K010 | C032 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 EXECUTION RULES | K011, K010 | C010, C002 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 FINAL VERIFICATION; FINAL OBJECTIVE | K075 | — | ☐ Kept ☐ Changed ☐ Lost | |
+| ROLE | K075, K025 | C266 | ☑ Kept ☐ Changed ☐ Lost | The role titles are not kept as a list. |
+| §1 PROJECT DISCOVERY | K070 | C070 | ☑ Kept ☐ Changed ☐ Lost | D-39: a same-revision discovery report is reused, with relied-on facts re-verified. |
+| §2 REVIEW DOCUMENT ANALYSIS | K075 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 INDEPENDENT CODE VALIDATION + Validation status | K025, K013, K031 (CF-13) | C044, C102 | ☑ Kept ☐ Changed ☐ Lost | D-39: existing register records are validated and updated in place; unrelated control rows listed as not re-validated. |
+| §4 IDENTIFY MISSING ISSUES | K075, K090 | C003 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 ROOT CAUSE AND SOLUTION ANALYSIS | K090, K091 | C053 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §6 PRIORITIZATION | K013 (CF-01) | C049 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 IMPLEMENTATION ROADMAP (task table) | K091, K022 | C054, C265 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 REQUIRED DOCUMENTATION (15 sections + traceability matrix) | K075, K016, K099 | C058 | ☑ Kept ☐ Changed ☐ Lost | Path docs/review/ became docs/reviews/ (D-08). |
+| §9 SCOPE AND EXCLUSIONS (placeholders) | K075 (parameters), K010 | C032 | ☑ Kept ☐ Changed ☐ Lost | Placeholders became playbook parameters. |
+| §10 EXECUTION RULES | K011, K010 | C010, C002 | ☑ Kept ☐ Changed ☐ Lost | "Only the Markdown plan" widened: findings and tasks are also written to the registers (D-21, D-39). |
+| §11 FINAL VERIFICATION; FINAL OBJECTIVE | K075 | — | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): 4 parameters; 8 validation questions; 15-section report; validation statuses.
 
-**Overall for K075:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K075:** ☑ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 12 sections, 12 Kept, 0 Changed, 0 Lost. No follow-ups. 
 
 ---
 
@@ -317,21 +317,21 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source discovery section | Verdict | Notes |
 |---|---|---|
-| [D01](../archive/sources/DEAD%20CODE%20%26%20UNWIRED%20FUNCTIONALITY%20AUDIT.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D02](../archive/sources/PROJECT%20PLANNING.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D03](../archive/sources/UNIVERSAL%20CODE%20QUALITY%2C%20SECURITY%20%26%20ENGINEERING%20AUDIT.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D04](../archive/sources/%23%20Independent%20Code%20Review%20Validatio.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D05](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20BUILD%20A%20PROJECT-S.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D06](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20GLOBAL%20ENGINEERIN.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D07](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20REQUIREMENTS%20TO%20C.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D08](../archive/sources/%23%20ROLE%20Senior%20Application%20Security.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D09](../archive/sources/%23%20ROLE%20Senior%20Application%20Security%202.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D10](../archive/sources/%23%20UNIVERSAL%20ENGINEERING%20EXCELLENCE.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D11](../archive/sources/%23%20UNIVERSAL%20MASTER%20PROMPT%20%E2%80%94%20SYSTEM.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D12](../archive/sources/%23%20UNIVERSAL%20PROJECT%20AUDIT%20%26%20ENGINEE.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
-| [D13](../archive/sources/%23%20UNIVERSAL%20UXUI%20%26%20USER%20EXPERIENCE.txt) discovery section | ☐ Kept ☐ Changed ☐ Lost | |
+| [D01](../archive/sources/DEAD%20CODE%20%26%20UNWIRED%20FUNCTIONALITY%20AUDIT.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | The scope list lives word for word in K074 Scope, not in K070. |
+| [D02](../archive/sources/PROJECT%20PLANNING.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K077 (planning extension, PLAN-001). |
+| [D03](../archive/sources/UNIVERSAL%20CODE%20QUALITY%2C%20SECURITY%20%26%20ENGINEERING%20AUDIT.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K071. |
+| [D04](../archive/sources/%23%20Independent%20Code%20Review%20Validatio.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K075 (review extension). |
+| [D05](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20BUILD%20A%20PROJECT-S.txt) discovery section | ☐ Kept ☑ Changed ☐ Lost | Same as K080 D05 §3: project-inventory.md merged into the discovery report (D-08); "do not assume used just because it exists" not stated as such. |
+| [D06](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20GLOBAL%20ENGINEERIN.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K080. |
+| [D07](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20REQUIREMENTS%20TO%20C.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Requirements part lives in K076 step 1, REQ-ENG-001/003, GOV-TRC-004, GOV-EVID-003. |
+| [D08](../archive/sources/%23%20ROLE%20Senior%20Application%20Security.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Core inventory plus security extension. |
+| [D09](../archive/sources/%23%20ROLE%20Senior%20Application%20Security%202.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Security extension keeps the 12 file types; "present ≠ active" is GOV-EVID-005; report path docs/security/wstg/ (D-08). |
+| [D10](../archive/sources/%23%20UNIVERSAL%20ENGINEERING%20EXCELLENCE.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K080 (framework extension). |
+| [D11](../archive/sources/%23%20UNIVERSAL%20MASTER%20PROMPT%20%E2%80%94%20SYSTEM.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K078 (architecture extension). |
+| [D12](../archive/sources/%23%20UNIVERSAL%20PROJECT%20AUDIT%20%26%20ENGINEE.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K071 (audit extension). |
+| [D13](../archive/sources/%23%20UNIVERSAL%20UXUI%20%26%20USER%20EXPERIENCE.txt) discovery section | ☑ Kept ☐ Changed ☐ Lost | Kept under K079 (ux extension). |
 
-**Overall for K070:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K070:** ☑ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 13 discovery sections, 12 Kept, 1 Changed, 0 Lost. The D05 change is tracked as a K080 follow-up (D05 §3). 
 
 ---
 
@@ -346,29 +346,29 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| §1 PRIMARY OBJECTIVE (standards) | K110 (CF-17) | C110–C114 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 MANDATORY RULES | K010, K011, K012 | C001–C014 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A01 Broken Access Control | K034 | C118 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A02 Security Misconfiguration | K032 | C124 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A03 Software Supply Chain Failures | K037, K036 | C131, C125 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A04 Cryptographic Failures | K036 | C126 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A05 Injection | K035 | C120 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A06 Insecure Design | K039, K038 | C129, C144 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A07 Authentication Failures | K033 | C116, C119 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A08 Software or Data Integrity Failures | K037, K038, K035 | C130, C122 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A09 Security Logging and Alerting Failures | K038 | C127 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A10 Mishandling of Exceptional Conditions | K038 | C128 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 ADDITIONAL TECHNICAL SECURITY CHECKS | K032, K034, K035, K038, K050, K041 | C121, C133, C134, C145 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 AUDIT METHODOLOGY (Phases 1–7) | K072, K012, K013, K045 | C137, C143 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 REQUIRED DELIVERABLES | K072, K051 (CF-08) | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 REPORT FORMAT (+ verdict definitions) | K095, K012 (CF-02, CF-04) | C040 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 AUTOMATED SECURITY TOOLING | K111 | C142 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 FINAL REQUIREMENTS | K072, K099 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 EXECUTION INSTRUCTIONS | K011, K032 | C139 | ☐ Kept ☐ Changed ☐ Lost | |
+| §1 PRIMARY OBJECTIVE (standards) | K110 (CF-17) | C110–C114 | ☑ Kept ☐ Changed ☐ Lost | Versions pinned in K110; Secure Coding Practices replaced by the OWASP Developer Guide (D-29). |
+| §2 MANDATORY RULES | K010, K011, K012 | C001–C014 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A01 Broken Access Control | K034 | C118 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A02 Security Misconfiguration | K032 | C124 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A03 Software Supply Chain Failures | K037, K036 | C131, C125 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A04 Cryptographic Failures | K036 | C126 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A05 Injection | K035 | C120 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A06 Insecure Design | K039, K038 | C129, C144 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A07 Authentication Failures | K033 | C116, C119 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A08 Software or Data Integrity Failures | K037, K038, K035 | C130, C122 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A09 Security Logging and Alerting Failures | K038 | C127 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 A10 Mishandling of Exceptional Conditions | K038 | C128 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §4 ADDITIONAL TECHNICAL SECURITY CHECKS | K032, K034, K035, K038, K050, K041 | C121, C133, C134, C145 | ☑ Kept ☐ Changed ☐ Lost | Stale: K072 step 2 says "record privacy as a gap until K050 exists"; K050 exists. |
+| §5 AUDIT METHODOLOGY (Phases 1–7) | K072, K012, K013, K045 | C137, C143 | ☑ Kept ☐ Changed ☐ Lost | Phases 6–7 are separate gated stages (GOV-AUTH-004, K025). |
+| §6 REQUIRED DELIVERABLES | K072, K051 (CF-08) | — | ☑ Kept ☐ Changed ☐ Lost | File names now lowercase-hyphen (security-audit.md etc.). |
+| §7 REPORT FORMAT (+ verdict definitions) | K095, K012 (CF-02, CF-04) | C040 | ☑ Kept ☐ Changed ☐ Lost | UNVERIFIED became NOT_VERIFIED, N/A became NOT_APPLICABLE (K095, verdict vocabulary). |
+| §8 AUTOMATED SECURITY TOOLING | K111 | C142 | ☑ Kept ☐ Changed ☐ Lost | Stale: K072 step 6 says "Follow K062 until K111 exists"; K111 exists. |
+| §9 FINAL REQUIREMENTS | K072, K099 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 EXECUTION INSTRUCTIONS | K011, K032 | C139 | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): compliance matrix; cache isolation; D08 §9 ten items.
 
-**Overall for K072:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K072:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 19 sections, 19 Kept, 0 Changed, 0 Lost. Follow-ups: two staleness fixes in K072 (step 2 "until K050 exists"; step 6 "Follow K062 until K111 exists"), made in gen_w3_playbooks.py. 
 
 ---
 
@@ -383,22 +383,22 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| Preamble (WSTG refs, v4.2) | K110 (CF-17) | C115 | ☐ Kept ☐ Changed ☐ Lost | |
-| §1 NON-NEGOTIABLE RULES 1–15 | K010, K011, K012, K032 | C002, C006, C139 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 PHASE 1 — REPOSITORY DISCOVERY | K070 (security ext.), K039 | C071, C073 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 PHASE 2 — WSTG TEST MATRIX (4.1–4.11) | K073, K110, K033–K038 | C115–C132 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 PHASE 3 — STATIC SECURITY AUDIT | K073, K034 | C117 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 PHASE 4 — DYNAMIC SECURITY VALIDATION | K073, K011 (CF-10), K050 | C138, C140, C151 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 PHASE 5 — VALIDATE EXISTING SECURITY CONTROLS | K025, K012 | C045 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 PHASE 6 — FINDING CLASSIFICATION | K090, K013, K012 | C065, C136 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 PHASE 7 — REQUIRED REPORTS | K073, K051 (CF-08) | C141 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 EXECUTIVE SUMMARY | K099, K012 | C064 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 REMEDIATION PLANNING | K091, K013 (CF-01, CF-05) | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 FINAL EXECUTION RULES | K073, K011 | C138 | ☐ Kept ☐ Changed ☐ Lost | |
+| Preamble (WSTG refs, v4.2) | K110 (CF-17) | C115 | ☑ Kept ☐ Changed ☐ Lost | WSTG URLs live in K110; version and maturity via the wstg_version parameter. |
+| §1 NON-NEGOTIABLE RULES 1–15 | K010, K011, K012, K032 | C002, C006, C139 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 PHASE 1 — REPOSITORY DISCOVERY | K070 (security ext.), K039 | C071, C073 | ☑ Kept ☐ Changed ☐ Lost | Kept under K070 (security extension). |
+| §3 PHASE 2 — WSTG TEST MATRIX (4.1–4.11) | K073, K110, K033–K038 | C115–C132 | ☑ Kept ☐ Changed ☐ Lost | Items without a v4.2 ID are covered through the SEC rules K110 maps; checkpoint added after discovery and matrix. |
+| §4 PHASE 3 — STATIC SECURITY AUDIT | K073, K034 | C117 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 PHASE 4 — DYNAMIC SECURITY VALIDATION | K073, K011 (CF-10), K050 | C138, C140, C151 | ☑ Kept ☐ Changed ☐ Lost | "Preserve logs" folded into reproducible evidence (GOV-AUTH-003); "investor data" generalised to real customer data. |
+| §6 PHASE 5 — VALIDATE EXISTING SECURITY CONTROLS | K025, K012 | C045 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 PHASE 6 — FINDING CLASSIFICATION | K090, K013, K012 | C065, C136 | ☑ Kept ☐ Changed ☐ Lost | Status Confirmed/Potential/Inconclusive became confidence CONFIRMED/LIKELY/INCONCLUSIVE. |
+| §8 PHASE 7 — REQUIRED REPORTS | K073, K051 (CF-08) | C141 | ☑ Kept ☐ Changed ☐ Lost | Folder moved from security/wstg-audit/ to docs/security/wstg/ (D-08). |
+| §9 EXECUTIVE SUMMARY | K099, K012 | C064 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 REMEDIATION PLANNING | K091, K013 (CF-01, CF-05) | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §11 FINAL EXECUTION RULES | K073, K011 | C138 | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): 20-item priority order; reports 01-10; coverage denominators; only supported files; config != active.
 
-**Overall for K073:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K073:** ☑ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 12 sections, 12 Kept, 0 Changed, 0 Lost. No follow-ups. 
 
 ---
 
@@ -413,18 +413,18 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| §1 OBJECTIVE | K074, K031 | C100 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 SCOPE OF INVESTIGATION | K074, K070 | C102 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A / B / C (identify, trace, purpose) | K074 | C101, C102, C103 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 CLASSIFY EVERY FINDING | K013 (disposition enum), K074 | C047 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 REQUIRED INVESTIGATION REPORT A–E | K074, K090 (dead-code ext.), K091, K099 | C053, C054 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 IMPLEMENTATION RULES | K011, K010, K031, K074 (batch loop) | C015, C016, C022, C105 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 COMPLETION CRITERIA | K031, K074 | C104 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 EXECUTION INSTRUCTIONS | K011 (CF-11), K074 | C010, C011 | ☐ Kept ☐ Changed ☐ Lost | |
+| §1 OBJECTIVE | K074, K031 | C100 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 SCOPE OF INVESTIGATION | K074, K070 | C102 | ☑ Kept ☐ Changed ☐ Lost | Kept under K070; list is word for word in K074 Scope. |
+| §3 A / B / C (identify, trace, purpose) | K074 | C101, C102, C103 | ☑ Kept ☐ Changed ☐ Lost | The two feature-flag candidate items are merged into one bullet. |
+| §4 CLASSIFY EVERY FINDING | K013 (disposition enum), K074 | C047 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 REQUIRED INVESTIGATION REPORT A–E | K074, K090 (dead-code ext.), K091, K099 | C053, C054 | ☑ Kept ☐ Changed ☐ Lost | Path docs/review/ became docs/reviews/ (D-08); removals become type REMOVAL tasks with a named deletions list. |
+| §6 IMPLEMENTATION RULES | K011, K010, K031, K074 (batch loop) | C015, C016, C022, C105 | ☐ Kept ☑ Changed ☐ Lost | Two rules are not stated anywhere: "before each batch, explain what will change and why" and "use migrations only when justified and follow existing conventions". The batch loop itself is GOV-PRIN-004. |
+| §7 COMPLETION CRITERIA | K031, K074 | C104 | ☑ Kept ☐ Changed ☐ Lost | "Dead code safely removed" and "tests validate intended functionality" belong to the implementation stage. |
+| §8 EXECUTION INSTRUCTIONS | K011 (CF-11), K074 | C010, C011 | ☑ Kept ☐ Changed ☐ Lost | Closing summary items "what was implemented/removed" belong to the implementation stage. |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): 10 purpose questions; forward/reverse tracing; disposition vocabulary; 100% disposition, not utilization; master table.
 
-**Overall for K074:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K074:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 8 sections, 7 Kept, 1 Changed, 0 Lost. Follow-up: the §6 Changed row (add "explain each batch before starting it" and "migrations only when justified, following existing conventions"). 
 
 ---
 
