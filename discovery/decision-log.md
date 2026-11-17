@@ -810,3 +810,18 @@ Full rebuild reproduces `kb/`; `kb_check.py` 18 pass, 0 fail; `check_outputs.py`
 | Duplication and complexity | jscpd, PMD CPD, Lizard |
 
 Unit and integration test frameworks, code coverage and build validation have no stack-neutral candidate by design; they are chosen in technology profiles (K061) or by the project's build. No tool joins the default toolchain or a gate. B7 is complete.
+
+---
+
+## D-46 — PHP / Composer profile (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `php-profile-approval-pack.md` · **Decision:** approve the K063 profile and all 14 rules, with no changes.
+
+| Item | Result |
+|---|---|
+| K063 PHP / Composer profile | Written; second technology profile after K062 |
+| CQ-PHP-001…002, SEC-PHP-001…010, QA-PHP-001, INF-PHP-001 | Approved, all `origin: new` (367 rules, all approved) |
+| K111 | PHP tool licences verified 2026-11-17; Psalm, PHP-CS-Fixer, PHPUnit, Pest, PCOV, Xdebug added |
+| Catalog | 75 documents |
+
+Facts verified 2026-11-17: PHP supported branches 8.2–8.5 (php.net), Composer 2.11.2 and `composer audit`, PER Coding Style 3.1 replacing PSR-12, and the PHP manual pages each rule cites. Next useful step: a second pilot on a PHP repository, which can exercise K063 and the report-only checks.

@@ -41,12 +41,18 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 |---|---|---|---|---|---|
 | Type checking | TypeScript compiler (`tsc`) | TypeScript | Candidate | not verified | D06 §5 |
 | Lint | ESLint | JavaScript, TypeScript | Candidate | not verified | D06 §5 |
-| Static analysis | PHPStan | PHP | Candidate | not verified | D06 §5 |
+| Static analysis | PHPStan | PHP | Candidate (K063) | MIT, free (verified 2026-11-17) | D06 §5 |
 | Lint and format | Ruff | Python | Candidate | not verified | D06 §5 |
 | Type checking | mypy | Python | Candidate | not verified | D06 §5 |
 | Format | Prettier | JavaScript, TypeScript, others | Candidate | not verified | D06 §5 |
-| Coding standard | PHP_CodeSniffer | PHP | Candidate | not verified | D06 §5 |
+| Coding standard | PHP_CodeSniffer (maintained at PHPCSStandards) | PHP | Candidate (K063) | BSD-3-Clause, free (verified 2026-11-17) | D06 §5 |
 | Editor consistency | EditorConfig | Any | Candidate | not verified | D06 §5 |
+| Static analysis | Psalm | PHP | Researched (K063) | MIT, free (verified 2026-11-17) | K063 |
+| Code style | PHP-CS-Fixer | PHP | Researched (K063) | MIT, free (verified 2026-11-17) | K063 |
+| Unit and integration tests | PHPUnit | PHP | Researched (K063) | BSD-3-Clause, free (verified 2026-11-17) | K063 |
+| Unit and integration tests | Pest | PHP | Researched (K063) | MIT, free (verified 2026-11-17) | K063 |
+| Coverage driver | PCOV | PHP | Researched (K063) | PHP License 3.01, free (verified 2026-11-17) | K063 |
+| Coverage driver and debugger | Xdebug | PHP | Researched (K063) | Xdebug License 1.03, free (verified 2026-11-17) | K063 |
 | Lint, format, type-check (any other stack) | The stack's own linter, formatter and type checker | Per profile | **Yes** (D-15 revised) | Per tool, not verified | D06 §5, D10 §3 |
 | Quality platform | SonarQube Community Build | Any | **Optional**: main-branch analysis only, never a gate | Free, open source. Branch and PR analysis, and PR quality-gate status, are listed only under the paid Developer edition (OUT-16). | D06 §5, D-15 revised |
 | Quality platform | SonarQube Cloud | Any | **Optional** | Free tier for private projects up to 50k LOC; PR analysis on the free tier **not confirmed**. Team tier "from $34/month" (OUT-16, 2026-11-12). | D06 §5 |
@@ -63,7 +69,7 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Dependency, container and configuration scanning | Trivy | Any | Candidate | not verified (OUT-14d) | D08 §8 |
 | Dependency vulnerability monitoring | Dependabot | GitHub | **Yes** | not verified (OUT-14d) | D08 §8 |
 | Dependency audit | npm audit | Node.js | **Yes** (stack-native audit) | not verified (OUT-14d) | D03 §7, D08 §8 |
-| Dependency audit | Composer Audit | PHP | **Yes** (stack-native audit) | not verified (OUT-14d) | D08 §8 |
+| Dependency audit | Composer Audit (`composer audit`) | PHP | **Yes** (stack-native audit) | Composer is MIT, free (verified 2026-11-17) | D08 §8 |
 | DAST | ZAP (formerly "OWASP ZAP"; now "ZAP by Checkmarx", still an independent open-source project) | Web | **Yes**, authorized environments only (GOV-AUTH-003) | Open source (OUT-11). Latest stable seen: 2.17.0. | D03 §7, D08 §8, D09 §5 |
 | Manual request testing | curl | Any | Candidate | not verified | D09 §5 |
 | Manual client-side inspection | Browser developer tools | Web | Candidate | not verified | D09 §5 |

@@ -390,6 +390,14 @@
       "status": "written"
     },
     {
+      "id": "K063",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/php-composer.md",
+      "title": "PHP / Composer profile",
+      "status": "written"
+    },
+    {
       "id": "K070",
       "layer": "playbook",
       "layer_order": 5,
