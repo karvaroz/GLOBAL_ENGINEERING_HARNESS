@@ -141,6 +141,10 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 | ASI09 | Human-Agent Trust Exploitation |
 | ASI10 | Rogue Agents |
 
+## Secure development lifecycle
+
+D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC framework (for example NIST SSDF or OWASP SAMM) is adopted or pinned (D-44). The KB's own lifecycle layer is the secure development lifecycle: requirements and acceptance criteria (K020, K021), architecture decisions (K023), code review (K024), independent verification (K025), release and rollback (K026) and incident response (K027), with threat modelling (K039) and the security standards (K032–K038) applied throughout.
+
 ## Rule → standard mapping
 
 **Status: analyst mapping (origin new). Approved by Karina Vargas Rios on 2026-11-17 (D-33).** The three rows marked † were verified that day against the CWE lists on the official Top 10:2025 category pages (top10.owasp.org/2025).

@@ -753,3 +753,44 @@ All 10 are `origin: new` and name the approver. The KB sets no deadlines, cadenc
 | GAP-STORY, GAP-FE, GAP-I18N, GAP-CODE | Accepted as open. They stay marked as gaps in K020, K042 and the gap register; GAP-CODE waits for stack profiles (K061). |
 | W8 archive | The 13 source prompts moved unchanged to `archive/sources/` (git renames). All 13 match their SHA-256 in `source-map.yaml`, which now also records each `archived_path`. |
 | New blocking KB checks | CHK-KB-ARCHIVE-HASHES (archived originals match their hashes) and CHK-KB-RETENTION (sampled unique content still present; it caught 3 items whose patterns no longer matched after D-37, all verified as retained in PLAN-001, PLAN-008 and INF-COST-003, and the patterns updated). |
+
+---
+
+## D-43 — Playbook review against sources signed off (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `playbook-review-pack.md` · **Decision:** the human review of the 12 playbooks against their source prompts (consolidation-plan §8 item 6) is done and signed off.
+
+| Result | Count |
+|---|---|
+| Source sections reviewed | 205 |
+| Kept | 186 |
+| Changed | 19 |
+| Lost | 0 |
+| Playbooks: Accept / Accept with follow-ups / Needs rework | 5 / 7 / 0 |
+
+Defects found during the review: governing-rule rows placed in the wrong table in K071, K077, K078 and K079 (D-37, D-39); stale "planned" and "until … exists" references in K051, K072, K080 and K111. The Changed rows and these defects are in `playbook-review-followups-approval-pack.md`, decided in D-44.
+
+---
+
+## D-44 — Playbook review follow-ups (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `playbook-review-followups-approval-pack.md` · **Decision:** approve every recommended option ("approve all recommended").
+
+| Item | Result |
+|---|---|
+| A1 Misplaced rule rows | Moved into the Governing rules tables: K071 1, K077 19, K078 18, K079 14 rows. New blocking check **CHK-KB-PLAYBOOK-TABLES** (rule rows only in Governing rules; every table has a separator; table = skill `applicable_standards`). It fails on the pre-fix files and passes now. K081 author rule added. |
+| A2 Stale references | DOC-ENG-005 table (K098, K046), K111 (K047), K072 steps 2 and 6 (K050, K111), K080 stage D (`gen_adapters.py`; rules from K010, K011, K053, K054) |
+| A3 Skeleton mapping | `required_evidence` → Procedure; `acceptance_criteria` → Completion criteria; `id`, `name`, `depends_on` → front matter. **Clarifies D-07:** `skill.schema.json` has 18 required fields (D-07's 15 plus `id`, `name`, `modes`), and skill `depends_on` lists KB document IDs, not rule IDs as D-07 states. The pack proposed mapping `depends_on` to Governing rules; the skill blocks and CHK-KB-PLAYBOOK-CONSISTENCY use front-matter `depends_on`, so the mapping follows them. |
+| B1 Doppler | Option a: D11 §5 checklist restored in K078 step 5 as an INFO example |
+| B2 Roadmap order | D11 §12 order restored in K078 step 10 as an INFO example; D-18 stays the rule |
+| B3 D01 rules | GOV-PRIN-004 amended ("Before each batch, state what it will change and why"); new **DB-ENG-004 · SHOULD** (migrations only when needed, using existing tool and conventions), `origin: new`. 353 rules, all approved. `dist/adapters` regenerated. |
+| B4 Existence is not use | Sentence added to K070 step 3 |
+| B5 Finding status | Option a: K016 explains how to read a finding's status and prerequisites from its disposition and tasks; no schema change |
+| B6 Partially implemented | `vocabularies.json` synonym: IN_PROGRESS for tasks, PARTIAL for controls |
+| B7 Tooling gaps | Research task approved; K111 lists the 8 categories as gaps until candidates are verified |
+| B8 Supabase leftovers | Gap register "Profile backlog": K060 waits for Edge Function auth, storage bucket policies, database grants |
+| B9 Secure SDLC | Option a: OUT-10 decided, no external framework; K110 states the KB lifecycle layer is the secure SDLC |
+| B10 Test before refactoring | Option a: accepted as is (CICD-PIPE rules; REFACTOR Definition of Done) |
+| C1–C5 | Confirmed as they are; no KB change |
+
+Full rebuild reproduces `kb/`; `kb_check.py` 18 pass, 0 fail; `check_outputs.py` self-test passes; gitleaks reports no leaks in the tree (the WVR-001 false positive stays at its waived line).

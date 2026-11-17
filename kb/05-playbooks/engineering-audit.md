@@ -69,6 +69,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | SEC-ENV-002 | configuration risks |
 | QA-STRAT-003 | critical workflows covered |
 | GOV-TRC-002 | finding disposition |
+| SEC-BASE-006 | security finding references |
 
 ## Allowed actions
 
@@ -119,7 +120,6 @@ This playbook applies the rules below. Their text lives only in the referenced s
 Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
 
 | Output | Format / schema | Default location (DOC-ENG-001) |
-| SEC-BASE-006 | security finding references |
 |---|---|---|
 | Audit report | K099 T2 | `docs/reviews/engineering-audit.md` |
 | Findings | K090 | `docs/registers/findings` |

@@ -395,6 +395,7 @@
       "Tested in staging": "evidence_level=VERIFIED_STAGING; work_status as for 'Tested locally'",
       "Production verified": "evidence_level=VERIFIED_PRODUCTION (evidence per GOV-AUTH-009); work_status as for 'Tested locally'",
       "In review": "IN_REVIEW",
+      "Partially implemented (D05, D12)": "IN_PROGRESS for tasks; the PARTIAL verdict for controls (D-44)",
       "Done": "DONE (requires accepted_by)"
     },
     "test_result": {

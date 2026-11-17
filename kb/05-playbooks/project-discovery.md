@@ -109,7 +109,7 @@ Also record where the documentation and the implementation disagree.
 
 1. Run the core inventory, then each requested extension block.
 2. For every item, classify its provenance: CONFIRMED, INFERRED, PROPOSED or UNKNOWN (K013).
-3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009).
+3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009). Existence is not use: do not treat a dependency, feature or endpoint as used just because it exists (GOV-EVID-003, CQ-DEAD-001).
 4. List the missing information and the access needed to obtain it.
 
 ## Outputs

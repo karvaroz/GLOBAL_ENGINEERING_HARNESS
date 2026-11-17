@@ -54,6 +54,7 @@ Three groups:
 | CHK-KB-ADAPTERS | `dist/adapters` matches a fresh generation | Blocking | Blocking | — |
 | CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
 | CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
+| CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
 
 ## B. Harness-output checks (§6.2)
 

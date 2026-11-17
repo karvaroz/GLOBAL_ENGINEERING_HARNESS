@@ -82,7 +82,7 @@ These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them
 
 ## Observability
 
-Monitoring choices depend on the actual hosting. Do not assume root access, Docker, agents or server-level monitoring are available (D06 §10). The standard for this area is K047 (planned).
+Monitoring choices depend on the actual hosting. Do not assume root access, Docker, agents or server-level monitoring are available (D06 §10). The standard for this area is K047.
 
 | Capability | Tool | Default | Licence / cost | Source |
 |---|---|---|---|---|
@@ -92,6 +92,21 @@ Monitoring choices depend on the actual hosting. Do not assume root access, Dock
 | Telemetry standard | OpenTelemetry | Candidate | not verified | D06 §10 |
 | Uptime monitoring | — | Gap | No tool named in the sources | D06 §10 |
 | Error tracking | — | Gap | No tool named in the sources | D06 §10 |
+
+## Categories without candidates
+
+The rules require these capabilities to be evaluated, but no candidate is listed yet. Adding stack-neutral candidates, each with licence, cost and a `verified_on` date, is an approved research task (D-44, follow-up B7). Stack-specific test frameworks belong in technology profiles (K061).
+
+| Capability | Rule | Status | Source |
+|---|---|---|---|
+| Unit and integration test frameworks | QA-STRAT-002 | Gap: per-stack, profile | D05 §6 |
+| End-to-end test frameworks | QA-STRAT-002 | Gap | D05 §6 |
+| Performance and load testing | QA-NFR-001 | Gap | D05 §6 |
+| Accessibility testing | UX-A11Y-001 | Gap | D05 §6 |
+| Code coverage | QA-STRAT-004 | Gap: per-stack, profile | D05 §6 |
+| Build validation | CICD-PIPE-003 | Gap: project build tool | D05 §6 |
+| Licence auditing | SEC-SUPPLY-004 | Gap | D10 §3 |
+| Duplication and complexity metrics | CQ-QUAL-003 | Gap | D10 §3 |
 
 ## Maintenance
 

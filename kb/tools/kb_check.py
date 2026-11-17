@@ -521,6 +521,38 @@ def main():
                     perr.append(f"{d['id']}: depends_on {k} is neither in Required context nor an output schema")
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
 
+    # --- Playbook tables (D-44): rule rows only in Governing rules; every table has a separator; table matches skill ---
+    if playbooks:
+        terr = []
+        rule_row = re.compile(r'^\| ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}) \|')
+        sep_row = re.compile(r'^\|(\s*:?-+:?\s*\|)+\s*$')
+        for d in playbooks:
+            body = bodies.get(d['path'], '')
+            lines = body.split('\n')
+            section, prev_table = '', False
+            gov = set()
+            for i, l in enumerate(lines):
+                if l.startswith('## '):
+                    section = l[3:].strip()
+                is_row = l.startswith('|')
+                if is_row and not prev_table and i + 1 < len(lines) and not sep_row.match(lines[i + 1]):
+                    terr.append(f"{d['id']}: table at line {i + 1} has no separator row under its header")
+                m = rule_row.match(l)
+                if m:
+                    if section == 'Governing rules':
+                        gov.add(m.group(1))
+                    else:
+                        terr.append(f"{d['id']}: rule row {m.group(1)} outside Governing rules (section '{section}')")
+                prev_table = is_row
+            blocks = re.findall(r'```json skill\n(.*?)\n```', body, re.S)
+            if len(blocks) == 1:
+                std = set(json.loads(blocks[0]).get('applicable_standards', []))
+                for r in sorted(std - gov):
+                    terr.append(f"{d['id']}: skill applicable_standards {r} missing from Governing rules table")
+                for r in sorted(gov - std):
+                    terr.append(f"{d['id']}: Governing rules row {r} missing from skill applicable_standards")
+        rep.add('CHK-KB-PLAYBOOK-TABLES', 'FAIL' if terr else 'PASS', '; '.join(terr) or f"{len(playbooks)} playbooks: rule rows only in Governing rules, tables well-formed, tables match skill blocks")
+
     # --- Archived source integrity (W8): archived originals match the hashes in discovery/source-map.yaml ---
     import hashlib as _hl
     _repo = os.path.dirname(os.path.dirname(a.register))

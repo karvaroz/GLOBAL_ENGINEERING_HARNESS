@@ -34,7 +34,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W6 | Pilot on one real repository (anonymized) | Done 2026-11-17: `discovery/w6-pilot-report.md`. Follow-up KB changes approved and applied (D-39). |
 | W7 batch 1 | Incident response K027, ADR template K098, check catalog K100, first waiver | Approved 2026-11-17 (D-40). Exceptions process exercised (WVR-001). |
 | W7 batch 2 | Technical debt, supply chain and dependency-update rules | Approved 2026-11-17 (D-41). W7 exit criterion met; 4 gaps accepted as open (D-42). |
-| W8 | Archive the 13 source prompts unchanged | Done 2026-11-17 (D-42): `archive/sources/`, 13 / 13 hashes match. Consolidation complete except a human review of playbooks against sources (§8 item 6). |
+| W8 | Archive the 13 source prompts unchanged | Done 2026-11-17 (D-42): `archive/sources/`, 13 / 13 hashes match. Human review of playbooks against sources signed off 2026-11-17 (D-43): 0 Lost, 19 Changed; follow-ups applied (D-44). |
 
 `00-meta/catalog.json` lists all 74 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
 

@@ -51,7 +51,7 @@ sk = FM(id='K081', title='Playbook Skeleton', layer='playbook', domains=['GOV', 
 open(os.path.join(kb, '05-playbooks', '_playbook-skeleton.md'), 'w', encoding='utf-8', newline='\n').write(sk + """
 # Playbook Skeleton
 
-Every playbook in `05-playbooks/` uses this structure. It replaces the ROLE → discovery → checklists → schema → deliverables → rules pattern that all 13 source prompts repeat (`discovery/document-catalog.md` Q5).
+Every playbook in `05-playbooks/` uses this structure. It replaces the ROLE → discovery → checklists → schema → deliverables → rules pattern that all 13 source prompts repeat (`discovery/document-catalog.md` Q5). The front matter supplies the skill's `id`, `name` (from `title`) and `depends_on` (KB document IDs).
 
 | Section | Content | Maps to K096 field |
 |---|---|---|
@@ -61,15 +61,15 @@ Every playbook in `05-playbooks/` uses this structure. It replaces the ROLE → 
 | Required context | KB IDs to load (plus their `depends_on` closure) | required_context |
 | Governing rules | Table of rule IDs, each with a topic label of five words or fewer. **Never** the rule text. | applicable_standards |
 | Allowed / Prohibited actions | Usually by reference to the GOV-AUTH tiers | allowed_actions, prohibited_actions |
-| Procedure | The playbook's own procedure: only content that is not already a rule elsewhere | inspection_procedure, execution_steps |
+| Procedure | The playbook's own procedure: only content that is not already a rule elsewhere, including the evidence each step requires | inspection_procedure, execution_steps, required_evidence |
 | Outputs | Artifacts, their schemas and default locations | outputs, expected_report_format |
-| Completion criteria | Checkable conditions | validation_requirements |
+| Completion criteria | Checkable conditions | validation_requirements, acceptance_criteria |
 | Final report | Report template (K099) and the playbook-specific summary items | expected_report_format |
 | Skill definition | A fenced JSON block tagged `json skill` that validates against `skill.schema.json` | (all) |
 
 ## Rules for playbook authors
 
-- Cite rules by ID. `CHK-KB-NO-RESTATE` fails a playbook that copies rule text.
+- Cite rules by ID. `CHK-KB-NO-RESTATE` fails a playbook that copies rule text. Rule rows go only in the Governing rules table, which lists exactly the skill's `applicable_standards`; `CHK-KB-PLAYBOOK-TABLES` enforces both (D-44).
 - A playbook never authorizes implementation (GOV-AUTH-004). Its job ends with tasks and a request for approval.
 - Source content marked as an example stays labelled **INFO** (consolidation rule 5).
 """)
@@ -125,7 +125,7 @@ Also record where the documentation and the implementation disagree.
 
 1. Run the core inventory, then each requested extension block.
 2. For every item, classify its provenance: CONFIRMED, INFERRED, PROPOSED or UNKNOWN (K013).
-3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009).
+3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009). Existence is not use: do not treat a dependency, feature or endpoint as used just because it exists (GOV-EVID-003, CQ-DEAD-001).
 4. List the missing information and the access needed to obtain it.
 """,
    [("Discovery report", "K099 T1", "`docs/engineering/discovery-report.md`"), ("Inventory facts", "Report tables with provenance", "same file")],
@@ -211,7 +211,7 @@ PB('K072', 'security-audit-owasp-standards.md', 'Security Audit — OWASP Standa
    READONLY_ALLOWED, READONLY_PROHIBITED,
    """
 1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows.
-2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Record privacy and sensitive-data protection as a gap until K050 exists.
+2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Assess privacy and sensitive-data protection against K050.
 3. **Validation.** For each potential issue, record:
    - the affected file and exact location;
    - an explanation of the issue;
@@ -221,7 +221,7 @@ PB('K072', 'security-audit-owasp-standards.md', 'Security Audit — OWASP Standa
    - any missing evidence.
 4. **Risk assessment.** Assign severity (K013), weighing exploitability, business impact, data sensitivity, exposure and affected users.
 5. **Remediation planning.** Write tasks (K091) covering priority, affected files, solution, dependencies, complexity, required tests and acceptance criteria.
-6. **Tooling recommendation** (D08 §8). Recommend an automated security pipeline for the actual stack from Semgrep, CodeQL (public repositories), Gitleaks, Trivy, Dependabot, ZAP, and npm audit, Composer Audit or equivalent. Follow K062 until K111 exists, and disclose costs (GOV-PRIN-021).
+6. **Tooling recommendation** (D08 §8). Recommend an automated security pipeline for the actual stack from Semgrep, CodeQL (public repositories), Gitleaks, Trivy, Dependabot, ZAP, and npm audit, Composer Audit or equivalent. Take candidates from the tooling catalog (K111) and the CI rules from K062, and disclose costs (GOV-PRIN-021).
 7. **Hand-off.** Request approval for the tasks (GOV-AUTH-004). Implementation and verification happen in separate stages (K025).
 
 Do not mark the application as OWASP compliant because tools report nothing (GOV-EVID-010).
@@ -689,7 +689,7 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | A2 | Assessment | Run the relevant assessments: K071 (engineering), K072/K073 (security), K079 (UX/UI and design system), K078 (existing architecture). The rules of K045 and the traceability model (K016) shape the testing baseline. |
 | B | Design | Map the KB to the project. For each standard (K030–K055), mark it MANDATORY, RECOMMENDED, OPTIONAL or NOT_APPLICABLE (K013 `applicability`). Select profiles (K062 if GitHub Actions; others as written). Select tools from K111 (the free default, D-15). Propose the output layout (D-08), respecting existing owners. |
 | C | Approval request | Present items **A–L** (below). Write K091 tasks for every stage D–H action, and request an approval scoped to those task IDs (K088). **This playbook ends here (D-20).** |
-| D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` from K010, K011 and K053, plus the `CLAUDE.md` adapter (D-06). Create the registers (K017). Record the standards-adoption decisions. |
+| D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` and the `CLAUDE.md` adapter (D-06) with `kb/tools/gen_adapters.py`, which takes its rules from K010, K011, K053 and K054. Create the registers (K017). Record the standards-adoption decisions. |
 | E | Automation *(implementation stage)* | Add local scripts and CI workflows that run the same checks (K048, K062), in **report-only** mode first. |
 | F | Verification *(implementation stage)* | Run the checks and report the actual results (K099 T3). |
 | G | Enforcement *(implementation stage)* | Switch checks to blocking one at a time, using the baseline-diff gate (CICD-GHA-008). Existing violations are baselined; any suppression must carry a waiver ID (GOV-EXC-002). |

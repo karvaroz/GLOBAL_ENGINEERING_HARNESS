@@ -61,6 +61,25 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-VOC-004 | effort without time |
 | GOV-TRC-003 | task traceability |
 | GOV-TRC-004 | preserve IDs |
+| PLAN-001 | project-understanding questions |
+| PLAN-002 | workstreams |
+| PLAN-003 | prioritization and critical path |
+| PLAN-004 | task breakdown |
+| PLAN-005 | task classification |
+| PLAN-006 | dependency register |
+| PLAN-007 | risk register |
+| PLAN-008 | milestones, no invented dates |
+| PLAN-009 | tracking |
+| PLAN-010 | planning outputs |
+| PLAN-011 | phased programmes |
+| REQ-ENG-001 | read all requirement sources |
+| REQ-ENG-002 | requirement record |
+| REQ-ENG-003 | requirement defects |
+| REQ-ENG-004 | business vs technical |
+| AI-ORCH-001 | assignment record |
+| AI-ORCH-002 | no concurrent edits |
+| AI-ORCH-007 | subagents or briefs |
+| GOV-VOC-005 | work status lifecycle |
 
 ## Allowed actions
 
@@ -120,25 +139,6 @@ Report sections A–K (D02 §12):
 | B | Current state |
 | C | Requirements analysis |
 | D | Workstreams and priorities |
-| PLAN-001 | project-understanding questions |
-| PLAN-002 | workstreams |
-| PLAN-003 | prioritization and critical path |
-| PLAN-004 | task breakdown |
-| PLAN-005 | task classification |
-| PLAN-006 | dependency register |
-| PLAN-007 | risk register |
-| PLAN-008 | milestones, no invented dates |
-| PLAN-009 | tracking |
-| PLAN-010 | planning outputs |
-| PLAN-011 | phased programmes |
-| REQ-ENG-001 | read all requirement sources |
-| REQ-ENG-002 | requirement record |
-| REQ-ENG-003 | requirement defects |
-| REQ-ENG-004 | business vs technical |
-| AI-ORCH-001 | assignment record |
-| AI-ORCH-002 | no concurrent edits |
-| AI-ORCH-007 | subagents or briefs |
-| GOV-VOC-005 | work status lifecycle |
 | E | Task breakdown |
 | F | Delegation strategy |
 | G | Dependencies and blockers |

@@ -75,7 +75,7 @@ No document is truncated or empty. Every file ends with a complete final section
 - [ ] OWASP API Security Top 10 edition (OUT-05)
 - [ ] CWE Top 25 year (OUT-06)
 - [ ] Status of OWASP Secure Coding Practices (OUT-09)
-- [ ] "Secure SDLC" reference framework, if any (OUT-10)
+- [x] "Secure SDLC" reference framework, if any (OUT-10): none adopted (D-44)
 - [ ] ZAP naming and ownership (OUT-11)
 - [ ] Free vs paid status of each tool in the tooling catalog (OUT-14, OUT-16)
 - [ ] OWASP guidance for LLM / agentic applications to adopt (OUT-17)
@@ -99,7 +99,7 @@ No document is truncated or empty. Every file ends with a complete final section
 | OUT-07 | CVSS | **v4.0** (Nov 2023). No newer version announced. | **CONFIRMED** | first.org/cvss |
 | OUT-08 | WCAG | **2.2** (5 Oct 2023; updated 12 Dec 2024). WCAG 3 is an early draft. | **CONFIRMED** | w3.org/WAI/standards-guidelines/wcag |
 | OUT-09 | OWASP Secure Coding Practices | **Archived.** Content migrated into the **OWASP Developer Guide**. | **OUTDATED**: cite the OWASP Developer Guide (plus ASVS) instead | owasp.org/www-project-secure-coding-practices-quick-reference-guide |
-| OUT-10 | "Secure SDLC" framework | Not web-validated. It is a choice of framework, not a version question. | **OPEN** (decision) | — |
+| OUT-10 | "Secure SDLC" framework | Not web-validated. It is a choice of framework, not a version question. | **DECIDED** (D-44): no external framework adopted; the KB lifecycle layer is the secure SDLC (K110) | — |
 
 ### 6.2 Tools
 

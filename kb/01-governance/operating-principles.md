@@ -69,7 +69,7 @@ Preserve existing functionality. This includes business rules, integrations, dat
 
 ### GOV-PRIN-004 · MUST
 
-Implement changes in small, independently verifiable batches. After each batch:
+Implement changes in small, independently verifiable batches. Before each batch, state what it will change and why. After each batch:
 
 - run the relevant tests;
 - run linting, type checks and builds where they exist;
@@ -86,6 +86,7 @@ Start the next batch only when the current one is verified or explicitly recorde
 - **Verification:** Task records show verification evidence per batch.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-DIFF-IN-SCOPE, CHK-TASK-COMPLETE
+- **Note:** Amended by Karina Vargas Rios on 2026-11-17 (D-44, playbook review follow-up B3): state each batch's change and reason first (D01 §6).
 
 ### GOV-PRIN-005 · MUST
 

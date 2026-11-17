@@ -89,6 +89,19 @@ Confirm query-performance findings with execution plans and real measurements wh
 - **Checks:** —
 - **Note:** D10 §6 "Use execution plans and real measurements when available"; D03 §5 "If measurements are unavailable, recommend how to obtain them".
 
+### DB-ENG-004 · SHOULD
+
+Add a migration only when a schema or data change requires one, using the project's existing migration tool and conventions.
+
+- **Concepts:** —
+- **Sources:** D01§6
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Each migration in a change is linked to the schema or data change that needs it and follows the project's migration conventions.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-44, playbook review follow-up B3). D01 §6: "Use migrations only when justified and follow existing conventions."
+
 ## Open gaps (GAP-DB)
 
 The sources give no positive database *design* rules: naming, keys, normalization guidance, constraint policy, index review policy, or a data-retention implementation. This standard does not invent them. A project records its own conventions in its owner artifact (K017), and technology profiles add stack-specific rules. Migration authoring is partly covered by REL-DEPLOY-005 (expand/contract, irreversible migrations).

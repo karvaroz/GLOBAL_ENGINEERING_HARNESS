@@ -63,6 +63,24 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | SEC-SECRETS-001 | no committed secrets |
 | SEC-SECRETS-003 | secrets manager |
 | SEC-BASE-011 | trust boundaries |
+| ARC-DES-004 | component attributes |
+| ARC-DES-005 | data flows |
+| ARC-DES-006 | existing vs proposed diagrams |
+| ARC-DES-007 | diagram formats |
+| ARC-DES-008 | optimization review |
+| ARC-DES-009 | recommendation record |
+| ARC-DES-010 | keep technologies without justification |
+| CICD-PIPE-007 | environment flow |
+| CICD-PIPE-008 | pipeline assessment |
+| REL-DEPLOY-003 | deployment assessment |
+| INF-ENV-001 | environment map |
+| INF-ENV-002 | verify integrations |
+| INF-ENV-003 | security architecture view |
+| INF-COST-001 | provider inventory |
+| INF-COST-002 | official pricing |
+| INF-COST-003 | cost scenarios |
+| INF-COST-004 | cost classes |
+| SEC-TM-001 | threat-model triggers |
 
 ## Allowed actions
 
@@ -84,11 +102,15 @@ This playbook applies the rules below. Their text lives only in the referenced s
 3. **Data flows** (ARC-DES-005). Use separate diagrams for complex processes.
 4. **SDLC and deployment.** Document the flow between environments (CICD-PIPE-007) and assess the pipeline (CICD-PIPE-008) and the deployment process (REL-DEPLOY-003).
 5. **Environments and secrets.** Map environments to resources and providers (INF-ENV-001), verifying integration capabilities rather than assuming them (INF-ENV-002). Describe the secrets-manager design (SEC-SECRETS-003). Which product to use is settled in a technology profile (GOV-PROF-004).
+
+   **INFO** (D11 §5, non-binding example, D-44): if the project uses Doppler, cover its project and environment structure; secret references and configuration; local developer access; CI/CD authentication; staging and production deployment integration; secret rotation; access control; auditability; and prevention of credential exposure.
 6. **Provider inventory** (INF-COST-001). Note overlaps and elimination candidates.
 7. **Pricing and cost scenarios**, from official sources only (INF-COST-002), with the scenarios in INF-COST-003 and the cost classes in INF-COST-004.
 8. **Security architecture** (INF-ENV-003). Mark trust boundaries, sensitive data flows and attack surfaces as input to the threat model (K039, SEC-TM-001).
 9. **Optimization review** (ARC-DES-008). Record each recommendation in the ARC-DES-009 format. Keep existing technologies unless ARC-DES-010's justification exists.
 10. **Roadmap.** Separate items that are already implemented, partially implemented, missing, recommended, and optional future work. Turn every actionable item into a K091 task, with expected benefit and cost implications in `priority_rationale`. Default priority order is by dependency (D-18).
+
+    **INFO** (D11 §12, example order, D-44; D-18 dependency ordering stays the rule): critical security issues; infrastructure reliability; environment isolation; CI/CD automation; testing and quality; monitoring and observability; cost optimization; scalability improvements.
 
 ## Outputs
 
@@ -108,24 +130,6 @@ Default locations apply only where the project has no owner artifact for that in
 | Roadmap tasks | K091 | `docs/engineering/implementation-plan.md` (single home, D-08); `docs/architecture/implementation-roadmap.md` is a link stub only |
 | Risks and recommendations | Register | `docs/registers/risks.md` (K017); `docs/architecture/risks-and-recommendations.md` is a link stub only |
 | Decisions | ADR (K023) | `docs/architecture/decisions/` |
-| ARC-DES-004 | component attributes |
-| ARC-DES-005 | data flows |
-| ARC-DES-006 | existing vs proposed diagrams |
-| ARC-DES-007 | diagram formats |
-| ARC-DES-008 | optimization review |
-| ARC-DES-009 | recommendation record |
-| ARC-DES-010 | keep technologies without justification |
-| CICD-PIPE-007 | environment flow |
-| CICD-PIPE-008 | pipeline assessment |
-| REL-DEPLOY-003 | deployment assessment |
-| INF-ENV-001 | environment map |
-| INF-ENV-002 | verify integrations |
-| INF-ENV-003 | security architecture view |
-| INF-COST-001 | provider inventory |
-| INF-COST-002 | official pricing |
-| INF-COST-003 | cost scenarios |
-| INF-COST-004 | cost classes |
-| SEC-TM-001 | threat-model triggers |
 
 ## Completion criteria
 

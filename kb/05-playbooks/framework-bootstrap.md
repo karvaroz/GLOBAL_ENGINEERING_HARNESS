@@ -98,7 +98,7 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | A2 | Assessment | Run the relevant assessments: K071 (engineering), K072/K073 (security), K079 (UX/UI and design system), K078 (existing architecture). The rules of K045 and the traceability model (K016) shape the testing baseline. |
 | B | Design | Map the KB to the project. For each standard (K030–K055), mark it MANDATORY, RECOMMENDED, OPTIONAL or NOT_APPLICABLE (K013 `applicability`). Select profiles (K062 if GitHub Actions; others as written). Select tools from K111 (the free default, D-15). Propose the output layout (D-08), respecting existing owners. |
 | C | Approval request | Present items **A–L** (below). Write K091 tasks for every stage D–H action, and request an approval scoped to those task IDs (K088). **This playbook ends here (D-20).** |
-| D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` from K010, K011 and K053, plus the `CLAUDE.md` adapter (D-06). Create the registers (K017). Record the standards-adoption decisions. |
+| D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` and the `CLAUDE.md` adapter (D-06) with `kb/tools/gen_adapters.py`, which takes its rules from K010, K011, K053 and K054. Create the registers (K017). Record the standards-adoption decisions. |
 | E | Automation *(implementation stage)* | Add local scripts and CI workflows that run the same checks (K048, K062), in **report-only** mode first. |
 | F | Verification *(implementation stage)* | Run the checks and report the actual results (K099 T3). |
 | G | Enforcement *(implementation stage)* | Switch checks to blocking one at a time, using the baseline-diff gate (CICD-GHA-008). Existing violations are baselined; any suppression must carry a waiver ID (GOV-EXC-002). |

@@ -122,9 +122,9 @@ Provide standard templates for issues, pull requests, architecture decisions, se
 |---|---|
 | Issue | Task schema (K091) |
 | Pull request | CQ-REVIEW-001 |
-| Architecture decision | K023, K098 (planned) |
+| Architecture decision | K023, K098 |
 | Security report | SEC-BASE-006; report templates K099 |
-| Performance report | K046 (planned) |
+| Performance report | K046 |
 | Code review | CQ-REVIEW-003, CQ-REVIEW-006 |
 | Test plan | K045; playbook K076 |
 | Release notes | REL-DEPLOY-002 |

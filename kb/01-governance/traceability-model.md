@@ -68,6 +68,13 @@ Values come from `vocabularies.json` → `trace_link_type`.
 
 Links are stored as records that follow `06-schemas/trace-link.schema.json` (K094).
 
+### Reading a finding's status and prerequisites
+
+A finding record (K090) has no status or prerequisites field of its own (D-44, follow-up B5). Read them from its links:
+
+- **Status:** the finding's disposition (GOV-TRC-002) if it has one; otherwise the `work_status` of the tasks that ADDRESS it. A finding is resolved when every such task is DONE.
+- **Prerequisites:** the `depends_on` of those tasks.
+
 ## Rules
 
 ### GOV-TRC-001 · MUST

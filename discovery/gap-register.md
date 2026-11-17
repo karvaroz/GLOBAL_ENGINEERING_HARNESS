@@ -53,3 +53,13 @@
 | GAP-CODE Coding conventions | Belongs in technology profiles (K061); only the GitHub Actions profile exists |
 
 GAP-CODE is open in the KB on purpose: coding conventions are stack-specific and belong in technology profiles (D-14, K061).
+
+## Profile backlog
+
+Source content that waits for a technology profile that is deferred or not yet scheduled (D-14, D-44 follow-up B8). It is not lost: it lives in the archived source and is listed here until a profile takes it.
+
+| Profile | Waiting content | Source |
+|---|---|---|
+| K060 Supabase (deferred) | Edge Function authentication; storage bucket policies; database grants | D06 §6 |
+
+RLS, policies and roles, and SECURITY DEFINER functions are already covered by SEC-AUTHZ-006; service-role keys by SEC-SECRETS-002. Doppler content was restored to K078 as an INFO example (D-44, B1), so no Doppler profile is waiting.

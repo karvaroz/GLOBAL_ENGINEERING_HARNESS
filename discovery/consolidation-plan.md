@@ -729,8 +729,8 @@ The 13 prompts are in `archive/sources/`, byte-identical to the originals. **W8 
 | 1 | Concept coverage | **Met** | 207 / 207: 198 mapped to rules, 9 dispositioned (1 deferred: C135 → K060). CHK-KB-CONCEPT-COVERAGE |
 | 2 | Heading coverage | **Met at section level** | §3 maps every one of the 13 sources by section; `source-map.yaml` holds all 260 headings. A heading-by-heading check is not automated. |
 | 3 | Unique-content checklists | **Met for the sample** | 58 / 58 sampled items present, now blocking (CHK-KB-RETENTION). A sample, not exhaustive proof. |
-| 4 | Conflict closure | **Met** | 19 / 19 conflicts decided; every rule approved (352 / 352) |
+| 4 | Conflict closure | **Met** | 19 / 19 conflicts decided; every rule approved (353 / 353 after D-44) |
 | 5 | Hash integrity | **Met** | 13 / 13 archived originals match (CHK-KB-ARCHIVE-HASHES) |
-| 6 | Human review of playbooks against their sources | **Not done** | Agent reviews (W1–W3 independent review, W6 pilot) do not replace it. This is the one open condition. |
+| 6 | Human review of playbooks against their sources | **Met** (D-43) | Reviewed and signed off by Karina Vargas Rios on 2026-11-17: 205 source sections, 186 Kept, 19 Changed, **0 Lost** (`playbook-review-pack.md`). Follow-ups approved and applied (D-44). |
 
-**Roadmap status:** W0–W8 executed. The consolidation is complete except §8 item 6, which needs a person to compare the 12 playbooks with their source prompts.
+**Roadmap status:** W0–W8 executed and all six §8 conditions met (item 6 by D-43). The consolidation is complete. The review follow-ups were approved and applied (D-44).

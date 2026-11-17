@@ -59,6 +59,20 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-PRIN-005 | justified dependencies |
 | GOV-PRIN-008 | reuse components |
 | GOV-VOC-002 | severity vs priority |
+| UX-UI-001 | judge effectiveness, not appearance |
+| UX-UI-002 | assessment areas |
+| UX-UI-003 | responsive design |
+| UX-UI-004 | loading, empty, error and success states |
+| UX-UI-005 | challenge the interaction model |
+| UX-UI-006 | targeted improvements |
+| UX-UI-007 | UX findings and priorities |
+| UX-UI-008 | specific recommendations |
+| UX-UI-009 | verifying UX changes |
+| UX-DS-001 | design-system contents |
+| UX-DS-002 | shared components |
+| UX-A11Y-001 | WCAG 2.2 AA assessment |
+| UX-A11Y-002 | accessibility check per UI change |
+| UX-A11Y-003 | name the success criterion |
 
 ## Allowed actions
 
@@ -109,20 +123,6 @@ Default locations apply only where the project has no owner artifact for that in
 | UX audit report | K099 T2 | `docs/reviews/ux-audit.md` |
 | UX findings | K090 `ux` extension | `docs/registers/findings` |
 | UX backlog | K091 | `docs/registers/tasks` |
-| UX-UI-001 | judge effectiveness, not appearance |
-| UX-UI-002 | assessment areas |
-| UX-UI-003 | responsive design |
-| UX-UI-004 | loading, empty, error and success states |
-| UX-UI-005 | challenge the interaction model |
-| UX-UI-006 | targeted improvements |
-| UX-UI-007 | UX findings and priorities |
-| UX-UI-008 | specific recommendations |
-| UX-UI-009 | verifying UX changes |
-| UX-DS-001 | design-system contents |
-| UX-DS-002 | shared components |
-| UX-A11Y-001 | WCAG 2.2 AA assessment |
-| UX-A11Y-002 | accessibility check per UI change |
-| UX-A11Y-003 | name the success criterion |
 
 ## Completion criteria
 

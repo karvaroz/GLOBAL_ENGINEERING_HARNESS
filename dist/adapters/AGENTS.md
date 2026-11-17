@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: c9a533287edcd31e -->
+<!-- fingerprint: 239b406be11b2a67 -->
 
 # Engineering rules for coding agents
 
@@ -49,7 +49,7 @@ Preserve existing functionality. This includes business rules, integrations, dat
 
 #### GOV-PRIN-004 · MUST
 
-Implement changes in small, independently verifiable batches. After each batch:
+Implement changes in small, independently verifiable batches. Before each batch, state what it will change and why. After each batch:
 
 - run the relevant tests;
 - run linting, type checks and builds where they exist;

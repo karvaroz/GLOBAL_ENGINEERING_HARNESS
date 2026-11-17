@@ -82,7 +82,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows.
-2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Record privacy and sensitive-data protection as a gap until K050 exists.
+2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Assess privacy and sensitive-data protection against K050.
 3. **Validation.** For each potential issue, record:
    - the affected file and exact location;
    - an explanation of the issue;
@@ -92,7 +92,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
    - any missing evidence.
 4. **Risk assessment.** Assign severity (K013), weighing exploitability, business impact, data sensitivity, exposure and affected users.
 5. **Remediation planning.** Write tasks (K091) covering priority, affected files, solution, dependencies, complexity, required tests and acceptance criteria.
-6. **Tooling recommendation** (D08 §8). Recommend an automated security pipeline for the actual stack from Semgrep, CodeQL (public repositories), Gitleaks, Trivy, Dependabot, ZAP, and npm audit, Composer Audit or equivalent. Follow K062 until K111 exists, and disclose costs (GOV-PRIN-021).
+6. **Tooling recommendation** (D08 §8). Recommend an automated security pipeline for the actual stack from Semgrep, CodeQL (public repositories), Gitleaks, Trivy, Dependabot, ZAP, and npm audit, Composer Audit or equivalent. Take candidates from the tooling catalog (K111) and the CI rules from K062, and disclose costs (GOV-PRIN-021).
 7. **Hand-off.** Request approval for the tasks (GOV-AUTH-004). Implementation and verification happen in separate stages (K025).
 
 Do not mark the application as OWASP compliant because tools report nothing (GOV-EVID-010).
