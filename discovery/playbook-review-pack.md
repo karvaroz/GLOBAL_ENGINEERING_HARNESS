@@ -1,6 +1,6 @@
 # Playbook Review Pack — consolidation-plan §8 item 6
 
-**Prepared:** 2026-11-17 · **Reviewer:** ______________________ · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
+**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (in progress: K080, K071 done 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
 
 Agents have already reviewed the playbooks (W1–W3 independent review) and the W6 pilot ran three of them. This review is different: **you** judge whether your prompts' intent survived, because you wrote them.
 
@@ -54,71 +54,71 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| §1 MISSION | K080, K017 (CF-09) | C021 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 NON-NEGOTIABLE PRINCIPLES 1–12 | K010, K011, K012 | C001, C009, C012, C016, C023, C025, C030 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 PHASE 1 — COMPLETE PROJECT DISCOVERY | K070 | C070, C072 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 PHASE 2 — DESIGN THE ENGINEERING FRAMEWORK (22 standards + schema) | K097, K080, K014 (gap) | C059, C063 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 PHASE 3 — TECHNOLOGY-SPECIFIC PROFILES | K061 | C089 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 PHASE 4 — CODE QUALITY AND AUTOMATION | K048, K111, K052 | C232, C017 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 PHASE 5 — SECURITY ENGINEERING | K032–K038 | C116–C126 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 PHASE 6 — DATABASE AND PERFORMANCE ENGINEERING | K041, K046, K030 | C081, C210, C211 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 PHASE 7 — TESTING AND QUALITY ASSURANCE | K045, K016 | C058, C191 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 PHASE 8 — AI AGENT INSTRUCTIONS AND SKILLS | K053, K096 (CF-06, CF-07) | C060, C260, C263 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 PHASE 9 — TRACKING AND GOVERNANCE | K051, K091, K099, K014 | C057, C290, C291 | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 PHASE 10 — REPOSITORY AND DOCUMENTATION STRUCTURE | K051, K017 (CF-08) | C021, C280 | ☐ Kept ☐ Changed ☐ Lost | |
-| §13 PHASE 11 — STRICT ENFORCEMENT | K013, K015, K048 | C061, C062, C233 | ☐ Kept ☐ Changed ☐ Lost | |
-| §14 PHASE 12 — IMPLEMENTATION ROADMAP | K013 (CF-01), K091, K080 | C049 | ☐ Kept ☐ Changed ☐ Lost | |
-| §15 EXECUTION RULES (Stages A–H) | K011, K080 | C025 | ☐ Kept ☐ Changed ☐ Lost | |
-| §16 FINAL DELIVERABLES; FINAL OBJECTIVE | K080, K099, K010 | — | ☐ Kept ☐ Changed ☐ Lost | |
+| §1 MISSION | K080, K017 (CF-09) | C021 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 NON-NEGOTIABLE PRINCIPLES 1–12 | K010, K011, K012 | C001, C009, C012, C016, C023, C025, C030 | ☐ Kept ☑ Changed ☐ Lost | From review: principle 7 "automation first" is no longer a principle (spread over CICD-PIPE-001/002/004); principle 9 "test before refactoring" binds only during bootstrap (K080 prohibition, D-18), not as a universal rule. |
+| §3 PHASE 1 — COMPLETE PROJECT DISCOVERY | K070 | C070, C072 | ☐ Kept ☑ Changed ☐ Lost | From review: separate project-inventory.md merged into the discovery report (D-08); "do not assume a dependency, feature, endpoint… is used just because it exists" is not stated in K070 (nearest: GOV-EVID-003, CQ-DEAD-001). |
+| §4 PHASE 2 — DESIGN THE ENGINEERING FRAMEWORK (22 standards + schema) | K097, K080, K014 (gap) | C059, C063 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 PHASE 3 — TECHNOLOGY-SPECIFIC PROFILES | K061 | C089 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §6 PHASE 4 — CODE QUALITY AND AUTOMATION | K048, K111, K052 | C232, C017 | ☐ Kept ☑ Changed ☐ Lost | From review: tooling catalog K111 has no candidates for 6 of the 14 tool categories (unit/integration/E2E test frameworks, performance testing, accessibility testing, code coverage, build validation); the rules still require evaluating them. |
+| §7 PHASE 5 — SECURITY ENGINEERING | K032–K038 | C116–C126 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 PHASE 6 — DATABASE AND PERFORMANCE ENGINEERING | K041, K046, K030 | C081, C210, C211 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 PHASE 7 — TESTING AND QUALITY ASSURANCE | K045, K016 | C058, C191 | ☐ Kept ☑ Changed ☐ Lost | From review: the five implementation states map to work_status (D-03b), but "partially implemented" has no status of its own (falls under IN_PROGRESS, or the PARTIAL verdict for controls). |
+| §10 PHASE 8 — AI AGENT INSTRUCTIONS AND SKILLS | K053, K096 (CF-06, CF-07) | C060, C260, C263 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §11 PHASE 9 — TRACKING AND GOVERNANCE | K051, K091, K099, K014 | C057, C290, C291 | ☑ Kept ☐ Changed ☐ Lost | Follow-up (KB staleness, not a loss): DOC-ENG-005 still says "K098 (planned)"; K098 was written in W7. |
+| §12 PHASE 10 — REPOSITORY AND DOCUMENTATION STRUCTURE | K051, K017 (CF-08) | C021, C280 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §13 PHASE 11 — STRICT ENFORCEMENT | K013, K015, K048 | C061, C062, C233 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §14 PHASE 12 — IMPLEMENTATION ROADMAP | K013 (CF-01), K091, K080 | C049 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §15 EXECUTION RULES (Stages A–H) | K011, K080 | C025 | ☑ Kept ☐ Changed ☐ Lost | Follow-up (KB staleness, not a loss): K080 stage D still says AGENTS.md is generated "from K010, K011 and K053"; since D-38 it is generated by gen_adapters.py and also includes K054 Part A. |
+| §16 FINAL DELIVERABLES; FINAL OBJECTIVE | K080, K099, K010 | — | ☑ Kept ☐ Changed ☐ Lost |  |
 
 ### Source D06 — [MASTER PROMPT — GLOBAL ENGINEERING FRAMEWORK](../archive/sources/%23%20MASTER%20PROMPT%20%E2%80%94%20GLOBAL%20ENGINEERIN.txt) (530 lines, 18 headings)
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| §1 ROLE AND OBJECTIVE (critical rule) | K080, K010, K011 (CF-12) | C009 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 NON-NEGOTIABLE ENGINEERING PRINCIPLES + external standards | K010, K110 | C028 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 PHASE 1 — PROJECT DISCOVERY (15-section report) | K070, K099 | C070, C075 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 PHASE 2 — ENGINEERING STANDARDS (9 files, agent files) | K051, K053, K017 | C021, C260 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 PHASE 3 — CODE QUALITY | K031, K111 (CF-15) | C091–C095 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 PHASE 4 — SECURITY ENGINEERING (incl. Supabase block) | K032–K038, K060, K090 | C120, C125, C131, C135, C136, C141 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 PHASE 5 — AUTOMATED TESTING | K045 | C192–C194 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 PHASE 6 — CI/CD AND AUTOMATION | K048, K026 | C230, C234 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 PHASE 7 — PERFORMANCE ENGINEERING | K046 | C210, C211 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 PHASE 8 — MONITORING AND OBSERVABILITY | K047, K111 | C220–C223 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 PHASE 9 — ENGINEERING TRACKING | K091, K013 (CF-03) | C050, C292 | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 PHASE 10 — AI ENGINEERING WORKFLOW | K053 | C261, C262 | ☐ Kept ☐ Changed ☐ Lost | |
-| §13 IMPLEMENTATION EXECUTION RULES (12-step loop) | K080, K011, K010 | C015 | ☐ Kept ☐ Changed ☐ Lost | |
-| §14 REQUIRED REPORTING FORMAT | K095, K099 (CF-04) | C040, C055, C056 | ☐ Kept ☐ Changed ☐ Lost | |
-| §15 FIRST ACTION — DISCOVERY ONLY | K011 (CF-10), K080 | C010 | ☐ Kept ☐ Changed ☐ Lost | |
-| FINAL OBJECTIVE | K080 | — | ☐ Kept ☐ Changed ☐ Lost | |
+| §1 ROLE AND OBJECTIVE (critical rule) | K080, K010, K011 (CF-12) | C009 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 NON-NEGOTIABLE ENGINEERING PRINCIPLES + external standards | K010, K110 | C028 | ☐ Kept ☑ Changed ☐ Lost | From review: "Secure SDLC" maps to nothing (OUT-10 framework choice never decided); OWASP Secure Coding Practices replaced by the OWASP Developer Guide (D-29); OWASP Top 10 / ASVS pinned to 2025 / 5.0.0 (D-17). |
+| §3 PHASE 1 — PROJECT DISCOVERY (15-section report) | K070, K099 | C070, C075 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §4 PHASE 2 — ENGINEERING STANDARDS (9 files, agent files) | K051, K053, K017 | C021, C260 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 PHASE 3 — CODE QUALITY | K031, K111 (CF-15) | C091–C095 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §6 PHASE 4 — SECURITY ENGINEERING (incl. Supabase block) | K032–K038, K060, K090 | C120, C125, C131, C135, C136, C141 | ☐ Kept ☑ Changed ☐ Lost | From review: Supabase block only partly kept (RLS, policies/roles, SECURITY DEFINER in SEC-AUTHZ-006; service-role keys in SEC-SECRETS-002); Edge Function auth, storage bucket policies and database grants have no home while K060 is deferred; D-14 says the content is "kept verbatim in the consolidation backlog" but no backlog file exists. |
+| §7 PHASE 5 — AUTOMATED TESTING | K045 | C192–C194 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 PHASE 6 — CI/CD AND AUTOMATION | K048, K026 | C230, C234 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 PHASE 7 — PERFORMANCE ENGINEERING | K046 | C210, C211 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 PHASE 8 — MONITORING AND OBSERVABILITY | K047, K111 | C220–C223 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §11 PHASE 9 — ENGINEERING TRACKING | K091, K013 (CF-03) | C050, C292 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §12 PHASE 10 — AI ENGINEERING WORKFLOW | K053 | C261, C262 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §13 IMPLEMENTATION EXECUTION RULES (12-step loop) | K080, K011, K010 | C015 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §14 REQUIRED REPORTING FORMAT | K095, K099 (CF-04) | C040, C055, C056 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §15 FIRST ACTION — DISCOVERY ONLY | K011 (CF-10), K080 | C010 | ☑ Kept ☐ Changed ☐ Lost |  |
+| FINAL OBJECTIVE | K080 | — | ☑ Kept ☐ Changed ☐ Lost |  |
 
 ### Source D10 — [UNIVERSAL ENGINEERING EXCELLENCE FRAMEWORK](../archive/sources/%23%20UNIVERSAL%20ENGINEERING%20EXCELLENCE.txt) (666 lines, 20 headings)
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| Preamble | K080 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §1 PROJECT DISCOVERY AND TECHNICAL ASSESSMENT | K070, K012 | C006, C072 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 SOFTWARE ARCHITECTURE AND SYSTEM DESIGN | K030, K023 | C080, C081, C023 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 CODE QUALITY AND ENGINEERING STANDARDS | K031, K048 | C090, C093 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 AUTOMATION AND CI/CD (A–D) | K048 | C231 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 SECURITY ENGINEERING — DEVSECOPS | K032–K038, K050 | C150 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 DATABASE ENGINEERING | K041 | C170, C171 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 PERFORMANCE ENGINEERING | K046 | C210, C212 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 FRONTEND, UX/UI AND DESIGN SYSTEM | K043, K042, K044 | C183, C187 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 TESTING AND QUALITY ASSURANCE | K045 (CF-16) | C195, C196, C205 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 AI ENGINEERING SKILLS AND DEVELOPMENT STANDARDS | K053, K096 (CF-07) | C263 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 PROJECT TRACKING AND TRACEABILITY | K016, K013 (CF-03), K051 | C058, C290 | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 DOCUMENTATION AND KNOWLEDGE MANAGEMENT | K051 (CF-08) | C280, C281 | ☐ Kept ☐ Changed ☐ Lost | |
-| §13 OBSERVABILITY AND OPERATIONS | K047, K027 | C222, C224 | ☐ Kept ☐ Changed ☐ Lost | |
-| §14 DEPLOYMENT AND RELEASE ENGINEERING | K026 | C240–C242 | ☐ Kept ☐ Changed ☐ Lost | |
-| §15 IMPLEMENTATION ROADMAP | K080 (CF-18) | C279 | ☐ Kept ☐ Changed ☐ Lost | |
-| §16 ENGINEERING RULES — NON-NEGOTIABLE (incl. greenfield) | K010, K011 (CF-12) | C001–C016 | ☐ Kept ☐ Changed ☐ Lost | |
-| §17 REQUIRED FINAL DELIVERABLES | K080, K099, K052 | C253 | ☐ Kept ☐ Changed ☐ Lost | |
-| §18 EXECUTION INSTRUCTIONS (A–J) | K011, K080 | C010 | ☐ Kept ☐ Changed ☐ Lost | |
+| Preamble | K080 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §1 PROJECT DISCOVERY AND TECHNICAL ASSESSMENT | K070, K012 | C006, C072 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 SOFTWARE ARCHITECTURE AND SYSTEM DESIGN | K030, K023 | C080, C081, C023 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 CODE QUALITY AND ENGINEERING STANDARDS | K031, K048 | C090, C093 | ☐ Kept ☑ Changed ☐ Lost | From review: licence auditing and duplication/complexity metrics have no candidate tool in K111 (rules SEC-SUPPLY-004 and CQ-QUAL-003 exist, tool list does not). |
+| §4 AUTOMATION AND CI/CD (A–D) | K048 | C231 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §5 SECURITY ENGINEERING — DEVSECOPS | K032–K038, K050 | C150 | ☐ Kept ☑ Changed ☐ Lost | From review: the finding schema has no "status" field; a finding’s status is only derivable from its linked task, disposition note or validation status (GOV-TRC-002). |
+| §6 DATABASE ENGINEERING | K041 | C170, C171 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 PERFORMANCE ENGINEERING | K046 | C210, C212 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 FRONTEND, UX/UI AND DESIGN SYSTEM | K043, K042, K044 | C183, C187 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 TESTING AND QUALITY ASSURANCE | K045 (CF-16) | C195, C196, C205 | ☐ Kept ☑ Changed ☐ Lost | From review: "define coverage expectations" is still undefined (left open by D-26; GAP-TEST partly open). Regression test per fix became MUST by D-16. |
+| §10 AI ENGINEERING SKILLS AND DEVELOPMENT STANDARDS | K053, K096 (CF-07) | C263 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §11 PROJECT TRACKING AND TRACEABILITY | K016, K013 (CF-03), K051 | C058, C290 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §12 DOCUMENTATION AND KNOWLEDGE MANAGEMENT | K051 (CF-08) | C280, C281 | ☐ Kept ☑ Changed ☐ Lost | From review: the 12-folder docs/ structure was replaced by the 6-folder D-08 layout; performance, database, deployment, operations, requirements and reports have no folders of their own. |
+| §13 OBSERVABILITY AND OPERATIONS | K047, K027 | C222, C224 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §14 DEPLOYMENT AND RELEASE ENGINEERING | K026 | C240–C242 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §15 IMPLEMENTATION ROADMAP | K080 (CF-18) | C279 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §16 ENGINEERING RULES — NON-NEGOTIABLE (incl. greenfield) | K010, K011 (CF-12) | C001–C016 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §17 REQUIRED FINAL DELIVERABLES | K080, K099, K052 | C253 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §18 EXECUTION INSTRUCTIONS (A–J) | K011, K080 | C010 | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): Stages A-H; applicability classes; exception expiry; tech profiles; no mocks; progress vs verification separate; 15-section discovery report; implementation report; AGENTS.md generation; Supabase block (K060 deferred); A-J presentation; 12 phases as INFO; greenfield rule; regression test per bug.
 
-**Overall for K080:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K080:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 51 sections, 41 Kept, 10 Changed, 0 Lost. Follow-ups: the 10 Changed rows above, plus two staleness fixes (DOC-ENG-005 "K098 (planned)"; K080 stage D AGENTS.md sources).
 
 ---
 
@@ -134,48 +134,48 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| Role | K071 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §1 Critical Rules 1–12 | K010, K011, K052 | C001–C017 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 Phase 1 — Project Discovery | K070 | C070 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 Phase 2 — Security Audit (application) | K033, K034, K035, K032 | C116–C124 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 … API security | K040, K038 | C130, C161 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 … Database security | K034, K041 | C134 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 … Secrets and configuration | K036 | C125 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 … Infrastructure and deployment | K049, K032 | C124, C145 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 closing paragraph (Top 10 / API / ASVS; N/A rule) | K110, K012 | C019, C110–C112 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 Phase 3 — Code Quality and Architecture | K031, K030 | C090, C082 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 Phase 4 — Performance and Reliability | K046, K055 | C212, C213 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 Phase 5 — Testing and QA | K045 | C190, C191 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 Phase 6 — Developer Experience and Automation | K048, K111 | C142, C236 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 Phase 7 — Evidence and Findings | K012, K013, K090 | C043, C053 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 Phase 8 — Prioritized Remediation Plan | K091, K071 (CF-18) | C054 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 Required Deliverables A–H | K071, K099 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 Final Audit Summary | K099 | C139 | ☐ Kept ☐ Changed ☐ Lost | |
-| Execution Instructions | K011, K071 | C010, C026 | ☐ Kept ☐ Changed ☐ Lost | |
+| Role | K071 | — | ☑ Kept ☐ Changed ☐ Lost | The "not a code generator" wording is not kept as such; its meaning is (K071 purpose: independent, read-only; GOV-AUTH-001). |
+| §1 Critical Rules 1–12 | K010, K011, K052 | C001–C017 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 Phase 1 — Project Discovery | K070 | C070 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 Phase 2 — Security Audit (application) | K033, K034, K035, K032 | C116–C124 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 … API security | K040, K038 | C130, C161 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 … Database security | K034, K041 | C134 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 … Secrets and configuration | K036 | C125 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 … Infrastructure and deployment | K049, K032 | C124, C145 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 closing paragraph (Top 10 / API / ASVS; N/A rule) | K110, K012 | C019, C110–C112 | ☑ Kept ☐ Changed ☐ Lost | Standard versions now pinned (K110, D-17). |
+| §4 Phase 3 — Code Quality and Architecture | K031, K030 | C090, C082 | ☑ Kept ☐ Changed ☐ Lost | "Consistent validation and error handling" is no longer a separate principle; area A keeps "missing error handling". |
+| §5 Phase 4 — Performance and Reliability | K046, K055 | C212, C213 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §6 Phase 5 — Testing and QA | K045 | C190, C191 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 Phase 6 — Developer Experience and Automation | K048, K111 | C142, C236 | ☑ Kept ☐ Changed ☐ Lost | Tools moved to the K111 catalog with licence and cost status. |
+| §8 Phase 7 — Evidence and Findings | K012, K013, K090 | C043, C053 | ☑ Kept ☐ Changed ☐ Lost | Finding schema: "Category" became domain; confidence adds INCONCLUSIVE. |
+| §9 Phase 8 — Prioritized Remediation Plan | K091, K071 (CF-18) | C054 | ☑ Kept ☐ Changed ☐ Lost | Size Small/Medium/Large became complexity LOW/MEDIUM/HIGH. |
+| §10 Required Deliverables A–H | K071, K099 | — | ☐ Kept ☑ Changed ☐ Lost | The 8 separate documents (A–H) became one T2 audit report (12 sections covering A–H) plus findings and tasks registers; content kept, format changed. Path conventions via GOV-SSOT-002, DOC-ENG-001. |
+| §11 Final Audit Summary | K099 | C139 | ☑ Kept ☐ Changed ☐ Lost | Confidence split is now Confirmed/Likely/Unverified. |
+| Execution Instructions | K011, K071 | C010, C026 | ☑ Kept ☐ Changed ☐ Lost | Closing line "not a generic checklist" not kept as text; meaning carried by the evidence rules. Defect found during review: the D-39 SEC-BASE-006 governing-rule row sits inside K071 Outputs table (engineering-audit.md:122) and breaks it. |
 
 ### Source D12 — [UNIVERSAL PROJECT AUDIT & ENGINEERING IMPROVEMENT PROMPT](../archive/sources/%23%20UNIVERSAL%20PROJECT%20AUDIT%20%26%20ENGINEE.txt) (265 lines, 19 headings)
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| ROLE; §1 PRIMARY OBJECTIVE | K071 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 DISCOVERY FIRST | K070, K010 | C001, C002 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 A Architecture and Code Quality | K030, K031 | C090 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 B Security | K032–K038 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 C Database and Data Integrity | K041 | C172 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 D Functionality and Business Logic | K071, K038, K045 | C129 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 E Performance and Reliability | K046, K055 | C212 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 F Testing and QA | K045 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 G Infrastructure and DevOps | K049, K048 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 EVIDENCE AND VERIFICATION RULES | K012, K013 (CF-02) | C041, C042 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 FINDINGS AND PRIORITIZATION | K090 | C020, C053 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 REPORT FORMAT | K095, K099, K051 (CF-04) | C055, C282 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 IMPLEMENTATION RULES | K011, K010 | C031 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 FINAL DELIVERABLES | K071, K051 | C283 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 FINAL QUALITY CHECK; FINAL PRINCIPLE | K071, K010 | — | ☐ Kept ☐ Changed ☐ Lost | |
+| ROLE; §1 PRIMARY OBJECTIVE | K071 | — | ☑ Kept ☐ Changed ☐ Lost | The five role titles are not kept as a list; all 12 review areas map into areas A–G. |
+| §2 DISCOVERY FIRST | K070, K010 | C001, C002 | ☑ Kept ☐ Changed ☐ Lost | "Partially implemented" has no work status (same follow-up as K080 D05 §9). |
+| §3 A Architecture and Code Quality | K030, K031 | C090 | ☑ Kept ☐ Changed ☐ Lost | Logging sits in K038, input validation in area B. |
+| §3 B Security | K032–K038 | — | ☑ Kept ☐ Changed ☐ Lost | Area B points to K032–K038 instead of listing the 13 items (CHK-KB-NO-RESTATE). |
+| §3 C Database and Data Integrity | K041 | C172 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 D Functionality and Business Logic | K071, K038, K045 | C129 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 E Performance and Reliability | K046, K055 | C212 | ☑ Kept ☐ Changed ☐ Lost | Monitoring and error reporting moved to area G. |
+| §3 F Testing and QA | K045 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 G Infrastructure and DevOps | K049, K048 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §4 EVIDENCE AND VERIFICATION RULES | K012, K013 (CF-02) | C041, C042 | ☐ Kept ☑ Changed ☐ Lost | The 8 classifications became two fields: verdict (PASS/FAIL/PARTIAL/NOT_VERIFIED/UNVERIFIABLE/NOT_APPLICABLE) and evidence_level (DOCUMENTED/CONFIGURED/IMPLEMENTED_IN_CODE/VERIFIED_*); CONFIRMED = PASS + environment (CF-02, D-23). Synonym table maps old terms. 6 environments kept. |
+| §5 FINDINGS AND PRIORITIZATION | K090 | C020, C053 | ☐ Kept ☑ Changed ☐ Lost | Finding schema has no dependencies/prerequisites or implementation-status field; both reach the finding only via linked tasks (task_ids → depends_on, work_status) or disposition_note. Same gap as K080 D10 §5. |
+| §6 REPORT FORMAT | K095, K099, K051 (CF-04) | C055, C282 | ☑ Kept ☐ Changed ☐ Lost | Example 4-column table replaced by K095 control-assessment rows (T2 §4). |
+| §7 IMPLEMENTATION RULES | K011, K010 | C031 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 FINAL DELIVERABLES | K071, K051 | C283 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 FINAL QUALITY CHECK; FINAL PRINCIPLE | K071, K010 | — | ☑ Kept ☐ Changed ☐ Lost | K071 completion criteria omit "existing functionality has not been changed"; enforced by read-only GOV-AUTH-001. |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): vibe-coded scope; exact command when check impossible; 7 remediation groups; business logic area D; files reviewed; closing principle; evidence ladder; do not overwrite user changes.
 
-**Overall for K071:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K071:** ☑ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 33 sections, 30 Kept, 3 Changed, 0 Lost. Changed rows (D03 §10, D12 §4, D12 §5) accepted as they are. Defect logged separately: misplaced SEC-BASE-006 row in the K071 Outputs table (engineering-audit.md:122). 
 
 ---
 
