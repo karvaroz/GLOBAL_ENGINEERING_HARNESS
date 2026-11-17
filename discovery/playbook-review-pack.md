@@ -1,6 +1,6 @@
 # Playbook Review Pack — consolidation-plan §8 item 6
 
-**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (in progress: K080, K071 done 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
+**Prepared:** 2026-11-17 · **Reviewer:** Karina Vargas Rios (in progress: K080, K071, K077, K078, K079 done 2026-11-17) · **Purpose:** the one open "nothing was lost" condition. A person compares each playbook with the source prompts it came from.
 
 Agents have already reviewed the playbooks (W1–W3 independent review) and the W6 pilot ran three of them. This review is different: **you** judge whether your prompts' intent survived, because you wrote them.
 
@@ -191,23 +191,23 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| ROLE; §1 UNDERSTAND THE PROJECT | K077, K010 | C270, C004 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 ANALYZE REQUIREMENTS | K020, K093 | C271, C272, C005 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 IDENTIFY PROJECT WORKSTREAMS | K022 (examples INFO) | C273 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 DEFINE PRIORITIES | K013 (CF-01), K022 | C049, C274 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 BREAK DOWN WORK INTO ACTIONABLE TASKS | K091, K022 | C054, C265 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 PLAN DELEGATION AND PARALLEL EXECUTION | K053, K022 | C264 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 IDENTIFY EVERYTHING NEEDED | K022, K010 | C275, C027 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 IDENTIFY RISKS | K022 | C276 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 DEFINE MILESTONES | K022 | C277 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 DEFINE PROJECT TRACKING | K013 (CF-03), K016 | C050 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 REQUIRED PLANNING DELIVERABLES | K077, K051 (CF-08) | C278 | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 FINAL REPORT A–K | K099, K077 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| OPERATING PRINCIPLES 1–13 | K010, K020 | C001, C002, C009, C016 | ☐ Kept ☐ Changed ☐ Lost | |
+| ROLE; §1 UNDERSTAND THE PROJECT | K077, K010 | C270, C004 | ☑ Kept ☐ Changed ☐ Lost | The 5 role titles are not kept as a list. |
+| §2 ANALYZE REQUIREMENTS | K020, K093 | C271, C272, C005 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 IDENTIFY PROJECT WORKSTREAMS | K022 (examples INFO) | C273 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §4 DEFINE PRIORITIES | K013 (CF-01), K022 | C049, C274 | ☑ Kept ☐ Changed ☐ Lost | P0–P3 definitions merged with D04/D09/D01 (CF-01); P0 adds data loss and exposed secrets. |
+| §5 BREAK DOWN WORK INTO ACTIONABLE TASKS | K091, K022 | C054, C265 | ☑ Kept ☐ Changed ☐ Lost | "Estimated effort: complexity and time" became complexity + effort, never in time units (GOV-VOC-004). |
+| §6 PLAN DELEGATION AND PARALLEL EXECUTION | K053, K022 | C264 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 IDENTIFY EVERYTHING NEEDED | K022, K010 | C275, C027 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 IDENTIFY RISKS | K022 | C276 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 DEFINE MILESTONES | K022 | C277 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 DEFINE PROJECT TRACKING | K013 (CF-03), K016 | C050 | ☑ Kept ☐ Changed ☐ Lost | DONE also requires accepted_by (GOV-VOC-005). |
+| §11 REQUIRED PLANNING DELIVERABLES | K077, K051 (CF-08) | C278 | ☑ Kept ☐ Changed ☐ Lost | Default paths follow D-08 (registers under docs/registers/). |
+| §12 FINAL REPORT A–K | K099, K077 | — | ☑ Kept ☐ Changed ☐ Lost | Defect: D-37 inserted 18 governing-rule rows between sections D and E of the A–K table (project-planning.md:134); same bug in K071, K078, K079. |
+| OPERATING PRINCIPLES 1–13 | K010, K020 | C001, C002, C009, C016 | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): 8 understanding questions; delegation categories; readiness register; no invented dates; report A-K + first 5-10 tasks.
 
-**Overall for K077:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K077:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 13 sections, 13 Kept, 0 Changed, 0 Lost. Follow-up: fix the governing-rule rows that D-37 inserted into the A–K final-report table (project-planning.md:134), together with the same defect in K071, K078 and K079, and add a check that catches rule rows outside the Governing rules table. 
 
 ---
 
@@ -223,25 +223,25 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| ROLE | K078 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §1 DISCOVER THE EXISTING PROJECT (provenance classes) | K070, K013 | C046 | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 COMPLETE SYSTEM ARCHITECTURE DIAGRAM | K030, K078 | C084 | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 DATA FLOW AND INTEGRATION DIAGRAMS | K030 | C085 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 DEVELOPMENT, CI/CD AND DEPLOYMENT ARCHITECTURE | K048, K026 | C235, C237 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 ENVIRONMENT AND SECRETS MANAGEMENT | K036, K049, profile (CF-14) | C146, C147 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 PROVIDER AND TECHNOLOGY INVENTORY | K052 | C250 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 PROVIDER PRICING AND COST ANALYSIS | K052 | C251–C253 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 SECURITY AND INFRASTRUCTURE ARCHITECTURE | K039, K032, K049 | C144 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 ARCHITECTURE EVALUATION AND OPTIMIZATION | K030 | C086, C087 | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 REQUIRED VISUAL DELIVERABLES | K078, K030 | C083, C088 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 REQUIRED DOCUMENTATION | K078, K051 (CF-08) | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 IMPLEMENTATION ROADMAP | K091, K078 (CF-03) | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §13 EXECUTION RULES | K010, K011, K052 | C008, C251 | ☐ Kept ☐ Changed ☐ Lost | |
-| §14 FINAL EXPECTATION (SSOT) | K017 (CF-09), K078 | C021 | ☐ Kept ☐ Changed ☐ Lost | |
+| ROLE | K078 | — | ☑ Kept ☐ Changed ☐ Lost | The six role titles are not kept as a list. |
+| §1 DISCOVER THE EXISTING PROJECT (provenance classes) | K070, K013 | C046 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §2 COMPLETE SYSTEM ARCHITECTURE DIAGRAM | K030, K078 | C084 | ☑ Kept ☐ Changed ☐ Lost | The 13 component types are no longer listed; ARC-DES-004 keeps the 9 attributes. |
+| §3 DATA FLOW AND INTEGRATION DIAGRAMS | K030 | C085 | ☑ Kept ☐ Changed ☐ Lost | The 13 flow types are no longer listed; ARC-DES-005 keeps the rest. |
+| §4 DEVELOPMENT, CI/CD AND DEPLOYMENT ARCHITECTURE | K048, K026 | C235, C237 | ☑ Kept ☐ Changed ☐ Lost | The 14 stages are grouped into 6 phases in the same order (CICD-PIPE-007). |
+| §5 ENVIRONMENT AND SECRETS MANAGEMENT | K036, K049, profile (CF-14) | C146, C147 | ☐ Kept ☑ Changed ☐ Lost | The 10 Doppler-specific points (project/environment structure, secret references, local developer access, CI auth, staging and production integration, rotation, access control, auditability, leak prevention) were removed from K078 in D-37; SEC-SECRETS-003 keeps 5 generic capabilities, and the Doppler profile (CF-14, C147) is not scheduled. |
+| §6 PROVIDER AND TECHNOLOGY INVENTORY | K052 | C250 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 PROVIDER PRICING AND COST ANALYSIS | K052 | C251–C253 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §8 SECURITY AND INFRASTRUCTURE ARCHITECTURE | K039, K032, K049 | C144 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 ARCHITECTURE EVALUATION AND OPTIMIZATION | K030 | C086, C087 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 REQUIRED VISUAL DELIVERABLES | K078, K030 | C083, C088 | ☑ Kept ☐ Changed ☐ Lost | SVG/PNG are exports of the editable source only (ARC-DES-007). |
+| §11 REQUIRED DOCUMENTATION | K078, K051 (CF-08) | — | ☐ Kept ☑ Changed ☐ Lost | Per D-08: architecture-decisions.md became the ADR folder; implementation-roadmap.md and risks-and-recommendations.md are link stubs to the registers. |
+| §12 IMPLEMENTATION ROADMAP | K091, K078 (CF-03) | — | ☐ Kept ☑ Changed ☐ Lost | The 8-step priority order (security, reliability, environment isolation, CI/CD, testing, monitoring, cost, scale) was replaced by D-18 dependency order (ties: security P0, test baseline, CI gates); not kept even as an INFO example. |
+| §13 EXECUTION RULES | K010, K011, K052 | C008, C251 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §14 FINAL EXPECTATION (SSOT) | K017 (CF-09), K078 | C021 | ☑ Kept ☐ Changed ☐ Lost |  |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): 8 diagrams; cost scenarios A-E; provenance classes; SDLC flow; env isolation.
 
-**Overall for K078:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K078:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 15 sections, 12 Kept, 3 Changed, 0 Lost. Follow-ups: the 3 Changed rows above (§5 Doppler checklist, §11 docs layout, §12 priority order), and the 18 governing-rule rows misplaced in the Outputs table (same defect as K071, K077, K079). 
 
 ---
 
@@ -257,22 +257,22 @@ Rows marked "Lost" or "Changed" go into a follow-up pack like the earlier waves.
 
 | Source section | Now lives in | Concepts | Verdict | Notes |
 |---|---|---|---|---|
-| §1 ROLE (core principle) | K079, K043 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §2 OBJECTIVE | K043 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §3 DISCOVERY FIRST | K070 (UX ext.), K079 | C187 | ☐ Kept ☐ Changed ☐ Lost | |
-| §4 REVIEW EVERY INTERFACE (Usability … Workflow Efficiency) | K043, K044 | C180, C181, C182 | ☐ Kept ☐ Changed ☐ Lost | |
-| §5 THINK BEYOND THE EXISTING IMPLEMENTATION | K079 (INFO examples), K043 | C184 | ☐ Kept ☐ Changed ☐ Lost | |
-| §6 COMPONENT AND DESIGN SYSTEM REVIEW | K043 | C183 | ☐ Kept ☐ Changed ☐ Lost | |
-| §7 REQUIRED FINDINGS FORMAT | K090 (UX ext.) | C185 | ☐ Kept ☐ Changed ☐ Lost | |
-| §8 PRIORITIZATION | K013 (CF-01) | C049 | ☐ Kept ☐ Changed ☐ Lost | |
-| §9 IMPROVEMENT PROPOSALS | K079 | — | ☐ Kept ☐ Changed ☐ Lost | |
-| §10 IMPLEMENTATION RULES | K011, K043, K053 | C188 | ☐ Kept ☐ Changed ☐ Lost | |
-| §11 EXECUTION PHASES | K079, K011 | C025 | ☐ Kept ☐ Changed ☐ Lost | |
-| §12 FINAL EXPECTATIONS | K043, K079 | C186 | ☐ Kept ☐ Changed ☐ Lost | |
+| §1 ROLE (core principle) | K079, K043 | — | ☑ Kept ☐ Changed ☐ Lost | The seven role titles are not kept as a list. |
+| §2 OBJECTIVE | K043 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §3 DISCOVERY FIRST | K070 (UX ext.), K079 | C187 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §4 REVIEW EVERY INTERFACE (Usability … Workflow Efficiency) | K043, K044 | C180, C181, C182 | ☑ Kept ☐ Changed ☐ Lost | Accessibility and responsive cite UX-A11Y-001 and UX-UI-003 instead of repeating them. |
+| §5 THINK BEYOND THE EXISTING IMPLEMENTATION | K079 (INFO examples), K043 | C184 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §6 COMPONENT AND DESIGN SYSTEM REVIEW | K043 | C183 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §7 REQUIRED FINDINGS FORMAT | K090 (UX ext.) | C185 | ☑ Kept ☐ Changed ☐ Lost | Priority and complexity sit on the K091 task; the finding carries severity (UX-UI-007, GOV-VOC-002). |
+| §8 PRIORITIZATION | K013 (CF-01) | C049 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §9 IMPROVEMENT PROPOSALS | K079 | — | ☑ Kept ☐ Changed ☐ Lost |  |
+| §10 IMPLEMENTATION RULES | K011, K043, K053 | C188 | ☑ Kept ☐ Changed ☐ Lost |  |
+| §11 EXECUTION PHASES | K079, K011 | C025 | ☑ Kept ☐ Changed ☐ Lost | Phases 7–8 are later gated stages (GOV-AUTH-004, UX-UI-009). |
+| §12 FINAL EXPECTATIONS | K043, K079 | C186 | ☑ Kept ☐ Changed ☐ Lost | Defect (not a source loss): 11 UX rule rows sit in the Outputs table instead of Governing rules (logged under K077). |
 
 **Sampled unique content the retention check tracks for these sources** (all present today; confirm they still mean what you meant): core principle; think-beyond (INFO); proposal format; component review list; WCAG 2.2 AA.
 
-**Overall for K079:** ☐ Accept ☐ Accept with follow-ups ☐ Needs rework — *Notes:* 
+**Overall for K079:** ☐ Accept ☑ Accept with follow-ups ☐ Needs rework — *Notes:* Reviewed with Karina Vargas Rios on 2026-11-17: 12 sections, 12 Kept, 0 Changed, 0 Lost. Follow-up: move the 11 UX rule rows from the Outputs table to Governing rules (same defect as K071, K077, K078). 
 
 ---
 
