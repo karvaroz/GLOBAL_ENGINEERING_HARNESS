@@ -29,7 +29,7 @@ This is the entry point for all security standards. It holds the cross-cutting s
 | K036 | Secrets, cryptography and environments |
 | K037 | Supply chain |
 | K038 | Logging, errors and abuse resistance |
-| K039 | Threat modeling (gap; not yet written) |
+| K039 | Threat modeling (written 2026-11-17, draft) |
 | K050 | Privacy and data protection (planned). Until it exists, privacy and sensitive-data protection (D08 §4, D10 §5, D12 §3C) are open gaps (GAP-PRIV). |
 
 The governance rules apply throughout: GOV-PRIN-011 (secure by design, fail securely), GOV-PRIN-012 (never weaken security controls), GOV-EVID-009 (no findings from tool output alone) and GOV-EVID-010 (no "secure" claim based only on an absence of findings).

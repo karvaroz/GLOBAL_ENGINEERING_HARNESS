@@ -67,7 +67,7 @@
       "layer_order": 1,
       "path": "01-governance/definition-of-done.md",
       "title": "Definition of Done",
-      "status": "planned-gap"
+      "status": "written"
     },
     {
       "id": "K015",
@@ -131,7 +131,7 @@
       "layer_order": 2,
       "path": "02-lifecycle/code-review.md",
       "title": "Code review",
-      "status": "planned-gap"
+      "status": "written"
     },
     {
       "id": "K025",
@@ -235,7 +235,7 @@
       "layer_order": 3,
       "path": "03-standards/security/threat-modeling.md",
       "title": "Threat modeling",
-      "status": "planned-gap"
+      "status": "written"
     },
     {
       "id": "K040",
@@ -355,7 +355,7 @@
       "layer_order": 3,
       "path": "03-standards/ai-llm-and-agent-security.md",
       "title": "AI/LLM and agent security",
-      "status": "planned-gap"
+      "status": "written"
     },
     {
       "id": "K055",

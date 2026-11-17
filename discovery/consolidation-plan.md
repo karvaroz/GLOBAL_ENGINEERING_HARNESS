@@ -586,3 +586,25 @@ The independent review found 92 findings (`w1-w3-independent-review.md`). All ar
 - **Method:** the generators were patched and `kb/` was regenerated, so the earlier hand edits and the new fixes stay consistent.
 - **Result:** 154 rules; 74 catalogued artifacts (new K088 approval schema and K089 waiver schema); `kb_check.py` 13 pass / 0 fail; 53 fixtures (18 valid, 35 invalid) behave as intended; retention 58 / 58.
 - **Pending your approval (origin new):** ~~GOV-EXC-002, GOV-EXC-005, GOV-EXC-006; the `task_type` values; the severity and priority definition wording~~ (approved 2026-11-17, D-32); ~~CICD-GHA-004; the K110 mapping~~ (approved 2026-11-17, D-33).
+
+### W2b — Highest-impact gap authoring (executed 2026-11-17, status: **written, approved 2026-11-17 (D-34)**)
+
+| Artifact | Path | Rules |
+|---|---|---|
+| K014 | `kb/01-governance/definition-of-done.md` | 6 (GOV-DOD): universal checklist + extra items per `task_type` |
+| K024 | `kb/02-lifecycle/code-review.md` | 8 (CQ-REVIEW): PR contents, automation vs judgement, checklist, security pass, size, outcomes, agent-reviewer separation, stale approvals |
+| K039 | `kb/03-standards/security/threat-modeling.md` | 8 (SEC-TM): triggers, artifact, STRIDE per element, dispositions, threat → requirement → test |
+| K054 | `kb/03-standards/ai-llm-and-agent-security.md` | 13 (AI-LLMSEC): 10 for the harness itself, 3 for LLM features in target apps |
+
+**Results:**
+- **35 new rules**, all `origin: new`, `status: draft`; 189 rules in total. Concepts mapped: 136 / 207.
+- Checklist items in K014 point to the rules that already require them instead of restating them (GOV-SSOT-001).
+- K110 updated: OWASP Top 10 for LLM Applications pinned to **2026** (published 4 Aug 2026, verified in the project repository), resolving OUT-17a; Agentic Applications 2026 entries listed. The agentic entry titles come from a secondary source and are flagged for re-check.
+- K032's index row for K039 updated. Catalog: K014, K024, K039, K054 → `written` (also in `gen_w1_data.py`, so a rebuild keeps them).
+- `kb_check.py`: 12 pass, 0 fail. A full rebuild from the generators leaves `kb/` unchanged.
+
+**Open items:**
+- `task.schema.json` has no `dod` field yet (GOV-DOD-002 notes it as planned).
+- K017 has no registry entry for the threat model artifact yet; K039 uses the D-08 default `docs/security/threat-model.md`.
+- The handoff schema that AI-LLMSEC-007 relies on belongs to K053 (W4).
+- Approval: all 35 rules, X1 and X2 approved 2026-11-17 (D-34); see `w2b-approval-pack.md`. **W2b exit criterion met.**

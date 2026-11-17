@@ -593,3 +593,22 @@ Source: `discovery/w1-w3-independent-review.md` §2. The user accepted all recom
 **Not covered:** document front-matter status (stays `draft`); OUT-10; W3 playbooks.
 
 **Consequence:** every file `gen_w2_docs.py` writes is now frozen (`FROZEN_ALL`, see `kb/tools/build/README.md`).
+
+---
+
+## D-34 — W2b gap documents approval (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w2b-approval-pack.md` · **Decision:** approve everything in the pack, with no changes and no exceptions.
+
+| Item | Result |
+|---|---|
+| K014 Definition of Done: GOV-DOD-001 … 006 | Approved |
+| K024 Code review: CQ-REVIEW-001 … 008 | Approved, including the 400-line default (CQ-REVIEW-005) and separate-session agent reviewers (CQ-REVIEW-007) |
+| K039 Threat modeling: SEC-TM-001 … 008 | Approved, including "mitigated only after a passing test" (SEC-TM-005) and the default path `docs/security/threat-model.md` |
+| K054 AI/LLM and agent security: AI-LLMSEC-001 … 013 | Approved, including default denial of secret files (AI-LLMSEC-003) and mandatory run limits (AI-LLMSEC-009) |
+| X1: K110 pins OWASP Top 10 for LLM Applications **2026** and lists Agentic Applications 2026 | Approved. Resolves OUT-17a. The agentic entry titles stay flagged for re-check against the official PDF. |
+| X2: K032 index row for K039 | Approved |
+
+All 35 rules are `origin: new`; each names the approver in its Note.
+
+**Not covered:** document front-matter status (stays `draft`); the open items in the W2b execution log (task.schema `dod` field, K017 entry for the threat model, K053 handoff schema).

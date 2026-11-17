@@ -33,8 +33,8 @@ This is the single place where external standards are pinned and mapped (D-17). 
 | CVSS | **4.0** | first.org/cvss | — |
 | WCAG | **2.2**, level AA | w3.org/WAI/standards-guidelines/wcag | WCAG 3 is a draft and is not used |
 | OWASP Developer Guide | **accessed 2026-11-12** | owasp.org | Has no version numbers. Pinned by access date (D-29), an explicit exception to D-17. Replaces the archived Secure Coding Practices (OUT-09). |
-| OWASP Top 10 for Agentic Applications | **2026** (Dec 2025) | genai.owasp.org | Input for K054 (gap) |
-| OWASP Top 10 for LLM Applications | 2025 page / 2026 announced | genai.owasp.org | **Conflicting official pages. Re-check before pinning** (OUT-17a). |
+| OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles from a secondary source, 2026-11-17 | Used by K054. Entries below. Re-check titles against the official PDF before compliance use. |
+| OWASP Top 10 for LLM Applications | **2026** (published 4 Aug 2026) | github.com/GenAI-Security-Project/GenAI-LLM-Top10, verified 2026-11-17 | Used by K054. Entries below. Resolves OUT-17a: the genai.owasp.org list page still showed 2025 entries; the project repository is authoritative. Do not mix 2025 and 2026 IDs. |
 
 ## OWASP Top 10:2025
 
@@ -110,6 +110,36 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 | WSTG-BUSL | Business Logic Testing | WSTG-BUSL-01 Test Business Logic Data Validation; WSTG-BUSL-02 Test Ability to Forge Requests; WSTG-BUSL-03 Test Integrity Checks; WSTG-BUSL-04 Test for Process Timing; WSTG-BUSL-05 Test Number of Times a Function Can Be Used Limits; WSTG-BUSL-06 Testing for the Circumvention of Work Flows; WSTG-BUSL-07 Test Defenses Against Application Misuse; WSTG-BUSL-08 Test Upload of Unexpected File Types; WSTG-BUSL-09 Test Upload of Malicious Files |
 | WSTG-CLNT | Client-side Testing | WSTG-CLNT-01 Testing for DOM-Based Cross Site Scripting; WSTG-CLNT-02 Testing for JavaScript Execution; WSTG-CLNT-03 Testing for HTML Injection; WSTG-CLNT-04 Testing for Client-side URL Redirect; WSTG-CLNT-05 Testing for CSS Injection; WSTG-CLNT-06 Testing for Client-side Resource Manipulation; WSTG-CLNT-07 Testing Cross Origin Resource Sharing; WSTG-CLNT-08 Testing for Cross Site Flashing; WSTG-CLNT-09 Testing for Clickjacking; WSTG-CLNT-10 Testing WebSockets; WSTG-CLNT-11 Testing Web Messaging; WSTG-CLNT-12 Testing Browser Storage; WSTG-CLNT-13 Testing for Cross Site Script Inclusion |
 | WSTG-APIT | API Testing | WSTG-APIT-01 Testing GraphQL |
+
+## OWASP Top 10 for LLM Applications 2026 (from the project repository, verified 2026-11-17; pin approved D-34)
+
+| ID | Entry |
+|---|---|
+| LLM01:2026 | Prompt Injection |
+| LLM02:2026 | Sensitive Information Disclosure |
+| LLM03:2026 | Excessive Agency |
+| LLM04:2026 | Supply Chain |
+| LLM05:2026 | Data and Model Poisoning |
+| LLM06:2026 | Unbounded Consumption |
+| LLM07:2026 | Misinformation |
+| LLM08:2026 | Hidden Context Exposure |
+| LLM09:2026 | Vector and Embedding Weaknesses |
+| LLM10:2026 | Improper Output Handling |
+
+## OWASP Top 10 for Agentic Applications 2026 (titles from a secondary source, 2026-11-17; pin approved D-34)
+
+| ID | Entry |
+|---|---|
+| ASI01 | Agent Goal Hijack |
+| ASI02 | Tool Misuse and Exploitation |
+| ASI03 | Identity and Privilege Abuse |
+| ASI04 | Agentic Supply Chain Vulnerabilities |
+| ASI05 | Unexpected Code Execution (RCE) |
+| ASI06 | Memory & Context Poisoning |
+| ASI07 | Insecure Inter-Agent Communication |
+| ASI08 | Cascading Failures |
+| ASI09 | Human-Agent Trust Exploitation |
+| ASI10 | Rogue Agents |
 
 ## Rule → standard mapping
 

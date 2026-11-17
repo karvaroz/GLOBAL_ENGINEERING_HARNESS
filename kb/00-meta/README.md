@@ -25,6 +25,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 |---|---|---|
 | W1 | Governance layer, vocabularies, schemas, KB checks | All 70 governance rules approved 2026-11-17 (D-32). Document front-matter stays draft. |
 | W2 | Security standards K032–K038, testing K045, independent verification K025, GitHub Actions profile K062, standards map K110 | All 84 rules and the K110 mapping approved 2026-11-17 (D-33). Document front-matter stays draft. |
+| W2b | Gap documents: Definition of Done K014, code review K024, threat modeling K039, AI/LLM and agent security K054 | Written and all 35 rules approved 2026-11-17 (D-34). Document front-matter stays draft. |
 | W3 | Playbook skeleton K081, discovery module K070, playbooks K071–K080 | Written, draft. Independent-review fixes applied. |
 | W4–W8 | Remaining standards, harness checks, pilot, archive | Planned (`discovery/consolidation-plan.md` §7) |
 

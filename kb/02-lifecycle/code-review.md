@@ -1,0 +1,162 @@
+---
+id: K024
+title: Code Review
+layer: lifecycle
+domains: [CQ, GOV, SEC]
+scope: universal
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: draft
+version: 0.1.0
+owner: unassigned
+last_reviewed: 2026-11-17
+depends_on: [K011, K012, K013, K014]
+related: [K025, K031, K032, K048, K054, K062, K075]
+sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR]
+supersedes: []
+---
+
+# Code Review
+
+## Purpose
+
+Code review is the IN_REVIEW stage of the work lifecycle (GOV-VOC-005). GOV-AUTH-011 requires that every code change passes it with a reviewer who is not the author. The sources name code review (D05 §4 #20, D05 §11, D11 §4) but never describe how it is done (GAP-CR). This document does.
+
+Code review is different from two neighbouring activities:
+
+| Activity | Question it answers | Where |
+|---|---|---|
+| Code review | Should this change be merged as written? | This document |
+| Independent verification | Does the merged behaviour actually work, with evidence? | K025 |
+| Review validation | Are the findings in an external review document true? | K075 |
+
+Everything here is `origin: new`. All rules were approved by Karina Vargas Rios on 2026-11-17 (D-34).
+
+## What automation covers and what needs judgement
+
+Reviewers spend judgement only where tooling cannot decide.
+
+| Automated (CI, K062 / K048) | Needs reviewer judgement |
+|---|---|
+| Formatting, lint, type checks | Correctness against the acceptance criteria |
+| Build and test pass | Whether the tests actually test the change |
+| SAST, secret scanning, dependency audit | Security design of the change; authorization logic |
+| New-violation gates (CICD-GHA-008) | Scope creep; unrequested changes |
+| Required status checks (CICD-GHA-006) | Readability, naming, maintainability |
+| | Preservation of existing behaviour |
+
+## Rules
+
+### CQ-REVIEW-001 · MUST
+
+Every change submitted for review states: the task ID(s) it implements, what changed and why, how it was tested (with evidence references), known risks and limitations, and the approval ID(s) it relies on.
+
+- **Concepts:** C291, C261
+- **Sources:** D05§11; D06§12; missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Pull request description review.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-002 · MUST
+
+Review of judgement items starts only after the required automated checks pass. A reviewer may look at a failing change only to help diagnose the failure, and does not approve it.
+
+- **Concepts:** —
+- **Sources:** D11§4; missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Required status checks precede approval (platform setting).
+- **Enforceability:** E-DET
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-003 · MUST
+
+Assess each change against this checklist and record the result:
+
+- correctness against the task's acceptance criteria;
+- scope: the change does only what the task asks (GOV-PRIN-014);
+- preservation of existing behaviour (GOV-PRIN-003);
+- tests: they exercise the changed behaviour, including failure and edge cases, and are not weakened;
+- error handling and failure modes;
+- security impact, using the applicable standards K032–K038 and K054;
+- new dependencies have a record (GOV-PRIN-005);
+- no suppressions without a waiver (GOV-EXC-002);
+- documentation updated (GOV-SSOT-003);
+- readability and maintainability.
+
+- **Concepts:** C261, C262
+- **Sources:** D05§4; D06§12; missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Review record lists each checklist item.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-004 · MUST
+
+A change that touches authentication, authorization, session handling, cryptography, secrets, input parsing of untrusted data, payment, or LLM and agent tool permissions gets a security-focused review pass, recorded separately from the general review.
+
+- **Concepts:** C029
+- **Sources:** missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Review record has a security section for changes touching the listed areas.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-005 · SHOULD
+
+Keep each change reviewable in one pass: one task per change. Split a change that exceeds 400 changed lines, excluding generated files and lockfiles, unless the reviewer agrees it cannot be split. A project may set its own limit in its owner artifact.
+
+- **Concepts:** C015
+- **Sources:** D01§6; D05§14; missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Diff size check (report-only).
+- **Enforceability:** E-DET
+- **Checks:** —
+- **Note:** The 400-line default is a common industry heuristic, not taken from the sources. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-006 · MUST
+
+Every review ends in one recorded outcome: approve, request changes, or reject. Mark each comment as blocking or non-blocking. A blocking comment cites the file and line, and the rule ID or requirement it relies on where one exists. Approval requires every blocking comment to be resolved. Record the reviewer's identity.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Review record review.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-007 · MUST
+
+An agent acting as reviewer runs in a separate session from the author, with no access to the author's conversation context. It has read-only access to the change. It never pushes fixes to the change it reviews: requested changes go back to the author.
+
+- **Concepts:** C266
+- **Sources:** D04§ROLE; decision-log D-03c; missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Session and identity comparison; permission configuration of the reviewer role.
+- **Enforceability:** E-DET
+- **Checks:** CHK-VERIFIER-INDEPENDENT
+- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-008 · MUST
+
+A commit added after approval invalidates the approval for the parts it changes. Those parts are reviewed again before merge.
+
+- **Concepts:** —
+- **Sources:** missing-coverage.md GAP-CR
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Platform setting that dismisses stale approvals, or review record comparison.
+- **Enforceability:** E-DET
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
