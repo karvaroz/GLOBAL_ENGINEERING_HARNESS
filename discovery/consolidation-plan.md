@@ -483,6 +483,8 @@ The consolidation is complete only when all of the following hold:
 | Severity and priority definition wording | `origin: new` text in K013 |
 | All 66 rules | Promotion from `draft` to `approved` |
 
+> **Resolved 2026-11-17 (D-32):** all of the above approved, together with GOV-EXC-002 and GOV-EXC-006 — 70 W1 rules in total after the review fixes. See `w1-approval-pack.md`.
+
 ### W2 — Security and testing standards (executed 2026-11-12, status: **written, awaiting review**)
 
 | Artifact | Path | Rules |
@@ -583,4 +585,4 @@ The independent review found 92 findings (`w1-w3-independent-review.md`). All ar
 - **Decisions:** D-20 … D-31 (`decision-log.md`).
 - **Method:** the generators were patched and `kb/` was regenerated, so the earlier hand edits and the new fixes stay consistent.
 - **Result:** 154 rules; 74 catalogued artifacts (new K088 approval schema and K089 waiver schema); `kb_check.py` 13 pass / 0 fail; 53 fixtures (18 valid, 35 invalid) behave as intended; retention 58 / 58.
-- **Pending your approval (origin new):** GOV-EXC-002, GOV-EXC-005, GOV-EXC-006, CICD-GHA-004; the `task_type` values; the severity and priority definition wording; the K110 mapping.
+- **Pending your approval (origin new):** ~~GOV-EXC-002, GOV-EXC-005, GOV-EXC-006; the `task_type` values; the severity and priority definition wording~~ (approved 2026-11-17, D-32); CICD-GHA-004; the K110 mapping.

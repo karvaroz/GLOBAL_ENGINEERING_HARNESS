@@ -56,7 +56,7 @@ Every exception to a **MUST** rule is a recorded waiver that has an approver, an
 - **Concepts:** C062
 - **Sources:** D05§4; D05§13; decision-log D-24
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** waiver.schema.json (K089).
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -68,11 +68,11 @@ A waiver record also states the rule ID(s) it applies to, its scope (files, comp
 - **Concepts:** —
 - **Sources:** decision-log D-24
 - **Origin:** new
-- **Status:** draft
+- **Status:** approved
 - **Verification:** waiver.schema.json (K089).
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
-- **Note:** These fields are not in the sources (D-24). Needs approver.
+- **Note:** These fields are not in the sources (D-24). Approved by Karina Vargas Rios on 2026-11-17 (D-32, W1 approval pack).
 
 ### GOV-EXC-007 · SHOULD
 
@@ -81,7 +81,7 @@ A deviation from a **SHOULD** rule records a justification in the affected task 
 - **Concepts:** C062
 - **Sources:** D05§4; D05§13; decision-log D-24
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Review.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -93,11 +93,11 @@ Any suppression added to lint, static-analysis, security-scanner or test configu
 - **Concepts:** C024
 - **Sources:** D05§13; D06§12; D12§7
 - **Origin:** new
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Diff check on suppression annotations and config.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SUPPRESSION-WAIVER
-- **Note:** The sources forbid suppressing findings to pass (D06 §12) and require exception approval (D05 §13). Tying suppressions to waiver IDs is an extension. Needs approver.
+- **Note:** The sources forbid suppressing findings to pass (D06 §12) and require exception approval (D05 §13). Tying suppressions to waiver IDs is an extension. Approved by Karina Vargas Rios on 2026-11-17 (D-32, W1 approval pack).
 
 ### GOV-EXC-003 · MUST
 
@@ -106,7 +106,7 @@ An expired waiver no longer exempts anything. The affected check fails until the
 - **Concepts:** C062
 - **Sources:** D05§4; D05§13
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Check runner compares expiry with run date.
 - **Enforceability:** E-DET
 - **Checks:** —
@@ -118,7 +118,7 @@ Review each waiver no later than its review date. List open waivers, with their 
 - **Concepts:** C062
 - **Sources:** D05§4; D05§13
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Waiver register report.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -130,8 +130,8 @@ A waiver never covers exposing secrets or skipping authorization enforcement. Th
 - **Concepts:** C030, C014
 - **Sources:** D05§2.5; D05§7; D12§7; D03§1.8; D05§2; D06§3; D08§2; D09§1.9; D10§5; D10§13; D11§13; D12§9
 - **Origin:** new
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Waiver validation rejects these rule IDs.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** New in W1: derived from GOV-PRIN-012 and GOV-PRIN-017. Needs approver.
+- **Note:** New in W1: derived from GOV-PRIN-012 and GOV-PRIN-017. Approved by Karina Vargas Rios on 2026-11-17 (D-32, W1 approval pack).

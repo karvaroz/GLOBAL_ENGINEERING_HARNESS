@@ -253,7 +253,8 @@ def main():
         if fl.get('Origin') == 'new':
             if fl.get('Status') == 'approved' and 'approved by' not in fl.get('Note', '').lower():
                 perrs.append(f"{r['id']}: origin new approved without named approver in Note")
-            pending_new.append(r['id'])
+            if fl.get('Status') != 'approved':
+                pending_new.append(r['id'])
     rep.add('CHK-KB-PROVENANCE', 'FAIL' if perrs else 'PASS', '; '.join(perrs) or 'every rule has sources')
     if pending_new:
         rep.add('CHK-KB-PROVENANCE', 'WARN', f"origin=new rules awaiting human approver: {', '.join(pending_new)}", blocking=False)

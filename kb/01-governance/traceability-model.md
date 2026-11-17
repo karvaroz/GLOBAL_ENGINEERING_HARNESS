@@ -77,7 +77,7 @@ Every requirement is linked to at least one test case (VERIFIES) or to an explic
 - **Concepts:** C202
 - **Sources:** D07§2; D07§15
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Graph completeness check.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-RTM-COMPLETE
@@ -89,7 +89,7 @@ Every finding with confidence CONFIRMED or LIKELY is linked to a task (ADDRESSES
 - **Concepts:** C058
 - **Sources:** D04§8; D05§9; D06§7; D07§2; D10§11; D02§10; D01 §7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Graph completeness check.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-FINDING-DISPOSITION
@@ -101,7 +101,7 @@ Every task is linked to at least one requirement (SATISFIES) or finding (ADDRESS
 - **Concepts:** C058, C265
 - **Sources:** D04§8; D05§9; D06§7; D07§2; D10§11; D02§10; D02§5; D04§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** task.schema.json linkage condition; graph check.
 - **Enforceability:** E-DET
 - **Checks:** CHK-TASK-COMPLETE, CHK-SCHEMA-VALID
@@ -113,7 +113,7 @@ Preserve original requirement IDs and source references. Record an imported item
 - **Concepts:** C271, C272
 - **Sources:** D02§2; D07§2; D07§1; D07§11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Requirement records carry source_ref.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -125,7 +125,7 @@ Every PASSED, FAILED or INCONCLUSIVE test result is linked to an evidence artifa
 - **Concepts:** C007, C058
 - **Sources:** D03§8; D05§2.12; D05§16; D06§6; D06§12; D07§14; D08§5; D09§1.5; D10§9; D12§4; D04§8; D05§9; D06§7; D07§2; D10§11; D02§10
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** test-case.schema.json conditions; graph check.
 - **Enforceability:** E-DET
 - **Checks:** CHK-TEST-CLAIM-BACKED, CHK-SCHEMA-VALID
@@ -137,7 +137,7 @@ Trace each feature to its business requirement, frontend implementation, backend
 - **Concepts:** C058
 - **Sources:** D04§8; D05§9; D06§7; D07§2; D10§11; D02§10
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Feature trace report.
 - **Enforceability:** E-STRUCT
 - **Checks:** —

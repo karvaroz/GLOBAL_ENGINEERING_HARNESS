@@ -69,7 +69,7 @@ Support every finding, verdict and status claim with concrete evidence. Each evi
 - **Concepts:** C003
 - **Sources:** D01§5B; D03§1.3; D04§4; D05§2.4; D06§3; D08§5; D09§1.13; D11§1; D12§4; D13§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schemas require evidence for verdict PASS, confidence CONFIRMED, evidence_level VERIFIED_*, and work_status VERIFIED/DONE.
 - **Enforceability:** E-DET
 - **Checks:** CHK-EVIDENCE-REQUIRED, CHK-SCHEMA-VALID
@@ -81,7 +81,7 @@ Label every statement as one of: a confirmed fact, an assumption, a recommendati
 - **Concepts:** C004
 - **Sources:** D02§1; D03§1.9; D04§10; D07§14; D08§2; D09§1.6; D11§1; D12§4; D13§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Report template sections separate facts, assumptions and recommendations.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -93,7 +93,7 @@ The existence of code does not prove that functionality works. Code that compile
 - **Concepts:** C005
 - **Sources:** D01§6; D02§2; D05§9; D07§1; D10§1; D10§11; D12§4; D09§1.5
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Status VERIFIED requires evidence_level ≥ VERIFIED_LOCAL.
 - **Enforceability:** E-DET
 - **Checks:** CHK-EVIDENCE-REQUIRED
@@ -105,7 +105,7 @@ Documentation does not prove implementation. For every documented control or fea
 - **Concepts:** C006, C072
 - **Sources:** D07§1; D08§2; D09§1.3; D09§6; D10§1; D12§4; D05§3; D01§1
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Control assessments reference implementation evidence, not documents alone (evidence_level DOCUMENTED is not PASS).
 - **Enforceability:** E-DET
 - **Checks:** —
@@ -117,7 +117,7 @@ A configuration file being present does not mean the configuration is active. Ve
 - **Concepts:** C071
 - **Sources:** D09§2; D12§4
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** evidence_level CONFIGURED cannot support verdict PASS.
 - **Enforceability:** E-DET
 - **Checks:** —
@@ -129,7 +129,7 @@ Never claim that tests passed, a control is verified, or a defect is fixed unles
 - **Concepts:** C007, C141
 - **Sources:** D03§8; D05§2.12; D05§16; D06§6; D06§12; D07§14; D08§5; D09§1.5; D10§9; D12§4; D09§8
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Every PASSED test result or fixed claim references a test-run artifact.
 - **Enforceability:** E-DET
 - **Checks:** CHK-TEST-CLAIM-BACKED
@@ -141,7 +141,7 @@ Never fabricate evidence. This includes screenshots, logs, test results, CVSS sc
 - **Concepts:** C008, C213
 - **Sources:** D03§5; D07§14; D09§7; D11§7; D12§4; D07§9
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Independent verification (K025).
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -153,7 +153,7 @@ Mark a control that does not apply as NOT_APPLICABLE and give a justification. N
 - **Concepts:** C019
 - **Sources:** D03§3; D08§7; D09§6
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** NOT_APPLICABLE rows require a justification field.
 - **Enforceability:** E-DET
 - **Checks:** CHK-NA-JUSTIFIED
@@ -165,7 +165,7 @@ Never report a vulnerability, defect or dead code based only on a keyword match 
 - **Concepts:** C137, C102, C100
 - **Sources:** D08§5P3; D09§4; D01§2; D01§3B; D04§3; D01§1; decision-log D-13
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Findings with confidence CONFIRMED reference trace evidence, not only tool output.
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-DEAD-CANDIDATES
@@ -177,7 +177,7 @@ Never conclude that something is secure, compliant or certified because no findi
 - **Concepts:** C139
 - **Sources:** D03§11; D08§10; D09§1.15; D09§11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Report wording review.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -189,7 +189,7 @@ Coverage percentages state their numerator and denominator explicitly. Untested 
 - **Concepts:** C064
 - **Sources:** D09§9
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Report template T4 requires numerator and denominator for any percentage; reviewer checks.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -208,7 +208,7 @@ Never merge them into a single status.
 - **Concepts:** C040, C041, C043
 - **Sources:** D06§14; D08§7; D12§4; D03§8; D01§4; D06§3; decision-log D-02a
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema validation.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VOCAB-VALID, CHK-SCHEMA-VALID
@@ -220,7 +220,7 @@ verdict PASS, confidence CONFIRMED, and any evidence_level of VERIFIED_LOCAL or 
 - **Concepts:** C042
 - **Sources:** D12§4; D10§11; decision-log D-02
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema conditional requirements.
 - **Enforceability:** E-DET
 - **Checks:** CHK-EVIDENCE-REQUIRED
@@ -232,7 +232,7 @@ Track implementation progress (work_status) separately from verification (eviden
 - **Concepts:** C292
 - **Sources:** D06§11; decision-log D-03a
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema separates fields.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -244,7 +244,7 @@ verdict PASS requires evidence_level IMPLEMENTED_IN_CODE or higher **and** at le
 - **Concepts:** C005, C040
 - **Sources:** D01§6; D02§2; D05§9; D07§1; D10§1; D10§11; D12§4; D09§1.5; D06§14; D08§7; decision-log D-23; D09 §1
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** control-assessment.schema.json PASS condition.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID, CHK-EVIDENCE-REQUIRED
@@ -256,7 +256,7 @@ Never accept an earlier review, audit, report or document as fact. Independently
 - **Concepts:** C266
 - **Sources:** D04§ROLE; D09§6
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Review-validation records (validation_status).
 - **Enforceability:** E-JUDG
 - **Checks:** —

@@ -42,7 +42,16 @@ def FM(**kw):
     lines.append("---")
     return "\n".join(lines) + "\n"
 
+# Files approved by a human (decision-log D-32). kb/ is now their source of truth;
+# regenerating must not overwrite them. Edit them in kb/ directly.
+FROZEN = {'00-meta/README.md', '01-governance/operating-principles.md', '01-governance/authority-and-approval-gates.md',
+          '01-governance/evidence-and-verification-model.md', '01-governance/classification-vocabularies.md',
+          '01-governance/exceptions-and-waivers.md', '01-governance/traceability-model.md', '01-governance/ssot-registry.md'}
+
 def write(rel, fm, body, rules=None):
+    if rel in FROZEN and os.path.exists(os.path.join(kb, rel)):
+        print(f"skip {rel}: approved, edit kb/ directly (D-32)")
+        return
     p = os.path.join(kb, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     txt = fm + "\n" + body.strip() + "\n"

@@ -26,7 +26,7 @@ This document defines one canonical set of values for every classification field
 ## Severity (findings) — D-01a
 
 
-The sources name the five levels (D03 §8, D08 §5, D09 §7, D12 §5) but never define them. The definitions below are **origin new and need approval**.
+The sources name the five levels (D03 §8, D08 §5, D09 §7, D12 §5) but never define them. The definitions below are **origin new**. Approved by Karina Vargas Rios on 2026-11-17 (D-32).
 
 | Severity | Definition |
 |---|---|
@@ -47,7 +47,7 @@ The sources name the five levels (D03 §8, D08 §5, D09 §7, D12 §5) but never 
 ## Priority (tasks and requirements) — D-01b, D-01c
 
 
-| Priority | Universal definition (origin: decision D-01b; wording is new and needs approval) | Domain examples (verbatim, kept per D-01b) |
+| Priority | Universal definition (origin: decision D-01b; new wording approved 2026-11-17, D-32) | Domain examples (verbatim, kept per D-01b) |
 |---|---|---|
 | P0 | Must be resolved before anything else ships. Covers active critical exposure, data-integrity or data-loss risk, exposed secrets, or a blocker that prevents all other work. | Defects D04: "Critical security, data exposure, or system failure." · Security D09: "Critical security exposure." · Dead code D01: "Critical security, data integrity, or business functionality." · Planning D02: "Security vulnerabilities, critical failures, and essential blockers." · UX D13: "Prevents task completion or creates severe usability/accessibility problems." · Roadmap D05: "Critical security, data loss, exposed secrets, or severe reliability risks." |
 | P1 | Required for core functionality, or a foundation that unblocks significant later work. High-severity issues. | D04: "Significant functional, security, or reliability problems." · D09: "High-risk vulnerabilities." · D01: "Broken or incomplete core workflows." · D02: "Core functionality and foundational dependencies." · D13: "Significant friction, confusion, or inefficient workflows." · D05: "Essential quality, security, and testing foundations." |
@@ -117,7 +117,7 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 | DEAD | Confirmed unnecessary functionality. |
 | UNCLEAR | Insufficient evidence to determine its purpose. |
 
-## New in W1 (needs approval)
+## New in W1 (approved 2026-11-17, D-32)
 
 **task_type:** FEATURE, BUGFIX, SECURITY_FIX, REFACTOR, REMOVAL, DOCS, AUDIT, CHORE.
 
@@ -126,7 +126,7 @@ This field is needed to apply three decisions:
 - D-11: removals need named approval.
 - D-22: AUDIT tasks need no approval.
 
-`task.schema.json` already requires the field so these decisions can be enforced. The values themselves are still **pending your approval**.
+`task.schema.json` already requires the field so these decisions can be enforced. The values were approved by Karina Vargas Rios on 2026-11-17 (D-32).
 
 ## Rules
 
@@ -137,7 +137,7 @@ Every enumerated field in a harness artifact (finding, task, requirement, test c
 - **Concepts:** C040, C048, C049, C050, C051, C052
 - **Sources:** D06§14; D08§7; D03§8; D06§11; D07§2; D08§5P4; D09§7; D12§5; D01§5E; D02§4; D04§6; D05§14; D09§10; D13§8; D02§10; D05§9; D10§11; D07§3; D10§9; D03§9; D04§5; D10§15; D13§7; decision-log D-01 D-02 D-03 D-05
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema enum validation.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VOCAB-VALID, CHK-KB-VOCAB-SYNC
@@ -149,7 +149,7 @@ Severity applies to findings, and priority applies to tasks and requirements. Ne
 - **Concepts:** C048, C049
 - **Sources:** D03§8; D06§11; D07§2; D08§5P4; D09§7; D12§5; D01§5E; D02§4; D04§6; D05§14; D09§10; D13§8; decision-log D-01
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema: finding has severity, task has priority.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -161,7 +161,7 @@ Assign priority by judgment, informed by severity, dependencies (critical path) 
 - **Concepts:** C274
 - **Sources:** D02§4; D04§6; decision-log D-01b
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Review.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -173,7 +173,7 @@ Record complexity (risk and difficulty) and effort (size) as separate fields. Ef
 - **Concepts:** C052, C277
 - **Sources:** D03§9; D04§5; D09§10; D10§15; D13§7; D02§9; decision-log D-05
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Schema.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
@@ -194,7 +194,7 @@ BLOCKED and NOT_APPLICABLE may be entered from any state.
 - **Concepts:** C050
 - **Sources:** D02§10; D05§9; D06§11; D10§11; decision-log D-03b
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Status transition validation.
 - **Enforceability:** E-DET
 - **Checks:** —

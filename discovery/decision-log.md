@@ -550,3 +550,21 @@ Source: `discovery/w1-w3-independent-review.md` §2. The user accepted all recom
 | D-29 | R10 | The OWASP Developer Guide is pinned by access date (2026-11-12). This is an explicit exception to D-17, because the guide has no version numbers. |
 | D-30 | R11 | A plain, unqualified imperative in a source is MUST. Wording such as "should", "prefer", "where practical", "consider" or "when practical" marks a SHOULD. GOV-PRIN-015 and GOV-SSOT-004 become MUST. |
 | D-31 | R12 | Denial-of-service and load-flooding tests are allowed only with explicit authorization specific to that environment and test (D09 §1.8). This is a conditional ban, not an absolute one. |
+
+---
+
+## D-32 — W1 governance approval (2026-11-17)
+
+**Decided by:** Karina Vargas Rios · **Input:** `w1-approval-pack.md` · **Decision:** approve everything in the pack, with no changes and no exceptions.
+
+| Item | Result |
+|---|---|
+| All 70 W1 rules in K010, K011, K012, K013, K015, K016, K017 (47 source, 20 decision, 3 new) | `Status: approved` |
+| GOV-EXC-002, GOV-EXC-005, GOV-EXC-006 (origin new) | Approved; the approver is named in each rule's Note |
+| K013 severity definitions (Critical … Informational) | Approved as worded |
+| K013 universal P0–P3 priority wording | Approved as worded |
+| `task_type` values: FEATURE, BUGFIX, SECURITY_FIX, REFACTOR, REMOVAL, DOCS, AUDIT, CHORE | Approved |
+
+**Not covered:** the W1 documents' own front-matter status stays `draft` (only their rules and the listed wording were reviewed); the W1 schemas K088–K099; CICD-GHA-004 and the K110 mapping (W2); OUT-10.
+
+**Consequence:** the seven `kb/01-governance/*.md` files and `kb/00-meta/README.md` are now the source of truth. `gen_w1_docs.py` no longer overwrites them (`FROZEN`, see `kb/tools/build/README.md`).

@@ -49,7 +49,7 @@ Each information type in the registry has exactly one owner artifact. Other arti
 - **Concepts:** C021
 - **Sources:** D05§12; D06§2.6; D06§4; D10§11; D10§12; D11§14; D12§6; decision-log D-09
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Registry review; duplicate-content check for KB (CHK-KB-NO-RESTATE).
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -61,7 +61,7 @@ When a project already has an owner artifact for an information type, that artif
 - **Concepts:** C022, C280
 - **Sources:** D01§6; D06§3; D07§10; D07§14; D13§6; D13§10; D05§12; D06§4; D10§12; D11§11; decision-log D-08
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Discovery report records existing owners.
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -73,7 +73,7 @@ Documentation describes the actual implementation. Update it in the same change 
 - **Concepts:** C281
 - **Sources:** D10§12; D11§13
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Code review (K024).
 - **Enforceability:** E-JUDG
 - **Checks:** —
@@ -85,7 +85,7 @@ Before creating a new folder or document type in a project, check for an existin
 - **Concepts:** C283
 - **Sources:** D12§8; decision-log D-30
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Review.
 - **Enforceability:** E-JUDG
 - **Checks:** —

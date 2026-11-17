@@ -63,7 +63,7 @@ Discovery, audit and planning phases are **read-only**. In a read-only phase an 
 - **Concepts:** C010
 - **Sources:** D01§8; D03§1.6; D04§10; D05§15; D06§15; D07§14; D08§10; D09§1.7; D10§18; D11§13; D12§7; D13§3; decision-log D-10; decision-log D-21
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Post-phase diff: only declared outputs changed.
 - **Enforceability:** E-DET
 - **Checks:** CHK-READONLY-NO-WRITES
@@ -80,7 +80,7 @@ In a read-only phase, an agent must not:
 - **Concepts:** C010
 - **Sources:** D01§8; D03§1.6; D04§10; D05§15; D06§15; D07§14; D08§10; D09§1.7; D10§18; D11§13; D12§7; D13§3; decision-log D-10; D03 §7
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Post-phase diff.
 - **Enforceability:** E-DET
 - **Checks:** CHK-READONLY-NO-WRITES
@@ -99,7 +99,7 @@ Run dynamic tests (for example DAST or request probing) only against **local or 
 - **Concepts:** C140, C151
 - **Sources:** D07§6; D09§5; D06§7; D07§14; decision-log D-10; decision-log D-31; D09 §1
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Each dynamic test record references an environment authorization.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -111,7 +111,7 @@ Playbooks never authorize themselves. Implementation may consume only tasks list
 - **Concepts:** C011, C025
 - **Sources:** D05§15C; D06§15; D08§5P6; D09§10; D10§18; D11§14; D12§7; D13§11; D01§8 (implicit); D05§15; D06§13; D08§5; decision-log D-11; decision-log D-22
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Every implementation change references an approval ID that covers its task ID.
 - **Enforceability:** E-DET
 - **Checks:** CHK-APPROVAL-REF
@@ -123,7 +123,7 @@ Deleting or removing existing functionality requires task-level approval that na
 - **Concepts:** C105, C262
 - **Sources:** D01§6; D06§12; D05§10; decision-log D-11
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Removed symbols/files must appear in the approved task deletions list.
 - **Enforceability:** E-DET
 - **Checks:** CHK-DELETION-NAMED-APPROVAL
@@ -135,7 +135,7 @@ No production change and no deployment to production without explicit human auth
 - **Concepts:** C012, C234
 - **Sources:** D06§2.12; D06§8; D07§14; D10§16.6; D11§13; D12§7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** CI configuration inspection.
 - **Enforceability:** E-DET
 - **Checks:** CHK-NO-PROD-AUTODEPLOY
@@ -147,7 +147,7 @@ No destructive or irreversible operation without explicit approval. This include
 - **Concepts:** C013
 - **Sources:** D01§6; D03§1.7; D04§10; D08§2; D09§1.8; D10§16.7
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Approval reference on the task.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-APPROVAL-REF
@@ -159,7 +159,7 @@ Changes to database schemas, backend contracts, permissions or business rules re
 - **Concepts:** C188, C262, C172
 - **Sources:** D13§10; D06§12; D05§10; D07§14; D10§6; D12§3C
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Approved task lists the schema/contract/permission change.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -171,7 +171,7 @@ VERIFIED_PRODUCTION evidence may come only from read-only telemetry or health ch
 - **Concepts:** —
 - **Sources:** decision-log D-19; D10 §11; D12 §4
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Evidence references of kind telemetry or human_attestation.
 - **Enforceability:** E-DET
 - **Checks:** CHK-PROD-EVIDENCE-SOURCE
@@ -191,7 +191,7 @@ Work follows staged authority. Stages are not skipped:
 - **Concepts:** C025
 - **Sources:** D05§15; D06§13; D08§5; D13§11
 - **Origin:** source
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Task work_status transitions.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
@@ -203,7 +203,7 @@ Every code change passes the IN_REVIEW status, with a reviewer who is not its au
 - **Concepts:** —
 - **Sources:** decision-log D-03c
 - **Origin:** decision
-- **Status:** draft
+- **Status:** approved
 - **Verification:** Reviewer identity differs from author identity.
 - **Enforceability:** E-DET
 - **Checks:** CHK-REVIEWER-NOT-AUTHOR
