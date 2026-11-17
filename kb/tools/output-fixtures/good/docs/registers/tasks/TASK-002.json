@@ -16,5 +16,15 @@
   "requirement_ids": [
     "REQ-001"
   ],
-  "accepted_by": "owner"
+  "accepted_by": "owner",
+  "evidence_level": "VERIFIED_LOCAL",
+  "evidence": [
+    {
+      "kind": "human_attestation",
+      "ref": "Audit report accepted",
+      "environment": "documentation",
+      "attested_by": "owner",
+      "attested_at": "2026-11-12T10:00:00Z"
+    }
+  ]
 }

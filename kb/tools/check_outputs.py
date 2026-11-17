@@ -125,21 +125,38 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     # CHK-SCHEMA-VALID
     try:
         import jsonschema
-        from referencing import Registry, Resource
     except ImportError:
         rep.add('CHK-SCHEMA-VALID', 'N/A', 'jsonschema not installed (see kb/tools/requirements-dev.txt); other checks still run')
     else:
-        res = []
-        for fn in os.listdir(SCHEMAS):
-            if fn.endswith('.json'):
-                res.append((fn, Resource.from_contents(load_json(os.path.join(SCHEMAS, fn)))))
-        registry = Registry().with_resources(res)
+        # D-47 A4: use `referencing` when present (jsonschema >= 4.18); otherwise resolve the KB's local $refs
+        # with jsonschema's own RefResolver, so the check never silently skips when jsonschema is installed.
+        schemas = {fn: load_json(os.path.join(SCHEMAS, fn)) for fn in os.listdir(SCHEMAS) if fn.endswith('.json')}
+        try:
+            from referencing import Registry, Resource
+            registry = Registry().with_resources([(fn, Resource.from_contents(s)) for fn, s in schemas.items()])
+
+            def validator(stem):
+                return jsonschema.Draft202012Validator(schemas[f'{stem}.schema.json'], registry=registry)
+        except ImportError:
+            store = {}
+            for fn, s in schemas.items():
+                store[fn] = s
+                store['file://' + os.path.join(SCHEMAS, fn)] = s
+
+            def validator(stem):
+                s = schemas[f'{stem}.schema.json']
+                res = jsonschema.RefResolver(base_uri='file://' + os.path.join(SCHEMAS, f'{stem}.schema.json'),
+                                             referrer=s, store=store)
+                return jsonschema.Draft202012Validator(s, resolver=res)
         errs = list(bad)
-        for stem, items in recs.items():
-            v = jsonschema.Draft202012Validator(load_json(os.path.join(SCHEMAS, f'{stem}.schema.json')), registry=registry)
-            for p, r in items:
-                for e in v.iter_errors(r):
-                    errs.append(f'{short(p, root)}: {e.message[:120]}')
+        try:
+            for stem, items in recs.items():
+                v = validator(stem)
+                for p, r in items:
+                    for e in v.iter_errors(r):
+                        errs.append(f'{short(p, root)}: {e.message[:120]}')
+        except Exception as e:  # a schema step that cannot run is a failure, not N/A (D-47 A4)
+            errs.append(f'schema validation could not run: {type(e).__name__}: {str(e)[:120]}')
         rep.add('CHK-SCHEMA-VALID', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{total} records validate')
 
     # CHK-VOCAB-VALID
@@ -223,10 +240,13 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
                 errs.append(f'{rid(r)}: BLOCKED without a named blocker')
         rep.add('CHK-TEST-CLAIM-BACKED', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} test results backed by artifacts')
 
-    # CHK-RTM-COMPLETE (GOV-TRC-001)
+    # CHK-RTM-COMPLETE (GOV-TRC-001), extended to finding-driven fixes (D-47 A11)
     items = recs['requirement']
-    if not items:
-        rep.add('CHK-RTM-COMPLETE', 'N/A', 'no requirement records')
+    fix_types = ('BUGFIX', 'SECURITY_FIX')
+    done = ('VERIFIED', 'DONE')
+    fixes = [(p, r) for p, r in recs['task'] if r.get('type') in fix_types and r.get('work_status') in done and r.get('finding_ids')]
+    if not items and not fixes:
+        rep.add('CHK-RTM-COMPLETE', 'N/A', 'no requirement records and no verified finding-driven fixes')
     else:
         errs = []
         for p, r in items:
@@ -236,7 +256,17 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
             missing = [t for t in ids if tests and t not in tests]
             if missing:
                 errs.append(f'{rid(r)}: unknown test cases {missing}')
-        rep.add('CHK-RTM-COMPLETE', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} requirements traced to tests or blockers')
+        tc_by_finding = {}
+        for _, t in recs['test-case']:
+            for f in t.get('finding_ids') or []:
+                tc_by_finding.setdefault(f, set()).add(rid(t))
+        for p, r in fixes:
+            linked = set(r.get('tests') or []) & tests
+            for f in r['finding_ids']:
+                if not (linked or tc_by_finding.get(f)):
+                    errs.append(f'{rid(r)}: fix for {f} has no test-case record linked to the task or the finding')
+        rep.add('CHK-RTM-COMPLETE', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or
+                f'{len(items)} requirements and {len(fixes)} finding-driven fixes traced to tests or blockers')
 
     # CHK-TASK-COMPLETE (PLAN-004)
     items = recs['task']
@@ -344,6 +374,24 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         rep.add('CHK-NO-SECRETS-IN-OUTPUTS', 'FAIL' if hits else 'PASS',
                 (f'possible secrets in: {", ".join(hits[:10])}' if hits else f'no secret patterns in {len(paths)} output paths') + ' (pattern fallback: gitleaks not installed)')
 
+    # CHK-OWNER-REF (DOC-ENG-007, GOV-SSOT-002; D-47): a sidecar's owner_ref names an entry that exists
+    refs = [(p, r) for items in recs.values() for p, r in items if r.get('owner_ref')]
+    if not refs:
+        rep.add('CHK-OWNER-REF', 'N/A', 'no sidecar records with owner_ref')
+    else:
+        errs = []
+        for p, r in refs:
+            path, _, entry = str(r['owner_ref']).partition('#')
+            fp = os.path.join(root, path)
+            if not os.path.isfile(fp):
+                errs.append(f'{rid(r)}: owner register {path} not found')
+                continue
+            if entry:
+                with open(fp, encoding='utf-8', errors='replace') as f:
+                    if entry not in f.read():
+                        errs.append(f'{rid(r)}: entry {entry} not found in {path}')
+        rep.add('CHK-OWNER-REF', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(refs)} sidecar records point to existing owner entries')
+
     # CHK-VERIFIER-INDEPENDENT (GOV-AUTH-011, AI-VERIFY-001)
     items = [(p, r) for p, r in recs['task'] if r.get('work_status') in REVIEWED and r.get('type') != 'AUDIT']
     if not items:
@@ -386,7 +434,16 @@ def self_test():
     expect = {'CHK-VOCAB-VALID': 'FAIL', 'CHK-EVIDENCE-REQUIRED': 'FAIL', 'CHK-NA-JUSTIFIED': 'FAIL',
               'CHK-TEST-CLAIM-BACKED': 'FAIL', 'CHK-RTM-COMPLETE': 'FAIL', 'CHK-TASK-COMPLETE': 'FAIL',
               'CHK-FINDING-DISPOSITION': 'FAIL', 'CHK-APPROVAL-REF': 'FAIL', 'CHK-DIFF-IN-SCOPE': 'WARN',
-              'CHK-NO-SECRETS-IN-OUTPUTS': 'FAIL', 'CHK-VERIFIER-INDEPENDENT': 'FAIL'}
+              'CHK-NO-SECRETS-IN-OUTPUTS': 'FAIL', 'CHK-VERIFIER-INDEPENDENT': 'FAIL',
+              'CHK-OWNER-REF': 'FAIL'}
+    try:  # D-47 A4: when jsonschema is installed the schema step must really run, on good and bad alike
+        import jsonschema  # noqa: F401
+    except ImportError:
+        pass
+    else:
+        if not any(r['check'] == 'CHK-SCHEMA-VALID' and r['status'] == 'PASS' for r in good.rows):
+            problems.append('good: CHK-SCHEMA-VALID did not PASS although jsonschema is installed')
+        expect['CHK-SCHEMA-VALID'] = 'FAIL'
     if good.failed(BLOCKING):
         problems.append('good: a blocking check fails, so --strict would exit 1')
     if not bad.failed(BLOCKING):

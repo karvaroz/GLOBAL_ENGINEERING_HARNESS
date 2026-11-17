@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 239b406be11b2a67 -->
+<!-- fingerprint: c1d7fa0f49aec7a4 -->
 
 # Engineering rules for coding agents
 
@@ -135,8 +135,9 @@ Discovery, audit and planning phases are **read-only**. In a read-only phase an 
 
 - read files;
 - run non-mutating commands;
-- run existing test suites and analysers that the project already defines, including through its own wrapper scripts or container images, writing their output only to a scratch area or the tools' ignored caches;
+- run existing test suites and analysers that the project already defines, including through its own wrapper scripts or container images, writing their output only to a scratch area or the tools' ignored caches. This covers only suites that start no services and send no network requests (for example unit tests and static analysers). A suite that starts services or sends HTTP requests, even on a local stack, is a dynamic test;
 - run dynamic tests under GOV-AUTH-003;
+- restore tracked files that the project's own tooling changed while running (for example file modes or generated placeholders) to their committed state, and record what was restored in the phase's output;
 - create or update **only the output files the playbook declares**: by default under `docs/` including `docs/registers/` (D-21), or in the project's existing owner artifact for that information type (GOV-SSOT-002).
 
 #### GOV-AUTH-002 · MUST
@@ -311,5 +312,95 @@ Bound every agent run: limits on iterations and retries, a token or cost budget,
 #### AI-LLMSEC-010 · MUST
 
 An approval request states the exact actions to be approved: the files, commands, endpoints and data affected. It never describes an action in terms that understate its effect or risk.
+
+### Code review (K024, `kb/02-lifecycle/code-review.md`)
+
+#### CQ-REVIEW-001 · MUST
+
+Every change submitted for review states: the task ID(s) it implements, what changed and why, how it was tested (with evidence references), known risks and limitations, and the approval ID(s) it relies on.
+
+#### CQ-REVIEW-002 · MUST
+
+Review of judgement items starts only after the required automated checks pass. A reviewer may look at a failing change only to help diagnose the failure, and does not approve it.
+
+#### CQ-REVIEW-003 · MUST
+
+Assess each change against this checklist and record the result:
+
+- correctness against the task's acceptance criteria;
+- scope: the change does only what the task asks (GOV-PRIN-014);
+- preservation of existing behaviour (GOV-PRIN-003);
+- tests: they exercise the changed behaviour, including failure and edge cases, and are not weakened;
+- error handling and failure modes;
+- security impact, using the applicable standards K032–K038 and K054;
+- new dependencies have a record (GOV-PRIN-005);
+- no suppressions without a waiver (GOV-EXC-002);
+- documentation updated (GOV-SSOT-003);
+- readability and maintainability.
+
+#### CQ-REVIEW-004 · MUST
+
+A change that touches authentication, authorization, session handling, cryptography, secrets, input parsing of untrusted data, payment, or LLM and agent tool permissions gets a security-focused review pass, recorded separately from the general review.
+
+#### CQ-REVIEW-005 · SHOULD
+
+Keep each change reviewable in one pass: one task per change. Split a change that exceeds 400 changed lines, excluding generated files and lockfiles, unless the reviewer agrees it cannot be split. A project may set its own limit in its owner artifact.
+
+#### CQ-REVIEW-006 · MUST
+
+Every review ends in one recorded outcome: approve, request changes, or reject. Mark each comment as blocking or non-blocking. A blocking comment cites the file and line, and the rule ID or requirement it relies on where one exists. Approval requires every blocking comment to be resolved. Record the reviewer's identity.
+
+#### CQ-REVIEW-007 · MUST
+
+An agent acting as reviewer runs in a separate session from the author, with no access to the author's conversation context. It has read-only access to the change. It never pushes fixes to the change it reviews: requested changes go back to the author.
+
+#### CQ-REVIEW-008 · MUST
+
+A commit added after approval invalidates the approval for the parts it changes. Those parts are reviewed again before merge.
+
+### Independent verification (K025, `kb/02-lifecycle/independent-verification.md`)
+
+#### AI-VERIFY-001 · MUST
+
+A code change is verified by an agent session or person other than its author. This extends GOV-AUTH-011 (review) to verification.
+
+#### AI-VERIFY-002 · MUST
+
+For every in-scope finding from an external review or audit, answer all of these with evidence:
+
+1. Does the issue exist?
+2. Is the original description accurate?
+3. What is the root cause?
+4. What is the actual impact?
+5. Can it be reproduced or demonstrated?
+6. Is there already a partial or complete fix?
+7. Are there related problems that were not identified?
+8. What evidence supports the conclusion?
+
+#### AI-VERIFY-003 · MUST
+
+Give every external finding a validation_status (K013) with supporting evidence. Never ignore a finding silently, including false positives and already-fixed items.
+
+#### AI-VERIFY-004 · MUST
+
+Do not limit verification to the supplied document. Review the relevant code independently, and record additional problems as new findings, each with concrete evidence.
+
+#### AI-VERIFY-005 · MUST
+
+For every documented control:
+
+- locate the implementation;
+- verify that it is active;
+- identify the applications and endpoints it covers;
+- inspect how it is enforced;
+- check for bypasses;
+- inspect the related tests;
+- record any gap between the documentation and the implementation.
+
+Record the result as control_claim_status (K013).
+
+#### AI-VERIFY-006 · MUST
+
+A passing unit test does not by itself establish that a control is secure in production. Record the environment in which each verification happened (GOV-EVID-013).
 
 <!-- END GENERATED: engineering-harness adapter -->

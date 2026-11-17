@@ -49,6 +49,8 @@ Each node is identified by its ID prefix:
 | Waiver | `WVR-` |
 | Approval | `APR-` |
 
+Run IDs take the form `RUN-<YYYY-MM-DD>-<nn>` (for example `RUN-2026-11-17-03`) and are unique within the project. Each run ID names one stored output: the command, its environment and its full result. A test case may cite the run by `run_id` or by a `test_run` evidence reference to the stored output (D-47).
+
 ## Link types
 
 Values come from `vocabularies.json` → `trace_link_type`.

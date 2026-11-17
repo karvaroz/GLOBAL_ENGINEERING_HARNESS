@@ -81,7 +81,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Procedure
 
-1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows.
+1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
 2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Assess privacy and sensitive-data protection against K050.
 3. **Validation.** For each potential issue, record:
    - the affected file and exact location;

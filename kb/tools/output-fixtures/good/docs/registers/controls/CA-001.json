@@ -31,7 +31,8 @@
       "verdict": "NOT_APPLICABLE",
       "evidence_level": "DOCUMENTED",
       "evidence": [],
-      "description": "No network layer in scope."
+      "description": "No network layer in scope.",
+      "justification": "No network layer in scope."
     }
   ]
 }

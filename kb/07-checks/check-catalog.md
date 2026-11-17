@@ -58,7 +58,7 @@ Three groups:
 
 ## B. Harness-output checks (§6.2)
 
-W6 pilot: 67 records, 0 FAIL, 0 false positives.
+W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid against the schemas; the implementation-stage checks could not read project Markdown registers (D-47 adds sidecars and CHK-OWNER-REF).
 
 | Check | Rule | Before D-40 | Mode | Condition |
 |---|---|---|---|---|
@@ -66,14 +66,15 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives.
 | CHK-VOCAB-VALID | GOV-VOC-001 | Report-only | **Blocking** | — |
 | CHK-EVIDENCE-REQUIRED | GOV-EVID-013, -016 | Report-only | **Blocking** (unresolved-path WARN stays a warning) | — |
 | CHK-NA-JUSTIFIED | GOV-EVID-008 | Report-only | **Blocking** | — |
-| CHK-TEST-CLAIM-BACKED | GOV-EVID-006, GOV-TRC-005 | Report-only | Report-only | Blocking after one implementation-stage run with no false positive (not exercised in W6) |
-| CHK-RTM-COMPLETE | GOV-TRC-001 | Report-only | Report-only | Same as above |
+| CHK-TEST-CLAIM-BACKED | GOV-EVID-006, GOV-TRC-005 | Report-only | Report-only | Blocking after an implementation-stage run whose records it reads as kept (sidecars, D-47). Pilot 2: N/A on the project's Markdown registers; PASS on a transcription |
+| CHK-RTM-COMPLETE | GOV-TRC-001 | Report-only | Report-only | Same as above. Extended in D-47 to finding-driven fixes (a verified fix needs a linked test case) |
 | CHK-TASK-COMPLETE | PLAN-004 | Report-only | **Blocking** | — |
 | CHK-FINDING-DISPOSITION | GOV-TRC-002 | Report-only | **Blocking** | — |
-| CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | Report-only | Blocking after one implementation-stage run (not exercised in W6) |
+| CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | Report-only | Blocking after an implementation-stage run whose records it reads as kept (D-47). Pilot 2: PASS on a transcription only |
 | CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) |
 | CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — |
-| CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | Report-only | Blocking after an implementation-stage run, and once session identity is recorded |
+| CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | Report-only | Every sidecar record's `owner_ref` names an existing owner-register entry. Blocking after one run on real sidecars |
+| CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | Report-only | Blocking after an implementation-stage run read as kept, and once session identity is recorded by the harness (pilot 2 recorded it by hand) |
 
 ## C. Project checks (§6.1)
 
@@ -81,7 +82,7 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 
 | Check | Rule | Before D-40 | Mode | Condition |
 |---|---|---|---|---|
-| CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | Blocking after a second pilot with no unresolved false positive |
+| CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | 0 of 0 in two pilots on a mature repository: blocking after a pilot on a less mature repository with no unresolved false positive |
 | CHK-SECRETS-HISTORY | SEC-SECRETS-001 | Report-only | Report-only | Same |
 | CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same |
 | CHK-LOCKFILE | SEC-SUPPLY-005 | Report-only | Report-only | Same |
@@ -89,15 +90,15 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-LICENSE | SEC-SUPPLY-004 | Not run | Report-only | Needs a licence policy |
 | CHK-LINT-FORMAT-TYPES | CQ-QUAL-002 | Report-only | **Follow the project's own CI mode** | — |
 | CHK-SUPPRESSION-WAIVER | GOV-EXC-002 | Not run | Report-only | Implement first |
-| CHK-SAST-NEW | SEC-BASE-010 | Report-only | Report-only | Second pilot |
+| CHK-SAST-NEW | SEC-BASE-010 | Report-only | Report-only | 0 of 0 in two pilots: a pilot on a less mature repository |
 | CHK-BUILD | CICD-PIPE-003 | Not run | **Follow the project's own CI mode** | — |
 | CHK-TESTS-CRITICAL | QA-STRAT-003 | Report-only | **Follow the project's own CI mode** | — |
 | CHK-COVERAGE-REPORT | QA-STRAT-004 | Not run | Report-only, permanently | Never a pass criterion (QA-STRAT-004) |
 | CHK-CI-LOCAL-PARITY | CICD-PIPE-002 | Not run | Report-only | Implement first |
-| CHK-NO-PROD-AUTODEPLOY | GOV-AUTH-006 | Report-only | Report-only | Second pilot (live environment setting not verifiable from the repository) |
-| CHK-MIGRATION-REVERSIBLE | REL-DEPLOY-005 | Report-only | Report-only | Re-pilot with the redesigned definition (D-39) |
+| CHK-NO-PROD-AUTODEPLOY | GOV-AUTH-006 | Report-only | Report-only | Re-check the W6 "0 findings": pilot 2's audit found an automatic production deployment accepted by a project ADR (possible false negative) |
+| CHK-MIGRATION-REVERSIBLE | REL-DEPLOY-005 | Report-only | **Report-only, permanently; review item (E-JUDG)** | Pilot 2: two script implementations of the D-39 definition gave 1 TP / 3 FP and 0 TP / 1 FP (missed the TP) on free-text rollback notes (D-47) |
 | CHK-SEC-HEADERS | SEC-BASE-003 | Not run | Report-only | Needs an authorized environment (GOV-AUTH-003) |
-| CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Second pilot |
+| CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Not run in pilot 2: next pilot |
 | CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL) |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | Implement first |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |

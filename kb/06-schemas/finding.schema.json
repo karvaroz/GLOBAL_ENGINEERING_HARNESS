@@ -66,6 +66,11 @@
       },
       "minItems": 0
     },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"
+    },
     "impact": {
       "type": "string",
       "minLength": 1

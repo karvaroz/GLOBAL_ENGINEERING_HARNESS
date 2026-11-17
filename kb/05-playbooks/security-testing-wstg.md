@@ -89,7 +89,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Procedure
 
-1. **Repository discovery.** Run K070 with the `security` extension. Record the confirmed architecture, entry points, trust boundaries, external dependencies, authentication and authorization flows, initial attack surface, and limitations.
+1. **Repository discovery.** Run K070 with the `security` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001). Record the confirmed architecture, entry points, trust boundaries, external dependencies, authentication and authorization flows, initial attack surface, and limitations.
 2. **Test matrix.** For every WSTG v4.2 test ID in K110, record:
    - applicability;
    - application or component;

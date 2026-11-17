@@ -40,6 +40,18 @@
         "pattern": "^AC-[A-Za-z0-9-]+$"
       }
     },
+    "finding_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^FND-[A-Za-z0-9-]+$"
+      }
+    },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"
+    },
     "scenario": {
       "type": "string",
       "minLength": 1
@@ -129,7 +141,8 @@
       "$ref": "common.defs.schema.json#/$defs/test_result"
     },
     "run_id": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^RUN-[A-Za-z0-9-]+$"
     },
     "blocker": {
       "type": "string"
@@ -160,14 +173,39 @@
       },
       "then": {
         "required": [
-          "run_id",
           "evidence"
         ],
         "properties": {
           "evidence": {
             "minItems": 1
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "evidence": {
+                "contains": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "test_run",
+                        "command_output"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     },
     {
@@ -207,6 +245,16 @@
           },
           "required": [
             "acceptance_criterion_ids"
+          ]
+        },
+        {
+          "properties": {
+            "finding_ids": {
+              "minItems": 1
+            }
+          },
+          "required": [
+            "finding_ids"
           ]
         }
       ]

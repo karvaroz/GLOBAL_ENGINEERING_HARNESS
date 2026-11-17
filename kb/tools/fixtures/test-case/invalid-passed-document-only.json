@@ -1,0 +1,25 @@
+{
+  "id": "TC-014",
+  "requirement_ids": [
+    "REQ-007"
+  ],
+  "scenario": "Non-owner reads order",
+  "steps": [
+    "Login as B",
+    "GET /orders/{A's id}"
+  ],
+  "expected_result": "404",
+  "priority": "P0",
+  "type": "NEGATIVE",
+  "automation": "AUTOMATED",
+  "level": "authorization",
+  "role": "customer",
+  "result": "PASSED",
+  "evidence": [
+    {
+      "kind": "document",
+      "ref": "docs/qa/plan.md",
+      "environment": "documentation"
+    }
+  ]
+}

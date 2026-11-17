@@ -166,6 +166,35 @@
     "accepted_by": {
       "type": "string"
     },
+    "dod": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item",
+          "met"
+        ],
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "met": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"
+    },
     "approval_id": {
       "type": "string",
       "pattern": "^APR-[A-Za-z0-9-]+$"

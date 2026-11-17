@@ -24,7 +24,7 @@ These are the canonical section structures for reports produced by playbooks. Th
 - separates facts, assumptions and recommendations (GOV-EVID-002);
 - includes a Limitations section (GOV-PRIN-020).
 
-## T1 — Discovery report (from D06 §3, 15 sections)
+## T1 — Discovery report (from D06 §3, 15 sections, plus 4 added in D-47)
 
 1. Project overview
 2. Actual technology stack
@@ -41,8 +41,12 @@ These are the canonical section structures for reports produced by playbooks. Th
 13. Missing engineering capabilities
 14. Infrastructure limitations
 15. Risks and recommendations
+16. Other core inventory items (K070 items not covered above: file storage, background jobs, caching, configuration names, logging and monitoring, personal data)
+17. Extension blocks requested (K070)
+18. Candidates for other playbooks (K070 step 3: listed, not classified)
+19. Limitations and missing access
 
-Every finding has evidence, affected files, severity and confidence.
+Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discovery does not classify: severity and confidence belong to the playbooks that assess the candidates (D-47).
 
 ## T2 — Audit report (union of D12 §6 and D03 §10)
 

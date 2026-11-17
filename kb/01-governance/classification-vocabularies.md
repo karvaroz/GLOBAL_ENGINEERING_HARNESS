@@ -102,6 +102,19 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 | applicability | D05 §13 | MANDATORY, RECOMMENDED, OPTIONAL, NOT_APPLICABLE |
 | test_type | D07 §3 | POSITIVE, NEGATIVE, EDGE_CASE |
 
+## Validation status meanings (D-47)
+
+Used by K075 for each finding of a reviewed document.
+
+| Value | Meaning |
+|---|---|
+| CONFIRMED | The issue exists as described, with evidence. An accepted risk is CONFIRMED, with the acceptance recorded as the finding's disposition (GOV-TRC-002). |
+| PARTIALLY_CONFIRMED | Part of the issue exists; another part of the description, scope or location is wrong. The correction is recorded. |
+| FALSE_POSITIVE | The issue does not exist: the control or behaviour the finding says is missing is present. Includes register entries that record a verified control rather than a weakness. |
+| ALREADY_FIXED | The issue existed and is fixed in the reviewed revision; record the evidence level of the fix (K012). |
+| UNVERIFIABLE | The available access or evidence cannot establish it; name what would. |
+| OUT_OF_SCOPE | Not assessed: excluded, or in neither `focus_areas` nor `exclusions` (K075). |
+
 ## Disposition meanings (D01 §4, verbatim)
 
 | Value | Meaning |
@@ -202,6 +215,8 @@ BLOCKED and NOT_APPLICABLE may be entered from any state.
 - BLOCKED requires the blocker to be named.
 - NOT_APPLICABLE requires a justification.
 - DONE requires VERIFIED **and** acceptance by the approver (`accepted_by`).
+- The author sets IN_REVIEW when the work is ready for review. A reviewer who is not the author moves it to IMPLEMENTED_UNVERIFIED (K024), and a verifier who is not the author sets VERIFIED (K025). One non-author session may do both steps and records both.
+- Changes requested: from IN_REVIEW or IMPLEMENTED_UNVERIFIED the task returns to IN_PROGRESS, with the reason recorded.
 
 - **Concepts:** C050
 - **Sources:** D02§10; D05§9; D06§11; D10§11; decision-log D-03b
@@ -210,3 +225,4 @@ BLOCKED and NOT_APPLICABLE may be entered from any state.
 - **Verification:** Status transition validation.
 - **Enforceability:** E-DET
 - **Checks:** —
+- **Note:** Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A6): who sets each review status, and the changes-requested transition.

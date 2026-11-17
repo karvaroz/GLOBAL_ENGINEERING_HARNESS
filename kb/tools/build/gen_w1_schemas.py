@@ -18,6 +18,8 @@ PASS_LEVELS = ["IMPLEMENTED_IN_CODE"] + VERIFIED_LEVELS
 def when(field, cond, then):
     return {"if": {"properties": {field: cond}, "required": [field]}, "then": then}
 need_ev = {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}}}
+owner_ref = {"type": "string", "minLength": 1, "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"}
+dod_item = {"type": "object", "additionalProperties": False, "required": ["item", "met"], "properties": {"item": str_, "met": {"type": "boolean"}, "note": {"type": "string"}}}
 need_verif_ev = {"required": ["evidence"], "properties": {"evidence": {"minItems": 1, "contains": ref("verification_evidence")}}}
 need_prod_ev = {"required": ["evidence"], "properties": {"evidence": {"minItems": 1, "contains": ref("production_evidence")}}}
 
@@ -47,7 +49,7 @@ S("finding.schema.json", "K090", "Finding",
   {"id": {"type": "string", "pattern": "^FND-[A-Za-z0-9-]+$"},
    "title": str_, "description": str_, "domain": ref("domain"),
    "severity": ref("severity"), "confidence": ref("confidence"),
-   "locations": arr(ref("location")), "evidence": ev,
+   "locations": arr(ref("location")), "evidence": ev, "owner_ref": owner_ref,
    "impact": str_, "business_impact": {"type": "string"}, "exploitability": {"type": "string"},
    "root_cause": {"type": "string"}, "remediation": str_, "alternatives": arr({"type": "string"}),
    "verification_method": str_, "regression_tests": arr({"type": "string"}),
@@ -94,6 +96,7 @@ S("task.schema.json", "K091", "Task",
    "risks": arr({"type": "string"}), "regression_risk": {"type": "string"},
    "owner": {"type": "string", "description": "Role or agent"},
    "author": {"type": "string"}, "reviewer": {"type": "string"}, "accepted_by": {"type": "string"},
+   "dod": arr(dod_item), "owner_ref": owner_ref,
    "approval_id": {"type": "string", "pattern": "^APR-[A-Za-z0-9-]+$"},
    "waiver_ids": ids("WVR"),
    "deletions": arr({"type": "object", "required": ["kind", "ref"], "additionalProperties": False, "properties": {
@@ -120,18 +123,19 @@ S("test-case.schema.json", "K092", "Test case",
   "Functional / security / permission test case (D07 §3 fields).",
   ["D07 §3", "D07 §5", "D07 §6"],
   {"id": {"type": "string", "pattern": "^TC-[A-Za-z0-9-]+$"},
-   "requirement_ids": ids("REQ"), "acceptance_criterion_ids": ids("AC"),
+   "requirement_ids": ids("REQ"), "acceptance_criterion_ids": ids("AC"), "finding_ids": ids("FND"), "owner_ref": owner_ref,
    "scenario": str_, "preconditions": arr({"type": "string"}), "test_data": {"type": "string"},
    "steps": arr(str_, 1), "expected_result": str_,
    "priority": ref("priority"), "type": ref("test_type"), "automation": ref("automation_status"),
    "level": {"enum": ["unit", "integration", "api", "component", "functional", "e2e", "regression", "security", "authorization", "database", "smoke", "performance", "accessibility", "non_functional"]},
    "role": {"type": "string", "description": "User role exercised (permission matrix)"},
    "security": {"type": "object", "additionalProperties": False, "properties": {"attack_scenario": {"type": "string"}, "execution_method": {"type": "string"}, "expected_secure_behavior": {"type": "string"}, "severity": ref("severity"), "evidence_required": {"type": "string"}, "rule_ids": arr(ref("rule_id"))}},
-   "result": ref("test_result"), "run_id": {"type": "string"}, "blocker": {"type": "string"}, "evidence": ev},
+   "result": ref("test_result"), "run_id": {"type": "string", "pattern": "^RUN-[A-Za-z0-9-]+$"}, "blocker": {"type": "string"}, "evidence": ev},
   ["id", "scenario", "steps", "expected_result", "priority", "type", "automation", "result"],
-  {"allOf": [when("result", {"enum": ["PASSED", "FAILED", "INCONCLUSIVE"]}, {"required": ["run_id", "evidence"], "properties": {"evidence": {"minItems": 1}}}),
+  {"allOf": [when("result", {"enum": ["PASSED", "FAILED", "INCONCLUSIVE"]}, {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}},
+                  "anyOf": [{"required": ["run_id"]}, {"properties": {"evidence": {"contains": {"required": ["kind"], "properties": {"kind": {"enum": ["test_run", "command_output"]}}}}}}]}),
              when("result", {"const": "BLOCKED"}, {"required": ["blocker"]}),
-             {"anyOf": [{"properties": {"requirement_ids": {"minItems": 1}}, "required": ["requirement_ids"]}, {"properties": {"acceptance_criterion_ids": {"minItems": 1}}, "required": ["acceptance_criterion_ids"]}]}]})
+             {"anyOf": [{"properties": {"requirement_ids": {"minItems": 1}}, "required": ["requirement_ids"]}, {"properties": {"acceptance_criterion_ids": {"minItems": 1}}, "required": ["acceptance_criterion_ids"]}, {"properties": {"finding_ids": {"minItems": 1}}, "required": ["finding_ids"]}]}]})
 
 # K093 requirement
 S("requirement.schema.json", "K093", "Requirement",

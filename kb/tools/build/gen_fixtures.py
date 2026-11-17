@@ -57,6 +57,10 @@ tc = {"id": "TC-014", "requirement_ids": ["REQ-007"], "scenario": "Non-owner rea
 W('test-case', 'valid-passed', tc)
 W('test-case', 'invalid-passed-without-evidence', {k: v for k, v in tc.items() if k not in ('evidence', 'run_id')})
 W('test-case', 'invalid-no-requirement-link', {k: v for k, v in tc.items() if k != 'requirement_ids'})
+W('test-case', 'valid-finding-link', {**{k: v for k, v in tc.items() if k != 'requirement_ids'}, 'finding_ids': ['FND-0007']})
+W('test-case', 'valid-passed-test-run-without-run-id', {k: v for k, v in tc.items() if k != 'run_id'})
+W('test-case', 'invalid-passed-document-only', {**{k: v for k, v in tc.items() if k != 'run_id'}, 'evidence': [{'kind': 'document', 'ref': 'docs/qa/plan.md', 'environment': 'documentation'}]})
+W('test-case', 'invalid-bad-run-id', {**tc, 'run_id': 'run 3'})
 W('test-case', 'valid-blocked', {**{k: v for k, v in tc.items() if k not in ('evidence', 'run_id')}, "result": "BLOCKED", "blocker": "No staging environment"})
 W('test-case', 'invalid-blocked-without-blocker', {**{k: v for k, v in tc.items() if k not in ('evidence', 'run_id')}, "result": "BLOCKED"})
 

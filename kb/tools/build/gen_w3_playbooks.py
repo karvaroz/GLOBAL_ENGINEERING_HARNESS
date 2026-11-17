@@ -130,7 +130,7 @@ Also record where the documentation and the implementation disagree.
 """,
    [("Discovery report", "K099 T1", "`docs/engineering/discovery-report.md`"), ("Inventory facts", "Report tables with provenance", "same file")],
    ["Every core item has evidence or is marked UNKNOWN", "Every requested extension block is completed", "No secret values appear in the output", "Limitations section lists missing access"],
-   "Use report template **T1** (15 sections). Start the report with a provenance summary: the count of CONFIRMED, INFERRED and UNKNOWN items.\n\nThe project inventory (D05 §3 `project-inventory.md`, D-08 \"inventory\") is the set of inventory tables inside this report. It is not a separate file.",
+   "Use report template **T1**. Start the report with a provenance summary: the count of CONFIRMED, INFERRED and UNKNOWN items. A row that carries more than one label (for example code CONFIRMED, production UNKNOWN) counts once for each label.\n\nThe project inventory (D05 §3 `project-inventory.md`, D-08 \"inventory\") is the set of inventory tables inside this report. It is not a separate file.",
    {"inspection": ["Repository tree", "Manifests and lockfiles", "Configuration (names only)", "Schemas and migrations", "Routes and middleware", "CI workflows", "Tests", "Documentation"],
     "evidence": ["file:line or config path per inventory item"], "steps": ["Core inventory", "Extension blocks", "Provenance classification", "Candidate list", "Limitations"],
     "report_format": "report-templates.md T1", "acceptance": ["Discovery report complete per completion criteria"], "schemas": ["report-templates.md#T1"]})
@@ -210,7 +210,7 @@ PB('K072', 'security-audit-owasp-standards.md', 'Security Audit — OWASP Standa
                ("GOV-EVID-010", "no compliance claim"), ("GOV-AUTH-003", "authorized dynamic tests")],
    READONLY_ALLOWED, READONLY_PROHIBITED,
    """
-1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows.
+1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
 2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Assess privacy and sensitive-data protection against K050.
 3. **Validation.** For each potential issue, record:
    - the affected file and exact location;
@@ -261,7 +261,7 @@ PB('K073', 'security-testing-wstg.md', 'Security Testing — OWASP WSTG v4.2', [
                ("GOV-EVID-011", "coverage denominators"), ("AI-VERIFY-005", "existing controls"), ("AI-VERIFY-006", "unit test is not proof")],
    READONLY_ALLOWED, READONLY_PROHIBITED + ["Production penetration tests or data modification (GOV-AUTH-003, GOV-AUTH-007)", "Denial-of-service or load-flooding tests outside the conditions of GOV-AUTH-003 (D-31)"],
    """
-1. **Repository discovery.** Run K070 with the `security` extension. Record the confirmed architecture, entry points, trust boundaries, external dependencies, authentication and authorization flows, initial attack surface, and limitations.
+1. **Repository discovery.** Run K070 with the `security` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001). Record the confirmed architecture, entry points, trust boundaries, external dependencies, authentication and authorization flows, initial attack surface, and limitations.
 2. **Test matrix.** For every WSTG v4.2 test ID in K110, record:
    - applicability;
    - application or component;
@@ -429,7 +429,7 @@ PB('K075', 'review-validation.md', 'Review Validation', ['GOV', 'AI-VERIFY'], AU
                ("GOV-PRIN-014", "respect exclusions"), ("GOV-TRC-002", "finding disposition")],
    READONLY_ALLOWED, READONLY_PROHIBITED + ["Any artifact other than the validation report and its registers (in-place updates of the reviewed findings and tasks are part of the registers)"],
    """
-1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on; otherwise run K070 with the `review` extension.
+1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on, even if it was made with another extension: add the `review` extension items inline. Otherwise run K070 with the `review` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001). Assess only the `focus_areas`; list anything that is in neither `focus_areas` nor `exclusions` as not assessed (OUT_OF_SCOPE, with that reason).
 2. **Analyse the review document.** Extract every finding with its ID, description, affected components, reported severity, evidence and proposed solution. Group the findings into categories. None of them is a fact yet.
 3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests. Where the reviewed finding is already a register record, record the validation in that record (its `review_validation` block and any corrected fields) and update its tasks in place (GOV-PRIN-019); create a new record only for a finding that has none. Re-check control-assessment rows that relate to a finding; list the other rows as not re-validated in the report's limitations.
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
@@ -437,7 +437,7 @@ PB('K075', 'review-validation.md', 'Review Validation', ['GOV', 'AI-VERIFY'], AU
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
 7. **Roadmap.** Group tasks (K091) into phases by priority, dependencies, implementation order, regression risk, parallelization and testing. Each task must be implementable by another agent without rediscovery.
 """,
-   [("Validation report and plan", "K099 T2 + T5", "`docs/reviews/code-review-validation-and-implementation-plan.md`"), ("Findings", "K090 with `review_validation` extension", "`docs/registers/findings`"), ("Trace links", "K094", "rows of the T5 matrix in the validation report"), ("Tasks", "K091", "`docs/registers/tasks`")],
+   [("Validation report and plan", "D04 §8 sections (Final report below) + K099 T5", "`docs/reviews/code-review-validation-and-implementation-plan.md`; a second run on the same branch writes `docs/reviews/code-review-validation-<YYYY-MM-DD>-<subject>.md`"), ("Findings", "K090 with `review_validation` extension", "`docs/registers/findings`"), ("Trace links", "K094", "rows of the T5 matrix in the validation report"), ("Tasks", "K091", "`docs/registers/tasks`")],
    ["Every in-scope original finding assessed", "Every classification has evidence", "False positives and existing fixes documented", "Additional issues investigated", "Root causes and solutions clearly explained", "Dependencies and priorities established", "Every actionable finding has a task with tests and acceptance criteria", "Traceability matrix complete", "Report complete and internally consistent", "No source code or configuration modified"],
    """
 Report sections, following D04 §8:

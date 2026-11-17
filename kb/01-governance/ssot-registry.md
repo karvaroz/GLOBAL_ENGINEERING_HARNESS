@@ -65,6 +65,7 @@ When a project already has an owner artifact for an information type, that artif
 - **Verification:** Discovery report records existing owners.
 - **Enforceability:** E-JUDG
 - **Checks:** —
+- **Note:** A harness JSON sidecar (DOC-ENG-007) that mirrors an owner entry through `owner_ref` is derived, not a second owner (D-47).
 
 ### GOV-SSOT-003 · MUST
 
@@ -89,3 +90,4 @@ Before creating a new folder or document type in a project, check for an existin
 - **Verification:** Review.
 - **Enforceability:** E-JUDG
 - **Checks:** —
+- **Note:** In an unattended harness run nobody can accept the recommendation, so the playbook's default location is used and the recommendation is recorded in the run's report for the owner to confirm (D-47, pilot 2 follow-up A8).

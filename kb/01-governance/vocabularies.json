@@ -380,10 +380,12 @@
       "Critical (D13 §7 priority)": "P0",
       "High (D13 §7 priority)": "P1",
       "Medium (D13 §7 priority)": "P2",
-      "Low (D13 §7 priority)": "P3"
+      "Low (D13 §7 priority)": "P3",
+      "P1 now / P2 next / P3 later (project scales without P0)": "map per project and record the mapping once in its owner artifact; P0 stays reserved for K013's definition (D-47)"
     },
     "severity": {
-      "Critical/High/Medium/Low (D06 §11 'priority')": "same severity value"
+      "Critical/High/Medium/Low (D06 §11 'priority')": "same severity value",
+      "Info (project registers)": "Informational (D-47)"
     },
     "work_status": {
       "Not Started": "NOT_STARTED",
@@ -396,6 +398,7 @@
       "Production verified": "evidence_level=VERIFIED_PRODUCTION (evidence per GOV-AUTH-009); work_status as for 'Tested locally'",
       "In review": "IN_REVIEW",
       "Partially implemented (D05, D12)": "IN_PROGRESS for tasks; the PARTIAL verdict for controls (D-44)",
+      "Fixed (project registers)": "IMPLEMENTED_UNVERIFIED, VERIFIED or DONE, by the evidence and acceptance actually recorded (D-47)",
       "Done": "DONE (requires accepted_by)"
     },
     "test_result": {
@@ -410,7 +413,8 @@
     "effort": {
       "Small": "S",
       "Medium": "M",
-      "Large": "L"
+      "Large": "L",
+      "S/M/L defined in days (project registers)": "S/M/L by relative size only; drop the day values (GOV-VOC-004, D-47)"
     },
     "complexity": {
       "Low": "LOW",

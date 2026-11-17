@@ -84,6 +84,22 @@ def split_list(v):
     return [] if v in ('—', '-', '') else [x.strip() for x in re.split(r'[;,]', v) if x.strip()]
 
 
+def schema_validator(jsonschema, schemas, name, base_dir):
+    """Validator for schemas[name] that resolves the KB's local $refs. Uses `referencing` when installed
+    (jsonschema >= 4.18), otherwise jsonschema's RefResolver, so the check runs with either (D-47 A4)."""
+    try:
+        from referencing import Registry, Resource
+        reg = Registry().with_resources([(n, Resource.from_contents(o)) for n, o in schemas.items()])
+        return jsonschema.Draft202012Validator(schemas[name], registry=reg)
+    except ImportError:
+        store = {}
+        for n, o in schemas.items():
+            store[n] = o
+            store['file://' + os.path.join(base_dir, n)] = o
+        res = jsonschema.RefResolver(base_uri='file://' + os.path.join(base_dir, name), referrer=schemas[name], store=store)
+        return jsonschema.Draft202012Validator(schemas[name], resolver=res)
+
+
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
@@ -356,12 +372,11 @@ def main():
     fixtures_dir = os.path.join(here, 'fixtures')
     try:
         import jsonschema
-        from referencing import Registry, Resource
     except ImportError:
         rep.add('CHK-KB-SCHEMA-SAMPLES', 'N/A', 'jsonschema not installed; run with .venv/Scripts/python (see requirements-dev.txt)', blocking=False)
     else:
         schemas = {f.split('/', 1)[1]: o for f, o in data.items() if f.startswith('06-schemas/') and f.endswith('.schema.json')}
-        registry = Registry().with_resources([(name, Resource.from_contents(o)) for name, o in schemas.items()])
+        sdir = os.path.join(a.kb, '06-schemas')
         xerrs, n_ok = [], 0
         for name, o in schemas.items():
             try:
@@ -373,7 +388,7 @@ def main():
             sname = stem + '.schema.json'
             if sname not in schemas:
                 xerrs.append(f"fixtures/{stem}: no schema {sname}"); continue
-            validator = jsonschema.Draft202012Validator(schemas[sname], registry=registry)
+            validator = schema_validator(jsonschema, schemas, sname, sdir)
             for fx in sorted(os.listdir(os.path.join(fixtures_dir, stem))):
                 inst = json.load(open(os.path.join(fixtures_dir, stem, fx), encoding='utf-8'))
                 errors = list(validator.iter_errors(inst))
@@ -403,9 +418,8 @@ def main():
         skill_schema = data.get('06-schemas/skill.schema.json')
         try:
             import jsonschema
-            from referencing import Registry, Resource
-            reg2 = Registry().with_resources([(f.split('/', 1)[1], Resource.from_contents(o)) for f, o in data.items() if f.startswith('06-schemas/')])
-            sv = jsonschema.Draft202012Validator(skill_schema, registry=reg2)
+            s2 = {f.split('/', 1)[1]: o for f, o in data.items() if f.startswith('06-schemas/')}
+            sv = schema_validator(jsonschema, s2, 'skill.schema.json', os.path.join(a.kb, '06-schemas'))
         except ImportError:
             sv = None
         for d in playbooks:

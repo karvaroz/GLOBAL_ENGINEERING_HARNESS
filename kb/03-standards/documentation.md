@@ -152,7 +152,7 @@ Every engineering standard a project adopts or writes for itself defines: its ob
 
 ### DOC-ENG-007 · MUST
 
-When the harness creates a register under the default layout (DOC-ENG-001), it stores one JSON file per record, named after the record's ID (for example `docs/registers/findings/FND-001.json`), and each file validates against the record's schema (K089–K095). A register that a project already owns keeps its own format (GOV-SSOT-002).
+When the harness creates a register under the default layout (DOC-ENG-001), it stores one JSON file per record, named after the record's ID (for example `docs/registers/findings/FND-001.json`), and each file validates against the record's schema (K089–K095). A register that a project already owns keeps its own format (GOV-SSOT-002). In that case the harness also writes each record it creates or changes as a JSON sidecar in the same default layout, with `owner_ref` naming the owner-register entry it mirrors (`path#entry-id`). The owner entry stays authoritative; the sidecar is derived from it and exists so the harness-output checks can read the work.
 
 - **Concepts:** —
 - **Sources:** w6-pilot-report.md F1
@@ -161,4 +161,4 @@ When the harness creates a register under the default layout (DOC-ENG-001), it s
 - **Verification:** Schema validation of every file in the register folders.
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
-- **Note:** Codifies the format both pilot sessions chose independently. Approved by Karina Vargas Rios on 2026-11-17 (D-39, W6 follow-ups pack).
+- **Note:** Codifies the format both pilot sessions chose independently. Approved by Karina Vargas Rios on 2026-11-17 (D-39, W6 follow-ups pack). Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A2): JSON sidecars with `owner_ref` when the project owns the register.

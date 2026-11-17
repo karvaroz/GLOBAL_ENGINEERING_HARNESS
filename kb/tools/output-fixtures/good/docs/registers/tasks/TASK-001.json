@@ -32,5 +32,6 @@
       "environment": "local",
       "description": "unit suite"
     }
-  ]
+  ],
+  "owner_ref": "docs/backlog.md#BL-001"
 }

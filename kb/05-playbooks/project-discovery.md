@@ -130,7 +130,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Final report
 
-Use report template **T1** (15 sections). Start the report with a provenance summary: the count of CONFIRMED, INFERRED and UNKNOWN items.
+Use report template **T1**. Start the report with a provenance summary: the count of CONFIRMED, INFERRED and UNKNOWN items. A row that carries more than one label (for example code CONFIRMED, production UNKNOWN) counts once for each label.
 
 The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the set of inventory tables inside this report. It is not a separate file.
 

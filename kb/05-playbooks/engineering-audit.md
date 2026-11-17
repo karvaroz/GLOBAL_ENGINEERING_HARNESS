@@ -37,7 +37,7 @@ When the user asks for a general audit or health check of an existing project. F
 
 ## Required context
 
-Load these KB documents, plus their `depends_on` closure: K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K099.
+Load these KB documents, plus their `depends_on` closure: K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K099, K090, K091, K095, K022.
 
 ## Governing rules
 
@@ -85,7 +85,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Procedure
 
-1. Run **K070** with the `audit` extension.
+1. Run **K070** with the `audit` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
 2. Assess each area, recording controls with K095 and problems with K090. For security findings, take the ASVS 5.0.0 chapter and WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006).
 
 | Area | What to assess | Standards |
@@ -183,7 +183,11 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "K048",
     "K049",
     "K062",
-    "K099"
+    "K099",
+    "K090",
+    "K091",
+    "K095",
+    "K022"
   ],
   "inspection_procedure": [
     "K070 audit extension",

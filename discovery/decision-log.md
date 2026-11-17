@@ -838,4 +838,20 @@ Facts verified 2026-11-17: PHP supported branches 8.2–8.5 (php.net), Composer 
 | A2 | Option a: JSON sidecar records under `docs/registers/` that point to the owner-register entry they mirror (`owner_ref`) |
 | A3–A11 | Approved as proposed |
 
-Pilot 2 outcome recorded: K071 precision 15 of 16, 0 false positives; 2 of 2 approved tasks reached DONE through independent verification and the user's acceptance; Q2 and Q4 still open. Implementation of D-47 is recorded below when done.
+Pilot 2 outcome recorded: K071 precision 15 of 16, 0 false positives; 2 of 2 approved tasks reached DONE through independent verification and the user's acceptance; Q2 and Q4 still open. **Implemented 2026-11-17:**
+
+| Item | Done |
+|---|---|
+| A1 | Draft `discovery/k082-implementation-playbook-draft.md` with 4 open questions; not in `kb/` until its text is approved |
+| A2 | DOC-ENG-007 amended (JSON sidecars with `owner_ref`); GOV-SSOT-002 note; `owner_ref` in the finding, task and test-case schemas; new report-only CHK-OWNER-REF with good and bad fixtures |
+| A3 | Test cases may link to findings; `run_id` follows `RUN-<date>-<nn>` (K016) and is optional when a `test_run` or `command_output` reference is present; tasks get a `dod` checklist; vocabulary mappings for common project scales |
+| A4 | `check_outputs.py` and `kb_check.py` resolve schema `$ref`s without `referencing`; a schema step that cannot run reports FAIL; self-test requires PASS on good fixtures when `jsonschema` is installed. **Side effect found:** two good fixtures had never been schema-valid (the step had never run); fixed |
+| A5 | GOV-AUTH-001 amended: suites that start services are dynamic tests; restoring tracked state changed by the project's own tooling is allowed and recorded |
+| A6 | GOV-VOC-005 amended: who sets each review status; changes-requested transition |
+| A7 | K075: report format, second-run file name, items in neither focus nor exclusions, discovery reuse across extensions; K013 validation-status meanings |
+| A8 | K071, K072, K073, K075 load matching profiles (K061); K071 context adds K090, K091, K095, K022; K099 T1 gains 4 sections and drops the contradictory line; GOV-SSOT-004 note; K070 mixed-row provenance count |
+| A9 | Adapter manifest adds K024 and K025; `dist/adapters` regenerated |
+| A10 | K063 SEC-PHP-001 and INF-PHP-001 amended; SEC-PHP-008 note (waiver route) |
+| A11 | K100 conditions updated; CHK-MIGRATION-REVERSIBLE is E-JUDG, report-only permanently; CHK-RTM-COMPLETE covers finding-driven fixes |
+
+Full rebuild reproduces `kb/`; `kb_check.py` 19 pass, 0 n/a with `jsonschema` installed; `check_outputs.py --self-test` passes with and without `jsonschema`; gitleaks: no leaks.

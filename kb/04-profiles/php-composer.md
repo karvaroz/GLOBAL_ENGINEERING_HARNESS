@@ -103,7 +103,7 @@ Check code style with PHP_CodeSniffer or PHP-CS-Fixer, locally and in CI. Use th
 
 ### SEC-PHP-001 · MUST
 
-For an application, commit `composer.lock`. In CI and deployment, install with `composer install`, never `composer update`, and run `composer validate`.
+For an application, commit `composer.lock` for every Composer manifest the project uses: the one that defines what runs in production and, where only the tooling uses Composer, the tooling manifest. In CI and deployment, install with `composer install`, never `composer update`, and run `composer validate`.
 
 - **Concepts:** —
 - **Sources:** D09§2; SEC-SUPPLY-005
@@ -112,7 +112,7 @@ For an application, commit `composer.lock`. In CI and deployment, install with `
 - **Verification:** `composer.lock` is tracked; CI and deployment scripts use `composer install`.
 - **Enforceability:** E-DET
 - **Checks:** CHK-LOCKFILE
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-46, PHP profile approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-46, PHP profile approval pack). Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A10): covers a tooling-only Composer manifest.
 
 ### SEC-PHP-002 · MUST
 
@@ -203,7 +203,7 @@ Configure native sessions with `session.use_strict_mode=1`, `session.use_only_co
 - **Verification:** Effective configuration (`php -i` or `ini_get`) in each environment; code review of login and role-change paths.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-46, PHP profile approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-46, PHP profile approval pack). A project that relies on an equivalent control instead of a listed setting needs a waiver (K015), because a profile cannot relax its rules (GOV-PROF-003). Added on 2026-11-17 (D-47, pilot 2 follow-up A10).
 
 ### SEC-PHP-009 · MUST
 
@@ -246,7 +246,7 @@ Use PHPUnit, or Pest if the project already uses it, for unit and integration te
 
 ### INF-PHP-001 · MUST
 
-Run production only on a PHP branch that is under active or security support (php.net supported versions). Declare the supported range in `composer.json` (`require.php`) and test every declared version in CI. Record the branch's end-of-security-support date in the debt register (CQ-DEBT-001) with an upgrade task; the project sets the lead time.
+Run production only on a PHP branch that is under active or security support (php.net supported versions). Declare the supported range where the production runtime is defined: in `composer.json` (`require.php`) when production installs Composer dependencies, otherwise in the deployment configuration or the project's documented platform requirements. Test every declared version in CI. Record the branch's end-of-security-support date in the debt register (CQ-DEBT-001) with an upgrade task; the project sets the lead time.
 
 - **Concepts:** —
 - **Sources:** SEC-SUPPLY-001; CQ-DEBT-001; php.net supported versions (2026-11-17)
@@ -255,4 +255,4 @@ Run production only on a PHP branch that is under active or security support (ph
 - **Verification:** `composer.json` platform requirement; CI matrix; debt-register entry.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-46, PHP profile approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-46, PHP profile approval pack). Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A10): where to declare the version when production has no Composer dependencies.

@@ -80,7 +80,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Procedure
 
-1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on; otherwise run K070 with the `review` extension.
+1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on, even if it was made with another extension: add the `review` extension items inline. Otherwise run K070 with the `review` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001). Assess only the `focus_areas`; list anything that is in neither `focus_areas` nor `exclusions` as not assessed (OUT_OF_SCOPE, with that reason).
 2. **Analyse the review document.** Extract every finding with its ID, description, affected components, reported severity, evidence and proposed solution. Group the findings into categories. None of them is a fact yet.
 3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests. Where the reviewed finding is already a register record, record the validation in that record (its `review_validation` block and any corrected fields) and update its tasks in place (GOV-PRIN-019); create a new record only for a finding that has none. Re-check control-assessment rows that relate to a finding; list the other rows as not re-validated in the report's limitations.
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
@@ -94,7 +94,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
-| Validation report and plan | K099 T2 + T5 | `docs/reviews/code-review-validation-and-implementation-plan.md` |
+| Validation report and plan | D04 §8 sections (Final report below) + K099 T5 | `docs/reviews/code-review-validation-and-implementation-plan.md`; a second run on the same branch writes `docs/reviews/code-review-validation-<YYYY-MM-DD>-<subject>.md` |
 | Findings | K090 with `review_validation` extension | `docs/registers/findings` |
 | Trace links | K094 | rows of the T5 matrix in the validation report |
 | Tasks | K091 | `docs/registers/tasks` |
