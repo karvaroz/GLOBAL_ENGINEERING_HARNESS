@@ -628,6 +628,17 @@ def main():
         rep.add('CHK-KB-OUTPUT-CHECKS', 'FAIL' if _probs else 'PASS',
                 '; '.join(_probs[:10]) or 'check_outputs.py self-test: good fixture clean, every planted violation caught')
 
+    # --- Supabase project checks self-test (K060, D-50): check_supabase.py must catch every planted problem ---
+    _sp = os.path.join(here, 'check_supabase.py')
+    if not os.path.exists(_sp):
+        rep.add('CHK-KB-PROJECT-CHECKS', 'N/A', 'check_supabase.py not present', blocking=False)
+    else:
+        _spec = _ilu.spec_from_file_location('check_supabase', _sp)
+        _cs = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cs)
+        _probs = _cs.self_test()
+        rep.add('CHK-KB-PROJECT-CHECKS', 'FAIL' if _probs else 'PASS',
+                '; '.join(_probs[:10]) or 'check_supabase.py self-test: good repository clean, every planted problem caught')
+
     # --- Generated agent adapters (W5, D-06, AI-INSTR-001): dist/adapters must match a fresh generation ---
     dist = os.path.join(os.path.dirname(os.path.dirname(here)), 'dist', 'adapters')
     if not os.path.isdir(dist):

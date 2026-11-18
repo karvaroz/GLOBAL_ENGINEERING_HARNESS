@@ -27,7 +27,7 @@ Three groups:
 |---|---|---|
 | A. KB checks | This knowledge base | `kb/tools/kb_check.py` |
 | B. Harness-output checks | A project's harness registers and reports | `kb/tools/check_outputs.py` (`--strict` makes FAIL exit 1) |
-| C. Project checks | A target repository | Project tooling, chosen from K111; harness implementation planned |
+| C. Project checks | A target repository | Project tooling, chosen from K111. Harness implementation so far: the four Supabase checks in `kb/tools/check_supabase.py` (K060) |
 
 **Mode columns:** *Before D-40* is the mode until 2026-11-17; *Mode* is the mode approved in D-40 and now in effect. Evidence for each change comes from the W6 pilot (`discovery/w6-pilot-report.md`). Blocking harness-output checks are enforced by `check_outputs.py --strict`.
 
@@ -55,6 +55,7 @@ Three groups:
 | CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
 | CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
+| CHK-KB-PROJECT-CHECKS | `check_supabase.py` self-test catches every planted problem (D-50) | — (new) | Blocking | — |
 
 ## B. Harness-output checks (§6.2)
 
@@ -102,10 +103,10 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL) |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | Implement first |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
-| CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | Implement first (catalog query or advisor lints 0013, 0007); then run on a Supabase project (D-50) |
-| CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | Implement first (`pg_proc` inventory with search_path, schema and EXECUTE grants); E-TOOL (D-50) |
-| CHK-SERVICE-KEY-CLIENT | SEC-SUPA-007 | Deferred | Report-only | Implement first (search client source, build output and public env-var names); then run on a Supabase project (D-50) |
-| CHK-SUPA-ADVISORS | SEC-SUPA-002 … -006, -010, -011 | — | Report-only | New (D-50): `supabase db advisors --type security`; ERROR lints are findings, WARN lints triaged. Needs the Supabase CLI and a local stack or non-production branch |
+| CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
+| CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |
+| CHK-SERVICE-KEY-CLIENT | SEC-SUPA-007 | Deferred | Report-only | `check_supabase.py`: tracked files, public env-var names, client files, optional `--build-dir`. First run: 0 on 1,927 tracked files (no built output scanned). Needs a run with a real exposure, or a less mature repository (Q2) |
+| CHK-SUPA-ADVISORS | SEC-SUPA-002 … -006, -010, -011 | — | Report-only | New (D-50). `check_supabase.py --advisors-json` triages saved advisor output (ERROR = FAIL, WARN = WARN). Producing the file needs the local stack or a non-production branch (a dynamic test, GOV-AUTH-001). Not yet run on real output |
 
 ## How a check moves to blocking
 
