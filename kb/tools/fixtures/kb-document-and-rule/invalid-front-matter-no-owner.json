@@ -1,0 +1,43 @@
+{
+  "front_matter": {
+    "id": "K010",
+    "title": "Operating Principles",
+    "layer": "governance",
+    "domains": [
+      "GOV"
+    ],
+    "scope": "universal",
+    "modes": [
+      "greenfield"
+    ],
+    "status": "approved",
+    "version": "1.0.0",
+    "last_reviewed": "2026-11-18",
+    "depends_on": [
+      "K001"
+    ],
+    "related": [],
+    "sources": [
+      "D05 §2"
+    ],
+    "supersedes": []
+  },
+  "rules": [
+    {
+      "id": "GOV-PRIN-001",
+      "level": "MUST",
+      "statement": "Inspect before changing.",
+      "concepts": [
+        "C001"
+      ],
+      "sources": [
+        "D05§2"
+      ],
+      "origin": "source",
+      "status": "approved",
+      "verification": "Review.",
+      "enforceability": "E-JUDG",
+      "checks": []
+    }
+  ]
+}

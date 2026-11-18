@@ -5,10 +5,10 @@ layer: playbook
 domains: [QA, REQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K070, K020, K045, K016, K032, K034, K092, K093, K094]
 related: [K077, K072]
 sources: [D07]

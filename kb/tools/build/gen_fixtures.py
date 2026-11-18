@@ -127,6 +127,14 @@ W('dependency-record', 'valid', dep)
 W('dependency-record', 'invalid-no-alternatives', {**dep, "alternatives": []})
 W('dependency-record', 'invalid-maintenance-without-maintainers', {**dep, "maintenance": {"last_release": "2026-10-02"}})
 W('dependency-record', 'invalid-vulnerabilities-not-checked', {k: v for k, v in dep.items() if k != "vulnerabilities"})
+kbdoc = {"front_matter": {"id": "K010", "title": "Operating Principles", "layer": "governance", "domains": ["GOV"], "scope": "universal",
+                          "modes": ["greenfield"], "status": "approved", "version": "1.0.0", "owner": "kb-maintainer", "last_reviewed": "2026-11-18",
+                          "depends_on": ["K001"], "related": [], "sources": ["D05 §2"], "supersedes": []},
+         "rules": [{"id": "GOV-PRIN-001", "level": "MUST", "statement": "Inspect before changing.", "concepts": ["C001"], "sources": ["D05§2"],
+                    "origin": "source", "status": "approved", "verification": "Review.", "enforceability": "E-JUDG", "checks": []}]}
+W('kb-document-and-rule', 'valid', kbdoc)
+W('kb-document-and-rule', 'invalid-rule-level-info', {**kbdoc, "rules": [{**kbdoc["rules"][0], "level": "INFO"}]})
+W('kb-document-and-rule', 'invalid-front-matter-no-owner', {**kbdoc, "front_matter": {k: v for k, v in kbdoc["front_matter"].items() if k != "owner"}})
 W('waiver', 'valid', {"id": "WVR-001", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "Legacy module has no test harness yet", "risk_accepted": "Regression undetected until TASK-040",
     "approver": "human:approver-1", "granted_at": "2026-11-12", "expires_at": "2027-02-12", "review_at": "2027-01-12"})
 W('waiver', 'invalid-no-expiry', {"id": "WVR-002", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "x", "risk_accepted": "y", "approver": "z", "granted_at": "2026-11-12", "review_at": "2027-01-12"})

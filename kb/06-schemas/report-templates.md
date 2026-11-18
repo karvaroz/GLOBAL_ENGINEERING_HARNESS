@@ -5,10 +5,10 @@ layer: schema
 domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K012, K013]
 related: [K095, K070, K071]
 sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8]
@@ -75,6 +75,15 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 8. Outstanding risks
 9. Remaining tasks
 10. Recommended next steps
+
+**Verification variant (D-55).** A verifier's report (K082) uses these sections instead of sections 2–7; sections 1 and 8–10 above still apply:
+
+1. Verdict and resulting status (VERIFIED, BLOCKED or IN_PROGRESS), with `review_outcome` and `verification_outcome` (K091)
+2. Independence: the verifier's and the authors' identities, and what the verifier worked from (GOV-AUTH-011, AI-VERIFY-001)
+3. Implementer claims checked: each claim, held or not held, with its evidence
+4. Runs performed (K016 run IDs), including "fails before, passes after"
+5. Defects and concerns, each with its severity
+6. Records changed, and what would unblock a BLOCKED task
 
 ## T4 — Executive summary block (union of D03 §11, D08 §9, D09 §9, D07 FINAL REPORT)
 

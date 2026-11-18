@@ -5,10 +5,10 @@ layer: playbook
 domains: [ARC, INF, INF-COST]
 scope: universal
 modes: [brownfield-audit, brownfield-feature]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K070, K030, K049, K052, K036, K048, K026, K017]
 related: [K039, K023]
 sources: [D11]

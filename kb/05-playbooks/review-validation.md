@@ -5,10 +5,10 @@ layer: playbook
 domains: [GOV, AI-VERIFY]
 scope: universal
 modes: [brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K070, K025, K012, K013, K016, K090, K091, K094]
 related: [K071, K072, K073]
 sources: [D04]

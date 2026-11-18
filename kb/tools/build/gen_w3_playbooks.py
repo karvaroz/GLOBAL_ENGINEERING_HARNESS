@@ -32,8 +32,8 @@ def PB(kid, fname, title, domains, modes, depends, related, sources, purpose, wh
              "inputs": [{"name": n, "description": d, "required": req} for n, req, d in params],
              "outputs": skill_extra['schemas'], "depends_on": depends}
     body += "## Skill definition (machine-readable, K096)\n\n```json skill\n" + json.dumps(skill, indent=2, ensure_ascii=False) + "\n```\n"
-    fm = FM(id=kid, title=title, layer='playbook', domains=domains, scope='universal', modes=modes, status='draft', version='0.1.0',
-            owner='unassigned', last_reviewed='2026-11-12', depends_on=depends, related=related, sources=sources, supersedes=[])
+    fm = FM(id=kid, title=title, layer='playbook', domains=domains, scope='universal', modes=modes, status='approved', version='1.0.0',
+            owner='kb-maintainer', last_reviewed='2026-11-18', depends_on=depends, related=related, sources=sources, supersedes=[])
     p = os.path.join(kb, '05-playbooks', fname); os.makedirs(os.path.dirname(p), exist_ok=True)
     if fname in FROZEN and os.path.exists(p):
         print(f"skip 05-playbooks/{fname}: edited in kb/ under D-37, edit it there"); return

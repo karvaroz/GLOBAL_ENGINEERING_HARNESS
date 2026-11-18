@@ -37,7 +37,7 @@ Three groups:
 |---|---|---|---|---|
 | CHK-KB-JSON-WELLFORMED | JSON files parse | Blocking | Blocking | — |
 | CHK-KB-CATALOG | Catalog matches files on disk | Blocking | Blocking | — |
-| CHK-KB-FRONTMATTER | Front-matter valid (K097) | Blocking | Blocking | — |
+| CHK-KB-FRONTMATTER | Front-matter valid (K097); since D-55 also every document's front matter and rules validated against K097 itself where jsonschema is installed | Blocking | Blocking | — |
 | CHK-KB-LAYER-DIRECTION | `depends_on` follows layer order, no cycles | Blocking | Blocking | — |
 | CHK-KB-RULE-ID-UNIQUE | Rule IDs and fields well-formed and unique | Blocking | Blocking | — |
 | CHK-KB-PROVENANCE | Every rule has sources; approved new rules name an approver | Blocking (pending-approver list report-only) | Same | — |
@@ -55,6 +55,7 @@ Three groups:
 | CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
 | CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
+| CHK-KB-DOC-STATUS | Every `approved` document meets the D-53 criteria: rules and `depends_on` approved (schemas count when a review decision names them: K087–K097 in D-55), version ≥ 1.0.0, owner set | — (new, D-55) | Blocking | — |
 | CHK-KB-PROJECT-CHECKS | `check_supabase.py` and `check_project.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
 
 ## B. Harness-output checks (§6.2)

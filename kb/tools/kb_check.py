@@ -80,6 +80,36 @@ def parse_rules(body):
     return rules
 
 
+# Schemas have no front matter: one counts as approved only when a schema review decision names it (D-53).
+# D-55 R1 reviewed K087-K097. A new schema joins this set only through a later review decision.
+SCHEMAS_REVIEWED = {f'K{n:03d}' for n in range(87, 98)}
+
+
+def doc_status_errors(doc_fm, rules, reviewed_schemas=frozenset()):
+    """D-53 / D-55 R4: an approved document keeps meeting the 1.0 criteria."""
+    approved = {i for i, fm in doc_fm.items() if fm.get('status') == 'approved'} | set(reviewed_schemas)
+    errs = []
+    by_id = {}
+    for r in rules:
+        by_id.setdefault(r.get('doc_id'), []).append(r)
+    for did in sorted(i for i, fm in doc_fm.items() if fm.get('status') == 'approved'):
+        fm = doc_fm[did]
+        bad_rules = [r['id'] for r in by_id.get(did, []) if r['fields'].get('Status') != 'approved']
+        if bad_rules:
+            errs.append(f"{did}: approved document has rules not approved: {', '.join(bad_rules)}")
+        dep = [d for d in fm.get('depends_on', []) if d not in approved]
+        if dep:
+            errs.append(f"{did}: approved document depends on documents not approved: {', '.join(dep)}")
+        try:
+            if tuple(int(x) for x in fm.get('version', '0.0.0').split('.')) < (1, 0, 0):
+                errs.append(f"{did}: approved document has version {fm.get('version')} (needs 1.0.0 or later)")
+        except ValueError:
+            errs.append(f"{did}: version not semver")
+        if fm.get('owner', 'unassigned') in ('', 'unassigned'):
+            errs.append(f"{did}: approved document has no owner")
+    return errs
+
+
 def split_list(v):
     return [] if v in ('—', '-', '') else [x.strip() for x in re.split(r'[;,]', v) if x.strip()]
 
@@ -153,7 +183,7 @@ def main():
     rep.add('CHK-KB-CATALOG', 'FAIL' if errs else 'PASS', '; '.join(errs) or f"{len(docs)} artifacts catalogued, {sum(1 for d in docs.values() if d['status']=='written')} written")
 
     # --- Front-matter + rules ---
-    fm_errs, rules, doc_fm, bodies = [], [], {}, {}
+    fm_errs, rules, doc_fm, bodies, fm_by_path = [], [], {}, {}, {}
     for f in sorted(md_files):
         text = open(os.path.join(kb, f), encoding='utf-8').read().replace('\r\n', '\n')
         try:
@@ -168,6 +198,7 @@ def main():
                 fm_errs.append(f"{f}: missing '{k}'")
         did = fm.get('id', '')
         doc_fm[did] = fm
+        fm_by_path[f] = fm
         cat = docs.get(did)
         if not cat:
             fm_errs.append(f"{f}: id {did} not in catalog")
@@ -191,9 +222,22 @@ def main():
         if not fm.get('sources'):
             fm_errs.append(f"{f}: sources empty")
         for r in parse_rules(body):
-            r['doc'] = f
+            r['doc'], r['doc_id'] = f, did
             rules.append(r)
     rep.add('CHK-KB-FRONTMATTER', 'FAIL' if fm_errs else 'PASS', '; '.join(fm_errs) or f"{len(doc_fm)} documents valid")
+
+    # --- Document status (D-53 criteria, D-55 R4) ---
+    _probe = doc_status_errors({'KX1': {'status': 'approved', 'version': '0.1.0', 'owner': 'unassigned', 'depends_on': ['KX2']},
+                                'KX2': {'status': 'draft'}},
+                               [{'id': 'GOV-X-001', 'doc_id': 'KX1', 'doc': 'x', 'fields': {'Status': 'draft'}}])
+    if len(_probe) != 4:
+        rep.add('CHK-KB-DOC-STATUS', 'FAIL', f'self-test: expected 4 problems on the planted document, got {len(_probe)}')
+    else:
+        _ds = doc_status_errors(doc_fm, rules, SCHEMAS_REVIEWED)
+        _n = sum(1 for fm in doc_fm.values() if fm.get('status') == 'approved')
+        rep.add('CHK-KB-DOC-STATUS', 'FAIL' if _ds else 'PASS', '; '.join(_ds[:10]) or
+                f"{_n} approved documents meet the D-53 criteria (rules and dependencies approved, version >= 1.0.0, owner set; "
+                f"{len(SCHEMAS_REVIEWED)} schemas reviewed in D-55)")
 
     # --- Layer direction + cycles ---
     lerrs = []
@@ -405,10 +449,32 @@ def main():
                     n_ok += 1
         for name in schemas:
             stem = name[:-len('.schema.json')]
-            if stem not in ('common.defs', 'kb-document-and-rule') and not os.path.isdir(os.path.join(fixtures_dir, stem)):
+            if stem != 'common.defs' and not os.path.isdir(os.path.join(fixtures_dir, stem)):
                 xerrs.append(f"{name}: no fixtures")
         rep.add('CHK-KB-SCHEMA-SAMPLES', 'FAIL' if xerrs else 'PASS', '; '.join(xerrs) or
                 f"{len(schemas)} schemas valid against draft 2020-12; {counts['valid']} valid fixtures pass, {counts['invalid']} invalid fixtures rejected")
+
+        # D-55 R2: every document's parsed front matter and rules validate against K097 itself
+        k097 = schema_validator(jsonschema, schemas, 'kb-document-and-rule.schema.json', sdir)
+        by_doc = {}
+        for r in rules:
+            by_doc.setdefault(r['doc'], []).append(r)
+        kerrs = []
+        for path, fmv in sorted(fm_by_path.items()):
+            inst = {'front_matter': fmv, 'rules': []}
+            for r in by_doc.get(path, []):
+                fl = r['fields']
+                obj = {'id': r['id'], 'level': r['level'], 'statement': r['statement'],
+                       'concepts': split_list(fl.get('Concepts', '')), 'sources': split_list(fl.get('Sources', '')),
+                       'origin': fl.get('Origin', ''), 'status': fl.get('Status', ''), 'verification': fl.get('Verification', ''),
+                       'enforceability': fl.get('Enforceability', ''), 'checks': split_list(fl.get('Checks', ''))}
+                if 'Note' in fl:
+                    obj['note'] = fl['Note']
+                inst['rules'].append(obj)
+            for e in list(k097.iter_errors(inst))[:2]:
+                kerrs.append(f"{path}: {'/'.join(str(x) for x in e.absolute_path)}: {e.message[:100]}")
+        rep.add('CHK-KB-FRONTMATTER', 'FAIL' if kerrs else 'PASS', '; '.join(kerrs[:10]) or
+                f"{len(fm_by_path)} documents and {len(rules)} rules valid against K097")
 
     # --- Not yet applicable ---
     playbooks = [d for d in docs.values() if d['layer'] == 'playbook' and d['status'] == 'written']

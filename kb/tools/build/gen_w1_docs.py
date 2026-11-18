@@ -47,7 +47,8 @@ def FM(**kw):
 FROZEN = {'00-meta/README.md', '01-governance/operating-principles.md', '01-governance/authority-and-approval-gates.md',
           '01-governance/evidence-and-verification-model.md', '01-governance/classification-vocabularies.md',
           '01-governance/exceptions-and-waivers.md', '01-governance/traceability-model.md', '01-governance/ssot-registry.md',
-          '00-meta/kb-conventions.md'}  # K001 frozen for its D-53 section (edit kb/ directly)
+          '00-meta/kb-conventions.md',  # K001 frozen for its D-53 section (edit kb/ directly)
+          '06-schemas/report-templates.md'}  # K099 frozen for its D-55 T3 verification variant
 
 def write(rel, fm, body, rules=None):
     if rel in FROZEN and os.path.exists(os.path.join(kb, rel)):

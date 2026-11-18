@@ -39,7 +39,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Profiles | PHP / Composer K063, Supabase / PostgreSQL K060 | Written and all rules approved (D-46: 14 rules; D-50: 17 rules) |
 | Implementation | Implementation and verification playbook K082; dependency record schema K087 | Approved (D-48, D-51) |
 | Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
-| Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | Planned (D-53); steps 1–3 done: 53 of 66 documents approved. KB release: not yet 1.0.0 |
+| Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | **Done 2026-11-18 (D-53, D-55): all 66 documents approved and the 11 schemas reviewed. KB release 1.0.0.** |
 
 `00-meta/catalog.json` lists all 77 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 77 are `written`.
 

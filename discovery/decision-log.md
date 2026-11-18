@@ -960,3 +960,20 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | Step 2 | Done 2026-11-18 ("start step 2"): 47 documents set to `approved`, `1.0.0`, `kb-maintainer` after a check of the D-53 criteria (all rules approved; every `depends_on` approved): K010–K017, K020–K027, K030–K041, K043, K045–K053, K055, K060–K063, K081, K098, K100, K111. K081 is set in `gen_w3_playbooks.py` (line count unchanged). **K111 corrected first** (Karina Vargas Rios chose this over holding 4 documents): Trivy's licence verified as Apache-2.0, removing the "not verified" contradiction, and a note on the March 2026 Trivy compromise (CVE-2026-33634) with the advisory's safe versions and SHA pinning. 49 of 66 documents now approved |
 | Step 3 | Done 2026-11-18 ("start step 3"): K110's OWASP Top 10 for Agentic Applications 2026 titles checked against the official document (genai.owasp.org resource download, "Version 2026, December 2025", SHA-256 a2db94cd…fcb5c): all 10 ASI01–ASI10 titles match its section headings exactly, so the D-34 X1 re-check flag is cleared with no title change. K110, K042, K044 and K054 then met the criteria and were set to `approved`, `1.0.0`, `kb-maintainer`. 53 of 66 documents approved |
 
+---
+
+## D-55 — Schema and report-template review; KB release 1.0.0 (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `schema-and-templates-review-pack.md` (D-53 step 4) · **Decision:** R1 approve, R2 option a, R3 with the T3 verification variant, R4 approve.
+
+| Item | Done |
+|---|---|
+| R1 | Schemas K087–K097 and `common.defs` approved as they stand, covered by the KB release version. Kept on purpose: `date-time` approval dates vs `date` waiver dates; the deprecated `dod[].met` stays accepted until a later MAJOR version |
+| R2 | CHK-KB-FRONTMATTER also validates every document's parsed front matter and rules against K097 where `jsonschema` is installed (66 documents, 384 rules valid); K097 fixtures added (1 valid, 2 invalid) |
+| R3 | K099 T1–T5 approved; T3 gains a verification variant (verdict, independence, claims checked, runs, concerns, records changed). K099 frozen in `gen_w1_docs.py` |
+| R4 | New blocking CHK-KB-DOC-STATUS (D-53 criteria) with an inline self-test; schemas count as approved only through `SCHEMAS_REVIEWED` (K087–K097, this decision) |
+| Step 4 | K099 and the 12 playbooks (K070–K080, K082) set to `approved`, `1.0.0`, `kb-maintainer`: K070, K072–K076, K080, K082 through the shared front matter in `gen_w3_playbooks.py` (line count unchanged); K071, K077–K079 and K099 in `kb/` |
+| **Step 5: KB release 1.0.0** | All 66 documents approved and the schemas reviewed, so the KB is at release **1.0.0** (D-53). Recorded in K000. A Git tag `v1.0.0` is optional and the owner's to create |
+
+`kb_check.py`: 23 pass, 0 fail (with and without `-I`); full rebuild reproduces `kb/`; gitleaks tree and history: 0.
+

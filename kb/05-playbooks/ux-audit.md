@@ -5,10 +5,10 @@ layer: playbook
 domains: [UX, FE]
 scope: universal
 modes: [brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K070, K043, K044, K042, K013, K090, K091, K110]
 related: [K071]
 sources: [D13, D10 §8]

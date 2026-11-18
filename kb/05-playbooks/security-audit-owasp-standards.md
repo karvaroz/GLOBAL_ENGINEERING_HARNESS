@@ -5,10 +5,10 @@ layer: playbook
 domains: [SEC]
 scope: universal
 modes: [brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K070, K032, K033, K034, K035, K036, K037, K038, K062, K110, K090, K091, K095]
 related: [K073, K071, K025, K050]
 sources: [D08, duplicate-analysis NOT-DUP-01]
