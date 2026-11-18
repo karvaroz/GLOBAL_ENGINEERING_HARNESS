@@ -99,7 +99,8 @@ def dep_required():
     s = json.load(open(DEP_SCHEMA, encoding='utf-8'))
     req = list(s['required'])
     for k, v in s['properties'].items():
-        req += [f'{k}.{c}' for c in v.get('required', [])]
+        if k in s['required']:  # nested fields count only inside a required object (licence_review is optional)
+            req += [f'{k}.{c}' for c in v.get('required', [])]
     return req
 
 
@@ -199,10 +200,11 @@ SUPPRESSIONS = [
     ('coverage ignore', r'(?:istanbul|c8|v8)\s+ignore\b|pragma:\s*no cover|@codeCoverageIgnore'),
     ('skipped test', r'\b(?:it|test|describe)\.(?:skip|todo)\s*\(|\bx(?:it|describe|test)\s*\(|@pytest\.mark\.(?:skip|xfail)\b|markTestSkipped\s*\('),
     ('focused test', r'\b(?:it|test|describe)\.only\s*\('),
+    ('trivy ignored licences', r'--ignored-licenses\b'),  # D-54 O5
 ]
 SUPP_RX = [(k, re.compile(rx)) for k, rx in SUPPRESSIONS]
 # .prettierignore is not listed: it sets formatter scope (often generated files) and hides no finding.
-IGNORE_FILES = {'.gitleaksignore', '.semgrepignore', '.trivyignore', '.snyk', '.eslintignore',
+IGNORE_FILES = {'.gitleaksignore', '.semgrepignore', '.trivyignore', '.trivyignore.yaml', '.snyk', '.eslintignore',
                 '.nsprc', 'phpstan-baseline.neon', 'psalm-baseline.xml', '.secrets.baseline', '.bandit'}
 CODE_EXT = ('.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.vue', '.svelte', '.py', '.php', '.go', '.rb',
             '.java', '.kt', '.cs', '.rs', '.sql', '.sh', '.yml', '.yaml')
@@ -558,16 +560,163 @@ def check_logs(root, paths):
         {'secrets': fails, 'personal_data': warns}
 
 
+# ---------- CHK-LICENSE (SEC-SUPPLY-010, D-54) ----------
+
+LICENCE_POLICY = {  # default policy, K037 "Licence policy" section (option 2, D-54)
+    'allow': ['0BSD', 'MIT', 'MIT-0', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'Apache-2.0 WITH LLVM-exception', 'Zlib',
+              'BSL-1.0', 'Unlicense', 'CC0-1.0', 'BlueOak-1.0.0', 'Python-2.0', 'PSF-2.0', 'PostgreSQL', 'Unicode-3.0',
+              'GPL-2.0-only WITH Classpath-exception-2.0', 'GPL-3.0-only WITH GCC-exception-3.1', 'CC-BY-4.0'],
+    'review': ['MPL-2.0', 'EPL-2.0', 'CDDL-1.0', 'LGPL-2.1-only', 'LGPL-2.1-or-later', 'LGPL-3.0-only', 'LGPL-3.0-or-later', 'WTFPL'],
+    'deny': ['GPL-2.0-only', 'GPL-2.0-or-later', 'GPL-3.0-only', 'GPL-3.0-or-later', 'AGPL-3.0-only', 'AGPL-3.0-or-later',
+             'OSL-3.0', 'EUPL-1.2', 'CC-BY-SA-4.0'],
+    'not_open_source': ['SSPL-1.0', 'BUSL-1.1', 'Elastic-2.0', 'CC-BY-NC-4.0'],
+    'distribution_model': None, 'gpl_to_review': False,
+}
+# npm's legacy short names, read as their SPDX ID
+LICENCE_ALIASES = {'GPL-2.0': 'GPL-2.0-only', 'GPL-3.0': 'GPL-3.0-only', 'LGPL-2.1': 'LGPL-2.1-only', 'LGPL-3.0': 'LGPL-3.0-only',
+                   'AGPL-3.0': 'AGPL-3.0-only', 'APACHE 2.0': 'Apache-2.0', 'APACHE-2': 'Apache-2.0', 'BSD': None}
+UNKNOWN_LICENCE = {'', 'NOASSERTION', 'UNKNOWN', 'UNLICENSED', 'NONE'}
+RANK = {'allow': 0, 'review': 1, 'unknown': 2, 'deny': 3}
+SPDX_ID = re.compile(r'^[A-Za-z0-9.+-]+(?: WITH [A-Za-z0-9.+-]+)?$')
+
+
+def classify_id(lic, pol, dev):
+    up = {x.upper(): x for k in ('allow', 'review', 'deny', 'not_open_source') for x in pol.get(k, [])}
+    t = lic.strip()
+    if t.upper() in UNKNOWN_LICENCE or t.upper().startswith('SEE LICEN') or not SPDX_ID.match(t):
+        return 'unknown'
+    t = LICENCE_ALIASES.get(t.upper(), LICENCE_ALIASES.get(t, t))
+    if t is None:
+        return 'unknown'  # an ambiguous short name such as "BSD"
+    t = up.get(t.upper(), t)
+    if t in pol['allow']:
+        return 'allow'
+    if t in pol['review']:
+        return 'review'
+    nonoss = t in pol.get('not_open_source', []) or re.search(r'-NC(-|$)', t, re.I)
+    if nonoss:
+        return 'review' if dev else 'deny'
+    if t in pol['deny']:
+        if dev:
+            return 'allow' if re.match(r'A?GPL-', t) else 'review'
+        if pol.get('distribution_model') == 'not-distributed' and pol.get('gpl_to_review') and re.match(r'GPL-', t):
+            return 'review'
+        return 'deny'
+    return 'review'  # a valid SPDX ID not listed: any other OSI licence is reviewed (an exception form judged on its own)
+
+
+def classify(expr, pol, dev):
+    """allow / review / unknown / deny for an SPDX expression: OR takes the best branch, AND the worst part."""
+    e = (expr or '').strip()
+    if e.startswith('(') and e.endswith(')'):
+        e = e[1:-1].strip()
+    if re.search(r' OR ', e, re.I):
+        return min((classify(x, pol, dev) for x in re.split(r' OR ', e, flags=re.I)), key=RANK.get)
+    if re.search(r' AND ', e, re.I):
+        return max((classify(x, pol, dev) for x in re.split(r' AND ', e, flags=re.I)), key=RANK.get)
+    return classify_id(e.strip('() '), pol, dev)
+
+
+def licence_inventory(root, trivy_json):
+    """[(name, version, licence expression, dev, source)] from saved Trivy output or, as a fallback, the lockfiles."""
+    pkgs, notes = [], []
+    if trivy_json:
+        data = json.load(open(trivy_json, encoding='utf-8'))
+        by = {}
+        for res in data.get('Results', []) or []:
+            for it in res.get('Licenses', []) or []:
+                if it.get('PkgName'):
+                    by.setdefault(it['PkgName'], []).append(it.get('Name') or '')
+        for n, lics in sorted(by.items()):
+            pkgs.append((n, '', ' OR '.join(sorted(set(lics))) if len(set(lics)) > 1 else lics[0], False, 'trivy'))
+        if any(len(set(v)) > 1 for v in by.values()):
+            notes.append('Trivy listed several licences for some packages; read as OR, confirm in their records')
+        return pkgs, notes, 'saved Trivy report (shipped set)'
+    used = []
+    for lock in ('package-lock.json', 'composer.lock'):
+        p = os.path.join(root, lock)
+        if not os.path.exists(p):
+            continue
+        d = json.load(open(p, encoding='utf-8'))
+        used.append(lock)
+        if lock == 'package-lock.json':
+            for k, v in (d.get('packages') or {}).items():
+                if not k or v.get('link') or 'node_modules/' not in k:
+                    continue
+                n = k.rsplit('node_modules/', 1)[1]
+                lic = v.get('license') or ''
+                if isinstance(lic, dict):
+                    lic = lic.get('type', '')
+                pkgs.append((n, v.get('version', ''), str(lic), bool(v.get('dev') or v.get('devOptional')), lock))
+        else:
+            for sect, dev in (('packages', False), ('packages-dev', True)):
+                for v in d.get(sect) or []:
+                    lic = v.get('license') or []
+                    pkgs.append((v.get('name', '?'), v.get('version', ''), ' OR '.join(lic) if isinstance(lic, list) else str(lic), dev, lock))
+    for lock in ('yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb', 'deno.lock'):
+        if os.path.exists(os.path.join(root, lock)):
+            notes.append(f'{lock}: no licence data without installed packages or a verified tool (UNVERIFIABLE, never PASS)')
+    return pkgs, notes, ', '.join(used) or None
+
+
+def check_licences(root, trivy_json, waiver_dirs, dep_dirs, today):
+    pkgs, notes, source = licence_inventory(root, trivy_json)
+    if not pkgs and not notes:
+        return 'N/A', 'no package-lock.json, composer.lock or saved Trivy report (--trivy-json)', {}
+    pol = dict(LICENCE_POLICY)
+    pp = os.path.join(root, 'docs', 'registers', 'licence-policy.json')
+    pol_src = 'KB default (option 2, D-54)'
+    if os.path.exists(pp):
+        pol.update({k: v for k, v in json.load(open(pp, encoding='utf-8')).items() if k in pol})
+        pol_src = 'docs/registers/licence-policy.json'
+    waivers, _ = load_waivers(root, waiver_dirs)
+    lic_waivers = {w['id']: w for w in waivers.values() if 'SEC-SUPPLY-010' in (w.get('rule_ids') or [])}
+    reviewed = {str(r.get('package', '')).lower() for _, _, r in dep_records(root, dep_dirs)
+                if r and isinstance(r.get('licence_review'), dict)}
+    fails, warns, inv = [], [], []
+    for n, ver, lic, dev, src in pkgs:
+        cls = classify(lic, pol, dev)
+        item = {'package': n, 'version': ver, 'licence': lic or None, 'dev': dev, 'class': cls, 'source': src}
+        inv.append(item)
+        where = f"{n}{'@' + ver if ver else ''} ({lic or 'no licence'}{', dev' if dev else ''})"
+        if cls == 'deny' or (cls == 'unknown' and not dev):
+            cover = [w for w in lic_waivers.values() if any(sc in (n, f'{n}@{ver}') for sc in w.get('scope') or [])]
+            live = [w for w in cover if str(w.get('expires_at', '9999')) >= today]
+            if live:
+                item['waiver'] = live[0]['id']
+            elif cover:
+                fails.append(f'{where}: waiver {cover[0]["id"]} expired {cover[0].get("expires_at")}')
+            elif cls == 'deny':
+                fails.append(f'{where}: denied licence without a waiver')
+            else:
+                warns.append(f'{where}: unknown licence, identify it in its K087 record')
+        elif cls == 'unknown':
+            warns.append(f'{where}: unknown licence')
+        elif cls == 'review' and n.lower() not in reviewed:
+            warns.append(f'{where}: review list, no K087 licence_review recorded')
+    counts = {c: sum(1 for x in inv if x['class'] == c) for c in RANK}
+    msg = (f"{len(inv)} packages from {source or 'no lockfile'} under the {pol_src}: allow {counts['allow']}, review {counts['review']}, "
+           f"unknown {counts['unknown']}, deny {counts['deny']}")
+    if fails:
+        msg += f'; {len(fails)} failing: {fmt(fails)}'
+    if warns:
+        msg += f'; {len(warns)} to resolve: {fmt(warns, 5)}'
+    if notes:
+        msg += '; ' + '; '.join(notes)
+    return ('FAIL' if fails else 'WARN' if warns or notes else 'PASS'), msg, {'inventory': inv, 'policy': pol_src}
+
+
 # ---------- run ----------
 
 def run(root, diff_base=None, waivers=('docs/registers/waivers',), dep_dirs=('docs/registers/dependencies',),
-        logs=('docs/test-runs',), today=None):
+        logs=('docs/test-runs',), today=None, trivy_json=None):
     today = today or datetime.date.today().isoformat()
     rows, detail = [], {}
     for cid, fn in (('CHK-NEW-DEP-JUSTIFIED', lambda: check_new_deps(root, diff_base, list(dep_dirs))),
                     ('CHK-SUPPRESSION-WAIVER', lambda: check_suppressions(root, diff_base, list(waivers), today)),
                     ('CHK-CI-LOCAL-PARITY', lambda: check_ci_parity(root)),
-                    ('CHK-LOG-SENSITIVE', lambda: check_logs(root, list(logs)))):
+                    ('CHK-LOG-SENSITIVE', lambda: check_logs(root, list(logs))),
+                    ('CHK-LICENSE', lambda: check_licences(root, trivy_json, list(waivers), list(dep_dirs), today))):
         st, msg, d = fn()
         rows.append({'check': cid, 'status': st, 'message': msg})
         detail[cid] = d
@@ -623,7 +772,13 @@ def _repo(d, good):
     pkg['dependencies']['zod'] = '3.0.0'
     pkg['devDependencies'] = {'@scope/tool': '1.0.0', 'local-lib': 'workspace:*'}
     files = {'package.json': json.dumps(pkg)}
+    lock = lambda pk: json.dumps({'lockfileVersion': 3, 'packages': {'': {'name': 'x'}, **{
+        f'node_modules/{n}': {'version': '1.0.0', 'license': l, **({'dev': True} if dev else {})} for n, l, dev in pk}}})
     if good:
+        files['package-lock.json'] = lock([('left-pad', 'MIT', False), ('dual', '(MIT OR GPL-3.0-only)', False),
+                                           ('mozilla-thing', 'MPL-2.0', False), ('gpl-tool', 'GPL-3.0-only', True)])
+        files['docs/registers/dependencies/DEP-009.json'] = json.dumps({'package': 'mozilla-thing', 'licence_review': {
+            'list': 'review', 'condition': 'used unmodified; notices shipped', 'reviewer': 'r', 'reviewed_at': '2026-01-01'}})
         files.update({
             'docs/registers/dependencies/zod.md': '# zod\nWhy needed: input validation. Alternatives: in-house. Licence: MIT. '
                                                   'Maintenance: active. Vulnerabilities: none (npm audit).\n',
@@ -635,6 +790,14 @@ def _repo(d, good):
             'docs/test-runs/RUN-2026-01-01-01.txt': 'ok 12 tests; user test@example.com; installed left-pad@0.0.3; ran in /home/runner/work\n',
         })
     else:
+        files['package-lock.json'] = lock([('left-pad', 'MIT', False), ('copyleft-lib', 'GPL-3.0-only', False),
+                                           ('waived-lib', 'AGPL-3.0-only', False), ('old-waived', 'GPL-2.0-only', False),
+                                           ('mystery', 'SEE LICENSE IN LICENSE.txt', False), ('mozilla-thing', 'MPL-2.0', False),
+                                           ('sspl-dev', 'SSPL-1.0', True)])
+        files['docs/registers/waivers/WVR-LIC-1.json'] = json.dumps({'id': 'WVR-LIC-1', 'rule_ids': ['SEC-SUPPLY-010'],
+                                                                     'scope': ['waived-lib@1.0.0'], 'expires_at': '2099-01-01'})
+        files['docs/registers/waivers/WVR-LIC-2.json'] = json.dumps({'id': 'WVR-LIC-2', 'rule_ids': ['SEC-SUPPLY-010'],
+                                                                     'scope': ['old-waived'], 'expires_at': '2020-01-01'})
         files.update({
             'docs/registers/dependencies/zod.md': '# zod\nWhy needed: validation.\n',
             'docs/registers/dependencies/DEP-003.json': json.dumps({'id': 'DEP-003', 'package': 'left-pad-2', 'ecosystem': 'npm'}),
@@ -708,6 +871,21 @@ def self_test():
         if 'hunter22' in json.dumps(det) or 'jane.doe' in json.dumps(det):
             probs.append('bad repo: a sensitive value was printed')
 
+        m = st['CHK-LICENSE']['message']
+        if st['CHK-LICENSE']['status'] != 'FAIL':
+            probs.append(f'bad repo: LICENSE not FAIL: {m}')
+        for want in ('copyleft-lib@1.0.0 (GPL-3.0-only): denied', 'waiver WVR-LIC-2 expired', 'mystery@1.0.0',
+                     'mozilla-thing@1.0.0 (MPL-2.0): review list', 'sspl-dev@1.0.0 (SSPL-1.0, dev): review list'):
+            if want not in m:
+                probs.append(f'bad repo: LICENSE missed "{want}"')
+        if 'waived-lib' in m:
+            probs.append('bad repo: LICENSE reported a package its live waiver covers')
+        for expr, dev, want in (('MIT OR GPL-3.0-only', False, 'allow'), ('MIT AND GPL-3.0-only', False, 'deny'),
+                                ('GPL-2.0-only WITH Classpath-exception-2.0', False, 'allow'), ('GPL-3.0', False, 'deny'),
+                                ('AGPL-3.0-only', True, 'allow'), ('CC-BY-NC-4.0', False, 'deny'), ('BSD', False, 'unknown'),
+                                ('Artistic-2.0', False, 'review')):
+            if classify(expr, LICENCE_POLICY, dev) != want:
+                probs.append(f'classify({expr!r}, dev={dev}) should be {want}')
         rows, _ = run(b, None, today='2026-11-18')
         st = {r['check']: r for r in rows}
         if st['CHK-NEW-DEP-JUSTIFIED']['status'] != 'N/A' or st['CHK-SUPPRESSION-WAIVER']['status'] != 'WARN':
@@ -722,6 +900,7 @@ def main():
     ap.add_argument('--waivers', action='append', help='waiver register folder (default docs/registers/waivers)')
     ap.add_argument('--dep-records', action='append', help='dependency records folder (default docs/registers/dependencies)')
     ap.add_argument('--logs', action='append', help='test-run log file or folder (default docs/test-runs)')
+    ap.add_argument('--trivy-json', help='saved `trivy fs --scanners license --format json` report of the shipped set (CHK-LICENSE)')
     ap.add_argument('--today', default=datetime.date.today().isoformat())
     ap.add_argument('--json', help='write rows and details to this file (keep it outside the repository)')
     ap.add_argument('--strict', action='store_true', help='exit 1 on any FAIL')
@@ -733,7 +912,7 @@ def main():
         return 1 if probs else 0
     root = os.path.abspath(a.root)
     rows, detail = run(root, a.diff_base, a.waivers or ['docs/registers/waivers'],
-                       a.dep_records or ['docs/registers/dependencies'], a.logs or ['docs/test-runs'], a.today)
+                       a.dep_records or ['docs/registers/dependencies'], a.logs or ['docs/test-runs'], a.today, a.trivy_json)
     print_rows(rows)
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:

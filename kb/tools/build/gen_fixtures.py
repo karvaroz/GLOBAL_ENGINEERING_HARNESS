@@ -126,6 +126,10 @@ dep = {"id": "DEP-001", "package": "zod", "ecosystem": "npm", "manifest": "packa
 W('dependency-record', 'valid', dep)
 W('dependency-record', 'invalid-no-alternatives', {**dep, "alternatives": []})
 W('dependency-record', 'invalid-maintenance-without-maintainers', {**dep, "maintenance": {"last_release": "2026-10-02"}})
+W('dependency-record', 'valid-with-licence-review', {**dep, "package": "axe-core", "licence": "MPL-2.0",
+    "licence_review": {"list": "review", "condition": "Used unmodified; licence notice shipped", "reviewer": "kb-maintainer", "reviewed_at": "2026-11-18"}})
+W('dependency-record', 'invalid-licence-review-without-condition', {**dep, "licence": "MPL-2.0",
+    "licence_review": {"list": "review", "reviewer": "kb-maintainer", "reviewed_at": "2026-11-18"}})
 W('dependency-record', 'invalid-vulnerabilities-not-checked', {k: v for k, v in dep.items() if k != "vulnerabilities"})
 kbdoc = {"front_matter": {"id": "K010", "title": "Operating Principles", "layer": "governance", "domains": ["GOV"], "scope": "universal",
                           "modes": ["greenfield"], "status": "approved", "version": "1.0.0", "owner": "kb-maintainer", "last_reviewed": "2026-11-18",

@@ -69,7 +69,43 @@
     "licence": {
       "type": "string",
       "minLength": 1,
-      "description": "SPDX identifier or licence name, checked against the licence policy (SEC-SUPPLY-004)"
+      "description": "SPDX licence expression, judged against the project's licence policy (SEC-SUPPLY-010, D-54)"
+    },
+    "licence_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "condition",
+        "reviewer",
+        "reviewed_at"
+      ],
+      "description": "The recorded review a review-list licence needs, or the identification of an unknown one (SEC-SUPPLY-010, D-54)",
+      "properties": {
+        "list": {
+          "enum": [
+            "allow",
+            "review",
+            "deny"
+          ]
+        },
+        "branch": {
+          "type": "string",
+          "description": "For an OR expression: the branch chosen"
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
     },
     "maintenance": {
       "type": "object",

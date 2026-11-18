@@ -977,3 +977,19 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 
 `kb_check.py`: 23 pass, 0 fail (with and without `-I`); full rebuild reproduces `kb/`; gitleaks tree and history: 0.
 
+---
+
+## D-54 — Licence policy (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `licence-policy-and-gaps-pack.md` Part A · **Decision:** L1 option 2; L2–L5 approved; O1–O5 approved. Part B (gaps) is decided separately.
+
+| Item | Done |
+|---|---|
+| L1, L3, L4 | K037 "Licence policy" section: allow, review (with conditions) and deny lists by SPDX ID; unknown licences never pass; dev-only strong copyleft allowed when unmodified and not network-served; the distribution model, and GPL to review only for a `not-distributed` project that records it. K037 version 2.0.0 (a new MUST) |
+| L2 | New SEC-SUPPLY-010 · MUST (`origin: new`, approved); SEC-SUPPLY-004 stays SHOULD, with a note pointing to it |
+| L5, O1 | CHK-LICENSE in `check_project.py`, report-only: saved Trivy report (`--trivy-json`) or `package-lock.json` / `composer.lock`; SPDX expressions (OR best branch, AND worst part); waivers against SEC-SUPPLY-010; K087 `licence_review` for review-list items; UNVERIFIABLE notes for lockfiles without licence data. The harness never runs Trivy. Self-test cases added. K100 row updated |
+| O2 | K111: dev dependencies are excluded from `trivy fs` by default (the contradiction and the compromise note were already fixed in D-53 step 2) |
+| O3 | K087: `licence` is an SPDX expression; optional `licence_review` (list, branch, condition, reviewer, date); 1 valid and 1 invalid fixture |
+| O5 | CHK-SUPPRESSION-WAIVER counts `.trivyignore.yaml` entries and `--ignored-licenses` |
+| First runs | Two real lockfiles, read-only: 62 of 62 Composer packages allowed; 505 npm packages: 488 allow, 16 review (LGPL native image libraries and MPL dev tools), 1 unknown (no licence field), 0 deny. No false positive found; the review items wait for the project's records |
+

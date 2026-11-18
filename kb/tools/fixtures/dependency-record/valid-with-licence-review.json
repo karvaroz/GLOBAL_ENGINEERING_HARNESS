@@ -1,0 +1,33 @@
+{
+  "id": "DEP-001",
+  "package": "axe-core",
+  "ecosystem": "npm",
+  "manifest": "package.json",
+  "version": "3.23.8",
+  "dependency_type": "runtime",
+  "need": "Validate API request bodies at the trust boundary (SEC-INPUT-001).",
+  "alternatives": [
+    "Hand-written validators: more code to maintain and test",
+    "Existing dependency: none validates schemas"
+  ],
+  "licence": "MPL-2.0",
+  "maintenance": {
+    "last_release": "2026-10-02",
+    "maintainers": 3
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-11-18",
+    "tool": "npm audit",
+    "known": []
+  },
+  "recorded_at": "2026-11-18",
+  "task_ids": [
+    "TASK-012"
+  ],
+  "licence_review": {
+    "list": "review",
+    "condition": "Used unmodified; licence notice shipped",
+    "reviewer": "kb-maintainer",
+    "reviewed_at": "2026-11-18"
+  }
+}
