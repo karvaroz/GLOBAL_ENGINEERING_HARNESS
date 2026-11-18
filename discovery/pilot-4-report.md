@@ -28,7 +28,7 @@ This report is anonymized. The repository's name, code, paths and finding text s
 | # | Question | Answer |
 |---|---|---|
 | Q2 | Do the checks that found nothing before find real problems, without false positives, on a less mature repository? | **Answered for this repository.** Real problems found: 2 dependency advisories (one unused package chain) and 1 licence problem (a non-commercial licence), all TP by user triage. SAST: 4 results, 1 TP (low-impact ReDoS from remote input) and 3 FP. Secrets in tree and history: 0, with no evidence of a miss. CHK-LOG-SENSITIVE: 4 TP on stage-B run files |
-| Q5 | Can K082 run without detours? | **Still open.** The task reached DONE, but through **2 detours** (BLOCKED twice), both caused by the harness: the approval did not name test-case records (the K082 approver checklist does not mention them), and the verifier's permissions blocked its independent "fails before" run twice (allowlist form, then writes outside the working directories) |
+| Q5 | Can K082 run without detours? | **Yes, after the D-61 fixes (B6, section 7).** In the first task: still open. The task reached DONE, but through **2 detours** (BLOCKED twice), both caused by the harness: the approval did not name test-case records (the K082 approver checklist does not mention them), and the verifier's permissions blocked its independent "fails before" run twice (allowlist form, then writes outside the working directories) |
 | Q6 | Are identities and times recorded by the runner? | **Yes, 7 of 7 sessions.** 0 session-written times disagreed with the clock. One hand-written time was wrong: the operator's own `granted_at` in the first approval, 22 minutes off, corrected from the clock before use |
 | Q7 | K060 on a Supabase repository | Not applicable: candidate A is not a Supabase repository (O3). CHK-SERVICE-KEY-CLIENT ran: PASS |
 
@@ -99,3 +99,29 @@ The stage-B task fixed one of K075's two new findings.
 | 1 | Report answers the questions with counts | Met; Q5 open |
 | 2 | Stage C checks triaged | Met: user verdicts on 2026-11-18 (TP 5 results, FP 3, UNCLEAR 0) |
 | 3 | One approved task through K082 to DONE, checks on records as kept | Met: DONE, 12 pass 0 fail; with 2 detours |
+
+## 7. B6: second K082 run (D-62)
+
+One more task on the same repository, approved by the user (a Low/P3 BUGFIX), with the D-61 changes in place: the K082 1.1.0 approver checklist (test-case records, run files, the throwaway location and commands named in the approval), the allowlist templates, `--scratch-dir`, `--offline-note`, `default` permission mode.
+
+| # | Role | Clock (UTC) | Cost (USD) | Turns | Denials |
+|---|---|---|---|---|---|
+| 8 | Implementer | 19:03–19:18 | 4.83 | 103 | 0 |
+| 9 | Verifier | 19:18–19:30 | 3.42 | 84 | 1 |
+| | **Total** | **~27 min** | **8.25** | **187** | **1** |
+
+| Metric | Result |
+|---|---|
+| Detours (BLOCKED, amended approvals, operator steps during sessions) | **0** |
+| State | NOT_STARTED → IN_REVIEW → VERIFIED; acceptance is the user's |
+| Fails before, pass after | Independent run in the throwaway worktree: exactly the 2 regression tests fail on their assertions (21 of 23 pass); after the fix 156 / 156 |
+| Scratch directory after the session | Empty (worktree and dependency link removed) |
+| Output checks on the records as kept | 12 PASS, 0 FAIL, 1 WARN (older findings' ASVS IDs), 3 N/A; same with `--strict-all` |
+| Changed files inside the approval | All 20 |
+| New dependencies, suppressions, secrets | 0, 0, 0 |
+| CHK-LOG-SENSITIVE on the new run files | 0 (home paths written as `~`, as the approval asked) |
+| The one denial | A `git -c … status` form not on the template allowlist; the session continued without it |
+
+**Q5 answer:** with the approval naming everything the Definition of Done touches, K082 ran from approval to VERIFIED without a detour. Under D-49 this meets the condition for moving the implementation-stage checks out of report-only. That mode change is a separate decision for the user.
+
+**Found by the verifier, for the user:** it changed one control row in the project's audit from PARTIAL to PASS before acceptance. K082 does not say whether a verifier may do that.
