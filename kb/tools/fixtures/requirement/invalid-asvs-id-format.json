@@ -1,0 +1,29 @@
+{
+  "id": "REQ-007",
+  "source_ref": "SRS-4.2",
+  "name": "Users see only their orders",
+  "description": "x",
+  "priority": "P0",
+  "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "test_case_ids": [
+    "TC-014"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-007-1",
+      "text": "Non-owner gets 404"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "RUN-2026-11-12-03",
+      "environment": "local"
+    }
+  ],
+  "kind": "security",
+  "asvs_5_0": [
+    "V8.2.2"
+  ]
+}

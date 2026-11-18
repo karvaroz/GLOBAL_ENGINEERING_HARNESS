@@ -1054,3 +1054,18 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 
 Facts verified 2026-11-18 on official Vercel pages, including `git.deploymentEnabled` (per branch, minimatch patterns, `false` turns off all automatic deployments), re-checked in this session. Not verified (listed in the pack): whether `git.deploymentEnabled` also blocks Deploy Hooks, who may Force Promote, and others.
 
+---
+
+## D-60 — Security requirements and the ASVS 5.0.0 level (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `gap-secreq-approval-pack.md` · **Decision:** D1 a (each project records its level; no KB default); D2 all four rules; D3 a (full mapping); D4 a (no ASVS text in the KB); D5 a (official `v5.0.0-` IDs; K093 field; K090 unchanged); D6 approve the four checks.
+
+| Item | Result |
+|---|---|
+| Rules | K039 2.0.0: SEC-TM-009 MUST (record the level with reason, exclusions, approver, date), SEC-TM-010 MUST (per-feature security requirements as K093 records with ASVS IDs), SEC-TM-011 SHOULD (coverage list). K020 1.2.0: REQ-ENG-010 SHOULD (positive form, own words, cite by ID) |
+| K093 | Optional `asvs_5_0` with the official ID pattern; 1 valid and 1 invalid fixture |
+| K110 1.1.0 | Release tag corrected (`v5.0.0_release`; `v5.0.0` is a branch); CSV SHA-256 recorded; inventory (345 requirements, 17 chapters); data file `asvs-5.0.0-requirements.json` (IDs, chapters, sections, levels; no text) from `gen_asvs_data.py`, which hash-checks the CSV; requirement-level mapping of the 15 chapters (297 requirements: 40 full, 212 partial, 45 none) |
+| Mapping review | Drafted by three analysts (agents) from the release CSV; mechanically checked (every ID once, levels, rule IDs, no 6-word run of ASVS text); V5 reviewed by hand against the text, 13 of 13 agree. The mapping is judgement, not a verified fact; disputed rows can be amended as PATCHes |
+| Checks | Blocking CHK-KB-ASVS-IDS (inline self-test); report-only CHK-ASVS-LEVEL-RECORDED, CHK-SECREQ-ASVS-REF, CHK-SECREQ-COVERAGE in `check_outputs.py`, with good and bad fixtures and planted cases. K100 1.1.0 |
+| Gap register | GAP-SECREQ closed |
+

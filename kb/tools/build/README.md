@@ -21,6 +21,8 @@ python -I kb/tools/build/gen_w1_schemas.py kb
 python -I kb/tools/build/gen_w2_docs.py . kb/tools/build/data/wstg-v4.2-checklist.json
 python -I kb/tools/build/gen_w3_playbooks.py .
 python -I kb/tools/build/gen_fixtures.py kb
+# Only when the ASVS data file must be rebuilt (D-60): needs the verified release CSV, which the script hash-checks
+# python -I kb/tools/build/gen_asvs_data.py PATH/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv kb
 .venv/Scripts/python -I kb/tools/kb_check.py
 ```
 

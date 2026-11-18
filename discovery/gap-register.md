@@ -4,9 +4,9 @@
 
 | Status | Count |
 |---|---|
-| Closed: the KB now covers it | 21 |
+| Closed: the KB now covers it | 22 |
 | Closed by design (D-56) | 4 |
-| Partly open: covered, with explicitly marked open parts | 3 |
+| Partly open: covered, with explicitly marked open parts | 2 |
 | Open: no KB content yet | 1 |
 
 ## Closed
@@ -32,6 +32,7 @@
 | GAP-SUPPLY Supply chain | K037 SEC-SUPPLY-005…008, AI-LLMSEC-005 (W7 batch 2, D-41) |
 | GAP-DEPS Dependency updates | K037 SEC-SUPPLY-009, K026 REL-DEPLOY-007 (W7 batch 2, D-41) |
 | GAP-DB Database design | K041 DB-ENG-005: the project records its own conventions (D-58) |
+| GAP-SECREQ Security requirements | K039 SEC-TM-009…011 (ASVS 5.0.0 level, per-feature security requirements, coverage list), K020 REQ-ENG-010, K110 requirement-level mapping (D-60) |
 | GAP-STORY User stories and use cases | K093 use-case fields and K020 REQ-ENG-009 (D-59). No separate story sentence format by design; splitting by REQ-ENG-006, sizing by K093 `effort` |
 | GAP-FE Frontend architecture | K042 FE-ENG-002: decisions are project-set and recorded as ADRs (D-59). Framework specifics per profile |
 
@@ -48,7 +49,6 @@
 
 | Gap | Covered by | Still open |
 |---|---|---|
-| GAP-SECREQ Security requirements | K039 (threats → requirements), K032–K038 | Selecting an ASVS 5.0.0 level per project; positive "the system MUST" security requirements per feature |
 | GAP-UXSPEC UX/UI specifications | K043, K044 (WCAG 2.2 A/AA checklist, D-59) | UX spec format, token specification, component acceptance checklist, usability-testing method; accessibility testing method (manual procedure and assistive technologies) |
 | GAP-TEST Test strategy | K045 (flaky tests: QA-STRAT-010, D-58) | Test-data management and test-environment strategy; coverage numbers stay project-set by design (D-26, D-56) |
 

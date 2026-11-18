@@ -6,7 +6,7 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.2
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K015, K048]
@@ -55,6 +55,7 @@ Three groups:
 | CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
 | CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
+| CHK-KB-ASVS-IDS | Every ASVS 5.0.0 ID in K110's mapping exists in the data file with the right level and cites real rules; the data file and CSV hashes match K110 (D-60) | — (new) | Blocking | — |
 | CHK-KB-DOC-STATUS | Every `approved` document meets the D-53 criteria: rules and `depends_on` approved (schemas count when a review decision names them: K087–K097 in D-55), version ≥ 1.0.0, owner set | — (new, D-55) | Blocking | — |
 | CHK-KB-PROJECT-CHECKS | `check_supabase.py` and `check_project.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
 
@@ -75,6 +76,9 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | Report-only | Pilot 3: PASS on real records as kept; now also checks BLOCKED tasks that carry an approval. Blocking after one more K082 run without detours (D-49) |
 | CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) |
 | CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — |
+| CHK-ASVS-LEVEL-RECORDED | SEC-TM-009 | — (new, D-60) | Report-only | The threat model (`docs/security/threat-model.md`) names an ASVS 5.0.0 level with reason, approver and date. Blocking candidate after a pilot |
+| CHK-SECREQ-ASVS-REF | SEC-TM-010 | — (new, D-60) | Report-only | ASVS IDs in requirement and finding records exist in the data file; IDs above the level are INFO; non-official forms in findings WARN. Blocking candidate after a pilot |
+| CHK-SECREQ-COVERAGE | SEC-TM-011 | — (new, D-60) | Report-only, permanently | Every requirement at or below the level in the chapters in scope has a disposition (K095 rows with rule_id SEC-TM-011): an inventory, never a gate |
 | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | Report-only | Pilot 3: PASS on 90 real sidecars. Blocking after one more K082 run without detours (D-49) |
 | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | Report-only | Compares identity lists (D-49). Blocking after a run whose identities `kb/tools/run_session.py` recorded |
 

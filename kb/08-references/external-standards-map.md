@@ -6,7 +6,7 @@ domains: [SEC, UX-A11Y, GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
@@ -27,7 +27,7 @@ This is the single place where external standards are pinned and mapped (D-17). 
 |---|---|---|---|
 | OWASP Top 10 | **2025** | top10.owasp.org/2025 | Category names below |
 | OWASP API Security Top 10 | **2023** | api-security.owasp.org | Categories below |
-| OWASP ASVS | **5.0.0** (30 May 2025) | asvs.owasp.org; github.com/OWASP/ASVS tag v5.0.0 | Chapters below |
+| OWASP ASVS | **5.0.0** (30 May 2025) | asvs.owasp.org; github.com/OWASP/ASVS release tag `v5.0.0_release` (commit `5cf9b03`), CSV SHA-256 `6124dba176dc563f66363a11ae0c47f9b86b8a4a84c66a793670bd196ed86cd5` (verified_on 2026-11-18) | CC BY-SA 4.0. Chapters, inventory and requirement mapping below (D-60) |
 | OWASP WSTG | **v4.2** | wstg.owasp.org/v4.2; github.com/OWASP/wstg tag v4.2 `checklist/checklist.json` | v5.0 in development; `master` already uses different IDs (e.g. WSTG-INJT instead of WSTG-INPV). Do not mix the two. |
 | CWE Top 25 | **2025** | cwe.mitre.org/top25 | — |
 | CVSS | **4.0** | first.org/cvss | — |
@@ -70,7 +70,7 @@ This is the single place where external standards are pinned and mapped (D-17). 
 
 The 2025 edition is used to tag findings with CWE identifiers (`security.cwe` in K090). The list itself is not reproduced here; see cwe.mitre.org/top25.
 
-## ASVS 5.0.0 chapters (from the chapter file names in tag v5.0.0)
+## ASVS 5.0.0 chapters (from the chapter file names of the 5.0.0 release; corrected D-60: `v5.0.0` is a branch, the release tag is `v5.0.0_release`)
 
 | Chapter | Topic |
 |---|---|
@@ -91,6 +91,34 @@ The 2025 edition is used to tag findings with CWE identifiers (`security.cwe` in
 | V15 | Secure Coding and Architecture |
 | V16 | Security Logging and Error Handling |
 | V17 | WebRTC |
+
+## ASVS 5.0.0 requirement inventory (D-60)
+
+Counted in the official release CSV (verified 2026-11-18): **345 requirements in 17 chapters**, 70 at L1, 183 at L2, 92 at L3. Levels are cumulative: a requirement's level is the lowest at which it applies, so L2 means every L1 and L2 requirement. ASVS leaves the choice of level to the organisation's risk analysis; the project records its level under SEC-TM-009.
+
+**ID format:** `v5.0.0-<chapter>.<section>.<requirement>`, for example `v5.0.0-8.2.2`, with a lowercase `v`. An ID without the version means "the latest ASVS", so the KB always uses the versioned form.
+
+**Data file:** `08-references/asvs-5.0.0-requirements.json` (SHA-256 `d4ac6128347e11abafa547380d6160afbdfc672003defa3592ffbd75fd40c859`), generated from the release CSV by `kb/tools/build/gen_asvs_data.py`: each requirement's ID, chapter, section and level, with chapter and section names. It holds **no requirement text**: ASVS is CC BY-SA 4.0 (OWASP Foundation), and the KB keeps IDs only (D-60). Read the text in the official release.
+
+| Chapter | Name | Mapped in K110 | Reqs | L1 / L2 / L3 | Sections (number of requirements) |
+|---|---|---|---|---|---|
+| V1 | Encoding and Sanitization | yes | 30 | 8 / 19 / 3 | 1.1 Encoding and Sanitization Architecture (2); 1.2 Injection Prevention (10); 1.3 Sanitization (12); 1.4 Memory, String, and Unmanaged Code (3); 1.5 Safe Deserialization (3) |
+| V2 | Validation and Business Logic | yes | 13 | 4 / 7 / 2 | 2.1 Validation and Business Logic Documentation (3); 2.2 Input Validation (3); 2.3 Business Logic Security (5); 2.4 Anti-automation (2) |
+| V3 | Web Frontend Security | yes | 31 | 8 / 11 / 12 | 3.1 Web Frontend Security Documentation (1); 3.2 Unintended Content Interpretation (3); 3.3 Cookie Setup (5); 3.4 Browser Security Mechanism Headers (8); 3.5 Browser Origin Separation (8); 3.6 External Resource Integrity (1); 3.7 Other Browser Security Considerations (5) |
+| V4 | API and Web Service | yes | 16 | 2 / 8 / 6 | 4.1 Generic Web Service Security (5); 4.2 HTTP Message Structure Validation (5); 4.3 GraphQL (2); 4.4 WebSocket (4) |
+| V5 | File Handling | yes | 13 | 4 / 5 / 4 | 5.1 File Handling Documentation (1); 5.2 File Upload and Content (6); 5.3 File Storage (3); 5.4 File Download (3) |
+| V6 | Authentication | yes | 47 | 13 / 22 / 12 | 6.1 Authentication Documentation (3); 6.2 Password Security (12); 6.3 General Authentication Security (8); 6.4 Authentication Factor Lifecycle and Recovery (6); 6.5 General Multi-factor authentication requirements (8); 6.6 Out-of-Band authentication mechanisms (4); 6.7 Cryptographic authentication mechanism (2); 6.8 Authentication with an Identity Provider (4) |
+| V7 | Session Management | yes | 19 | 6 / 12 / 1 | 7.1 Session Management Documentation (3); 7.2 Fundamental Session Management Security (4); 7.3 Session Timeout (2); 7.4 Session Termination (5); 7.5 Defenses Against Session Abuse (3); 7.6 Federated Re-authentication (2) |
+| V8 | Authorization | yes | 13 | 4 / 3 / 6 | 8.1 Authorization Documentation (4); 8.2 General Authorization Design (4); 8.3 Operation Level Authorization (3); 8.4 Other Authorization Considerations (2) |
+| V9 | Self-contained Tokens | yes | 7 | 4 / 3 / 0 | 9.1 Token source and integrity (3); 9.2 Token content (4) |
+| V10 | OAuth and OIDC | no | 36 | 5 / 24 / 7 | 10.1 Generic OAuth and OIDC Security (2); 10.2 OAuth Client (3); 10.3 OAuth Resource Server (5); 10.4 OAuth Authorization Server (16); 10.5 OIDC Client (5); 10.6 OpenID Provider (2); 10.7 Consent Management (3) |
+| V11 | Cryptography | yes | 24 | 3 / 11 / 10 | 11.1 Cryptographic Inventory and Documentation (4); 11.2 Secure Cryptography Implementation (5); 11.3 Encryption Algorithms (5); 11.4 Hashing and Hash-based Functions (4); 11.5 Random Values (2); 11.6 Public Key Cryptography (2); 11.7 In-Use Data Cryptography (2) |
+| V12 | Secure Communication | yes | 12 | 3 / 6 / 3 | 12.1 General TLS Security Guidance (5); 12.2 HTTPS Communication with External Facing Services (2); 12.3 General Service to Service Communication Security (5) |
+| V13 | Configuration | yes | 21 | 1 / 12 / 8 | 13.1 Configuration Documentation (4); 13.2 Backend Communication Configuration (6); 13.3 Secret Management (4); 13.4 Unintended Information Leakage (7) |
+| V14 | Data Protection | yes | 13 | 2 / 7 / 4 | 14.1 Data Protection Documentation (2); 14.2 General Data Protection (8); 14.3 Client-side Data Protection (3) |
+| V15 | Secure Coding and Architecture | yes | 21 | 3 / 10 / 8 | 15.1 Secure Coding and Architecture Documentation (5); 15.2 Security Architecture and Dependencies (5); 15.3 Defensive Coding (7); 15.4 Safe Concurrency (4) |
+| V16 | Security Logging and Error Handling | yes | 17 | 0 / 16 / 1 | 16.1 Security Logging Documentation (1); 16.2 General Logging (5); 16.3 Security Events (4); 16.4 Log Protection (3); 16.5 Error Handling (4) |
+| V17 | WebRTC | no | 12 | 0 / 7 / 5 | 17.1 TURN Server (2); 17.2 Media (8); 17.3 Signaling (2) |
 
 ## WSTG v4.2 test IDs (from tag v4.2 `checklist/checklist.json`)
 
@@ -149,7 +177,7 @@ D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC fra
 
 **Status: analyst mapping (origin new). Approved by Karina Vargas Rios on 2026-11-17 (D-33).** The three rows marked † were verified that day against the CWE lists on the official Top 10:2025 category pages (top10.owasp.org/2025).
 
-- Top 10 and ASVS mappings are at **category / chapter level** only. ASVS requirement-level IDs are not mapped yet.
+- Top 10 mappings are at **category** level. ASVS is also mapped at **requirement level**, in "Rule → ASVS 5.0.0 requirement mapping" below (D-60).
 - WSTG IDs are taken from the verified v4.2 list above.
 
 | Rule(s) | OWASP Top 10:2025 | ASVS 5.0.0 chapter | WSTG v4.2 |
@@ -184,3 +212,383 @@ D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC fra
 | SEC-ABUSE-001 | A06; API4:2023 | V2 | WSTG-ATHN-03, BUSL-05, BUSL-07 |
 | SEC-BIZ-001 | A06; API6:2023 | V2 | WSTG-BUSL-01…07 |
 | SEC-INTEG-001…002 | A08 | V4, V15 | WSTG-BUSL-03 |
+
+## Rule → ASVS 5.0.0 requirement mapping (D-60)
+
+**Status: analyst mapping (origin new), approved by Karina Vargas Rios on 2026-11-18 (D-60).** Every requirement of the 15 mapped chapters (V1–V9, V11–V16: 297 requirements) is listed once, with the KB rules that assess its subject. **full**: the rule assesses everything the requirement asks; **partial**: part of it; **none**: no KB rule does. A "none" is not a KB gap: those requirements are the pool that per-feature security requirements draw from (SEC-TM-010), and documentation requirements (section x.1) usually land there. V10 (OAuth and OIDC) and V17 (WebRTC) have no KB rule and are not mapped.
+
+- **Totals:** 40 full, 212 partial, 45 none.
+- **Checked:** IDs and levels against the data file, and every cited rule against the KB (CHK-KB-ASVS-IDS). One chapter (V5) reviewed by hand against the requirement text: 13 of 13 agree (5.3.3 is rated full because SEC-INPUT-004 names path handling).
+- **Not reproduced:** requirement text (CC BY-SA 4.0). Read it in the release CSV.
+
+#### V1 Encoding and Sanitization
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-1.1.1 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.1.2 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.2.1 | 1 | SEC-INPUT-001; SEC-INPUT-002 | full |
+| v5.0.0-1.2.2 | 1 | SEC-INPUT-001 | partial |
+| v5.0.0-1.2.3 | 1 | SEC-INPUT-001; SEC-INPUT-002 | partial |
+| v5.0.0-1.2.4 | 1 | SEC-INPUT-002 | full |
+| v5.0.0-1.2.5 | 1 | SEC-INPUT-002 | full |
+| v5.0.0-1.2.6 | 2 | SEC-INPUT-002 | full |
+| v5.0.0-1.2.7 | 2 | SEC-INPUT-001; SEC-INPUT-002 | partial |
+| v5.0.0-1.2.8 | 2 | — | none |
+| v5.0.0-1.2.9 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.2.10 | 3 | SEC-INPUT-001 | partial |
+| v5.0.0-1.3.1 | 1 | SEC-INPUT-002 | partial |
+| v5.0.0-1.3.2 | 1 | SEC-INPUT-002; SEC-CLIENT-001 | partial |
+| v5.0.0-1.3.3 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.3.4 | 2 | SEC-INPUT-002; SEC-INPUT-004 | partial |
+| v5.0.0-1.3.5 | 2 | SEC-INPUT-002 | partial |
+| v5.0.0-1.3.6 | 2 | SEC-INPUT-003 | full |
+| v5.0.0-1.3.7 | 2 | SEC-INPUT-002 | full |
+| v5.0.0-1.3.8 | 2 | SEC-INPUT-001; SEC-INPUT-002 | partial |
+| v5.0.0-1.3.9 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.3.10 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.3.11 | 2 | SEC-INPUT-001; SEC-INPUT-002 | partial |
+| v5.0.0-1.3.12 | 3 | SEC-INPUT-001; SEC-ERR-001 | partial |
+| v5.0.0-1.4.1 | 2 | — | none |
+| v5.0.0-1.4.2 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-1.4.3 | 2 | — | none |
+| v5.0.0-1.5.1 | 1 | SEC-INPUT-002 | partial |
+| v5.0.0-1.5.2 | 2 | SEC-INPUT-002 | full |
+| v5.0.0-1.5.3 | 3 | — | none |
+
+#### V2 Validation and Business Logic
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-2.1.1 | 1 | — | none |
+| v5.0.0-2.1.2 | 2 | — | none |
+| v5.0.0-2.1.3 | 2 | — | none |
+| v5.0.0-2.2.1 | 1 | SEC-INPUT-001 | partial |
+| v5.0.0-2.2.2 | 1 | SEC-INPUT-001; SEC-AUTHZ-002 | partial |
+| v5.0.0-2.2.3 | 2 | SEC-INPUT-001; SEC-BIZ-001 | partial |
+| v5.0.0-2.3.1 | 1 | SEC-BIZ-001 | full |
+| v5.0.0-2.3.2 | 2 | SEC-BIZ-001 | partial |
+| v5.0.0-2.3.3 | 2 | SEC-BIZ-001; SEC-ERR-001 | partial |
+| v5.0.0-2.3.4 | 2 | SEC-BIZ-001 | full |
+| v5.0.0-2.3.5 | 3 | SEC-BIZ-001 | partial |
+| v5.0.0-2.4.1 | 2 | SEC-ABUSE-001 | full |
+| v5.0.0-2.4.2 | 3 | SEC-ABUSE-001; SEC-BIZ-001 | partial |
+
+#### V3 Web Frontend Security
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-3.1.1 | 3 | — | none |
+| v5.0.0-3.2.1 | 1 | SEC-BASE-003; SEC-INPUT-004 | partial |
+| v5.0.0-3.2.2 | 1 | SEC-INPUT-002; SEC-CLIENT-001 | partial |
+| v5.0.0-3.2.3 | 3 | SEC-CLIENT-001 | partial |
+| v5.0.0-3.3.1 | 1 | SEC-SESS-001 | partial |
+| v5.0.0-3.3.2 | 2 | SEC-SESS-001; SEC-SESS-002 | partial |
+| v5.0.0-3.3.3 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-3.3.4 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-3.3.5 | 3 | — | none |
+| v5.0.0-3.4.1 | 1 | SEC-BASE-003 | partial |
+| v5.0.0-3.4.2 | 1 | SEC-BASE-003 | full |
+| v5.0.0-3.4.3 | 2 | SEC-BASE-003 | partial |
+| v5.0.0-3.4.4 | 2 | SEC-BASE-003 | partial |
+| v5.0.0-3.4.5 | 2 | SEC-BASE-003; SEC-CLIENT-001 | partial |
+| v5.0.0-3.4.6 | 2 | SEC-BASE-003; SEC-CLIENT-001 | partial |
+| v5.0.0-3.4.7 | 3 | SEC-BASE-003 | partial |
+| v5.0.0-3.4.8 | 3 | SEC-BASE-003 | partial |
+| v5.0.0-3.5.1 | 1 | SEC-SESS-002 | partial |
+| v5.0.0-3.5.2 | 1 | SEC-SESS-002; SEC-BASE-003 | partial |
+| v5.0.0-3.5.3 | 1 | SEC-SESS-002 | partial |
+| v5.0.0-3.5.4 | 2 | — | none |
+| v5.0.0-3.5.5 | 2 | SEC-CLIENT-001 | full |
+| v5.0.0-3.5.6 | 3 | SEC-CLIENT-001 | partial |
+| v5.0.0-3.5.7 | 3 | SEC-CLIENT-001 | partial |
+| v5.0.0-3.5.8 | 3 | SEC-CLIENT-001 | partial |
+| v5.0.0-3.6.1 | 3 | SEC-SUPPLY-001 | partial |
+| v5.0.0-3.7.1 | 2 | SEC-SUPPLY-001; SEC-SUPPLY-009 | partial |
+| v5.0.0-3.7.2 | 2 | SEC-CLIENT-001 | partial |
+| v5.0.0-3.7.3 | 3 | — | none |
+| v5.0.0-3.7.4 | 3 | SEC-BASE-003 | partial |
+| v5.0.0-3.7.5 | 3 | — | none |
+
+#### V4 API and Web Service
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-4.1.1 | 1 | SEC-BASE-003 | partial |
+| v5.0.0-4.1.2 | 2 | SEC-BASE-003 | partial |
+| v5.0.0-4.1.3 | 2 | — | none |
+| v5.0.0-4.1.4 | 3 | SEC-BASE-015 | partial |
+| v5.0.0-4.1.5 | 3 | SEC-INTEG-001; SEC-INTEG-002 | partial |
+| v5.0.0-4.2.1 | 2 | — | none |
+| v5.0.0-4.2.2 | 3 | — | none |
+| v5.0.0-4.2.3 | 3 | — | none |
+| v5.0.0-4.2.4 | 3 | — | none |
+| v5.0.0-4.2.5 | 3 | SEC-INPUT-003 | partial |
+| v5.0.0-4.3.1 | 2 | SEC-BASE-014; SEC-ERR-001 | partial |
+| v5.0.0-4.3.2 | 2 | SEC-BASE-014; SEC-BASE-015 | partial |
+| v5.0.0-4.4.1 | 1 | SEC-BASE-003 | partial |
+| v5.0.0-4.4.2 | 2 | SEC-CLIENT-001 | partial |
+| v5.0.0-4.4.3 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-4.4.4 | 2 | SEC-SESS-001; SEC-AUTHN-001 | partial |
+
+#### V5 File Handling
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-5.1.1 | 2 | — | none |
+| v5.0.0-5.2.1 | 1 | SEC-INPUT-004; SEC-ERR-001 | partial |
+| v5.0.0-5.2.2 | 1 | SEC-INPUT-004 | full |
+| v5.0.0-5.2.3 | 2 | SEC-INPUT-004 | partial |
+| v5.0.0-5.2.4 | 3 | SEC-INPUT-004; SEC-ABUSE-001 | partial |
+| v5.0.0-5.2.5 | 3 | SEC-INPUT-004 | partial |
+| v5.0.0-5.2.6 | 3 | SEC-INPUT-004 | partial |
+| v5.0.0-5.3.1 | 1 | SEC-INPUT-004 | partial |
+| v5.0.0-5.3.2 | 1 | SEC-INPUT-002; SEC-INPUT-004 | full |
+| v5.0.0-5.3.3 | 3 | SEC-INPUT-002; SEC-INPUT-004 | full |
+| v5.0.0-5.4.1 | 2 | SEC-INPUT-004 | partial |
+| v5.0.0-5.4.2 | 2 | SEC-INPUT-001; SEC-INPUT-004 | partial |
+| v5.0.0-5.4.3 | 2 | SEC-INPUT-004 | partial |
+
+#### V6 Authentication
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-6.1.1 | 1 | — | none |
+| v5.0.0-6.1.2 | 2 | — | none |
+| v5.0.0-6.1.3 | 2 | — | none |
+| v5.0.0-6.2.1 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.2 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.3 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.4 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.5 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.6 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.7 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.8 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.9 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.10 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.11 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.2.12 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.3.1 | 1 | SEC-AUTHN-002; SEC-ABUSE-001 | partial |
+| v5.0.0-6.3.2 | 1 | SEC-AUTHN-003; SEC-BASE-002 | partial |
+| v5.0.0-6.3.3 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.3.4 | 2 | SEC-AUTHN-001; SEC-AUTHN-003 | partial |
+| v5.0.0-6.3.5 | 3 | SEC-LOG-002 | partial |
+| v5.0.0-6.3.6 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.3.7 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.3.8 | 3 | SEC-AUTHN-004 | full |
+| v5.0.0-6.4.1 | 1 | SEC-AUTHN-003; SEC-AUTHN-004; SEC-CRYPTO-001 | partial |
+| v5.0.0-6.4.2 | 1 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.4.3 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.4.4 | 2 | SEC-AUTHN-003; SEC-AUTHN-004 | partial |
+| v5.0.0-6.4.5 | 3 | — | none |
+| v5.0.0-6.4.6 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.5.1 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.5.2 | 2 | SEC-AUTHN-003; SEC-CRYPTO-001 | partial |
+| v5.0.0-6.5.3 | 2 | SEC-AUTHN-003; SEC-CRYPTO-001 | partial |
+| v5.0.0-6.5.4 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.5.5 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.5.6 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.5.7 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.5.8 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.6.1 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.6.2 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-6.6.3 | 2 | SEC-AUTHN-002; SEC-ABUSE-001 | full |
+| v5.0.0-6.6.4 | 3 | SEC-AUTHN-002; SEC-ABUSE-001 | partial |
+| v5.0.0-6.7.1 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-6.7.2 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-6.8.1 | 2 | SEC-AUTHN-003; SEC-AUTHN-004 | partial |
+| v5.0.0-6.8.2 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-6.8.3 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-6.8.4 | 2 | SEC-AUTHN-003; SEC-SESS-001 | partial |
+
+#### V7 Session Management
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-7.1.1 | 2 | — | none |
+| v5.0.0-7.1.2 | 2 | — | none |
+| v5.0.0-7.1.3 | 2 | — | none |
+| v5.0.0-7.2.1 | 1 | SEC-SESS-001 | partial |
+| v5.0.0-7.2.2 | 1 | SEC-SESS-001 | partial |
+| v5.0.0-7.2.3 | 1 | SEC-SESS-001; SEC-CRYPTO-001 | partial |
+| v5.0.0-7.2.4 | 1 | SEC-SESS-001 | full |
+| v5.0.0-7.3.1 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.3.2 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.4.1 | 1 | SEC-SESS-001 | full |
+| v5.0.0-7.4.2 | 1 | SEC-SESS-001; SEC-AUTHN-004; SEC-AUTHZ-004 | full |
+| v5.0.0-7.4.3 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.4.4 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.4.5 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.5.1 | 2 | SEC-AUTHN-003 | partial |
+| v5.0.0-7.5.2 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.5.3 | 3 | SEC-AUTHN-003 | partial |
+| v5.0.0-7.6.1 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-7.6.2 | 2 | — | none |
+
+#### V8 Authorization
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-8.1.1 | 1 | — | none |
+| v5.0.0-8.1.2 | 2 | — | none |
+| v5.0.0-8.1.3 | 3 | — | none |
+| v5.0.0-8.1.4 | 3 | — | none |
+| v5.0.0-8.2.1 | 1 | SEC-AUTHZ-001; SEC-AUTHZ-003; SEC-AUTHZ-004 | partial |
+| v5.0.0-8.2.2 | 1 | SEC-AUTHZ-001; SEC-AUTHZ-004 | full |
+| v5.0.0-8.2.3 | 2 | SEC-AUTHZ-001 | partial |
+| v5.0.0-8.2.4 | 3 | — | none |
+| v5.0.0-8.3.1 | 1 | SEC-AUTHZ-001; SEC-AUTHZ-002 | full |
+| v5.0.0-8.3.2 | 3 | SEC-AUTHZ-004 | partial |
+| v5.0.0-8.3.3 | 3 | SEC-AUTHZ-005 | partial |
+| v5.0.0-8.4.1 | 2 | SEC-AUTHZ-004 | full |
+| v5.0.0-8.4.2 | 3 | SEC-AUTHZ-004 | partial |
+
+#### V9 Self-contained Tokens
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-9.1.1 | 1 | SEC-SESS-001 | full |
+| v5.0.0-9.1.2 | 1 | SEC-SESS-001; SEC-CRYPTO-001 | partial |
+| v5.0.0-9.1.3 | 1 | SEC-SESS-001; SEC-CRYPTO-001 | partial |
+| v5.0.0-9.2.1 | 1 | SEC-SESS-001 | full |
+| v5.0.0-9.2.2 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-9.2.3 | 2 | SEC-SESS-001 | partial |
+| v5.0.0-9.2.4 | 2 | SEC-SESS-001 | partial |
+
+#### V11 Cryptography
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-11.1.1 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.1.2 | 2 | — | none |
+| v5.0.0-11.1.3 | 3 | — | none |
+| v5.0.0-11.1.4 | 3 | — | none |
+| v5.0.0-11.2.1 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.2.2 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.2.3 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.2.4 | 3 | — | none |
+| v5.0.0-11.2.5 | 3 | SEC-CRYPTO-001; SEC-ERR-001 | partial |
+| v5.0.0-11.3.1 | 1 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.3.2 | 1 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.3.3 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.3.4 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.3.5 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.4.1 | 1 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.4.2 | 2 | SEC-AUTHN-003; SEC-CRYPTO-001 | full |
+| v5.0.0-11.4.3 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.4.4 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.5.1 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.5.2 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.6.1 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.6.2 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-11.7.1 | 3 | — | none |
+| v5.0.0-11.7.2 | 3 | — | none |
+
+#### V12 Secure Communication
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-12.1.1 | 1 | SEC-BASE-003; SEC-CRYPTO-001 | partial |
+| v5.0.0-12.1.2 | 2 | SEC-BASE-003; SEC-CRYPTO-001 | partial |
+| v5.0.0-12.1.3 | 2 | SEC-AUTHN-003; SEC-CRYPTO-001 | partial |
+| v5.0.0-12.1.4 | 3 | SEC-BASE-003 | partial |
+| v5.0.0-12.1.5 | 3 | SEC-BASE-003 | partial |
+| v5.0.0-12.2.1 | 1 | SEC-BASE-003; SEC-BASE-013 | full |
+| v5.0.0-12.2.2 | 1 | SEC-BASE-003; SEC-BASE-013 | partial |
+| v5.0.0-12.3.1 | 2 | SEC-CRYPTO-001; SEC-AUTHZ-006; SEC-BASE-013 | partial |
+| v5.0.0-12.3.2 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-12.3.3 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-12.3.4 | 2 | SEC-CRYPTO-001 | partial |
+| v5.0.0-12.3.5 | 3 | SEC-INTEG-002; SEC-AUTHN-001 | partial |
+
+#### V13 Configuration
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-13.1.1 | 2 | SEC-TM-002 | partial |
+| v5.0.0-13.1.2 | 3 | — | none |
+| v5.0.0-13.1.3 | 3 | — | none |
+| v5.0.0-13.1.4 | 3 | SEC-SECRETS-003 | partial |
+| v5.0.0-13.2.1 | 2 | SEC-INTEG-002; SEC-AUTHZ-006 | partial |
+| v5.0.0-13.2.2 | 2 | SEC-AUTHZ-003; SEC-AUTHZ-006 | full |
+| v5.0.0-13.2.3 | 2 | SEC-BASE-002; SEC-AUTHN-003 | full |
+| v5.0.0-13.2.4 | 2 | SEC-INPUT-003 | partial |
+| v5.0.0-13.2.5 | 2 | SEC-INPUT-003; SEC-BASE-013 | partial |
+| v5.0.0-13.2.6 | 3 | DB-ENG-001 | partial |
+| v5.0.0-13.3.1 | 2 | SEC-SECRETS-003 | partial |
+| v5.0.0-13.3.2 | 2 | SEC-SECRETS-003; SEC-ENV-001; SEC-AUTHZ-003 | partial |
+| v5.0.0-13.3.3 | 3 | SEC-CRYPTO-001 | partial |
+| v5.0.0-13.3.4 | 3 | SEC-SECRETS-003; SEC-CRYPTO-001 | partial |
+| v5.0.0-13.4.1 | 1 | SEC-BASE-015; SEC-BASE-002 | partial |
+| v5.0.0-13.4.2 | 2 | SEC-BASE-002 | full |
+| v5.0.0-13.4.3 | 2 | SEC-BASE-002; SEC-BASE-015 | partial |
+| v5.0.0-13.4.4 | 2 | SEC-BASE-015 | full |
+| v5.0.0-13.4.5 | 2 | SEC-BASE-002; SEC-BASE-014 | partial |
+| v5.0.0-13.4.6 | 3 | SEC-BASE-015 | full |
+| v5.0.0-13.4.7 | 3 | SEC-BASE-002; SEC-BASE-015 | partial |
+
+#### V14 Data Protection
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-14.1.1 | 2 | PRIV-DATA-004 | partial |
+| v5.0.0-14.1.2 | 2 | PRIV-DATA-004 | partial |
+| v5.0.0-14.2.1 | 1 | SEC-SESS-001; SEC-BASE-014 | partial |
+| v5.0.0-14.2.2 | 2 | SEC-BASE-005 | full |
+| v5.0.0-14.2.3 | 2 | PRIV-DATA-002; PRIV-DATA-001 | partial |
+| v5.0.0-14.2.4 | 2 | PRIV-DATA-004; PRIV-DATA-001; SEC-CRYPTO-001; SEC-LOG-001 | partial |
+| v5.0.0-14.2.5 | 3 | SEC-BASE-005 | partial |
+| v5.0.0-14.2.6 | 3 | SEC-BASE-014; PRIV-DATA-001; PRIV-DATA-005 | partial |
+| v5.0.0-14.2.7 | 3 | PRIV-DATA-003 | partial |
+| v5.0.0-14.2.8 | 3 | SEC-INPUT-004 | partial |
+| v5.0.0-14.3.1 | 1 | SEC-SESS-001; SEC-CLIENT-001 | partial |
+| v5.0.0-14.3.2 | 2 | SEC-BASE-005 | full |
+| v5.0.0-14.3.3 | 2 | SEC-CLIENT-001; SEC-CRYPTO-001 | partial |
+
+#### V15 Secure Coding and Architecture
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-15.1.1 | 1 | SEC-SUPPLY-009 | full |
+| v5.0.0-15.1.2 | 2 | SEC-SUPPLY-007; SEC-SUPPLY-001 | partial |
+| v5.0.0-15.1.3 | 2 | — | none |
+| v5.0.0-15.1.4 | 3 | SEC-SUPPLY-006 | partial |
+| v5.0.0-15.1.5 | 3 | — | none |
+| v5.0.0-15.2.1 | 1 | SEC-SUPPLY-009; SEC-SUPPLY-001; SEC-SUPPLY-002 | full |
+| v5.0.0-15.2.2 | 2 | SEC-ABUSE-001; SEC-ERR-001 | partial |
+| v5.0.0-15.2.3 | 2 | SEC-BASE-002; SEC-ENV-002 | partial |
+| v5.0.0-15.2.4 | 3 | SEC-SUPPLY-001; SEC-SUPPLY-005 | partial |
+| v5.0.0-15.2.5 | 3 | SEC-BASE-016 | partial |
+| v5.0.0-15.3.1 | 1 | SEC-BASE-014; PRIV-DATA-001 | partial |
+| v5.0.0-15.3.2 | 2 | SEC-INPUT-003 | partial |
+| v5.0.0-15.3.3 | 2 | SEC-BASE-014; SEC-INPUT-001 | partial |
+| v5.0.0-15.3.4 | 2 | SEC-ABUSE-001 | partial |
+| v5.0.0-15.3.5 | 2 | SEC-INPUT-001 | partial |
+| v5.0.0-15.3.6 | 2 | — | none |
+| v5.0.0-15.3.7 | 2 | SEC-INPUT-002 | full |
+| v5.0.0-15.4.1 | 3 | SEC-BIZ-001; DB-ENG-002 | partial |
+| v5.0.0-15.4.2 | 3 | SEC-BIZ-001 | partial |
+| v5.0.0-15.4.3 | 3 | DB-ENG-001 | partial |
+| v5.0.0-15.4.4 | 3 | — | none |
+
+#### V16 Security Logging and Error Handling
+
+| ASVS ID | L | KB rule(s) | Coverage |
+|---|---|---|---|
+| v5.0.0-16.1.1 | 2 | — | none |
+| v5.0.0-16.2.1 | 2 | OBS-MON-008; SEC-LOG-002 | partial |
+| v5.0.0-16.2.2 | 2 | OBS-MON-008 | partial |
+| v5.0.0-16.2.3 | 2 | — | none |
+| v5.0.0-16.2.4 | 2 | OBS-MON-008 | full |
+| v5.0.0-16.2.5 | 2 | SEC-LOG-001; PRIV-DATA-004 | partial |
+| v5.0.0-16.3.1 | 2 | SEC-LOG-002 | partial |
+| v5.0.0-16.3.2 | 2 | SEC-LOG-002 | partial |
+| v5.0.0-16.3.3 | 2 | SEC-LOG-002 | partial |
+| v5.0.0-16.3.4 | 2 | SEC-LOG-002; SEC-ERR-001; OBS-MON-001 | partial |
+| v5.0.0-16.4.1 | 2 | SEC-INPUT-001; SEC-LOG-002 | partial |
+| v5.0.0-16.4.2 | 2 | SEC-LOG-002 | partial |
+| v5.0.0-16.4.3 | 2 | SEC-LOG-002; OBS-MON-001 | partial |
+| v5.0.0-16.5.1 | 2 | SEC-ERR-001 | full |
+| v5.0.0-16.5.2 | 2 | SEC-ERR-001; SEC-INTEG-002 | partial |
+| v5.0.0-16.5.3 | 2 | SEC-ERR-001 | full |
+| v5.0.0-16.5.4 | 3 | SEC-ERR-001 | partial |

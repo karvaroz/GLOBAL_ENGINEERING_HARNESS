@@ -3,5 +3,8 @@
   "name": "n",
   "description": "d",
   "priority": "P2",
-  "work_status": "READY"
+  "work_status": "READY",
+  "asvs_5_0": [
+    "v5.0.0-9.9.9"
+  ]
 }

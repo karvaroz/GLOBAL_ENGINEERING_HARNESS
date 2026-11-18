@@ -110,6 +110,37 @@ def doc_status_errors(doc_fm, rules, reviewed_schemas=frozenset()):
     return errs
 
 
+def asvs_id_errors(k110_text, data, data_sha, rule_ids):
+    """D-60: K110's ASVS data file and requirement mapping agree with the verified 5.0.0 release."""
+    errs = []
+    reqs = {r['id']: r['level'] for r in data.get('requirements', [])}
+    if data.get('count') != 345 or len(reqs) != 345:
+        errs.append(f"data file has {len(reqs)} requirements, expected 345")
+    m = re.search(r'CSV SHA-256 `([0-9a-f]{64})`', k110_text)
+    if not m or m.group(1) != data.get('source_sha256'):
+        errs.append("data file source_sha256 differs from the CSV SHA-256 recorded in K110")
+    m = re.search(r'asvs-5\.0\.0-requirements\.json` \(SHA-256 `([0-9a-f]{64})`', k110_text)
+    if not m or m.group(1) != data_sha:
+        errs.append("data file SHA-256 differs from the value recorded in K110")
+    seen = set()
+    for line in k110_text.splitlines():
+        r = re.match(r'^\| (v5\.0\.0-[0-9.]+) \| (\d) \| (.*?) \| (full|partial|none) \|', line)
+        if not r:
+            continue
+        i, lv, rl = r.group(1), int(r.group(2)), r.group(3)
+        if i in seen:
+            errs.append(f"{i} mapped twice")
+        seen.add(i)
+        if i not in reqs:
+            errs.append(f"{i} is not an ASVS 5.0.0 requirement")
+        elif reqs[i] != lv:
+            errs.append(f"{i}: level {lv}, data file says {reqs[i]}")
+        for x in re.split(r';\s*', rl):
+            if x not in ('—', '') and x not in rule_ids:
+                errs.append(f"{i}: unknown rule {x}")
+    return errs, len(seen)
+
+
 def split_list(v):
     return [] if v in ('—', '-', '') else [x.strip() for x in re.split(r'[;,]', v) if x.strip()]
 
@@ -475,6 +506,24 @@ def main():
                 kerrs.append(f"{path}: {'/'.join(str(x) for x in e.absolute_path)}: {e.message[:100]}")
         rep.add('CHK-KB-FRONTMATTER', 'FAIL' if kerrs else 'PASS', '; '.join(kerrs[:10]) or
                 f"{len(fm_by_path)} documents and {len(rules)} rules valid against K097")
+
+    # --- ASVS 5.0.0 IDs in K110 (D-60) ---
+    _k110 = os.path.join(a.kb, '08-references', 'external-standards-map.md')
+    _ad = os.path.join(a.kb, '08-references', 'asvs-5.0.0-requirements.json')
+    if not (os.path.exists(_k110) and os.path.exists(_ad)):
+        rep.add('CHK-KB-ASVS-IDS', 'N/A', 'K110 or the ASVS data file is missing', blocking=False)
+    else:
+        import hashlib as _hl
+        _probe, _ = asvs_id_errors("| v5.0.0-1.1.1 | 2 | NO-SUCH-001 | full |\n| v5.0.0-99.1.1 | 1 | — | none |",
+                                   {'count': 1, 'requirements': [{'id': 'v5.0.0-1.1.1', 'level': 1}]}, 'x', set())
+        if len(_probe) < 5:
+            rep.add('CHK-KB-ASVS-IDS', 'FAIL', f'self-test: expected at least 5 problems on planted rows, got {len(_probe)}')
+        else:
+            _raw = open(_ad, 'rb').read()
+            _errs, _n = asvs_id_errors(open(_k110, encoding='utf-8').read(), json.loads(_raw), _hl.sha256(_raw).hexdigest(),
+                                       {r['id'] for r in rules})
+            rep.add('CHK-KB-ASVS-IDS', 'FAIL' if _errs else 'PASS', '; '.join(_errs[:10]) or
+                    f"{_n} mapped ASVS 5.0.0 requirements exist with the right level; data file and CSV hashes match K110")
 
     # --- Not yet applicable ---
     playbooks = [d for d in docs.values() if d['layer'] == 'playbook' and d['status'] == 'written']

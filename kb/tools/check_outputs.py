@@ -432,7 +432,89 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         rep.add('CHK-VERIFIER-INDEPENDENT', 'FAIL' if errs else 'PASS',
                 ('; '.join(errs[:20]) if errs else f'{len(items)} tasks reviewed by someone other than the author')
                 + ' (identity comparison only; session identity is not recorded in the schema)')
+
+    asvs_checks(rep, root, recs)
     return rep
+
+
+ASVS_DATA = os.path.join(KB, '08-references', 'asvs-5.0.0-requirements.json')
+ASVS_ID = re.compile(r'^v5\.0\.0-([1-9]|1[0-7])\.[0-9]+\.[0-9]+$')
+
+
+def threat_model_level(root):
+    """(path, level, missing parts, excluded chapters) from the threat model's scope (SEC-TM-009), or None."""
+    for rel in ('docs/security/threat-model.md',):
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        t = open(p, encoding='utf-8', errors='replace').read()
+        m = re.search(r'ASVS\s*5\.0\.0\s+level\W{0,10}(L[123])\b', t, re.I)
+        level = m.group(1).upper() if m else None
+        missing = [name for name, rx in (('reason', r'\breason\b'), ('approver', r'\b(approved by|chosen by|approver)\b'),
+                                          ('date', r'\b\d{4}-\d{2}-\d{2}\b')) if not re.search(rx, t, re.I)]
+        excluded = set()
+        for line in t.splitlines():
+            if re.search(r'not appl|exclud|out of scope', line, re.I):
+                excluded |= {f'V{n}' for n in re.findall(r'\bV(\d{1,2})\b', line)}
+        return rel, level, missing, excluded
+    return None
+
+
+def asvs_checks(rep, root, recs):
+    """CHK-ASVS-LEVEL-RECORDED, CHK-SECREQ-ASVS-REF, CHK-SECREQ-COVERAGE (D-60), report-only."""
+    data = {r['id']: r for r in load_json(ASVS_DATA)['requirements']}
+    tm = threat_model_level(root)
+    if tm is None:
+        rep.add('CHK-ASVS-LEVEL-RECORDED', 'N/A', 'no threat model at docs/security/threat-model.md')
+        level, excluded = None, set()
+    else:
+        rel, level, missing, excluded = tm
+        if not level:
+            rep.add('CHK-ASVS-LEVEL-RECORDED', 'FAIL', f'{rel}: no "ASVS 5.0.0 level: L1/L2/L3" in the threat model (SEC-TM-009)')
+        elif missing:
+            rep.add('CHK-ASVS-LEVEL-RECORDED', 'WARN', f'{rel}: level {level}, but no {", ".join(missing)} recorded')
+        else:
+            rep.add('CHK-ASVS-LEVEL-RECORDED', 'PASS', f'{rel}: ASVS 5.0.0 level {level} with reason, approver and date'
+                    + (f'; excluded {", ".join(sorted(excluded, key=lambda c: int(c[1:])))}' if excluded else ''))
+    lv = int(level[1]) if level else None
+    errs, warns, above, n = [], [], [], 0
+    for path, r in recs['requirement']:
+        for i in r.get('asvs_5_0') or []:
+            n += 1
+            if i not in data:
+                errs.append(f'{rid(r)}: {i} is not an ASVS 5.0.0 requirement')
+            elif lv and data[i]['level'] > lv:
+                above.append(f'{rid(r)}: {i} (L{data[i]["level"]})')
+    for path, r in recs['finding']:
+        for i in (r.get('security') or {}).get('asvs_5_0') or []:
+            n += 1
+            if not ASVS_ID.match(str(i)):
+                warns.append(f'{rid(r)}: {i} is not in the v5.0.0-<c>.<s>.<r> form')
+            elif i not in data:
+                errs.append(f'{rid(r)}: {i} is not an ASVS 5.0.0 requirement')
+    if not n:
+        rep.add('CHK-SECREQ-ASVS-REF', 'N/A', 'no ASVS IDs in requirement or finding records')
+    else:
+        msg = f'{n} ASVS IDs checked against the ASVS 5.0.0 data file (K110)'
+        if errs:
+            msg += f'; {len(errs)} unknown: ' + '; '.join(errs[:10])
+        if warns:
+            msg += f'; {len(warns)} not in the official form: ' + '; '.join(warns[:10])
+        if above:
+            msg += f'; INFO: {len(above)} above the recorded level: ' + '; '.join(above[:5])
+        rep.add('CHK-SECREQ-ASVS-REF', 'FAIL' if errs else 'WARN' if warns else 'PASS', msg)
+    rows = [row for _, r in recs['control-assessment'] for row in r.get('rows') or [] if row.get('rule_id') == 'SEC-TM-011']
+    if not lv:
+        rep.add('CHK-SECREQ-COVERAGE', 'N/A', 'no ASVS level recorded, so no coverage scope')
+    elif not rows:
+        rep.add('CHK-SECREQ-COVERAGE', 'WARN', f'level {level} recorded but no coverage list (K095 rows with rule_id SEC-TM-011, SEC-TM-011)')
+    else:
+        want = {i for i, d in data.items() if d['level'] <= lv and d['chapter'] not in excluded}
+        have = {str(row.get('control', '')).split()[0] for row in rows if row.get('control')}
+        gap = sorted(want - have, key=lambda i: [int(x) for x in i[7:].split('.')])
+        rep.add('CHK-SECREQ-COVERAGE', 'WARN' if gap else 'PASS',
+                f'{len(want) - len(gap)} of {len(want)} ASVS 5.0.0 requirements at or below {level} in scope have a disposition'
+                + (f'; missing: {", ".join(gap[:10])}' + (f' … {len(gap) - 10} more' if len(gap) > 10 else '') if gap else ''))
 
 
 def self_test():
@@ -441,6 +523,9 @@ def self_test():
     today = '2026-11-17'
     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
+    for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
+        if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
+            problems.append(f'good: {cid} did not PASS')
     with tempfile.TemporaryDirectory() as td:
         proj = os.path.join(td, 'bad')
         shutil.copytree(os.path.join(base, 'bad'), proj)
@@ -460,7 +545,23 @@ def self_test():
               'CHK-TEST-CLAIM-BACKED': 'FAIL', 'CHK-RTM-COMPLETE': 'FAIL', 'CHK-TASK-COMPLETE': 'FAIL',
               'CHK-FINDING-DISPOSITION': 'FAIL', 'CHK-APPROVAL-REF': 'FAIL', 'CHK-DIFF-IN-SCOPE': 'WARN',
               'CHK-NO-SECRETS-IN-OUTPUTS': 'FAIL', 'CHK-VERIFIER-INDEPENDENT': 'FAIL',
-              'CHK-OWNER-REF': 'FAIL'}
+              'CHK-OWNER-REF': 'FAIL', 'CHK-ASVS-LEVEL-RECORDED': 'FAIL', 'CHK-SECREQ-ASVS-REF': 'FAIL'}
+    with tempfile.TemporaryDirectory() as td:  # D-60: a coverage gap and a non-official finding ID are reported
+        proj = os.path.join(td, 'gap')
+        shutil.copytree(os.path.join(base, 'good'), proj)
+        ca = os.path.join(proj, 'docs', 'registers', 'controls', 'CA-002.json')
+        d = load_json(ca)
+        d['rows'] = d['rows'][:-1]
+        json.dump(d, open(ca, 'w'))
+        fp = os.path.join(proj, 'docs', 'registers', 'findings', 'FND-001.json')
+        f = load_json(fp)
+        f.setdefault('security', {})['asvs_5_0'] = ['V8.2.2']
+        json.dump(f, open(fp, 'w'))
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-SECREQ-COVERAGE') != 'WARN':
+            problems.append(f"gap: CHK-SECREQ-COVERAGE should WARN on a missing disposition, got {g.get('CHK-SECREQ-COVERAGE')}")
+        if g.get('CHK-SECREQ-ASVS-REF') != 'WARN':
+            problems.append(f"gap: CHK-SECREQ-ASVS-REF should WARN on a non-official finding ID, got {g.get('CHK-SECREQ-ASVS-REF')}")
     try:  # D-47 A4: when jsonschema is installed the schema step must really run, on good and bad alike
         import jsonschema
         del jsonschema  # only checks that it is installed

@@ -6,7 +6,7 @@ domains: [REQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016]
@@ -155,3 +155,16 @@ When a requirement describes how a user role interacts with the system, record i
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-SCHEMA-VALID
 - **Note:** Use-case shape (GAP-STORY). The fields are optional in K093, so existing records stay valid. Abuse cases feed threat modeling (SEC-TM-003) and edge-case design (REQ-AC-006); journeys are tested under QA-JRN-001. Approved by Karina Vargas Rios on 2026-11-18 (D-59, GAP-STORY and GAP-FE pack).
+
+### REQ-ENG-010 · SHOULD
+
+Write a security requirement as a property of the system, in the form "The system MUST …", in the project's own words, and cite the ASVS requirement it implements by ID (K110). Do not copy ASVS text into the requirement: ASVS states each item as a verification ("Verify that …"), which is an assessment, not a requirement (D-25). Write an ASVS documentation requirement (the first section of a chapter) as a requirement on the project's security documentation, linked to the implementation requirement it supports.
+
+- **Concepts:** C272, C112
+- **Sources:** missing-coverage.md GAP-SECREQ; decision-log D-25; ASVS 5.0.0 "Documented security decisions" (K110)
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Requirements review: security requirements are positive statements with ASVS IDs and no copied ASVS text.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Complements REQ-ENG-006 (statement quality). Also keeps CC BY-SA 4.0 text out of project records (D4). Approved by Karina Vargas Rios on 2026-11-18 (D-60, GAP-SECREQ approval pack).

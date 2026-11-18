@@ -6,7 +6,7 @@ domains: [SEC, SEC-TM, ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016, K032]
@@ -37,6 +37,8 @@ The method follows the four questions of the Threat Modeling Manifesto, using ST
 | 4. Did we do a good enough job? | Review record and residual-risk acceptance |
 
 **STRIDE categories:** Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
+
+The threat model's scope records the project's ASVS 5.0.0 level (SEC-TM-009).
 
 Default location: `docs/security/threat-model.md`, following the D-08 layout. An existing project location overrides it (GOV-SSOT-002).
 
@@ -167,3 +169,61 @@ Where they apply, map threats to OWASP Top 10:2025 categories and CWE IDs as pin
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### SEC-TM-009 · MUST
+
+Record the project's target OWASP ASVS 5.0.0 level (L1, L2 or L3, as pinned in K110) in the scope of the threat model (SEC-TM-002), with:
+
+- the reason, based on the sensitivity of the data and functions the system handles and what its users expect;
+- the ASVS chapters or sections that do not apply, each with a reason (for example V17 when the system uses no WebRTC);
+- the human who chose the level, and the date.
+
+A human chooses the level. An agent may propose one, labelled as proposed (GOV-EVID-002). Until a level is chosen, record it as an outstanding question and do not assume one. A later change of level is recorded like a change to an accepted requirement (REQ-ENG-008).
+
+- **Concepts:** C112, C029
+- **Sources:** missing-coverage.md GAP-SECREQ; licence-policy-and-gaps-pack.md §B.1; ASVS 5.0.0 "Which level to achieve" (asvs.owasp.org, K110)
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The threat model's scope names a level, a reason, the excluded chapters with reasons, an approver and a date.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-ASVS-LEVEL-RECORDED
+- **Note:** No default level is set (D1). ASVS itself says most applications should strive for L2; that is input to the human's choice, not a KB default. Approved by Karina Vargas Rios on 2026-11-18 (D-60, GAP-SECREQ approval pack).
+
+### SEC-TM-010 · MUST
+
+Before a feature is planned (K022), write its security requirements when it adds or changes any of: authentication, sessions or tokens; authorization; input or file handling; an API; sensitive data; secrets or cryptography. Record each as a requirement (K093) with `kind: security` that:
+
+- states a property the system has (REQ-ENG-010);
+- lists in `asvs_5_0` the ASVS 5.0.0 requirements it implements, from the chapters in scope at or below the project's level (SEC-TM-009), using the mapping in K110;
+- is linked DERIVED_FROM each threat it mitigates (SEC-TM-005), where a threat model covers the feature;
+- is linked to a test case or a named blocker (GOV-TRC-001).
+
+A requirement may cite no ASVS ID when it comes only from a threat; it then says so in `security_implications`.
+
+- **Concepts:** C029, C112
+- **Sources:** missing-coverage.md GAP-SECREQ; licence-policy-and-gaps-pack.md §B.1
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Requirement review; schema validation of `asvs_5_0`; trace links from threat to requirement to test.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-SCHEMA-VALID; CHK-SECREQ-ASVS-REF; CHK-RTM-COMPLETE
+- **Note:** The trigger list follows option a in the gaps pack (authentication, authorization, input, data, secrets), widened to sessions, files and APIs because they have their own ASVS chapters (V7, V5, V4). Approved by Karina Vargas Rios on 2026-11-18 (D-60, GAP-SECREQ approval pack).
+
+### SEC-TM-011 · SHOULD
+
+Keep an ASVS coverage list for the project: every ASVS 5.0.0 requirement at or below the project's level in the chapters in scope, each with one disposition:
+
+- covered: the requirement IDs (K093) that implement it;
+- not applicable: the reason;
+- waived: the waiver (K015).
+
+Update it when a feature's security requirements are written (SEC-TM-010) and check it before a release that contains such a feature and at the start of a security audit.
+
+- **Concepts:** C112
+- **Sources:** missing-coverage.md GAP-SECREQ; ASVS 5.0.0 "Assessment and Certification" (verification scope, K110)
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Coverage list against the K110 data file for the recorded level.
+- **Enforceability:** E-DET
+- **Checks:** CHK-SECREQ-COVERAGE
+- **Note:** The list may be a K095 control assessment (rule_id SEC-TM-011, one row per ASVS ID) so no new schema is needed. Approved by Karina Vargas Rios on 2026-11-18 (D-60, GAP-SECREQ approval pack).

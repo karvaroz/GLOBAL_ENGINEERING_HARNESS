@@ -309,6 +309,16 @@
       "minItems": 0,
       "description": "Use case (REQ-ENG-009): how the flow could be misused (D08 §3 A06); feeds SEC-TM-003, SEC-BIZ-001 and REQ-AC-006"
     },
+    "asvs_5_0": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "description": "SEC-TM-010: ASVS 5.0.0 requirement IDs this requirement implements, in the official v<version>-<chapter>.<section>.<requirement> form (K110)",
+      "items": {
+        "type": "string",
+        "pattern": "^v5\\.0\\.0-([1-9]|1[0-7])\\.[0-9]+\\.[0-9]+$"
+      }
+    },
     "journey_refs": {
       "type": "array",
       "items": {

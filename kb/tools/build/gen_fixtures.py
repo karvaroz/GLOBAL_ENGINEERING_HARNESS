@@ -96,6 +96,8 @@ uc = {"roles": ["customer"], "preconditions": ["The customer is signed in", "The
       "abuse_cases": ["Change the order ID in the URL to read another customer's order"],
       "journey_refs": ["JRN-ORDERS-01"]}
 W('requirement', 'valid-use-case', {**req, **uc})
+W('requirement', 'valid-security-asvs', {**req, "kind": "security", "asvs_5_0": ["v5.0.0-8.2.2"]})
+W('requirement', 'invalid-asvs-id-format', {**req, "kind": "security", "asvs_5_0": ["V8.2.2"]})
 W('requirement', 'invalid-alternate-flow-without-main-flow', {**req, **{k: v for k, v in uc.items() if k != 'main_flow'}})
 
 W('trace-link', 'valid', {"from": "TC-014", "to": "REQ-007", "type": "VERIFIES"})
