@@ -201,7 +201,8 @@ SUPPRESSIONS = [
     ('focused test', r'\b(?:it|test|describe)\.only\s*\('),
 ]
 SUPP_RX = [(k, re.compile(rx)) for k, rx in SUPPRESSIONS]
-IGNORE_FILES = {'.gitleaksignore', '.semgrepignore', '.trivyignore', '.snyk', '.eslintignore', '.prettierignore',
+# .prettierignore is not listed: it sets formatter scope (often generated files) and hides no finding.
+IGNORE_FILES = {'.gitleaksignore', '.semgrepignore', '.trivyignore', '.snyk', '.eslintignore',
                 '.nsprc', 'phpstan-baseline.neon', 'psalm-baseline.xml', '.secrets.baseline', '.bandit'}
 CODE_EXT = ('.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.vue', '.svelte', '.py', '.php', '.go', '.rb',
             '.java', '.kt', '.cs', '.rs', '.sql', '.sh', '.yml', '.yaml')
@@ -214,9 +215,29 @@ def suppression_kind(rel, line):
     if not rel.endswith(CODE_EXT):
         return None
     for k, rx in SUPP_RX:
-        if rx.search(line):
+        m = rx.search(line)
+        if m and not in_string(line, m.start()):
             return k
     return None
+
+
+def in_string(line, pos):
+    """True if pos sits inside a '...', "..." or `...` literal on this line (a pattern table or a test string)."""
+    quote, i = None, 0
+    while i < pos:
+        c = line[i]
+        if quote:
+            if c == '\\':
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+        elif c in '\'"`':
+            quote = c
+        elif c == '#' or line.startswith('//', i):
+            return False  # a comment starts before the match: what follows is not code
+        i += 1
+    return quote is not None
 
 
 def load_waivers(root, dirs):
@@ -417,6 +438,26 @@ def local_scripts(root):
     return scripts, make, sources
 
 
+SHELL_ENTRY = re.compile(r'^(?:check|checks|verify|validate|ci|quality)(?:[-_.][\w.-]*)?(?:\.sh)?$')
+
+
+def shell_entries(root):
+    """Local check scripts written as shell scripts: {relative path: commands without comments}."""
+    out = {}
+    for d in ('', 'scripts', 'tools', 'bin'):
+        p = os.path.join(root, d)
+        if not os.path.isdir(p):
+            continue
+        for fn in sorted(os.listdir(p)):
+            fp = os.path.join(p, fn)
+            if os.path.isfile(fp) and SHELL_ENTRY.match(fn) and (fn.endswith('.sh') or d):
+                t = read_text(fp)
+                if t is not None and (fn.endswith('.sh') or t.startswith('#!')):
+                    out[os.path.join(d, fn) if d else fn] = ' && '.join(
+                        ln.strip() for ln in t.splitlines() if ln.strip() and not ln.strip().startswith('#'))
+    return out
+
+
 def check_ci_parity(root):
     wf = sorted(x for x in os.listdir(os.path.join(root, '.github', 'workflows'))) if os.path.isdir(os.path.join(root, '.github', 'workflows')) else []
     wf = [x for x in wf if x.endswith(('.yml', '.yaml'))]
@@ -430,20 +471,28 @@ def check_ci_parity(root):
     ci = {t for t in expand(ci, scripts) if CHECK_LIKE.search(t)}
     for t in [t for t in ci if t.startswith('make:') and t[5:] in make]:
         ci |= {x for x in tokens(make[t[5:]], scripts) if CHECK_LIKE.search(x)}
-    entry = next((f'script:{n}' for n in LOCAL_NAMES if n in scripts), None) or \
-        next((f'make:{n}' for n in LOCAL_NAMES if n in make), None)
-    detail = {'workflows': wf, 'ci_checks': sorted(ci), 'local_entry': entry}
-    if not entry:
-        return 'WARN', (f'{len(ci)} checks in {len(wf)} workflows but no local check script '
-                        f'(looked for {", ".join(LOCAL_NAMES)} in {", ".join(sources) or "package.json, composer.json, Makefile"})'), detail
-    body = scripts.get(entry[7:]) if entry.startswith('script:') else make.get(entry[5:], '')
-    local = {t for t in expand(tokens(body, scripts) | {entry}, scripts) if CHECK_LIKE.search(t)}
-    if entry.startswith('make:'):
-        local |= {x for x in tokens(body, scripts) if CHECK_LIKE.search(x)}
+    shells = shell_entries(root)
+    for c in [c for f in wf for c in workflow_commands(open(os.path.join(root, '.github', 'workflows', f), encoding='utf-8', errors='replace').read())]:
+        for rel, body in shells.items():
+            if rel in c:  # CI runs the shell check script: it covers what the script runs
+                ci |= {t for t in expand(tokens(body, scripts), scripts) if CHECK_LIKE.search(t)}
+    entries = [e for e in (next((f'script:{n}' for n in LOCAL_NAMES if n in scripts), None),
+                           next((f'make:{n}' for n in LOCAL_NAMES if n in make), None)) if e] + [f'shell:{r}' for r in sorted(shells)]
+    entry = ', '.join(entries) or None
+    detail = {'workflows': wf, 'ci_checks': sorted(ci), 'local_entry': entries}
+    if not entries:
+        return 'WARN', (f'{len(ci)} checks in {len(wf)} workflows but no local check script (looked for {", ".join(LOCAL_NAMES)} '
+                        f'in {", ".join(sources) or "package.json, composer.json, Makefile"}, and check / verify / ci shell scripts '
+                        f'in the root, scripts/, tools/ and bin/)'), detail
+    local = set()
+    for e in entries:
+        kind, name = e.split(':', 1)
+        body = scripts.get(name, '') if kind == 'script' else make.get(name, '') if kind == 'make' else shells[name]
+        local |= {t for t in expand(tokens(body, scripts) | ({e} if kind == 'script' else set()), scripts) if CHECK_LIKE.search(t)}
     detail['local_checks'] = sorted(local)
-    # Calling the local entry point from CI covers everything it runs.
+    # Calling a local entry point from CI covers everything it runs.
     ci_only = sorted(ci - local)
-    local_only = sorted(local - ci - {entry})
+    local_only = sorted(local - ci - set(entries))
     detail.update(ci_only=ci_only, local_only=local_only)
     if not ci_only and not local_only:
         return 'PASS', f'CI and the local entry point ({entry}) run the same {len(local)} checks [{len(wf)} workflows]', detail
@@ -554,6 +603,7 @@ jobs:
           npm run lint
           npm run typecheck
       - run: npm test
+      - run: gitleaks detect --no-banner
 """
 
 
@@ -562,6 +612,7 @@ def _repo(d, good):
                                          'check': 'npm run lint && npm run typecheck && npm test'},
                 'dependencies': {'left-pad': '1.0.0'}}
     _write(d, {'package.json': json.dumps(pkg_base), '.github/workflows/ci.yml': WF,
+               'tools/check-all.sh': '#!/bin/sh\nset -e\n# all local checks\nnpm run check\ngitleaks detect --no-banner\n',
                'src/a.ts': 'export const a = 1\n',
                'docs/registers/waivers/WVR-OK-1.json': json.dumps({'id': 'WVR-OK-1', 'expires_at': '2099-01-01'}),
                'docs/registers/waivers/WVR-OLD-1.json': json.dumps({'id': 'WVR-OLD-1', 'expires_at': '2020-01-01'})})
@@ -607,6 +658,14 @@ def self_test():
     probs = []
     if not shutil.which('git'):
         return ['git not installed: self-test needs it']
+    for rel, line, want in (('a.py', "PATTERNS = [('eslint-disable', r'eslint-disable(?:-next-line)?')]", None),
+                            ('a.py', 'TEST = "it.skip(\\"x\\")"', None),
+                            ('a.ts', 'run() // eslint-disable-line no-console', 'eslint-disable'),
+                            ('a.ts', 'const s = "x" // @ts-ignore', 'ts-ignore'),
+                            ('a.ts', 'it.skip("slow", () => {})', 'skipped test'),
+                            ('.prettierignore', 'dist/', None)):
+        if suppression_kind(rel, line) != want:
+            probs.append(f'suppression_kind({rel!r}, {line!r}) should be {want}')
     if tokens('@lint && @stan', {'lint': 'sh tools/lint.sh', 'stan': 'phpstan analyse'}) != {'script:lint', 'script:stan'}:
         probs.append('composer @script references not read')
     with tempfile.TemporaryDirectory() as t:
