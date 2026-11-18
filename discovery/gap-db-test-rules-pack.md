@@ -1,6 +1,6 @@
 # GAP-DB and GAP-TEST Rules — Approval Pack
 
-**Prepared:** 2026-11-18 · **Input:** D-56 (Part B of `licence-policy-and-gaps-pack.md`: GAP-DB option a, GAP-TEST option b) · **Decision ID if approved:** D-58 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Input:** D-56 (Part B of `licence-policy-and-gaps-pack.md`: GAP-DB option a, GAP-TEST option b) · **Decision ID if approved:** D-58 · **Approver:** Karina Vargas Rios · **Outcome:** approved as recommended on 2026-11-18 (decision-log D-58) and applied
 
 Two small rules. Neither has source text that prescribes it, so both are `origin: new`. Neither invents a value: the project sets its own conventions and deadlines.
 
@@ -18,7 +18,7 @@ Two small rules. Neither has source text that prescribes it, so both are `origin
 
 **Choice made for you:** MUST, like API-ENG-001, so a database review always has conventions to check against. K041 moves from 1.0.0 to **2.0.0** (a new MUST, D-53). The GAP-DB row moves from "partly open" to "closed: K041 DB-ENG-005 (conventions are project-set)".
 
-**Decision:** ☐ Approve ☐ Approve as SHOULD (K041 1.1.0) ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve as SHOULD (K041 1.1.0) ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-58).
 
 ## R2 — QA-STRAT-010 · MUST (K045, testing and quality assurance)
 
@@ -34,7 +34,7 @@ Two small rules. Neither has source text that prescribes it, so both are `origin
 
 **Choice made for you:** MUST, because it applies existing MUST rules (GOV-EXC-002, GOV-PRIN-010) to a common case. A retry used to *diagnose* flakiness (for example a CI re-run that is recorded and still reported as a failure) is allowed; a retry that turns a failure into a pass is not. K045 moves from 1.0.0 to **2.0.0**. K045's "Known gaps" list drops "a flaky-test policy"; "coverage expectations" is replaced by "coverage numbers are project-set (D-26, D-56)".
 
-**Decision:** ☐ Approve ☐ Approve as SHOULD (K045 1.1.0) ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve as SHOULD (K045 1.1.0) ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-58).
 
 ## Other changes, made when approved
 

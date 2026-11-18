@@ -1007,3 +1007,14 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | GAP-SECREQ, GAP-UXSPEC, GAP-STORY, GAP-FE | Approval packs being prepared (`gap-secreq-approval-pack.md`, `gap-uxspec-wcag-checklist-pack.md`, `gap-story-fe-approval-pack.md`) |
 | Profiles | Backlog order recorded: hosting provider (Vercel, next), Next.js, Deno. Vercel profile draft and pack being prepared (`vercel-profile-draft.md`, `vercel-profile-approval-pack.md`, proposed D-57) |
 
+---
+
+## D-58 — GAP-DB and GAP-TEST rules (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `gap-db-test-rules-pack.md` · **Decision:** approve both rules as MUST ("approve the GAP-DB and GAP-TEST rules"). D-57 stays reserved for the Vercel profile pack.
+
+| Item | Result |
+|---|---|
+| DB-ENG-005 · MUST | K041: the project records its database design conventions (naming, keys, constraints, index-review trigger) and schema changes follow them. K041 2.0.0. GAP-DB closed |
+| QA-STRAT-010 · MUST | K045: flaky tests leave the blocking suite only with a waiver ID and expiry, are recorded as debt, and are never retried until green. K045 2.0.0. GAP-TEST stays partly open for test data and test environments |
+

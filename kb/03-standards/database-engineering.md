@@ -6,7 +6,7 @@ domains: [DB]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K034, K036]
@@ -102,6 +102,19 @@ Add a migration only when a schema or data change requires one, using the projec
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-44, playbook review follow-up B3). D01 §6: "Use migrations only when justified and follow existing conventions."
 
+### DB-ENG-005 · MUST
+
+Record the project's database design conventions in its owner artifact (K017): naming, key strategy, constraint policy, and what triggers an index review. Every schema change follows them, or records why it deviates. A project without a database marks this rule NOT_APPLICABLE.
+
+- **Concepts:** —
+- **Sources:** D10§6; D12§3C; D07§7; D05§8; missing-coverage.md GAP-DB; decision-log D-56
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The conventions exist in the owner artifact, or a NOT_APPLICABLE justification is recorded; schema-change reviews cite them.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Mirrors API-ENG-001 (the project's own API standard). The sources name the topics (indexes, constraints, foreign keys) but prescribe no convention. Technology profiles may add defaults (for example K060). Approved by Karina Vargas Rios on 2026-11-18 (D-58, GAP-DB and GAP-TEST rules pack).
+
 ## Open gaps (GAP-DB)
 
-The sources give no positive database *design* rules: naming, keys, normalization guidance, constraint policy, index review policy, or a data-retention implementation. This standard does not invent them. A project records its own conventions in its owner artifact (K017), and technology profiles add stack-specific rules. Migration authoring is partly covered by REL-DEPLOY-005 (expand/contract, irreversible migrations).
+The sources give no positive database *design* rules: naming, keys, normalization guidance, constraint policy, index review policy, or a data-retention implementation. This standard does not invent them. DB-ENG-005 (D-58) makes the project record its own conventions in its owner artifact (K017), and technology profiles add stack-specific rules. Migration authoring is partly covered by REL-DEPLOY-005 (expand/contract, irreversible migrations).

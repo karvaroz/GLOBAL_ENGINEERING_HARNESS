@@ -4,9 +4,9 @@
 
 | Status | Count |
 |---|---|
-| Closed: the KB now covers it | 18 |
+| Closed: the KB now covers it | 19 |
 | Closed by design (D-56) | 4 |
-| Partly open: covered, with explicitly marked open parts | 4 |
+| Partly open: covered, with explicitly marked open parts | 3 |
 | Open: no KB content yet | 3 |
 
 ## Closed
@@ -31,6 +31,7 @@
 | GAP-DEBT Technical debt | K031 CQ-DEBT-001…004 (W7 batch 2, D-41) |
 | GAP-SUPPLY Supply chain | K037 SEC-SUPPLY-005…008, AI-LLMSEC-005 (W7 batch 2, D-41) |
 | GAP-DEPS Dependency updates | K037 SEC-SUPPLY-009, K026 REL-DEPLOY-007 (W7 batch 2, D-41) |
+| GAP-DB Database design | K041 DB-ENG-005: the project records its own conventions (D-58) |
 
 ## Closed by design (D-56)
 
@@ -47,8 +48,7 @@
 |---|---|---|
 | GAP-SECREQ Security requirements | K039 (threats → requirements), K032–K038 | Selecting an ASVS 5.0.0 level per project; positive "the system MUST" security requirements per feature |
 | GAP-UXSPEC UX/UI specifications | K043, K044 | UX spec format, token specification, component acceptance checklist, usability-testing method; WCAG 2.2 success-criteria checklist |
-| GAP-DB Database design | K041 | Design rules (normalization, naming, key strategy). A "record your conventions" rule is drafted for approval (D-56) |
-| GAP-TEST Test strategy | K045 | Coverage numbers stay open for good (D-26, D-56); a flaky-test rule is drafted for approval (D-56) |
+| GAP-TEST Test strategy | K045 (flaky tests: QA-STRAT-010, D-58) | Test-data management and test-environment strategy; coverage numbers stay project-set by design (D-26, D-56) |
 
 ## Open
 

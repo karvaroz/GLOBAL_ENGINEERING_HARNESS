@@ -6,7 +6,7 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016, K021]
@@ -34,9 +34,10 @@ Governance rules that apply here without being repeated:
 
 The corpus does not cover:
 - a test-data management standard;
-- a flaky-test policy;
 - a test-environment strategy;
-- coverage expectations (D10 §9 asks for them but gives none).
+- coverage numbers: project-set by design (D10 §9 asks for expectations but gives none; D-26, D-56).
+
+Flaky tests are covered by QA-STRAT-010 (D-58).
 
 These are not invented here.
 
@@ -156,6 +157,19 @@ Track whether each test is implemented (exists) separately from its result. Reco
 - **Verification:** Schema validation.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VOCAB-VALID
+
+### QA-STRAT-010 · MUST
+
+A flaky test is one that passes and fails on the same code. Take it out of the blocking suite only with a waiver ID on the skip or quarantine marker (GOV-EXC-002) and an expiry date, and record it in the debt register (CQ-DEBT-001). Fix it or remove it before the waiver expires. Never retry a failing test until it passes to make a gate green (GOV-PRIN-010).
+
+- **Concepts:** C024
+- **Sources:** GOV-EXC-002; GOV-PRIN-010; CQ-DEBT-001; missing-coverage.md GAP-TEST; decision-log D-56
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Every skip or quarantine marker cites a live waiver (CHK-SUPPRESSION-WAIVER); the debt register lists each quarantined test; CI configuration has no retry-until-pass.
+- **Enforceability:** E-DET
+- **Checks:** CHK-SUPPRESSION-WAIVER
+- **Note:** A retry that only diagnoses flakiness, and still reports the failure, is allowed; a retry that turns a failure into a pass is not. CHK-SUPPRESSION-WAIVER already counts skipped and focused tests. Approved by Karina Vargas Rios on 2026-11-18 (D-58, GAP-DB and GAP-TEST rules pack).
 
 ### QA-CASE-001 · MUST
 
