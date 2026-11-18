@@ -6,7 +6,7 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.3.0
+version: 2.3.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K015, K048]
@@ -93,7 +93,7 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 |---|---|---|---|---|
 | CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | Redesigned (D-49): git mode over tracked files. Pilot 3's raw directory scan gave 10 FP (suppressed fixtures). Re-pilot on a less mature repository Pilot 4: 0 in tree and history (D-61). |
 | CHK-SECRETS-HISTORY | SEC-SECRETS-001 | Report-only | Report-only | Same |
-| CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same Pilot 4 (less mature repository): 2 high, 2 TP by user triage (D-61). Needs a second repository before any mode change. |
+| CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same Pilot 4 (less mature repository): 2 high, 2 TP by user triage (D-61). Needs a second repository before any mode change. A second, report-only source (OSV-Scanner by default; Dependency-Check optional, K111) feeds the same check: findings are keyed by advisory ID (GHSA, CVE, aliases), an ID already reported by `npm audit` or `composer audit` counts once, and only unmatched IDs are new (D-67). |
 | CHK-LOCKFILE | SEC-SUPPLY-005 | Report-only | Report-only | Same |
 | CHK-NEW-DEP-JUSTIFIED | GOV-PRIN-005, SEC-SUPPLY-006 | Not run | Report-only | `check_project.py --diff-base`: dependencies added to package.json, composer.json, pyproject.toml or requirements files need a record in `docs/registers/dependencies`: a K087 JSON record is checked against the schema's required fields (D-51); a project-owned text register falls back to a keyword check for the five SEC-SUPPLY-006 fields. `check_outputs.py` validates K087 records (CHK-SCHEMA-VALID). First runs (2026-11-18, three repositories' task diffs): no new dependency, so not graded |
 | CHK-LICENSE | SEC-SUPPLY-004, SEC-SUPPLY-010 | Not run | Report-only | `check_project.py` (D-54): judges the shipped set (saved Trivy report via `--trivy-json`, or `package-lock.json` / `composer.lock`) against the licence policy (K037; a project's `docs/registers/licence-policy.json` if present), K087 `licence_review` records and SEC-SUPPLY-010 waivers. FAIL: a denied licence without a live waiver, or an expired waiver. WARN: review list without a record, unknown licence, lockfiles with no licence data. Blocking after two runs on real repositories with every result triaged Pilot 4: 1 WARN, TP by user triage (a non-commercial licence); first of the two runs (D-61). |

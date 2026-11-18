@@ -1192,3 +1192,16 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 | Gap register | Profile backlog Next.js row done (D-66); GAP-CODE TypeScript done for Next.js; Deno stays open |
 
 **Deviations:** none in substance. The pack's shorthand evidence references in two Notes (E5, O5, O7) are written out (the advisory URL and fixed versions; "D-66 O5", "D-66 O7").
+
+---
+
+## D-67 — Second SCA source: OSV-Scanner default, Dependency-Check optional (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `dependency-check-pack.md` · **Decision:** "approve all, run pilot".
+
+| Item | Done |
+|---|---|
+| K111 rows | OSV-Scanner (optional, report-only second source for any stack with a lockfile) and OWASP Dependency-Check (optional; primary for Java and .NET, second source for Node.js and PHP) added after Composer Audit. K111 1.2.0 → 1.3.0 |
+| CHK-DEPS-VULN | No new check and no mode change; the second source feeds the same check, deduplicated by advisory ID against `npm audit` / `composer audit`. K100 2.3.0 → 2.3.1 |
+| Gates | Unchanged: `npm audit` and `composer audit` stay the blocking gate for `critical` |
+| Pilot | Go-ahead given 2026-11-18: a one-off read-only OSV-Scanner run over the owner's current repositories' lockfiles, compared with the stack-native audits. Results are recorded later as anonymised counts only (new findings, duplicates, false positives); project details stay in private notes |

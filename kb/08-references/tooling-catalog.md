@@ -6,7 +6,7 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
@@ -72,6 +72,8 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Dependency vulnerability monitoring | Dependabot | GitHub | **Yes** | not verified (OUT-14d) | D08 §8 |
 | Dependency audit | npm audit | Node.js | **Yes** (stack-native audit) | not verified (OUT-14d) | D03 §7, D08 §8 |
 | Dependency audit | Composer Audit (`composer audit`) | PHP | **Yes** (stack-native audit) | Composer is MIT, free (verified 2026-11-17) | D08 §8 |
+| Dependency audit, second source | OSV-Scanner | Any with a lockfile (Node.js, PHP, Java, .NET) | **Optional**; report-only second source beside `npm audit` / `composer audit`, which stay the blocking gate; never gates a merge (D-65) | Apache-2.0, free (verified 2026-11-18, github.com/google/osv-scanner). Data sent to OSV.dev not verified | D08 §8 |
+| Dependency audit, SCA | OWASP Dependency-Check | Java (Maven, Gradle), .NET; Node.js and PHP only as a second source | **Optional**; primary where no stack-native audit exists; report-only for Node.js and PHP. Composer analyzer is experimental; Node Audit repeats `npm audit` | Apache-2.0, free (verified 2026-11-18, github.com/dependency-check/DependencyCheck). NVD API key strongly recommended | D08 §8 |
 | DAST | ZAP (formerly "OWASP ZAP"; now "ZAP by Checkmarx", still an independent open-source project) | Web | **Yes**, authorized environments only (GOV-AUTH-003) | Open source (OUT-11). Latest stable seen: 2.17.0. | D03 §7, D08 §8, D09 §5 |
 | Manual request testing | curl | Any | Candidate | not verified | D09 §5 |
 | Manual client-side inspection | Browser developer tools | Web | Candidate | not verified | D09 §5 |

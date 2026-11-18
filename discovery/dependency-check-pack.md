@@ -1,6 +1,6 @@
 # Second SCA Source (Dependency-Check, OSV-Scanner) — Approval Pack
 
-**Prepared:** 2026-11-18 · **Input:** owner's question on OWASP Dependency-Check, widened to Node.js and PHP · **Decision ID if approved:** D-67 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Input:** owner's question on OWASP Dependency-Check, widened to Node.js and PHP · **Decision ID if approved:** D-67 · **Approver:** Karina Vargas Rios · **Outcome:** approved on 2026-11-18 (decision-log D-67) and applied; pilot go-ahead given
 
 Nothing is changed in `kb/` yet. Every fact below was checked on 2026-11-18 at the URL shown, or is marked "not verified".
 
@@ -39,8 +39,8 @@ Recommendation: OSV-Scanner is the default second source. Reasons: `package-lock
 **Pilot (one-off, read-only):** run OSV-Scanner over the lockfiles of the owner's current repositories (harness pilot repositories and application repositories, listed in no KB file), compare with `npm audit` and `composer audit`, and record in the KB only anonymised counts: new findings, duplicates, false positives. Project details stay in private notes outside the repository. No mode change from it alone.
 
 **Decision (D-67):**
-- Rows and CHK-DEPS-VULN wording: ☐ Approve all ☐ Approve the recommended tool only (OSV-Scanner) ☐ Reject
-- Pilot go-ahead, asked at run time: ☐ Run now ☐ Ask me later ☐ No pilot
+- Rows and CHK-DEPS-VULN wording: ☑ Approve all ☐ Approve the recommended tool only (OSV-Scanner) ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-67, "approve all, run pilot").
+- Pilot go-ahead, asked at run time: ☑ Run now ☐ Ask me later ☐ No pilot — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-67, "approve all, run pilot").
 
 ## 4. Version effect
 
