@@ -1215,7 +1215,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Advisory rows found by both sources | 29 (20 distinct advisories, matched by GHSA/CVE alias) |
 | Found only by OSV-Scanner | 0 |
 | Found only by the native audit | 0 |
-| Suggested triage | 29 TP, 0 FP (4 dev-only, 4 direct); the owner's verdict is pending |
+| Triage | 29 TP, 0 FP (4 dev-only, 4 direct), owner verdict 2026-11-18 |
 | Runtime | OSV 163 s for 14 lockfiles (mostly loading the npm database) plus about 1 min database download; `npm audit` 1–7 s per lockfile |
 | Tool notes | OSV reads a repository's own `osv-scanner.toml` even for single lockfiles, hiding suppressed advisories; run with an empty `--config` for comparisons. `composer audit` ran in the repository's tools image on read-only copies of the two Composer files, because the repository's wrapper runs `composer install` |
 
