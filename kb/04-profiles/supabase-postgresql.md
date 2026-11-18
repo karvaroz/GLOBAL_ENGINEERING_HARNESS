@@ -6,7 +6,7 @@ domains: [SEC, DB, QA, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K061, K032, K033, K034, K035, K036, K037, K041, K045, K055]
@@ -49,7 +49,7 @@ The sources ask only to evaluate seven Supabase items: row-level security on eve
 | Section | Content |
 |---|---|
 | Recommended architecture | Keep tables that clients must not reach in a schema that is not exposed through the Data API. Put privileged functions in a non-exposed schema too. Route operations that need the secret key through server code or an Edge Function, never through the client. Keep the schema, grants, policies and storage policies in migration files (DB-SUPA-002). |
-| Coding standards | SQL in migrations schema-qualifies object names in privileged functions (SEC-SUPA-005). Application-language rules come from that language's profile. |
+| Coding standards | SQL in migrations schema-qualifies object names in privileged functions (SEC-SUPA-005). Application-language rules come from that language's profile. For API-ENG-005 (D-64), the migrations are the source of truth for the database contract: generate the application's database types with `supabase gen types` and add a CI step that regenerates them and fails on a difference (guidance, not a rule of this profile). |
 | Security requirements | SEC-SUPA-001 … SEC-SUPA-013. |
 | Testing strategy | QA-SUPA-001. Database tests run with `supabase test db` (pgTAP) against the local stack started by `supabase start`; they need the Supabase CLI and a container runtime, so they are dynamic tests in the sense of GOV-AUTH-001 and run only where approved. |
 | Performance considerations | Guidance, not rules: in policies, call `auth.uid()` and `auth.jwt()` as `(select auth.uid())` so the value is computed once per statement; always name the role with `TO`; index the columns that policies filter on; avoid several permissive policies for the same role and action (advisor lints 0003 and 0006). Through the transaction pooler (Supavisor, port 6543) prepared statements, session settings, session advisory locks and LISTEN/NOTIFY do not work; use the session pooler or a direct connection for those. Measure before optimizing (K046). |

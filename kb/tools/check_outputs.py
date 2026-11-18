@@ -323,7 +323,11 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     active = [(p, r) for p, r in recs['task'] if r.get('type') != 'AUDIT' and
               (r.get('work_status') in ACTIVE or (r.get('work_status') == 'BLOCKED' and r.get('approval_id')))]  # D-49 A4
     if not active:
-        rep.add('CHK-APPROVAL-REF', 'N/A', 'no task past READY that needs approval')
+        warns = design_approval_warnings(recs['task'], approvals, today)
+        if warns:
+            rep.add('CHK-APPROVAL-REF', 'WARN', '; '.join(warns[:20]))
+        else:
+            rep.add('CHK-APPROVAL-REF', 'N/A', 'no task past READY that needs approval')
     else:
         errs = []
         for p, r in active:
@@ -337,7 +341,9 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
                     errs.append(f'{rid(r)}: not in the scope of {r["approval_id"]}')
                 if str(a.get('expires_at', '9999'))[:10] < today:
                     errs.append(f'{rid(r)}: approval {r["approval_id"]} expired {a.get("expires_at")}')
-        rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(active)} active tasks reference valid approvals')
+        warns = design_approval_warnings(recs['task'], approvals, today)
+        msg = '; '.join((errs or warns)[:20]) or f'{len(active)} active tasks reference valid approvals'
+        rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else ('WARN' if warns else 'PASS'), msg)
 
     # CHK-DIFF-IN-SCOPE (AI-ORCH-003; warn only)
     if not (diff_base and task_id):
@@ -524,6 +530,25 @@ def asvs_checks(rep, root, recs):
                 + (f'; missing: {", ".join(gap[:10])}' + (f' … {len(gap) - 10} more' if len(gap) > 10 else '') if gap else ''))
 
 
+def design_approval_warnings(tasks, approvals, today):
+    """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
+    It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
+    warns = []
+    for _, r in tasks:
+        did = r.get('design_approval_id')
+        if not did:
+            continue
+        a = approvals.get(did)
+        if not a:
+            warns.append(f'{rid(r)}: design approval {did} not found')
+            continue
+        if str(a.get('expires_at', '9999'))[:10] < today:
+            warns.append(f'{rid(r)}: design approval {did} expired {a.get("expires_at")}')
+        if not any(str(x).startswith('DESIGN-') for x in (a.get('scope') or [])):
+            warns.append(f'{rid(r)}: {did} approves no DESIGN- set')
+    return warns
+
+
 def self_test():
     """Good fixture must have no FAIL; the bad fixture must FAIL every check it targets."""
     base = os.path.join(HERE, 'output-fixtures')
@@ -578,6 +603,29 @@ def self_test():
             problems.append(f"gap: CHK-SECREQ-COVERAGE should WARN on a missing disposition, got {g.get('CHK-SECREQ-COVERAGE')}")
         if g.get('CHK-SECREQ-ASVS-REF') != 'WARN':
             problems.append(f"gap: CHK-SECREQ-ASVS-REF should WARN on a non-official finding ID, got {g.get('CHK-SECREQ-ASVS-REF')}")
+    with tempfile.TemporaryDirectory() as td:  # D-64: cited design approvals (report-only WARN, never FAIL)
+        proj = os.path.join(td, 'design')
+        shutil.copytree(os.path.join(base, 'good'), proj)
+        adir = os.path.join(proj, 'docs', 'registers', 'approvals')
+        json.dump({'id': 'APR-DES-1', 'approver': 'owner', 'scope': ['DESIGN-001'], 'granted_at': '2026-11-10',
+                   'expires_at': '2026-12-31'}, open(os.path.join(adir, 'APR-DES-1.json'), 'w'))
+        tfs = sorted(glob.glob(os.path.join(proj, 'docs', 'registers', 'tasks', '*.json')))
+        t = load_json(tfs[0])
+        t['design_approval_id'] = 'APR-DES-1'
+        json.dump(t, open(tfs[0], 'w'))
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-APPROVAL-REF') != 'PASS':
+            problems.append(f"design: a valid cited design approval should PASS, got {g.get('CHK-APPROVAL-REF')}")
+        t['design_approval_id'] = 'APR-001'  # exists, but approves no DESIGN- set
+        json.dump(t, open(tfs[0], 'w'))
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-APPROVAL-REF') != 'WARN':
+            problems.append(f"design: a design approval without a DESIGN- entry should WARN, got {g.get('CHK-APPROVAL-REF')}")
+        t['design_approval_id'] = 'APR-MISSING'
+        json.dump(t, open(tfs[0], 'w'))
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-APPROVAL-REF') != 'WARN':
+            problems.append(f"design: a missing design approval should WARN, got {g.get('CHK-APPROVAL-REF')}")
     try:  # D-47 A4: when jsonschema is installed the schema step must really run, on good and bad alike
         import jsonschema
         del jsonschema  # only checks that it is installed

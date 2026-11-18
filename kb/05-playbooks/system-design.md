@@ -1,0 +1,274 @@
+---
+id: K083
+title: System Design
+layer: playbook
+domains: [ARC, DB, API, UX]
+scope: universal
+modes: [greenfield, brownfield-feature]
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
+depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
+related: [K077, K078, K080, K082, K088]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64]
+supersedes: []
+---
+
+# System Design
+
+## Purpose
+
+Design a system, module or major feature before it is implemented: the domain model, architecture decisions, data model, API and integration contract, security design and interface specification, in that order, cross-checked against each other. The result is a design record in `docs/design/` and the ADRs it needs, submitted for the design approval of GOV-AUTH-012 (Gate 1). This playbook writes designs only; implementation is a separate stage (K077 plans it, K082 builds it).
+
+## When to use
+
+After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012).
+
+**Modes:** greenfield, brownfield-feature
+
+## Parameters
+
+| Name | Required | Description |
+|---|---|---|
+| `repo_path` | yes | Project root (may be empty in greenfield mode) |
+| `requirement_ids` | yes | The approved requirements (K093) the design covers |
+| `design_id` | yes | The design set ID, `DESIGN-<id>`, that the approval will name |
+
+## Required context
+
+Load these KB documents, plus their `depends_on` closure: K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099.
+
+## Governing rules
+
+This playbook applies the rules below. Their text lives only in the referenced standards.
+
+| Rule | Topic |
+|---|---|
+| GOV-PRIN-001 | inspect first |
+| GOV-PRIN-002 | never invent |
+| GOV-PRIN-005 | justified dependencies |
+| GOV-PRIN-007 | adapt to stack |
+| GOV-AUTH-001 | read-only tier |
+| GOV-AUTH-010 | staged authority |
+| GOV-AUTH-012 | design approval (Gate 1) |
+| GOV-EVID-002 | facts vs assumptions |
+| GOV-PRIN-020 | report limitations |
+| GOV-SSOT-002 | existing owners stay |
+| ARC-DES-003 | evidence before new infrastructure |
+| ARC-DES-010 | keep the existing stack unless justified |
+| ARC-DES-011 | design cross-check |
+| ARC-ADR-001 | when an ADR is required |
+| DB-ENG-005 | database conventions |
+| DB-ENG-006 | data model content |
+| API-ENG-001 | API standard |
+| API-ENG-005 | one contract, derived types |
+| SEC-TM-001 | threat model |
+| SEC-TM-010 | security requirements |
+| PRIV-DATA-002 | retention |
+| UX-UI-010 | interface specification |
+| UX-A11Y-001 | accessibility |
+
+## Allowed actions
+
+- Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)
+- Proposing ADRs with status Proposed (ARC-ADR-003)
+
+## Prohibited actions
+
+- Forbidden-tier actions from GOV-AUTH-002
+- Writing application code, migrations or configuration: implementation is a separate stage gated by GOV-AUTH-004 and GOV-AUTH-012
+- Inventing values the requirements and sources do not give (limits, retention periods, timeouts): mark them as decisions for the owner (GOV-PRIN-002)
+- Introducing a new architecture, framework or provider without the evidence ARC-DES-003 and ARC-DES-010 ask for
+- Printing or copying secrets or personal data (GOV-PRIN-017)
+
+## Procedure
+
+Work through the steps in this order: each step uses the ones before it (D-64). Security, UX and performance are cross-cutting: at every step, note what they require of that step, not only at their own step.
+
+| Step | Work | Output (template) |
+|---|---|---|
+| 1 | **Domain model.** Entities, their relationships and owners, business rules, workflows and state transitions (each state, what moves it, who may move it), edge cases and failure scenarios (REQ-AC-006). | `docs/design/domain-model.md` (K099 T6) |
+| 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set (K046). Record each significant decision as an ADR (ARC-ADR-001). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
+| 3 | **Data model.** Tables or collections with keys, constraints, indexes and the trigger for each index, audit fields, retention (PRIV-DATA-002) and the access rule for each table, following the project's database conventions (DB-ENG-005, DB-ENG-006). Name the migration and rollback approach (REL-DEPLOY-005). | `docs/design/data-model.md` (K099 T7) |
+| 4 | **API and integration contract.** Endpoints or operations, request and response schemas, status codes and error shape, authentication and authorization, validation, rate limits, pagination, idempotency for retried calls, versioning, webhooks and external integrations, following the project's API standard (API-ENG-001, API-ENG-002). Name the single source of truth for each contract and how other layers derive their types (API-ENG-005). | `docs/design/api-contract.md` (K099 T8), or an OpenAPI file beside it |
+| 5 | **Security design.** Run the threat model (K039) against steps 1–4, write the security requirements (SEC-TM-010) and record the ASVS level (SEC-TM-009). | `docs/security/threat-model.md` |
+| 6 | **Interface specification.** User journeys, navigation, screens and their states (loading, empty, error, success), validation messages, role differences, responsive behaviour and accessibility checks (UX-UI-010, K044). Use the project's design system where one exists (UX-DS-001). | `docs/design/interface-spec.md` (K099 T9) |
+| 7 | **Cross-check.** Apply the five checks of ARC-DES-011 to steps 1–6. | a "Cross-check" section in `docs/design/domain-model.md` |
+| 8 | **Approval request** (GOV-AUTH-012). List the design set as `DESIGN-<id>`: requirements, the four design documents, the threat model and the ADRs. List the decisions only the owner can make. **This playbook ends here.** K077 then plans feature slices from the approved design. | approval request (K088) in `docs/engineering/implementation-plan.md` |
+
+**Size the design to the change.** A new module may need only some of the four documents. Mark a document NOT_APPLICABLE with a reason (GOV-EVID-008) rather than writing an empty one.
+
+## Outputs
+
+Default locations apply only where the project has no owner artifact for that information type. Where one exists, write to it instead (GOV-SSOT-002, DOC-ENG-001); it is then this playbook's declared output (GOV-AUTH-001).
+
+| Output | Format / schema | Default location (DOC-ENG-001) |
+|---|---|---|
+| Domain model with the cross-check | K099 T6 | `docs/design/domain-model.md` |
+| Data model | K099 T7 | `docs/design/data-model.md` |
+| API and integration contract | K099 T8 (or OpenAPI) | `docs/design/api-contract.md` |
+| Interface specification | K099 T9 | `docs/design/interface-spec.md` |
+| ADRs | K098 | `docs/architecture/decisions/` |
+| Threat model and security requirements | K039 | `docs/security/threat-model.md` |
+| Design approval request | K088 with a DESIGN- scope entry | `docs/engineering/implementation-plan.md` |
+
+## Completion criteria
+
+- [ ] Each ID in `requirement_ids` maps to a design element, or the design says why not
+- [ ] The ARC-DES-011 cross-check is recorded with its result
+- [ ] Every value the design needs and the sources do not give is listed as a decision for the owner
+- [ ] Existing and proposed states are kept apart (brownfield-feature mode)
+- [ ] The approval request names the design set as a DESIGN- scope entry (K088)
+
+## Final report
+
+Present the design set, the cross-check result, the decisions only the owner can make, and the limitations (GOV-PRIN-020). Separate facts from assumptions (GOV-EVID-002).
+
+## Skill definition (machine-readable, K096)
+
+```json skill
+{
+  "id": "SK-system-design",
+  "name": "System Design",
+  "purpose": "Design a system, module or major feature before it is implemented: the domain model, architecture decisions, data model, API and integration contract, security design and interface specification, in that order, cross-checked against each other. The result is a design record in `docs/design/` and the ADRs it needs, submitted for the design approval of GOV-AUTH-012 (Gate 1). This playbook writes designs only; implementation is a separate stage (K077 plans it, K082 builds it).",
+  "when_to_use": "After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012).",
+  "modes": [
+    "greenfield",
+    "brownfield-feature"
+  ],
+  "required_context": [
+    "K070",
+    "K010",
+    "K011",
+    "K012",
+    "K013",
+    "K016",
+    "K017",
+    "K020",
+    "K021",
+    "K023",
+    "K030",
+    "K039",
+    "K040",
+    "K041",
+    "K043",
+    "K044",
+    "K046",
+    "K050",
+    "K051",
+    "K099"
+  ],
+  "inspection_procedure": [
+    "K070 discovery report and the approved requirements",
+    "Existing architecture, data and API conventions (brownfield-feature)"
+  ],
+  "required_evidence": [
+    "requirement IDs covered per design element",
+    "cross-check result"
+  ],
+  "applicable_standards": [
+    "GOV-PRIN-001",
+    "GOV-PRIN-002",
+    "GOV-PRIN-005",
+    "GOV-PRIN-007",
+    "GOV-AUTH-001",
+    "GOV-AUTH-010",
+    "GOV-AUTH-012",
+    "GOV-EVID-002",
+    "GOV-PRIN-020",
+    "GOV-SSOT-002",
+    "ARC-DES-003",
+    "ARC-DES-010",
+    "ARC-DES-011",
+    "ARC-ADR-001",
+    "DB-ENG-005",
+    "DB-ENG-006",
+    "API-ENG-001",
+    "API-ENG-005",
+    "SEC-TM-001",
+    "SEC-TM-010",
+    "PRIV-DATA-002",
+    "UX-UI-010",
+    "UX-A11Y-001"
+  ],
+  "allowed_actions": [
+    "Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)",
+    "Proposing ADRs with status Proposed (ARC-ADR-003)"
+  ],
+  "prohibited_actions": [
+    "Forbidden-tier actions from GOV-AUTH-002",
+    "Writing application code, migrations or configuration: implementation is a separate stage gated by GOV-AUTH-004 and GOV-AUTH-012",
+    "Inventing values the requirements and sources do not give (limits, retention periods, timeouts): mark them as decisions for the owner (GOV-PRIN-002)",
+    "Introducing a new architecture, framework or provider without the evidence ARC-DES-003 and ARC-DES-010 ask for",
+    "Printing or copying secrets or personal data (GOV-PRIN-017)"
+  ],
+  "execution_steps": [
+    "1 Domain model",
+    "2 Architecture and ADRs",
+    "3 Data model",
+    "4 API and integration contract",
+    "5 Security design",
+    "6 Interface specification",
+    "7 Cross-check (ARC-DES-011)",
+    "8 Design approval request (GOV-AUTH-012)"
+  ],
+  "validation_requirements": [
+    "Each ID in `requirement_ids` maps to a design element, or the design says why not",
+    "The ARC-DES-011 cross-check is recorded with its result",
+    "Every value the design needs and the sources do not give is listed as a decision for the owner",
+    "Existing and proposed states are kept apart (brownfield-feature mode)",
+    "The approval request names the design set as a DESIGN- scope entry (K088)"
+  ],
+  "expected_report_format": "Design record (report-templates.md T6–T9) + approval request",
+  "acceptance_criteria": [
+    "Completion criteria met"
+  ],
+  "inputs": [
+    {
+      "name": "repo_path",
+      "description": "Project root (may be empty in greenfield mode)",
+      "required": true
+    },
+    {
+      "name": "requirement_ids",
+      "description": "The approved requirements (K093) the design covers",
+      "required": true
+    },
+    {
+      "name": "design_id",
+      "description": "The design set ID, `DESIGN-<id>`, that the approval will name",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "report-templates.md#T6",
+    "report-templates.md#T7",
+    "report-templates.md#T8",
+    "report-templates.md#T9",
+    "approval.schema.json"
+  ],
+  "depends_on": [
+    "K070",
+    "K010",
+    "K011",
+    "K012",
+    "K013",
+    "K016",
+    "K017",
+    "K020",
+    "K021",
+    "K023",
+    "K030",
+    "K039",
+    "K040",
+    "K041",
+    "K043",
+    "K044",
+    "K046",
+    "K050",
+    "K051",
+    "K099"
+  ]
+}
+```

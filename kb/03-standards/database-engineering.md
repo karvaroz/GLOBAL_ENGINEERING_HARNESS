@@ -6,12 +6,12 @@ domains: [DB]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K034, K036]
 related: [K026, K045, K046, K050, K055, K060]
-sources: [C170, C171, D10 §6, D05 §8, D12 §3C, D03 §5, D07 §7, discovery/missing-coverage.md GAP-DB]
+sources: [C170, C171, D10 §6, D05 §8, D12 §3C, D03 §5, D07 §7, discovery/missing-coverage.md GAP-DB, decision-log D-64]
 supersedes: []
 ---
 
@@ -113,7 +113,20 @@ Record the project's database design conventions in its owner artifact (K017): n
 - **Verification:** The conventions exist in the owner artifact, or a NOT_APPLICABLE justification is recorded; schema-change reviews cite them.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Mirrors API-ENG-001 (the project's own API standard). The sources name the topics (indexes, constraints, foreign keys) but prescribe no convention. Technology profiles may add defaults (for example K060). Approved by Karina Vargas Rios on 2026-11-18 (D-58, GAP-DB and GAP-TEST rules pack).
+- **Note:** Mirrors API-ENG-001 (the project's own API standard). The sources name the topics (indexes, constraints, foreign keys) but prescribe no convention. Technology profiles may add defaults (for example K060). Approved by Karina Vargas Rios on 2026-11-18 (D-58, GAP-DB and GAP-TEST rules pack). Default owner artifact for a new design: `docs/design/data-model.md` (DOC-ENG-001, K083; D-64).
+
+### DB-ENG-006 · SHOULD
+
+The data model records, for each table: its purpose; its keys, constraints and indexes, with what triggers each index; its audit fields (created, last updated, and who changed it); its retention period (PRIV-DATA-002); and its access rule. A departure from normalization is stated with its reason. Values the requirements do not give are recorded as decisions for the owner, never invented.
+
+- **Concepts:** —
+- **Sources:** D10§6; D12§3C; owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P6; decision-log D-64
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** Each table in the data model has the listed entries, or a recorded reason for a missing one.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Applies DB-ENG-005's conventions at design time (K083 step 3). Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ## Open gaps (GAP-DB)
 

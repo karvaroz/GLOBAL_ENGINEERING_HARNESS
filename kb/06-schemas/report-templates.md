@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64]
 supersedes: []
 ---
 
@@ -98,3 +98,53 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 ## T5 — Traceability appendix (from D04 §8)
 
 A matrix that maps each original or source item to its validation result and to the corresponding task, or to its disposition (GOV-TRC-002).
+
+## Design records (K083, D-64)
+
+T6–T9 are the design-record templates of K083. They live in `docs/design/` (DOC-ENG-001). Each one:
+- starts with the requirement IDs it covers and the design set ID (`DESIGN-<id>`);
+- separates decided items from open decisions for the owner;
+- marks a section NOT_APPLICABLE with a reason, rather than leaving it empty (GOV-EVID-008).
+
+## T6 — Domain model
+
+- Scope: requirement IDs, design set ID
+- Entities: name, purpose, owner, key attributes
+- Relationships, with cardinality
+- Business rules (with the requirement each comes from)
+- Workflows and state transitions: each state, what moves it, who may move it
+- Edge cases and failure scenarios (REQ-AC-006)
+- Cross-check (ARC-DES-011): the five checks, each with its result and gaps
+- Open decisions for the owner
+- Limitations
+
+## T7 — Data model
+
+- Conventions applied (DB-ENG-005), or a link to them
+- Per table (DB-ENG-006): purpose; columns and types; keys; constraints; indexes and what triggers each; audit fields; retention (PRIV-DATA-002); access rule (RLS policy where the stack has it)
+- Relationships diagram (optional, Mermaid, ARC-DES-007)
+- Migration and rollback approach (REL-DEPLOY-005)
+- Source of truth for derived types (API-ENG-005)
+- Open decisions for the owner
+- Limitations
+
+## T8 — API and integration contract
+
+- Conventions applied (API-ENG-001, API-ENG-002), or a link to them
+- Per endpoint or operation: method and path or name; caller and authorization; request schema and validation; response schema; status codes and error shape; rate limit; pagination; idempotency for retried calls
+- Integrations and webhooks: direction, authentication, retries, failure handling
+- Versioning and deprecation (API-ENG-003)
+- Source of truth and how other layers derive their types (API-ENG-005); a link to the machine-readable contract if one exists (API-ENG-004)
+- Open decisions for the owner
+- Limitations
+
+## T9 — Interface specification
+
+- User journeys, by role
+- Navigation structure
+- Per screen (UX-UI-010): purpose; the operations it uses (T8); loading, empty, error and success states; validation messages; role differences; responsive behaviour
+- Components used from the design system (UX-DS-001), and new components needed
+- Accessibility checks (K044)
+- Text mock-ups or wireframe references
+- Open decisions for the owner
+- Limitations

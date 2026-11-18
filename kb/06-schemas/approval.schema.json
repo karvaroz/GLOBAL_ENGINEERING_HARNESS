@@ -31,7 +31,8 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^TASK-[A-Za-z0-9-]+$"
+        "pattern": "^(TASK|DESIGN)-[A-Za-z0-9-]+$",
+        "description": "Explicit task IDs, or DESIGN- entries naming an approved design set (GOV-AUTH-012, D-64); no wildcards"
       },
       "minItems": 1
     },

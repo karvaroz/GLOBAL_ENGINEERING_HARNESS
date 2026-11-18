@@ -510,6 +510,14 @@
       "status": "written"
     },
     {
+      "id": "K083",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/system-design.md",
+      "title": "System design",
+      "status": "written"
+    },
+    {
       "id": "K087",
       "layer": "schema",
       "layer_order": 6,

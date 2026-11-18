@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 9ef70918c336c5c3 -->
+<!-- fingerprint: deca5b68630185e4 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -30,6 +30,7 @@ Pick the playbook for the current stage and load it with its `depends_on` closur
 | K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort. |
 | K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36). |
 | K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088) whose scope names the tasks. Never without one. |
+| K083 | `kb/05-playbooks/system-design.md` | After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012). |
 
 ## Rules
 
@@ -202,6 +203,10 @@ Work follows staged authority. Stages are not skipped:
 #### GOV-AUTH-011 · MUST
 
 Every code change passes the IN_REVIEW status, with a reviewer who is not its author, before it can reach VERIFIED.
+
+#### GOV-AUTH-012 · MUST
+
+Before implementation tasks are approved for a new system, a new module, or a change that needs an ADR (ARC-ADR-001) or a named approval under GOV-AUTH-008, the project has a design set approved by a named human: the requirements (K020), the design record (K083: domain model, data model, API contract, interface specification, with its cross-check ARC-DES-011), the threat model with its security requirements (SEC-TM-001, SEC-TM-010) and the ADRs the design needs. The approval record (K088) lists the design set as `DESIGN-` entries in its `scope`, and each implementation task cites it in `design_approval_id` (K091). A smaller change records its design in the task itself (`proposed_solution`).
 
 ### Agent conduct and orchestration (K053, `kb/03-standards/ai-agent-conduct-and-orchestration.md`)
 

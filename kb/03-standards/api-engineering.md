@@ -6,12 +6,12 @@ domains: [API]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K032, K034]
 related: [K030, K033, K035, K042, K045, K046, K047, K055]
-sources: [C162, D05 §4, D10 §10, D07 §8, D03 §3, discovery/missing-coverage.md GAP-API]
+sources: [C162, D05 §4, D10 §10, D07 §8, D03 §3, discovery/missing-coverage.md GAP-API, decision-log D-64]
 supersedes: []
 ---
 
@@ -47,7 +47,7 @@ When a project exposes or consumes APIs, it has a project-specific API design st
 - **Verification:** The project's API design standard exists, or a NOT_APPLICABLE justification is recorded.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** D05 §4 item 8, "API design"; D05 §4 also says not to apply standards that are irrelevant to the project.
+- **Note:** D05 §4 item 8, "API design"; D05 §4 also says not to apply standards that are irrelevant to the project. Default owner artifact for a new design: `docs/design/api-contract.md` (DOC-ENG-001, K083; D-64).
 
 ### API-ENG-002 · MUST
 
@@ -87,6 +87,19 @@ Where the stack supports it, keep a machine-readable contract for each API (for 
 - **Enforceability:** E-TOOL
 - **Checks:** —
 - **Note:** Contract-first is listed in the API design gap. Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).
+
+### API-ENG-005 · MUST
+
+Each data and API contract has one source of truth: the database schema, a schema-validation definition, or a machine-readable API contract. Types that other layers use (server, client, tests) are generated from it or checked against it in CI; they are never written twice by hand.
+
+- **Concepts:** —
+- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P5; decision-log D-64
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** The design record names the source of truth for each contract; generated types or a CI drift check exist for each derived layer.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** API-ENG-004 (a machine-readable contract) stays SHOULD for existing APIs. Technology profiles add the how, for example K060 for generated database types. Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ## Open gaps (GAP-API)
 

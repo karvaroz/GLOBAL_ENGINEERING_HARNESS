@@ -1119,3 +1119,25 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 | M1 | CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF and CHK-OWNER-REF are blocking: added to `BLOCKING` in `check_outputs.py`. K100 2.0.0, because a project's `--strict` gate can now fail where it passed |
 | M2 | CHK-VERIFIER-INDEPENDENT is blocking. Recorded limit: it compares the labels in the records, not the runner's session records |
 | M3 | K082 1.2.0: the verifier updates only the records the approval names and proposes other record changes in its report; the approver, or the session that records DONE, applies them |
+
+---
+
+## D-64 — Design-first lifecycle (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** the owner's proposal "Global Software Engineering Lifecycle" (12 phases, design order, design documents, 7 principles, 3 gates); `design-first-lifecycle-pack.md` · **Decision:** "approve all" (P1–P8, every first option).
+
+| Item | Done |
+|---|---|
+| P1 | GOV-AUTH-012 · MUST (Gate 1, design approval) in K011 2.0.0. `approval.schema.json`: `scope` also accepts `DESIGN-` entries (no wildcards); `task.schema.json`: optional `design_approval_id`; fixtures `approval/valid-design-scope`, `task/valid-design-approval`. CHK-APPROVAL-REF WARNs, report-only, on a cited design approval that is missing, expired or has no `DESIGN-` entry; self-test cases for all three. The check cannot tell which tasks need Gate 1 (recorded in K011 and K100) |
+| P2 | New playbook K083 System Design (greenfield, brownfield-feature): domain model → architecture and ADRs → data model → API contract → security design → interface spec → cross-check → approval request; registered in the catalog (79 artifacts) |
+| P3 | DOC-ENG-001 layout adds `docs/design/` (K051 1.0.1). K099 1.1.0 adds T6 domain model, T7 data model, T8 API contract, T9 interface specification. DB-ENG-005 and API-ENG-001 Notes name the default owner artifact in `docs/design/` |
+| P4 | ARC-DES-011 · MUST (design cross-check) in K030 2.0.0. CHK-DESIGN-CONSISTENT added to K100 as planned, report-only, after one pilot |
+| P5 | API-ENG-005 · MUST (one contract, derived types) in K040 2.0.0. K060 1.0.1: generated database types and a CI drift step, as guidance |
+| P6 | DB-ENG-006 · SHOULD (data model content, K041 2.1.0); UX-UI-010 · SHOULD (interface specification, K043 1.1.0) |
+| P7 | Feature-slice guidance in K077 1.0.1 (step 5) and K082 1.2.1 |
+| P8 | QA-REL-001 gains "performance targets met, where the requirements set them" (K045 3.0.0: MAJOR, because D-53 makes any changed obligation MAJOR and this adds a gate to a MUST). K010 1.1.0: summary table of the seven principles, pointing to existing rules |
+| Index | K000 1.0.3, K100 2.1.0; gap register: GAP-UXSPEC partly covered by UX-UI-010 and T9 |
+
+**Deviations:**
+- The new rules cite only the owner's proposal, the pack and D-64 as sources, because no source prompt prescribes them. The only exception is DB-ENG-006, which reuses DB-ENG-005's topic sources (D10§6, D12§3C).
+- K083 refers to GOV-AUTH-012 for when it applies rather than repeating the rule's wording (CHK-KB-NO-RESTATE).

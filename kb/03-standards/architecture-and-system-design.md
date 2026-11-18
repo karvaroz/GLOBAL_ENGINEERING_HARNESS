@@ -6,7 +6,7 @@ domains: [ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K010, K012, K023]
@@ -165,3 +165,16 @@ Keep an existing technology unless replacing it has a documented technical or fi
 - **Verification:** Replacement proposals cite their justification (ARC-DES-009).
 - **Enforceability:** E-JUDG
 - **Checks:** —
+
+### ARC-DES-011 · MUST
+
+Before a design set is approved (GOV-AUTH-012), check it against itself and record the result in the design record: every requirement in scope is covered by the design; every entity in the data model has an access rule; every endpoint uses only entities in the data model and names who may call it; every screen uses only operations in the API contract; every mitigation in the threat model maps to a design element.
+
+- **Concepts:** —
+- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P4; decision-log D-64
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** The design record has a cross-check section listing each of the five checks with its result and any gaps.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-DESIGN-CONSISTENT
+- **Note:** CHK-DESIGN-CONSISTENT is planned, report-only, after one pilot (K100); until then the checklist is applied by hand in K083 step 7. Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").

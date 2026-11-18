@@ -6,7 +6,7 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016, K021]
@@ -395,15 +395,17 @@ Before a release is called ready, evaluate at least these gates:
 - regression testing completed;
 - integration testing completed;
 - backup and recovery requirements validated;
+- performance targets met, where the requirements set them (QA-NFR-001);
 - known limitations documented;
 - required evidence available.
 
 Never mark a release ready on assumptions or incomplete evidence.
 
 - **Concepts:** C204
-- **Sources:** D07§12; D06§8; D10§14
+- **Sources:** D07§12; D06§8; D10§14; decision-log D-64 (performance gate)
 - **Origin:** source
 - **Status:** approved
 - **Verification:** Release readiness checklist with evidence per gate.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
+- **Note:** The performance gate was added by D-64 (design-first lifecycle pack P8); it applies only to targets the requirements set and invents none. Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").

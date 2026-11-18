@@ -1,6 +1,6 @@
 # Design-First Lifecycle — Approval Pack
 
-**Prepared:** 2026-11-18 · **Input:** the owner's proposal "Global Software Engineering Lifecycle" (12 phases, design order, design documents, 7 principles, 3 gates, an agent rule, a per-feature flow); a read-only coverage map of the KB · **Decision ID if approved:** D-64 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Input:** the owner's proposal "Global Software Engineering Lifecycle" (12 phases, design order, design documents, 7 principles, 3 gates, an agent rule, a per-feature flow); a read-only coverage map of the KB · **Decision ID if approved:** D-64 · **Approver:** Karina Vargas Rios · **Outcome:** approved as proposed on 2026-11-18 (decision-log D-64, "approve all") and applied
 
 Nothing is changed in `kb/` yet.
 
@@ -43,7 +43,7 @@ The proposal's intent is adopted. Its form is adapted to the KB's rules: one hom
 - **Check:** CHK-APPROVAL-REF reports a task that needs Gate 1 but cites no approved design. It starts report-only and keeps the same blocking condition as before.
 - **Version effect:** K011 1.0.0 → 2.0.0 (new MUST); K088 schema MINOR (an additive pattern).
 
-**Decision:** ☐ Approve ☐ Approve as SHOULD (K011 1.1.0) ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve as SHOULD (K011 1.1.0) ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P2 — New playbook K083 "System Design" (greenfield and major features)
 
@@ -61,7 +61,7 @@ The proposal's intent is adopted. Its form is adapted to the KB's rules: one hom
 - **Modes:** greenfield, brownfield-feature.
 - **Outputs:** the design record (P3) and the ADRs.
 
-**Decision:** ☐ Approve ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P3 — Homes and templates for design artifacts (DOC-ENG-001 PATCH, K099 MINOR)
 
@@ -80,7 +80,7 @@ The other documents in the proposal already have homes, so they are not duplicat
 
 **Templates:** K099 adds one template per design artifact. DB-ENG-005 and API-ENG-001 point to `docs/design/` as their default owner artifact.
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P4 — Design cross-check (ARC-DES-011 · MUST, K030; check report-only)
 
@@ -96,7 +96,7 @@ The other documents in the proposal already have homes, so they are not duplicat
 - **Check:** CHK-DESIGN-CONSISTENT, report-only. It needs a structured form of the design record, so it is implemented after one pilot. Until then the checklist is applied by hand in K083 step 7.
 - **Version effect:** K030 2.0.0.
 
-**Decision:** ☐ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P5 — One contract, derived types (API-ENG-005 · MUST, K040)
 
@@ -105,7 +105,7 @@ The other documents in the proposal already have homes, so they are not duplicat
 - **Profiles add the how:** K060 adds generated database types (`supabase gen types`) and a CI drift check.
 - **Version effect:** K040 2.0.0. API-ENG-004 (machine-readable contract) stays SHOULD for existing APIs.
 
-**Decision:** ☐ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P6 — Design-time rules in the data and interface standards
 
@@ -123,20 +123,20 @@ The other documents in the proposal already have homes, so they are not duplicat
 
   For small changes, a text mock-up in the task is enough.
 
-**Decision:** ☐ Approve ☐ Approve one ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve one ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P7 — Feature slices (K077 and K082 text, PATCH)
 
 Planning (K077) groups tasks into **feature slices**: one feature through data, API, interface, security and tests. A slice is verified (K082) before the next one starts. This is guidance text that applies GOV-PRIN-004 and GOV-TRC-006; it adds no new rule.
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### P8 — Small additions to existing gates
 
 - **QA-REL-001 (Gate 3):** add "performance targets met, where the requirements set them (QA-NFR-001)" to its list. The new item adds to the rule's existing condition and invents no target.
 - **The seven principles:** recorded in K010 as a summary table that points to the rules above. No new rule duplicates GOV-PRIN-*.
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ## 4. Not adopted, and why
 

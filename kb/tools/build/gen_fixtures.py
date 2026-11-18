@@ -37,6 +37,7 @@ W('task', 'valid-audit-in-progress-no-approval', {"id": "TASK-020", "title": "Ru
 W('task', 'valid-removal-not-started-no-approval', {"id": "TASK-021", "title": "Remove exportLegacy()", "objective": "Remove dead code", "type": "REMOVAL", "priority": "P3", "complexity": "LOW", "effort": "S",
     "work_status": "NOT_STARTED", "proposed_solution": "Delete after approval", "acceptance_criteria": ["Build passes"], "affected_files": ["src/export.ts"], "finding_ids": ["FND-002"],
     "deletions": [{"kind": "function", "ref": "src/export.ts:exportLegacy"}]})
+W('task', 'valid-design-approval', {**task, "design_approval_id": "APR-006"})
 W('task', 'valid-done', {**task, "work_status": "DONE", "accepted_by": "human:approver-1"})
 W('task', 'valid-dod-status-and-lists', {**task, "authors": ["session-a", "session-c"], "reviewers": ["session-b"], "review_outcome": "APPROVE", "verification_outcome": "VERIFIED", "waiver_ids": ["WVR-001"],
     "dod": [{"item": "U1 tests pass", "status": "MET"}, {"item": "U5 build passes", "status": "WAIVED", "waiver_id": "WVR-001"}, {"item": "U8 migration", "status": "NOT_APPLICABLE", "justification": "No schema change"}]})
@@ -126,6 +127,7 @@ skill = {"id": "SK-review-validation", "name": "Review validation", "purpose": "
 W('skill', 'valid', skill)
 W('skill', 'invalid-missing-prohibited-actions', {k: v for k, v in skill.items() if k != 'prohibited_actions'})
 W('approval', 'valid', {"id": "APR-001", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z"})
+W('approval', 'valid-design-scope', {"id": "APR-006", "approver": "human:approver-1", "scope": ["DESIGN-001"], "granted_at": "2026-11-18T10:00:00Z", "expires_at": "2026-11-25T10:00:00Z"})
 W('approval', 'invalid-wildcard-scope', {"id": "APR-002", "approver": "human:approver-1", "scope": ["*"], "granted_at": "2026-11-12T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z"})
 W('approval', 'invalid-no-expiry', {"id": "APR-003", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z"})
 W('approval', 'valid-amends', {"id": "APR-004", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-13T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z", "amends": "APR-001"})

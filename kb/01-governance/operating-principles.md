@@ -6,7 +6,7 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K001]
@@ -28,6 +28,20 @@ All work. Authority-related principles (read-only phases, approvals, production)
 ## Summary (closing principle of D12, kept verbatim)
 
 > Understand before changing. Evidence over assumptions. Security and reliability over appearance. Preserve existing functionality. Improve incrementally. Never overstate what has been verified.
+
+## Design-first principles (summary, D-64)
+
+The owner's design-first lifecycle (2026-11-18) names seven principles. Each is carried by existing rules; this table points to them and adds no rule.
+
+| Principle | Rules |
+|---|---|
+| Architecture before implementation | GOV-AUTH-010, GOV-AUTH-012 (design approval), K083 |
+| One contract for data, APIs and types | API-ENG-005, API-ENG-004, GOV-AUTH-008 |
+| Security by design | GOV-PRIN-011, GOV-PRIN-012, SEC-TM-001, SEC-TM-010, ARC-DES-011 |
+| Single source of truth | GOV-SSOT-001 … GOV-SSOT-004, GOV-PRIN-008 |
+| Modular architecture | ARC-DES-001, ARC-DES-002, ARC-DES-004 |
+| Quality gates from acceptance criteria and tests | REQ-AC-003, REQ-AC-005, GOV-TRC-001, QA-STRAT-008, GOV-DOD-001 |
+| Documentation kept in step with the change | GOV-SSOT-003, K014 U9 |
 
 ## Rules
 

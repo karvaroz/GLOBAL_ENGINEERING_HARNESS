@@ -6,7 +6,7 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K015, K048]
@@ -73,13 +73,14 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-RTM-COMPLETE | GOV-TRC-001 | Report-only | **Blocking** (D-63) | Same as above; its one FAIL (pilot 4, missing test-case records) was a true positive. Extended in D-47 to finding-driven fixes (a verified fix needs a linked test case) |
 | CHK-TASK-COMPLETE | PLAN-004 | Report-only | **Blocking** | — |
 | CHK-FINDING-DISPOSITION | GOV-TRC-002 | Report-only | **Blocking** | — |
-| CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | **Blocking** (D-63) | Also checks BLOCKED tasks that carry an approval. Pilots 3 and 4: PASS on records as kept, 0 false positives |
+| CHK-APPROVAL-REF | GOV-AUTH-004, GOV-AUTH-012 | Report-only | **Blocking** (D-63) | Also checks BLOCKED tasks that carry an approval. Pilots 3 and 4: PASS on records as kept, 0 false positives. Since D-64 it also WARNs (report-only, never FAIL) when a task's `design_approval_id` names a missing or expired approval or one with no `DESIGN-` scope entry. It cannot tell which tasks need Gate 1: it checks only the design approvals tasks cite |
 | CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) |
 | CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — |
 | CHK-ASVS-LEVEL-RECORDED | SEC-TM-009 | — (new, D-60) | Report-only | The threat model (`docs/security/threat-model.md`) names an ASVS 5.0.0 level with reason, approver and date. Blocking candidate after a pilot |
 | CHK-SECREQ-ASVS-REF | SEC-TM-010 | — (new, D-60) | Report-only | ASVS IDs in requirement and finding records exist in the data file; IDs above the level are INFO; non-official forms in findings WARN. Blocking candidate after a pilot |
 | CHK-SECREQ-COVERAGE | SEC-TM-011 | — (new, D-60) | Report-only, permanently | Every requirement at or below the level in the chapters in scope has a disposition (K095 rows with rule_id SEC-TM-011): an inventory, never a gate |
 | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
+| CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
 | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records |
 
 ## C. Project checks (§6.1)

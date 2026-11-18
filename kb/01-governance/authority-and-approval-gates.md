@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K010, K013]
 related: [K012, K015, K024, K025, K053]
-sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c]
+sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64]
 supersedes: []
 ---
 
@@ -212,3 +212,16 @@ Every code change passes the IN_REVIEW status, with a reviewer who is not its au
 - **Verification:** Reviewer identity differs from author identity.
 - **Enforceability:** E-DET
 - **Checks:** CHK-REVIEWER-NOT-AUTHOR
+
+### GOV-AUTH-012 · MUST
+
+Before implementation tasks are approved for a new system, a new module, or a change that needs an ADR (ARC-ADR-001) or a named approval under GOV-AUTH-008, the project has a design set approved by a named human: the requirements (K020), the design record (K083: domain model, data model, API contract, interface specification, with its cross-check ARC-DES-011), the threat model with its security requirements (SEC-TM-001, SEC-TM-010) and the ADRs the design needs. The approval record (K088) lists the design set as `DESIGN-` entries in its `scope`, and each implementation task cites it in `design_approval_id` (K091). A smaller change records its design in the task itself (`proposed_solution`).
+
+- **Concepts:** C025
+- **Sources:** D05§15; owner's proposal "Global Software Engineering Lifecycle" (2026-11-18, Gate 1); discovery/design-first-lifecycle-pack.md P1; decision-log D-64
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** For each task in scope of Gate 1, an active approval with a `DESIGN-` scope entry is cited in `design_approval_id`; the approved design record exists in `docs/design/`.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-APPROVAL-REF
+- **Note:** CHK-APPROVAL-REF checks cited design approvals only; it cannot tell which tasks need Gate 1. That judgement stays with the approver.

@@ -6,7 +6,7 @@ domains: [UX, UX-DS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K010, K012, K013]
@@ -51,7 +51,7 @@ These rules govern UX work. Their text lives in their home documents.
 
 GAP-UXSPEC remains open for these items. No rules are written for them yet:
 
-- a UX specification format (screen specification, interaction states, content and microcopy, error-message standard);
+- a UX specification format beyond UX-UI-010 and the K099 T9 interface-specification template (D-64): content and microcopy, error-message standard;
 - a design-token specification (naming, tiers, format) beyond UX-DS-001's list of contents;
 - a component acceptance checklist;
 - a usability-testing method.
@@ -166,6 +166,19 @@ Verify an implemented UX change by validating the affected user interactions, ch
 - **Verification:** Task Definition of Done (K014) and test evidence.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
+
+### UX-UI-010 · SHOULD
+
+Before UI tasks for a new screen or flow are approved, its interface specification states: the user journey; the screens and, for each, its loading, empty, error and success states; validation messages; the differences between roles; and the accessibility checks (K044). For a small change, a text mock-up in the task is enough.
+
+- **Concepts:** —
+- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P6; decision-log D-64
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** The interface specification (or the task's text mock-up) exists before the UI task is approved and covers each listed item.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
 ### UX-DS-001 · MUST
 

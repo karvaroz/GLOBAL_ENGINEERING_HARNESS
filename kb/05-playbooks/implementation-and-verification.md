@@ -6,7 +6,7 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 1.2.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
@@ -93,6 +93,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
 6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
 7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
+
+**Feature slices** (D-64). Where the plan groups tasks into feature slices (K077 step 5), verify each slice before the next one starts. A task under Gate 1 (GOV-AUTH-012) builds only what its cited design approval (`design_approval_id`) covers; a design change goes back to K083 and a new design approval.
 
 **Both roles.** Take every time you record from the clock, or run the session through `kb/tools/run_session.py`, which records identity and times (AI-LLMSEC-008). When the harness runs a session, it starts from the allowlist templates in `kb/tools/allowlists/` (single-command forms: tool allowlists do not match `git -C …` or `cd && …`), passes a scratch directory with `--scratch-dir` for the verifier's throwaway worktree, says in the prompt how tests are kept offline (`--offline-note`), and uses `--settings` to switch off a user-level hook that rewrites commands *(guidance, D-61)*. If you find a problem outside the task, record it as a finding candidate in the report, and as a finding record where the approval allows. Never fix it within the task.
 

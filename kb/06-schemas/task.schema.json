@@ -296,6 +296,11 @@
       "type": "string",
       "pattern": "^APR-[A-Za-z0-9-]+$"
     },
+    "design_approval_id": {
+      "type": "string",
+      "pattern": "^APR-[A-Za-z0-9-]+$",
+      "description": "The approval of the design set this task builds on (GOV-AUTH-012, D-64)"
+    },
     "waiver_ids": {
       "type": "array",
       "items": {
