@@ -1205,3 +1205,18 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 | CHK-DEPS-VULN | No new check and no mode change; the second source feeds the same check, deduplicated by advisory ID against `npm audit` / `composer audit`. K100 2.3.0 → 2.3.1 |
 | Gates | Unchanged: `npm audit` and `composer audit` stay the blocking gate for `critical` |
 | Pilot | Go-ahead given 2026-11-18: a one-off read-only OSV-Scanner run over the owner's current repositories' lockfiles, compared with the stack-native audits. Results are recorded later as anonymised counts only (new findings, duplicates, false positives); project details stay in private notes |
+
+## D-67 pilot record (2026-11-18)
+
+Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (release checksum verified) ran **offline** (offline databases, no network namespace) over 14 lockfiles in 6 of the owner's current repositories: 10 npm/Composer lockfiles compared with `npm audit --package-lock-only` and `composer audit --locked`, plus 2 `uv.lock` (OSV only; the harness has no Python audit) and 2 `deno.lock` (not scannable: no OSV extractor and no native Deno audit). Repository and package details stay in private notes outside this repository.
+
+| Measure | Result |
+|---|---|
+| Advisory rows found by both sources | 29 (20 distinct advisories, matched by GHSA/CVE alias) |
+| Found only by OSV-Scanner | 0 |
+| Found only by the native audit | 0 |
+| Suggested triage | 29 TP, 0 FP (4 dev-only, 4 direct); the owner's verdict is pending |
+| Runtime | OSV 163 s for 14 lockfiles (mostly loading the npm database) plus about 1 min database download; `npm audit` 1–7 s per lockfile |
+| Tool notes | OSV reads a repository's own `osv-scanner.toml` even for single lockfiles, hiding suppressed advisories; run with an empty `--config` for comparisons. `composer audit` ran in the repository's tools image on read-only copies of the two Composer files, because the repository's wrapper runs `composer install` |
+
+**Reading:** on these repositories the second source adds no findings for npm and Composer, so the native audits stay the gate and OSV-Scanner stays optional. It is useful where the harness has no native audit (Python here). Deno lockfiles remain uncovered; this is a Deno profile gap (gap register, profile backlog).
