@@ -118,6 +118,6 @@ Assess database access controls:
 - **Sources:** D03§3; D06§6; D07§6; D08§4; D09§2; D12§3B; D03 §3 Database security
 - **Origin:** source
 - **Status:** approved
-- **Verification:** Catalog queries per database; Supabase specifics in K060 (deferred).
+- **Verification:** Catalog queries per database; Supabase specifics in K060 (SEC-SUPA-001 … -006).
 - **Enforceability:** E-TOOL
 - **Checks:** —

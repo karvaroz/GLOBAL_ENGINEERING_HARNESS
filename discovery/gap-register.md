@@ -60,6 +60,6 @@ Source content that waits for a technology profile that is deferred or not yet s
 
 | Profile | Waiting content | Source |
 |---|---|---|
-| K060 Supabase / PostgreSQL (next profile, D-49) | Edge Function authentication; storage bucket policies; database grants (D06 §6); RPC concurrency and idempotency guards; row-level security probes (pilot 3) | D06 §6; pilot-3-report.md |
+| *(none waiting)* | — | — |
 
-RLS, policies and roles, and SECURITY DEFINER functions are already covered by SEC-AUTHZ-006; service-role keys by SEC-SECRETS-002. Doppler content was restored to K078 as an INFO example (D-44, B1), so no Doppler profile is waiting.
+**Done (D-50):** K060 Supabase / PostgreSQL took its waiting content: Edge Function authentication (SEC-SUPA-009), storage bucket policies (SEC-SUPA-010), database grants (SEC-SUPA-003), RPC concurrency and idempotency guards (DB-SUPA-001) and row-level security probes (QA-SUPA-001). Doppler content was restored to K078 as an INFO example (D-44, B1), so no Doppler profile is waiting.

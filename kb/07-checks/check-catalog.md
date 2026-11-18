@@ -8,7 +8,7 @@ modes: [greenfield, brownfield-feature, brownfield-audit]
 status: draft
 version: 0.1.0
 owner: unassigned
-last_reviewed: 2026-11-17
+last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
 sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233]
@@ -44,7 +44,7 @@ Three groups:
 | CHK-KB-LINKS | K-IDs and rule references resolve | Blocking | Blocking | — |
 | CHK-KB-VOCAB-SYNC | `common.defs` enums match `vocabularies.json` | Blocking | Blocking | — |
 | CHK-KB-SCHEMA-REFS | Schema `$ref`s resolve; `x-kb-id` matches catalog | Blocking | Blocking | — |
-| CHK-KB-CONCEPT-COVERAGE | Concepts mapped to rules or dispositioned | Report-only (FAIL on bad dispositions) | Same | Blocking once K060 is built and no concept is deferred |
+| CHK-KB-CONCEPT-COVERAGE | Concepts mapped to rules or dispositioned; none open or deferred | Report-only (FAIL on bad dispositions) | **Blocking** (D-50) | Condition met: K060 built, 0 concepts deferred or open |
 | CHK-KB-SCHEMA-SAMPLES | Schemas accept valid and reject invalid fixtures | Blocking where jsonschema is installed; N/A without it | Same (confirmed in D-40) | Install jsonschema wherever the checks run (kb/tools/requirements-dev.txt) |
 | CHK-KB-SKILL-BLOCKS | Playbook skill blocks valid and consistent | Blocking | Blocking | — |
 | CHK-KB-NO-RESTATE | No rule text restated in playbooks | Blocking | Blocking | — |
@@ -102,7 +102,10 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL) |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | Implement first |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
-| CHK-RLS-ENABLED, CHK-SECDEF-INVENTORY, CHK-SERVICE-KEY-CLIENT | K060 profile | Deferred | Deferred | K060 (D-14) |
+| CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | Implement first (catalog query or advisor lints 0013, 0007); then run on a Supabase project (D-50) |
+| CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | Implement first (`pg_proc` inventory with search_path, schema and EXECUTE grants); E-TOOL (D-50) |
+| CHK-SERVICE-KEY-CLIENT | SEC-SUPA-007 | Deferred | Report-only | Implement first (search client source, build output and public env-var names); then run on a Supabase project (D-50) |
+| CHK-SUPA-ADVISORS | SEC-SUPA-002 … -006, -010, -011 | — | Report-only | New (D-50): `supabase db advisors --type security`; ERROR lints are findings, WARN lints triaged. Needs the Supabase CLI and a local stack or non-production branch |
 
 ## How a check moves to blocking
 

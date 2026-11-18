@@ -893,3 +893,23 @@ Pilot 3 outcome recorded: 6 of 6 real CLI sessions loaded the KB unprompted (Q1 
 | A10 | K100 conditions updated; CHK-NO-PROD-AUTODEPLOY definition covers hosting-provider Git deploys |
 
 Full rebuild reproduces `kb/`; `kb_check.py` 19 pass; `check_outputs.py --self-test` passes with and without `jsonschema`; pilot 3's real records: 12 pass, 0 fail; adapters regenerated; gitleaks: no leaks.
+
+---
+
+## D-50 — Supabase / PostgreSQL profile (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `supabase-profile-approval-pack.md` · **Decision:** approve the K060 profile, all 17 rules and changes O1–O4, with no changes ("approve all and commit").
+
+| Item | Result |
+|---|---|
+| K060 Supabase / PostgreSQL profile | Written; third technology profile after K062 and K063 |
+| SEC-SUPA-001…013, DB-SUPA-001…002, QA-SUPA-001, INF-SUPA-001 | Approved, all `origin: new` (384 rules, all approved) |
+| Concept C135 | Mapped to rules; no longer deferred. 0 concepts deferred or open |
+| O1 | K100: CHK-RLS-ENABLED, CHK-SECDEF-INVENTORY, CHK-SERVICE-KEY-CLIENT report-only (implement first); new report-only CHK-SUPA-ADVISORS; CHK-KB-CONCEPT-COVERAGE now blocking (its condition is met); consolidation-plan §6.1 row added |
+| O2 | K111: Supabase CLI, Splinter, pgTAP and basejump test helpers, licences verified 2026-11-18 |
+| O3 | "K060 deferred" wording removed from K061, K041, K032, K034, the gap register, the knowledge architecture and the retention check |
+| O4 | No playbook change: K071, K072 and K073 already load matching profiles |
+| Catalog | 76 documents; K060 written |
+
+Facts verified 2026-11-18 (official pages, named in each rule's Sources): PostgreSQL support dates (14 end of life on 12 Nov 2026), Supabase on Postgres 17, the end of automatic exposure of new `public` tables (applied to existing projects 30 Oct 2026), publishable and secret API keys with legacy keys deprecated by the end of 2026, `verify_jwt` not authenticating API-key-only callers, database backups excluding Storage objects, the 21 security advisor lints, and the tool licences. Next useful step: implement the four Supabase checks and exercise K060 on a Supabase project.
+

@@ -21,7 +21,7 @@ supersedes: []
 
 A technology profile applies the universal standards (layer 3) to one technology in the project's stack: a language, framework, database, CI platform, cloud or hosting provider, and so on. D05 §5 asks for "dedicated profiles based on the technologies discovered". Under D-14, universal standards name only capabilities; tool and vendor names live in profiles and in the tooling catalog (K111).
 
-This document is the template every profile follows. The first profile is K062 (GitHub Actions); the second is K063 (PHP / Composer); K060 (Supabase / PostgreSQL) is the next profile to write (D-49).
+This document is the template every profile follows. The first profile is K062 (GitHub Actions); the second is K063 (PHP / Composer); the third is K060 (Supabase / PostgreSQL, D-50).
 
 ## Profile structure
 

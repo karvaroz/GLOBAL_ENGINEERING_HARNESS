@@ -51,7 +51,7 @@ These items appear in the sources only as "consider / evaluate" checklist entrie
 | Input validation and output encoding | SEC-INPUT-001 |
 | File-upload validation | SEC-INPUT-004 |
 | Webhook signature verification | SEC-INTEG-001 |
-| No privileged keys exposed to clients | SEC-SECRETS-002 | The Supabase profile (K060) is deferred under D-14, but its source content is preserved.
+| No privileged keys exposed to clients | SEC-SECRETS-002 | The Supabase / PostgreSQL profile (K060) implements it as SEC-SUPA-007.
 
 ## How to read the rules
 

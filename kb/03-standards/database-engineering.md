@@ -35,7 +35,7 @@ Most database obligations already have a home elsewhere in the KB. They are cite
 | QA-DATA-001 | Data-integrity testing, including "a failed operation never leaves partial or inconsistent data" |
 | GOV-EVID-007 | Never fabricate measurements |
 
-Performance work in general (baselines, optimization records) belongs to K046; data retention belongs to K050. Technology-specific database rules belong in profiles (K060 Supabase/PostgreSQL is deferred, D-14).
+Performance work in general (baselines, optimization records) belongs to K046; data retention belongs to K050. Technology-specific database rules belong in profiles (for example K060 Supabase / PostgreSQL).
 
 ## Rules
 

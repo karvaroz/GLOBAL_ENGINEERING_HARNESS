@@ -368,6 +368,7 @@ These candidates come from rules found in the corpus. Each is tagged with taxono
 | CHK-RLS-ENABLED *(Supabase profile)* | Every table in exposed schemas has RLS enabled | C135 | E-DET | Blocking |
 | CHK-SECDEF-INVENTORY *(Supabase profile)* | SECURITY DEFINER functions inventoried and each reviewed | C134, C135 | E-TOOL | Report |
 | CHK-SERVICE-KEY-CLIENT *(Supabase profile)* | Service-role key never referenced in client code or public env vars | C135 | E-DET | Blocking |
+| CHK-SUPA-ADVISORS *(Supabase profile, D-50)* | Supabase security advisor lints: ERROR lints are findings, WARN lints triaged | C135 | E-TOOL | Report |
 | CHK-A11Y-AUTO | Automated accessibility scan of key pages (covers only a subset of WCAG) | C181 | E-TOOL | Report |
 | CHK-LOG-SENSITIVE | Test-run logs scanned for secret and personal-data patterns | C127, C014 | E-TOOL | Report |
 | CHK-DEAD-CANDIDATES | Dead-code tooling output becomes *candidates* for the D01 procedure | C102 (CF-13) | E-TOOL | Never blocking |

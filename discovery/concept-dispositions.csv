@@ -7,4 +7,3 @@ C061,vocabulary,K013,vocabularies.json applicability,"A value set, not a rule; e
 C070,playbook,K070,project-discovery.md core inventory,"A procedure checklist; playbooks hold procedures, standards hold rules"
 C075,template,K099,report-templates.md T1,"A report structure; templates hold structures"
 C092,reference,K111,tooling-catalog.md SonarQube rows,"Tool-specific; D-15 (revised) makes it optional and never a gate"
-C135,deferred,K060,04-profiles/supabase-postgresql.md (deferred),"Technology profile deferred by D-14"

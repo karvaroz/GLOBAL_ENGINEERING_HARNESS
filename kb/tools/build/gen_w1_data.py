@@ -49,7 +49,7 @@ cat = [
  ("K053",3,"03-standards/ai-agent-conduct-and-orchestration.md","AI agent conduct and orchestration","written"),
  ("K054",3,"03-standards/ai-llm-and-agent-security.md","AI/LLM and agent security","written"),
  ("K055",3,"03-standards/backend-engineering.md","Backend engineering","written"),
- ("K060",4,"04-profiles/supabase-postgresql.md","Supabase/PostgreSQL profile","planned"),
+ ("K060",4,"04-profiles/supabase-postgresql.md","Supabase/PostgreSQL profile","written"),
  ("K061",4,"04-profiles/_profile-template.md","Profile template","written"),
  ("K062",4,"04-profiles/github-actions.md","GitHub Actions profile","planned"),
  ("K063",4,"04-profiles/php-composer.md","PHP / Composer profile","written"),

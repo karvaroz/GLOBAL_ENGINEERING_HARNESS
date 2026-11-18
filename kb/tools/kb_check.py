@@ -337,7 +337,7 @@ def main():
                 serrs.append(f"{f}: x-kb-id {kid} does not match catalog")
     rep.add('CHK-KB-SCHEMA-REFS', 'FAIL' if serrs else 'PASS', '; '.join(serrs) or 'all $ref resolve; x-kb-id matches catalog')
 
-    # --- Concept coverage (report-only until W4) ---
+    # --- Concept coverage (blocking since D-50) ---
     if register:
         covered = set()
         for r in rules:
@@ -364,7 +364,10 @@ def main():
                f"({len(deferred)} deferred: {', '.join(deferred) or 'none'}), {len(open_c)} open")
         if open_c:
             msg += f": {', '.join(open_c)}"
-        rep.add('CHK-KB-CONCEPT-COVERAGE', 'FAIL' if derrs else 'INFO', '; '.join(derrs) or msg, blocking=bool(derrs))
+        # Blocking since D-50: K060 is built and no concept is deferred (K100 condition met).
+        bad = derrs + ([f"open concepts: {', '.join(open_c)}"] if open_c else []) + \
+            ([f"deferred concepts: {', '.join(deferred)}"] if deferred else [])
+        rep.add('CHK-KB-CONCEPT-COVERAGE', 'FAIL' if bad else 'PASS', '; '.join(bad) or msg)
     else:
         rep.add('CHK-KB-CONCEPT-COVERAGE', 'N/A', 'concept register not found', blocking=False)
 

@@ -8,9 +8,9 @@ modes: [greenfield, brownfield-feature, brownfield-audit]
 status: draft
 version: 0.1.0
 owner: unassigned
-last_reviewed: 2026-11-17
+last_reviewed: 2026-11-18
 depends_on: []
-related: [K031, K032, K037, K047, K048, K062, K110]
+related: [K031, K032, K037, K047, K048, K060, K062, K063, K110]
 sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, discovery/outdated-content.md §6.2]
 supersedes: []
 ---
@@ -32,8 +32,8 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 
 | Column | Meaning |
 |---|---|
-| Default | **Yes**: in the D-15 (revised) default toolchain. **Optional**: may be used, never part of a gate. **Candidate**: named in the sources; choose per stack. **Researched**: not named in the sources; found by the D-44 research task; choose per stack. |
-| Licence / cost | Only what was verified in `outdated-content.md` §6.2 (2026-11-12) or in the D-44 research (2026-11-17, from each project's repository licence record). Anything else says **not verified**: check before adoption (GOV-PRIN-021). No prices are stated unless verified. |
+| Default | **Yes**: in the D-15 (revised) default toolchain. **Optional**: may be used, never part of a gate. **Candidate**: named in the sources; choose per stack. **Researched**: not named in the sources; found by the D-44 research task or by a profile's research (K063, K060); choose per stack. |
+| Licence / cost | Only what was verified in `outdated-content.md` §6.2 (2026-11-12) in the D-44 research (2026-11-17), or in a profile's research (K063 2026-11-17, K060 2026-11-18), each from the project's repository licence record. Anything else says **not verified**: check before adoption (GOV-PRIN-021). No prices are stated unless verified. |
 
 ## Code quality
 
@@ -74,6 +74,10 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Manual request testing | curl | Any | Candidate | not verified | D09 §5 |
 | Manual client-side inspection | Browser developer tools | Web | Candidate | not verified | D09 §5 |
 | Database and permission testing | Database-native testing tools (for example policy and permission checks of the database itself) | Per database | Candidate | Per tool, not verified | D03 §7, D09 §5 |
+| Local stack, migrations, database tests, security advisors | Supabase CLI (`supabase db advisors`, `supabase test db`) | Supabase | Researched (K060) | MIT, free (verified 2026-11-18) | K060 |
+| Database security and performance lints | Splinter (the Supabase advisors' lint set) | Supabase / PostgreSQL | Researched (K060) | PostgreSQL License, free (verified 2026-11-18) | K060 |
+| Database unit tests (policy and permission checks) | pgTAP | PostgreSQL | Researched (K060) | PostgreSQL License, free (verified 2026-11-18) | D03 §7, D09 §5, K060 |
+| RLS test helpers | basejump `supabase_test_helpers` | Supabase | Researched (K060) | MIT, free (verified 2026-11-18); last updated May 2024 | K060 |
 
 These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them proves nothing on its own (GOV-EVID-010).
 

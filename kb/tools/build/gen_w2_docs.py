@@ -114,7 +114,7 @@ These items appear in the sources only as "consider / evaluate" checklist entrie
 | Input validation and output encoding | SEC-INPUT-001 |
 | File-upload validation | SEC-INPUT-004 |
 | Webhook signature verification | SEC-INTEG-001 |
-| No privileged keys exposed to clients | SEC-SECRETS-002 | The Supabase profile (K060) is deferred under D-14, but its source content is preserved.
+| No privileged keys exposed to clients | SEC-SECRETS-002 | The Supabase / PostgreSQL profile (K060) implements it as SEC-SUPA-007.
 """ + REQ_VER, r)
 
 # ---------------- K033 authn/session ----------------
@@ -142,7 +142,7 @@ r = [
  R('SEC-AUTHZ-003', 'MUST', "Grant least-privilege permissions to users, roles, service accounts, API keys and database roles.", ['C118'], extra=['D06 §2', 'D06 §6 Application security'], verification='Role/grant inventory review.', enf='E-JUDG'),
  R('SEC-AUTHZ-004', 'MUST', "Assess access control:\n\n- role-based and attribute-based access control;\n- permission inheritance;\n- horizontal and vertical privilege escalation;\n- IDOR / BOLA and direct object access;\n- tenant isolation and cross-user / cross-organization data access;\n- protection of administrative functionality;\n- database-level access restrictions;\n- access after role changes and after account deactivation.\n\nDirectory traversal and file include are assessed under SEC-INPUT-002.", ['C118'], extra=['D08 §3 A01', 'D09 §3 4.5', 'D10 §5', 'D07 §5'], verification='WSTG-ATHZ tests; role-permission matrix (QA-PERM-001).', enf='E-TOOL'),
  R('SEC-AUTHZ-005', 'MUST', "For each protected operation, trace the request lifecycle. Determine the actual security boundary, the existing protections, any bypass possibilities and the related tests. Establish whether the caller is authorized for that specific resource and operation, not only whether the caller is authenticated.", ['C117'], extra=['D09 §4'], verification='Trace evidence attached to the control assessment.', enf='E-JUDG'),
- R('SEC-AUTHZ-006', 'MUST', "Assess database access controls:\n\n- grants and privileges;\n- row-level security on every relevant exposed table where the database supports it;\n- policies and role boundaries;\n- privileged functions (for example PostgreSQL SECURITY DEFINER);\n- privilege escalation through the database;\n- database credentials and connection security.", ['C134'], extra=['D06 §6', 'D03 §3 Database security', 'D08 §4'], verification='Catalog queries per database; Supabase specifics in K060 (deferred).', enf='E-TOOL'),
+ R('SEC-AUTHZ-006', 'MUST', "Assess database access controls:\n\n- grants and privileges;\n- row-level security on every relevant exposed table where the database supports it;\n- policies and role boundaries;\n- privileged functions (for example PostgreSQL SECURITY DEFINER);\n- privilege escalation through the database;\n- database credentials and connection security.", ['C134'], extra=['D06 §6', 'D03 §3 Database security', 'D08 §4'], verification='Catalog queries per database; Supabase specifics in K060 (SEC-SUPA-001 … -006).', enf='E-TOOL'),
 ]
 write('03-standards/security/authorization-and-access-control.md', FM(id='K034', title='Authorization and Access Control', layer='standard', domains=['SEC-AUTHZ', 'DB-SEC', 'API-SEC'], scope='universal', **C,
       depends_on=['K032', 'K033'], related=['K040', 'K041', 'K045', 'K060'], sources=['D08 §3 A01', 'D09 §3 4.5', 'D09 §4', 'D07 §5', 'D03 §3', 'D10 §5', 'D06 §6'], supersedes=[]), """

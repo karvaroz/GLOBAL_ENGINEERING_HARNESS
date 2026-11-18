@@ -100,7 +100,7 @@ kb/
 ├── 04-profiles/
 │   ├── _profile-template.md                       K061
 │   ├── github-actions.md                          K062  (first profile, D-14)
-│   └── supabase-postgresql.md                     K060  (deferred, D-14)
+│   └── supabase-postgresql.md                     K060  (written, D-50)
 ├── 05-playbooks/
 │   ├── _playbook-skeleton.md                      K081
 │   ├── project-discovery.md                       K070  (shared module)
@@ -264,7 +264,7 @@ Rules are stored inside standards and extracted into a registry by tooling.
 | K060 | Supabase / PostgreSQL profile: RLS on every exposed table, policies and role boundaries, SECURITY DEFINER review, Edge Function auth, storage bucket policies, service-role key never client-side, grants | DB-SEC, SEC-AUTHZ | M | K034, K041, K061 | C135; D06 §6; D09 §2; D08 §4 | EXTRACT |
 | K062 | GitHub Actions profile: workflow hardening, required checks, secret scoping, SHA-pinned actions, no automatic production deploy | CICD | M | K048, K061 | D06 §8; D03 §7; D-14 | NEW (first profile) |
 
-Per D-14, K060 (Supabase) is **deferred**. Its source content is preserved in the backlog. Other profiles are not yet scheduled.
+Per D-14, K060 (Supabase) was deferred; it was written in D-50 as the third profile, after K062 and K063. Other profiles are not yet scheduled.
 
 Candidate future profiles, inferred from the corpus: PHP / Composer, Node / TypeScript, Python, Doppler, Grafana stack.
 
