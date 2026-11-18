@@ -956,4 +956,5 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | Order | 1: K001 section and approval, K000 corrected · 2: 47 documents whose dependencies are met · 3: K110 re-check, then K042, K044, K054 · 4: schema and K099 review, then the playbooks · 5: KB release 1.0.0 |
 | Step 1 | Started: K000 corrected; K001 section drafted for approval |
 | K001 approved | Approved by Karina Vargas Rios on 2026-11-18 ("approve K001"): full text including §2.1, with one sentence added to §1 on running the schema checks without the Windows `.venv`. Front matter: `approved`, `1.0.0`, `kb-maintainer`. First document at 1.0.0. K000 is corrected but still awaits its own approval |
+| K000 approved | Approved by Karina Vargas Rios on 2026-11-18 ("approve K000"): the corrected index. Front matter: `approved`, `1.0.0`, `kb-maintainer`. **Step 1 done** |
 

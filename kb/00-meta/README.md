@@ -5,9 +5,9 @@ layer: meta
 domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
+status: approved
+version: 1.0.0
+owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
 related: [K001, K010, K013]
@@ -39,7 +39,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Profiles | PHP / Composer K063, Supabase / PostgreSQL K060 | Written and all rules approved (D-46: 14 rules; D-50: 17 rules) |
 | Implementation | Implementation and verification playbook K082; dependency record schema K087 | Approved (D-48, D-51) |
 | Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
-| Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | Planned (D-53); step 1 in progress. KB release: not yet 1.0.0 |
+| Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | Planned (D-53); step 1 done (K000, K001 approved). KB release: not yet 1.0.0 |
 
 `00-meta/catalog.json` lists all 77 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 77 are `written`.
 
