@@ -533,6 +533,15 @@ def main():
             for k in fm.get('depends_on', []):
                 if k not in ctx and k not in out_kids:
                     perr.append(f"{d['id']}: depends_on {k} is neither in Required context nor an output schema")
+            # D-49 A7: Required context, its skill block and depends_on agree
+            m_ctx = re.search(r'closure: (.*?)\.\n', body)
+            body_ctx = set(re.findall(r'K[0-9]{3}', m_ctx.group(1))) if m_ctx else set()
+            if body_ctx != ctx:
+                perr.append(f"{d['id']}: Required context differs from the skill block's required_context: {sorted(body_ctx ^ ctx)}")
+            for k in sorted(ctx - set(fm.get('depends_on', []))):
+                perr.append(f"{d['id']}: Required context {k} is missing from depends_on")
+            if set(sk.get('depends_on', [])) != set(fm.get('depends_on', [])):
+                perr.append(f"{d['id']}: skill depends_on differs from front matter depends_on")
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
 
     # --- Playbook tables (D-44): rule rows only in Governing rules; every table has a separator; table matches skill ---

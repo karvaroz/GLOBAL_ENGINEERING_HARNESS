@@ -308,7 +308,8 @@
             "document",
             "telemetry",
             "human_attestation",
-            "screenshot"
+            "screenshot",
+            "commit"
           ]
         },
         "ref": {

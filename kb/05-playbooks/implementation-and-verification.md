@@ -11,7 +11,7 @@ owner: unassigned
 last_reviewed: 2026-11-12
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
 related: [K061, K099, K100, K081]
-sources: [discovery/pilot-2-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49]
 supersedes: []
 ---
 
@@ -91,21 +91,28 @@ This playbook applies the rules below. Their text lives only in the referenced s
 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*.
 4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run.
 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
-6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005); `author` set to `session_id`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
+6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
 7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
+
+**Both roles.** Take every time you record from the clock, or run the session through `kb/tools/run_session.py`, which records identity and times (AI-LLMSEC-008). If you find a problem outside the task, record it as a finding candidate in the report, and as a finding record where the approval allows. Never fix it within the task.
 
 ### Verifier (a different session)
 
-1. **Check independence.** Your `session_id` differs from the task's `author`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
+1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
 2. **Review** the change (K024), including the security pass. When CI has not run, local runs stand in for CQ-REVIEW-002; record that *(guidance)*.
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, such as a separate worktree or a read-only overlay of the old files. Store the output as a run.
 4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval.
-5. **Decide.** Changes requested: set IN_PROGRESS with the reasons and stop. Pass: set IMPLEMENTED_UNVERIFIED, then VERIFIED, with `reviewer` set to `session_id`, the evidence level and the environment (GOV-VOC-005).
+5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
+   - **Changes requested:** set IN_PROGRESS with the reasons and stop.
+   - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
+   - **Pass:** set IMPLEMENTED_UNVERIFIED, then VERIFIED, with the evidence level and the environment. A DoD item covered by a waiver is recorded as WAIVED with the waiver ID.
 6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3.
 
 ### Approver
 
-Read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
+**Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the project's running-state file if its own rules require it; and the build and static checks, with whether they may reach the network (GOV-AUTH-004 note). A later change of scope is a new approval that `amends` the first.
+
+**After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
 
 ## Outputs
 
@@ -121,11 +128,13 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Completion criteria
 
-- [ ] Every changed file is in the approval's conditions
-- [ ] Each fix has a regression test with a stored failing run and a stored passing run
-- [ ] Author and reviewer are recorded and differ
-- [ ] check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept
-- [ ] Tasks end VERIFIED; DONE only by the approver
+- [ ] Implementer: every changed file is in the approval's conditions
+- [ ] Implementer: each fix has a regression test with a stored failing run and a stored passing run
+- [ ] Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named
+- [ ] Verifier: no reviewer is an author, and both are recorded
+- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept
+- [ ] Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded
+- [ ] Approver: DONE only by the approver
 
 ## Final report
 
@@ -218,11 +227,13 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "Accept"
   ],
   "validation_requirements": [
-    "Every changed file is in the approval's conditions",
-    "Each fix has a regression test with a stored failing run and a stored passing run",
-    "Author and reviewer are recorded and differ",
-    "check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
-    "Tasks end VERIFIED; DONE only by the approver"
+    "Implementer: every changed file is in the approval's conditions",
+    "Implementer: each fix has a regression test with a stored failing run and a stored passing run",
+    "Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named",
+    "Verifier: no reviewer is an author, and both are recorded",
+    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
+    "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",
+    "Approver: DONE only by the approver"
   ],
   "expected_report_format": "report-templates.md T3",
   "acceptance_criteria": [

@@ -19,7 +19,14 @@ def when(field, cond, then):
     return {"if": {"properties": {field: cond}, "required": [field]}, "then": then}
 need_ev = {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}}}
 owner_ref = {"type": "string", "minLength": 1, "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"}
-dod_item = {"type": "object", "additionalProperties": False, "required": ["item", "met"], "properties": {"item": str_, "met": {"type": "boolean"}, "note": {"type": "string"}}}
+dod_item = {"type": "object", "additionalProperties": False, "required": ["item"],
+            "properties": {"item": str_, "status": {"enum": ["MET", "NOT_MET", "WAIVED", "NOT_APPLICABLE"]},
+                           "waiver_id": {"type": "string", "pattern": "^WVR-[A-Za-z0-9-]+$"}, "justification": {"type": "string"}, "note": {"type": "string"},
+                           "met": {"type": "boolean", "description": "Deprecated (D-49): use status. Accepted so records written before D-49 stay valid"}},
+            "anyOf": [{"required": ["status"]}, {"required": ["met"]}],
+            "allOf": [{"if": {"properties": {"status": {"const": "WAIVED"}}, "required": ["status"]}, "then": {"required": ["waiver_id"]}},
+                      {"if": {"properties": {"status": {"const": "NOT_APPLICABLE"}}, "required": ["status"]}, "then": {"required": ["justification"], "properties": {"justification": {"minLength": 1}}}}]}  # D-49 A3
+ident_list = {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
 need_verif_ev = {"required": ["evidence"], "properties": {"evidence": {"minItems": 1, "contains": ref("verification_evidence")}}}
 need_prod_ev = {"required": ["evidence"], "properties": {"evidence": {"minItems": 1, "contains": ref("production_evidence")}}}
 
@@ -30,7 +37,7 @@ S("approval.schema.json", "K088", "Approval",
   {"id": {"type": "string", "pattern": "^APR-[A-Za-z0-9-]+$"}, "approver": str_,
    "scope": arr({"type": "string", "pattern": "^TASK-[A-Za-z0-9-]+$"}, 1),
    "granted_at": {"type": "string", "format": "date-time"}, "expires_at": {"type": "string", "format": "date-time"},
-   "conditions": {"type": "string"}},
+   "conditions": {"type": "string"}, "amends": {"type": "string", "pattern": "^APR-[A-Za-z0-9-]+$", "description": "The approval this one amends (D-49)"}},
   ["id", "approver", "scope", "granted_at", "expires_at"])
 
 # K089 waiver
@@ -69,7 +76,11 @@ S("finding.schema.json", "K090", "Finding",
        "module_screen": {"type": "string"}, "component": {"type": "string"}, "current_behavior": {"type": "string"},
        "user_impact": {"type": "string"}, "expected_benefit": {"type": "string"}, "acceptance_criteria": arr({"type": "string"})}},
    "review_validation": {"type": "object", "required": ["original_finding_id", "validation_status"], "additionalProperties": False, "properties": {
-       "original_finding_id": str_, "validation_status": ref("validation_status"), "reported_severity": {"type": "string"}}},
+       "original_finding_id": str_, "validation_status": ref("validation_status"), "reported_severity": {"type": "string"},
+       "answers": {"type": "object", "additionalProperties": False, "description": "The eight AI-VERIFY-002 answers (D-49 A7)",
+                   "properties": {k: {"type": "string"} for k in ("exists", "description_accurate", "root_cause", "actual_impact", "reproducible", "existing_fix", "related_problems", "evidence")}},
+       "corrections": arr({"type": "string", "minLength": 1}), "validator": {"type": "string", "minLength": 1},
+       "unverifiable_part": {"type": "string", "description": "For PARTIALLY_CONFIRMED: the part that could not be verified, for example hosted settings"}}},
    "dead_code": {"type": "object", "required": ["disposition", "disposition_confidence"], "additionalProperties": False, "properties": {
        "intended_purpose": {"type": "string"}, "current_usage": {"type": "string"}, "missing_connection": {"type": "string"},
        "disposition": ref("disposition"), "disposition_confidence": ref("disposition_confidence")}}},
@@ -97,6 +108,8 @@ S("task.schema.json", "K091", "Task",
    "owner": {"type": "string", "description": "Role or agent"},
    "author": {"type": "string"}, "reviewer": {"type": "string"}, "accepted_by": {"type": "string"},
    "dod": arr(dod_item), "owner_ref": owner_ref,
+   "authors": ident_list, "reviewers": ident_list,
+   "review_outcome": {"enum": ["APPROVE", "CHANGES_REQUESTED"]}, "verification_outcome": {"enum": ["VERIFIED", "BLOCKED", "CHANGES_REQUESTED"]},
    "approval_id": {"type": "string", "pattern": "^APR-[A-Za-z0-9-]+$"},
    "waiver_ids": ids("WVR"),
    "deletions": arr({"type": "object", "required": ["kind", "ref"], "additionalProperties": False, "properties": {

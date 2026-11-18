@@ -115,6 +115,8 @@ Used by K075 for each finding of a reviewed document.
 | UNVERIFIABLE | The available access or evidence cannot establish it; name what would. |
 | OUT_OF_SCOPE | Not assessed: excluded, or in neither `focus_areas` nor `exclusions` (K075). |
 
+Also (D-49): a finding whose repository part is confirmed but whose hosted part cannot be checked is PARTIALLY_CONFIRMED, with the unverifiable part named (`unverifiable_part`). K075's own new findings are labelled NEW in the T5 matrix; they have no validation status. An accepted risk keeps the severity it had before acceptance.
+
 ## Disposition meanings (D01 §4, verbatim)
 
 | Value | Meaning |
@@ -217,6 +219,7 @@ BLOCKED and NOT_APPLICABLE may be entered from any state.
 - DONE requires VERIFIED **and** acceptance by the approver (`accepted_by`).
 - The author sets IN_REVIEW when the work is ready for review. A reviewer who is not the author moves it to IMPLEMENTED_UNVERIFIED (K024), and a verifier who is not the author sets VERIFIED (K025). One non-author session may do both steps and records both.
 - Changes requested: from IN_REVIEW or IMPLEMENTED_UNVERIFIED the task returns to IN_PROGRESS, with the reason recorded.
+- Leaving BLOCKED: when the named blocker is resolved (an amended approval, a waiver, or the dependency done), the task returns to the state it was in when it was blocked, and the resolution is recorded.
 
 - **Concepts:** C050
 - **Sources:** D02§10; D05§9; D06§11; D10§11; decision-log D-03b
@@ -225,4 +228,4 @@ BLOCKED and NOT_APPLICABLE may be entered from any state.
 - **Verification:** Status transition validation.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A6): who sets each review status, and the changes-requested transition.
+- **Note:** Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A6): who sets each review status, and the changes-requested transition. Amended by Karina Vargas Rios on 2026-11-18 (D-49, pilot 3 follow-up A1): leaving BLOCKED.

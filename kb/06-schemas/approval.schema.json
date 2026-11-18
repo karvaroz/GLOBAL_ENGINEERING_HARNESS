@@ -45,6 +45,11 @@
     },
     "conditions": {
       "type": "string"
+    },
+    "amends": {
+      "type": "string",
+      "pattern": "^APR-[A-Za-z0-9-]+$",
+      "description": "The approval this one amends (D-49)"
     }
   }
 }

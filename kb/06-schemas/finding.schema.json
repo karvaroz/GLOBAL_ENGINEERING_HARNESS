@@ -255,6 +255,53 @@
         },
         "reported_severity": {
           "type": "string"
+        },
+        "answers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The eight AI-VERIFY-002 answers (D-49 A7)",
+          "properties": {
+            "exists": {
+              "type": "string"
+            },
+            "description_accurate": {
+              "type": "string"
+            },
+            "root_cause": {
+              "type": "string"
+            },
+            "actual_impact": {
+              "type": "string"
+            },
+            "reproducible": {
+              "type": "string"
+            },
+            "existing_fix": {
+              "type": "string"
+            },
+            "related_problems": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "validator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unverifiable_part": {
+          "type": "string",
+          "description": "For PARTIALLY_CONFIRMED: the part that could not be verified, for example hosted settings"
         }
       }
     },

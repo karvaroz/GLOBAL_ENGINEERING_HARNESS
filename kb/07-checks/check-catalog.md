@@ -66,15 +66,15 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-VOCAB-VALID | GOV-VOC-001 | Report-only | **Blocking** | — |
 | CHK-EVIDENCE-REQUIRED | GOV-EVID-013, -016 | Report-only | **Blocking** (unresolved-path WARN stays a warning) | — |
 | CHK-NA-JUSTIFIED | GOV-EVID-008 | Report-only | **Blocking** | — |
-| CHK-TEST-CLAIM-BACKED | GOV-EVID-006, GOV-TRC-005 | Report-only | Report-only | Blocking after an implementation-stage run whose records it reads as kept (sidecars, D-47). Pilot 2: N/A on the project's Markdown registers; PASS on a transcription |
+| CHK-TEST-CLAIM-BACKED | GOV-EVID-006, GOV-TRC-005 | Report-only | Report-only | Pilot 3: PASS on real records as kept. Blocking after one more K082 run without detours (D-49) |
 | CHK-RTM-COMPLETE | GOV-TRC-001 | Report-only | Report-only | Same as above. Extended in D-47 to finding-driven fixes (a verified fix needs a linked test case) |
 | CHK-TASK-COMPLETE | PLAN-004 | Report-only | **Blocking** | — |
 | CHK-FINDING-DISPOSITION | GOV-TRC-002 | Report-only | **Blocking** | — |
-| CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | Report-only | Blocking after an implementation-stage run whose records it reads as kept (D-47). Pilot 2: PASS on a transcription only |
+| CHK-APPROVAL-REF | GOV-AUTH-004 | Report-only | Report-only | Pilot 3: PASS on real records as kept; now also checks BLOCKED tasks that carry an approval. Blocking after one more K082 run without detours (D-49) |
 | CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) |
 | CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — |
-| CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | Report-only | Every sidecar record's `owner_ref` names an existing owner-register entry. Blocking after one run on real sidecars |
-| CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | Report-only | Blocking after an implementation-stage run read as kept, and once session identity is recorded by the harness (pilot 2 recorded it by hand) |
+| CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | Report-only | Pilot 3: PASS on 90 real sidecars. Blocking after one more K082 run without detours (D-49) |
+| CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | Report-only | Compares identity lists (D-49). Blocking after a run whose identities `kb/tools/run_session.py` recorded |
 
 ## C. Project checks (§6.1)
 
@@ -82,7 +82,7 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 
 | Check | Rule | Before D-40 | Mode | Condition |
 |---|---|---|---|---|
-| CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | 0 of 0 in two pilots on a mature repository: blocking after a pilot on a less mature repository with no unresolved false positive |
+| CHK-SECRETS-TREE | SEC-SECRETS-001 | Report-only | Report-only | Redesigned (D-49): git mode over tracked files. Pilot 3's raw directory scan gave 10 FP (suppressed fixtures). Re-pilot on a less mature repository |
 | CHK-SECRETS-HISTORY | SEC-SECRETS-001 | Report-only | Report-only | Same |
 | CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same |
 | CHK-LOCKFILE | SEC-SUPPLY-005 | Report-only | Report-only | Same |
@@ -95,7 +95,7 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-TESTS-CRITICAL | QA-STRAT-003 | Report-only | **Follow the project's own CI mode** | — |
 | CHK-COVERAGE-REPORT | QA-STRAT-004 | Not run | Report-only, permanently | Never a pass criterion (QA-STRAT-004) |
 | CHK-CI-LOCAL-PARITY | CICD-PIPE-002 | Not run | Report-only | Implement first |
-| CHK-NO-PROD-AUTODEPLOY | GOV-AUTH-006 | Report-only | Report-only | Re-check the W6 "0 findings": pilot 2's audit found an automatic production deployment accepted by a project ADR (possible false negative) |
+| CHK-NO-PROD-AUTODEPLOY | GOV-AUTH-006 | Report-only | Report-only | Definition covers hosting-provider Git deploys (D-49). Pilot 3: 1 TP; the W6 "0 findings" is a probable false negative |
 | CHK-MIGRATION-REVERSIBLE | REL-DEPLOY-005 | Report-only | **Report-only, permanently; review item (E-JUDG)** | Pilot 2: two script implementations of the D-39 definition gave 1 TP / 3 FP and 0 TP / 1 FP (missed the TP) on free-text rollback notes (D-47) |
 | CHK-SEC-HEADERS | SEC-BASE-003 | Not run | Report-only | Needs an authorized environment (GOV-AUTH-003) |
 | CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Not run in pilot 2: next pilot |

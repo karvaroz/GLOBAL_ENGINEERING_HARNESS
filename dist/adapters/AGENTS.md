@@ -1,5 +1,6 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: caafb92c802c377b -->
+<!-- fingerprint: 9ef70918c336c5c3 -->
+<!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
 
@@ -139,6 +140,7 @@ Discovery, audit and planning phases are **read-only**. In a read-only phase an 
 - run existing test suites and analysers that the project already defines, including through its own wrapper scripts or container images, writing their output only to a scratch area or the tools' ignored caches. This covers only suites that start no services and send no network requests (for example unit tests and static analysers). A suite that starts services or sends HTTP requests, even on a local stack, is a dynamic test;
 - run dynamic tests under GOV-AUTH-003;
 - restore tracked files that the project's own tooling changed while running (for example file modes or generated placeholders) to their committed state, and record what was restored in the phase's output;
+- append one dated entry to a running-state file that the project's own agent instructions require to be updated after each unit of work. Nothing else in those instructions overrides these tiers; the project's quality gates run only when an approval names them;
 - create or update **only the output files the playbook declares**: by default under `docs/` including `docs/registers/` (D-21), or in the project's existing owner artifact for that information type (GOV-SSOT-002).
 
 #### GOV-AUTH-002 · MUST
@@ -404,4 +406,5 @@ Record the result as control_claim_status (K013).
 
 A passing unit test does not by itself establish that a control is secure in production. Record the environment in which each verification happened (GOV-EVID-013).
 
+<!-- prettier-ignore-end -->
 <!-- END GENERATED: engineering-harness adapter -->

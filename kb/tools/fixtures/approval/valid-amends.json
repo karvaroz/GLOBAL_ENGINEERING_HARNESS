@@ -1,0 +1,10 @@
+{
+  "id": "APR-004",
+  "approver": "human:approver-1",
+  "scope": [
+    "TASK-010"
+  ],
+  "granted_at": "2026-11-13T10:00:00Z",
+  "expires_at": "2026-11-19T10:00:00Z",
+  "amends": "APR-001"
+}

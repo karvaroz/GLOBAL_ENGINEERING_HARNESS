@@ -49,7 +49,7 @@ cat = [
  ("K053",3,"03-standards/ai-agent-conduct-and-orchestration.md","AI agent conduct and orchestration","written"),
  ("K054",3,"03-standards/ai-llm-and-agent-security.md","AI/LLM and agent security","written"),
  ("K055",3,"03-standards/backend-engineering.md","Backend engineering","written"),
- ("K060",4,"04-profiles/supabase-postgresql.md","Supabase/PostgreSQL profile","deferred"),
+ ("K060",4,"04-profiles/supabase-postgresql.md","Supabase/PostgreSQL profile","planned"),
  ("K061",4,"04-profiles/_profile-template.md","Profile template","written"),
  ("K062",4,"04-profiles/github-actions.md","GitHub Actions profile","planned"),
  ("K063",4,"04-profiles/php-composer.md","PHP / Composer profile","written"),
@@ -145,7 +145,7 @@ defs["$defs"]["rule_id"]={"type":"string","pattern":"^[A-Z]+(-[A-Z0-9]+)*-[0-9]{
 defs["$defs"]["kb_id"]={"type":"string","pattern":"^K[0-9]{3}$"}
 defs["$defs"]["evidence_ref"]={"type":"object","required":["kind","ref","environment"],"additionalProperties":False,
   "allOf":[{"if":{"properties":{"kind":{"const":"human_attestation"}},"required":["kind"]},"then":{"required":["attested_by","attested_at"]}}],"properties":{
-  "kind":{"enum":["code","config","command_output","test_run","runtime","document","telemetry","human_attestation","screenshot"]},
+  "kind":{"enum":["code","config","command_output","test_run","runtime","document","telemetry","human_attestation","screenshot","commit"]},
   "ref":{"type":"string","minLength":1,"description":"file:line, command + output artifact path, test-run ID, telemetry query ID, attestation ID, etc."},
   "environment":{"enum":["source","local","test","staging","production","documentation"]},
   "attested_by":{"type":"string","minLength":1,"description":"Identity of the authorized human (D-19)"},

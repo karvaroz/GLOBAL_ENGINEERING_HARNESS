@@ -121,6 +121,16 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     tests = {rid(r) for _, r in recs['test-case']}
     approvals = {rid(r): r for _, r in recs['approval']}
     total = sum(len(v) for v in recs.values())
+    if outputs is None:  # D-49 A4: default to harness paths, not all of docs/
+        outputs = [d for d in (reg_rel, 'docs/test-runs') if os.path.isdir(os.path.join(root, d))]
+        refs = set()
+        for items in recs.values():
+            for _, r in items:
+                for e in r.get('evidence') or []:
+                    refs.add(str(e.get('ref', '')).split(':')[0])
+                refs.add(str(r.get('owner_ref', '')).split('#')[0])
+        outputs += sorted(x for x in refs if x.startswith('docs/') and os.path.isfile(os.path.join(root, x))
+                          and not any(x.startswith(o.rstrip('/') + '/') for o in outputs))
 
     # CHK-SCHEMA-VALID
     try:
@@ -244,7 +254,8 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     items = recs['requirement']
     fix_types = ('BUGFIX', 'SECURITY_FIX')
     done = ('VERIFIED', 'DONE')
-    fixes = [(p, r) for p, r in recs['task'] if r.get('type') in fix_types and r.get('work_status') in done and r.get('finding_ids')]
+    fixes = [(p, r) for p, r in recs['task'] if r.get('type') in fix_types and r.get('finding_ids') and
+             (r.get('work_status') in done or (r.get('work_status') == 'BLOCKED' and r.get('tests')))]  # D-49 A4
     if not items and not fixes:
         rep.add('CHK-RTM-COMPLETE', 'N/A', 'no requirement records and no verified finding-driven fixes')
     else:
@@ -306,7 +317,8 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         rep.add('CHK-FINDING-DISPOSITION', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} findings have a task or disposition')
 
     # CHK-APPROVAL-REF (GOV-AUTH-004)
-    active = [(p, r) for p, r in recs['task'] if r.get('work_status') in ACTIVE and r.get('type') != 'AUDIT']
+    active = [(p, r) for p, r in recs['task'] if r.get('type') != 'AUDIT' and
+              (r.get('work_status') in ACTIVE or (r.get('work_status') == 'BLOCKED' and r.get('approval_id')))]  # D-49 A4
     if not active:
         rep.add('CHK-APPROVAL-REF', 'N/A', 'no task past READY that needs approval')
     else:
@@ -331,8 +343,8 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         rep.add('CHK-DIFF-IN-SCOPE', 'FAIL', f'task {task_id} not found')
     else:
         try:
-            out = subprocess.run(['git', '-C', root, 'diff', '--name-only', diff_base], capture_output=True, text=True, check=True).stdout
-            out += subprocess.run(['git', '-C', root, 'ls-files', '--others', '--exclude-standard'], capture_output=True, text=True, check=True).stdout
+            # D-49 A4: committed changes only, so other sessions' uncommitted edits are not attributed to this task
+            out = subprocess.run(['git', '-C', root, 'diff', '--name-only', f'{diff_base}..HEAD'], capture_output=True, text=True, check=True).stdout
         except (OSError, subprocess.CalledProcessError) as e:
             rep.add('CHK-DIFF-IN-SCOPE', 'N/A', f'git diff failed: {e}')
         else:
@@ -353,8 +365,11 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         with tempfile.TemporaryDirectory() as td:
             for i, pth in enumerate(paths):
                 rpt = os.path.join(td, f'r{i}.json')
-                subprocess.run(['gitleaks', 'dir', pth, '--redact', '--no-banner', '--exit-code', '0',
-                                '--report-format', 'json', '--report-path', rpt], capture_output=True)
+                cmd = ['gitleaks', 'dir', pth, '--redact', '--no-banner', '--exit-code', '0', '--report-format', 'json', '--report-path', rpt]
+                cfg = os.path.join(root, '.gitleaks.toml')
+                if os.path.isfile(cfg):  # D-49 A4: the project's own scanner config applies
+                    cmd[2:2] = ['--config', cfg]
+                subprocess.run(cmd, capture_output=True)
                 if os.path.exists(rpt):
                     hits += len(load_json(rpt) or [])
         rep.add('CHK-NO-SECRETS-IN-OUTPUTS', 'FAIL' if hits else 'PASS',
@@ -393,19 +408,25 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         rep.add('CHK-OWNER-REF', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(refs)} sidecar records point to existing owner entries')
 
     # CHK-VERIFIER-INDEPENDENT (GOV-AUTH-011, AI-VERIFY-001)
-    items = [(p, r) for p, r in recs['task'] if r.get('work_status') in REVIEWED and r.get('type') != 'AUDIT']
+    items = [(p, r) for p, r in recs['task'] if r.get('type') != 'AUDIT' and
+             (r.get('work_status') in REVIEWED or (r.get('work_status') == 'BLOCKED' and (r.get('reviewer') or r.get('reviewers'))))]
     if not items:
         rep.add('CHK-VERIFIER-INDEPENDENT', 'N/A', 'no reviewed or verified tasks')
     else:
         errs = []
         for p, r in items:
-            author, reviewer = r.get('author'), r.get('reviewer')
-            if not author or not reviewer:
+            # D-49 A4: compare identity lists; a comma-separated legacy field counts as a list
+            def idents(lst, single):
+                vals = list(r.get(lst) or []) + [x.strip() for x in str(r.get(single) or '').split(',') if x.strip()]
+                return {v for v in vals if v}
+            authors, reviewers = idents('authors', 'author'), idents('reviewers', 'reviewer')
+            author = next(iter(authors), None)
+            if not authors or not reviewers:
                 errs.append(f'{rid(r)}: author and reviewer must both be recorded')
-            elif author == reviewer:
-                errs.append(f'{rid(r)}: reviewer is the author')
+            elif authors & reviewers:
+                errs.append(f'{rid(r)}: reviewer is an author ({", ".join(sorted(authors & reviewers))})')
             for e in r.get('evidence') or []:
-                if e.get('kind') == 'human_attestation' and author and e.get('attested_by') == author:
+                if e.get('kind') == 'human_attestation' and e.get('attested_by') in authors:
                     errs.append(f'{rid(r)}: attested by its author')
         rep.add('CHK-VERIFIER-INDEPENDENT', 'FAIL' if errs else 'PASS',
                 ('; '.join(errs[:20]) if errs else f'{len(items)} tasks reviewed by someone other than the author')
@@ -430,7 +451,10 @@ def self_test():
         subprocess.run(['git', '-C', proj, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'base'], check=True)
         with open(os.path.join(proj, 'outside-scope.txt'), 'w') as f:
             f.write('x\n')
-        bad = run(proj, 'docs/registers', ['docs'], 'HEAD', 'TASK-002', today)
+        # D-49: CHK-DIFF-IN-SCOPE compares committed changes, so the out-of-scope file is committed
+        subprocess.run(['git', '-C', proj, 'add', 'outside-scope.txt'], check=True)
+        subprocess.run(['git', '-C', proj, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'out of scope'], check=True)
+        bad = run(proj, 'docs/registers', ['docs'], 'HEAD~1', 'TASK-002', today)
     expect = {'CHK-VOCAB-VALID': 'FAIL', 'CHK-EVIDENCE-REQUIRED': 'FAIL', 'CHK-NA-JUSTIFIED': 'FAIL',
               'CHK-TEST-CLAIM-BACKED': 'FAIL', 'CHK-RTM-COMPLETE': 'FAIL', 'CHK-TASK-COMPLETE': 'FAIL',
               'CHK-FINDING-DISPOSITION': 'FAIL', 'CHK-APPROVAL-REF': 'FAIL', 'CHK-DIFF-IN-SCOPE': 'WARN',
@@ -461,7 +485,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
     ap.add_argument('--registers', default='docs/registers')
-    ap.add_argument('--outputs', nargs='*', default=['docs'])
+    ap.add_argument('--outputs', nargs='*', default=None,
+                    help='paths to scan for secrets; default: docs/registers, docs/test-runs and the docs files the records reference (D-49)')
     ap.add_argument('--diff-base')
     ap.add_argument('--task')
     ap.add_argument('--today', default=datetime.date.today().isoformat())

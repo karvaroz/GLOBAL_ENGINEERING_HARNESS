@@ -348,7 +348,7 @@ These candidates come from rules found in the corpus. Each is tagged with taxono
 
 | Check ID | Check | Rule source | Level | Default mode |
 |---|---|---|---|---|
-| CHK-SECRETS-TREE | No secrets in working tree | C125, C014 | E-DET | Blocking |
+| CHK-SECRETS-TREE | No secrets in tracked files, scanned in git mode so the project's own ignore file applies (D-49: a raw directory scan re-reported 10 suppressed fixtures in pilot 3) | C125, C014 | E-DET | Blocking |
 | CHK-SECRETS-HISTORY | No secrets in Git history | C125 (D03 §3 "Secrets committed to Git history") | E-DET | Report → blocking |
 | CHK-DEPS-VULN | No new Critical / High known-vulnerable dependencies without a waiver | C131, C230 | E-DET | Blocking for new ones |
 | CHK-LOCKFILE | Lockfile present and consistent with the manifest | C131 | E-DET | Blocking |
@@ -361,7 +361,7 @@ These candidates come from rules found in the corpus. Each is tagged with taxono
 | CHK-TESTS-CRITICAL | Critical-path tests pass | C191, C230 | E-DET | Blocking |
 | CHK-COVERAGE-REPORT | Coverage is reported, never used as a pass criterion | C192 | E-DET | Report only |
 | CHK-CI-LOCAL-PARITY | Local check script runs the same set as CI | C232 | E-STRUCT | Report |
-| CHK-NO-PROD-AUTODEPLOY | CI config has no production deploy without a manual approval step | C234, C012 | E-DET | Blocking |
+| CHK-NO-PROD-AUTODEPLOY | No production deploy without a manual approval step, in CI or through the hosting provider's Git integration, unless a required, enforced gate exists (D-49) | C234, C012 | E-DET | Blocking |
 | CHK-MIGRATION-REVERSIBLE | Each applied migration step has a rollback note, in the migration file **or a central upgrade script or migrations index**, or is declared irreversible with an approval reference. Excludes schema dumps, one-off runner scripts and documentation copies (W6 pilot: 94% false positives with the per-file version, D-39) | C172 | E-JUDG | Report only, permanently: a review item (pilot 2, D-47) |
 | CHK-SEC-HEADERS | Required security headers present (authorized environment only) | C124 | E-DET | Report |
 | CHK-CORS-POLICY | No wildcard origin combined with credentials | C124 | E-DET | Blocking |

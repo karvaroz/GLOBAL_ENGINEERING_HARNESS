@@ -172,21 +172,89 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "item",
-          "met"
+          "item"
         ],
         "properties": {
           "item": {
             "type": "string",
             "minLength": 1
           },
-          "met": {
-            "type": "boolean"
+          "status": {
+            "enum": [
+              "MET",
+              "NOT_MET",
+              "WAIVED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "waiver_id": {
+            "type": "string",
+            "pattern": "^WVR-[A-Za-z0-9-]+$"
+          },
+          "justification": {
+            "type": "string"
           },
           "note": {
             "type": "string"
+          },
+          "met": {
+            "type": "boolean",
+            "description": "Deprecated (D-49): use status. Accepted so records written before D-49 stay valid"
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "status"
+            ]
+          },
+          {
+            "required": [
+              "met"
+            ]
+          }
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "WAIVED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "waiver_id"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "NOT_APPLICABLE"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "justification"
+              ],
+              "properties": {
+                "justification": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
       },
       "minItems": 0
     },
@@ -194,6 +262,35 @@
       "type": "string",
       "minLength": 1,
       "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "review_outcome": {
+      "enum": [
+        "APPROVE",
+        "CHANGES_REQUESTED"
+      ]
+    },
+    "verification_outcome": {
+      "enum": [
+        "VERIFIED",
+        "BLOCKED",
+        "CHANGES_REQUESTED"
+      ]
     },
     "approval_id": {
       "type": "string",

@@ -427,11 +427,11 @@ PB('K075', 'review-validation.md', 'Review Validation', ['GOV', 'AI-VERIFY'], AU
    ['K070', 'K025', 'K012', 'K013', 'K016'],
    GOV_CORE + [("GOV-PRIN-003", "preserve functionality"), ("GOV-PRIN-005", "justified dependencies"), ("GOV-PRIN-016", "no stylistic rewrites"), ("GOV-PRIN-018", "no exaggerated severity"), ("GOV-EVID-009", "trace, not keywords"), ("AI-VERIFY-002", "eight validation questions"), ("AI-VERIFY-003", "status for every finding"), ("AI-VERIFY-004", "find missing issues"), ("GOV-EVID-015", "never trust reports"),
                ("GOV-PRIN-014", "respect exclusions"), ("GOV-TRC-002", "finding disposition")],
-   READONLY_ALLOWED, READONLY_PROHIBITED + ["Any artifact other than the validation report and its registers (in-place updates of the reviewed findings and tasks are part of the registers)"],
+   READONLY_ALLOWED + ["Add the `review` extension items inline to an existing discovery report that is being reused (step 1)"], READONLY_PROHIBITED + ["Any artifact other than the validation report, its registers and the inline discovery additions (in-place updates of the reviewed findings and tasks are part of the registers)"],
    """
 1. **Discovery.** If a discovery report for the same revision already exists, reuse it and re-verify the facts you rely on, even if it was made with another extension: add the `review` extension items inline. Otherwise run K070 with the `review` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001). Assess only the `focus_areas`; list anything that is in neither `focus_areas` nor `exclusions` as not assessed (OUT_OF_SCOPE, with that reason).
 2. **Analyse the review document.** Extract every finding with its ID, description, affected components, reported severity, evidence and proposed solution. Group the findings into categories. None of them is a fact yet.
-3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests. Where the reviewed finding is already a register record, record the validation in that record (its `review_validation` block and any corrected fields) and update its tasks in place (GOV-PRIN-019); create a new record only for a finding that has none. Re-check control-assessment rows that relate to a finding; list the other rows as not re-validated in the report's limitations.
+3. **Validate.** Apply AI-VERIFY-002 and AI-VERIFY-003 to each in-scope finding. Inspect execution paths, dependencies, callers, integrations and tests. Where the reviewed finding is already a register record, record the validation in that record's `review_validation` block (status, the eight answers, corrections and `validator`) and update its tasks in place (GOV-PRIN-019); create a new record only for a finding that has none. Where an owner register holds the finding (DOC-ENG-007), leave its text authoritative and add a pointer to the corrections in the sidecar. Re-check control-assessment rows that relate to a finding; list the other rows as not re-validated in the report's limitations.
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
 5. **Root cause and solution.** For each confirmed, partially confirmed or new finding, record: problem, root cause, files, evidence, impact, solution, alternatives, dependencies, risks, tests, and complexity. Prefer solutions consistent with the existing architecture.
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
@@ -470,7 +470,7 @@ Add the **T5** traceability matrix.
 """,
    {"inspection": ["Review document", "Code paths per finding", "Independent review of focus areas"], "evidence": ["file:line per validation", "reproduction or test reference"],
     "steps": ["Discovery", "Review analysis", "Validation", "Missing issues", "Root cause", "Prioritization", "Roadmap"], "report_format": "D04 §8 15 sections + T5",
-    "acceptance": ["Completion criteria met"], "schemas": ["finding.schema.json", "task.schema.json", "trace-link.schema.json"]})
+    "acceptance": ["Completion criteria met"], "schemas": ["finding.schema.json", "task.schema.json"]})
 
 # ---------------- K076 requirements to QA ----------------
 PB('K076', 'requirements-to-qa-plan.md', 'Requirements to QA and Test Plan', ['QA', 'REQ'], ALL,
@@ -762,7 +762,7 @@ At Stage C, present the A–L assessment with the task list. The implementation 
 # ---------------- K082 implementation and verification (D-48; from pilot 2, D-47 A1) ----------------
 PB('K082', 'implementation-and-verification.md', 'Implementation and Verification', ['GOV', 'AI-VERIFY', 'QA', 'CQ'], ALL,
    ['K010', 'K011', 'K012', 'K013', 'K014', 'K016', 'K024', 'K025', 'K045', 'K088', 'K091', 'K092'], ['K061', 'K099', 'K100', 'K081'],
-   ['discovery/pilot-2-report.md', 'discovery/k082-implementation-playbook-draft.md', 'decision-log D-47', 'decision-log D-48'],
+   ['discovery/pilot-2-report.md', 'discovery/pilot-3-report.md', 'discovery/k082-implementation-playbook-draft.md', 'decision-log D-47', 'decision-log D-48', 'decision-log D-49'],
    """
 Carry approved tasks through implementation, review, independent verification and acceptance, leaving evidence that the harness-output checks can read. This is the stage every other playbook hands over to (GOV-AUTH-004).
 """,
@@ -798,32 +798,41 @@ After an approver has granted an approval record (K088) whose scope names the ta
 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*.
 4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run.
 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
-6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005); `author` set to `session_id`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
+6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
 7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
+
+**Both roles.** Take every time you record from the clock, or run the session through `kb/tools/run_session.py`, which records identity and times (AI-LLMSEC-008). If you find a problem outside the task, record it as a finding candidate in the report, and as a finding record where the approval allows. Never fix it within the task.
 
 ### Verifier (a different session)
 
-1. **Check independence.** Your `session_id` differs from the task's `author`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
+1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
 2. **Review** the change (K024), including the security pass. When CI has not run, local runs stand in for CQ-REVIEW-002; record that *(guidance)*.
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, such as a separate worktree or a read-only overlay of the old files. Store the output as a run.
 4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval.
-5. **Decide.** Changes requested: set IN_PROGRESS with the reasons and stop. Pass: set IMPLEMENTED_UNVERIFIED, then VERIFIED, with `reviewer` set to `session_id`, the evidence level and the environment (GOV-VOC-005).
+5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
+   - **Changes requested:** set IN_PROGRESS with the reasons and stop.
+   - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
+   - **Pass:** set IMPLEMENTED_UNVERIFIED, then VERIFIED, with the evidence level and the environment. A DoD item covered by a waiver is recorded as WAIVED with the waiver ID.
 6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3.
 
 ### Approver
 
-Read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
+**Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the project's running-state file if its own rules require it; and the build and static checks, with whether they may reach the network (GOV-AUTH-004 note). A later change of scope is a new approval that `amends` the first.
+
+**After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
 """,
    [("Code and tests", "Commits on the approved branch", "the repository"),
     ("Run outputs and run log", "`RUN-` files (K016)", "`docs/test-runs/`"),
     ("Task records", "Owner register + K091 sidecars with `owner_ref`", "owner register; `docs/registers/tasks`"),
     ("Test-case records", "Owner register + K092 sidecars with `owner_ref`", "owner register; `docs/registers/test-cases`"),
     ("Implementation and verification reports", "K099 T3", "`docs/reviews/implementation-<task-id>.md`")],
-   ["Every changed file is in the approval's conditions",
-    "Each fix has a regression test with a stored failing run and a stored passing run",
-    "Author and reviewer are recorded and differ",
-    "check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
-    "Tasks end VERIFIED; DONE only by the approver"],
+   ["Implementer: every changed file is in the approval's conditions",
+    "Implementer: each fix has a regression test with a stored failing run and a stored passing run",
+    "Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named",
+    "Verifier: no reviewer is an author, and both are recorded",
+    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
+    "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",
+    "Approver: DONE only by the approver"],
    """
 Use **T3** for each role's report. The implementer lists batches, commits, the before and after runs and any deviation. The verifier lists each claim checked and its result, every concern with its severity, and the resulting status. The approver's acceptance is recorded in the task (`accepted_by`).
 """,

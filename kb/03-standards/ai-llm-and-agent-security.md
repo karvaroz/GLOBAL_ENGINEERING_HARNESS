@@ -147,7 +147,7 @@ Log every agent tool call that modifies files, runs a command or reaches the net
 - **Verification:** Audit-log sample review.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** ASI10. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Scope (W6 pilot, D-39): where the agent platform keeps no per-tool-call log, the run report lists the commands that modified files or reached the network, and states that a full log was not available (GOV-PRIN-020).
+- **Note:** ASI10. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Scope (W6 pilot, D-39): where the agent platform keeps no per-tool-call log, the run report lists the commands that modified files or reached the network, and states that a full log was not available (GOV-PRIN-020). Times in logs come from the clock or from `kb/tools/run_session.py`, never estimates: in pilot 3 hand-written times were wrong in three sessions. The runner records each session's CLI session ID, start and end times, cost and permission denials (D-48, D-49 A6).
 
 ### AI-LLMSEC-009 · MUST
 

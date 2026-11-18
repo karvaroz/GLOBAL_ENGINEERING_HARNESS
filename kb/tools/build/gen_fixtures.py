@@ -38,6 +38,11 @@ W('task', 'valid-removal-not-started-no-approval', {"id": "TASK-021", "title": "
     "work_status": "NOT_STARTED", "proposed_solution": "Delete after approval", "acceptance_criteria": ["Build passes"], "affected_files": ["src/export.ts"], "finding_ids": ["FND-002"],
     "deletions": [{"kind": "function", "ref": "src/export.ts:exportLegacy"}]})
 W('task', 'valid-done', {**task, "work_status": "DONE", "accepted_by": "human:approver-1"})
+W('task', 'valid-dod-status-and-lists', {**task, "authors": ["session-a", "session-c"], "reviewers": ["session-b"], "review_outcome": "APPROVE", "verification_outcome": "VERIFIED", "waiver_ids": ["WVR-001"],
+    "dod": [{"item": "U1 tests pass", "status": "MET"}, {"item": "U5 build passes", "status": "WAIVED", "waiver_id": "WVR-001"}, {"item": "U8 migration", "status": "NOT_APPLICABLE", "justification": "No schema change"}]})
+W('task', 'invalid-dod-waived-without-waiver', {**task, "dod": [{"item": "U5 build passes", "status": "WAIVED"}]})
+W('task', 'valid-dod-legacy-boolean', {**task, "dod": [{"item": "U1 tests pass", "met": True}]})
+W('task', 'invalid-dod-no-status', {**task, "dod": [{"item": "U1 tests pass"}]})
 W('task', 'invalid-bugfix-no-test-no-waiver', {**{k: v for k, v in task.items() if k != 'tests'}, "type": "BUGFIX"})
 W('task', 'invalid-removal-without-deletions', {**task, "type": "REMOVAL"})
 W('task', 'invalid-in-progress-without-approval', {**{k: v for k, v in task.items() if k not in ('approval_id',)}, "work_status": "IN_PROGRESS"})
@@ -111,6 +116,8 @@ W('skill', 'invalid-missing-prohibited-actions', {k: v for k, v in skill.items()
 W('approval', 'valid', {"id": "APR-001", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z"})
 W('approval', 'invalid-wildcard-scope', {"id": "APR-002", "approver": "human:approver-1", "scope": ["*"], "granted_at": "2026-11-12T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z"})
 W('approval', 'invalid-no-expiry', {"id": "APR-003", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z"})
+W('approval', 'valid-amends', {"id": "APR-004", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-13T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z", "amends": "APR-001"})
+W('approval', 'invalid-amends-bad-id', {"id": "APR-005", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-13T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z", "amends": "approval one"})
 W('waiver', 'valid', {"id": "WVR-001", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "Legacy module has no test harness yet", "risk_accepted": "Regression undetected until TASK-040",
     "approver": "human:approver-1", "granted_at": "2026-11-12", "expires_at": "2027-02-12", "review_at": "2027-01-12"})
 W('waiver', 'invalid-no-expiry', {"id": "WVR-002", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "x", "risk_accepted": "y", "approver": "z", "granted_at": "2026-11-12", "review_at": "2027-01-12"})

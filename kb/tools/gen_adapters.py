@@ -109,7 +109,8 @@ def build(kb_ref, kb_path='kb'):
             parts += [f'#### {rid} · {lvl}', '', stmt, '']
     agents_body = '\n'.join(parts).rstrip() + '\n'
     fp = hashlib.sha256((agents_body + json.dumps(man, sort_keys=True)).encode('utf-8')).hexdigest()[:16]
-    agents = f'{BEGIN}\n<!-- fingerprint: {fp} -->\n\n{agents_body}\n{END}\n'
+    # D-49 A5: formatter-ignore markers keep project formatters (Prettier) from rewriting the generated block
+    agents = f'{BEGIN}\n<!-- fingerprint: {fp} -->\n<!-- prettier-ignore-start -->\n\n{agents_body}\n<!-- prettier-ignore-end -->\n{END}\n'
     claude = (f'{BEGIN}\n<!-- fingerprint: {fp} -->\n\n'
               '# Claude Code adapter\n\n'
               'The canonical, tool-neutral agent instructions for this project are in `AGENTS.md` (D-06). '

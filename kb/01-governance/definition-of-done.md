@@ -83,7 +83,7 @@ Record the Definition of Done in the task itself, as a checklist that lists each
 - **Sources:** D05§11; missing-coverage.md GAP-DOD
 - **Origin:** new
 - **Status:** approved
-- **Verification:** Task record review. A `dod` field in task.schema.json (K091) is planned, not yet added.
+- **Verification:** Task record review: the `dod` field of task.schema.json (K091), one entry per item with status MET, NOT_MET, WAIVED (with `waiver_id`) or NOT_APPLICABLE (with a justification) (D-47, D-49).
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
