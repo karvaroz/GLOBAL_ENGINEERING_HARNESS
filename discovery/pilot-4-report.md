@@ -1,6 +1,6 @@
 # Pilot 4 Report
 
-**Date:** 2026-11-18 · **Plan:** `pilot-4-plan.md` (O1–O10 decided) · **Status:** complete; proposed KB changes in `pilot-4-followups-approval-pack.md`, pending decision
+**Date:** 2026-11-18 · **Plan:** `pilot-4-plan.md` (O1–O10 decided) · **Status:** complete; follow-ups approved and applied (D-61); stage C triaged by the user on 2026-11-18
 
 This report is anonymized. The repository's name, code, paths and finding text stay in the private pilot notes, outside this repository. Only counts, patterns and KB problems are recorded here.
 
@@ -27,7 +27,7 @@ This report is anonymized. The repository's name, code, paths and finding text s
 
 | # | Question | Answer |
 |---|---|---|
-| Q2 | Do the checks that found nothing before find real problems, without false positives, on a less mature repository? | **Partly answered.** Real problems found: 2 dependency advisories (one unused package chain) and 1 licence problem (a non-commercial licence), all suggested TP. SAST: 4 results, suggested 2 FP and 2 UNCLEAR, 0 TP. Secrets in tree and history: 0, with no evidence of a miss. The user's own triage of these suggestions is still pending |
+| Q2 | Do the checks that found nothing before find real problems, without false positives, on a less mature repository? | **Answered for this repository.** Real problems found: 2 dependency advisories (one unused package chain) and 1 licence problem (a non-commercial licence), all TP by user triage. SAST: 4 results, 1 TP (low-impact ReDoS from remote input) and 3 FP. Secrets in tree and history: 0, with no evidence of a miss. CHK-LOG-SENSITIVE: 4 TP on stage-B run files |
 | Q5 | Can K082 run without detours? | **Still open.** The task reached DONE, but through **2 detours** (BLOCKED twice), both caused by the harness: the approval did not name test-case records (the K082 approver checklist does not mention them), and the verifier's permissions blocked its independent "fails before" run twice (allowlist form, then writes outside the working directories) |
 | Q6 | Are identities and times recorded by the runner? | **Yes, 7 of 7 sessions.** 0 session-written times disagreed with the clock. One hand-written time was wrong: the operator's own `granted_at` in the first approval, 22 minutes off, corrected from the clock before use |
 | Q7 | K060 on a Supabase repository | Not applicable: candidate A is not a Supabase repository (O3). CHK-SERVICE-KEY-CLIENT ran: PASS |
@@ -46,14 +46,14 @@ This report is anonymized. The repository's name, code, paths and finding text s
 
 The stage-B task fixed one of K075's two new findings.
 
-### 3.2 Project checks (stage C, before the audit; suggested triage, user's verdict pending)
+### 3.2 Project checks (stage C, before the audit; user triage 2026-11-18)
 
 | Check | Result | TP | FP | UNCLEAR |
 |---|---|---|---|---|
 | CHK-SECRETS-TREE, -HISTORY | 0 | 0 | 0 | 0 |
 | CHK-DEPS-VULN | 2 high (one chain) | 2 | 0 | 0 |
 | CHK-LOCKFILE | pass | — | — | — |
-| CHK-SAST-NEW | 4 | 0 | 2 | 2 |
+| CHK-SAST-NEW | 4 | 1 | 3 | 0 |
 | CHK-LICENSE | 1 WARN (non-commercial licence) | 1 | 0 | 0 |
 | CHK-SUPPRESSION-WAIVER | 0 suppressions | — | — | — |
 | CHK-SERVICE-KEY-CLIENT | pass | — | — | — |
@@ -70,7 +70,7 @@ The stage-B task fixed one of K075's two new findings.
 | Output checks on the records as kept (final) | **12 PASS, 0 FAIL, 1 WARN, 3 N/A**, the same with `--strict-all`. TEST-CLAIM-BACKED, RTM-COMPLETE, APPROVAL-REF, OWNER-REF and VERIFIER-INDEPENDENT all PASS |
 | Changed files inside the approval | All |
 | New dependencies, suppressions | 0, 0 |
-| CHK-LOG-SENSITIVE on stage-B run files | 4 OS-username paths (WARN, to triage) |
+| CHK-LOG-SENSITIVE on stage-B run files | 4 OS-username paths (WARN, all TP by user triage) |
 
 ## 4. Friction
 
@@ -97,5 +97,5 @@ The stage-B task fixed one of K075's two new findings.
 | # | Criterion | Result |
 |---|---|---|
 | 1 | Report answers the questions with counts | Met; Q5 open |
-| 2 | Stage C checks triaged | Suggested triage done; the user's verdict pending |
+| 2 | Stage C checks triaged | Met: user verdicts on 2026-11-18 (TP 5 results, FP 3, UNCLEAR 0) |
 | 3 | One approved task through K082 to DONE, checks on records as kept | Met: DONE, 12 pass 0 fail; with 2 detours |

@@ -1090,3 +1090,20 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 | B5 | K100 1.1.1: pilot 4 counts recorded; no mode changes |
 | B6 | Planned: one more K082 run on the same repository with B1–B2 in place, to close Q5; needs a task approval at the time |
 
+
+---
+
+## D-62 — Pilot 4 stage C triage and the B6 task (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** the private stage C triage notes (anonymized here) · **Decision:** every recommended verdict; B6 runs on the same repository with the task the user picked.
+
+| Item | Verdict / done |
+|---|---|
+| CHK-DEPS-VULN | 2 TP (one chain of an unused shipped dependency) |
+| CHK-LICENSE | 1 TP (a non-commercial licence) |
+| CHK-SAST-NEW | 1 TP (low-impact ReDoS from remote input), 3 FP; 0 UNCLEAR |
+| CHK-LOG-SENSITIVE | 4 TP (OS username in home-directory paths of stage-B run files) |
+| CHK-NO-PROD-AUTODEPLOY | 0, true negative |
+| Other | A personal name in tracked config is real, not a placeholder; it stays a project task |
+| Records | `pilot-4-report.md` Q2 answered for this repository; K100 1.1.2 counts. No check changes mode: each needs a second repository or a lower FP rate |
+| B6 | Task approved by the user: a Low/P3 BUGFIX from the pilot's task register, run under K082 1.1.0 with the allowlist templates, `--scratch-dir` and `--offline-note` |
