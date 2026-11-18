@@ -1107,3 +1107,15 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 | Other | A personal name in tracked config is real, not a placeholder; it stays a project task |
 | Records | `pilot-4-report.md` Q2 answered for this repository; K100 1.1.2 counts. No check changes mode: each needs a second repository or a lower FP rate |
 | B6 | Task approved by the user: a Low/P3 BUGFIX from the pilot's task register, run under K082 1.1.0 with the allowlist templates, `--scratch-dir` and `--offline-note` |
+
+---
+
+## D-63 — K082 output checks to blocking (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `k082-checks-blocking-pack.md`, `pilot-4-report.md` §7 · **Decision:** approve every recommended option ("approve all recommended").
+
+| Item | Done |
+|---|---|
+| M1 | CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF and CHK-OWNER-REF are blocking: added to `BLOCKING` in `check_outputs.py`. K100 2.0.0, because a project's `--strict` gate can now fail where it passed |
+| M2 | CHK-VERIFIER-INDEPENDENT is blocking. Recorded limit: it compares the labels in the records, not the runner's session records |
+| M3 | K082 1.2.0: the verifier updates only the records the approval names and proposes other record changes in its report; the approver, or the session that records DONE, applies them |

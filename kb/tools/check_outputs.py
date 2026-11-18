@@ -24,9 +24,11 @@ FOLDERS = {  # register folder name(s) -> schema stem
     'dependency-record': ['dependencies'],  # K087 (D-51)
 }
 VERIFICATION_KINDS = {'test_run', 'command_output', 'runtime', 'telemetry', 'human_attestation'}
-# Checks whose FAIL blocks under --strict (K100, decision-log D-40). The others stay report-only.
+# Checks whose FAIL blocks under --strict (K100, decision-log D-40, D-63). The others stay report-only.
 BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK-NA-JUSTIFIED',
-            'CHK-TASK-COMPLETE', 'CHK-FINDING-DISPOSITION', 'CHK-NO-SECRETS-IN-OUTPUTS'}
+            'CHK-TASK-COMPLETE', 'CHK-FINDING-DISPOSITION', 'CHK-NO-SECRETS-IN-OUTPUTS',
+            'CHK-TEST-CLAIM-BACKED', 'CHK-RTM-COMPLETE', 'CHK-APPROVAL-REF', 'CHK-OWNER-REF',
+            'CHK-VERIFIER-INDEPENDENT'}
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 SECRET_PATTERNS = [  # fallback when gitleaks is not installed: high-signal patterns only

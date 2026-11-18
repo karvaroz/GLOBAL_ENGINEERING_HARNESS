@@ -1,6 +1,6 @@
 # K082 Output Checks to Blocking — Approval Pack
 
-**Prepared:** 2026-11-18 · **Input:** D-49 (conditions), D-61, D-62, `pilot-4-report.md` §7 (B6) · **Decision ID if approved:** D-63 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Input:** D-49 (conditions), D-61, D-62, `pilot-4-report.md` §7 (B6) · **Decision ID if approved:** D-63 · **Approver:** Karina Vargas Rios · **Outcome:** approved as recommended on 2026-11-18 (decision-log D-63) and applied
 
 D-49 set the condition for the implementation-stage checks: "Blocking after one more K082 run without detours" (four checks), and "Blocking after a run whose identities `run_session.py` recorded" (CHK-VERIFIER-INDEPENDENT). Pilot 4's B6 run (D-62) met both. Nothing is changed in `kb/` yet.
 
@@ -29,7 +29,7 @@ CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-OWNER-REF: Report
 
 **Version effect:** K100 1.1.2 → **2.0.0**. No new rule, but a project's `--strict` gate can now fail where it passed, which is the kind of change D-53 treats as major. The alternative is 1.2.0 if you count mode changes as catalog content only.
 
-**Decision:** ☐ Approve, K100 2.0.0 (recommended) ☐ Approve, K100 1.2.0 ☐ Reject — *Notes:*
+**Decision:** ☑ Approve, K100 2.0.0 (recommended) ☐ Approve, K100 1.2.0 ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-63, "approve all recommended").
 
 ## M2 — CHK-VERIFIER-INDEPENDENT to blocking
 
@@ -37,7 +37,7 @@ Its D-49 condition is met: `run_session.py` recorded the identities of 9 of 9 pi
 
 **Limit:** the check compares the labels in the records (authors versus reviewers). It does not compare them with the runner's session records, so a session that wrote a wrong label would not be caught. Blocking still catches the common case: an author who is also listed as the reviewer.
 
-**Decision:** ☐ Approve (recommended) ☐ Approve later, after a check against runner records ☐ Reject — *Notes:*
+**Decision:** ☑ Approve (recommended) ☐ Approve later, after a check against runner records ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-63, "approve all recommended").
 
 ## M3 — K082: what the verifier may edit
 
@@ -47,7 +47,7 @@ Proposed K082 text (verifier "Record" step): *update only the records the approv
 
 **Version effect:** K082 1.1.0 → 1.2.0 (text in an existing section; K082 stays frozen in `gen_w3_playbooks.py`).
 
-**Decision:** ☐ Approve (recommended) ☐ Approve, but let the verifier apply it and record it in its report ☐ Reject — *Notes:*
+**Decision:** ☑ Approve (recommended) ☐ Approve, but let the verifier apply it and record it in its report ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-63, "approve all recommended").
 
 **For this pilot:** the row change stays. You accepted TASK-011, so PASS is now correct.
 

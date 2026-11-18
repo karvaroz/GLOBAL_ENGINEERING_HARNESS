@@ -6,7 +6,7 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
@@ -106,13 +106,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
    - **Changes requested:** set IN_PROGRESS with the reasons and stop.
    - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
    - **Pass:** set IMPLEMENTED_UNVERIFIED, then VERIFIED, with the evidence level and the environment. A DoD item covered by a waiver is recorded as WAIVED with the waiver ID.
-6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3.
+6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3. Update only the records the approval names. A change other records need once the task is accepted (for example an audit control row) goes into your verification report as a proposal; the approver, or the session that records DONE, applies it (D-63).
 
 ### Approver
 
 **Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the **test-case records** (K092) the task creates and the run files under `docs/test-runs/` (D-61); the project's running-state file if its own rules require it; the build and static checks, with whether they may reach the network (GOV-AUTH-004 note); and the throwaway location and commands for the verifier's "fails before" run. A later change of scope is a new approval that `amends` the first.
 
-**After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
+**After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). On acceptance, apply or decline the record changes the verifier proposed (D-63). Merging and deploying are separate decisions.
 
 ## Outputs
 
