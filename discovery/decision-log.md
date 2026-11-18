@@ -1069,3 +1069,9 @@ Facts verified 2026-11-18 on official Vercel pages, including `git.deploymentEna
 | Checks | Blocking CHK-KB-ASVS-IDS (inline self-test); report-only CHK-ASVS-LEVEL-RECORDED, CHK-SECREQ-ASVS-REF, CHK-SECREQ-COVERAGE in `check_outputs.py`, with good and bad fixtures and planted cases. K100 1.1.0 |
 | Gap register | GAP-SECREQ closed |
 
+---
+
+## Pilot 4 record (2026-11-18)
+
+Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). Candidate A, 7 runner-recorded sessions (~74 min, USD 31.10). Stage-B task approved by Karina Vargas Rios (APR-PILOT4-001, amended by APR-PILOT4-002 after a BLOCKED detour), VERIFIED by an independent verifier, and **accepted as DONE by Karina Vargas Rios**. 2 detours, both harness-caused, so Q5 stays open. Report: `pilot-4-report.md`; proposed changes: `pilot-4-followups-approval-pack.md` (D-61, pending). Committed during the pilot: `run_session.py --settings` (`2f20341`).
+

@@ -1,6 +1,6 @@
 # Pilot 4 Plan
 
-**Status:** decided 2026-11-18 by Karina Vargas Rios (O1–O10 below); not started · **Prepared:** 2026-11-18 · **Follows:** pilot 3 (`pilot-3-report.md`, D-49, D-50, D-51)
+**Status:** done 2026-11-18 (report: `pilot-4-report.md`; follow-ups: `pilot-4-followups-approval-pack.md`) · **Prepared:** 2026-11-18 · **Follows:** pilot 3 (`pilot-3-report.md`, D-49, D-50, D-51)
 
 This plan is anonymized. Candidate repositories are called A, B and C; their names, paths and the survey behind the ranking are kept in the private pilot notes, outside this repository.
 
