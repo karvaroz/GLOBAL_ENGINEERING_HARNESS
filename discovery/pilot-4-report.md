@@ -113,7 +113,7 @@ One more task on the same repository, approved by the user (a Low/P3 BUGFIX), wi
 | Metric | Result |
 |---|---|
 | Detours (BLOCKED, amended approvals, operator steps during sessions) | **0** |
-| State | NOT_STARTED → IN_REVIEW → VERIFIED; acceptance is the user's |
+| State | NOT_STARTED → IN_REVIEW → VERIFIED → **DONE**, accepted by the user |
 | Fails before, pass after | Independent run in the throwaway worktree: exactly the 2 regression tests fail on their assertions (21 of 23 pass); after the fix 156 / 156 |
 | Scratch directory after the session | Empty (worktree and dependency link removed) |
 | Output checks on the records as kept | 12 PASS, 0 FAIL, 1 WARN (older findings' ASVS IDs), 3 N/A; same with `--strict-all` |
