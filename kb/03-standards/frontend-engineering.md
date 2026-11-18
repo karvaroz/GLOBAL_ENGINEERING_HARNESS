@@ -6,11 +6,11 @@ domains: [FE]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K023, K035, K043, K044, K046]
-related: [K040, K034, K031, K045, K079, K098]
+related: [K040, K034, K031, K045, K079, K098, K065]
 sources: [D10 §2, D10 §7, D10 §8, D10 §16, D03 §5, D13 §3, D07 §9, discovery/missing-coverage.md GAP-BE / GAP-FE]
 supersedes: []
 ---
@@ -78,4 +78,4 @@ A budget states its target and where the target comes from (REQ-ENG-007). A miss
 - **Verification:** The decisions index has an ADR, an open question or a NOT_APPLICABLE entry for each of the five topics. Each budget ADR names its target's source or says it requires clarification.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Frontend architecture (GAP-FE). Applies ARC-ADR-001 to frontend topics; when an ADR is needed, its fields and lifecycle stay in K023 (ARC-ADR-001…004). The sources name the topics (D10 §2, §7) and ask for ADRs (D10 §2, §16), but prescribe no choice. Framework specifics come from technology profiles (the Next.js profile in the backlog). Approved by Karina Vargas Rios on 2026-11-18 (D-59, GAP-STORY and GAP-FE pack).
+- **Note:** Frontend architecture (GAP-FE). Applies ARC-ADR-001 to frontend topics; when an ADR is needed, its fields and lifecycle stay in K023 (ARC-ADR-001…004). The sources name the topics (D10 §2, §7) and ask for ADRs (D10 §2, §16), but prescribe no choice. Framework specifics come from technology profiles (Next.js: K065, D-66). Approved by Karina Vargas Rios on 2026-11-18 (D-59, GAP-STORY and GAP-FE pack).

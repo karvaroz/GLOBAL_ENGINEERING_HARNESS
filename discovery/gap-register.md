@@ -1,6 +1,6 @@
 # Gap Register
 
-**As of:** 2026-11-18 (D-64) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; the 4 open gaps were accepted as open by Karina Vargas Rios on 2026-11-17 (D-42)
+**As of:** 2026-11-18 (D-66) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; the 4 open gaps were accepted as open by Karina Vargas Rios on 2026-11-17 (D-42)
 
 | Status | Count |
 |---|---|
@@ -43,7 +43,7 @@
 | GAP-API API contracts | The project records its own conventions (API-ENG-001, K040); a framework profile may prescribe defaults |
 | GAP-PRIV Privacy | Consent, impact assessments and transfers are regime-specific; K050's regulatory mapping routes them to the project |
 | GAP-BE Backend | The sources forbid inventing timeout, retry and cache values (D07 §9); they are project-set, informed by K046, and a profile may record a platform's documented limits |
-| GAP-CODE Coding conventions | Per technology profile (D-14, K061): K062, K063 and K060 exist; TypeScript conventions come with the Next.js and Deno profiles. Missing stacks are tracked in the profile backlog |
+| GAP-CODE Coding conventions | Per technology profile (D-14, K061): K062, K063, K060, K064 and K065 exist; TypeScript conventions for Next.js are in K065 FE-NEXT-003 (D-66); Deno stays in the profile backlog |
 
 ## Partly open
 
@@ -64,8 +64,9 @@ Source content that waits for a technology profile that is deferred or not yet s
 
 | Profile | Waiting content | Source |
 |---|---|---|
-| 1. Next.js (next) — **scheduled (D-65), K065 reserved** | `tsc` and ESLint conventions (GAP-CODE); framework specifics of the frontend architecture (FE-ENG-002 records the decisions); server/client boundary, route handlers and server actions as endpoints; client-exposed env-var prefixes. Scope approved in `starter-kit-pack.md` item 12; the profile needs its own approval pack with every fact verified and dated | D06 §5; D10 §2; pilot-3-report.md; D-65 |
-| 2. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
+| 1. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
+
+**Done (D-66):** K065 Next.js took its waiting content: `tsc` and ESLint conventions (FE-NEXT-003, GAP-CODE for TypeScript), frontend architecture specifics (FE-NEXT-001, FE-NEXT-002), Route Handlers and Server Actions as endpoints (SEC-NEXT-001, SEC-NEXT-002) and client-exposed variables (SEC-NEXT-003).
 
 **Done (D-57):** K064 Vercel took the hosting-provider content: monitoring for the hosting environment (OBS-VERCEL-001), production deploy gates (REL-VERCEL-001), platform limits (INF-VERCEL-002) and hosted settings (INF-VERCEL-001).
 

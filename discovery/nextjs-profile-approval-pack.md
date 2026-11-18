@@ -1,6 +1,6 @@
 # Next.js Profile — Approval Pack
 
-**Prepared:** 2026-11-18 · **Input:** `starter-kit-pack.md` item 12 (scope, D-65); gap register profile backlog row 1; official Next.js pages checked 2026-11-18 · **Draft:** §3, to become `kb/04-profiles/nextjs.md` (K065) · **Decision ID if approved:** D-66 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Input:** `starter-kit-pack.md` item 12 (scope, D-65); gap register profile backlog row 1; official Next.js pages checked 2026-11-18 · **Draft:** §3, to become `kb/04-profiles/nextjs.md` (K065) · **Decision ID if approved:** D-66 · **Approver:** Karina Vargas Rios · **Outcome:** approved as recommended on 2026-11-18 (decision-log D-66) and applied
 
 This is the fifth technology profile. D-65 approved its scope and reserved K065; this pack changes nothing under `kb/`. Your prompts ask for coding conventions per stack (D06 §5) and recorded frontend architecture decisions (D10 §2), and pilot 3's Next.js stack had no profile (pilot-3-report.md §5 item 8). None of them says how to do this in Next.js, so all 15 rules are `origin: new` and `draft`. Each rule names the universal rules it implements and does not repeat them (CHK-KB-NO-RESTATE); none relaxes one (GOV-PROF-003). In Sources, "E*n*" stands for the official URL in §2 and is written out in full when the rules move to K065.
 
@@ -54,7 +54,7 @@ Every module that reads an unprefixed variable, holds a credential, creates a da
 - **Verification:** List of `server-only` modules; client import graph reaches none; review of Client Component prop types.
 - **Enforceability:** E-TOOL · **Checks:** CHK-BUILD, CHK-NEXT-SERVER-BOUNDARY
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### FE-NEXT-002 · SHOULD
 
@@ -64,7 +64,7 @@ Use one data-fetching approach and record it under FE-ENG-002: in a new project 
 - **Verification:** Decisions index entries for data fetching, Cache Components and CSP.
 - **Enforceability:** E-STRUCT · **Checks:** —
 
-☐ Approve ☐ Approve as MUST ☐ Reject
+☑ Approve ☐ Approve as MUST ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### FE-NEXT-003 · MUST
 
@@ -75,7 +75,7 @@ For CQ-QUAL-002: `tsconfig.json` keeps `"strict": true`; `typescript.ignoreBuild
 - **Enforceability:** E-DET · **Checks:** CHK-LINT-FORMAT-TYPES, CHK-SUPPRESSION-WAIVER, CHK-NEXT-CONFIG
 - **Note:** Brought into an existing project gradually (CQ-QUAL-005). Prettier stays guidance (O7).
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-001 · MUST
 
@@ -85,7 +85,7 @@ Every exported Route Handler method and every exported `"use server"` function i
 - **Verification:** Handler and action inventory against the API contract; per entry the auth call, authorization check and schema parse; QA-NEXT-001 tests.
 - **Enforceability:** E-JUDG · **Checks:** CHK-NEXT-ENDPOINTS, CHK-TESTS-CRITICAL
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-002 · MUST
 
@@ -95,7 +95,7 @@ Server Actions reject a mismatched `Origin`, but a request with no `Origin` skip
 - **Verification:** `next.config.*`; cookie attributes; origin or token check in state-changing handlers; cross-origin test.
 - **Enforceability:** E-STRUCT · **Checks:** CHK-NEXT-CONFIG
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-003 · MUST
 
@@ -105,7 +105,7 @@ A `NEXT_PUBLIC_` value is inlined into the browser bundle at `next build` and fi
 - **Verification:** `NEXT_PUBLIC_` names with purpose; tracked env files hold no secrets; each environment builds with its own public values.
 - **Enforceability:** E-TOOL · **Checks:** CHK-VERCEL-PUBLIC-ENV, CHK-SERVICE-KEY-CLIENT, CHK-SECRETS-TREE, CHK-SECRETS-HISTORY
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-004 · SHOULD
 
@@ -115,7 +115,7 @@ A `server-only` module validates every required server variable against a schema
 - **Verification:** The module and its call site; a start with a missing variable fails.
 - **Enforceability:** E-STRUCT · **Checks:** —
 
-☐ Approve ☐ Approve as MUST ☐ Reject
+☑ Approve ☐ Approve as MUST ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-005 · MUST
 
@@ -126,7 +126,7 @@ A `server-only` module validates every required server variable against a schema
 - **Enforceability:** E-JUDG · **Checks:** CHK-NEXT-ENDPOINTS
 - **Note:** CVE-2025-29927 let a crafted header skip middleware on 11.1.4–15.2.2 (E5).
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-006 · MUST
 
@@ -137,7 +137,7 @@ No shared cache (`use cache`, `use cache: remote`, `unstable_cache`, the `fetch`
 - **Enforceability:** E-JUDG · **Checks:** —
 - **Note:** Stricter than the docs, which pass a session ID into `use cache`; the 3 Nov 2026 release fixed three disclosures in that pattern (O5).
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-007 · MUST
 
@@ -147,7 +147,7 @@ Headers are set in `next.config` `headers()` or `proxy.ts` (this is SEC-VERCEL-0
 - **Verification:** Header configuration; response headers of an authorized deployment (GOV-AUTH-003).
 - **Enforceability:** E-TOOL · **Checks:** CHK-SEC-HEADERS, CHK-NEXT-CONFIG
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-008 · MUST
 
@@ -157,7 +157,7 @@ Headers are set in `next.config` `headers()` or `proxy.ts` (this is SEC-VERCEL-0
 - **Verification:** Lint result and suppression list.
 - **Enforceability:** E-DET · **Checks:** CHK-LINT-FORMAT-TYPES, CHK-SUPPRESSION-WAIVER
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-009 · MUST
 
@@ -167,7 +167,7 @@ Each `images.remotePatterns` entry states `protocol`, `hostname` and `pathname` 
 - **Verification:** Images section of `next.config.*`; each redirect call that takes input.
 - **Enforceability:** E-STRUCT · **Checks:** CHK-NEXT-CONFIG, CHK-SAST-NEW
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-010 · MUST
 
@@ -177,7 +177,7 @@ The installed Next.js major is in Active or Maintenance LTS (on 2026-11-18: 16.x
 - **Verification:** Installed version against the support policy and advisories; update record.
 - **Enforceability:** E-TOOL · **Checks:** CHK-DEPS-VULN, CHK-LOCKFILE
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### SEC-NEXT-011 · MUST
 
@@ -187,7 +187,7 @@ The installed Next.js major is in Active or Maintenance LTS (on 2026-11-18: 16.x
 - **Verification:** `next.config.*`; no `.map` served by an authorized deployment.
 - **Enforceability:** E-DET · **Checks:** CHK-NEXT-CONFIG
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ### QA-NEXT-001 · MUST
 
@@ -197,7 +197,7 @@ Unit tests (Vitest, or the existing runner per QA-STRAT-001) cover the data acce
 - **Verification:** K092 test cases per action and handler; E2E config starts the production build.
 - **Enforceability:** E-STRUCT · **Checks:** CHK-TESTS-CRITICAL, CHK-TEST-CLAIM-BACKED
 
-☐ Approve ☐ Approve as SHOULD ☐ Reject
+☑ Approve ☐ Approve as SHOULD ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 **Totals:** 15 rules, 13 MUST and 2 SHOULD. **Profile sections that are not rules:** Node.js ≥ 20.9.0 (Node 26, 24 and 22 on Vercel, D-65); TypeScript ≥ 5.1, TypeScript 7 with the TypeScript 6 alias for linting; `NEXT_TELEMETRY_DISABLED=1` in CI (E22); performance guidance under K046; tool licences from E23 for K111.
 
@@ -213,7 +213,7 @@ Unit tests (Vitest, or the existing runner per QA-STRAT-001) cover the data acce
 | O6 | CSP | a: MUST with recorded strategy. b: SHOULD | **a.** Turns SEC-BASE-003's "assess" into a decision without fixing values |
 | O7 | Prettier | a: guidance. b: rule | **a.** It changes no outcome; CHK-LINT-FORMAT-TYPES runs whatever formatter exists |
 
-**Decision:** ☐ Approve all recommendations ☐ Approve with changes (list) ☐ Reject — *Notes:*
+**Decision:** ☑ Approve all recommendations ☐ Approve with changes (list) ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-66, "approve all recommended").
 
 ## 5. Version effects when approved
 

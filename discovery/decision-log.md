@@ -1167,3 +1167,28 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 **Deviations:**
 - The Next.js profile is not written in this decision. Pack item 12 says it needs its own approval pack with every fact verified and dated, so D-65 approves its scope and reserves K065.
 - The starter's manifest row has no vetted commit yet; it is filled when the starter's first commit passes its own workflows.
+
+---
+
+## D-66 — Next.js profile K065 (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `nextjs-profile-approval-pack.md` · **Decision:** approve every draft rule at its drafted level and every recommended option ("approve all recommended").
+
+| Item | Done |
+|---|---|
+| K065 | `kb/04-profiles/nextjs.md`, approved 1.0.0: 15 rules, 13 MUST (FE-NEXT-001, FE-NEXT-003, SEC-NEXT-001…003, SEC-NEXT-005…011, QA-NEXT-001) and 2 SHOULD (FE-NEXT-002, SEC-NEXT-004), all `origin: new`; evidence rows E1…E23 written out as official URLs in each rule's Sources (checked 2026-11-18) |
+| O1 | App Router only; a Pages Router project records "no profile coverage" as a gap |
+| O2 | No new `NEXT_PUBLIC_` check: CHK-VERCEL-PUBLIC-ENV and CHK-SERVICE-KEY-CLIENT cite SEC-NEXT-003; CHK-NEXT-SERVER-BOUNDARY covers client reads of unprefixed variables |
+| O3 | `eslint-config-next` (`core-web-vitals` + `typescript`) plus `react/no-danger`; no `eslint-plugin-security` |
+| O4 | Startup env validation stays SHOULD (SEC-NEXT-004) |
+| O5 | No per-user data in shared caches; exception by waiver only (SEC-NEXT-006) |
+| O6 | CSP is a MUST with a recorded strategy (SEC-NEXT-007) |
+| O7 | Prettier is guidance, not a rule |
+| K042 2.0.1, K064 1.0.1 | FE-ENG-002 Note names K065; SEC-VERCEL-004 "middleware" → "the framework's request proxy (Next.js `proxy.ts`, K065)"; `related` adds K065 |
+| K060 1.0.2, K061 1.0.2, K000 1.0.4 | `related` adds K065; K061 names the fifth profile; K000 lists K065 and 80 catalog artifacts |
+| K100 2.3.0 | CHK-NEXT-SERVER-BOUNDARY, CHK-NEXT-CONFIG, CHK-NEXT-ENDPOINTS listed, report-only, not implemented; CHK-VERCEL-PUBLIC-ENV, CHK-SERVICE-KEY-CLIENT and CHK-SEC-HEADERS cite SEC-NEXT rules |
+| K111 1.2.0 | TypeScript, ESLint, Prettier licences verified; rows for `eslint-config-next`, `server-only`/`client-only` and Vitest; starter manifest names its profiles K060, K062, K064, K065 |
+| Catalog | K065 added to `gen_w1_data.py` (80 artifacts) |
+| Gap register | Profile backlog Next.js row done (D-66); GAP-CODE TypeScript done for Next.js; Deno stays open |
+
+**Deviations:** none in substance. The pack's shorthand evidence references in two Notes (E5, O5, O7) are written out (the advisory URL and fixed versions; "D-66 O5", "D-66 O7").

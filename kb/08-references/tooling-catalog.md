@@ -6,7 +6,7 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
@@ -39,12 +39,14 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 
 | Capability | Tool | Stack | Default | Licence / cost | Source |
 |---|---|---|---|---|---|
-| Type checking | TypeScript compiler (`tsc`) | TypeScript | Candidate | not verified | D06 §5 |
-| Lint | ESLint | JavaScript, TypeScript | Candidate | not verified | D06 §5 |
+| Type checking | TypeScript compiler (`tsc`) | TypeScript | Candidate; strict for Next.js (K065 FE-NEXT-003) | Apache-2.0, free (verified 2026-11-18, npm registry) | D06 §5; K065 |
+| Lint | ESLint | JavaScript, TypeScript | Candidate | MIT, free (verified 2026-11-18, npm registry) | D06 §5; K065 |
+| Lint (Next.js) | `eslint-config-next` (`core-web-vitals` and `typescript` flat configs) plus `react/no-danger` | Next.js | Default for Next.js (K065 FE-NEXT-003, SEC-NEXT-008; D-66 O3: no `eslint-plugin-security`) | MIT, free (verified 2026-11-18, npm registry; 16.4.6) | K065 |
+| Server/client boundary | `server-only`, `client-only` | Next.js | Default for Next.js (K065 FE-NEXT-001) | MIT, free (verified 2026-11-18, npm registry) | K065 |
 | Static analysis | PHPStan | PHP | Candidate (K063) | MIT, free (verified 2026-11-17) | D06 §5 |
 | Lint and format | Ruff | Python | Candidate | not verified | D06 §5 |
 | Type checking | mypy | Python | Candidate | not verified | D06 §5 |
-| Format | Prettier | JavaScript, TypeScript, others | Candidate | not verified | D06 §5 |
+| Format | Prettier | JavaScript, TypeScript, others | Candidate; guidance only for Next.js (D-66 O7) | MIT, free (verified 2026-11-18, npm registry) | D06 §5; K065 |
 | Coding standard | PHP_CodeSniffer (maintained at PHPCSStandards) | PHP | Candidate (K063) | BSD-3-Clause, free (verified 2026-11-17) | D06 §5 |
 | Editor consistency | EditorConfig | Any | Candidate | not verified | D06 §5 |
 | Static analysis | Psalm | PHP | Researched (K063) | MIT, free (verified 2026-11-17) | K063 |
@@ -114,6 +116,7 @@ The rules require these capabilities to be evaluated; the sources name no tool f
 | Capability | Rule | Tool | Stack | Default | Licence / cost (verified 2026-11-17) | Source |
 |---|---|---|---|---|---|---|
 | End-to-end testing | QA-STRAT-002 | Playwright | Web; JS/TS, Python, Java, .NET | Researched | Apache-2.0, free | github.com/microsoft/playwright |
+| Unit testing | QA-STRAT-001 | Vitest | JS/TS | Researched (K065, 2026-11-18); does not support async Server Components (K065 QA-NEXT-001) | MIT, free (verified 2026-11-18, npm registry) | K065; nextjs.org/docs/app/guides/testing/vitest |
 | End-to-end testing | QA-STRAT-002 | Cypress | Web; JS/TS | Researched | MIT, free. Paid hosted service (Cypress Cloud) exists; not needed | github.com/cypress-io/cypress; cypress.io/pricing |
 | End-to-end testing | QA-STRAT-002 | Selenium | Web; many languages | Researched | Apache-2.0, free | github.com/SeleniumHQ/selenium |
 | Performance and load testing | QA-NFR-001 | Grafana k6 | Any HTTP service; JS test scripts | Researched | **AGPL-3.0**, free to run. Paid hosted service (Grafana Cloud k6) exists; not needed | github.com/grafana/k6; grafana.com/products/cloud/k6 |
@@ -148,7 +151,7 @@ Vetted repository templates that K080 can start a greenfield project from (its `
 
 | Starter | Stack | Repository | Vetted commit | Vetted on | Tools | Decision |
 |---|---|---|---|---|---|---|
-| `nextjs-supabase-starter` | Next.js + Supabase + Vercel + GitHub Actions, npm, Node 26 | Separate private template repository; local, no remote yet | — (filled when its first commit passes its own workflows) | — | The tool matrix in `discovery/starter-kit-pack.md` §8 | D-65 |
+| `nextjs-supabase-starter` | Next.js + Supabase + Vercel + GitHub Actions, npm, Node 26; profiles K060, K062, K064, K065 (D-66) | Separate private template repository; local, no remote yet | — (filled when its first commit passes its own workflows) | — | The tool matrix in `discovery/starter-kit-pack.md` §8 | D-65 |
 
 Defaults in this starter (D-65):
 - Secrets (Gitleaks), new Semgrep findings at ERROR and npm audit `critical` block a merge from the first commit; `high` is reported.

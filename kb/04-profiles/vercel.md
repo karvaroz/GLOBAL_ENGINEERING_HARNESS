@@ -6,11 +6,11 @@ domains: [REL, SEC, OBS, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K061, K011, K026, K032, K036, K037, K038, K047, K049, K052]
-related: [K062, K060, K111, K100, K048, K015, K016, K013]
+related: [K062, K060, K111, K100, K048, K015, K016, K013, K065]
 sources: [C234, C012, C222, C223, C124, C125, C146, D06 §8, D06 §10, D05 §5, D08 §2, D08 §3, D08 §4, discovery/pilot-3-report.md, vercel.com/docs, vercel.com/changelog, github.com/vercel/vercel]
 supersedes: []
 ---
@@ -170,7 +170,7 @@ Treat these as secrets (SEC-SECRETS-001): Protection Bypass for Automation secre
 
 ### SEC-VERCEL-004 · MUST
 
-Define the project's HTTP security headers in the repository: in `vercel.json` or `vercel.ts` `headers`, in the framework's configuration, or in middleware, never only in a hosted setting. Choose the header set and values under SEC-BASE-003, for example Content-Security-Policy, frame protection, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `Strict-Transport-Security`. The platform's default HSTS header (`max-age=63072000`, two years) does not count as the project's policy unless the project records that it accepts that value. Verify the headers on a deployed response, not only in configuration.
+Define the project's HTTP security headers in the repository: in `vercel.json` or `vercel.ts` `headers`, in the framework's configuration, or in the framework's request proxy (Next.js `proxy.ts`, K065), never only in a hosted setting. Choose the header set and values under SEC-BASE-003, for example Content-Security-Policy, frame protection, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `Strict-Transport-Security`. The platform's default HSTS header (`max-age=63072000`, two years) does not count as the project's policy unless the project records that it accepts that value. Verify the headers on a deployed response, not only in configuration.
 
 - **Concepts:** C124
 - **Sources:** SEC-BASE-003; D08§3; D08§4; vercel.com/docs/headers/response-headers; vercel.com/docs/project-configuration/vercel-json (headers) (2026-11-18)

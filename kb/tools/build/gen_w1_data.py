@@ -54,6 +54,7 @@ cat = [
  ("K062",4,"04-profiles/github-actions.md","GitHub Actions profile","planned"),
  ("K063",4,"04-profiles/php-composer.md","PHP / Composer profile","written"),
  ("K064",4,"04-profiles/vercel.md","Vercel profile","written"),
+ ("K065",4,"04-profiles/nextjs.md","Next.js profile","written"),
  ("K070",5,"05-playbooks/project-discovery.md","Project discovery","planned"),
  ("K071",5,"05-playbooks/engineering-audit.md","Engineering audit","planned"),
  ("K072",5,"05-playbooks/security-audit-owasp-standards.md","Security audit (OWASP standards)","planned"),
@@ -88,7 +89,7 @@ cat = [
 catalog = {"schema_version":1,"description":"Machine-readable catalog of all canonical KB artifacts (knowledge-architecture.md + decision-log.md). Status: written | planned | planned-gap | deferred.",
   "layers":{str(k):v for k,v in L.items()},
   "documents":[{"id":i,"layer":L[l],"layer_order":l,"path":p,"title":t,"status":s} for i,l,p,t,s in cat]}
-assert len(cat)==79  # K083 added (D-64)
+assert len(cat)==80  # K083 added (D-64); K065 added (D-66)
 os.makedirs(os.path.join(kb,'00-meta'),exist_ok=True)
 json.dump(catalog,open(os.path.join(kb,'00-meta','catalog.json'),'w',encoding='utf-8',newline='\n'),indent=2,ensure_ascii=False)
 

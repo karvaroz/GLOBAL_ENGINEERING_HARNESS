@@ -406,6 +406,14 @@
       "status": "written"
     },
     {
+      "id": "K065",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/nextjs.md",
+      "title": "Next.js profile",
+      "status": "written"
+    },
+    {
       "id": "K070",
       "layer": "playbook",
       "layer_order": 5,

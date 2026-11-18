@@ -6,11 +6,11 @@ domains: [SEC, DB, QA, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.0.2
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K061, K032, K033, K034, K035, K036, K037, K041, K045, K055]
-related: [K062, K063, K111, K026, K046]
+related: [K062, K063, K111, K026, K046, K065]
 sources: [C135, D06 §6, D09 §2, D08 §4, discovery/pilot-3-report.md, supabase.com/docs, postgresql.org/docs, postgresql.org/support/versioning]
 supersedes: []
 ---
