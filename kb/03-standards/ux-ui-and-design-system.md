@@ -5,10 +5,10 @@ layer: standard
 domains: [UX, UX-DS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K010, K012, K013]
 related: [K042, K044, K079, K090, K091, K046]
 sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC]

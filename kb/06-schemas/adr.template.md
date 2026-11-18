@@ -5,10 +5,10 @@ layer: schema
 domains: [ARC, DOC]
 scope: template
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K013]
 related: [K023, K051, K017]
 sources: [C023, D05 §11, D10 §2, D11 §11, discovery/missing-coverage.md GAP-ADR]

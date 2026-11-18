@@ -5,10 +5,10 @@ layer: lifecycle
 domains: [REQ, REQ-AC, REQ-EDGE, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K013, K016, K020]
 related: [K045, K092, K093, K014, K039, K022]
 sources: [C196, C198, C129, D07 §2, D07 §3, D07 §15, D09 §3 4.10, D12 §3D, discovery/missing-coverage.md GAP-AC, discovery/missing-coverage.md GAP-EDGE]

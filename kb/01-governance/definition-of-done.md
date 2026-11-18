@@ -5,10 +5,10 @@ layer: governance
 domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
 sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD]

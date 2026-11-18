@@ -5,10 +5,10 @@ layer: lifecycle
 domains: [PLAN, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K013, K014, K016]
 related: [K053, K077, K091, K020, K017]
 sources: [C054, C264, C265, C270, C273, C274, C275, C276, C278, C279, D02, D04 §6, D04 §7, D05 §14, D10 §15, decision-log D-18]

@@ -5,9 +5,9 @@ layer: check
 domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
+status: approved
+version: 1.0.0
+owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]

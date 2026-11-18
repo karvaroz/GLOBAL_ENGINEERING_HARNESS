@@ -5,10 +5,10 @@ layer: standard
 domains: [CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K010, K011, K012, K015]
 related: [K026, K031, K037, K045, K062, K100, K111]
 sources: [C231, C232, C233, C235, C236, C237, D03 §7, D05 §6, D05 §13, D06 §8, D10 §4, D11 §4]

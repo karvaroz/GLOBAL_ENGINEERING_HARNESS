@@ -5,10 +5,10 @@ layer: standard
 domains: [SEC, SEC-TM, ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016, K032]
 related: [K030, K020, K045, K054, K078, K110]
 sources: [C029, C073, C144, D08 A06, D09 §2, D11 §8, discovery/missing-coverage.md GAP-TM]

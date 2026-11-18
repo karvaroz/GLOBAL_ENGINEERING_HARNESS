@@ -5,10 +5,10 @@ layer: standard
 domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016, K021]
 related: [K034, K035, K039, K040, K041, K026, K092, K093, K076]
 sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16]

@@ -46,8 +46,8 @@ GOV_CORE = [("GOV-PRIN-001", "inspect first"), ("GOV-PRIN-002", "never invent"),
             ("GOV-EVID-001", "evidence for every claim"), ("GOV-EVID-002", "facts vs assumptions"), ("GOV-PRIN-017", "no secrets in outputs"), ("GOV-PRIN-020", "report limitations")]
 
 # ---------------- K081 skeleton ----------------
-sk = FM(id='K081', title='Playbook Skeleton', layer='playbook', domains=['GOV', 'AI-SKILL'], scope='template', modes=ALL, status='draft', version='0.1.0', owner='unassigned',
-        last_reviewed='2026-11-12', depends_on=['K001', 'K010', 'K011', 'K012', 'K013'], related=['K096'], sources=['document-catalog.md Q5 (shared structure of all 13 sources)', 'decision-log D-07'], supersedes=[])
+sk = FM(id='K081', title='Playbook Skeleton', layer='playbook', domains=['GOV', 'AI-SKILL'], scope='template', modes=ALL, status='approved', version='1.0.0', owner='kb-maintainer',
+        last_reviewed='2026-11-18', depends_on=['K001', 'K010', 'K011', 'K012', 'K013'], related=['K096'], sources=['document-catalog.md Q5 (shared structure of all 13 sources)', 'decision-log D-07'], supersedes=[])
 open(os.path.join(kb, '05-playbooks', '_playbook-skeleton.md'), 'w', encoding='utf-8', newline='\n').write(sk + """
 # Playbook Skeleton
 

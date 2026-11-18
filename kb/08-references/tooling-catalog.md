@@ -5,9 +5,9 @@ layer: reference
 domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
+status: approved
+version: 1.0.0
+owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
 related: [K031, K032, K037, K047, K048, K060, K062, K063, K110]
@@ -66,7 +66,7 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | SAST | Semgrep CE | Many languages | **Yes** | Engine under LGPL 2.1. Semgrep-maintained rules are under the **Semgrep Rules License v1.0**, which restricts use to internal, non-competing, non-SaaS contexts; internal CI use is fine. Cross-file taint analysis reportedly needs the paid platform (secondary sources). (OUT-14a) | D03 §7, D06 §6, D08 §8, D09 §5 |
 | SAST / code security | GitHub CodeQL | Many languages | **Optional, public repositories only** (D-28) | Free on public repositories. Private repositories need paid GitHub Code Security; pricing **not verified** (OUT-14b). | D08 §8, D09 §5 |
 | Secret detection | Gitleaks | Any | **Yes** | CLI under MIT. `gitleaks-action` needs a free licence key for organization accounts (OUT-14c). | D03 §7, D06 §6, D08 §8 |
-| Dependency, container and configuration scanning | Trivy | Any | Candidate | not verified (OUT-14d) | D08 §8 |
+| Dependency, container and configuration scanning | Trivy | Any | Candidate | Apache-2.0, free (verified 2026-11-18, github.com/aquasecurity/trivy). **See the compromise note below the table** | D08 §8 |
 | Dependency vulnerability monitoring | Dependabot | GitHub | **Yes** | not verified (OUT-14d) | D08 §8 |
 | Dependency audit | npm audit | Node.js | **Yes** (stack-native audit) | not verified (OUT-14d) | D03 §7, D08 §8 |
 | Dependency audit | Composer Audit (`composer audit`) | PHP | **Yes** (stack-native audit) | Composer is MIT, free (verified 2026-11-17) | D08 §8 |
@@ -78,6 +78,8 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Database security and performance lints | Splinter (the Supabase advisors' lint set) | Supabase / PostgreSQL | Researched (K060) | PostgreSQL License, free (verified 2026-11-18) | K060 |
 | Database unit tests (policy and permission checks) | pgTAP | PostgreSQL | Researched (K060) | PostgreSQL License, free (verified 2026-11-18) | D03 §7, D09 §5, K060 |
 | RLS test helpers | basejump `supabase_test_helpers` | Supabase | Researched (K060) | MIT, free (verified 2026-11-18); last updated May 2024 | K060 |
+
+**Trivy supply-chain compromise (CVE-2026-33634, GHSA-69fq-xp46-6x23, critical; verified 2026-11-18 on github.com/advisories):** on 19–23 March 2026 attackers published a malicious Trivy v0.69.4 release and v0.69.5 / v0.69.6 Docker Hub images, force-pushed most `aquasecurity/trivy-action` tags and replaced all `aquasecurity/setup-trivy` tags with credential-stealing code. The advisory names Trivy v0.69.2 or v0.69.3, `trivy-action` v0.35.0 and `setup-trivy` v0.2.6 as safe. A project that uses Trivy pins the binary or image to a verified version or digest and its actions to full commit SHAs (SEC-SUPPLY-005, CICD-GHA-003), and rotates any secret a pipeline exposed during that window.
 
 These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them proves nothing on its own (GOV-EVID-010).
 

@@ -5,10 +5,10 @@ layer: profile
 domains: [GOV, GOV-PROF]
 scope: template
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K001, K010, K012, K013]
 related: [K062, K060, K111, K051]
 sources: [C089, D05 §5, decision-log D-14]

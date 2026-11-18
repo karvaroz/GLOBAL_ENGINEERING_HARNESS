@@ -5,10 +5,10 @@ layer: playbook
 domains: [GOV, AI-SKILL]
 scope: template
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K001, K010, K011, K012, K013]
 related: [K096]
 sources: [document-catalog.md Q5 (shared structure of all 13 sources), decision-log D-07]

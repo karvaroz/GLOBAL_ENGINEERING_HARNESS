@@ -5,10 +5,10 @@ layer: standard
 domains: [PRIV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K012, K036, K038]
 related: [K034, K039, K041, K045, K047, K054, K017]
 sources: [C150, C014, C151, D05 §4, D08 §4, D10 §5, D10 §6, D12 §3B, D12 §3C, discovery/missing-coverage.md GAP-PRIV]

@@ -5,10 +5,10 @@ layer: standard
 domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K010, K011, K012, K014, K022]
 related: [K054, K096, K025, K024, K077, K081, K099, K000]
 sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH]

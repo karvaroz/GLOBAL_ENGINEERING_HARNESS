@@ -5,10 +5,10 @@ layer: profile
 domains: [CICD]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K048, K061, K037]
 related: [K111, K011]
 sources: [D06 §8, D03 §7, decision-log D-14 D-15]

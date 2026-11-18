@@ -5,10 +5,10 @@ layer: standard
 domains: [OBS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K012, K038, K111]
 related: [K026, K027, K046, K049, K054]
 sources: [C220, C221, C222, C223, D06 §10, D10 §13, discovery/missing-coverage.md GAP-OBS]

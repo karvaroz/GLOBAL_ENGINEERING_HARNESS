@@ -5,10 +5,10 @@ layer: standard
 domains: [SEC-AUTHZ, DB-SEC, API-SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K032, K033]
 related: [K040, K041, K045, K060]
 sources: [D08 §3 A01, D09 §3 4.5, D09 §4, D07 §5, D03 §3, D10 §5, D06 §6]

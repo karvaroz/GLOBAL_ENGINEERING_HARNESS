@@ -5,10 +5,10 @@ layer: standard
 domains: [SEC-INPUT, SEC-CLIENT]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K032]
 related: [K040, K042, K045]
 sources: [D08 §3 A05 A08, D09 §3 4.7 4.11, D03 §3, D06 §6, D05 §7]

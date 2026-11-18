@@ -5,10 +5,10 @@ layer: profile
 domains: [CQ, SEC, QA, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K061, K031, K033, K035, K036, K037, K038, K045]
 related: [K062, K111, K047, K048]
 sources: [D06 §5, D08 §8, D09 §2, discovery/w6-pilot-report.md, php.net, getcomposer.org, php-fig.org]

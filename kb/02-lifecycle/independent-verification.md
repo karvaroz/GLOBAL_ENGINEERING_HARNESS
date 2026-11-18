@@ -5,10 +5,10 @@ layer: lifecycle
 domains: [GOV, AI-VERIFY]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013]
 related: [K075, K073, K024]
 sources: [D04, D09 §6, C044, C045, C141, C266, decision-log D-03c]

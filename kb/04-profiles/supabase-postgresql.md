@@ -5,9 +5,9 @@ layer: profile
 domains: [SEC, DB, QA, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
+status: approved
+version: 1.0.0
+owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K061, K032, K033, K034, K035, K036, K037, K041, K045, K055]
 related: [K062, K063, K111, K026, K046]

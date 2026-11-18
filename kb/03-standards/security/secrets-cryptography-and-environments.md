@@ -5,10 +5,10 @@ layer: standard
 domains: [SEC-SECRETS, SEC-CRYPTO, INF-SECRETS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K032]
 related: [K041, K048, K049, K050]
 sources: [D11 §5, D08 §3 A04, D09 §3 4.9, D03 §3, D06 §6, D07 §6]

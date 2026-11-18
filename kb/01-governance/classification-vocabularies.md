@@ -5,10 +5,10 @@ layer: governance
 domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
 sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05]

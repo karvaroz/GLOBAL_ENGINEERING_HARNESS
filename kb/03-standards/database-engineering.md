@@ -5,10 +5,10 @@ layer: standard
 domains: [DB]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K011, K012, K034, K036]
 related: [K026, K045, K046, K050, K055, K060]
 sources: [C170, C171, D10 §6, D05 §8, D12 §3C, D03 §5, D07 §7, discovery/missing-coverage.md GAP-DB]
