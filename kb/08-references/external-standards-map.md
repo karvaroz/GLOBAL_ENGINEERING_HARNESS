@@ -5,10 +5,10 @@ layer: reference
 domains: [SEC, UX-A11Y, GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: []
 related: [K032, K044, K072, K073]
 sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json]
@@ -33,7 +33,7 @@ This is the single place where external standards are pinned and mapped (D-17). 
 | CVSS | **4.0** | first.org/cvss | — |
 | WCAG | **2.2**, level AA | w3.org/WAI/standards-guidelines/wcag | WCAG 3 is a draft and is not used |
 | OWASP Developer Guide | **accessed 2026-11-12** | owasp.org | Has no version numbers. Pinned by access date (D-29), an explicit exception to D-17. Replaces the archived Secure Coding Practices (OUT-09). |
-| OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles from a secondary source, 2026-11-17 | Used by K054. Entries below. Re-check titles against the official PDF before compliance use. |
+| OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles verified 2026-11-18 against the official document ("Version 2026, December 2025", genai.owasp.org resource download) | Used by K054. Entries below. |
 | OWASP Top 10 for LLM Applications | **2026** (published 4 Aug 2026) | github.com/GenAI-Security-Project/GenAI-LLM-Top10, verified 2026-11-17 | Used by K054. Entries below. Resolves OUT-17a: the genai.owasp.org list page still showed 2025 entries; the project repository is authoritative. Do not mix 2025 and 2026 IDs. |
 
 ## OWASP Top 10:2025
@@ -126,7 +126,7 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 | LLM09:2026 | Vector and Embedding Weaknesses |
 | LLM10:2026 | Improper Output Handling |
 
-## OWASP Top 10 for Agentic Applications 2026 (titles from a secondary source, 2026-11-17; pin approved D-34)
+## OWASP Top 10 for Agentic Applications 2026 (titles verified against the official document 2026-11-18, D-53 step 3; pin approved D-34)
 
 | ID | Entry |
 |---|---|

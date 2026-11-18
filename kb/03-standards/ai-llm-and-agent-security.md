@@ -5,10 +5,10 @@ layer: standard
 domains: [AI, AI-LLMSEC, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K011, K012, K032, K110]
 related: [K053, K037, K039, K024, K062]
 sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17]

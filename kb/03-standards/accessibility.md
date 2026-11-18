@@ -5,10 +5,10 @@ layer: standard
 domains: [UX, UX-A11Y]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-17
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: [K012, K043, K110]
 related: [K042, K045, K079]
 sources: [C181, D13 §4, D13 §10, D13 §11, D10 §8, decision-log D-17]
