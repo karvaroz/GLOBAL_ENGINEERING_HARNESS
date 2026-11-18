@@ -6,7 +6,7 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K015, K048]
@@ -101,7 +101,7 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-MIGRATION-REVERSIBLE | REL-DEPLOY-005 | Report-only | **Report-only, permanently; review item (E-JUDG)** | Pilot 2: two script implementations of the D-39 definition gave 1 TP / 3 FP and 0 TP / 1 FP (missed the TP) on free-text rollback notes (D-47) |
 | CHK-SEC-HEADERS | SEC-BASE-003 | Not run | Report-only | Needs an authorized environment (GOV-AUTH-003) |
 | CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Not run in pilot 2: next pilot |
-| CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL) |
+| CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL): 17 of 55 A/AA criteria, partially (K044 checklist). Enable axe-core's WCAG 2.2 rules (`wcag22aa` tag), which are off by default. Map each violation to its criterion (UX-A11Y-003). 'incomplete' results are review items, not passes |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
 | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |

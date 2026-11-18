@@ -1018,3 +1018,19 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | DB-ENG-005 · MUST | K041: the project records its database design conventions (naming, keys, constraints, index-review trigger) and schema changes follow them. K041 2.0.0. GAP-DB closed |
 | QA-STRAT-010 · MUST | K045: flaky tests leave the blocking suite only with a waiver ID and expiry, are recorded as debt, and are never retried until green. K045 2.0.0. GAP-TEST stays partly open for test data and test environments |
 
+---
+
+## D-59 — GAP-STORY, GAP-FE and the WCAG 2.2 checklist (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `gap-story-fe-approval-pack.md`, `gap-uxspec-wcag-checklist-pack.md` · **Decision:** approve both packs as recommended (every first option). D-57 stays reserved for the Vercel profile pack.
+
+| Item | Result |
+|---|---|
+| K093 use-case fields | Optional `goal`, `main_flow`, `alternate_flows` (needs `main_flow`), `abuse_cases`, `journey_refs`; 1 valid and 1 invalid fixture; existing records stay valid |
+| REQ-ENG-009 · SHOULD | K020: record a use case when a requirement describes a user interaction; no invented roles or steps. K020 1.1.0. GAP-STORY closed |
+| FE-ENG-002 · MUST | K042: frontend architecture decisions (rendering, state, routing, data fetching, budgets) recorded as ADRs; budgets need a sourced target. K042 2.0.0 (`depends_on` adds K023). GAP-FE closed |
+| WCAG 2.2 checklist | K044 INFO section: 55 A/AA criteria (31 A, 24 AA), 17 automated (partial) with axe-core 4.14.1, 38 manual. K044 1.1.0. GAP-UXSPEC stays partly open (testing method, spec formats) |
+| K100, K110 | CHK-A11Y-AUTO condition extended (WCAG 2.2 rules off by default; incomplete is not a pass); K110 WCAG row records the 12 Dec 2024 edition |
+| Version catch-up | K000, K100, K110 and K111 had changed since their 1.0.0 approval without a bump; all four are now 1.0.1 (PATCH: no obligation changed) |
+| Concepts (O3) | Mapped through the rules' Concepts fields: REQ-ENG-009 (C271, C200, C129), FE-ENG-002 (C023); CHK-KB-CONCEPT-COVERAGE reads those |
+

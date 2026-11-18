@@ -4,10 +4,10 @@
 
 | Status | Count |
 |---|---|
-| Closed: the KB now covers it | 19 |
+| Closed: the KB now covers it | 21 |
 | Closed by design (D-56) | 4 |
 | Partly open: covered, with explicitly marked open parts | 3 |
-| Open: no KB content yet | 3 |
+| Open: no KB content yet | 1 |
 
 ## Closed
 
@@ -32,6 +32,8 @@
 | GAP-SUPPLY Supply chain | K037 SEC-SUPPLY-005…008, AI-LLMSEC-005 (W7 batch 2, D-41) |
 | GAP-DEPS Dependency updates | K037 SEC-SUPPLY-009, K026 REL-DEPLOY-007 (W7 batch 2, D-41) |
 | GAP-DB Database design | K041 DB-ENG-005: the project records its own conventions (D-58) |
+| GAP-STORY User stories and use cases | K093 use-case fields and K020 REQ-ENG-009 (D-59). No separate story sentence format by design; splitting by REQ-ENG-006, sizing by K093 `effort` |
+| GAP-FE Frontend architecture | K042 FE-ENG-002: decisions are project-set and recorded as ADRs (D-59). Framework specifics per profile |
 
 ## Closed by design (D-56)
 
@@ -47,15 +49,13 @@
 | Gap | Covered by | Still open |
 |---|---|---|
 | GAP-SECREQ Security requirements | K039 (threats → requirements), K032–K038 | Selecting an ASVS 5.0.0 level per project; positive "the system MUST" security requirements per feature |
-| GAP-UXSPEC UX/UI specifications | K043, K044 | UX spec format, token specification, component acceptance checklist, usability-testing method; WCAG 2.2 success-criteria checklist |
+| GAP-UXSPEC UX/UI specifications | K043, K044 (WCAG 2.2 A/AA checklist, D-59) | UX spec format, token specification, component acceptance checklist, usability-testing method; accessibility testing method (manual procedure and assistive technologies) |
 | GAP-TEST Test strategy | K045 (flaky tests: QA-STRAT-010, D-58) | Test-data management and test-environment strategy; coverage numbers stay project-set by design (D-26, D-56) |
 
 ## Open
 
 | Gap | Note |
 |---|---|
-| GAP-STORY User stories and use cases | Marked as a gap in K020 |
-| GAP-FE Frontend architecture | K042 states it remains open (architecture, state management, performance budgets) |
 | GAP-I18N Internationalisation | Not covered. Left open by design until a project serves more than one locale or time zone (D-56): no source content, and no pilot needed it |
 
 ## Profile backlog
@@ -65,7 +65,7 @@ Source content that waits for a technology profile that is deferred or not yet s
 | Profile | Waiting content | Source |
 |---|---|---|
 | 1. Hosting provider (next, D-56) | Monitoring adapted to the actual hosting environment; hosting environment in the profile set; production deploy gates (pilot 3's High finding); platform limits as project facts | D06 §10; D05 §5; D08; pilot-3-report.md |
-| 2. Next.js | `tsc` and ESLint conventions (GAP-CODE); frontend architecture (GAP-FE); server/client boundary, route handlers and server actions as endpoints; client-exposed env-var prefixes | D06 §5; D10 §2; pilot-3-report.md |
+| 2. Next.js | `tsc` and ESLint conventions (GAP-CODE); framework specifics of the frontend architecture (FE-ENG-002 records the decisions); server/client boundary, route handlers and server actions as endpoints; client-exposed env-var prefixes | D06 §5; D10 §2; pilot-3-report.md |
 | 3. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
 
 **Done (D-50):** K060 Supabase / PostgreSQL took its waiting content: Edge Function authentication (SEC-SUPA-009), storage bucket policies (SEC-SUPA-010), database grants (SEC-SUPA-003), RPC concurrency and idempotency guards (DB-SUPA-001) and row-level security probes (QA-SUPA-001). Doppler content was restored to K078 as an INFO example (D-44, B1), so no Doppler profile is waiting.

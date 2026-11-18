@@ -1,0 +1,50 @@
+{
+  "id": "REQ-007",
+  "source_ref": "SRS-4.2",
+  "name": "Users see only their orders",
+  "description": "x",
+  "priority": "P0",
+  "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "test_case_ids": [
+    "TC-014"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-007-1",
+      "text": "Non-owner gets 404"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "RUN-2026-11-12-03",
+      "environment": "local"
+    }
+  ],
+  "roles": [
+    "customer"
+  ],
+  "preconditions": [
+    "The customer is signed in",
+    "The customer has at least one order"
+  ],
+  "goal": "See the status of my own orders",
+  "alternate_flows": [
+    {
+      "condition": "The customer has no orders",
+      "steps": [
+        {
+          "step": "Open the orders page",
+          "expected_outcome": "An empty state says there are no orders"
+        }
+      ]
+    }
+  ],
+  "abuse_cases": [
+    "Change the order ID in the URL to read another customer's order"
+  ],
+  "journey_refs": [
+    "JRN-ORDERS-01"
+  ]
+}

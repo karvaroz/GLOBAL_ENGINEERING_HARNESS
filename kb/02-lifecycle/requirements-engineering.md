@@ -6,12 +6,12 @@ domains: [REQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K013, K016]
-related: [K021, K022, K023, K045, K076, K077, K093]
-sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, discovery/missing-coverage.md GAP-REQ]
+related: [K021, K022, K023, K039, K045, K076, K077, K093]
+sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, D07 §4, D08 §3 A06, D13 §3, discovery/missing-coverage.md GAP-REQ, discovery/missing-coverage.md GAP-STORY]
 supersedes: []
 ---
 
@@ -34,10 +34,11 @@ Rules that apply here without being repeated:
 | GOV-VOC-002, GOV-VOC-003 | Requirements use the P0–P3 priority scale, assigned by judgement |
 | QA-DEF-001 | Defect and gap register, including requirement defects |
 | QA-NFR-001 | Non-functional tests are measurable and use documented targets only |
+| QA-JRN-001 | End-to-end journeys per user type; use cases link to them in `journey_refs` |
 
 Acceptance criteria and edge cases are covered in K021. The requirement record format is `06-schemas/requirement.schema.json` (K093).
 
-**Open gap — user stories and use cases (GAP-STORY).** No story or use-case format is defined yet. Until one is, record requirements with K093 and describe user flows as journeys (QA-JRN-001).
+**Use cases (GAP-STORY).** A requirement can carry a use case in its K093 record: the roles involved (`roles`), `preconditions`, `goal`, `main_flow`, `alternate_flows`, `abuse_cases` and `journey_refs`. REQ-ENG-009 says when to fill them. The KB has no separate user-story format. A story sentence ("as a role, I want a goal, so that a business objective") can be read from `roles`, `goal` and `business_objective`. Splitting follows REQ-ENG-006 (one requirement per statement).
 
 ## Rules
 
@@ -141,3 +142,16 @@ Once a requirement has been accepted, record every later change to it: what chan
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** Change control (GAP-REQ). Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).
+
+### REQ-ENG-009 · SHOULD
+
+When a requirement describes how a user role interacts with the system, record it as a use case in its K093 record: the goal, the main flow from start to end with the expected outcome at each important step, the alternate flows (including error and recovery), the abuse cases, and the journeys that cover it. Take the content from the requirement's sources. Do not invent roles, steps or business rules (GOV-PRIN-002). Record a missing part as an outstanding question.
+
+- **Concepts:** C271, C200, C129
+- **Sources:** D07§4; D07§2; D08§3 A06; D13§3; missing-coverage.md GAP-STORY; decision-log D-56
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Requirements review: each requirement that describes a user interaction has the use-case fields, or an outstanding question for each missing part. Schema validation of the fields (K093).
+- **Enforceability:** E-JUDG
+- **Checks:** CHK-SCHEMA-VALID
+- **Note:** Use-case shape (GAP-STORY). The fields are optional in K093, so existing records stay valid. Abuse cases feed threat modeling (SEC-TM-003) and edge-case design (REQ-AC-006); journeys are tested under QA-JRN-001. Approved by Karina Vargas Rios on 2026-11-18 (D-59, GAP-STORY and GAP-FE pack).

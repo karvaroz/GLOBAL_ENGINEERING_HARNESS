@@ -87,6 +87,16 @@ W('requirement', 'invalid-change-without-approver', {**req,
     "change_history": [{"date": "2026-11-17", "change": "Added AC-002", "reason": "Security review"}]})
 W('requirement', 'valid-production-attested', {**req, "evidence_level": "VERIFIED_PRODUCTION", "evidence": [{"kind": "human_attestation", "ref": "ATT-1", "environment": "production", "attested_by": "human:ops-lead", "attested_at": "2026-11-12T10:00:00Z"}]})
 W('requirement', 'invalid-attestation-without-attester', {**req, "evidence_level": "VERIFIED_PRODUCTION", "evidence": [{"kind": "human_attestation", "ref": "ATT-1", "environment": "production"}]})
+uc = {"roles": ["customer"], "preconditions": ["The customer is signed in", "The customer has at least one order"],
+      "goal": "See the status of my own orders",
+      "main_flow": [{"step": "Open the orders page", "expected_outcome": "Only the customer's own orders are listed"},
+                    {"step": "Open one order", "expected_outcome": "The order details and status are shown"}],
+      "alternate_flows": [{"condition": "The customer has no orders",
+                           "steps": [{"step": "Open the orders page", "expected_outcome": "An empty state says there are no orders"}]}],
+      "abuse_cases": ["Change the order ID in the URL to read another customer's order"],
+      "journey_refs": ["JRN-ORDERS-01"]}
+W('requirement', 'valid-use-case', {**req, **uc})
+W('requirement', 'invalid-alternate-flow-without-main-flow', {**req, **{k: v for k, v in uc.items() if k != 'main_flow'}})
 
 W('trace-link', 'valid', {"from": "TC-014", "to": "REQ-007", "type": "VERIFIES"})
 W('trace-link', 'invalid-type', {"from": "TC-014", "to": "REQ-007", "type": "TESTS"})

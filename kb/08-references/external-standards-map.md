@@ -6,7 +6,7 @@ domains: [SEC, UX-A11Y, GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
@@ -31,7 +31,7 @@ This is the single place where external standards are pinned and mapped (D-17). 
 | OWASP WSTG | **v4.2** | wstg.owasp.org/v4.2; github.com/OWASP/wstg tag v4.2 `checklist/checklist.json` | v5.0 in development; `master` already uses different IDs (e.g. WSTG-INJT instead of WSTG-INPV). Do not mix the two. |
 | CWE Top 25 | **2025** | cwe.mitre.org/top25 | — |
 | CVSS | **4.0** | first.org/cvss | — |
-| WCAG | **2.2**, level AA | w3.org/WAI/standards-guidelines/wcag | WCAG 3 is a draft and is not used |
+| WCAG | **2.2**, level AA | w3.org/WAI/standards-guidelines/wcag; https://www.w3.org/TR/WCAG22/ (verified_on 2026-11-18) | WCAG 3 is a draft and is not used. Recommendation of 12 December 2024 (first published 5 October 2023); 4.1.1 removed. K044 holds the A/AA checklist (D-59) |
 | OWASP Developer Guide | **accessed 2026-11-12** | owasp.org | Has no version numbers. Pinned by access date (D-29), an explicit exception to D-17. Replaces the archived Secure Coding Practices (OUT-09). |
 | OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles verified 2026-11-18 against the official document ("Version 2026, December 2025", genai.owasp.org resource download) | Used by K054. Entries below. |
 | OWASP Top 10 for LLM Applications | **2026** (published 4 Aug 2026) | github.com/GenAI-Security-Project/GenAI-LLM-Top10, verified 2026-11-17 | Used by K054. Entries below. Resolves OUT-17a: the genai.owasp.org list page still showed 2025 entries; the project repository is authoritative. Do not mix 2025 and 2026 IDs. |
