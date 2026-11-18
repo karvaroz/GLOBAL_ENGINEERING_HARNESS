@@ -5,10 +5,10 @@ layer: meta
 domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
-status: draft
-version: 0.1.0
-owner: unassigned
-last_reviewed: 2026-11-12
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-11-18
 depends_on: []
 related: [K097, K013]
 sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3]
@@ -31,7 +31,7 @@ These conventions apply to every file under `kb/`. The machine-checkable parts a
 
 `knowledge-architecture.md` planned `vocabularies.yaml` and YAML rule blocks. W1 uses **JSON data files** and a **restricted front-matter syntax** instead. The reason is that the environment has no YAML or JSON-Schema library, and the operating principles forbid adding unjustified dependencies (GOV-PRIN-005). JSON needs no dependency, and the core KB checker uses only the Python standard library.
 
-Schema validation against fixtures uses `jsonschema` 4.23.0, a dev-only dependency approved on 2026-11-12. It is pinned in `kb/tools/requirements-dev.txt` and installed in the project-local `.venv`.
+Schema validation against fixtures uses `jsonschema` 4.23.0, a dev-only dependency approved on 2026-11-12. It is pinned in `kb/tools/requirements-dev.txt` and installed in the project-local `.venv`. Where that environment is not available (for example under WSL, since the `.venv` is a Windows one), the checks use whatever `jsonschema` is installed; without `referencing` they resolve `$ref`s with the older `RefResolver`, and a schema step that cannot run reports FAIL, never a silent pass (D-47 A4).
 
 ## 2. Front-matter (restricted YAML subset)
 
