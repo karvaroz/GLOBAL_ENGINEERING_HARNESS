@@ -26,7 +26,10 @@ it is a dynamic test and runs only where approved):
 or save the output of the Supabase MCP server's get_advisors or of the Management API's advisor endpoint.
 Secret values are never printed: findings name the file, line and kind only.
 """
-import argparse, base64, binascii, glob, json, os, re, subprocess, sys, tempfile
+import argparse, base64, binascii, glob, json, os, re, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
+from project_common import SECRET_PATTERNS, fmt, lineno, print_rows, read_text, tracked_files
 
 try:
     import tomllib
@@ -35,7 +38,6 @@ except ImportError:  # Python < 3.11
 
 DEFAULT_EXPOSED = ['public', 'graphql_public']  # Supabase CLI config template, verified 2026-11-18
 LEGACY_PUBLIC_FUNC_GRANTS = {'anon', 'authenticated', 'service_role'}
-MAX_BYTES = 2_000_000
 
 
 # ---------- SQL reading ----------
@@ -321,8 +323,8 @@ def replay(root):
 
 # ---------- key exposure ----------
 
-SECRET_KEY = re.compile(r'\bsb_secret_[A-Za-z0-9_-]{20,}')
-JWT = re.compile(r'\beyJ[A-Za-z0-9_-]{8,}\.(eyJ[A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{8,}')
+SECRET_KEY = dict(SECRET_PATTERNS)['Supabase secret key']
+JWT = dict(SECRET_PATTERNS)['JWT']
 PUBLIC_ENV = re.compile(r'\b(?:NEXT_PUBLIC|VITE|EXPO_PUBLIC|REACT_APP|NUXT_PUBLIC|PUBLIC|GATSBY)_[A-Z0-9_]*(?:SERVICE_ROLE|SECRET)[A-Z0-9_]*\b')
 SERVER_KEY_REF = re.compile(r'\b(?:SUPABASE_SERVICE_ROLE_KEY|SERVICE_ROLE_KEY|SUPABASE_SECRET_KEYS?|SB_SECRET_KEY)\b|[\'"]service_role[\'"]')
 USE_CLIENT = re.compile(r'^\s*[\'"]use client[\'"]')
@@ -336,31 +338,10 @@ def jwt_role(payload):
     return (data.get('role'), data.get('iss')) if isinstance(data, dict) else (None, None)
 
 
-def tracked_files(root):
-    try:
-        out = subprocess.run(['git', '-C', root, 'ls-files', '-z'], capture_output=True, check=True).stdout
-        return [os.path.join(root, p) for p in out.decode('utf-8', 'replace').split('\0') if p], 'git ls-files'
-    except (OSError, subprocess.CalledProcessError):
-        files = []
-        for d, dirs, fs in os.walk(root):
-            dirs[:] = [x for x in dirs if x not in ('.git', 'node_modules')]
-            files += [os.path.join(d, f) for f in fs]
-        return files, 'directory walk (not a git repository)'
 
 
-def read_text(p):
-    try:
-        if os.path.getsize(p) > MAX_BYTES:
-            return None
-        with open(p, 'rb') as f:
-            b = f.read()
-    except OSError:
-        return None
-    return None if b'\0' in b[:1024] else b.decode('utf-8', 'replace')
 
 
-def lineno(text, pos):
-    return text.count('\n', 0, pos) + 1
 
 
 def key_literals(text, rel):
@@ -428,8 +409,6 @@ def advisors(path):
 
 # ---------- run ----------
 
-def fmt(items, k=10):
-    return '; '.join(items[:k]) + (f'; … {len(items) - k} more' if len(items) > k else '')
 
 
 def run(root, build_dirs=(), advisors_json=None):
@@ -498,11 +477,6 @@ def run(root, build_dirs=(), advisors_json=None):
     return rows, detail
 
 
-def print_rows(rows):
-    for r in rows:
-        print(f"[{r['status']:<4}] {r['check']} (report-only): {r['message']}")
-    c = {s: sum(1 for r in rows if r['status'] == s) for s in ('PASS', 'FAIL', 'WARN', 'N/A')}
-    print(f"\nSummary: {c['PASS']} pass, {c['FAIL']} fail, {c['WARN']} warn, {c['N/A']} n/a")
 
 
 # ---------- self-test ----------

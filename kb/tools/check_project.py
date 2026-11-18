@@ -1,0 +1,645 @@
+"""Generic project checks (K100 group C): static, read-only checks of a target repository.
+
+  CHK-NEW-DEP-JUSTIFIED   GOV-PRIN-005, SEC-SUPPLY-006  each dependency added since --diff-base has a
+                                                        justification record (need, alternatives, licence,
+                                                        maintenance, vulnerabilities)
+  CHK-SUPPRESSION-WAIVER  GOV-EXC-002, GOV-PRIN-010     each suppression added since --diff-base cites a
+                                                        waiver ID that exists and has not expired; without
+                                                        --diff-base, an inventory of all suppressions
+  CHK-CI-LOCAL-PARITY     CICD-PIPE-002, CICD-GHA-007   the checks CI runs and the checks the local check
+                                                        script runs are the same set
+  CHK-LOG-SENSITIVE       SEC-LOG-001                   stored test-run logs hold no secrets or personal data
+
+Usage:
+  python -I kb/tools/check_project.py --root REPO [--diff-base REF] [--waivers DIR ...] [--dep-records DIR ...]
+         [--logs PATH ...] [--today YYYY-MM-DD] [--json OUT] [--strict]
+  python -I kb/tools/check_project.py --self-test
+
+Report-only (K100); --strict exits 1 on any FAIL. Standard library only (Python 3.11+ for tomllib). The
+repository is only read: committed changes are compared with `git diff BASE..HEAD`, so uncommitted work
+is never judged. Matched secret values are never printed.
+
+Defaults follow DOC-ENG-001: waivers in docs/registers/waivers, dependency records in
+docs/registers/dependencies, test runs in docs/test-runs (K016). A project with its own locations passes
+them (GOV-SSOT-002).
+
+Limits, by design: dependency manifests read are package.json, composer.json, pyproject.toml and
+requirements*.txt; a justification record is found by the package name and its five fields by keyword
+(there is no dependency-record schema yet); CI parity reads GitHub Actions `run:` steps and compares
+script names and known tool names, not what each command does (E-STRUCT); log patterns are high-signal
+only, and personal-data matches are WARN for a human to triage (E-TOOL).
+"""
+import argparse, datetime, fnmatch, json, os, re, shutil, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
+from project_common import SECRET_PATTERNS, fmt, git, lineno, print_rows, read_text, tracked_files
+
+try:
+    import tomllib
+except ImportError:  # Python < 3.11
+    tomllib = None
+
+WAIVER_ID = re.compile(r'\bWVR-[A-Za-z0-9-]*[A-Za-z0-9]')
+
+
+# ---------- CHK-NEW-DEP-JUSTIFIED ----------
+
+def manifest_deps(rel, text):
+    """Third-party dependency names declared in one manifest file."""
+    base = os.path.basename(rel)
+    names = set()
+    try:
+        if base == 'package.json':
+            d = json.loads(text)
+            for k in ('dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'):
+                for n, v in (d.get(k) or {}).items():
+                    if not str(v).startswith(('workspace:', 'file:', 'link:')):  # local packages are not third-party
+                        names.add(n)
+        elif base == 'composer.json':
+            d = json.loads(text)
+            for k in ('require', 'require-dev'):
+                names |= {n for n in (d.get(k) or {}) if n != 'php' and not n.startswith(('ext-', 'lib-'))}
+        elif base == 'pyproject.toml' and tomllib:
+            d = tomllib.loads(text)
+            pep = lambda s: re.match(r'^\s*([A-Za-z0-9][A-Za-z0-9._-]*)', s)
+            reqs = list(d.get('project', {}).get('dependencies', []))
+            for v in d.get('project', {}).get('optional-dependencies', {}).values():
+                reqs += v
+            for v in d.get('dependency-groups', {}).values():
+                reqs += [x for x in v if isinstance(x, str)]
+            names |= {pep(r).group(1).lower() for r in reqs if pep(r)}
+            poetry = d.get('tool', {}).get('poetry', {})
+            for k in ('dependencies', 'dev-dependencies'):
+                names |= {n.lower() for n in poetry.get(k, {}) if n.lower() != 'python'}
+            for g in poetry.get('group', {}).values():
+                names |= {n.lower() for n in g.get('dependencies', {})}
+        elif re.match(r'^requirements[\w.-]*\.txt$', base):
+            for ln in text.splitlines():
+                ln = ln.strip()
+                m = re.match(r'^([A-Za-z0-9][A-Za-z0-9._-]*)', ln)
+                if m and not ln.startswith(('#', '-')):
+                    names.add(m.group(1).lower())
+    except (ValueError, AttributeError) as e:  # unparsable manifest: reported by the caller as no names
+        return None, str(e)
+    return names, None
+
+
+def is_manifest(rel):
+    b = os.path.basename(rel)
+    return b in ('package.json', 'composer.json', 'pyproject.toml') or bool(re.match(r'^requirements[\w.-]*\.txt$', b))
+
+
+DEP_FIELDS = {'need': r'\b(why|need|needed|purpose|reason)', 'alternatives': r'alternative',
+              'licence': r'licen[cs]e', 'maintenance': r'maint(ained|enance|ainer)', 'vulnerabilities': r'vulnerab|advisor|audit'}
+
+
+def dep_records(root, dirs):
+    recs = []
+    for d in dirs:
+        p = os.path.join(root, d)
+        for dp, _, fs in os.walk(p):
+            for fn in fs:
+                t = read_text(os.path.join(dp, fn))
+                if t is not None:
+                    recs.append((os.path.relpath(os.path.join(dp, fn), root), t))
+    return recs
+
+
+def check_new_deps(root, diff_base, rec_dirs):
+    if not diff_base:
+        return 'N/A', 'needs --diff-base: the check judges dependencies added by a change', {}
+    changed = git(root, 'diff', '--name-only', f'{diff_base}..HEAD')
+    if changed is None:
+        return 'N/A', f'git diff {diff_base}..HEAD failed (not a git repository or unknown revision)', {}
+    new, errs = [], []
+    for rel in [x for x in changed.splitlines() if x and is_manifest(x) and not any(s in x.split('/') for s in ('node_modules', 'vendor'))]:
+        head = git(root, 'show', f'HEAD:{rel}')
+        if head is None:
+            continue  # manifest deleted
+        before = git(root, 'show', f'{diff_base}:{rel}') or ''
+        h, e1 = manifest_deps(rel, head)
+        b, e2 = manifest_deps(rel, before) if before else (set(), None)
+        if h is None:
+            errs.append(f'{rel}: unparsable ({e1})')
+            continue
+        new += [(rel, n) for n in sorted(h - (b or set()))]
+    if not new:
+        return ('WARN' if errs else 'PASS'), (f'no new dependencies since {diff_base}' + (f'; {fmt(errs)}' if errs else '')), {'new': []}
+    recs = dep_records(root, rec_dirs)
+    missing, partial, ok, detail = [], [], 0, []
+    for rel, n in new:
+        pat = re.compile(r'(?<![\w@/.-])' + re.escape(n) + r'(?![\w/-])', re.I)
+        hits = [(rp, t) for rp, t in recs if pat.search(t)]
+        if not hits:
+            missing.append(f'{n} ({rel})')
+            detail.append({'dependency': n, 'manifest': rel, 'record': None})
+            continue
+        text = '\n'.join(t for _, t in hits)
+        lack = [f for f, rx in DEP_FIELDS.items() if not re.search(rx, text, re.I)]
+        detail.append({'dependency': n, 'manifest': rel, 'record': [rp for rp, _ in hits], 'missing_fields': lack})
+        if lack:
+            partial.append(f'{n}: record lacks {", ".join(lack)}')
+        else:
+            ok += 1
+    where = ', '.join(rec_dirs)
+    msg = f'{len(new)} new dependencies since {diff_base}; {ok} justified'
+    if missing:
+        msg += f'; {len(missing)} without a record in {where}: {fmt(missing)}'
+    if partial:
+        msg += f'; {len(partial)} incomplete: {fmt(partial, 5)}'
+    if errs:
+        msg += f'; {fmt(errs, 3)}'
+    return ('FAIL' if missing else 'WARN' if partial or errs else 'PASS'), msg, {'new': detail}
+
+
+# ---------- CHK-SUPPRESSION-WAIVER ----------
+
+SUPPRESSIONS = [
+    ('eslint-disable', r'eslint-disable(?:-next-line|-line)?\b'), ('ts-ignore', r'@ts-(?:ignore|expect-error|nocheck)\b'),
+    ('biome-ignore', r'biome-ignore\b'), ('deno-lint-ignore', r'deno-lint-ignore\b'), ('noqa', r'#\s*noqa\b'),
+    ('type: ignore', r'#\s*type:\s*ignore\b'), ('nosec', r'#\s*nosec\b'), ('pylint disable', r'pylint:\s*disable\b'),
+    ('nosemgrep', r'\bnosemgrep\b'), ('gitleaks:allow', r'gitleaks:allow\b'), ('NOSONAR', r'\bNOSONAR\b'),
+    ('phpstan-ignore', r'@phpstan-ignore'), ('psalm-suppress', r'@psalm-suppress\b'), ('phpcs ignore', r'phpcs:(?:ignore|disable)\b'),
+    ('coverage ignore', r'(?:istanbul|c8|v8)\s+ignore\b|pragma:\s*no cover|@codeCoverageIgnore'),
+    ('skipped test', r'\b(?:it|test|describe)\.(?:skip|todo)\s*\(|\bx(?:it|describe|test)\s*\(|@pytest\.mark\.(?:skip|xfail)\b|markTestSkipped\s*\('),
+    ('focused test', r'\b(?:it|test|describe)\.only\s*\('),
+]
+SUPP_RX = [(k, re.compile(rx)) for k, rx in SUPPRESSIONS]
+IGNORE_FILES = {'.gitleaksignore', '.semgrepignore', '.trivyignore', '.snyk', '.eslintignore', '.prettierignore',
+                '.nsprc', 'phpstan-baseline.neon', 'psalm-baseline.xml', '.secrets.baseline', '.bandit'}
+CODE_EXT = ('.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.vue', '.svelte', '.py', '.php', '.go', '.rb',
+            '.java', '.kt', '.cs', '.rs', '.sql', '.sh', '.yml', '.yaml')
+
+
+def suppression_kind(rel, line):
+    if os.path.basename(rel) in IGNORE_FILES:
+        s = line.strip()
+        return 'ignore-file entry' if s and not s.startswith(('#', '//', '<!--', '<?xml')) else None
+    if not rel.endswith(CODE_EXT):
+        return None
+    for k, rx in SUPP_RX:
+        if rx.search(line):
+            return k
+    return None
+
+
+def load_waivers(root, dirs):
+    found, seen_dir = {}, False
+    for d in dirs:
+        p = os.path.join(root, d)
+        if not os.path.isdir(p):
+            continue
+        seen_dir = True
+        for fn in os.listdir(p):
+            if fn.endswith('.json'):
+                try:
+                    w = json.loads(open(os.path.join(p, fn), encoding='utf-8').read())
+                except (OSError, ValueError):
+                    continue
+                if isinstance(w, dict) and w.get('id'):
+                    found[w['id']] = w
+    return found, seen_dir
+
+
+def waiver_near(lines, i):
+    """Waiver ID on the suppression line or one of the two lines above it."""
+    for j in (i, i - 1, i - 2):
+        if 0 <= j < len(lines):
+            m = WAIVER_ID.search(lines[j])
+            if m:
+                return m.group(0)
+    return None
+
+
+def added_lines(root, diff_base):
+    """{path: [line numbers added]} for committed changes since diff_base."""
+    out = git(root, 'diff', '-U0', '--no-color', '--no-ext-diff', f'{diff_base}..HEAD')
+    if out is None:
+        return None
+    res, cur = {}, None
+    for ln in out.splitlines():
+        if ln.startswith('+++ '):
+            cur = ln[6:] if ln.startswith('+++ b/') else None
+        elif ln.startswith('@@') and cur:
+            m = re.match(r'^@@ -\S+ \+(\d+)(?:,(\d+))? @@', ln)
+            start, n = int(m.group(1)), int(m.group(2) or 1)
+            res.setdefault(cur, []).extend(range(start, start + n))
+    return res
+
+
+def check_suppressions(root, diff_base, waiver_dirs, today):
+    waivers, have_reg = load_waivers(root, waiver_dirs)
+    if diff_base:
+        added = added_lines(root, diff_base)
+        if added is None:
+            return 'N/A', f'git diff {diff_base}..HEAD failed (not a git repository or unknown revision)', {}
+        targets = [(rel, set(nums)) for rel, nums in added.items()]
+        scope = f'added since {diff_base}'
+    else:
+        files, _ = tracked_files(root)
+        targets = [(os.path.relpath(p, root), None) for p in files]
+        scope = 'whole tree (no --diff-base: inventory only)'
+    items = []
+    for rel, nums in targets:
+        if any(s in rel.split('/') for s in ('node_modules', 'vendor')):
+            continue
+        text = read_text(os.path.join(root, rel))
+        if text is None or (rel.endswith(('.yml', '.yaml')) and re.search(r'(?m)^rules:\s*$', text)):
+            continue  # unreadable, or a Semgrep rule file (its messages explain suppressions)
+        lines = text.split('\n')
+        for i, line in enumerate(lines):
+            if nums is not None and i + 1 not in nums:
+                continue
+            k = suppression_kind(rel, line)
+            if not k:
+                continue
+            wid = waiver_near(lines, i)
+            problem = None
+            if not wid:
+                problem = 'no waiver ID'
+            elif have_reg and wid not in waivers:
+                problem = f'{wid} not in the waiver register'
+            elif have_reg and str(waivers[wid].get('expires_at', '9999')) < today:
+                problem = f'{wid} expired {waivers[wid]["expires_at"]}'
+            items.append({'location': f'{rel}:{i + 1}', 'kind': k, 'waiver': wid, 'problem': problem})
+    bad = [f"{x['location']} {x['kind']}: {x['problem']}" for x in items if x['problem']]
+    kinds = {}
+    for x in items:
+        kinds[x['kind']] = kinds.get(x['kind'], 0) + 1
+    summary = ', '.join(f'{k} ×{v}' for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]))
+    msg = f'{len(items)} suppressions {scope}' + (f' ({summary})' if summary else '')
+    note = '' if have_reg or not any(x['waiver'] for x in items) else f'; waiver IDs not resolvable: no register in {", ".join(waiver_dirs)}'
+    if bad:
+        msg += f'; {len(bad)} without a valid waiver: {fmt(bad)}'
+    status = 'PASS' if not bad and not note else ('FAIL' if diff_base and bad else 'WARN')
+    return status, msg + note, {'suppressions': items}
+
+
+# ---------- CHK-CI-LOCAL-PARITY ----------
+
+LOCAL_NAMES = ['check', 'checks', 'verify', 'validate', 'ci', 'quality', 'check:all', 'verify:all', 'precommit', 'pre-commit']
+CHECK_LIKE = re.compile(r'lint|format|fmt|prettier|type|tsc|test|spec|e2e|audit|build|check|verify|analy|stan|psalm|phpcs|cs-|ruff|mypy|semgrep|gitleaks|secret|sast|trivy|vuln', re.I)
+TOOLS = ['eslint', 'prettier', 'tsc', 'vitest', 'jest', 'playwright', 'phpstan', 'psalm', 'phpcs', 'php-cs-fixer', 'phpunit',
+         'pest', 'ruff', 'mypy', 'pytest', 'semgrep', 'gitleaks', 'trivy', 'biome', 'deno', 'actionlint', 'shellcheck']
+PM_RUN = re.compile(r'\b(npm|pnpm|yarn|bun)\b((?:\s+-{1,2}[\w-]+(?:[=\s][^\s-][^\s]*)?)*)\s+(?:run(?:-script)?\s+)?([A-Za-z0-9:._-]+)')
+PM_SKIP = {'install', 'i', 'ci', 'add', 'exec', 'dlx', 'x', 'create', 'init', 'publish', 'config', 'set', 'cache', 'version', 'workspace', 'run', 'why', 'outdated'}
+
+
+def tokens(cmd, scripts):
+    """Check tokens a shell command runs: package-manager scripts (expanded through `scripts`) and known tools."""
+    out = set()
+    for m in PM_RUN.finditer(cmd):
+        name = m.group(3)
+        if name in PM_SKIP or name.startswith('-'):
+            continue
+        if name == 'audit':
+            out.add('audit')
+            continue
+        out.add(f'script:{name}')
+    for m in re.finditer(r'\b(?:run-s|run-p|npm-run-all(?:\s+-[sp])?)\s+([^&|;]+)', cmd):
+        for pat in m.group(1).split():
+            if not pat.startswith('-'):
+                out |= {f'script:{n}' for n in scripts if fnmatch.fnmatch(n, pat)} or {f'script:{pat}'}
+    for m in re.finditer(r'\bcomposer\s+(?:run-script\s+|run\s+)?([A-Za-z0-9:._-]+)', cmd):
+        n = m.group(1)
+        if n not in ('install', 'update', 'require', 'dump-autoload', 'config', 'global'):
+            out.add('audit' if n == 'audit' else f'script:{n}')
+    for m in re.finditer(r'(?:^|&&\s*|\s)@([A-Za-z0-9:._-]+)', cmd):  # composer script reference (@name)
+        if m.group(1) not in ('php', 'composer', 'putenv') and m.group(1) in scripts:
+            out.add(f'script:{m.group(1)}')
+    for m in re.finditer(r'\bmake\s+([A-Za-z0-9_.-]+)', cmd):
+        out.add(f'make:{m.group(1)}')
+    for t in TOOLS:
+        if re.search(rf'(?<![\w-]){re.escape(t)}(?![\w-])', cmd):
+            out.add(f'tool:{t}')
+    return out
+
+
+def expand(toks, scripts, seen=None):
+    seen = set() if seen is None else seen
+    res = set()
+    for t in toks:
+        if t in seen:
+            continue
+        seen.add(t)
+        res.add(t)
+        if t.startswith('script:') and t[7:] in scripts:
+            res |= expand(tokens(scripts[t[7:]], scripts), scripts, seen)
+    return res
+
+
+def workflow_commands(text):
+    """Commands from GitHub Actions `run:` steps (single-line and block scalars), without a YAML parser."""
+    cmds, lines, i = [], text.split('\n'), 0
+    while i < len(lines):
+        m = re.match(r'^\s*(?:-\s+)?run:\s*(.*)$', lines[i])
+        if not m:
+            i += 1
+            continue
+        key_col, val = lines[i].index('run:'), m.group(1).strip()
+        i += 1
+        if val[:1] in ('|', '>'):
+            block = []
+            while i < len(lines) and (not lines[i].strip() or len(lines[i]) - len(lines[i].lstrip()) > key_col):
+                block.append(lines[i].strip())
+                i += 1
+            cmds.append('\n'.join(block))
+        else:
+            cmds.append(val.strip('\'"'))
+    return cmds
+
+
+def local_scripts(root):
+    scripts, sources = {}, []
+    p = os.path.join(root, 'package.json')
+    if os.path.exists(p):
+        try:
+            scripts.update(json.load(open(p, encoding='utf-8')).get('scripts') or {})
+            sources.append('package.json')
+        except ValueError:
+            pass
+    p = os.path.join(root, 'composer.json')
+    if os.path.exists(p):
+        try:
+            for k, v in (json.load(open(p, encoding='utf-8')).get('scripts') or {}).items():
+                scripts.setdefault(k, ' && '.join(v) if isinstance(v, list) else str(v))
+            sources.append('composer.json')
+        except ValueError:
+            pass
+    p = os.path.join(root, 'Makefile')
+    make = {}
+    if os.path.exists(p):
+        cur = None
+        for ln in open(p, encoding='utf-8', errors='replace'):
+            m = re.match(r'^([A-Za-z0-9_.-]+)\s*:(?!=)', ln)
+            if m:
+                cur = m.group(1)
+                make[cur] = ''
+            elif cur and ln.startswith('\t'):
+                make[cur] += ln.strip() + ' && '
+        sources.append('Makefile')
+    return scripts, make, sources
+
+
+def check_ci_parity(root):
+    wf = sorted(x for x in os.listdir(os.path.join(root, '.github', 'workflows'))) if os.path.isdir(os.path.join(root, '.github', 'workflows')) else []
+    wf = [x for x in wf if x.endswith(('.yml', '.yaml'))]
+    if not wf:
+        return 'N/A', 'no GitHub Actions workflows (.github/workflows); other CI platforms are not read yet', {}
+    scripts, make, sources = local_scripts(root)
+    ci = set()
+    for f in wf:
+        for c in workflow_commands(open(os.path.join(root, '.github', 'workflows', f), encoding='utf-8', errors='replace').read()):
+            ci |= tokens(c, scripts)
+    ci = {t for t in expand(ci, scripts) if CHECK_LIKE.search(t)}
+    for t in [t for t in ci if t.startswith('make:') and t[5:] in make]:
+        ci |= {x for x in tokens(make[t[5:]], scripts) if CHECK_LIKE.search(x)}
+    entry = next((f'script:{n}' for n in LOCAL_NAMES if n in scripts), None) or \
+        next((f'make:{n}' for n in LOCAL_NAMES if n in make), None)
+    detail = {'workflows': wf, 'ci_checks': sorted(ci), 'local_entry': entry}
+    if not entry:
+        return 'WARN', (f'{len(ci)} checks in {len(wf)} workflows but no local check script '
+                        f'(looked for {", ".join(LOCAL_NAMES)} in {", ".join(sources) or "package.json, composer.json, Makefile"})'), detail
+    body = scripts.get(entry[7:]) if entry.startswith('script:') else make.get(entry[5:], '')
+    local = {t for t in expand(tokens(body, scripts) | {entry}, scripts) if CHECK_LIKE.search(t)}
+    if entry.startswith('make:'):
+        local |= {x for x in tokens(body, scripts) if CHECK_LIKE.search(x)}
+    detail['local_checks'] = sorted(local)
+    # Calling the local entry point from CI covers everything it runs.
+    ci_only = sorted(ci - local)
+    local_only = sorted(local - ci - {entry})
+    detail.update(ci_only=ci_only, local_only=local_only)
+    if not ci_only and not local_only:
+        return 'PASS', f'CI and the local entry point ({entry}) run the same {len(local)} checks [{len(wf)} workflows]', detail
+    msg = f'local entry point {entry}; {len(wf)} workflows'
+    if ci_only:
+        msg += f'; in CI only ({len(ci_only)}): {fmt(ci_only)}'
+    if local_only:
+        msg += f'; local only ({len(local_only)}): {fmt(local_only)}'
+    return 'WARN', msg, detail
+
+
+# ---------- CHK-LOG-SENSITIVE ----------
+
+EMAIL = re.compile(r'\b[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})\b')  # letters-only TLD: not pkg@1.2.3
+SAFE_DOMAIN = re.compile(r'(?:^|\.)(?:example\.(?:com|org|net)|example|test|invalid|localhost|local|users\.noreply\.github\.com)$', re.I)
+HOME_PATH = re.compile(r'(?:/home/|/Users/|[A-Za-z]:\\Users\\)([A-Za-z0-9._-]+)')
+CARD = re.compile(r'\b(?:\d{4}[ -]){3}\d{1,7}\b|\b[3-6]\d{14,15}\b')
+
+
+def luhn(num):
+    d = [int(c) for c in num if c.isdigit()]
+    if len(set(d)) < 2:
+        return False
+    s = sum(x if i % 2 == 0 else (x * 2 - 9 if x * 2 > 9 else x * 2) for i, x in enumerate(reversed(d)))
+    return s % 10 == 0
+
+
+def check_logs(root, paths):
+    files = []
+    for p in paths:
+        ap = os.path.join(root, p)
+        if os.path.isfile(ap):
+            files.append(ap)
+        elif os.path.isdir(ap):
+            files += [os.path.join(dp, f) for dp, _, fs in os.walk(ap) for f in fs]
+    if not files:
+        return 'N/A', f'no test-run logs at {", ".join(paths)}', {}
+    fails, warns, n = [], [], 0
+    for p in sorted(files):
+        t = read_text(p)
+        if t is None:
+            continue
+        n += 1
+        rel = os.path.relpath(p, root)
+        for kind, rx in SECRET_PATTERNS:
+            for m in rx.finditer(t):
+                fails.append(f'{rel}:{lineno(t, m.start())} {kind}')
+        for m in EMAIL.finditer(t):
+            if not SAFE_DOMAIN.search(m.group(1)) and not m.group(0).lower().startswith(('noreply', 'no-reply')):
+                warns.append(f'{rel}:{lineno(t, m.start())} email address')
+        for m in CARD.finditer(t):
+            if luhn(m.group(0)):
+                warns.append(f'{rel}:{lineno(t, m.start())} possible card number')
+        for m in HOME_PATH.finditer(t):
+            if m.group(1) not in ('runner', 'runneradmin', 'ubuntu', 'node', 'root'):
+                warns.append(f'{rel}:{lineno(t, m.start())} home-directory path (OS username)')
+    msg = f'{n} log files'
+    if fails:
+        msg += f'; {len(fails)} secret matches: {fmt(fails)}'
+    if warns:
+        msg += f'; {len(warns)} personal-data matches to triage: {fmt(warns, 5)}'
+    return ('FAIL' if fails else 'WARN' if warns else 'PASS'), msg + ('' if fails or warns else '; no secret or personal-data pattern'), \
+        {'secrets': fails, 'personal_data': warns}
+
+
+# ---------- run ----------
+
+def run(root, diff_base=None, waivers=('docs/registers/waivers',), dep_dirs=('docs/registers/dependencies',),
+        logs=('docs/test-runs',), today=None):
+    today = today or datetime.date.today().isoformat()
+    rows, detail = [], {}
+    for cid, fn in (('CHK-NEW-DEP-JUSTIFIED', lambda: check_new_deps(root, diff_base, list(dep_dirs))),
+                    ('CHK-SUPPRESSION-WAIVER', lambda: check_suppressions(root, diff_base, list(waivers), today)),
+                    ('CHK-CI-LOCAL-PARITY', lambda: check_ci_parity(root)),
+                    ('CHK-LOG-SENSITIVE', lambda: check_logs(root, list(logs)))):
+        st, msg, d = fn()
+        rows.append({'check': cid, 'status': st, 'message': msg})
+        detail[cid] = d
+    return rows, detail
+
+
+# ---------- self-test ----------
+
+def _write(d, files):
+    for rel, text in files.items():
+        p = os.path.join(d, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(text)
+
+
+def _git(d, *a):
+    subprocess.run(['git', '-C', d, *a], check=True, capture_output=True,
+                   env={**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.com',
+                        'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.com'})
+
+
+WF = """name: ci
+on: [pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - name: checks
+        run: |
+          npm run lint
+          npm run typecheck
+      - run: npm test
+"""
+
+
+def _repo(d, good):
+    pkg_base = {'name': 'x', 'scripts': {'lint': 'eslint .', 'typecheck': 'tsc --noEmit', 'test': 'vitest run',
+                                         'check': 'npm run lint && npm run typecheck && npm test'},
+                'dependencies': {'left-pad': '1.0.0'}}
+    _write(d, {'package.json': json.dumps(pkg_base), '.github/workflows/ci.yml': WF,
+               'src/a.ts': 'export const a = 1\n',
+               'docs/registers/waivers/WVR-OK-1.json': json.dumps({'id': 'WVR-OK-1', 'expires_at': '2099-01-01'}),
+               'docs/registers/waivers/WVR-OLD-1.json': json.dumps({'id': 'WVR-OLD-1', 'expires_at': '2020-01-01'})})
+    _git(d, 'init', '-q')
+    _git(d, 'add', '-A')
+    _git(d, 'commit', '-q', '-m', 'base')
+    pkg = json.loads(json.dumps(pkg_base))
+    pkg['dependencies']['zod'] = '3.0.0'
+    pkg['devDependencies'] = {'@scope/tool': '1.0.0', 'local-lib': 'workspace:*'}
+    files = {'package.json': json.dumps(pkg)}
+    if good:
+        files.update({
+            'docs/registers/dependencies/zod.md': '# zod\nWhy needed: input validation. Alternatives: in-house. Licence: MIT. '
+                                                  'Maintenance: active. Vulnerabilities: none (npm audit).\n',
+            'docs/registers/dependencies/scope-tool.json': json.dumps({'package': '@scope/tool', 'need': 'x', 'alternatives': 'none',
+                                                                       'license': 'MIT', 'maintenance': 'ok', 'vulnerabilities': 'none'}),
+            'src/a.ts': 'export const a = 1\n// WVR-OK-1: reviewed false positive\n// eslint-disable-next-line no-console\nconsole.log(a)\n',
+            'docs/test-runs/RUN-2026-01-01-01.txt': 'ok 12 tests; user test@example.com; installed left-pad@0.0.3; ran in /home/runner/work\n',
+        })
+    else:
+        files.update({
+            'docs/registers/dependencies/zod.md': '# zod\nWhy needed: validation.\n',
+            'src/a.ts': 'export const a = 1 // @ts-ignore\n/* eslint-disable */\nit.skip("x", () => {}) // WVR-OLD-1\n'
+                        'test.only("y", () => {}) // WVR-NOPE-9\n',
+            '.gitleaksignore': 'abc123:src/a.ts:generic-api-key:1\n',
+            '.semgrep/rules.yml': 'rules:\n  - id: r\n    message: mark the line // nosemgrep: r -- <reason>\n',
+            'docs/test-runs/RUN-2026-01-01-01.txt': 'login with pass' + 'word=hunter22secret for jane.doe@realmail.org\n'
+                                                    'card 4111 1111 1111 1111 at /home/jdoe/app\n',
+        })
+        pkg['scripts']['check'] = 'npm run lint'
+        pkg['scripts']['format'] = 'prettier --check .'
+        files['package.json'] = json.dumps(pkg)
+    _write(d, files)
+    _git(d, 'add', '-A')
+    _git(d, 'commit', '-q', '-m', 'change')
+
+
+def self_test():
+    probs = []
+    if not shutil.which('git'):
+        return ['git not installed: self-test needs it']
+    if tokens('@lint && @stan', {'lint': 'sh tools/lint.sh', 'stan': 'phpstan analyse'}) != {'script:lint', 'script:stan'}:
+        probs.append('composer @script references not read')
+    with tempfile.TemporaryDirectory() as t:
+        g, b = os.path.join(t, 'good'), os.path.join(t, 'bad')
+        _repo(g, True)
+        _repo(b, False)
+        rows, det = run(g, 'HEAD~1', today='2026-11-18')
+        st = {r['check']: r for r in rows}
+        for c, r in st.items():
+            if r['status'] != 'PASS':
+                probs.append(f'good repo: {c} {r["status"]}: {r["message"]}')
+        new = {x['dependency'] for x in det['CHK-NEW-DEP-JUSTIFIED'].get('new', [])}
+        if new != {'zod', '@scope/tool'}:
+            probs.append(f'good repo: new dependencies wrong (workspace package must be skipped): {sorted(new)}')
+
+        rows, det = run(b, 'HEAD~1', today='2026-11-18')
+        st = {r['check']: r for r in rows}
+        if st['CHK-NEW-DEP-JUSTIFIED']['status'] != 'FAIL' or '@scope/tool' not in st['CHK-NEW-DEP-JUSTIFIED']['message'] \
+                or 'zod: record lacks' not in st['CHK-NEW-DEP-JUSTIFIED']['message']:
+            probs.append(f'bad repo: NEW-DEP: {st["CHK-NEW-DEP-JUSTIFIED"]["message"]}')
+        m = st['CHK-SUPPRESSION-WAIVER']['message']
+        if st['CHK-SUPPRESSION-WAIVER']['status'] != 'FAIL':
+            probs.append('bad repo: SUPPRESSION not FAIL')
+        for want in ('ts-ignore: no waiver ID', 'eslint-disable: no waiver ID', 'WVR-OLD-1 expired', 'WVR-NOPE-9 not in the waiver register',
+                     'ignore-file entry: no waiver ID'):
+            if want not in m:
+                probs.append(f'bad repo: SUPPRESSION missed "{want}"')
+        p = st['CHK-CI-LOCAL-PARITY']
+        if p['status'] != 'WARN' or 'script:typecheck' not in p['message'] or 'script:test' not in p['message']:
+            probs.append(f'bad repo: CI-PARITY should report typecheck and test as CI only: {p["message"]}')
+        m = st['CHK-LOG-SENSITIVE']['message']
+        if st['CHK-LOG-SENSITIVE']['status'] != 'FAIL':
+            probs.append('bad repo: LOG not FAIL')
+        for want in ('password assignment', 'email address', 'possible card number', 'home-directory path'):
+            if want not in m:
+                probs.append(f'bad repo: LOG missed {want}')
+        if any('.semgrep/' in x['location'] for x in det['CHK-SUPPRESSION-WAIVER']['suppressions']):
+            probs.append('bad repo: a Semgrep rule file was counted as a suppression')
+        if 'hunter22' in json.dumps(det) or 'jane.doe' in json.dumps(det):
+            probs.append('bad repo: a sensitive value was printed')
+
+        rows, _ = run(b, None, today='2026-11-18')
+        st = {r['check']: r for r in rows}
+        if st['CHK-NEW-DEP-JUSTIFIED']['status'] != 'N/A' or st['CHK-SUPPRESSION-WAIVER']['status'] != 'WARN':
+            probs.append('no diff base: NEW-DEP must be N/A and SUPPRESSION an inventory (WARN)')
+    return probs
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--diff-base', help='compare committed changes BASE..HEAD (NEW-DEP, SUPPRESSION)')
+    ap.add_argument('--waivers', action='append', help='waiver register folder (default docs/registers/waivers)')
+    ap.add_argument('--dep-records', action='append', help='dependency records folder (default docs/registers/dependencies)')
+    ap.add_argument('--logs', action='append', help='test-run log file or folder (default docs/test-runs)')
+    ap.add_argument('--today', default=datetime.date.today().isoformat())
+    ap.add_argument('--json', help='write rows and details to this file (keep it outside the repository)')
+    ap.add_argument('--strict', action='store_true', help='exit 1 on any FAIL')
+    ap.add_argument('--self-test', action='store_true')
+    a = ap.parse_args()
+    if a.self_test:
+        probs = self_test()
+        print('\n'.join(probs) if probs else 'self-test: good repository clean, every planted problem caught')
+        return 1 if probs else 0
+    root = os.path.abspath(a.root)
+    rows, detail = run(root, a.diff_base, a.waivers or ['docs/registers/waivers'],
+                       a.dep_records or ['docs/registers/dependencies'], a.logs or ['docs/test-runs'], a.today)
+    print_rows(rows)
+    if a.json:
+        with open(a.json, 'w', encoding='utf-8') as f:
+            json.dump({'root': root, 'rows': rows, 'detail': detail}, f, indent=2)
+    return 1 if a.strict and any(r['status'] == 'FAIL' for r in rows) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

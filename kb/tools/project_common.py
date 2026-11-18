@@ -1,0 +1,67 @@
+"""Helpers shared by the project checks (K100 group C): check_supabase.py and check_project.py.
+
+Read-only: list a repository's files, read text safely, run git read commands, print report rows.
+Standard library only.
+"""
+import os, re, subprocess
+
+MAX_BYTES = 2_000_000
+SKIP_DIRS = {'.git', 'node_modules', 'vendor'}
+
+# High-signal secret patterns (no generic entropy rules). The private-key header is split so this file
+# never contains the literal string.
+SECRET_PATTERNS = [
+    ('private key', re.compile('-----BEGIN (?:RSA |EC |OPENSSH |DSA )?' + 'PRIV' + 'ATE KEY-----')),
+    ('AWS access key', re.compile(r'\bAKIA[0-9A-Z]{16}\b')),
+    ('GitHub token', re.compile(r'\bgh[pousr]_[A-Za-z0-9]{36,}\b')),
+    ('Slack token', re.compile(r'\bxox[abposr]-[A-Za-z0-9-]{10,}\b')),
+    ('Supabase secret key', re.compile(r'\bsb_secret_[A-Za-z0-9_-]{20,}')),
+    ('JWT', re.compile(r'\beyJ[A-Za-z0-9_-]{8,}\.(eyJ[A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{8,}')),
+    ('bearer token', re.compile(r'\bBearer\s+[A-Za-z0-9._~+/-]{20,}=*')),
+    ('password assignment', re.compile(r'(?i)\b(?:password|passwd|pwd)\s*[:=]\s*["\']?(?!\*{3}|<|\$\{|\[REDACTED)[^\s"\']{6,}')),
+]
+
+
+def git(root, *args):
+    """Output of a read-only git command, or None if git or the revision is not available."""
+    try:
+        return subprocess.run(['git', '-C', root, *args], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def tracked_files(root):
+    out = git(root, 'ls-files', '-z')
+    if out is not None:
+        return [os.path.join(root, p) for p in out.split('\0') if p], 'git ls-files'
+    files = []
+    for d, dirs, fs in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        files += [os.path.join(d, f) for f in fs]
+    return files, 'directory walk (not a git repository)'
+
+
+def read_text(p):
+    try:
+        if os.path.getsize(p) > MAX_BYTES:
+            return None
+        with open(p, 'rb') as f:
+            b = f.read()
+    except OSError:
+        return None
+    return None if b'\0' in b[:1024] else b.decode('utf-8', 'replace')
+
+
+def lineno(text, pos):
+    return text.count('\n', 0, pos) + 1
+
+
+def fmt(items, k=10):
+    return '; '.join(items[:k]) + (f'; … {len(items) - k} more' if len(items) > k else '')
+
+
+def print_rows(rows):
+    for r in rows:
+        print(f"[{r['status']:<4}] {r['check']} (report-only): {r['message']}")
+    c = {s: sum(1 for r in rows if r['status'] == s) for s in ('PASS', 'FAIL', 'WARN', 'N/A')}
+    print(f"\nSummary: {c['PASS']} pass, {c['FAIL']} fail, {c['WARN']} warn, {c['N/A']} n/a")

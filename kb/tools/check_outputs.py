@@ -461,7 +461,8 @@ def self_test():
               'CHK-NO-SECRETS-IN-OUTPUTS': 'FAIL', 'CHK-VERIFIER-INDEPENDENT': 'FAIL',
               'CHK-OWNER-REF': 'FAIL'}
     try:  # D-47 A4: when jsonschema is installed the schema step must really run, on good and bad alike
-        import jsonschema  # noqa: F401
+        import jsonschema
+        del jsonschema  # only checks that it is installed
     except ImportError:
         pass
     else:

@@ -27,7 +27,7 @@ Three groups:
 |---|---|---|
 | A. KB checks | This knowledge base | `kb/tools/kb_check.py` |
 | B. Harness-output checks | A project's harness registers and reports | `kb/tools/check_outputs.py` (`--strict` makes FAIL exit 1) |
-| C. Project checks | A target repository | Project tooling, chosen from K111. Harness implementation so far: the four Supabase checks in `kb/tools/check_supabase.py` (K060) |
+| C. Project checks | A target repository | Project tooling, chosen from K111. Harness implementations: `kb/tools/check_project.py` (CHK-NEW-DEP-JUSTIFIED, CHK-SUPPRESSION-WAIVER, CHK-CI-LOCAL-PARITY, CHK-LOG-SENSITIVE) and `kb/tools/check_supabase.py` (the four Supabase checks, K060). Both read the repository only |
 
 **Mode columns:** *Before D-40* is the mode until 2026-11-17; *Mode* is the mode approved in D-40 and now in effect. Evidence for each change comes from the W6 pilot (`discovery/w6-pilot-report.md`). Blocking harness-output checks are enforced by `check_outputs.py --strict`.
 
@@ -55,7 +55,7 @@ Three groups:
 | CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
 | CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
-| CHK-KB-PROJECT-CHECKS | `check_supabase.py` self-test catches every planted problem (D-50) | — (new) | Blocking | — |
+| CHK-KB-PROJECT-CHECKS | `check_supabase.py` and `check_project.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
 
 ## B. Harness-output checks (§6.2)
 
@@ -87,21 +87,21 @@ W6 pilot on one mature repository: only CHK-MIGRATION-REVERSIBLE produced candid
 | CHK-SECRETS-HISTORY | SEC-SECRETS-001 | Report-only | Report-only | Same |
 | CHK-DEPS-VULN | SEC-SUPPLY-002 | Report-only | Report-only | Same |
 | CHK-LOCKFILE | SEC-SUPPLY-005 | Report-only | Report-only | Same |
-| CHK-NEW-DEP-JUSTIFIED | GOV-PRIN-005, SEC-SUPPLY-006 | Not run | Report-only | Implement first |
+| CHK-NEW-DEP-JUSTIFIED | GOV-PRIN-005, SEC-SUPPLY-006 | Not run | Report-only | `check_project.py --diff-base`: dependencies added to package.json, composer.json, pyproject.toml or requirements files need a record in `docs/registers/dependencies` with the five SEC-SUPPLY-006 fields (found by keyword; no record schema yet). First runs (2026-11-18, three repositories' task diffs): no new dependency, so not graded |
 | CHK-LICENSE | SEC-SUPPLY-004 | Not run | Report-only | Needs a licence policy |
 | CHK-LINT-FORMAT-TYPES | CQ-QUAL-002 | Report-only | **Follow the project's own CI mode** | — |
-| CHK-SUPPRESSION-WAIVER | GOV-EXC-002 | Not run | Report-only | Implement first |
+| CHK-SUPPRESSION-WAIVER | GOV-EXC-002 | Not run | Report-only | `check_project.py`: with `--diff-base`, each added suppression (lint, type, scanner and coverage comments, skipped or focused tests, ignore-file and baseline entries) needs a waiver ID on its line or the two above, present in the register and unexpired; without it, an inventory. First runs: the KB's own diff had 2 true positives (fixed); whole-tree inventories of the two pilot repositories found 42 and 192 suppressions, none citing a waiver ID (both projects record a reason instead), untriaged. 2 false positives (Semgrep rule messages) fixed before recording |
 | CHK-SAST-NEW | SEC-BASE-010 | Report-only | Report-only | 0 of 0 in two pilots: a pilot on a less mature repository |
 | CHK-BUILD | CICD-PIPE-003 | Not run | **Follow the project's own CI mode** | — |
 | CHK-TESTS-CRITICAL | QA-STRAT-003 | Report-only | **Follow the project's own CI mode** | — |
 | CHK-COVERAGE-REPORT | QA-STRAT-004 | Not run | Report-only, permanently | Never a pass criterion (QA-STRAT-004) |
-| CHK-CI-LOCAL-PARITY | CICD-PIPE-002 | Not run | Report-only | Implement first |
+| CHK-CI-LOCAL-PARITY | CICD-PIPE-002 | Not run | Report-only | `check_project.py`: compares check-like script and tool names in GitHub Actions `run:` steps with the local entry point (`check`, `verify`, `ci` … in package.json, composer.json or Makefile), expanded through the scripts it calls (E-STRUCT). First runs: pilot 3 repository has no local entry point (12 checks in CI); pilot 2 repository's local `check` lacks 4 that CI runs. Both untriaged. A Composer `@script` false positive fixed before recording |
 | CHK-NO-PROD-AUTODEPLOY | GOV-AUTH-006 | Report-only | Report-only | Definition covers hosting-provider Git deploys (D-49). Pilot 3: 1 TP; the W6 "0 findings" is a probable false negative |
 | CHK-MIGRATION-REVERSIBLE | REL-DEPLOY-005 | Report-only | **Report-only, permanently; review item (E-JUDG)** | Pilot 2: two script implementations of the D-39 definition gave 1 TP / 3 FP and 0 TP / 1 FP (missed the TP) on free-text rollback notes (D-47) |
 | CHK-SEC-HEADERS | SEC-BASE-003 | Not run | Report-only | Needs an authorized environment (GOV-AUTH-003) |
 | CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Not run in pilot 2: next pilot |
 | CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL) |
-| CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | Implement first |
+| CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
 | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
 | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |
