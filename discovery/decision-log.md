@@ -1208,7 +1208,7 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 
 ## D-67 pilot record (2026-11-18)
 
-Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (release checksum verified) ran **offline** (offline databases, no network namespace) over 14 lockfiles in 6 of the owner's current repositories: 10 npm/Composer lockfiles compared with `npm audit --package-lock-only` and `composer audit --locked`, plus 2 `uv.lock` (OSV only; the harness has no Python audit) and 2 `deno.lock` (not scannable: no OSV extractor and no native Deno audit). Repository and package details stay in private notes outside this repository.
+Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (release checksum verified) ran **offline** (offline databases, inside a namespace with no network) over 14 lockfiles in 6 of the owner's current repositories: 10 npm/Composer lockfiles compared with `npm audit --package-lock-only` and `composer audit --locked`, plus 2 `uv.lock` (OSV only; the harness has no Python audit) and 2 `deno.lock` (not scannable: no OSV extractor and no native Deno audit). Repository and package details stay in private notes outside this repository.
 
 | Measure | Result |
 |---|---|
