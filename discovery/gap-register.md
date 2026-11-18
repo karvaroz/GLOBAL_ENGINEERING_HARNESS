@@ -50,7 +50,7 @@
 | GAP-STORY User stories and use cases | Marked as a gap in K020 |
 | GAP-FE Frontend architecture | K042 states it remains open (architecture, state management, performance budgets) |
 | GAP-I18N Internationalisation | Not covered |
-| GAP-CODE Coding conventions | Belongs in technology profiles (K061); only the GitHub Actions profile exists |
+| GAP-CODE Coding conventions | Belongs in technology profiles (K061). Three profiles exist: K062 GitHub Actions, K063 PHP / Composer (CQ-PHP-001, CQ-PHP-002) and K060 Supabase / PostgreSQL (SQL in privileged functions only). Other stacks have none yet |
 
 GAP-CODE is open in the KB on purpose: coding conventions are stack-specific and belong in technology profiles (D-14, K061).
 
