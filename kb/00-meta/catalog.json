@@ -502,6 +502,14 @@
       "status": "written"
     },
     {
+      "id": "K087",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/dependency-record.schema.json",
+      "title": "Dependency record schema",
+      "status": "written"
+    },
+    {
       "id": "K088",
       "layer": "schema",
       "layer_order": 6,

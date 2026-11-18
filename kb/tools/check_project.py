@@ -24,8 +24,8 @@ docs/registers/dependencies, test runs in docs/test-runs (K016). A project with 
 them (GOV-SSOT-002).
 
 Limits, by design: dependency manifests read are package.json, composer.json, pyproject.toml and
-requirements*.txt; a justification record is found by the package name and its five fields by keyword
-(there is no dependency-record schema yet); CI parity reads GitHub Actions `run:` steps and compares
+requirements*.txt; a justification is a K087 dependency record (JSON, required fields checked) or, in a
+project-owned text register, an entry found by the package name with its five fields checked by keyword; CI parity reads GitHub Actions `run:` steps and compares
 script names and known tool names, not what each command does (E-STRUCT); log patterns are high-signal
 only, and personal-data matches are WARN for a human to triage (E-TOOL).
 """
@@ -91,17 +91,46 @@ def is_manifest(rel):
 
 DEP_FIELDS = {'need': r'\b(why|need|needed|purpose|reason)', 'alternatives': r'alternative',
               'licence': r'licen[cs]e', 'maintenance': r'maint(ained|enance|ainer)', 'vulnerabilities': r'vulnerab|advisor|audit'}
+DEP_SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '06-schemas', 'dependency-record.schema.json')
+
+
+def dep_required():
+    """Required fields of the dependency-record schema (K087), nested ones as parent.child."""
+    s = json.load(open(DEP_SCHEMA, encoding='utf-8'))
+    req = list(s['required'])
+    for k, v in s['properties'].items():
+        req += [f'{k}.{c}' for c in v.get('required', [])]
+    return req
+
+
+def missing_fields(rec, required):
+    out = []
+    for f in required:
+        v = rec
+        for part in f.split('.'):
+            v = v.get(part) if isinstance(v, dict) else None
+        if v is None or v == '' or (v == [] and f != 'vulnerabilities.known'):
+            out.append(f)
+    return out
 
 
 def dep_records(root, dirs):
+    """(path, text, record-or-None) for every file in the record folders; record is a K087 JSON object."""
     recs = []
     for d in dirs:
         p = os.path.join(root, d)
         for dp, _, fs in os.walk(p):
             for fn in fs:
                 t = read_text(os.path.join(dp, fn))
-                if t is not None:
-                    recs.append((os.path.relpath(os.path.join(dp, fn), root), t))
+                if t is None:
+                    continue
+                rec = None
+                if fn.endswith('.json'):
+                    try:
+                        rec = json.loads(t)
+                    except ValueError:
+                        rec = None
+                recs.append((os.path.relpath(os.path.join(dp, fn), root), t, rec if isinstance(rec, dict) and 'package' in rec else None))
     return recs
 
 
@@ -125,20 +154,27 @@ def check_new_deps(root, diff_base, rec_dirs):
         new += [(rel, n) for n in sorted(h - (b or set()))]
     if not new:
         return ('WARN' if errs else 'PASS'), (f'no new dependencies since {diff_base}' + (f'; {fmt(errs)}' if errs else '')), {'new': []}
-    recs = dep_records(root, rec_dirs)
+    recs, required = dep_records(root, rec_dirs), dep_required()
     missing, partial, ok, detail = [], [], 0, []
     for rel, n in new:
-        pat = re.compile(r'(?<![\w@/.-])' + re.escape(n) + r'(?![\w/-])', re.I)
-        hits = [(rp, t) for rp, t in recs if pat.search(t)]
-        if not hits:
-            missing.append(f'{n} ({rel})')
-            detail.append({'dependency': n, 'manifest': rel, 'record': None})
-            continue
-        text = '\n'.join(t for _, t in hits)
-        lack = [f for f, rx in DEP_FIELDS.items() if not re.search(rx, text, re.I)]
-        detail.append({'dependency': n, 'manifest': rel, 'record': [rp for rp, _ in hits], 'missing_fields': lack})
+        js = [(rp, r) for rp, _, r in recs if r and str(r.get('package', '')).lower() == n.lower()]
+        if js:  # K087 record: check the schema's required fields
+            rp, r = js[0]
+            lack, how = missing_fields(r, required), 'K087 record'
+            paths = [rp]
+        else:   # a project-owned Markdown register (GOV-SSOT-002): find the name, then the five fields by keyword
+            pat = re.compile(r'(?<![\w@/.-])' + re.escape(n) + r'(?![\w/-])', re.I)
+            hits = [(rp, t) for rp, t, r in recs if r is None and pat.search(t)]
+            if not hits:
+                missing.append(f'{n} ({rel})')
+                detail.append({'dependency': n, 'manifest': rel, 'record': None})
+                continue
+            text = '\n'.join(t for _, t in hits)
+            lack, how = [f for f, rx in DEP_FIELDS.items() if not re.search(rx, text, re.I)], 'text record, keyword check'
+            paths = [rp for rp, _ in hits]
+        detail.append({'dependency': n, 'manifest': rel, 'record': paths, 'record_kind': how, 'missing_fields': lack})
         if lack:
-            partial.append(f'{n}: record lacks {", ".join(lack)}')
+            partial.append(f'{n}: {how} lacks {", ".join(lack)}')
         else:
             ok += 1
     where = ', '.join(rec_dirs)
@@ -540,14 +576,17 @@ def _repo(d, good):
         files.update({
             'docs/registers/dependencies/zod.md': '# zod\nWhy needed: input validation. Alternatives: in-house. Licence: MIT. '
                                                   'Maintenance: active. Vulnerabilities: none (npm audit).\n',
-            'docs/registers/dependencies/scope-tool.json': json.dumps({'package': '@scope/tool', 'need': 'x', 'alternatives': 'none',
-                                                                       'license': 'MIT', 'maintenance': 'ok', 'vulnerabilities': 'none'}),
+            'docs/registers/dependencies/DEP-002.json': json.dumps({'id': 'DEP-002', 'package': '@scope/tool', 'ecosystem': 'npm', 'need': 'x',
+                                                                    'alternatives': ['in-house'], 'licence': 'MIT', 'recorded_at': '2026-01-01',
+                                                                    'maintenance': {'last_release': '2026-01-01', 'maintainers': 2},
+                                                                    'vulnerabilities': {'checked_at': '2026-01-01', 'tool': 'npm audit', 'known': []}}),
             'src/a.ts': 'export const a = 1\n// WVR-OK-1: reviewed false positive\n// eslint-disable-next-line no-console\nconsole.log(a)\n',
             'docs/test-runs/RUN-2026-01-01-01.txt': 'ok 12 tests; user test@example.com; installed left-pad@0.0.3; ran in /home/runner/work\n',
         })
     else:
         files.update({
             'docs/registers/dependencies/zod.md': '# zod\nWhy needed: validation.\n',
+            'docs/registers/dependencies/DEP-003.json': json.dumps({'id': 'DEP-003', 'package': 'left-pad-2', 'ecosystem': 'npm'}),
             'src/a.ts': 'export const a = 1 // @ts-ignore\n/* eslint-disable */\nit.skip("x", () => {}) // WVR-OLD-1\n'
                         'test.only("y", () => {}) // WVR-NOPE-9\n',
             '.gitleaksignore': 'abc123:src/a.ts:generic-api-key:1\n',
@@ -556,6 +595,7 @@ def _repo(d, good):
                                                     'card 4111 1111 1111 1111 at /home/jdoe/app\n',
         })
         pkg['scripts']['check'] = 'npm run lint'
+        pkg['dependencies']['left-pad-2'] = '1.0.0'
         pkg['scripts']['format'] = 'prettier --check .'
         files['package.json'] = json.dumps(pkg)
     _write(d, files)
@@ -584,8 +624,9 @@ def self_test():
 
         rows, det = run(b, 'HEAD~1', today='2026-11-18')
         st = {r['check']: r for r in rows}
-        if st['CHK-NEW-DEP-JUSTIFIED']['status'] != 'FAIL' or '@scope/tool' not in st['CHK-NEW-DEP-JUSTIFIED']['message'] \
-                or 'zod: record lacks' not in st['CHK-NEW-DEP-JUSTIFIED']['message']:
+        m = st['CHK-NEW-DEP-JUSTIFIED']['message']
+        if st['CHK-NEW-DEP-JUSTIFIED']['status'] != 'FAIL' or '@scope/tool' not in m or 'zod: text record, keyword check lacks' not in m \
+                or 'left-pad-2: K087 record lacks id' in m or 'left-pad-2: K087 record lacks need' not in m:
             probs.append(f'bad repo: NEW-DEP: {st["CHK-NEW-DEP-JUSTIFIED"]["message"]}')
         m = st['CHK-SUPPRESSION-WAIVER']['message']
         if st['CHK-SUPPRESSION-WAIVER']['status'] != 'FAIL':

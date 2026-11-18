@@ -118,6 +118,15 @@ W('approval', 'invalid-wildcard-scope', {"id": "APR-002", "approver": "human:app
 W('approval', 'invalid-no-expiry', {"id": "APR-003", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-12T10:00:00Z"})
 W('approval', 'valid-amends', {"id": "APR-004", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-13T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z", "amends": "APR-001"})
 W('approval', 'invalid-amends-bad-id', {"id": "APR-005", "approver": "human:approver-1", "scope": ["TASK-010"], "granted_at": "2026-11-13T10:00:00Z", "expires_at": "2026-11-19T10:00:00Z", "amends": "approval one"})
+dep = {"id": "DEP-001", "package": "zod", "ecosystem": "npm", "manifest": "package.json", "version": "3.23.8", "dependency_type": "runtime",
+       "need": "Validate API request bodies at the trust boundary (SEC-INPUT-001).",
+       "alternatives": ["Hand-written validators: more code to maintain and test", "Existing dependency: none validates schemas"],
+       "licence": "MIT", "maintenance": {"last_release": "2026-10-02", "maintainers": 3},
+       "vulnerabilities": {"checked_at": "2026-11-18", "tool": "npm audit", "known": []}, "recorded_at": "2026-11-18", "task_ids": ["TASK-012"]}
+W('dependency-record', 'valid', dep)
+W('dependency-record', 'invalid-no-alternatives', {**dep, "alternatives": []})
+W('dependency-record', 'invalid-maintenance-without-maintainers', {**dep, "maintenance": {"last_release": "2026-10-02"}})
+W('dependency-record', 'invalid-vulnerabilities-not-checked', {k: v for k, v in dep.items() if k != "vulnerabilities"})
 W('waiver', 'valid', {"id": "WVR-001", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "Legacy module has no test harness yet", "risk_accepted": "Regression undetected until TASK-040",
     "approver": "human:approver-1", "granted_at": "2026-11-12", "expires_at": "2027-02-12", "review_at": "2027-01-12"})
 W('waiver', 'invalid-no-expiry', {"id": "WVR-002", "rule_ids": ["QA-STRAT-007"], "scope": ["TASK-031"], "justification": "x", "risk_accepted": "y", "approver": "z", "granted_at": "2026-11-12", "review_at": "2027-01-12"})

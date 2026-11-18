@@ -1,0 +1,24 @@
+{
+  "id": "DEP-001",
+  "package": "zod",
+  "ecosystem": "npm",
+  "manifest": "package.json",
+  "version": "3.23.8",
+  "dependency_type": "runtime",
+  "need": "Validate API request bodies at the trust boundary (SEC-INPUT-001).",
+  "alternatives": [],
+  "licence": "MIT",
+  "maintenance": {
+    "last_release": "2026-10-02",
+    "maintainers": 3
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-11-18",
+    "tool": "npm audit",
+    "known": []
+  },
+  "recorded_at": "2026-11-18",
+  "task_ids": [
+    "TASK-012"
+  ]
+}

@@ -82,5 +82,5 @@ Run the full KB checks, including schema validation against fixtures, with:
 | K015 | `01-governance/exceptions-and-waivers.md` |
 | K016 | `01-governance/traceability-model.md` |
 | K017 | `01-governance/ssot-registry.md` |
-| K088–K097 | `06-schemas/*.schema.json` (+ `common.defs.schema.json`) |
+| K087–K097 | `06-schemas/*.schema.json` (+ `common.defs.schema.json`) |
 | K099 | `06-schemas/report-templates.md` |

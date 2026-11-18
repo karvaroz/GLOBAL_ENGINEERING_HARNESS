@@ -108,7 +108,7 @@ The justification that GOV-PRIN-005 requires for a new dependency records: why i
 - **Verification:** New dependency in a diff has a record with every field.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-NEW-DEP-JUSTIFIED
-- **Note:** GAP-SUPPLY (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
+- **Note:** GAP-SUPPLY (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack). Record format: the dependency-record schema K087, stored in `docs/registers/dependencies/` (D-51).
 
 ### SEC-SUPPLY-007 · SHOULD
 

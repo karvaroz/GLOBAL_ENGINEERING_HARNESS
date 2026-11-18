@@ -1,4 +1,4 @@
-"""Generator for W1 JSON Schemas K088-K097 (post-review version). Output is canonical afterwards."""
+"""Generator for W1 JSON Schemas K087-K097 (post-review version). Output is canonical afterwards."""
 import json, os, sys
 d = os.path.join(sys.argv[1], '06-schemas')
 C = 'common.defs.schema.json#/$defs/'
@@ -48,6 +48,29 @@ S("waiver.schema.json", "K089", "Waiver",
    "scope": arr(str_, 1), "justification": str_, "risk_accepted": str_, "approver": str_,
    "granted_at": {"type": "string", "format": "date"}, "expires_at": {"type": "string", "format": "date"}, "review_at": {"type": "string", "format": "date"}},
   ["id", "rule_ids", "scope", "justification", "risk_accepted", "approver", "granted_at", "expires_at", "review_at"])
+
+# K087 dependency record (D-51)
+S("dependency-record.schema.json", "K087", "Dependency record",
+  "Justification for a new dependency (GOV-PRIN-005), with the fields SEC-SUPPLY-006 requires: need, alternatives considered, licence, maintenance status and known vulnerabilities. Code review checks it (CQ-REVIEW-003). Stored as docs/registers/dependencies/DEP-<id>.json (DOC-ENG-001, DOC-ENG-007).",
+  ["SEC-SUPPLY-006", "GOV-PRIN-005", "decision-log D-51"],
+  {"id": {"type": "string", "pattern": "^DEP-[A-Za-z0-9-]+$"},
+   "package": {**str_, "description": "Name exactly as declared in the manifest"},
+   "ecosystem": {**str_, "description": "Package ecosystem, for example npm, composer, pypi"},
+   "manifest": {"type": "string", "description": "Manifest file that declares it"}, "version": {"type": "string"},
+   "dependency_type": {"enum": ["runtime", "development", "optional", "peer"]},
+   "need": {**str_, "description": "Why it is needed (GOV-PRIN-005)"},
+   "alternatives": {**arr(str_, 1), "description": "Alternatives considered and why each was not chosen, including writing it in-house or using an existing dependency (GOV-PRIN-008)"},
+   "licence": {**str_, "description": "SPDX identifier or licence name, checked against the licence policy (SEC-SUPPLY-004)"},
+   "maintenance": {"type": "object", "additionalProperties": False, "required": ["last_release", "maintainers"],
+                   "properties": {"last_release": {"type": "string", "format": "date"}, "maintainers": {"type": "integer", "minimum": 0},
+                                  "note": {"type": "string"}}},
+   "vulnerabilities": {"type": "object", "additionalProperties": False, "required": ["checked_at", "tool", "known"],
+                       "properties": {"checked_at": {"type": "string", "format": "date"}, "tool": str_,
+                                      "known": {**arr(str_), "description": "Advisory IDs open for the chosen version; empty when none (SEC-SUPPLY-002)"},
+                                      "note": {"type": "string"}}},
+   "recorded_at": {"type": "string", "format": "date"}, "recorded_by": {"type": "string"}, "reviewer": {"type": "string"},
+   "task_ids": ids("TASK"), "owner_ref": owner_ref, "evidence": ev},
+  ["id", "package", "ecosystem", "need", "alternatives", "licence", "maintenance", "vulnerabilities", "recorded_at"])
 
 # K090 finding
 S("finding.schema.json", "K090", "Finding",

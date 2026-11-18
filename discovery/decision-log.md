@@ -915,3 +915,18 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 
 **Implemented 2026-11-18 (O1 follow-up):** the four Supabase checks in `kb/tools/check_supabase.py` (standard library, reads the repository only): CHK-RLS-ENABLED and CHK-SECDEF-INVENTORY replay the migrations (tables, RLS, functions, grants, revokes and default privileges, including PostgreSQL's rule that a per-schema revoke from PUBLIC has no effect); CHK-SERVICE-KEY-CLIENT scans tracked files, public env-var names, client files and optional built output, never printing values; CHK-SUPA-ADVISORS triages saved advisor output. Its self-test builds a good and a bad repository at run time (so no key-shaped fixture is committed) and runs in `kb_check.py` as CHK-KB-PROJECT-CHECKS. First run, on the pilot 3 worktree (260 migrations, 1,927 tracked files; read-only, results kept outside the repository): RLS 0 exposed tables (correct: the tables live in non-exposed schemas); 596 SECURITY DEFINER functions inventoried, 0 problems, 203 RPCs callable by signed-in users to confirm, one checked by hand against the SQL; key exposure 0; advisors not run (needs the local stack). All four stay report-only (K100).
 
+---
+
+## D-51 — Dependency record schema (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** request "add a dependency record schema" · **Decision:** add a record schema for the justification GOV-PRIN-005 and SEC-SUPPLY-006 require, so CHK-NEW-DEP-JUSTIFIED can check fields instead of keywords.
+
+| Item | Result |
+|---|---|
+| K087 `dependency-record.schema.json` | Required: `id` (`DEP-…`), `package`, `ecosystem`, `need`, `alternatives` (at least one), `licence`, `maintenance` (`last_release`, `maintainers`), `vulnerabilities` (`checked_at`, `tool`, `known`, which may be empty), `recorded_at`. Optional: manifest, version, dependency type, recorder, reviewer, tasks, `owner_ref`, evidence. The required fields are exactly SEC-SUPPLY-006's list |
+| Fixtures | 1 valid, 3 invalid (no alternatives; maintenance without maintainers; vulnerabilities not checked); a valid record in the `check_outputs.py` good output fixture |
+| `check_outputs.py` | Reads `docs/registers/dependencies/` and validates K087 records (CHK-SCHEMA-VALID) |
+| `check_project.py` | CHK-NEW-DEP-JUSTIFIED checks a K087 record's required fields; a project-owned text register keeps the keyword fallback (GOV-SSOT-002) |
+| DOC-ENG-007 | Schema list amended to include K087; SEC-SUPPLY-006 note names the format |
+| Catalog | 77 documents |
+

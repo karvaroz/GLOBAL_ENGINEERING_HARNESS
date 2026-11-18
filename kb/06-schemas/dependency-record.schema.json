@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dependency-record.schema.json",
+  "title": "Dependency record (K087)",
+  "description": "Justification for a new dependency (GOV-PRIN-005), with the fields SEC-SUPPLY-006 requires: need, alternatives considered, licence, maintenance status and known vulnerabilities. Code review checks it (CQ-REVIEW-003). Stored as docs/registers/dependencies/DEP-<id>.json (DOC-ENG-001, DOC-ENG-007).",
+  "x-kb-id": "K087",
+  "x-sources": [
+    "SEC-SUPPLY-006",
+    "GOV-PRIN-005",
+    "decision-log D-51"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "package",
+    "ecosystem",
+    "need",
+    "alternatives",
+    "licence",
+    "maintenance",
+    "vulnerabilities",
+    "recorded_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DEP-[A-Za-z0-9-]+$"
+    },
+    "package": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name exactly as declared in the manifest"
+    },
+    "ecosystem": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Package ecosystem, for example npm, composer, pypi"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "Manifest file that declares it"
+    },
+    "version": {
+      "type": "string"
+    },
+    "dependency_type": {
+      "enum": [
+        "runtime",
+        "development",
+        "optional",
+        "peer"
+      ]
+    },
+    "need": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why it is needed (GOV-PRIN-005)"
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "description": "Alternatives considered and why each was not chosen, including writing it in-house or using an existing dependency (GOV-PRIN-008)"
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SPDX identifier or licence name, checked against the licence policy (SEC-SUPPLY-004)"
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_release",
+        "maintainers"
+      ],
+      "properties": {
+        "last_release": {
+          "type": "string",
+          "format": "date"
+        },
+        "maintainers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "vulnerabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checked_at",
+        "tool",
+        "known"
+      ],
+      "properties": {
+        "checked_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "known": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "description": "Advisory IDs open for the chosen version; empty when none (SEC-SUPPLY-002)"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "recorded_by": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[A-Za-z0-9-]+$"
+      }
+    },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owner-register entry this record mirrors, as path#entry-id (GOV-SSOT-002 owner, DOC-ENG-007 sidecar; D-47)"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/evidence_ref"
+      },
+      "minItems": 0
+    }
+  }
+}
