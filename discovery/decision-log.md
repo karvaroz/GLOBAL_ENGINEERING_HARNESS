@@ -930,3 +930,29 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | DOC-ENG-007 | Schema list amended to include K087; SEC-SUPPLY-006 note names the format |
 | Catalog | 77 documents |
 
+---
+
+## D-52 — Historical secret-scan finding (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `housekeeping-pack.md` item 1 · **Decision:** option (a): suppress the history-mode fingerprint of the WVR-001 placeholder and widen WVR-001's scope.
+
+| Item | Result |
+|---|---|
+| Finding | History scans reported the WVR-001 line at its first-committed position (`cbde57a`, line 628). It is byte-for-byte the current line 634, with no credential |
+| `.gitleaksignore` | One fingerprint for that commit added under a `# WVR-001` comment; line 634 of `gen_w3_playbooks.py` unchanged |
+| WVR-001 | Second scope entry; justification and accepted risk extended; dates unchanged (renewal at expiry covers both entries) |
+| Verification | `gitleaks git --redact` and `gitleaks dir --redact`: 0 findings; WVR-001 valid against K089 |
+
+---
+
+## D-53 — Version 1.0 plan for KB documents (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `housekeeping-pack.md` item 2 · **Decision:** approve the criteria, version scheme and order as proposed; owner `kb-maintainer` for all documents (held by Karina Vargas Rios); schemas covered by the KB release and a schema review decision, with no per-file status.
+
+| Item | Decision |
+|---|---|
+| Criteria (draft → approved) | Every rule approved; text approved by a recorded decision; no unresolved re-check flag; everything in `depends_on` approved; front matter set in the same change (`status: approved`, `version: 1.0.0`, `owner: kb-maintainer`, `last_reviewed`) |
+| Version scheme | Each document `0.1.0` → `1.0.0` on approval; then MAJOR for an obligation change, MINOR for a new SHOULD/MAY rule or section, PATCH for wording; KB release `1.0.0` when all 66 documents are approved and the schema review is done |
+| Order | 1: K001 section and approval, K000 corrected · 2: 47 documents whose dependencies are met · 3: K110 re-check, then K042, K044, K054 · 4: schema and K099 review, then the playbooks · 5: KB release 1.0.0 |
+| Step 1 | Started: K000 corrected; K001 section drafted for approval |
+

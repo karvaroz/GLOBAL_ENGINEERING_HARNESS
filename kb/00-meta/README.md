@@ -8,7 +8,7 @@ modes: [greenfield, brownfield-feature, brownfield-audit]
 status: draft
 version: 0.1.0
 owner: unassigned
-last_reviewed: 2026-11-12
+last_reviewed: 2026-11-18
 depends_on: []
 related: [K001, K010, K013]
 sources: [discovery/knowledge-architecture.md]
@@ -26,7 +26,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W1 | Governance layer, vocabularies, schemas, KB checks | All 70 governance rules approved 2026-11-17 (D-32). Document front-matter stays draft. |
 | W2 | Security standards K032–K038, testing K045, independent verification K025, GitHub Actions profile K062, standards map K110 | All 84 rules and the K110 mapping approved 2026-11-17 (D-33). Document front-matter stays draft. |
 | W2b | Gap documents: Definition of Done K014, code review K024, threat modeling K039, AI/LLM and agent security K054 | Written and all 35 rules approved 2026-11-17 (D-34). Document front-matter stays draft. |
-| W3 | Playbook skeleton K081, discovery module K070, playbooks K071–K080 | Written, draft. Independent-review fixes applied. |
+| W3 | Playbook skeleton K081, discovery module K070, playbooks K071–K080 | Written. Independent-review fixes applied; reviewed against the sources and signed off (D-43). Document front-matter stays draft. |
 | W4 batch 1 | Agent conduct K053, planning K022, code quality K031, CI/CD K048, release K026, tooling catalog K111 | Written and all 52 rules approved 2026-11-17 (D-35). Document front-matter stays draft. |
 | W4 batch 2 | The remaining 17 W4 documents (K020, K021, K023, K030, K040–K044, K046, K047, K049–K052, K055, K061) | Written and all 94 rules approved 2026-11-17 (D-36). All 207 concepts accounted for. Document front-matter stays draft. |
 | W5 (adapters) | Generated `AGENTS.md` and `CLAUDE.md` (`kb/tools/gen_adapters.py`, `dist/adapters/`) | Generated and approved 2026-11-17 (D-38). Harness-output checks (§6.2) not started. |
@@ -35,8 +35,13 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W7 batch 1 | Incident response K027, ADR template K098, check catalog K100, first waiver | Approved 2026-11-17 (D-40). Exceptions process exercised (WVR-001). |
 | W7 batch 2 | Technical debt, supply chain and dependency-update rules | Approved 2026-11-17 (D-41). W7 exit criterion met; 4 gaps accepted as open (D-42). |
 | W8 | Archive the 13 source prompts unchanged | Done 2026-11-17 (D-42): `archive/sources/`, 13 / 13 hashes match. Human review of playbooks against sources signed off 2026-11-17 (D-43): 0 Lost, 19 Changed; follow-ups applied (D-44). |
+| Pilots 2 and 3 | Two more real repositories (anonymized) | Done 2026-11-17 and 2026-11-18: `discovery/pilot-2-report.md`, `discovery/pilot-3-report.md`; follow-ups applied (D-47, D-49). Q2 still open |
+| Profiles | PHP / Composer K063, Supabase / PostgreSQL K060 | Written and all rules approved (D-46: 14 rules; D-50: 17 rules) |
+| Implementation | Implementation and verification playbook K082; dependency record schema K087 | Approved (D-48, D-51) |
+| Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
+| Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | Planned (D-53); step 1 in progress. KB release: not yet 1.0.0 |
 
-`00-meta/catalog.json` lists all 74 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
+`00-meta/catalog.json` lists all 77 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 77 are `written`.
 
 ## Layers
 

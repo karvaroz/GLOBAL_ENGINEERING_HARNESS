@@ -57,6 +57,20 @@ Schema validation against fixtures uses `jsonschema` 4.23.0, a dev-only dependen
 | sources | yes | list of provenance references |
 | supersedes | yes | list of K-IDs |
 
+### 2.1 Document status, owner and version (D-53)
+
+A document's front-matter `status` describes the document as a whole; each rule keeps its own `Status`.
+
+- **`draft` → `approved`** when all of these hold, and the front matter is set in the same change:
+  1. every rule in the document is `approved` (or it has no rules);
+  2. a recorded decision approved its text: for a document with rules, the approval pack for its rules together with the D-53 confirmation; for a document without rules, a decision that names it;
+  3. nothing in its text is marked for re-check or "to be verified" (gaps accepted in the gap register are allowed: `approved` does not mean complete);
+  4. everything in its `depends_on` is `approved`; a schema counts once a schema review decision covers it.
+- **`owner`** holds a role, not a person: `kb-maintainer` for every document. The decision log records who holds the role, so a handover is one entry there.
+- **`version`** is `0.1.0` while `draft` and `1.0.0` on approval. After that, semver by obligation: **MAJOR** when an obligation changes (a new MUST, a changed grade, a rule removed or deprecated); **MINOR** for a new SHOULD or MAY rule or a new section; **PATCH** for wording, Notes, references and corrections that change no obligation. `last_reviewed` is updated on every reviewed change.
+- **Schemas** have no front matter. They carry no per-file status or version; a schema review decision and the KB release version cover them.
+- **The KB release** is `1.0.0` when every document is `approved` and the schema review is done, recorded in K000 and the decision log.
+
 ## 3. Rule format
 
 Every normative statement is a rule in the document's `## Rules` section, written in exactly this shape:

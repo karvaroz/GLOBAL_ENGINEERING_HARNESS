@@ -4,10 +4,11 @@
     "SEC-SECRETS-001"
   ],
   "scope": [
-    "kb/tools/build/gen_w3_playbooks.py:generic-api-key:634"
+    "kb/tools/build/gen_w3_playbooks.py:generic-api-key:634",
+    "cbde57a22874dd57c0c5585a00260ce3e6b87491:kb/tools/build/gen_w3_playbooks.py:generic-api-key:628"
   ],
-  "justification": "Gitleaks generic-api-key false positive: the matched text is a rule ID and topic string, not a credential. Verified by reading the line on 2026-11-17.",
-  "risk_accepted": "A real secret added at this exact fingerprint would not be reported. Mitigated by the fingerprint being line-specific: any change to the line produces a new fingerprint that is scanned.",
+  "justification": "Gitleaks generic-api-key false positive: the matched text is a rule ID and topic string, not a credential. Verified by reading the line on 2026-11-17. The second scope entry is the same line as first committed (commit cbde57a, line 628), which history scans report; verified identical to the current line 634 on 2026-11-18 (D-52).",
+  "risk_accepted": "A real secret added at this exact fingerprint would not be reported. Mitigated by the fingerprint being line-specific: any change to the line produces a new fingerprint that is scanned. The history entry names a fixed commit, so it cannot cover any new content.",
   "approver": "Karina Vargas Rios",
   "granted_at": "2026-11-17",
   "expires_at": "2027-05-17",

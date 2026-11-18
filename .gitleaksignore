@@ -1,3 +1,5 @@
 # Each suppression references a waiver (GOV-EXC-002). Waivers: discovery/registers/waivers/
 # WVR-001
 kb/tools/build/gen_w3_playbooks.py:generic-api-key:634
+# WVR-001: the same line as first committed (initial commit cbde57a, line 628), reported by history scans
+cbde57a22874dd57c0c5585a00260ce3e6b87491:kb/tools/build/gen_w3_playbooks.py:generic-api-key:628
