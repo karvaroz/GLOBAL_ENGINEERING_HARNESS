@@ -6,7 +6,7 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
@@ -86,7 +86,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. Run **K070** with the `audit` extension. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
-2. Assess each area, recording controls with K095 and problems with K090. For security findings, take the ASVS 5.0.0 chapter and WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006).
+2. Assess each area, recording controls with K095 and problems with K090. For security findings, take the WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006), and the ASVS 5.0.0 requirements from K110's requirement-level mapping, cited in `security.asvs_5_0` in the official `v5.0.0-<chapter>.<section>.<requirement>` form, never a bare chapter such as `V12` (D-60, D-61).
 
 | Area | What to assess | Standards |
 |---|---|---|

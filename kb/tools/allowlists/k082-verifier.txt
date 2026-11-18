@@ -1,0 +1,24 @@
+Read
+Glob
+Grep
+Edit
+Write
+Write(<SCRATCH>/**)
+Edit(<SCRATCH>/**)
+Bash(git status:*)
+Bash(git diff:*)
+Bash(git log:*)
+Bash(git show:*)
+Bash(git add:*)
+Bash(git commit:*)
+Bash(git worktree add:*)
+Bash(git worktree remove:*)
+Bash(git worktree list:*)
+Bash(npm test:*)
+Bash(npm --prefix:*)
+Bash(node --test:*)
+Bash(python3 -I <KB>/kb/tools/check_outputs.py:*)
+Bash(date:*)
+Bash(ls:*)
+Bash(mkdir:*)
+Bash(wc:*)

@@ -11,7 +11,7 @@ def rules_list(pairs):
     return "\n".join(f"| {r} | {t} |" for r, t in pairs)
 
 # Playbooks edited directly in kb/ (decision-log D-37). kb/ is their source of truth now.
-FROZEN = {'engineering-audit.md', 'project-planning.md', 'architecture-blueprint.md', 'ux-audit.md'}
+FROZEN = {'engineering-audit.md', 'project-planning.md', 'architecture-blueprint.md', 'ux-audit.md', 'implementation-and-verification.md'}  # K082 frozen D-61
 
 def PB(kid, fname, title, domains, modes, depends, related, sources, purpose, when, params, context, governing, allowed, prohibited, procedure, outputs, completion, report, skill_extra):
     body = f"# {title}\n\n## Purpose\n\n{purpose.strip()}\n\n## When to use\n\n{when.strip()}\n\n**Modes:** {', '.join(modes)}\n\n"

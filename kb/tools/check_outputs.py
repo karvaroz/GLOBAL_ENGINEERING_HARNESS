@@ -414,7 +414,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     if not items:
         rep.add('CHK-VERIFIER-INDEPENDENT', 'N/A', 'no reviewed or verified tasks')
     else:
-        errs = []
+        errs, mism = [], []
         for p, r in items:
             # D-49 A4: compare identity lists; a comma-separated legacy field counts as a list
             def idents(lst, single):
@@ -422,6 +422,10 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
                 return {v for v in vals if v}
             authors, reviewers = idents('authors', 'author'), idents('reviewers', 'reviewer')
             author = next(iter(authors), None)
+            for lst, single in (('authors', 'author'), ('reviewers', 'reviewer')):  # D-61 B3
+                sv = {x.strip() for x in str(r.get(single) or '').split(',') if x.strip()}
+                if r.get(lst) and sv and not sv <= set(r.get(lst)):
+                    mism.append(f'{rid(r)}: {single} {", ".join(sorted(sv - set(r.get(lst))))} is not in {lst}')
             if not authors or not reviewers:
                 errs.append(f'{rid(r)}: author and reviewer must both be recorded')
             elif authors & reviewers:
@@ -429,8 +433,9 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
             for e in r.get('evidence') or []:
                 if e.get('kind') == 'human_attestation' and e.get('attested_by') in authors:
                     errs.append(f'{rid(r)}: attested by its author')
-        rep.add('CHK-VERIFIER-INDEPENDENT', 'FAIL' if errs else 'PASS',
+        rep.add('CHK-VERIFIER-INDEPENDENT', 'FAIL' if errs else 'WARN' if mism else 'PASS',
                 ('; '.join(errs[:20]) if errs else f'{len(items)} tasks reviewed by someone other than the author')
+                + (f'; singular and list fields disagree: {"; ".join(mism[:10])}' if mism else '')
                 + ' (identity comparison only; session identity is not recorded in the schema)')
 
     asvs_checks(rep, root, recs)
@@ -557,7 +562,16 @@ def self_test():
         f = load_json(fp)
         f.setdefault('security', {})['asvs_5_0'] = ['V8.2.2']
         json.dump(f, open(fp, 'w'))
+        for tf in sorted(glob.glob(os.path.join(proj, 'docs', 'registers', 'tasks', '*.json'))):
+            t = load_json(tf)
+            if t.get('reviewers') or t.get('reviewer'):  # D-61 B3: a singular reviewer missing from the list
+                t['reviewers'] = list(t.get('reviewers') or [t.get('reviewer')])
+                t['reviewer'] = 'someone-else'
+                json.dump(t, open(tf, 'w'))
+                break
         g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-VERIFIER-INDEPENDENT') != 'WARN':
+            problems.append(f"gap: CHK-VERIFIER-INDEPENDENT should WARN when singular and list fields disagree, got {g.get('CHK-VERIFIER-INDEPENDENT')}")
         if g.get('CHK-SECREQ-COVERAGE') != 'WARN':
             problems.append(f"gap: CHK-SECREQ-COVERAGE should WARN on a missing disposition, got {g.get('CHK-SECREQ-COVERAGE')}")
         if g.get('CHK-SECREQ-ASVS-REF') != 'WARN':

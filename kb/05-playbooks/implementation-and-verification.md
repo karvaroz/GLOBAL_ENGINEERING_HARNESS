@@ -6,7 +6,7 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
@@ -94,13 +94,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
 6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
 7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
 
-**Both roles.** Take every time you record from the clock, or run the session through `kb/tools/run_session.py`, which records identity and times (AI-LLMSEC-008). If you find a problem outside the task, record it as a finding candidate in the report, and as a finding record where the approval allows. Never fix it within the task.
+**Both roles.** Take every time you record from the clock, or run the session through `kb/tools/run_session.py`, which records identity and times (AI-LLMSEC-008). When the harness runs a session, it starts from the allowlist templates in `kb/tools/allowlists/` (single-command forms: tool allowlists do not match `git -C …` or `cd && …`), passes a scratch directory with `--scratch-dir` for the verifier's throwaway worktree, says in the prompt how tests are kept offline (`--offline-note`), and uses `--settings` to switch off a user-level hook that rewrites commands *(guidance, D-61)*. If you find a problem outside the task, record it as a finding candidate in the report, and as a finding record where the approval allows. Never fix it within the task.
 
 ### Verifier (a different session)
 
 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
 2. **Review** the change (K024), including the security pass. When CI has not run, local runs stand in for CQ-REVIEW-002; record that *(guidance)*.
-3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, such as a separate worktree or a read-only overlay of the old files. Store the output as a run.
+3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
 4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval.
 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
    - **Changes requested:** set IN_PROGRESS with the reasons and stop.
@@ -110,7 +110,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ### Approver
 
-**Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the project's running-state file if its own rules require it; and the build and static checks, with whether they may reach the network (GOV-AUTH-004 note). A later change of scope is a new approval that `amends` the first.
+**Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the **test-case records** (K092) the task creates and the run files under `docs/test-runs/` (D-61); the project's running-state file if its own rules require it; the build and static checks, with whether they may reach the network (GOV-AUTH-004 note); and the throwaway location and commands for the verifier's "fails before" run. A later change of scope is a new approval that `amends` the first.
 
 **After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). Merging and deploying are separate decisions.
 

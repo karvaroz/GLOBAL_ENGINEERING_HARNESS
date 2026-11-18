@@ -1,0 +1,17 @@
+Read
+Glob
+Grep
+Edit
+Write
+Bash(git status:*)
+Bash(git diff:*)
+Bash(git log:*)
+Bash(git show:*)
+Bash(git add:*)
+Bash(git commit:*)
+Bash(npm test:*)
+Bash(node --test:*)
+Bash(date:*)
+Bash(ls:*)
+Bash(mkdir:*)
+Bash(wc:*)

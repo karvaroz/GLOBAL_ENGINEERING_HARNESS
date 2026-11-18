@@ -1,6 +1,6 @@
 # Pilot 4 Follow-ups — Approval Pack
 
-**Prepared:** 2026-11-18 · **Source:** `pilot-4-report.md` · **Decision ID if approved:** D-61 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Source:** `pilot-4-report.md` · **Decision ID if approved:** D-61 · **Approver:** Karina Vargas Rios · **Outcome:** approved as recommended on 2026-11-18 (decision-log D-61) and applied
 
 Pilot 4 proposes 6 changes. Nothing is applied in `kb/` yet, except the `--settings` option in `run_session.py`, which stage B needed and which was committed during the pilot (`2f20341`). After you decide, the approved items are made, a full rebuild must reproduce `kb/`, and all KB checks must pass.
 
@@ -22,7 +22,7 @@ Pilot 4 proposes 6 changes. Nothing is applied in `kb/` yet, except the `--setti
 - **Approver checklist** (K082 "Approver"): for a SECURITY_FIX or BUGFIX task, the approval also names the **test-case records** (K092) the task will create under `docs/registers/test-cases/` (or the project's own location), and the run files under `docs/test-runs/`.
 - **Verifier step "fails before"**: state the method: a throwaway worktree of the commit before the fix, **outside the project tree**, with the project's dependencies available (installed, or linked from the worktree when the dependency files are unchanged), the new tests copied in, and only the test command run there; then the throwaway worktree is removed. A test file that fails to load is not a "fails before". The approval names the throwaway location and the commands.
 
-**Decision:** ☐ Approve ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-61, "approve all recommended").
 
 ## B2 — Session tooling
 
@@ -33,19 +33,19 @@ Pilot 4 proposes 6 changes. Nothing is applied in `kb/` yet, except the `--setti
 - `kb/tools/allowlists/k082-implementer.txt` and `k082-verifier.txt`: the allowlists that worked in pilot 4 (single-command forms; no `git -C`, no `cd &&`; `git worktree add/remove` for the verifier), referenced from K082's note.
 - The per-session `--settings` option (already committed) is documented in the same note: use it when a user-level hook rewrites commands.
 
-**Decision:** ☐ Approve ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-61, "approve all recommended").
 
 ## B3 — Identity fields
 
 CHK-VERIFIER-INDEPENDENT reads `authors` / `reviewers` and the old singular fields. Proposed: WARN when a record has both and they disagree (session 7 added singular fields next to the lists). No schema change.
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-61, "approve all recommended").
 
 ## B4 — K071 ASVS IDs
 
 K071's finding output cites ASVS in the official `v5.0.0-<chapter>.<section>.<requirement>` form (D-60), or the chapter name in the text, never a bare `V12` in `security.asvs_5_0`. A PATCH to K071's step text; K090 is unchanged (D-60 D5).
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-61, "approve all recommended").
 
 ## B5 — K100 counts (no mode change)
 
@@ -58,13 +58,13 @@ K071's finding output cites ASVS in the official `v5.0.0-<chapter>.<section>.<re
 | Five K082 output checks | PASS as kept, but with 2 detours | Report-only (Q5 open) |
 | CHK-VERIFIER-INDEPENDENT | Runner identities 7 of 7; records carry labels only | Report-only |
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-61, "approve all recommended").
 
 ## B6 — Next K082 run
 
 After B1–B2: one more approved task on the same repository (for example one of the stage-A tasks the pilot suggested), with the allowlist templates and the scratch-directory option, to test "no detours" (Q5). Needs your task approval at the time.
 
-**Decision:** ☐ Plan it ☐ Not now — *Notes:*
+**Decision:** ☑ Plan it ☐ Not now — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-61, "approve all recommended").
 
 ## Not proposed
 

@@ -7,7 +7,10 @@ that used background agents or scheduled wake-ups).
 
 Usage:
   python3 -I kb/tools/run_session.py --worktree DIR --identity pilot4-session-1 --prompt-file PROMPT.md \\
-      --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode acceptEdits] [--settings JSON] [--dry-run]
+      --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON]
+      [--scratch-dir DIR] [--offline-note TEXT] [--dry-run]
+
+Allowlist templates for K082 roles: kb/tools/allowlists/ (pass each line with --allow).
 
 Writes to --notes (keep it outside the repository; results may be confidential):
   <identity>.session.json   session record
@@ -55,12 +58,19 @@ def main():
     ap.add_argument('--notes', required=True, help='output folder, outside the repository')
     ap.add_argument('--add-dir', action='append', default=[])
     ap.add_argument('--allow', action='append', default=[], help='an allowed tool, e.g. Read or "Bash(git log:*)"')
-    ap.add_argument('--permission-mode', default='acceptEdits')
+    ap.add_argument('--permission-mode', default='default',
+                    help='default: only allowlisted tools run (D-61). acceptEdits also auto-accepts edits inside --add-dir folders, such as the KB')
+    ap.add_argument('--scratch-dir', help='create this empty directory and pass it with --add-dir, for a throwaway worktree (D-61)')
+    ap.add_argument('--offline-note', help='one line added to the prompt saying how tests are kept offline (D-61)')
     ap.add_argument('--settings', help='settings file or JSON for this session only, e.g. \'{"disableAllHooks": true}\' when a user-level hook rewrites commands (pilot 4)')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
     prompt = open(a.prompt_file, encoding='utf-8').read().rstrip() + '\n\n' + CLOCK_LINE
+    if a.offline_note:
+        prompt += '\n' + a.offline_note.strip()
+    if a.scratch_dir:
+        a.add_dir.append(os.path.abspath(a.scratch_dir))
     cmd = ['claude', '-p', prompt, '--output-format', 'json', '--permission-mode', a.permission_mode]
     for d in a.add_dir:
         cmd += ['--add-dir', d]
@@ -73,9 +83,15 @@ def main():
         return 0
 
     os.makedirs(a.notes, exist_ok=True)
+    if a.scratch_dir:
+        if os.path.isdir(a.scratch_dir) and os.listdir(a.scratch_dir):
+            sys.exit(f'--scratch-dir {a.scratch_dir} exists and is not empty')
+        os.makedirs(a.scratch_dir, exist_ok=True)
     rec = {'identity': a.identity, 'worktree': os.path.abspath(a.worktree), 'started_at': utc()}
     p = subprocess.run(cmd, cwd=a.worktree, capture_output=True, text=True)
     rec['finished_at'] = utc()
+    if a.scratch_dir:
+        rec['scratch_dir_left'] = sorted(os.listdir(a.scratch_dir)) if os.path.isdir(a.scratch_dir) else None
     rec['exit_code'] = p.returncode
     with open(os.path.join(a.notes, f'{a.identity}.raw.json'), 'w', encoding='utf-8') as f:
         f.write(p.stdout)

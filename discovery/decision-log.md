@@ -1075,3 +1075,18 @@ Facts verified 2026-11-18 on official Vercel pages, including `git.deploymentEna
 
 Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). Candidate A, 7 runner-recorded sessions (~74 min, USD 31.10). Stage-B task approved by Karina Vargas Rios (APR-PILOT4-001, amended by APR-PILOT4-002 after a BLOCKED detour), VERIFIED by an independent verifier, and **accepted as DONE by Karina Vargas Rios**. 2 detours, both harness-caused, so Q5 stays open. Report: `pilot-4-report.md`; proposed changes: `pilot-4-followups-approval-pack.md` (D-61, pending). Committed during the pilot: `run_session.py --settings` (`2f20341`).
 
+---
+
+## D-61 — Pilot 4 follow-ups (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `pilot-4-report.md`, `pilot-4-followups-approval-pack.md` · **Decision:** approve every recommended option ("approve all recommended").
+
+| Item | Done |
+|---|---|
+| B1 | K082 1.1.0 (frozen in `gen_w3_playbooks.py`, line count unchanged): the approver names the test-case records, the run files and the verifier's throwaway location and commands; the verifier's "fails before" method (throwaway worktree outside the project, dependencies available, a load failure is not a "fails before") |
+| B2 | `run_session.py`: `--permission-mode default` by default; `--scratch-dir` (created empty, passed with `--add-dir`, what was left recorded); `--offline-note`. Allowlist templates `kb/tools/allowlists/k082-implementer.txt` and `k082-verifier.txt` with a README; K082 "Both roles" guidance points to them and to `--settings` |
+| B3 | CHK-VERIFIER-INDEPENDENT warns when a singular `author` / `reviewer` is not in its list; planted case in the self-test |
+| B4 | K071 1.0.1: security findings cite ASVS as `v5.0.0-` requirement IDs from K110, never a bare chapter |
+| B5 | K100 1.1.1: pilot 4 counts recorded; no mode changes |
+| B6 | Planned: one more K082 run on the same repository with B1–B2 in place, to close Q5; needs a task approval at the time |
+
