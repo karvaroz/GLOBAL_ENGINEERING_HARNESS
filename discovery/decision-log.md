@@ -993,3 +993,17 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | O5 | CHK-SUPPRESSION-WAIVER counts `.trivyignore.yaml` entries and `--ignored-licenses` |
 | First runs | Two real lockfiles, read-only: 62 of 62 Composer packages allowed; 505 npm packages: 488 allow, 16 review (LGPL native image libraries and MPL dev tools), 1 unknown (no licence field), 0 deny. No false positive found; the review items wait for the project's records |
 
+---
+
+## D-56 — Gap decisions and profile order (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `licence-policy-and-gaps-pack.md` Part B · **Decision:** accept the 6 small items as recommended; prepare packs for GAP-SECREQ, GAP-UXSPEC, GAP-STORY and GAP-FE; record GAP-CODE as closed per profile; profiles in the order hosting provider, Next.js, Deno.
+
+| Item | Result |
+|---|---|
+| GAP-API, GAP-PRIV, GAP-BE, GAP-CODE | Closed by design in the gap register (project-set conventions; regime-specific privacy; no invented backend values; coding conventions per profile) |
+| GAP-I18N | Left open by design until a project serves more than one locale or time zone |
+| GAP-DB, GAP-TEST | Rules drafted for approval: `gap-db-test-rules-pack.md` (DB-ENG-005 conventions; QA-STRAT-010 flaky tests). Coverage numbers stay project-set |
+| GAP-SECREQ, GAP-UXSPEC, GAP-STORY, GAP-FE | Approval packs being prepared (`gap-secreq-approval-pack.md`, `gap-uxspec-wcag-checklist-pack.md`, `gap-story-fe-approval-pack.md`) |
+| Profiles | Backlog order recorded: hosting provider (Vercel, next), Next.js, Deno. Vercel profile draft and pack being prepared (`vercel-profile-draft.md`, `vercel-profile-approval-pack.md`, proposed D-57) |
+

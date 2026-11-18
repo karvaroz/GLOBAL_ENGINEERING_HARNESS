@@ -189,7 +189,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Leave open** | Keep "assess, then audit". Implementers keep having no positive specification (the harness impact named in `missing-coverage.md`) |
 | **Recommended** | **Option a.** First verify ASVS 5.0.0 requirement IDs on the OWASP page and extend K110 to requirement level for the chapters used. **Effort M** |
 
-**Decision:** ☐ a ☐ b ☐ Leave open — *Notes:*
+**Decision:** ☑ a ☐ b ☐ Leave open — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-UXSPEC — UX/UI specifications
 
@@ -202,7 +202,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Option a, plus a minimal screen-spec template in `06-schemas/report-templates.md` (states, empty / error / loading, microcopy) |
 | **Recommended** | **Option a (1).** It turns an existing MUST-level area into checkable items with little invention. **Effort S–M** (the table is long; it must be verified against w3.org) |
 
-**Decision:** ☐ a ☐ b ☐ Leave open — *Notes:*
+**Decision:** ☑ a ☐ b ☐ Leave open — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-API — API contracts
 
@@ -215,7 +215,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Prescribe defaults in a framework profile (for example the Next.js profile's route handlers) instead of the universal standard |
 | **Recommended** | **Option a** now; b when a framework profile is written. **Effort S** |
 
-**Decision:** ☐ a ☐ b ☐ Leave as is — *Notes:*
+**Decision:** ☑ a ☐ b ☐ Leave as is — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-DB — Database design
 
@@ -228,7 +228,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Leave universal design rules open. Put PostgreSQL defaults (for example constraints declared in the schema, foreign-key indexes reviewed) into K060 as a later amendment |
 | **Recommended** | **Option a.** It mirrors the accepted API approach. **Effort S** |
 
-**Decision:** ☐ a ☐ b ☐ Leave open — *Notes:*
+**Decision:** ☑ a ☐ b ☐ Leave open — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-TEST — Test strategy
 
@@ -241,7 +241,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Leave coverage numbers open for good (D-26), and add a flaky-test rule (quarantine with a waiver ID and an expiry) as the more useful small step |
 | **Recommended** | **Option b.** Option a largely restates QA-STRAT-003, and flaky tests are a practical gap that GOV-EXC-002 can already support. **Effort S** |
 
-**Decision:** ☐ a ☐ b ☐ Leave open — *Notes:*
+**Decision:** ☐ a ☑ b ☐ Leave open — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-PRIV — Privacy
 
@@ -254,7 +254,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Leave open by design. These are legal and regime-specific, and the existing regulatory-mapping rule already routes them to the project |
 | **Recommended** | **Option b**, recorded in the register as "closed by design: regime-specific, routed through K050 regulatory mapping". **Effort S** (register text only) |
 
-**Decision:** ☐ a ☐ b — *Notes:*
+**Decision:** ☐ a ☑ b — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-BE — Backend
 
@@ -267,7 +267,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Profiles may set platform defaults where the platform documents its own limits (for example a hosting provider's function timeout) |
 | **Recommended** | **Option a**, with b applied naturally in the hosting-provider profile. **Effort S** |
 
-**Decision:** ☐ a ☐ b — *Notes:*
+**Decision:** ☑ a ☐ b — *Notes:* Approved 2026-11-18 (D-56)
 
 ## B.2 Open
 
@@ -282,7 +282,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Leave open. Journeys plus K021 acceptance criteria already carry the information |
 | **Recommended** | **Option a.** It fills the requirements-to-planning hand-off named in `missing-coverage.md` and reuses D07 and D08 wording. **Effort S–M** (schema, fixtures, K020 text) |
 
-**Decision:** ☐ a ☐ b — *Notes:*
+**Decision:** ☑ a ☐ b — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-FE — Frontend architecture
 
@@ -295,7 +295,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | One universal rule in K042: the project records its frontend architecture decisions (state ownership, routing, server/client split, budgets or "needs clarification") as ADRs (K023) |
 | **Recommended** | **Both**, in order: b now (**S**), a with the Next.js profile (**L**, counted there) |
 
-**Decision:** ☐ a ☐ b ☐ both ☐ Leave open — *Notes:*
+**Decision:** ☐ a ☐ b ☑ both ☐ Leave open — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-I18N — Internationalisation
 
@@ -308,7 +308,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Leave open by design until a pilot or project actually needs it (GOV-PROF-001 spirit: no guidance for a need not seen) |
 | **Recommended** | **Option b.** No pilot needed it, and everything would be `origin: new`. Revisit when a multi-locale project appears. **Effort S** (register note) |
 
-**Decision:** ☐ a ☐ b — *Notes:*
+**Decision:** ☐ a ☑ b — *Notes:* Approved 2026-11-18 (D-56)
 
 ### GAP-CODE — Coding conventions
 
@@ -321,7 +321,7 @@ The source list is `gap-register.md` (as of 2026-11-17): 7 partly open and 4 ope
 | **Option b** | Mark GAP-CODE "closed by design: per profile" in the register. Track missing stacks as a profile backlog instead of a gap |
 | **Recommended** | **b now (S)**, plus **a** through B.3. A shared TypeScript profile avoids repeating `tsc` and ESLint rules in two profiles |
 
-**Decision:** ☐ a ☐ b ☐ both — *Notes:*
+**Decision:** ☐ a ☑ b ☐ both — *Notes:* Approved 2026-11-18 (D-56)
 
 ## B.3 Unwritten profiles for pilot 3's stack (scope only)
 
@@ -351,7 +351,7 @@ Pilot 3 (`pilot-3-report.md` §5 item 8) found no profile for four parts of its 
 2. **Next.js second.** It also closes most of GAP-FE and GAP-CODE for this stack.
 3. **Deno third**, or folded into the Next.js / TypeScript work, after checking whether a licence and vulnerability tool exists for it.
 
-**Decision:** ☐ Approve this order ☐ Different order: ___ ☐ Defer all — *Notes:*
+**Decision:** ☑ Approve this order ☐ Different order: ___ ☐ Defer all — *Notes:* Approved 2026-11-18 (D-56)
 
 ## B.4 Summary of recommendations
 

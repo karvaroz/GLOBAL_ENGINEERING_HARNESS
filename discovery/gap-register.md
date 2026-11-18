@@ -1,12 +1,13 @@
 # Gap Register
 
-**As of:** 2026-11-17 (W7) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; the 4 open gaps were accepted as open by Karina Vargas Rios on 2026-11-17 (D-42)
+**As of:** 2026-11-18 (D-56) · **Source list:** `missing-coverage.md`: 27 headings covering 29 gap IDs (GAP-OBS/GAP-IR and GAP-BE/GAP-FE share a heading) · **Status:** assessment accepted (D-40); GAP-DEBT, GAP-SUPPLY and GAP-DEPS closed in D-41; the 4 open gaps were accepted as open by Karina Vargas Rios on 2026-11-17 (D-42)
 
 | Status | Count |
 |---|---|
 | Closed: the KB now covers it | 18 |
-| Partly open: covered, with explicitly marked open parts | 7 |
-| Open: no KB content yet | 4 |
+| Closed by design (D-56) | 4 |
+| Partly open: covered, with explicitly marked open parts | 4 |
+| Open: no KB content yet | 3 |
 
 ## Closed
 
@@ -31,17 +32,23 @@
 | GAP-SUPPLY Supply chain | K037 SEC-SUPPLY-005…008, AI-LLMSEC-005 (W7 batch 2, D-41) |
 | GAP-DEPS Dependency updates | K037 SEC-SUPPLY-009, K026 REL-DEPLOY-007 (W7 batch 2, D-41) |
 
+## Closed by design (D-56)
+
+| Gap | Why it is closed, and where it goes |
+|---|---|
+| GAP-API API contracts | The project records its own conventions (API-ENG-001, K040); a framework profile may prescribe defaults |
+| GAP-PRIV Privacy | Consent, impact assessments and transfers are regime-specific; K050's regulatory mapping routes them to the project |
+| GAP-BE Backend | The sources forbid inventing timeout, retry and cache values (D07 §9); they are project-set, informed by K046, and a profile may record a platform's documented limits |
+| GAP-CODE Coding conventions | Per technology profile (D-14, K061): K062, K063 and K060 exist; TypeScript conventions come with the Next.js and Deno profiles. Missing stacks are tracked in the profile backlog |
+
 ## Partly open
 
 | Gap | Covered by | Still open |
 |---|---|---|
 | GAP-SECREQ Security requirements | K039 (threats → requirements), K032–K038 | Selecting an ASVS 5.0.0 level per project; positive "the system MUST" security requirements per feature |
 | GAP-UXSPEC UX/UI specifications | K043, K044 | UX spec format, token specification, component acceptance checklist, usability-testing method; WCAG 2.2 success-criteria checklist |
-| GAP-API API contracts | K040 | Prescribed design conventions (versioning, error format, pagination): K040 records the project's own instead |
-| GAP-DB Database design | K041 | Design rules (normalization, naming, key strategy) |
-| GAP-TEST Test strategy | K045 | Coverage expectations (D-26 leaves them open) |
-| GAP-PRIV Privacy | K050 | Consent, privacy impact assessments, cross-border transfers |
-| GAP-BE Backend | K055 | Concrete values for timeouts, retries, cache lifetimes (deliberately project-set) |
+| GAP-DB Database design | K041 | Design rules (normalization, naming, key strategy). A "record your conventions" rule is drafted for approval (D-56) |
+| GAP-TEST Test strategy | K045 | Coverage numbers stay open for good (D-26, D-56); a flaky-test rule is drafted for approval (D-56) |
 
 ## Open
 
@@ -49,10 +56,7 @@
 |---|---|
 | GAP-STORY User stories and use cases | Marked as a gap in K020 |
 | GAP-FE Frontend architecture | K042 states it remains open (architecture, state management, performance budgets) |
-| GAP-I18N Internationalisation | Not covered |
-| GAP-CODE Coding conventions | Belongs in technology profiles (K061). Three profiles exist: K062 GitHub Actions, K063 PHP / Composer (CQ-PHP-001, CQ-PHP-002) and K060 Supabase / PostgreSQL (SQL in privileged functions only). Other stacks have none yet |
-
-GAP-CODE is open in the KB on purpose: coding conventions are stack-specific and belong in technology profiles (D-14, K061).
+| GAP-I18N Internationalisation | Not covered. Left open by design until a project serves more than one locale or time zone (D-56): no source content, and no pilot needed it |
 
 ## Profile backlog
 
@@ -60,6 +64,8 @@ Source content that waits for a technology profile that is deferred or not yet s
 
 | Profile | Waiting content | Source |
 |---|---|---|
-| *(none waiting)* | — | — |
+| 1. Hosting provider (next, D-56) | Monitoring adapted to the actual hosting environment; hosting environment in the profile set; production deploy gates (pilot 3's High finding); platform limits as project facts | D06 §10; D05 §5; D08; pilot-3-report.md |
+| 2. Next.js | `tsc` and ESLint conventions (GAP-CODE); frontend architecture (GAP-FE); server/client boundary, route handlers and server actions as endpoints; client-exposed env-var prefixes | D06 §5; D10 §2; pilot-3-report.md |
+| 3. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
 
 **Done (D-50):** K060 Supabase / PostgreSQL took its waiting content: Edge Function authentication (SEC-SUPA-009), storage bucket policies (SEC-SUPA-010), database grants (SEC-SUPA-003), RPC concurrency and idempotency guards (DB-SUPA-001) and row-level security probes (QA-SUPA-001). Doppler content was restored to K078 as an INFO example (D-44, B1), so no Doppler profile is waiting.
