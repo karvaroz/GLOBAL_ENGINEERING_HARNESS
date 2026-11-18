@@ -1,6 +1,6 @@
 # Pilot 3 Plan
 
-**Status:** approved 2026-11-17; decisions D1–D5 in section 11; not started · **Prepared:** 2026-11-17 · **Follows:** pilot 2 (`pilot-2-report.md`, D-47, D-48)
+**Status:** runs complete 2026-11-18; report `pilot-3-report.md`; proposed changes `pilot-3-followups-approval-pack.md` (pending) · **Prepared:** 2026-11-17 · **Follows:** pilot 2 (`pilot-2-report.md`, D-47, D-48)
 
 ## 1. Goal and exit criteria
 
@@ -122,5 +122,15 @@ Effort sizes are relative (GOV-VOC-004); no dates without capacity (PLAN-008).
 **D1 consequences:**
 - **Q2 stays open** a third time: the repository's own CI already runs the scanners the zero-result checks mirror. The report states this; a less mature repository is still needed.
 - **Profiles:** K062 (GitHub Actions) applies; the Supabase profile K060 is deferred. Q4's profile-loading test becomes "does the session load K062 and report that no Supabase profile exists", and the pilot records which Supabase-specific guidance the sessions needed (input for K060 and the profile backlog).
-- **Data:** the domain suggests sensitive investor data. Stage B uses only the project's local stack with its seed data; no session quotes records, and nothing touches production or staging (GOV-AUTH-003, GOV-AUTH-006).
+- **Data:** the repository is likely to handle sensitive financial and personal data. Stage B uses only the project's local stack with its seed data; no session quotes records, and nothing touches production or staging (GOV-AUTH-003, GOV-AUTH-006).
 - **Existing agent files:** the repository has its own `AGENTS.md` and `CLAUDE.md`; the generator appends its blocks between markers (D-38), as in W6.
+
+| Task | Status | Notes |
+|---|---|---|
+| T1–T2 | Done | Fresh worktree on `harness-pilot-3`; adapters; dependencies installed with hooks disabled |
+| T3 | Done | Repository checks; check verdicts by Karina Vargas Rios |
+| T4 | Done | Sessions 1–2 (real CLI): K070 + K071, K075 |
+| T5 | Done | One task approved (APR-PILOT3-001), amended (APR-PILOT3-002), one DoD item waived (WVR-PILOT3-001), all by Karina Vargas Rios |
+| T6 | Done | Sessions 3–6 (real CLI, K082); task accepted as DONE by Karina Vargas Rios on 2026-11-18 |
+| T7 | Done | Output checks on the records as kept: 12 pass, 0 fail |
+| T8 | Done | Report and change pack |
