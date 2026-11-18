@@ -6,11 +6,11 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.0.2
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
-related: [K031, K032, K037, K047, K048, K060, K062, K063, K110]
+related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
 sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, discovery/outdated-content.md §6.2]
 supersedes: []
 ---
@@ -89,6 +89,9 @@ These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them
 |---|---|---|---|---|---|
 | CI platform | GitHub Actions | GitHub | First profile (D-14, K062) | not verified | D03 §7 |
 | Pre-commit checks | Git pre-commit hooks running the local check scripts | Any | Candidate | — | D03 §7 |
+| Hosting deploys, promotion, rollback | Vercel CLI (`vercel deploy`, `promote`, `rollback`, `rolling-release`) | Vercel | Researched (K064) | Apache-2.0, free (verified 2026-11-18). Pin an exact version in pipelines, never `vercel@latest` (SEC-VERCEL-005) | K064 |
+| CI-to-deploy trigger | `vercel/repository-dispatch` | Vercel + GitHub | Researched (K064) | not verified | K064 |
+| Logs and metrics, log export | Vercel Observability; Vercel Drains | Vercel | Researched (K064) | Plan-priced platform features; Drains on Pro and Enterprise only (verified 2026-11-18) | K064 |
 
 ## Observability
 

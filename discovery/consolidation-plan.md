@@ -364,6 +364,8 @@ These candidates come from rules found in the corpus. Each is tagged with taxono
 | CHK-NO-PROD-AUTODEPLOY | No production deploy without a manual approval step, in CI or through the hosting provider's Git integration, unless a required, enforced gate exists (D-49) | C234, C012 | E-DET | Blocking |
 | CHK-MIGRATION-REVERSIBLE | Each applied migration step has a rollback note, in the migration file **or a central upgrade script or migrations index**, or is declared irreversible with an approval reference. Excludes schema dumps, one-off runner scripts and documentation copies (W6 pilot: 94% false positives with the per-file version, D-39) | C172 | E-JUDG | Report only, permanently: a review item (pilot 2, D-47) |
 | CHK-SEC-HEADERS | Required security headers present (authorized environment only) | C124 | E-DET | Report |
+| CHK-VERCEL-CONFIG *(Vercel profile, D-57)* | `vercel.json` gates production, defines headers, respects plan limits; pipelines pin the CLI | C234, C124 | E-DET | Report |
+| CHK-VERCEL-PUBLIC-ENV *(Vercel profile, D-57)* | No secret-like browser-prefixed variable names | C125 | E-DET | Report |
 | CHK-CORS-POLICY | No wildcard origin combined with credentials | C124 | E-DET | Blocking |
 | CHK-RLS-ENABLED *(Supabase profile)* | Every table in exposed schemas has RLS enabled | C135 | E-DET | Blocking |
 | CHK-SECDEF-INVENTORY *(Supabase profile)* | SECURITY DEFINER functions inventoried and each reviewed | C134, C135 | E-TOOL | Report |

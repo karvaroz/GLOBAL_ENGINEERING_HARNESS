@@ -6,11 +6,11 @@ domains: [REL, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K011, K012, K013, K016]
-related: [K045, K048, K041, K047, K049, K027, K062]
+related: [K045, K048, K041, K047, K049, K027, K062, K064]
 sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL]
 supersedes: []
 ---
@@ -32,6 +32,7 @@ Rules that apply here without being repeated:
 | GOV-AUTH-009 | Who may produce VERIFIED_PRODUCTION evidence |
 | CICD-PIPE-003 | Release-preparation checks (stage C) |
 | CICD-GHA-002 | Manual approval step for production jobs on GitHub Actions |
+| REL-VERCEL-001 | Human authorization before a Vercel deployment takes the production domains |
 
 The release record's location follows the project's existing convention (GOV-SSOT-002). If the project has none, propose one first (GOV-SSOT-004).
 

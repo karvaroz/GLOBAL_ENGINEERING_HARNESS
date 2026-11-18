@@ -398,6 +398,14 @@
       "status": "written"
     },
     {
+      "id": "K064",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/vercel.md",
+      "title": "Vercel profile",
+      "status": "written"
+    },
+    {
       "id": "K070",
       "layer": "playbook",
       "layer_order": 5,

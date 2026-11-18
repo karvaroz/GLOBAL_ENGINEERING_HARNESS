@@ -6,11 +6,11 @@ domains: [INF]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K012, K036]
-related: [K026, K030, K032, K039, K048, K052, K078]
+related: [K026, K030, K032, K039, K048, K052, K078, K064]
 sources: [C146, D11 §5, D11 §8, D10 §14]
 supersedes: []
 ---

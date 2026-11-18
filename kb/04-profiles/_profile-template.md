@@ -6,11 +6,11 @@ domains: [GOV, GOV-PROF]
 scope: template
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K001, K010, K012, K013]
-related: [K062, K060, K111, K051]
+related: [K062, K060, K064, K111, K051]
 sources: [C089, D05 §5, decision-log D-14]
 supersedes: []
 ---
@@ -21,7 +21,7 @@ supersedes: []
 
 A technology profile applies the universal standards (layer 3) to one technology in the project's stack: a language, framework, database, CI platform, cloud or hosting provider, and so on. D05 §5 asks for "dedicated profiles based on the technologies discovered". Under D-14, universal standards name only capabilities; tool and vendor names live in profiles and in the tooling catalog (K111).
 
-This document is the template every profile follows. The first profile is K062 (GitHub Actions); the second is K063 (PHP / Composer); the third is K060 (Supabase / PostgreSQL, D-50).
+This document is the template every profile follows. The first profile is K062 (GitHub Actions); the second is K063 (PHP / Composer); the third is K060 (Supabase / PostgreSQL, D-50); the fourth is K064 (Vercel, D-57).
 
 ## Profile structure
 

@@ -1034,3 +1034,23 @@ Facts verified 2026-11-18 (official pages, named in each rule's Sources): Postgr
 | Version catch-up | K000, K100, K110 and K111 had changed since their 1.0.0 approval without a bump; all four are now 1.0.1 (PATCH: no obligation changed) |
 | Concepts (O3) | Mapped through the rules' Concepts fields: REQ-ENG-009 (C271, C200, C129), FE-ENG-002 (C023); CHK-KB-CONCEPT-COVERAGE reads those |
 
+---
+
+## D-57 — Vercel profile K064 (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `vercel-profile-approval-pack.md`, draft (moved to `kb/04-profiles/vercel.md` on approval) · **Decision:** approve all 13 rules and changes O1–O8 as recommended.
+
+| Item | Result |
+|---|---|
+| K064 Vercel profile | Written at `kb/04-profiles/vercel.md`, approved, 1.0.0; fourth technology profile; catalog 78 documents |
+| REL-VERCEL-001…003, SEC-VERCEL-001…005, OBS-VERCEL-001…002, INF-VERCEL-001…003 | Approved, all MUST, `origin: new`. Core: production domains never assigned without a recorded human authorization (M1 staged production, M2 `git.deploymentEnabled` off plus a gated job, M3 a required check behind an approval job) |
+| O2 | K061 names K064 (1.0.1) |
+| O3 | K100: CHK-NO-PROD-AUTODEPLOY gains the Vercel definition; new report-only CHK-VERCEL-CONFIG and CHK-VERCEL-PUBLIC-ENV (implement first); CHK-SEC-HEADERS cites SEC-VERCEL-004; consolidation-plan §6.1 rows (K100 1.0.2) |
+| O4 | K111: Vercel CLI (Apache-2.0), `vercel/repository-dispatch` (licence not verified), Observability and Drains (1.0.2) |
+| O5 | K026 lists REL-VERCEL-001; K026, K047 and K049 relate to K064 (each 1.0.1) |
+| O6 | Gap register: hosting-provider backlog item done; Next.js is next, then Deno |
+| O7 | K000 lists K064 and 78 artifacts (1.0.2) |
+| O8 | No playbook change: K071–K073 load matching profiles |
+
+Facts verified 2026-11-18 on official Vercel pages, including `git.deploymentEnabled` (per branch, minimatch patterns, `false` turns off all automatic deployments), re-checked in this session. Not verified (listed in the pack): whether `git.deploymentEnabled` also blocks Deploy Hooks, who may Force Promote, and others.
+
