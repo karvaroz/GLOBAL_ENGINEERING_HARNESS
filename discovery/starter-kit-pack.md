@@ -1,6 +1,6 @@
 # Next.js + Supabase Engineering Starter Kit — Approval Pack
 
-**Prepared:** 2026-11-18 · **Input:** the owner's downloaded starter (`global-engineering-framework`, 55 files, read only: nothing installed, run or copied); the owner's v2 tooling proposal; a read-only reading of K111, K060, K062, K064, K080, K011, K024, K025, K037, K100, the gap register and D-15, D-28, D-54, D-57 · **Decision ID if approved:** D-65 · **Approver:** Karina Vargas Rios · **Outcome:** pending
+**Prepared:** 2026-11-18 · **Input:** the owner's downloaded starter (`global-engineering-framework`, 55 files, read only: nothing installed, run or copied); the owner's v2 tooling proposal; a read-only reading of K111, K060, K062, K064, K080, K011, K024, K025, K037, K100, the gap register and D-15, D-28, D-54, D-57 · **Decision ID if approved:** D-65 · **Approver:** Karina Vargas Rios · **Outcome:** approved as recommended on 2026-11-18 (decision-log D-65) and applied
 
 Nothing is changed in `kb/` yet. The starter was not executed. Versions come from `npm view` and `git ls-remote` on 2026-11-18.
 
@@ -157,7 +157,7 @@ The README's ten "non-negotiable" rules, `AGENTS.md` and the nine `docs/` files 
 - Agent rules come from `gen_adapters.py`.
 - Templates come from the KB (K099, K039).
 
-**Decision:** ☐ Approve the vetting and findings F1–F14 ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve the vetting and findings F1–F14 ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 6. v2 tools against K111
 
@@ -188,7 +188,7 @@ Price claims verified on the vendor's site on **2026-11-18** unless marked other
 | Dependency review action | not in K111 (the README mentions it) | **Do not add** | Duplicates npm audit. Private-repo availability **not verified** |
 | ZAP (DAST) | "**Yes**, authorized environments only" | **Keep**, manual only, against a preview the owner authorizes (GOV-AUTH-003) | Missing from v2 |
 
-**Decision:** ☐ Approve the mapping ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve the mapping ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 7. Final starter contents (proposed)
 
@@ -262,7 +262,7 @@ Optional overlays, added only on decision:
 
 Keeping them in the starter would copy KB content (GOV-SSOT-001).
 
-**Decision:** ☐ Approve ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 8. Tool-responsibility matrix
 
@@ -306,7 +306,7 @@ Each tool has one job. Where two tools could fail on the same issue, only one bl
 - `concurrency`;
 - `NEXT_TELEMETRY_DISABLED=1`.
 
-**Decision:** ☐ Approve ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 9. Implementation notes (for the task, not decisions)
 
@@ -325,7 +325,7 @@ Each tool has one job. Where two tools could fail on the same issue, only one bl
 
 **Recommendation: B.** It is the only option where the starter is proven to build and pass its own gates before a project copies it, and it keeps the KB free of application code (DOC-ENG-002).
 
-**Decision:** ☐ A ☐ B ☐ C — *Notes:*
+**Decision:** ☐ A ☑ B ☐ C — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 11. How K080 uses the starter (K080 1.1.0, MINOR)
 
@@ -337,7 +337,7 @@ Each change belongs to one stage:
 - **Stage F (Verification).** Run every workflow once and record the results (K099 T3).
 - **Change to the skill block:** K080 gets an optional parameter, `starter` (default none). The skill block, the Governing rules table and the no-restate check stay as they are.
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 12. Scope of the Next.js profile (K-ID assigned at apply time)
 
@@ -355,7 +355,7 @@ The fifth technology profile, built on the K061 template. It takes the gap regis
 
 Rule prefixes FE-NEXT-, SEC-NEXT-, QA-NEXT-. It needs its own approval pack, with every fact verified on official pages and dated. The starter's manifest then cites it.
 
-**Decision:** ☐ Approve the scope ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve the scope ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 13. KB follow-ups found while vetting
 
@@ -368,7 +368,7 @@ These are applied only with this decision.
 - **K100:** K062 names `CHK-GHA-PINNED-ACTIONS` for CICD-GHA-003, but K100 does not list it. Add it as report-only, or remove the reference.
 - **Gap register:** mark the Next.js profile as scheduled.
 
-**Decision:** ☐ Approve ☐ Approve with changes ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## 14. Pilot
 
@@ -378,7 +378,7 @@ The first greenfield project created from the starter is the pilot. **Exit crite
 - `gen_adapters.py --check` clean;
 - the owner judges whether setup time dropped.
 
-**Decision:** ☐ Approve ☐ Reject — *Notes:*
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## Owner decisions
 
@@ -390,7 +390,7 @@ K100 group C lists CHK-SECRETS-TREE, CHK-SAST-NEW and CHK-DEPS-VULN as report-on
 
 **Recommendation: a.**
 
-**Decision:** ☐ a ☐ b — *Notes:*
+**Decision:** ☑ a ☐ b — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ### 16. Commitlint
 
@@ -400,7 +400,7 @@ K100 group C lists CHK-SECRETS-TREE, CHK-SAST-NEW and CHK-DEPS-VULN as report-on
 
 **Recommendation: a.**
 
-**Decision:** ☐ a ☐ b ☐ c — *Notes:*
+**Decision:** ☑ a ☐ b ☐ c — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ### 17. Node version and devcontainer
 
@@ -414,7 +414,7 @@ K100 group C lists CHK-SECRETS-TREE, CHK-SAST-NEW and CHK-DEPS-VULN as report-on
 
 **Recommendation: b if Vercel supports 26 on the apply date, otherwise a; and c.**
 
-**Decision:** ☐ a ☐ b · ☐ c ☐ d — *Notes:*
+**Decision:** ☐ a ☑ b · ☑ c ☐ d — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ### 18. Third-party cloud tools by default
 
@@ -425,7 +425,7 @@ SonarQube Cloud, CodeRabbit and Sentry all receive code or user data.
 
 **Recommendation: a.**
 
-**Decision:** ☐ a ☐ b ☐ c — *Notes:*
+**Decision:** ☑ a ☐ b ☐ c — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ### 19. Production gate shipped in the starter
 
@@ -435,7 +435,7 @@ SonarQube Cloud, CodeRabbit and Sentry all receive code or user data.
 
 **Recommendation: a.**
 
-**Decision:** ☐ a ☐ b ☐ c — *Notes:*
+**Decision:** ☑ a ☐ b ☐ c — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ### 20. Starter location
 
@@ -443,7 +443,7 @@ See item 10.
 
 **Recommendation: B, a separate private template repository.**
 
-**Decision:** ☐ A ☐ B ☐ C — *Notes:*
+**Decision:** ☐ A ☑ B ☐ C — *Notes:* Approved by Karina Vargas Rios on 2026-11-18 (D-65, "approve all recommended").
 
 ## Not adopted, and why
 

@@ -64,7 +64,7 @@ Source content that waits for a technology profile that is deferred or not yet s
 
 | Profile | Waiting content | Source |
 |---|---|---|
-| 1. Next.js (next) | `tsc` and ESLint conventions (GAP-CODE); framework specifics of the frontend architecture (FE-ENG-002 records the decisions); server/client boundary, route handlers and server actions as endpoints; client-exposed env-var prefixes | D06 §5; D10 §2; pilot-3-report.md |
+| 1. Next.js (next) — **scheduled (D-65), K065 reserved** | `tsc` and ESLint conventions (GAP-CODE); framework specifics of the frontend architecture (FE-ENG-002 records the decisions); server/client boundary, route handlers and server actions as endpoints; client-exposed env-var prefixes. Scope approved in `starter-kit-pack.md` item 12; the profile needs its own approval pack with every fact verified and dated | D06 §5; D10 §2; pilot-3-report.md; D-65 |
 | 2. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
 
 **Done (D-57):** K064 Vercel took the hosting-provider content: monitoring for the hosting environment (OBS-VERCEL-001), production deploy gates (REL-VERCEL-001), platform limits (INF-VERCEL-002) and hosted settings (INF-VERCEL-001).

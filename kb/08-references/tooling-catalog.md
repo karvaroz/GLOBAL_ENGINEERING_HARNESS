@@ -6,7 +6,7 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.2
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: []
@@ -55,7 +55,7 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Coverage driver and debugger | Xdebug | PHP | Researched (K063) | Xdebug License 1.03, free (verified 2026-11-17) | K063 |
 | Lint, format, type-check (any other stack) | The stack's own linter, formatter and type checker | Per profile | **Yes** (D-15 revised) | Per tool, not verified | D06 §5, D10 §3 |
 | Quality platform | SonarQube Community Build | Any | **Optional**: main-branch analysis only, never a gate | Free, open source. Branch and PR analysis, and PR quality-gate status, are listed only under the paid Developer edition (OUT-16). | D06 §5, D-15 revised |
-| Quality platform | SonarQube Cloud | Any | **Optional** | Free tier for private projects up to 50k LOC; PR analysis on the free tier **not confirmed**. Team tier "from $34/month" (OUT-16, 2026-11-12). | D06 §5 |
+| Quality platform | SonarQube Cloud | Any | **Optional**, off by default; opt-in per repository with its cost recorded, because it receives the code (D-65) | "Free for your private projects up to 50k LOC"; PR analysis on the free plan **not stated**. Team "starts at $34 monthly" up to 100k LOC (verified 2026-11-18, D-65 vetting, sonarsource.com/plans-and-pricing) | D06 §5 |
 | Quality platform | SonarQube Server Developer, Enterprise, Data Center | Any | Not default | Paid, per instance per year by LOC; no figures verified (OUT-16) | D06 §5 |
 | In-editor issue detection | SonarQube for IDE (formerly SonarLint) | Any | **Optional** | not verified (OUT-12, not re-checked) | D03 §7 |
 
@@ -64,9 +64,9 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Capability | Tool | Stack | Default | Licence / cost | Source |
 |---|---|---|---|---|---|
 | SAST | Semgrep CE | Many languages | **Yes** | Engine under LGPL 2.1. Semgrep-maintained rules are under the **Semgrep Rules License v1.0**, which restricts use to internal, non-competing, non-SaaS contexts; internal CI use is fine. Cross-file taint analysis reportedly needs the paid platform (secondary sources). (OUT-14a) | D03 §7, D06 §6, D08 §8, D09 §5 |
-| SAST / code security | GitHub CodeQL | Many languages | **Optional, public repositories only** (D-28) | Free on public repositories. Private repositories need paid GitHub Code Security; pricing **not verified** (OUT-14b). | D08 §8, D09 §5 |
+| SAST / code security | GitHub CodeQL | Many languages | **Optional, public repositories only** (D-28); report-only, so it never duplicates Semgrep failures (D-65) | Free on public repositories. Private repositories need GitHub Code Security, $30 per active committer per month (verified 2026-11-18, D-65 vetting, github.com/security/plans) | D08 §8, D09 §5 |
 | Secret detection | Gitleaks | Any | **Yes** | CLI under MIT. `gitleaks-action` needs a free licence key for organization accounts (OUT-14c). | D03 §7, D06 §6, D08 §8 |
-| Dependency, container and configuration scanning | Trivy | Any | Candidate | Apache-2.0, free (verified 2026-11-18, github.com/aquasecurity/trivy). **See the compromise note below the table** | D08 §8 |
+| Dependency, container and configuration scanning | Trivy | Any | Candidate. One job per tool (D-65): licence scanning (feeds CHK-LICENSE) and container images where a project ships one; never npm vulnerability gating, which npm audit owns | Apache-2.0, free (verified 2026-11-18, github.com/aquasecurity/trivy). **See the compromise note below the table** | D08 §8 |
 | Dependency vulnerability monitoring | Dependabot | GitHub | **Yes** | not verified (OUT-14d) | D08 §8 |
 | Dependency audit | npm audit | Node.js | **Yes** (stack-native audit) | not verified (OUT-14d) | D03 §7, D08 §8 |
 | Dependency audit | Composer Audit (`composer audit`) | PHP | **Yes** (stack-native audit) | Composer is MIT, free (verified 2026-11-17) | D08 §8 |
@@ -88,7 +88,8 @@ These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them
 | Capability | Tool | Stack | Default | Licence / cost | Source |
 |---|---|---|---|---|---|
 | CI platform | GitHub Actions | GitHub | First profile (D-14, K062) | not verified | D03 §7 |
-| Pre-commit checks | Git pre-commit hooks running the local check scripts | Any | Candidate | — | D03 §7 |
+| Pre-commit checks | Git pre-commit hooks running the local check scripts; for JavaScript and TypeScript, Husky with lint-staged (D-65) | Any | Candidate. A convenience only: CI is authoritative | Husky and lint-staged: MIT (verified 2026-11-18, D-65 vetting, npm registry) | D03 §7 |
+| AI pull-request review comments | CodeRabbit | Any | **Optional**, off by default; opt-in per repository with its cost recorded, because it receives the code. Never counts as the required review (GOV-AUTH-011, AI-VERIFY-001) (D-65) | Proprietary service. "Free reviews forever for public repositories"; no free plan for private repositories (14-day trial); Essentials $24 per user per month annual, $30 monthly (verified 2026-11-18, D-65 vetting, coderabbit.ai/pricing) | D-65 |
 | Hosting deploys, promotion, rollback | Vercel CLI (`vercel deploy`, `promote`, `rollback`, `rolling-release`) | Vercel | Researched (K064) | Apache-2.0, free (verified 2026-11-18). Pin an exact version in pipelines, never `vercel@latest` (SEC-VERCEL-005) | K064 |
 | CI-to-deploy trigger | `vercel/repository-dispatch` | Vercel + GitHub | Researched (K064) | not verified | K064 |
 | Logs and metrics, log export | Vercel Observability; Vercel Drains | Vercel | Researched (K064) | Plan-priced platform features; Drains on Pro and Enterprise only (verified 2026-11-18) | K064 |
@@ -104,7 +105,7 @@ Monitoring choices depend on the actual hosting. Do not assume root access, Dock
 | Telemetry collection | Grafana Alloy (successor to Grafana Agent) | Candidate | not verified (OUT-13, not re-checked) | D06 §10 |
 | Telemetry standard | OpenTelemetry | Candidate | not verified | D06 §10 |
 | Uptime monitoring | — | Gap | No tool named in the sources | D06 §10 |
-| Error tracking | — | Gap | No tool named in the sources | D06 §10 |
+| Error tracking | Sentry (`@sentry/nextjs` for Next.js) | Researched. **Optional**, off by default; opt-in per repository with its cost recorded, because it receives user data (PRIV-DATA-002 inventory) (D-65) | SDK MIT. Developer plan free: 1 user, 5k errors (period not stated on the page); Team $29 per month monthly, $26 annual (verified 2026-11-18, D-65 vetting, sentry.io/pricing) | D-65 |
 
 ## Testing and code-analysis candidates (D-44 research)
 
@@ -126,6 +127,9 @@ The rules require these capabilities to be evaluated; the sources name no tool f
 | Licence auditing | SEC-SUPPLY-004 | OSS Review Toolkit (ORT) | Any; heavier setup | Researched | Apache-2.0, free | github.com/oss-review-toolkit/ort |
 | Duplication metrics | CQ-QUAL-003 | jscpd | Many languages | Researched | MIT, free | github.com/kucherenko/jscpd |
 | Duplication metrics | CQ-QUAL-003 | PMD CPD | Many languages; Java runtime | Researched | BSD-style (PMD licence), free | github.com/pmd/pmd (LICENSE) |
+| Dead-code candidates (JavaScript, TypeScript) | CQ-DEAD-002 | Knip | JS/TS | Researched (D-65); report-only, never blocking (CHK-DEAD-CANDIDATES) | ISC, free (verified 2026-11-18, npm registry) | github.com/webpro-nl/knip |
+| SBOM generation | SEC-SUPPLY-007 | `npm sbom --sbom-format cyclonedx --omit dev` (npm built-in) | Node.js | Researched (D-65); run at release, kept with the release record | npm licence not verified | docs.npmjs.com |
+| Performance budgets in CI | QA-NFR-001 | Lighthouse CI (`@lhci/cli`) | Web | Researched (D-65); only when the requirements set targets | Apache-2.0, free (verified 2026-11-18, npm registry) | github.com/GoogleChrome/lighthouse-ci |
 | Complexity metrics | CQ-QUAL-003 | Lizard | Many languages; Python | Researched | MIT licence text, with exceptions for some parts documented in LICENSE.txt; free | github.com/terryyin/lizard (LICENSE.txt) |
 
 Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays report-only, K100). k6 is under AGPL-3.0, a strong copyleft licence; check it against the project's licence policy before adopting it (SEC-SUPPLY-004).
@@ -137,6 +141,20 @@ Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays r
 | Unit and integration test frameworks | QA-STRAT-002 | The stack's own test framework, per profile |
 | Code coverage | QA-STRAT-004 | The coverage tool of that test framework, per profile; coverage is never a pass criterion |
 | Build validation | CICD-PIPE-003 | The project's own build tool, run in CI (K062) |
+
+## Starters (D-65)
+
+Vetted repository templates that K080 can start a greenfield project from (its `starter` parameter). A starter lives in its own private template repository with its own CI. This catalog holds only its manifest row, the one home for it.
+
+| Starter | Stack | Repository | Vetted commit | Vetted on | Tools | Decision |
+|---|---|---|---|---|---|---|
+| `nextjs-supabase-starter` | Next.js + Supabase + Vercel + GitHub Actions, npm, Node 26 | Separate private template repository; local, no remote yet | — (filled when its first commit passes its own workflows) | — | The tool matrix in `discovery/starter-kit-pack.md` §8 | D-65 |
+
+Defaults in this starter (D-65):
+- Secrets (Gitleaks), new Semgrep findings at ERROR and npm audit `critical` block a merge from the first commit; `high` is reported.
+- Production deploys from Git are off (`vercel.json`); production deploys run through a manual workflow behind a required reviewer (REL-VERCEL-001 option M2).
+- SonarQube Cloud, CodeRabbit and Sentry are off; each is an opt-in overlay per repository with its cost recorded.
+- No Commitlint and no devcontainer. A container overlay (Dockerfile, image scan, app services only, never a second Postgres) is added only for projects that ship a container.
 
 ## Maintenance
 

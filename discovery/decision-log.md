@@ -1141,3 +1141,29 @@ Not a decision: the record of the pilot run under `pilot-4-plan.md` (O1–O10). 
 **Deviations:**
 - The new rules cite only the owner's proposal, the pack and D-64 as sources, because no source prompt prescribes them. The only exception is DB-ENG-006, which reuses DB-ENG-005's topic sources (D10§6, D12§3C).
 - K083 refers to GOV-AUTH-012 for when it applies rather than repeating the rule's wording (CHK-KB-NO-RESTATE).
+
+---
+
+## D-65 — Next.js + Supabase starter kit (2026-11-18)
+
+**Decided by:** Karina Vargas Rios · **Input:** `starter-kit-pack.md` (vetting of the owner's downloaded starter plus the owner's v2 tooling proposal) · **Decision:** approve every item and every recommended option ("approve all recommended").
+
+| Item | Done |
+|---|---|
+| 1–5 Vetting | Recorded in the pack: the download is a design input, not a template (no lockfile, an undeclared import, unpinned actions, no production gate, coverage as a gate, docs restating the KB). Gitleaks: no leaks |
+| 6 v2 tools vs K111 | K111 1.1.0: SonarQube Cloud re-dated and opt-in; CodeQL priced ($30 per active committer per month for private repositories); Trivy limited to licence and image scanning; Husky and lint-staged named; CodeRabbit added (optional, never the required review); Sentry replaces the error-tracking gap (optional); Knip, `npm sbom`, Lighthouse CI added. Prices verified 2026-11-18 on the vendors' pages during the vetting |
+| 7–9 Contents, tool matrix, notes | Recorded in the pack (§7–§9); the starter repository implements them |
+| 10 / decision 20 Location | B: a separate private template repository, `nextjs-supabase-starter`; the KB holds only its manifest row (K111, "Starters") |
+| 11 K080 | K080 1.1.0: optional `starter` parameter and a per-stage table (B–F). K080 frozen in `gen_w3_playbooks.py` |
+| 12 Next.js profile | Scope approved; K065 reserved; the profile itself needs its own approval pack (pack item 12). Gap register: scheduled |
+| 13 Follow-ups | K111 rows above; K100 2.2.0 adds CHK-GHA-PINNED-ACTIONS (report-only, not implemented), named by K062 since D-14 |
+| 14 Pilot | The first greenfield project created from the starter |
+| 15 Gate modes | a: a starter-created project blocks secrets, Semgrep ERROR and npm audit `critical` from its first commit (CICD-GHA-008; empty baseline); K100 note |
+| 16 Commitlint | a: dropped |
+| 17 Node, devcontainer | Node 26: "26.x (default)", 24.x and 22.x available on Vercel (vercel.com/docs/functions/runtimes/node-js/node-js-versions, checked 2026-11-18). No devcontainer |
+| 18 Cloud tools | a: SonarQube Cloud, CodeRabbit and Sentry off by default; opt-in per repository with the cost recorded |
+| 19 Production gate | a: M2, `vercel.json` disables Git production deploys plus a manual `deploy.yml` behind a required reviewer |
+
+**Deviations:**
+- The Next.js profile is not written in this decision. Pack item 12 says it needs its own approval pack with every fact verified and dated, so D-65 approves its scope and reserves K065.
+- The starter's manifest row has no vetted commit yet; it is filled when the starter's first commit passes its own workflows.

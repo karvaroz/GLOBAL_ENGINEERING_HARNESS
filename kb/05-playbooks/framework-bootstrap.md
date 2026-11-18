@@ -6,7 +6,7 @@ domains: [GOV, AI, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-11-18
 depends_on: [K070, K010, K011, K012, K013, K015, K016, K017, K022, K045, K048, K053, K061, K062, K071, K072, K073, K079, K078, K110, K111]
@@ -33,6 +33,7 @@ When adopting the harness in a project for the first time, or when re-baselining
 |---|---|---|
 | `repo_path` | yes | Project root |
 | `agent_tools` | no | Defaults to AGENTS.md + CLAUDE.md (D-06) |
+| `starter` | no | A vetted starter from K111's starter manifest, at its vetted commit. Default: none (D-65) |
 
 ## Required context
 
@@ -103,6 +104,16 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | F | Verification *(implementation stage)* | Run the checks and report the actual results (K099 T3). |
 | G | Enforcement *(implementation stage)* | Switch checks to blocking one at a time, using the baseline-diff gate (CICD-GHA-008). Existing violations are baselined; any suppression must carry a waiver ID (GOV-EXC-002). |
 | H | Continuous improvement *(implementation stage)* | Keep standards, findings, tests, debt and waivers under review. |
+
+**Starter (D-65).** When the `starter` parameter names a starter, each stage uses it as follows:
+
+| Stage | Use of the starter |
+|---|---|
+| B | For a greenfield project on the starter's stack, select the starter at its vetted commit (K111, starter manifest). For a brownfield project it is a reference only, never copied over existing owners (GOV-SSOT-002) |
+| C | Item K lists the starter's files and the overlays chosen. Item J states the opt-in cloud tools with their verified prices (K111) |
+| D | Create the repository from the starter. Generate `AGENTS.md` and `CLAUDE.md`, replace the CODEOWNERS placeholders, set the Node version, and write the hosting and database settings records the profiles require (K064, K060) |
+| E | The workflows already exist; set each check's mode as the starter's tool matrix records |
+| F | Run every workflow once and record the results (K099 T3) |
 
 **Assessment presentation, items A–L** (D10 §18, D06 §15):
 
