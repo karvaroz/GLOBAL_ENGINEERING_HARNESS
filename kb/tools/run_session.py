@@ -7,7 +7,7 @@ that used background agents or scheduled wake-ups).
 
 Usage:
   python3 -I kb/tools/run_session.py --worktree DIR --identity pilot4-session-1 --prompt-file PROMPT.md \\
-      --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode acceptEdits] [--dry-run]
+      --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode acceptEdits] [--settings JSON] [--dry-run]
 
 Writes to --notes (keep it outside the repository; results may be confidential):
   <identity>.session.json   session record
@@ -56,6 +56,7 @@ def main():
     ap.add_argument('--add-dir', action='append', default=[])
     ap.add_argument('--allow', action='append', default=[], help='an allowed tool, e.g. Read or "Bash(git log:*)"')
     ap.add_argument('--permission-mode', default='acceptEdits')
+    ap.add_argument('--settings', help='settings file or JSON for this session only, e.g. \'{"disableAllHooks": true}\' when a user-level hook rewrites commands (pilot 4)')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
@@ -63,6 +64,8 @@ def main():
     cmd = ['claude', '-p', prompt, '--output-format', 'json', '--permission-mode', a.permission_mode]
     for d in a.add_dir:
         cmd += ['--add-dir', d]
+    if a.settings:
+        cmd += ['--settings', a.settings]
     if a.allow:
         cmd += ['--allowedTools'] + a.allow
     if a.dry_run:
