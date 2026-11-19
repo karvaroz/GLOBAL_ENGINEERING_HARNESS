@@ -6,9 +6,9 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.3.1
+version: 2.3.2
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-11-19
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
 sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233]

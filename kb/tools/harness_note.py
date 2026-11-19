@@ -30,6 +30,12 @@ REMIND_COUNT = 5
 REMIND_DAYS = 14
 DEFAULT_INBOX = os.path.join('~', '.claude', 'engineering-harness', 'inbox')
 FIELDS = ('version', 'date', 'kind', 'summary')
+CONTROL = re.compile(r'[\x00-\x1f\x7f]')
+
+
+def clean(value):
+    """Printable form of a field: control characters become '?', so a hand-edited file cannot forge lines."""
+    return CONTROL.sub('?', str(value))
 
 
 def add_note(inbox, kind, summary, rule=None, evidence=None, project=None):
@@ -41,6 +47,9 @@ def add_note(inbox, kind, summary, rule=None, evidence=None, project=None):
         raise ValueError(f'summary must be 1 to {MAX_SUMMARY} characters')
     if evidence is not None and len(evidence) > MAX_EVIDENCE:
         raise ValueError(f'evidence must be at most {MAX_EVIDENCE} characters')
+    for field, text in (('summary', summary), ('rule', rule or ''), ('evidence', evidence or '')):
+        if CONTROL.search(text):
+            raise ValueError(f'{field} contains a control character; note refused')
     if SECRET_PATTERNS is None:
         raise ValueError('secret patterns unavailable; note refused')
     if project is None:
@@ -54,11 +63,20 @@ def add_note(inbox, kind, summary, rule=None, evidence=None, project=None):
     note = {'version': 1, 'date': now.date().isoformat(), 'kind': kind, 'summary': summary, 'rule': rule,
             'evidence': evidence, 'project': project}
     inbox = os.path.expanduser(inbox)
-    os.makedirs(inbox, exist_ok=True)
-    path = os.path.join(inbox, f'{now:%Y%m%d-%H%M%S}-{secrets.token_hex(4)}.json')
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(note, f, indent=2)
-        f.write('\n')
+    os.makedirs(inbox, mode=0o700, exist_ok=True)
+    stem = f'{now:%Y%m%d-%H%M%S}-{secrets.token_hex(4)}'
+    path = os.path.join(inbox, stem + '.json')
+    tmp = os.path.join(inbox, stem + '.tmp')  # not *.json: pending() never reads it
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(note, f, indent=2)
+            f.write('\n')
+        os.replace(tmp, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
     return path
 
 
@@ -136,7 +154,31 @@ def self_test():
         check('secret in evidence refused', lambda: raises(lambda: add_note(inbox, 'gap', 'ok', evidence=key), key))
         check('empty summary refused', lambda: raises(lambda: add_note(inbox, 'gap', '  ')))
         check('501-character summary refused', lambda: raises(lambda: add_note(inbox, 'gap', 'x' * 501)))
+        check('summary with newline refused', lambda: raises(lambda: add_note(inbox, 'gap', 'a\nb')))
+        check('evidence with control char refused', lambda: raises(lambda: add_note(inbox, 'gap', 'a', evidence='x\x1b')))
         check('refused notes wrote nothing', lambda: len(pending(inbox)) == 1)
+        check('note file mode is 0600', lambda: os.stat(path[0]).st_mode & 0o777 == 0o600)
+        check('inbox mode is 0700', lambda: os.stat(inbox).st_mode & 0o777 == 0o700)
+        check('no temp files left', lambda: not [n for n in os.listdir(inbox) if n.endswith('.tmp')])
+
+        def cli_secret():
+            cli = fresh('cli')
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                rc = main(['add', '--kind', 'gap', '--summary', 'k ' + key, '--inbox', cli])
+            return rc == 2 and key not in err.getvalue() and not (os.path.isdir(cli) and os.listdir(cli))
+        check('CLI add with secret exits 2, writes nothing', cli_secret)
+
+        def forged():
+            fg = fresh('forge')
+            os.makedirs(fg)
+            with open(os.path.join(fg, 'x.json'), 'w') as f:
+                json.dump({'version': 1, 'date': '2026-11-19', 'kind': 'gap',
+                           'summary': 'a\x1b[31m\nforged line'}, f)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = main(['list', '--inbox', fg])
+            text = out.getvalue()
+            return rc == 0 and '\x1b' not in text and len(text.splitlines()) == 1
+        check('list neutralises control characters', forged)
         check('unique names', lambda: add_note(inbox, 'tool', 's') != add_note(inbox, 'tool', 's'))
         check('status with no inbox is empty', lambda: status_line(fresh('missing'), today) == '')
 
@@ -231,7 +273,7 @@ def _main(argv):
         return 0
     if args.cmd == 'list':
         for n in pending(args.inbox):
-            print(f"{n['date']}  {n['kind']}  {n.get('rule') or '-'}  {n['summary']}")
+            print(f"{clean(n['date'])}  {clean(n['kind'])}  {clean(n.get('rule') or '-')}  {clean(n['summary'])}")
         return 0
     ap.print_usage(sys.stderr)
     return 2

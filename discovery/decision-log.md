@@ -1236,6 +1236,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Reminder thresholds | 5 or more pending notes, or the oldest more than 14 days old |
 | Safety | Notes are refused if any field matches `project_common.SECRET_PATTERNS`; `status` always exits 0 |
 | Provenance | The harness components are self-authored, in this repository, and pinned by commit (AI-LLMSEC-005) |
-| README | Status row "Learning loop" added to `kb/00-meta/README.md` |
+| README | Status row "Learning loop" added to `kb/00-meta/README.md`. K000 1.0.4 → 1.0.5 |
+| K100 2.3.1 → 2.3.2 | CHK-KB-PROJECT-CHECKS row now names the `harness_note.py` self-test (PATCH: no obligation or mode changed) |
+| Final review | Fixes after the whole-branch review: duplicate handling and the branch and pack-name suffix rules in the review skill; the owner decision is written into the pack before phase 2; control characters refused in notes and neutralised in `list`; inbox mode 0700, note files 0600, written atomically |
 
-**Deviations:** none. The reminder and capture command use the main checkout, so they take effect in other projects only after this branch is merged into `main`.
+**Deviations:** the review skill, the note-file permissions and the control-character checks were tightened after the whole-branch review (see "Final review" above); the approved design is otherwise unchanged. The reminder and capture command use the main checkout, so they take effect in other projects only after this branch is merged into `main`.
