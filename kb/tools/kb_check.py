@@ -745,7 +745,7 @@ def main():
 
     # --- Project checks self-tests (K100 group C, D-50): each project-check script must catch every planted problem ---
     _probs, _ran = [], []
-    for _name in ('check_supabase', 'check_project'):
+    for _name in ('check_supabase', 'check_project', 'harness_note'):
         _sp = os.path.join(here, f'{_name}.py')
         if os.path.exists(_sp):
             _spec = _ilu.spec_from_file_location(_name, _sp)

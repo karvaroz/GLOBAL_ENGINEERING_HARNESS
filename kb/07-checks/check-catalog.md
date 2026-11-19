@@ -57,7 +57,7 @@ Three groups:
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
 | CHK-KB-ASVS-IDS | Every ASVS 5.0.0 ID in K110's mapping exists in the data file with the right level and cites real rules; the data file and CSV hashes match K110 (D-60) | — (new) | Blocking | — |
 | CHK-KB-DOC-STATUS | Every `approved` document meets the D-53 criteria: rules and `depends_on` approved (schemas count when a review decision names them: K087–K097 in D-55), version ≥ 1.0.0, owner set | — (new, D-55) | Blocking | — |
-| CHK-KB-PROJECT-CHECKS | `check_supabase.py` and `check_project.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
+| CHK-KB-PROJECT-CHECKS | `check_supabase.py`, `check_project.py` and `harness_note.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
 
 ## B. Harness-output checks (§6.2)
 

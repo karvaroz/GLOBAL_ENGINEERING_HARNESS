@@ -1,0 +1,213 @@
+"""Harness notes: record a gap, wrong rule or preference found in any session, outside git.
+
+Notes are small JSON files in an inbox (default ~/.claude/engineering-harness/inbox/). A later review
+in the harness repo reads them; handled notes move to inbox/processed/ and are never counted as pending.
+
+Usage:
+  python3 -I kb/tools/harness_note.py add --kind gap|wrong-rule|check|tool|preference --summary TEXT
+         [--rule ID] [--evidence TEXT] [--inbox DIR]
+  python3 -I kb/tools/harness_note.py list [--inbox DIR]
+  python3 -I kb/tools/harness_note.py status [--inbox DIR] [--today YYYY-MM-DD]
+  python3 -I kb/tools/harness_note.py --self-test
+
+`add` prints the note path (exit 2 when the note is refused: unknown kind, empty or over-long summary,
+or text matching a secret pattern; the matched value is never echoed). `status` prints one reminder line
+when 5 or more notes are pending or the oldest is over 14 days old, otherwise nothing; it always exits 0.
+Standard library only.
+"""
+import argparse, datetime, json, os, re, secrets, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
+from project_common import SECRET_PATTERNS
+
+KINDS = ('gap', 'wrong-rule', 'check', 'tool', 'preference')
+MAX_SUMMARY = 500
+MAX_EVIDENCE = 2000
+REMIND_COUNT = 5
+REMIND_DAYS = 14
+DEFAULT_INBOX = os.path.join('~', '.claude', 'engineering-harness', 'inbox')
+FIELDS = ('version', 'date', 'kind', 'summary')
+
+
+def add_note(inbox, kind, summary, rule=None, evidence=None, project=None):
+    """Write one note and return its path. Raises ValueError (never echoing a secret) on refusal."""
+    if kind not in KINDS:
+        raise ValueError(f'kind must be one of: {", ".join(KINDS)}')
+    summary = (summary or '').strip()
+    if not summary or len(summary) > MAX_SUMMARY:
+        raise ValueError(f'summary must be 1 to {MAX_SUMMARY} characters')
+    if evidence is not None and len(evidence) > MAX_EVIDENCE:
+        raise ValueError(f'evidence must be at most {MAX_EVIDENCE} characters')
+    for field, text in (('summary', summary), ('evidence', evidence or '')):
+        for label, rx in SECRET_PATTERNS:
+            if rx.search(text):
+                raise ValueError(f'{field} looks like it contains a secret ({label}); note refused')
+    now = datetime.datetime.now()
+    note = {'version': 1, 'date': now.date().isoformat(), 'kind': kind, 'summary': summary, 'rule': rule,
+            'evidence': evidence, 'project': project if project is not None else os.path.basename(os.getcwd())}
+    inbox = os.path.expanduser(inbox)
+    os.makedirs(inbox, exist_ok=True)
+    path = os.path.join(inbox, f'{now:%Y%m%d-%H%M%S}-{secrets.token_hex(4)}.json')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(note, f, indent=2)
+        f.write('\n')
+    return path
+
+
+def pending(inbox):
+    """Pending notes (top-level *.json only), oldest first. Unrecognised files are skipped."""
+    inbox = os.path.expanduser(inbox)
+    notes = []
+    try:
+        names = sorted(os.listdir(inbox))
+    except OSError:
+        return notes
+    for name in names:
+        path = os.path.join(inbox, name)
+        if not name.endswith('.json') or not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding='utf-8') as f:
+                d = json.load(f)
+            if not isinstance(d, dict) or any(k not in d for k in FIELDS):
+                continue
+            datetime.date.fromisoformat(d['date'])
+        except (OSError, ValueError, TypeError):
+            continue
+        d['_path'] = path
+        notes.append(d)
+    return sorted(notes, key=lambda n: n['date'])
+
+
+def status_line(inbox, today):
+    """One reminder line, or '' when the inbox is quiet."""
+    notes = pending(inbox)
+    if not notes:
+        return ''
+    oldest = notes[0]['date']
+    age = (today - datetime.date.fromisoformat(oldest)).days
+    if len(notes) < REMIND_COUNT and age <= REMIND_DAYS:
+        return ''
+    return (f'Harness inbox: {len(notes)} pending notes (oldest {oldest}). '
+            'Review them in the harness repo: "review the harness inbox".')
+
+
+def self_test():
+    """Return problem strings; empty when every case behaves as specified."""
+    problems = []
+
+    def check(label, fn):
+        try:
+            ok = fn()
+        except Exception as e:  # a case that raises is a failed case
+            ok = False
+            label += f' (raised {type(e).__name__})'
+        if not ok:
+            problems.append(label)
+
+    def raises(fn, forbidden=None):
+        try:
+            fn()
+        except ValueError as e:
+            return forbidden is None or forbidden not in str(e)
+        return False
+
+    today = datetime.date(2026, 11, 19)
+    with tempfile.TemporaryDirectory() as tmp:
+        def fresh(name):
+            return os.path.join(tmp, name)
+
+        inbox = fresh('a')
+        path = []
+        check('add gap writes one readable file',
+              lambda: (path.append(add_note(inbox, 'gap', 'missing rule', project='p')) or True)
+              and len(pending(inbox)) == 1 and json.load(open(path[0]))['kind'] == 'gap')
+        check('kind other refused', lambda: raises(lambda: add_note(inbox, 'other', 'x')))
+        key = 'AKIA' + 'A' * 16
+        check('secret refused without echo', lambda: raises(lambda: add_note(inbox, 'gap', 'k ' + key), key))
+        check('secret in evidence refused', lambda: raises(lambda: add_note(inbox, 'gap', 'ok', evidence=key), key))
+        check('empty summary refused', lambda: raises(lambda: add_note(inbox, 'gap', '  ')))
+        check('501-character summary refused', lambda: raises(lambda: add_note(inbox, 'gap', 'x' * 501)))
+        check('refused notes wrote nothing', lambda: len(pending(inbox)) == 1)
+        check('unique names', lambda: add_note(inbox, 'tool', 's') != add_note(inbox, 'tool', 's'))
+        check('status with no inbox is empty', lambda: status_line(fresh('missing'), today) == '')
+
+        bad = fresh('b')
+        add_note(bad, 'gap', 'one')
+        with open(os.path.join(bad, 'junk.json'), 'w') as f:
+            f.write('not json')
+        with open(os.path.join(bad, 'partial.json'), 'w') as f:
+            f.write('{"version": 1}')
+        check('bad files skipped', lambda: len(pending(bad)) == 1)
+
+        four, five = fresh('c'), fresh('d')
+        for i in range(4):
+            add_note(four, 'gap', f'n{i}')
+        for i in range(5):
+            add_note(five, 'gap', f'n{i}')
+        check('4 recent notes are quiet', lambda: status_line(four, datetime.date.today()) == '')
+        check('5 notes remind', lambda: '5' in status_line(five, datetime.date.today()))
+
+        old = fresh('e')
+        add_note(old, 'gap', 'old')
+        name = [n for n in os.listdir(old) if n.endswith('.json')][0]
+        p = os.path.join(old, name)
+        d = json.load(open(p))
+        d['date'] = (today - datetime.timedelta(days=15)).isoformat()
+        json.dump(d, open(p, 'w'))
+        check('15-day-old note reminds', lambda: d['date'] in status_line(old, today))
+
+        proc = fresh('f')
+        add_note(proc, 'gap', 'x')
+        os.makedirs(os.path.join(proc, 'processed'))
+        for i in range(6):
+            add_note(os.path.join(proc, 'processed'), 'gap', f'p{i}')
+        check('processed notes not counted', lambda: len(pending(proc)) == 1 and status_line(proc, today) == '')
+    return problems
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Record and list harness notes.')
+    ap.add_argument('--self-test', action='store_true')
+    sub = ap.add_subparsers(dest='cmd')
+    add = sub.add_parser('add')
+    add.add_argument('--kind', required=True, choices=KINDS)
+    add.add_argument('--summary', required=True)
+    add.add_argument('--rule')
+    add.add_argument('--evidence')
+    for name in ('add', 'list', 'status'):
+        sp = add if name == 'add' else sub.add_parser(name)
+        sp.add_argument('--inbox', default=DEFAULT_INBOX)
+    sub.choices['status'].add_argument('--today')
+    args = ap.parse_args(argv)
+    if args.self_test:
+        problems = self_test()
+        for p in problems:
+            print(p)
+        return 1 if problems else 0
+    if args.cmd == 'status':  # a reminder must never break a session
+        try:
+            today = datetime.date.fromisoformat(args.today) if args.today else datetime.date.today()
+            line = status_line(args.inbox, today)
+            if line:
+                print(line)
+        except Exception:
+            pass
+        return 0
+    if args.cmd == 'add':
+        try:
+            print(add_note(args.inbox, args.kind, args.summary, args.rule, args.evidence))
+        except ValueError as e:
+            print(f'refused: {e}', file=sys.stderr)
+            return 2
+        return 0
+    if args.cmd == 'list':
+        for n in pending(args.inbox):
+            print(f"{n['date']}  {n['kind']}  {n.get('rule') or '-'}  {n['summary']}")
+        return 0
+    ap.print_usage(sys.stderr)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())
