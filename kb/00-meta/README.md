@@ -41,6 +41,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
 | Design-first lifecycle | Design approval GOV-AUTH-012 (Gate 1), System Design playbook K083, `docs/design/` homes and templates (K099 T6–T9), ARC-DES-011, API-ENG-005, DB-ENG-006, UX-UI-010 | Approved 2026-11-18 (D-64) |
 | Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | **Done 2026-11-18 (D-53, D-55): all 66 documents approved and the 11 schemas reviewed. KB release 1.0.0.** |
+| Learning loop | harness_note.py, harness-review skill | Built 2026-11-19 (D-68) |
 
 `00-meta/catalog.json` lists all 80 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 80 are `written`.
 

@@ -1220,3 +1220,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Tool notes | OSV reads a repository's own `osv-scanner.toml` even for single lockfiles, hiding suppressed advisories; run with an empty `--config` for comparisons. `composer audit` ran in the repository's tools image on read-only copies of the two Composer files, because the repository's wrapper runs `composer install` |
 
 **Reading:** on these repositories the second source adds no findings for npm and Composer, so the native audits stay the gate and OSV-Scanner stays optional. It is useful where the harness has no native audit (Python here). Deno lockfiles remain uncovered; this is a Deno profile gap (gap register, profile backlog).
+
+---
+
+## D-68 — Harness learning loop, approach A (2026-11-19)
+
+**Decided by:** Karina Vargas Rios · **Input:** `docs/superpowers/specs/2026-11-19-harness-learning-loop-design.md` · **Decision:** "Approve design"; approach A (capture and draft automatically; the owner approves in batches) picked the same day. Alternative B (a self-applying "learned" layer) and alternative C (the KB edits itself) rejected; C conflicts with AI-LLMSEC-005.
+
+| Item | Done |
+|---|---|
+| Capture tool | `kb/tools/harness_note.py` (commits 4854e3a, fdf9d9b). Self-test wired into CHK-KB-PROJECT-CHECKS in `kb/tools/kb_check.py`; catalog row in `kb/07-checks/check-catalog.md` |
+| Review skill | `.claude/skills/harness-review/SKILL.md` (commit 8531546): turns the inbox into an approval pack for the owner |
+| User-level wiring (not in git) | A "Harness notes" section in `~/.claude/CLAUDE.md`; a guarded `harness_note.py status` call appended to the existing SessionStart hook in `~/.claude/settings.json` (settings backed up in `~/.claude/backups/`) |
+| Inbox | Lives outside git at `~/.claude/engineering-harness/inbox/`; handled notes move to `processed/`; packs are anonymized |
+| Reminder thresholds | 5 or more pending notes, or the oldest more than 14 days old |
+| Safety | Notes are refused if any field matches `project_common.SECRET_PATTERNS`; `status` always exits 0 |
+| Provenance | The harness components are self-authored, in this repository, and pinned by commit (AI-LLMSEC-005) |
+| README | Status row "Learning loop" added to `kb/00-meta/README.md` |
+
+**Deviations:** none. The reminder and capture command use the main checkout, so they take effect in other projects only after this branch is merged into `main`.
