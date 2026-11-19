@@ -15,10 +15,13 @@ or text matching a secret pattern; the matched value is never echoed). `status` 
 when 5 or more notes are pending or the oldest is over 14 days old, otherwise nothing; it always exits 0.
 Standard library only.
 """
-import argparse, datetime, json, os, re, secrets, sys, tempfile
+import argparse, contextlib, datetime, io, json, os, re, secrets, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
-from project_common import SECRET_PATTERNS
+try:
+    from project_common import SECRET_PATTERNS
+except Exception:  # `status` must still work; `add` then refuses every note (fail secure)
+    SECRET_PATTERNS = None
 
 KINDS = ('gap', 'wrong-rule', 'check', 'tool', 'preference')
 MAX_SUMMARY = 500
@@ -38,13 +41,18 @@ def add_note(inbox, kind, summary, rule=None, evidence=None, project=None):
         raise ValueError(f'summary must be 1 to {MAX_SUMMARY} characters')
     if evidence is not None and len(evidence) > MAX_EVIDENCE:
         raise ValueError(f'evidence must be at most {MAX_EVIDENCE} characters')
-    for field, text in (('summary', summary), ('evidence', evidence or '')):
+    if SECRET_PATTERNS is None:
+        raise ValueError('secret patterns unavailable; note refused')
+    if project is None:
+        project = os.path.basename(os.getcwd())
+    for field, text in (('summary', summary), ('evidence', evidence or ''), ('rule', rule or ''),
+                        ('project', project)):
         for label, rx in SECRET_PATTERNS:
             if rx.search(text):
                 raise ValueError(f'{field} looks like it contains a secret ({label}); note refused')
     now = datetime.datetime.now()
     note = {'version': 1, 'date': now.date().isoformat(), 'kind': kind, 'summary': summary, 'rule': rule,
-            'evidence': evidence, 'project': project if project is not None else os.path.basename(os.getcwd())}
+            'evidence': evidence, 'project': project}
     inbox = os.path.expanduser(inbox)
     os.makedirs(inbox, exist_ok=True)
     path = os.path.join(inbox, f'{now:%Y%m%d-%H%M%S}-{secrets.token_hex(4)}.json')
@@ -162,11 +170,31 @@ def self_test():
         os.makedirs(os.path.join(proc, 'processed'))
         for i in range(6):
             add_note(os.path.join(proc, 'processed'), 'gap', f'p{i}')
+        check('secret in rule refused', lambda: raises(lambda: add_note(inbox, 'gap', 'ok', rule=key), key))
+        check('secret in project refused', lambda: raises(lambda: add_note(inbox, 'gap', 'ok', project=key), key))
+
+        def status_bogus():
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                rc = main(['status', '--bogus'])
+            return rc == 0 and out.getvalue() == ''
+        check('status --bogus exits 0 silently', status_bogus)
         check('processed notes not counted', lambda: len(pending(proc)) == 1 and status_line(proc, today) == '')
     return problems
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ['status']:  # a reminder must never break a session: any failure is silent, exit 0
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                _main(argv)
+        except BaseException:
+            pass
+        return 0
+    return _main(argv)
+
+
+def _main(argv):
     ap = argparse.ArgumentParser(description='Record and list harness notes.')
     ap.add_argument('--self-test', action='store_true')
     sub = ap.add_subparsers(dest='cmd')
