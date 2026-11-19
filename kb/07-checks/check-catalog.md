@@ -6,7 +6,7 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.3.2
+version: 2.3.3
 owner: kb-maintainer
 last_reviewed: 2026-11-19
 depends_on: [K011, K012, K013, K015, K048]
@@ -46,7 +46,7 @@ Three groups:
 | CHK-KB-SCHEMA-REFS | Schema `$ref`s resolve; `x-kb-id` matches catalog | Blocking | Blocking | — |
 | CHK-KB-CONCEPT-COVERAGE | Concepts mapped to rules or dispositioned; none open or deferred | Report-only (FAIL on bad dispositions) | **Blocking** (D-50) | Condition met: K060 built, 0 concepts deferred or open |
 | CHK-KB-SCHEMA-SAMPLES | Schemas accept valid and reject invalid fixtures | Blocking where jsonschema is installed; N/A without it | Same (confirmed in D-40) | Install jsonschema wherever the checks run (kb/tools/requirements-dev.txt) |
-| CHK-KB-SKILL-BLOCKS | Playbook skill blocks valid and consistent | Blocking | Blocking | — |
+| CHK-KB-SKILL-BLOCKS | Playbook and repository skill blocks (`.claude/skills/`) valid and consistent (D-69) | Blocking | Blocking | — |
 | CHK-KB-NO-RESTATE | No rule text restated in playbooks | Blocking | Blocking | — |
 | CHK-KB-VERSIONS-PINNED | External standards pinned with verified-on dates | Blocking | Blocking | — |
 | CHK-KB-PLAYBOOK-CONSISTENCY | Skill outputs and `depends_on` match the playbook body | Blocking | Blocking | — |
@@ -115,7 +115,7 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-NEXT-ENDPOINTS | SEC-NEXT-001, SEC-NEXT-005 | — (new, D-66) | Report-only | Not implemented. Inventory of `route.ts` methods and `"use server"` exports; flags entries missing from the API contract or calling none of the configured auth functions. Candidates only, never PASS alone. Same condition |
 | CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Not run in pilot 2: next pilot |
 | CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL): 17 of 55 A/AA criteria, partially (K044 checklist). Enable axe-core's WCAG 2.2 rules (`wcag22aa` tag), which are off by default. Map each violation to its criterion (UX-A11Y-003). 'incomplete' results are review items, not passes |
-| CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording. Pilot 4: 4 matches in stage-B run files, all TP by user triage (OS username in home-directory paths) |
+| CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns (including LLM provider API keys, D-69) FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording. Pilot 4: 4 matches in stage-B run files, all TP by user triage (OS username in home-directory paths) |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
 | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
 | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |

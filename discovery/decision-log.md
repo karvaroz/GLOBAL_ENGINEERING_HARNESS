@@ -1241,3 +1241,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Final review | Fixes after the whole-branch review: duplicate handling and the branch and pack-name suffix rules in the review skill; the owner decision is written into the pack before phase 2; control characters refused in notes and neutralised in `list`; inbox mode 0700, note files 0600, written atomically |
 
 **Deviations:** the review skill, the note-file permissions and the control-character checks were tightened after the whole-branch review (see "Final review" above); the approved design is otherwise unchanged. The reminder and capture command use the main checkout, so they take effect in other projects only after this branch is merged into `main`.
+
+---
+
+## D-69 — Harness inbox 2026-11-19: LLM API key patterns, one pattern list, repository skill validation (2026-11-19)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-11-19-pack.md` (2 harness notes, the first run of the D-68 learning loop) · **Decision:** "Approve all".
+
+| Item | Done |
+|---|---|
+| N1: LLM provider key patterns | `kb/tools/project_common.py` `SECRET_PATTERNS` gains "Anthropic API key" (`sk-ant-` + 20 or more) and "OpenAI API key" (`sk-`, optional `proj-` or `svcacct-`, + 20 or more; `sk-ant-` excluded so each key is reported once). Formats not verified against vendor documentation. Planted cases added to the `check_project.py` (CHK-LOG-SENSITIVE: each key reported once, value never printed) and `harness_note.py` self-tests |
+| N1 option: one pattern list | `kb/tools/check_outputs.py` drops its own 4-pattern copy and imports `project_common.SECRET_PATTERNS` for its no-Gitleaks fallback (GOV-SSOT-001). The fallback therefore also gains the Supabase, JWT, bearer and password-assignment patterns |
+| N2: repository skills | CHK-KB-SKILL-BLOCKS in `kb/tools/kb_check.py` also checks every `.claude/skills/*/SKILL.md` that has a skill block: schema validation when `jsonschema` is installed (otherwise the required fields), and cited rules and KB ids must resolve. A planted skill without `prohibited_actions` (`kb/tools/fixtures/skill/invalid-missing-prohibited-actions.json`) must be caught. Current result: 13 playbook and 1 repository skill blocks valid |
+| K100 2.3.2 → 2.3.3 | CHK-KB-SKILL-BLOCKS and CHK-LOG-SENSITIVE row descriptions widened (PATCH: no check added, no mode changed) |
+| Notes | Both notes moved to `processed/` in the inbox |
+
+**Review:** independent reviewer subagent (CQ-REVIEW-003, security pass CQ-REVIEW-004): approve, no blocking comments. It also ran the required-fields fallback of the skill check with `jsonschema` blocked (PASS, probe still caught) and found no linear-time or literal-key problems.
+
+**Deviations:** none. Known limit: the OpenAI pattern also flags a hyphenated slug of 20 or more characters after `sk-`; report-only in CHK-LOG-SENSITIVE, rare in practice, left as is because the real key formats are not verified. Not verified: whether Gitleaks' default rules (CHK-SECRETS-TREE, CHK-SECRETS-HISTORY) already cover these key formats.

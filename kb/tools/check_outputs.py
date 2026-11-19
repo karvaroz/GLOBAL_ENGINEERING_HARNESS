@@ -31,12 +31,9 @@ BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK
             'CHK-VERIFIER-INDEPENDENT'}
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
-SECRET_PATTERNS = [  # fallback when gitleaks is not installed: high-signal patterns only
-    re.compile('-----BEGIN (?:RSA |EC |OPENSSH |DSA )?' + 'PRIV' + 'ATE KEY-----'),  # split so this file never contains the literal header
-    re.compile(r'\bAKIA[0-9A-Z]{16}\b'),
-    re.compile(r'\bgh[pousr]_[A-Za-z0-9]{36,}\b'),
-    re.compile(r'\bxox[abposr]-[A-Za-z0-9-]{10,}\b'),
-]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
+from project_common import SECRET_PATTERNS as _SHARED_PATTERNS
+SECRET_PATTERNS = [rx for _, rx in _SHARED_PATTERNS]  # fallback when gitleaks is not installed; one shared list (D-69)
 
 
 class Report:

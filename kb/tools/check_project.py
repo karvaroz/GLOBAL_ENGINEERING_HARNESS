@@ -806,7 +806,8 @@ def _repo(d, good):
             '.gitleaksignore': 'abc123:src/a.ts:generic-api-key:1\n',
             '.semgrep/rules.yml': 'rules:\n  - id: r\n    message: mark the line // nosemgrep: r -- <reason>\n',
             'docs/test-runs/RUN-2026-01-01-01.txt': 'login with pass' + 'word=hunter22secret for jane.doe@realmail.org\n'
-                                                    'card 4111 1111 1111 1111 at /home/jdoe/app\n',
+                                                    'card 4111 1111 1111 1111 at /home/jdoe/app\n'
+                                                    'keys ' + 'sk-' + 'ant-' + 'A' * 24 + ' and ' + 'sk-' + 'proj-' + 'B' * 24 + '\n',
         })
         pkg['scripts']['check'] = 'npm run lint'
         pkg['dependencies']['left-pad-2'] = '1.0.0'
@@ -863,9 +864,14 @@ def self_test():
         m = st['CHK-LOG-SENSITIVE']['message']
         if st['CHK-LOG-SENSITIVE']['status'] != 'FAIL':
             probs.append('bad repo: LOG not FAIL')
-        for want in ('password assignment', 'email address', 'possible card number', 'home-directory path'):
+        for want in ('password assignment', 'email address', 'possible card number', 'home-directory path',
+                     'Anthropic API key', 'OpenAI API key'):
             if want not in m:
                 probs.append(f'bad repo: LOG missed {want}')
+        if m.count('API key') != 2:
+            probs.append('bad repo: LOG should report each planted API key exactly once')
+        if 'A' * 24 in json.dumps(det) or 'B' * 24 in json.dumps(det):
+            probs.append('bad repo: an API key value was printed')
         if any('.semgrep/' in x['location'] for x in det['CHK-SUPPRESSION-WAIVER']['suppressions']):
             probs.append('bad repo: a Semgrep rule file was counted as a suppression')
         if 'hunter22' in json.dumps(det) or 'jane.doe' in json.dumps(det):

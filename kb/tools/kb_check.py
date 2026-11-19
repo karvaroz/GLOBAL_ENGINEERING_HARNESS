@@ -5,7 +5,7 @@ Usage:  python -I kb/tools/kb_check.py [--kb PATH] [--register PATH]
 Exit code: 0 = no blocking failures, 1 = at least one blocking failure, 2 = checker error.
 Report-only checks print WARN/INFO but never fail the run (C233: report-only before blocking).
 """
-import argparse, csv, json, os, re, sys
+import argparse, csv, glob, json, os, re, sys
 
 RULE_HDR = re.compile(r'^### ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}) · (MUST|SHOULD|MAY)\s*$')
 BULLET = re.compile(r'^- \*\*([A-Za-z ]+):\*\* (.*)$')
@@ -575,8 +575,42 @@ def main():
             body_rules = set(RULE_REF.findall(bodies.get(d['path'], '').split('```json skill')[0]))
             if body_rules - set(sk.get('applicable_standards', [])):
                 pass  # rules mentioned in procedure text but not governing are allowed
+
+        # Repository skills (D-69, AI-SKILL-001): .claude/skills/*/SKILL.md files that carry a skill block.
+        # Playbook-only checks (front-matter agreement, report templates) do not apply to them.
+        _required = (skill_schema or {}).get('required', [])
+
+        def repo_skill_errors(label, sk):
+            errs = []
+            if sv:
+                errs += [f'{label}: skill schema: {e.message[:100]}' for e in sv.iter_errors(sk)]
+            else:
+                errs += [f'{label}: missing required field {k}' for k in _required if k not in sk]
+            errs += [f'{label}: applicable_standards cites undefined rule {r}' for r in sk.get('applicable_standards', []) if r not in ids]
+            errs += [f'{label}: unknown KB id {k}' for k in sk.get('required_context', []) + sk.get('depends_on', []) if k not in docs]
+            return errs
+
+        _fx = os.path.join(here, 'fixtures', 'skill', 'invalid-missing-prohibited-actions.json')
+        if not any('prohibited_actions' in e for e in repo_skill_errors('probe', json.load(open(_fx, encoding='utf-8')))):
+            kerrs2.append('self-test: the planted skill without prohibited_actions was not caught')
+        n_repo = 0
+        for sp in sorted(glob.glob(os.path.join(os.path.dirname(a.kb), '.claude', 'skills', '*', 'SKILL.md'))):
+            label = os.path.relpath(sp, os.path.dirname(a.kb))
+            with open(sp, encoding='utf-8') as f:
+                blocks = re.findall(r'```json skill\n(.*?)\n```', f.read(), re.S)
+            if not blocks:
+                continue  # not every Claude skill is a harness skill
+            if len(blocks) != 1:
+                kerrs2.append(f'{label}: expected 1 skill block, found {len(blocks)}'); continue
+            try:
+                sk = json.loads(blocks[0])
+            except json.JSONDecodeError as e:
+                kerrs2.append(f'{label}: skill block not JSON: {e}'); continue
+            n_repo += 1
+            kerrs2 += repo_skill_errors(label, sk)
         rep.add('CHK-KB-SKILL-BLOCKS', 'FAIL' if kerrs2 else 'PASS', '; '.join(kerrs2) or
-                f"{n_sk} playbook skill blocks valid{' against skill.schema.json' if sv else ' (schema validation skipped: no jsonschema)'}; cited rules and KB ids resolve")
+                f"{n_sk} playbook and {n_repo} repository skill blocks valid"
+                f"{' against skill.schema.json' if sv else ' (schema validation skipped: no jsonschema; required fields checked for repository skills)'}; cited rules and KB ids resolve")
 
     # --- No restatement of rule text in playbooks ---
     if not playbooks:

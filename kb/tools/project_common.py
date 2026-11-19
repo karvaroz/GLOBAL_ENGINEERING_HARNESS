@@ -1,4 +1,5 @@
 """Helpers shared by the project checks (K100 group C): check_supabase.py and check_project.py.
+SECRET_PATTERNS is also the one pattern list for harness_note.py and check_outputs.py's fallback (D-69).
 
 Read-only: list a repository's files, read text safely, run git read commands, print report rows.
 Standard library only.
@@ -16,6 +17,8 @@ SECRET_PATTERNS = [
     ('GitHub token', re.compile(r'\bgh[pousr]_[A-Za-z0-9]{36,}\b')),
     ('Slack token', re.compile(r'\bxox[abposr]-[A-Za-z0-9-]{10,}\b')),
     ('Supabase secret key', re.compile(r'\bsb_secret_[A-Za-z0-9_-]{20,}')),
+    ('Anthropic API key', re.compile(r'\bsk-ant-[A-Za-z0-9_-]{20,}')),  # D-69; format not verified against vendor docs
+    ('OpenAI API key', re.compile(r'\bsk-(?!ant-)(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}')),  # D-69; same; sk-ant- is Anthropic's
     ('JWT', re.compile(r'\beyJ[A-Za-z0-9_-]{8,}\.(eyJ[A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{8,}')),
     ('bearer token', re.compile(r'\bBearer\s+[A-Za-z0-9._~+/-]{20,}=*')),
     ('password assignment', re.compile(r'(?i)\b(?:password|passwd|pwd)\s*[:=]\s*["\']?(?!\*{3}|<|\$\{|\[REDACTED)[^\s"\']{6,}')),

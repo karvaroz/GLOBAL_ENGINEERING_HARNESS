@@ -152,6 +152,8 @@ def self_test():
         key = 'AKIA' + 'A' * 16
         check('secret refused without echo', lambda: raises(lambda: add_note(inbox, 'gap', 'k ' + key), key))
         check('secret in evidence refused', lambda: raises(lambda: add_note(inbox, 'gap', 'ok', evidence=key), key))
+        for llm_key in ('sk-' + 'ant-' + 'A' * 24, 'sk-' + 'proj-' + 'B' * 24):  # D-69
+            check(f'LLM API key refused ({llm_key[:6]}...)', lambda k=llm_key: raises(lambda: add_note(inbox, 'gap', 'k ' + k), k))
         check('empty summary refused', lambda: raises(lambda: add_note(inbox, 'gap', '  ')))
         check('501-character summary refused', lambda: raises(lambda: add_note(inbox, 'gap', 'x' * 501)))
         check('summary with newline refused', lambda: raises(lambda: add_note(inbox, 'gap', 'a\nb')))
