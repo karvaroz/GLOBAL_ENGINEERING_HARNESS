@@ -1,7 +1,7 @@
 """Generate agent instruction files (AGENTS.md, CLAUDE.md) from the KB.
 
 D-06 / AI-INSTR-001: AGENTS.md is the canonical, tool-neutral file; CLAUDE.md is a thin
-adapter that imports it. Both are generated, never edited by hand. Output is deterministic:
+adapter that imports it. The generated blocks are never edited by hand. Output is deterministic:
 the same KB always produces the same bytes (no timestamps; the fingerprint is a content hash).
 
 Generated content sits between BEGIN/END markers. If a target file already exists, only the
@@ -79,9 +79,11 @@ def build(kb_ref, kb_path='kb'):
     parts = [
         '# Engineering rules for coding agents',
         '',
-        f'This file is generated from {kb_ref}. The KB is the single source of truth: every rule below is quoted '
-        'verbatim with its ID, and the KB holds its sources, verification method and checks. '
-        'If this file and the KB disagree, the KB wins and this file must be regenerated.',
+        f'This block is generated from {kb_ref}. The KB is the single source of truth for it: every rule below is '
+        'quoted verbatim with its ID, and the KB holds its sources, verification method and checks. '
+        'If this block and the KB disagree, the KB wins and this block must be regenerated. '
+        '"Generated" and "never edited by hand" (AI-INSTR-001) apply to this block only: any text outside its '
+        'markers belongs to the project and is maintained there.',
         '',
         '## How to load context',
         '',
@@ -120,14 +122,34 @@ def build(kb_ref, kb_path='kb'):
     return {'AGENTS.md': agents, 'CLAUDE.md': claude}
 
 
+def demote(block):
+    """Push every Markdown heading in the block down one level, so the block sits under the file's own title.
+    Lines inside ``` code fences (shell comments, for example) are left as they are."""
+    out, fence = [], False
+    for line in block.split('\n'):
+        if line.startswith('```'):
+            fence = not fence
+        elif not fence:
+            line = re.sub(r'^(#{1,5}) ', r'#\1 ', line)
+        out.append(line)
+    return '\n'.join(out)
+
+
 def merge(existing, block):
-    """Replace the marked block in existing text, or append the block if there are no markers."""
+    """Replace the marked block in existing text, or append the block if there are no markers.
+
+    In a file that has its own content around the block, the block's headings are demoted one level, so the
+    file keeps a single top-level title (the project's)."""
     if existing is None:
         return block
     if BEGIN in existing and END in existing:
         pre, rest = existing.split(BEGIN, 1)
         post = rest.split(END, 1)[1]
+        if (pre + post).strip():
+            block = demote(block)
         return pre + block.rstrip('\n') + post if post.strip() else pre + block
+    if existing.strip():
+        block = demote(block)
     return existing.rstrip('\n') + '\n\n' + block
 
 

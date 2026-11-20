@@ -1,10 +1,10 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: deca5b68630185e4 -->
+<!-- fingerprint: a0e231f65926e3aa -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
 
-This file is generated from the Global Engineering Harness knowledge base (`kb/`). The KB is the single source of truth: every rule below is quoted verbatim with its ID, and the KB holds its sources, verification method and checks. If this file and the KB disagree, the KB wins and this file must be regenerated.
+This block is generated from the Global Engineering Harness knowledge base (`kb/`). The KB is the single source of truth for it: every rule below is quoted verbatim with its ID, and the KB holds its sources, verification method and checks. If this block and the KB disagree, the KB wins and this block must be regenerated. "Generated" and "never edited by hand" (AI-INSTR-001) apply to this block only: any text outside its markers belongs to the project and is maintained there.
 
 ## How to load context
 

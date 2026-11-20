@@ -1259,3 +1259,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 **Review:** independent reviewer subagent (CQ-REVIEW-003, security pass CQ-REVIEW-004): approve, no blocking comments. It also ran the required-fields fallback of the skill check with `jsonschema` blocked (PASS, probe still caught) and found no linear-time or literal-key problems.
 
 **Deviations:** none. Known limit: the OpenAI pattern also flags a hyphenated slug of 20 or more characters after `sk-`; report-only in CHK-LOG-SENSITIVE, rare in practice, left as is because the real key formats are not verified. Not verified: whether Gitleaks' default rules (CHK-SECRETS-TREE, CHK-SECRETS-HISTORY) already cover these key formats.
+
+## D-70 — Project adapter blocks: wording scoped to the block, one H1 (2026-11-19)
+
+**Decided by:** Karina Vargas Rios · **Input:** independent review of FUNDACION PR #100 (two blocking comments) and harness notes of 2026-11-19 · **Decision:** "fix gen_adapters.py so #100 can merge".
+
+| Item | Done |
+|---|---|
+| Header wording | `kb/tools/gen_adapters.py`: the generated header says "This block is generated…", KB precedence covers the block only, and a new sentence says "generated" and "never edited by hand" (AI-INSTR-001) apply to the block only; text outside the markers belongs to the project. AI-INSTR-001 itself is unchanged (still quoted verbatim) |
+| One H1 | `merge()` demotes the block's headings one level (skipping ``` fences) when the file has content of its own, so a project file keeps its single title; a standalone or block-only file keeps the H1 |
+| Outputs | `dist/adapters/` regenerated; FUNDACION `AGENTS.md` regenerated (PR #100, merged as 84a4ecd) |
+
+**Review:** independent reviewer subagent: approve (generator and PR). It ran `merge()` on 8 input shapes (none, empty, whitespace, block only, project content, CRLF, content after the block, fence): idempotent in all, one H1 in all. `kb_check` 24 pass.
+
+**Deviations:** none. Known limits (non-blocking): CRLF project files are rewritten as LF by `--out`; a project file with no H1 of its own ends with none; `~~~` and indented fences are not detected (the block has none). Not addressed: KB-only duties (load K010–K013, K088 approvals, T3 reports, tool-call logging) have no NOT_APPLICABLE note for collaborators without the KB; `--check` still reports a project out of date when it keeps only the AGENTS.md block (harness notes of 2026-11-19).
