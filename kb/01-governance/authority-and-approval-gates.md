@@ -6,9 +6,9 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K010, K013]
 related: [K012, K015, K024, K025, K053]
 sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64]
@@ -69,7 +69,7 @@ Discovery, audit and planning phases are **read-only**. In a read-only phase an 
 - **Verification:** Post-phase diff: only declared outputs changed.
 - **Enforceability:** E-DET
 - **Checks:** CHK-READONLY-NO-WRITES
-- **Note:** Amended by Karina Vargas Rios on 2026-11-17 (D-39, W6 pilot): project-defined tooling and owner registers. Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A5): suites that start services are dynamic tests; restoring tracked state changed by the project's own tooling. Amended by Karina Vargas Rios on 2026-11-18 (D-49, pilot 3 follow-up A8 option a): a project's running-state file.
+- **Note:** Amended by Karina Vargas Rios on 2026-11-17 (D-39, W6 pilot): project-defined tooling and owner registers. Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A5): suites that start services are dynamic tests; restoring tracked state changed by the project's own tooling. Amended by Karina Vargas Rios on 2026-11-18 (D-49, pilot 3 follow-up A8 option a): a project's running-state file. Clarified by Karina Vargas Rios on 2026-12-10 (D-71, G12a): a suite that connects to an already-running local service, such as a test database, sends network requests, so it is a dynamic test and runs only under GOV-AUTH-003, with the user's authorization for that local environment.
 
 ### GOV-AUTH-002 · MUST
 
@@ -225,3 +225,42 @@ Before implementation tasks are approved for a new system, a new module, or a ch
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-APPROVAL-REF
 - **Note:** CHK-APPROVAL-REF checks cited design approvals only; it cannot tell which tasks need Gate 1. That judgement stays with the approver.
+
+### GOV-AUTH-013 · MUST
+
+When a project already owns an approval register (GOV-SSOT-002), that register stays the owner. An entry in it counts as the approval object (K088) when it names the approver, the task IDs or the change, the grant time and an expiry. The harness writes a K088 record that cites the entry in `conditions`. A pull-request body or a chat message alone is not an approval register.
+
+- **Concepts:** C025
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The K088 record cites a project register entry that names approver, scope, grant time and expiry.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-APPROVAL-REF
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G1a; harness notes of 2026-12-02 and 2026-12-04). `approval.schema.json` has no `owner_ref` field; the owner chose not to add one, so the citation goes in `conditions`.
+
+### GOV-AUTH-014 · MUST
+
+When the approver grants an approval in a session, in words that name the tasks or the change, the agent may transcribe it into an approval record. The record names the human as `approver`, and its `conditions` state that it was transcribed, by which session, and quote the approving words. Only the approver sets `expires_at`; when they gave none, the agent asks and records nothing until they answer. A request to do work is not by itself an approval: the agent first states the exact change (AI-LLMSEC-010) and records the approval only after the approver confirms it. `granted_at` is the time of the approving message, or the system clock when the record is written if the message time is not available, and the record says which. Times are never estimated or reconstructed later.
+
+- **Concepts:** C025
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Transcribed records carry the transcription statement, the quoted words and the source of `granted_at`.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G1b and G1c; harness notes of 2026-12-02, 2026-12-03 and 2026-12-09).
+
+### GOV-AUTH-015 · SHOULD
+
+Rules, gates, guards and agent instruction files name roles and the procedure or rule ID that applies (for example "owner approval per the approval register"), not individual people. A project keeps one roles file that maps roles to people. Named people appear only in dated records: approvals, waivers and decision records.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Review of instruction files and gate definitions.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G2; harness notes of 2026-11-24 and 2026-11-25).

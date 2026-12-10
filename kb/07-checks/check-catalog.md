@@ -6,9 +6,9 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.3.3
+version: 2.4.0
 owner: kb-maintainer
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-10
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
 sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233]
@@ -76,9 +76,10 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-APPROVAL-REF | GOV-AUTH-004, GOV-AUTH-012 | Report-only | **Blocking** (D-63) | Also checks BLOCKED tasks that carry an approval. Pilots 3 and 4: PASS on records as kept, 0 false positives. Since D-64 it also WARNs (report-only, never FAIL) when a task's `design_approval_id` names a missing or expired approval or one with no `DESIGN-` scope entry. It cannot tell which tasks need Gate 1: it checks only the design approvals tasks cite |
 | CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) |
 | CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — |
-| CHK-ASVS-LEVEL-RECORDED | SEC-TM-009 | — (new, D-60) | Report-only | The threat model (`docs/security/threat-model.md`) names an ASVS 5.0.0 level with reason, approver and date. Blocking candidate after a pilot |
+| CHK-ASVS-LEVEL-RECORDED | SEC-TM-009 | — (new, D-60) | Report-only | The threat model (`docs/security/threat-model.md`, and since D-71 every other `docs/**/threat-model*.md`, each checked; names containing template, example or sample are skipped) names an ASVS 5.0.0 level with reason, approver and date. Blocking candidate after a pilot |
 | CHK-SECREQ-ASVS-REF | SEC-TM-010 | — (new, D-60) | Report-only | ASVS IDs in requirement and finding records exist in the data file; IDs above the level are INFO; non-official forms in findings WARN. Blocking candidate after a pilot |
 | CHK-SECREQ-COVERAGE | SEC-TM-011 | — (new, D-60) | Report-only, permanently | Every requirement at or below the level in the chapters in scope has a disposition (K095 rows with rule_id SEC-TM-011): an inventory, never a gate |
+| CHK-ID-UNIQUE | GOV-TRC-007 | — (new, D-71) | Report-only | `check_outputs.py`: duplicate record IDs within a register, duplicate version prefixes among files in a `migrations` folder (an `.up`/`.down` pair counts once), duplicate ADR numbers among `.md` files in one folder. One tree only; comparison with other open pull requests stays a merge-procedure step |
 | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
 | CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
 | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records |
@@ -116,6 +117,7 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-CORS-POLICY | SEC-BASE-003 | Report-only | Report-only | Not run in pilot 2: next pilot |
 | CHK-A11Y-AUTO | UX-A11Y-001 | Not run | Report-only, permanently | Covers only part of WCAG (E-TOOL): 17 of 55 A/AA criteria, partially (K044 checklist). Enable axe-core's WCAG 2.2 rules (`wcag22aa` tag), which are off by default. Map each violation to its criterion (UX-A11Y-003). 'incomplete' results are review items, not passes |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns (including LLM provider API keys, D-69) FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording. Pilot 4: 4 matches in stage-B run files, all TP by user triage (OS username in home-directory paths) |
+| CHK-DIFF-HYGIENE | GOV-PRIN-014, GOV-PRIN-003 | — (new, D-71) | Report-only, WARN only | `check_project.py --diff-base`: files whose mode changed, and text files that gained CRLF line endings, in the committed changes. CRLF that `core.autocrlf` converts on commit never reaches a blob and is not reported |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
 | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
 | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |

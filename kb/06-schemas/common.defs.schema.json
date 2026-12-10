@@ -299,6 +299,7 @@
       ],
       "properties": {
         "kind": {
+          "description": "Reviews are not evidence kinds: record them in the task's reviewers and review_outcome (task.schema.json, D-71)",
           "enum": [
             "code",
             "config",

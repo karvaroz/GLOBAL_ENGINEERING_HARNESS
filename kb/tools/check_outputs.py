@@ -444,48 +444,102 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
                 + ' (identity comparison only; session identity is not recorded in the schema)')
 
     asvs_checks(rep, root, recs)
+    id_unique_check(rep, root, recs)
     return rep
+
+
+SKIP_DIRS = {'.git', 'node_modules', 'vendor', '.venv', 'venv', 'dist', 'build', '__pycache__'}
+MIGRATION_PREFIX = re.compile(r'^(\d{3,})[_-]')
+ADR_NUMBER = re.compile(r'^ADR-?(\d+)\b.*\.md$', re.I)
+UP_DOWN = re.compile(r'\.(up|down)(\.[^.]+)$', re.I)  # 000001_init.up.sql and .down.sql are one migration
+
+
+def id_unique_check(rep, root, recs):
+    """CHK-ID-UNIQUE (GOV-TRC-007, D-71), report-only: duplicate record IDs within a register, duplicate
+    version prefixes among migration files in one folder, duplicate ADR numbers in one folder. One tree only:
+    comparing with other open pull requests stays a merge-procedure step."""
+    dups, n = [], 0
+    for stem, items in recs.items():
+        seen = {}
+        for path, r in items:
+            if rid(r) == '?':
+                continue
+            n += 1
+            seen.setdefault(rid(r), []).append(short(path, root))
+        dups += [f'{stem} {i} in {", ".join(ps)}' for i, ps in sorted(seen.items()) if len(ps) > 1]
+    for d, subdirs, files in os.walk(root):
+        subdirs[:] = [x for x in subdirs if x not in SKIP_DIRS]
+        rx = MIGRATION_PREFIX if os.path.basename(d).lower() == 'migrations' else ADR_NUMBER
+        seen = {}
+        for f in files:
+            m = rx.match(f)
+            if m:
+                n += 1
+                key = m.group(1) if rx is MIGRATION_PREFIX else int(m.group(1))
+                entry = UP_DOWN.sub(r'\2', f) if rx is MIGRATION_PREFIX else f
+                if entry not in seen.get(key, []):
+                    seen.setdefault(key, []).append(entry)
+        dups += [f'{short(d, root)}: {k} in {", ".join(sorted(fs))}' for k, fs in sorted(seen.items()) if len(fs) > 1]
+    if not n:
+        rep.add('CHK-ID-UNIQUE', 'N/A', 'no register records, migration files or ADR files found')
+    else:
+        rep.add('CHK-ID-UNIQUE', 'FAIL' if dups else 'PASS',
+                (f'{len(dups)} duplicate IDs: ' + '; '.join(dups[:10])) if dups
+                else f'{n} IDs unique within their register or folder (this tree only, GOV-TRC-007)')
 
 
 ASVS_DATA = os.path.join(KB, '08-references', 'asvs-5.0.0-requirements.json')
 ASVS_ID = re.compile(r'^v5\.0\.0-([1-9]|1[0-7])\.[0-9]+\.[0-9]+$')
 
 
-def threat_model_level(root):
+DEFAULT_TM = 'docs/security/threat-model.md'
+
+
+def threat_model_paths(root):
+    """The default threat model first, then any docs/**/threat-model*.md at a project-declared location (D-71)."""
+    found = sorted(os.path.relpath(p, root).replace(os.sep, '/')
+                   for p in glob.glob(os.path.join(root, 'docs', '**', 'threat-model*.md'), recursive=True)
+                   if not re.search(r'template|example|sample', os.path.basename(p), re.I))
+    return ([DEFAULT_TM] if DEFAULT_TM in found else []) + [f for f in found if f != DEFAULT_TM]
+
+
+def threat_model_level(root, rel=DEFAULT_TM):
     """(path, level, missing parts, excluded chapters) from the threat model's scope (SEC-TM-009), or None."""
-    for rel in ('docs/security/threat-model.md',):
-        p = os.path.join(root, rel)
-        if not os.path.exists(p):
-            continue
-        t = open(p, encoding='utf-8', errors='replace').read()
-        m = re.search(r'ASVS\s*5\.0\.0\s+level\W{0,10}(L[123])\b', t, re.I)
-        level = m.group(1).upper() if m else None
-        missing = [name for name, rx in (('reason', r'\breason\b'), ('approver', r'\b(approved by|chosen by|approver)\b'),
-                                          ('date', r'\b\d{4}-\d{2}-\d{2}\b')) if not re.search(rx, t, re.I)]
-        excluded = set()
-        for line in t.splitlines():
-            if re.search(r'not appl|exclud|out of scope', line, re.I):
-                excluded |= {f'V{n}' for n in re.findall(r'\bV(\d{1,2})\b', line)}
-        return rel, level, missing, excluded
-    return None
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        return None
+    t = open(p, encoding='utf-8', errors='replace').read()
+    m = re.search(r'ASVS\s*5\.0\.0\s+level(?:\s*\([^)\n]{0,40}\))?\W{0,10}(L[123])\b', t, re.I)  # D-71: '(SEC-TM-009)' allowed
+    level = m.group(1).upper() if m else None
+    missing = [name for name, rx in (('reason', r'\breason\b'), ('approver', r'\b(approved by|chosen by|approver)\b'),
+                                      ('date', r'\b\d{4}-\d{2}-\d{2}\b')) if not re.search(rx, t, re.I)]
+    excluded = set()
+    for line in t.splitlines():
+        if re.search(r'not appl|exclud|out of scope', line, re.I):
+            excluded |= {f'V{n}' for n in re.findall(r'\bV(\d{1,2})\b', line)}
+    return rel, level, missing, excluded
 
 
 def asvs_checks(rep, root, recs):
     """CHK-ASVS-LEVEL-RECORDED, CHK-SECREQ-ASVS-REF, CHK-SECREQ-COVERAGE (D-60), report-only."""
     data = {r['id']: r for r in load_json(ASVS_DATA)['requirements']}
-    tm = threat_model_level(root)
-    if tm is None:
-        rep.add('CHK-ASVS-LEVEL-RECORDED', 'N/A', 'no threat model at docs/security/threat-model.md')
-        level, excluded = None, set()
+    tms = [t for t in (threat_model_level(root, rel) for rel in threat_model_paths(root)) if t]
+    level, excluded = None, set()
+    if not tms:
+        rep.add('CHK-ASVS-LEVEL-RECORDED', 'N/A', f'no threat model at {DEFAULT_TM} or docs/**/threat-model*.md')
     else:
-        rel, level, missing, excluded = tm
-        if not level:
-            rep.add('CHK-ASVS-LEVEL-RECORDED', 'FAIL', f'{rel}: no "ASVS 5.0.0 level: L1/L2/L3" in the threat model (SEC-TM-009)')
-        elif missing:
-            rep.add('CHK-ASVS-LEVEL-RECORDED', 'WARN', f'{rel}: level {level}, but no {", ".join(missing)} recorded')
-        else:
-            rep.add('CHK-ASVS-LEVEL-RECORDED', 'PASS', f'{rel}: ASVS 5.0.0 level {level} with reason, approver and date'
-                    + (f'; excluded {", ".join(sorted(excluded, key=lambda c: int(c[1:])))}' if excluded else ''))
+        rank, results = {'PASS': 0, 'WARN': 1, 'FAIL': 2}, []
+        for rel, lvl, missing, excl in tms:
+            if not lvl:
+                results.append(('FAIL', f'{rel}: no "ASVS 5.0.0 level: L1/L2/L3" in the threat model (SEC-TM-009)'))
+            elif missing:
+                results.append(('WARN', f'{rel}: level {lvl}, but no {", ".join(missing)} recorded'))
+            else:
+                results.append(('PASS', f'{rel}: ASVS 5.0.0 level {lvl} with reason, approver and date'
+                                 + (f'; excluded {", ".join(sorted(excl, key=lambda c: int(c[1:])))}' if excl else '')))
+            if lvl and not level:  # the default threat model's level, else the first one recorded, scopes coverage
+                level, excluded = lvl, excl
+        rep.add('CHK-ASVS-LEVEL-RECORDED', max((st for st, _ in results), key=rank.get), '; '.join(m for _, m in results))
     lv = int(level[1]) if level else None
     errs, warns, above, n = [], [], [], 0
     for path, r in recs['requirement']:
@@ -548,6 +602,8 @@ def design_approval_warnings(tasks, approvals, today):
 
 def self_test():
     """Good fixture must have no FAIL; the bad fixture must FAIL every check it targets."""
+    for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
+        del os.environ[k]
     base = os.path.join(HERE, 'output-fixtures')
     today = '2026-11-17'
     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
@@ -623,6 +679,49 @@ def self_test():
         g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
         if g.get('CHK-APPROVAL-REF') != 'WARN':
             problems.append(f"design: a missing design approval should WARN, got {g.get('CHK-APPROVAL-REF')}")
+    if any(r['check'] == 'CHK-ID-UNIQUE' and r['status'] == 'FAIL' for r in good.rows):
+        problems.append('good: CHK-ID-UNIQUE failed')
+    with tempfile.TemporaryDirectory() as td:  # D-71: duplicate IDs, and a threat model at a declared location
+        proj = os.path.join(td, 'ids')
+        shutil.copytree(os.path.join(base, 'good'), proj)
+        fd = os.path.join(proj, 'docs', 'registers', 'findings')
+        shutil.copy(os.path.join(fd, 'FND-001.json'), os.path.join(fd, 'FND-001-copy.json'))
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-ID-UNIQUE') != 'FAIL':
+            problems.append(f"ids: a duplicate record ID should FAIL CHK-ID-UNIQUE, got {g.get('CHK-ID-UNIQUE')}")
+        os.remove(os.path.join(fd, 'FND-001-copy.json'))
+        md = os.path.join(proj, 'db', 'migrations')
+        os.makedirs(md)
+        for name in ('20260101000001_a.sql', '20260101000001_b.sql'):
+            open(os.path.join(md, name), 'w').close()
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-ID-UNIQUE') != 'FAIL':
+            problems.append(f"ids: a duplicate migration version should FAIL CHK-ID-UNIQUE, got {g.get('CHK-ID-UNIQUE')}")
+        shutil.rmtree(md)
+        os.makedirs(md)  # golang-migrate pairs share a version and are one migration, not a duplicate
+        for name in ('000001_init.up.sql', '000001_init.down.sql', '000002_more.up.sql', '000002_more.down.sql'):
+            open(os.path.join(md, name), 'w').close()
+        g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+        if g.get('CHK-ID-UNIQUE') != 'PASS':
+            problems.append(f"ids: up/down migration pairs should PASS CHK-ID-UNIQUE, got {g.get('CHK-ID-UNIQUE')}")
+        shutil.rmtree(md)
+        open(os.path.join(proj, 'docs', 'threat-model-template.md'), 'w').write('# template\n')
+        tm = os.path.join(proj, DEFAULT_TM)
+        if os.path.exists(tm):
+            feat = os.path.join(proj, 'docs', 'plans', 'feature-x')
+            os.makedirs(feat)
+            shutil.move(tm, os.path.join(feat, 'threat-model.md'))
+            g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
+            if g.get('CHK-ASVS-LEVEL-RECORDED') != 'PASS':
+                problems.append(f"tm: a threat model at a declared location should PASS, got {g.get('CHK-ASVS-LEVEL-RECORDED')}")
+        else:
+            problems.append('tm: the good fixture has no default threat model to move')
+        tbl = os.path.join(proj, 'docs', 'plans', 'feature-y', 'threat-model.md')
+        os.makedirs(os.path.dirname(tbl))
+        open(tbl, 'w').write('| ASVS 5.0.0 level (SEC-TM-009) | **L2**, chosen by the owner on 2026-11-19. Reason: personal data |\n')
+        got = threat_model_level(proj, 'docs/plans/feature-y/threat-model.md')
+        if not got or got[1] != 'L2':
+            problems.append(f'tm: a table-form level should parse as L2, got {got and got[1]}')
     try:  # D-47 A4: when jsonschema is installed the schema step must really run, on good and bad alike
         import jsonschema
         del jsonschema  # only checks that it is installed

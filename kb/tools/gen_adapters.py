@@ -11,6 +11,9 @@ marked block is replaced; a file without markers keeps its content and gets the 
 Usage:
   python -I kb/tools/gen_adapters.py --out DIR [--kb-ref TEXT] [--kb-path PATH]   write/merge DIR/AGENTS.md and DIR/CLAUDE.md
   python -I kb/tools/gen_adapters.py --check DIR [--kb-ref TEXT] [--kb-path PATH]  exit 1 if DIR differs from a fresh generation
+
+A CLAUDE.md that has no generated block and already points to AGENTS.md is the project's own adapter: --out leaves
+it as it is and --check does not report it (AI-INSTR-002, D-71).
 Standard library only.
 """
 import argparse, hashlib, json, os, re, sys
@@ -85,6 +88,10 @@ def build(kb_ref, kb_path='kb'):
         '"Generated" and "never edited by hand" (AI-INSTR-001) apply to this block only: any text outside its '
         'markers belongs to the project and is maintained there.',
         '',
+        'Collaborators and tools without access to the KB: the KB-only duties (loading K010–K013, K088 approval '
+        'records, K099 T3 reports, tool-call logging) are NOT_APPLICABLE for them (GOV-PRIN-007); the rules below '
+        'and the project\'s own rules still apply.',
+        '',
         '## How to load context',
         '',
         loading_steps(docs, man['loading_section_from']),
@@ -153,6 +160,15 @@ def merge(existing, block):
     return existing.rstrip('\n') + '\n\n' + block
 
 
+POINTS_TO_AGENTS = re.compile(r'(?<![\w/.-])@?AGENTS\.md\b')
+
+
+def project_owned_claude(name, old):
+    """A CLAUDE.md without the generated block that already points to AGENTS.md is the project's own adapter
+    (AI-INSTR-002): it is left as it is and not reported as out of date (D-71)."""
+    return name == 'CLAUDE.md' and old is not None and BEGIN not in old and bool(POINTS_TO_AGENTS.search(old))
+
+
 def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
@@ -167,6 +183,9 @@ def main():
     for name, block in files.items():
         p = os.path.join(target, name)
         old = read(p) if os.path.exists(p) else None
+        if project_owned_claude(name, old):
+            print(f'{p}: project-owned adapter that points to AGENTS.md; left as it is (AI-INSTR-002)')
+            continue
         new = merge(old, block)
         if a.check:
             if old != new:

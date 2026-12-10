@@ -6,9 +6,9 @@ domains: [GOV, REQ, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K013]
 related: [K020, K022, K045, K094]
 sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10]
@@ -150,3 +150,16 @@ Trace each feature to its business requirement, frontend implementation, backend
 - **Verification:** Feature trace report.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
+
+### GOV-TRC-007 · MUST
+
+IDs that a branch allocates (register entries, ADR numbers, approval IDs, migration versions) are unique on the merge target. Before merging, check them against the current default branch and the other open pull requests; on a collision the branch that merges later renumbers and updates every reference. CI runs again on the current base before merge.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Duplicate-ID check on the tree; merge procedure review.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-ID-UNIQUE
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G3; harness notes of 2026-11-19, 2026-11-25, 2026-11-30 and 2026-12-04). CHK-ID-UNIQUE checks one tree only; the comparison with other open pull requests stays a merge-procedure step.

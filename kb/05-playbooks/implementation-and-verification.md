@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.1
+version: 1.3.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
 related: [K061, K099, K100, K081]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ Carry approved tasks through implementation, review, independent verification an
 
 ## When to use
 
-After an approver has granted an approval record (K088) whose scope names the tasks. Never without one.
+After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one.
 
 **Modes:** greenfield, brownfield-feature, brownfield-audit
 
@@ -48,6 +48,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | Rule | Topic |
 |---|---|
 | GOV-AUTH-004 | approval before implementation |
+| GOV-AUTH-013 | project approval register |
+| GOV-AUTH-014 | approvals given in a session |
 | GOV-AUTH-003 | dynamic tests only where authorized |
 | GOV-AUTH-006 | no production changes |
 | GOV-AUTH-007 | no destructive changes |
@@ -91,7 +93,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*.
 4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run.
 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
-6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it.
+6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it. Where the owner register keeps its own status list, write the value that the project's recorded mapping gives for the `work_status`; record that mapping once (for example in the discovery report) and never write a value outside the owner's list.
 7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
 
 **Feature slices** (D-64). Where the plan groups tasks into feature slices (K077 step 5), verify each slice before the next one starts. A task under Gate 1 (GOV-AUTH-012) builds only what its cited design approval (`design_approval_id`) covers; a design change goes back to K083 and a new design approval.
@@ -149,7 +151,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
   "id": "SK-implementation-and-verification",
   "name": "Implementation and Verification",
   "purpose": "Carry approved tasks through implementation, review, independent verification and acceptance, leaving evidence that the harness-output checks can read. This is the stage every other playbook hands over to (GOV-AUTH-004).",
-  "when_to_use": "After an approver has granted an approval record (K088) whose scope names the tasks. Never without one.",
+  "when_to_use": "After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one.",
   "modes": [
     "greenfield",
     "brownfield-feature",
@@ -185,6 +187,8 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
   ],
   "applicable_standards": [
     "GOV-AUTH-004",
+    "GOV-AUTH-013",
+    "GOV-AUTH-014",
     "GOV-AUTH-003",
     "GOV-AUTH-006",
     "GOV-AUTH-007",

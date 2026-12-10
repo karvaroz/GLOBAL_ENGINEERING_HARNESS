@@ -6,9 +6,9 @@ domains: [CQ, GOV, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K011, K012, K013, K014]
 related: [K025, K031, K032, K048, K054, K062, K075]
 sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR]
@@ -146,7 +146,7 @@ An agent acting as reviewer runs in a separate session from the author, with no 
 - **Verification:** Session and identity comparison; permission configuration of the reviewer role.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VERIFIER-INDEPENDENT
-- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Clarified by Karina Vargas Rios on 2026-12-10 (D-71, G12b): if the owner directs a reviewer session to fix a finding, that session becomes an author of the change; its review no longer counts, and the new head needs a fresh independent review (CQ-REVIEW-008).
 
 ### CQ-REVIEW-008 · MUST
 
@@ -160,3 +160,16 @@ A commit added after approval invalidates the approval for the parts it changes.
 - **Enforceability:** E-DET
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### CQ-REVIEW-009 · MUST
+
+Before merging, confirm that every check on the head commit has finished and passed, not only the required ones, and that the required review is recorded. Use the platform's auto-merge only where the platform requires those checks. Before pushing more commits to a pull request, confirm it is still open; work for a merged pull request goes to a new one.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Merge record: check states at merge time and review record.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G4; harness notes of 2026-11-19 and 2026-12-01). With no required status check, auto-merge merges at once without waiting for running CI.
