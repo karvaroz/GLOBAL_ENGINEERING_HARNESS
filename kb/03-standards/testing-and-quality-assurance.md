@@ -6,9 +6,9 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 3.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K012, K013, K016, K021]
 related: [K034, K035, K039, K040, K041, K026, K092, K093, K076]
 sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16]
@@ -170,6 +170,32 @@ A flaky test is one that passes and fails on the same code. Take it out of the b
 - **Enforceability:** E-DET
 - **Checks:** CHK-SUPPRESSION-WAIVER
 - **Note:** A retry that only diagnoses flakiness, and still reports the failure, is allowed; a retry that turns a failure into a pass is not. CHK-SUPPRESSION-WAIVER already counts skipped and focused tests. Approved by Karina Vargas Rios on 2026-11-18 (D-58, GAP-DB and GAP-TEST rules pack).
+
+### QA-STRAT-011 · MUST
+
+Agent-run simulations, evals and new test modes target a non-production project. Where only production exists, every write path the run can reach (including end-of-run extraction, notifications and outbound messages) is shown to be stubbed, with evidence, before a new mode runs. A run that wrote to production is an incident (K027).
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Run configuration names a non-production target, or stub evidence exists for every write path.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G6; harness note of 2026-11-23). Extends QA-STRAT-006 to agent-run simulations.
+
+### QA-STRAT-012 · MUST
+
+A test that creates a temporary git repository unsets the variables git sets for hooks (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and the other `GIT_*` variables) and checks the repository it is about to write to before writing.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Code review of test helpers that create git repositories.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G7; harness note of 2026-12-01). Under a hook, `git -C <tmp>` otherwise acts on the real repository.
 
 ### QA-CASE-001 · MUST
 

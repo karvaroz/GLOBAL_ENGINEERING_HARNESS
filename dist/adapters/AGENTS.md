@@ -1,10 +1,12 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: a0e231f65926e3aa -->
+<!-- fingerprint: bc197fddf6100eb9 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
 
 This block is generated from the Global Engineering Harness knowledge base (`kb/`). The KB is the single source of truth for it: every rule below is quoted verbatim with its ID, and the KB holds its sources, verification method and checks. If this block and the KB disagree, the KB wins and this block must be regenerated. "Generated" and "never edited by hand" (AI-INSTR-001) apply to this block only: any text outside its markers belongs to the project and is maintained there.
+
+Collaborators and tools without access to the KB: the KB-only duties (loading K010–K013, K088 approval records, K099 T3 reports, tool-call logging) are NOT_APPLICABLE for them (GOV-PRIN-007); the rules below and the project's own rules still apply.
 
 ## How to load context
 
@@ -29,7 +31,7 @@ Pick the playbook for the current stage and load it with its `depends_on` closur
 | K078 | `kb/05-playbooks/architecture-blueprint.md` | When a project needs an architecture and cost baseline, before infrastructure decisions, or when onboarding stakeholders. |
 | K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort. |
 | K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36). |
-| K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088) whose scope names the tasks. Never without one. |
+| K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one. |
 | K083 | `kb/05-playbooks/system-design.md` | After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012). |
 
 ## Rules
@@ -208,6 +210,18 @@ Every code change passes the IN_REVIEW status, with a reviewer who is not its au
 
 Before implementation tasks are approved for a new system, a new module, or a change that needs an ADR (ARC-ADR-001) or a named approval under GOV-AUTH-008, the project has a design set approved by a named human: the requirements (K020), the design record (K083: domain model, data model, API contract, interface specification, with its cross-check ARC-DES-011), the threat model with its security requirements (SEC-TM-001, SEC-TM-010) and the ADRs the design needs. The approval record (K088) lists the design set as `DESIGN-` entries in its `scope`, and each implementation task cites it in `design_approval_id` (K091). A smaller change records its design in the task itself (`proposed_solution`).
 
+#### GOV-AUTH-013 · MUST
+
+When a project already owns an approval register (GOV-SSOT-002), that register stays the owner. An entry in it counts as the approval object (K088) when it names the approver, the task IDs or the change, the grant time and an expiry. The harness writes a K088 record that cites the entry in `conditions`. A pull-request body or a chat message alone is not an approval register.
+
+#### GOV-AUTH-014 · MUST
+
+When the approver grants an approval in a session, in words that name the tasks or the change, the agent may transcribe it into an approval record. The record names the human as `approver`, and its `conditions` state that it was transcribed, by which session, and quote the approving words. Only the approver sets `expires_at`; when they gave none, the agent asks and records nothing until they answer. A request to do work is not by itself an approval: the agent first states the exact change (AI-LLMSEC-010) and records the approval only after the approver confirms it. `granted_at` is the time of the approving message, or the system clock when the record is written if the message time is not available, and the record says which. Times are never estimated or reconstructed later.
+
+#### GOV-AUTH-015 · SHOULD
+
+Rules, gates, guards and agent instruction files name roles and the procedure or rule ID that applies (for example "owner approval per the approval register"), not individual people. A project keeps one roles file that maps roles to people. Named people appear only in dated records: approvals, waivers and decision records.
+
 ### Agent conduct and orchestration (K053, `kb/03-standards/ai-agent-conduct-and-orchestration.md`)
 
 #### AI-CONDUCT-001 · MUST
@@ -365,6 +379,10 @@ An agent acting as reviewer runs in a separate session from the author, with no 
 #### CQ-REVIEW-008 · MUST
 
 A commit added after approval invalidates the approval for the parts it changes. Those parts are reviewed again before merge.
+
+#### CQ-REVIEW-009 · MUST
+
+Before merging, confirm that every check on the head commit has finished and passed, not only the required ones, and that the required review is recorded. Use the platform's auto-merge only where the platform requires those checks. Before pushing more commits to a pull request, confirm it is still open; work for a merged pull request goes to a new one.
 
 ### Independent verification (K025, `kb/02-lifecycle/independent-verification.md`)
 

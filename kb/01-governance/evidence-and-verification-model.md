@@ -6,9 +6,9 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K010, K013]
 related: [K025, K045, K090, K095]
 sources: [C003–C008, C019, C040–C046, C064, C071, C137–C139, decision-log D-02 D-03 D-13]
@@ -260,3 +260,16 @@ Never accept an earlier review, audit, report or document as fact. Independently
 - **Verification:** Review-validation records (validation_status).
 - **Enforceability:** E-JUDG
 - **Checks:** —
+
+### GOV-EVID-017 · MUST
+
+Do not edit a script, or a file it sources, while a run of it is in progress. A run during which its script changed is not evidence for either version; run it again.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Run timestamps compared with the script's change history.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G8; harness note of 2026-12-01). Shells read scripts incrementally, so such a run executes a mix of old and new text.

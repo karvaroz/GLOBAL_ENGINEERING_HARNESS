@@ -6,9 +6,9 @@ domains: [SEC-INPUT, SEC-CLIENT]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K032]
 related: [K040, K042, K045]
 sources: [D08 §3 A05 A08, D09 §3 4.7 4.11, D03 §3, D06 §6, D05 §7]
@@ -100,7 +100,8 @@ Assess client-side security:
 - clickjacking;
 - web messaging;
 - browser-side information disclosure;
-- client-side authorization assumptions.
+- client-side authorization assumptions;
+- redirect targets taken from input (open redirect), client- and server-side: resolve the URL as the browser does and compare its origin with an allowlist; prefix or text checks are not enough.
 
 CORS is assessed under SEC-BASE-003.
 
@@ -111,3 +112,4 @@ CORS is assessed under SEC-BASE-003.
 - **Verification:** WSTG-CLNT tests.
 - **Enforceability:** E-TOOL
 - **Checks:** —
+- **Note:** Amended by Karina Vargas Rios on 2026-12-10 (D-71, G10; harness note of 2026-12-03): open redirects added to the list.

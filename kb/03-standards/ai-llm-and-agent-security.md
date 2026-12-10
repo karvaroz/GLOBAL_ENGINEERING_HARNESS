@@ -6,9 +6,9 @@ domains: [AI, AI-LLMSEC, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K011, K012, K032, K110]
 related: [K053, K037, K039, K024, K062]
 sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17]
@@ -174,6 +174,19 @@ An approval request states the exact actions to be approved: the files, commands
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** ASI09. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### AI-LLMSEC-014 · MUST
+
+The secret-file deny of AI-LLMSEC-003 also covers indirect reads. Repository-wide searches exclude secret files (for example a pathspec exclusion for `.env*`). Agents do not read, search or capture pages that display secret values, such as a provider console showing a key; a human copies such a value into the secret store. A secret that still reached the context is reported and rotated (GOV-PRIN-017).
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Harness configuration review; search commands in run logs carry the exclusion.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G9; harness notes of 2026-11-30 and 2026-12-04). Part A rule numbered after Part B.
 
 ### Part B — LLM and agent features in target applications
 

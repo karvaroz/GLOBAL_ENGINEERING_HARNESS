@@ -6,9 +6,9 @@ domains: [REL, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-10
 depends_on: [K011, K012, K013, K016]
 related: [K045, K048, K041, K047, K049, K027, K062, K064]
 sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL]
@@ -147,3 +147,16 @@ Version releases with a documented scheme. By default use semantic versioning, s
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** GAP-DEPS (W7). Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
+
+### REL-DEPLOY-008 · MUST
+
+A deploy that bypasses a CI gate needs a waiver (GOV-EXC-001) that names the skipped checks, and a written procedure that stops at the first failed step (each step chained, or the script run with fail-on-error), with the rollback plan (REL-DEPLOY-004) recorded before it starts. The skipped checks are run afterwards and their outcome is recorded.
+
+- **Concepts:** C062
+- **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Waiver record and procedure for every deploy that bypassed a gate; recorded outcome of the skipped checks.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G11; harness notes of 2026-12-04 and 2026-12-09).

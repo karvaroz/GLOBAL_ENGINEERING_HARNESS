@@ -9,6 +9,8 @@
   CHK-CI-LOCAL-PARITY     CICD-PIPE-002, CICD-GHA-007   the checks CI runs and the checks the local check
                                                         script runs are the same set
   CHK-LOG-SENSITIVE       SEC-LOG-001                   stored test-run logs hold no secrets or personal data
+  CHK-DIFF-HYGIENE        GOV-PRIN-014, GOV-PRIN-003    no file in the changes since --diff-base changed its
+                                                        mode or gained CRLF line endings it did not have (D-71)
 
 Usage:
   python -I kb/tools/check_project.py --root REPO [--diff-base REF] [--waivers DIR ...] [--dep-records DIR ...]
@@ -708,6 +710,43 @@ def check_licences(root, trivy_json, waiver_dirs, dep_dirs, today):
 
 # ---------- run ----------
 
+EOL_LIMIT = 2000  # changed files inspected for line endings
+
+
+def check_diff_hygiene(root, diff_base):
+    """CHK-DIFF-HYGIENE (D-71): mode changes and CRLF added in committed changes BASE..HEAD. WARN only.
+    Committed blobs only: CRLF that core.autocrlf converts on commit never reaches a blob and is not reported."""
+    if not diff_base:
+        return 'N/A', 'no --diff-base: nothing to compare', {}
+    summary = git(root, 'diff', '--summary', f'{diff_base}..HEAD')
+    names = git(root, 'diff', '--name-only', '-z', '--diff-filter=M', f'{diff_base}..HEAD')
+    if summary is None or names is None:
+        return 'N/A', f'git diff {diff_base}..HEAD not available', {}
+    modes = [m.group(2) + f' ({m.group(1)})' for m in re.finditer(r'^ mode change (\d+ => \d+) (.+)$', summary, re.M)]
+    crlf, files = [], [f for f in names.split('\0') if f]
+
+    def blob(rev, f):
+        try:
+            return subprocess.run(['git', '-C', root, 'show', f'{rev}:{f}'], capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    for f in files[:EOL_LIMIT]:
+        old, new = blob(diff_base, f), blob('HEAD', f)
+        if old is None or new is None or b'\0' in old[:8000] or b'\0' in new[:8000]:
+            continue  # binary or unreadable
+        if b'\r\n' in new and b'\r\n' not in old:
+            crlf.append(f)
+    msg = []
+    if modes:
+        msg.append(f'{len(modes)} mode changes: ' + '; '.join(modes[:10]))
+    if crlf:
+        msg.append(f'{len(crlf)} files gained CRLF line endings: ' + '; '.join(crlf[:10]))
+    limit = f' (first {EOL_LIMIT} of {len(files)} changed files read for line endings)' if len(files) > EOL_LIMIT else ''
+    if msg:
+        return 'WARN', ' | '.join(msg) + ' — confirm each is intended (GOV-PRIN-014)' + limit, {'modes': modes, 'crlf': crlf}
+    return 'PASS', f'{len(files)} modified files: no mode change, no CRLF added{limit}', {'modes': [], 'crlf': []}
+
+
 def run(root, diff_base=None, waivers=('docs/registers/waivers',), dep_dirs=('docs/registers/dependencies',),
         logs=('docs/test-runs',), today=None, trivy_json=None):
     today = today or datetime.date.today().isoformat()
@@ -716,6 +755,7 @@ def run(root, diff_base=None, waivers=('docs/registers/waivers',), dep_dirs=('do
                     ('CHK-SUPPRESSION-WAIVER', lambda: check_suppressions(root, diff_base, list(waivers), today)),
                     ('CHK-CI-LOCAL-PARITY', lambda: check_ci_parity(root)),
                     ('CHK-LOG-SENSITIVE', lambda: check_logs(root, list(logs))),
+                    ('CHK-DIFF-HYGIENE', lambda: check_diff_hygiene(root, diff_base)),
                     ('CHK-LICENSE', lambda: check_licences(root, trivy_json, list(waivers), list(dep_dirs), today))):
         st, msg, d = fn()
         rows.append({'check': cid, 'status': st, 'message': msg})
@@ -762,10 +802,11 @@ def _repo(d, good):
                 'dependencies': {'left-pad': '1.0.0'}}
     _write(d, {'package.json': json.dumps(pkg_base), '.github/workflows/ci.yml': WF,
                'tools/check-all.sh': '#!/bin/sh\nset -e\n# all local checks\nnpm run check\ngitleaks detect --no-banner\n',
-               'src/a.ts': 'export const a = 1\n',
+               'src/a.ts': 'export const a = 1\n', 'docs/notes.md': 'one\ntwo\n',
                'docs/registers/waivers/WVR-OK-1.json': json.dumps({'id': 'WVR-OK-1', 'expires_at': '2099-01-01'}),
                'docs/registers/waivers/WVR-OLD-1.json': json.dumps({'id': 'WVR-OLD-1', 'expires_at': '2020-01-01'})})
     _git(d, 'init', '-q')
+    _git(d, 'config', 'core.autocrlf', 'false')  # keep CRLF in the planted blob whatever the user's git config says
     _git(d, 'add', '-A')
     _git(d, 'commit', '-q', '-m', 'base')
     pkg = json.loads(json.dumps(pkg_base))
@@ -814,12 +855,18 @@ def _repo(d, good):
         pkg['scripts']['format'] = 'prettier --check .'
         files['package.json'] = json.dumps(pkg)
     _write(d, files)
+    if not good:  # D-71: a mode change and CRLF added by the change
+        os.chmod(os.path.join(d, 'tools/check-all.sh'), 0o755)
+        with open(os.path.join(d, 'docs/notes.md'), 'wb') as f:
+            f.write(b'one\r\ntwo\r\n')
     _git(d, 'add', '-A')
     _git(d, 'commit', '-q', '-m', 'change')
 
 
 def self_test():
     probs = []
+    for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
+        del os.environ[k]
     if not shutil.which('git'):
         return ['git not installed: self-test needs it']
     for rel, line, want in (('a.py', "PATTERNS = [('eslint-disable', r'eslint-disable(?:-next-line)?')]", None),
@@ -874,6 +921,9 @@ def self_test():
             probs.append('bad repo: an API key value was printed')
         if any('.semgrep/' in x['location'] for x in det['CHK-SUPPRESSION-WAIVER']['suppressions']):
             probs.append('bad repo: a Semgrep rule file was counted as a suppression')
+        h = st['CHK-DIFF-HYGIENE']
+        if h['status'] != 'WARN' or 'tools/check-all.sh (100644 => 100755)' not in h['message'] or 'docs/notes.md' not in h['message']:
+            probs.append(f'bad repo: DIFF-HYGIENE should report the mode change and the CRLF file: {h["message"]}')
         if 'hunter22' in json.dumps(det) or 'jane.doe' in json.dumps(det):
             probs.append('bad repo: a sensitive value was printed')
 
@@ -894,6 +944,8 @@ def self_test():
                 probs.append(f'classify({expr!r}, dev={dev}) should be {want}')
         rows, _ = run(b, None, today='2026-11-18')
         st = {r['check']: r for r in rows}
+        if st['CHK-DIFF-HYGIENE']['status'] != 'N/A':
+            probs.append('no diff base: DIFF-HYGIENE must be N/A')
         if st['CHK-NEW-DEP-JUSTIFIED']['status'] != 'N/A' or st['CHK-SUPPRESSION-WAIVER']['status'] != 'WARN':
             probs.append('no diff base: NEW-DEP must be N/A and SUPPRESSION an inventory (WARN)')
     return probs

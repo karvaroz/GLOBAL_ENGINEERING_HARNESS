@@ -1273,3 +1273,33 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 **Review:** independent reviewer subagent: approve (generator and PR). It ran `merge()` on 8 input shapes (none, empty, whitespace, block only, project content, CRLF, content after the block, fence): idempotent in all, one H1 in all. `kb_check` 24 pass.
 
 **Deviations:** none. Known limits (non-blocking): CRLF project files are rewritten as LF by `--out`; a project file with no H1 of its own ends with none; `~~~` and indented fences are not detected (the block has none). Not addressed: KB-only duties (load K010–K013, K088 approvals, T3 reports, tool-call logging) have no NOT_APPLICABLE note for collaborators without the KB; `--check` still reports a project out of date when it keeps only the AGENTS.md block (harness notes of 2026-11-19).
+
+## D-71 — Harness inbox 2026-12-10: approvals in practice, roles not people, unique IDs, merge discipline, two new checks (2026-12-10)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-10-pack.md` (56 harness notes, 2026-11-19 to 2026-12-09) · **Decision:** "Approve all groups". G1a taken without the optional `owner_ref` schema field; section 5 (single-identity setup) left deferred, as no option was chosen.
+
+| Item | Done |
+|---|---|
+| G1 approvals (K011 2.0.0 → 2.1.0) | GOV-AUTH-013 (a project's own approval register counts, cited in the K088 record's `conditions`); GOV-AUTH-014 (transcribing an approval given in a session; only the approver sets `expires_at`; `granted_at` from the message time or the system clock, never estimated). K017 1.0.0 → 1.0.1: Approvals row names the project register. K082 1.2.1 → 1.3.0: "When to use" and the governing-rules table cite GOV-AUTH-013 and -014 |
+| G2 roles (K011) | GOV-AUTH-015 SHOULD: rules and gates name roles and procedures; one roles file; people only in dated records |
+| G3 IDs (K016 1.0.0 → 1.1.0) | GOV-TRC-007: allocated IDs unique on the merge target; later branch renumbers; CI reruns on the current base. Check CHK-ID-UNIQUE (report-only) in `check_outputs.py` |
+| G4 merge (K024 1.0.0 → 1.1.0) | CQ-REVIEW-009: all head checks finished and passed, review recorded, auto-merge only where checks are required, no pushes to a merged PR |
+| G5 diff hygiene | CHK-DIFF-HYGIENE (report-only, WARN) in `check_project.py`: mode changes and CRLF added in committed changes |
+| G6, G7 tests (K045 3.0.0 → 3.1.0) | QA-STRAT-011 (simulations and new test modes target non-production, or every write path is shown stubbed); QA-STRAT-012 (temporary git repositories ignore the hook's `GIT_*` variables) |
+| G8 evidence (K012 1.0.0 → 1.1.0) | GOV-EVID-017: no edits to a running script; such a run is not evidence |
+| G9 secrets (K054 1.0.0 → 1.1.0) | AI-LLMSEC-014: indirect reads (repository-wide search, provider pages showing a secret) are covered by the secret-file deny |
+| G10 open redirect (K035 1.0.0 → 1.1.0) | SEC-CLIENT-001 list gains redirect targets: compare the resolved origin with an allowlist |
+| G11 deploy (K026 1.0.1 → 1.1.0) | REL-DEPLOY-008: a deploy that bypasses a CI gate needs a waiver, a fail-fast procedure and a recorded rollback plan (REL-DEPLOY-004); skipped checks run afterwards |
+| G12 clarifications | Notes on GOV-AUTH-001 (a suite using an already-running local service is a dynamic test) and CQ-REVIEW-007 (a reviewer told to fix becomes an author); K082 step 6 status mapping onto an owner register's list; `common.defs.schema.json` `evidence_ref.kind` description (reviews are not evidence kinds) |
+| G13 tooling | `gen_adapters.py`: a CLAUDE.md without the block that points to AGENTS.md is left as it is by `--out` and not reported by `--check`; the block gains the NOT_APPLICABLE sentence for collaborators without the KB. `check_outputs.py`: CHK-ASVS-LEVEL-RECORDED also checks `docs/**/threat-model*.md`, and the level parser accepts a rule reference in parentheses ("level (SEC-TM-009) \| **L2**") |
+| G14 gap register | GAP-OPSREVIEW opened; profile backlog gains the AWS agent toolkit and Power BI |
+| G15 preferences | Three preferences added under `## Preferences` in `~/.claude/CLAUDE.md` (not in git) |
+| K100 2.3.3 → 2.4.0 | Rows for CHK-ID-UNIQUE and CHK-DIFF-HYGIENE (MINOR: checks added); CHK-ASVS-LEVEL-RECORDED row widened |
+| Self-tests | `check_outputs.py` and `check_project.py` self-tests drop inherited `GIT_*` variables (QA-STRAT-012) and plant: a duplicate record ID, a duplicate migration version, a threat model at a declared location, a table-form level, a mode change and a CRLF file. Both pass with a bogus `GIT_DIR` set |
+| Notes | All 56 notes moved to `processed/` in the inbox |
+
+**Review:** independent reviewer subagent (CQ-REVIEW-003, security pass CQ-REVIEW-004): request changes, 1 blocking comment, fixed (CHK-ID-UNIQUE reported `.up`/`.down` migration pairs as duplicates; a pair now counts once, with a self-test case). Non-blocking comments taken: template, example and sample threat-model files are skipped (a planted template is in the self-test); ADR numbers are compared among `.md` files only; the pack's "nothing is changed" line marked as the pre-approval state. Left as recorded deviations below.
+
+**Deviations:** CHK-DIFF-HYGIENE compares committed blobs of modified files only; the pack's work-tree comparison (`git ls-files --eol`) was not built, so CRLF is caught after commit and before merge, not before commit, and added or renamed files are not checked. The NOT_APPLICABLE sentence also says the rules in the block still apply. `project_owned_claude` in `gen_adapters.py` has no self-test (tried by hand on three CLAUDE.md shapes and the real project); a CLAUDE.md that only mentions AGENTS.md is also treated as pointing to it. `gen_adapters.py --out` also leaves a pointing CLAUDE.md as it is (the pack named only `--check`), so that `--out` and `--check` agree. The `check_project.py` self-test repository sets `core.autocrlf=false`, because a user-level `autocrlf=input` would strip the planted CRLF. Real-project trial (read-only): CHK-ID-UNIQUE PASS on 306 IDs; the declared-location threat model is now found and reports WARN "no reason recorded" (the parser looks for the word "reason"); CHK-DIFF-HYGIENE PASS on 108 modified files.
+
+**Not done here:** project AGENTS.md blocks that were generated before D-71 are now out of date (`gen_adapters.py --check` reports AGENTS.md) and need regenerating in each project. Deferred: single-identity setup (N29, N52, N53), a duplicate-code detector in the default toolchain (N16), the output-shrinking hook (N51).

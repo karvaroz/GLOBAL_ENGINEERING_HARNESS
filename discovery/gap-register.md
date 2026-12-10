@@ -57,6 +57,7 @@
 | Gap | Note |
 |---|---|
 | GAP-I18N Internationalisation | Not covered. Left open by design until a project serves more than one locale or time zone (D-56): no source content, and no pilot needed it |
+| GAP-OPSREVIEW Production operations review | No playbook for a read-only review of live runtime behaviour (call or chat transcripts, logs): handling of real user data read into agent context (PRIV-DATA rules) and mapping findings to deployed versions. K070 and K071 assess a codebase, not runtime behaviour. Opened from two harness notes (2026-11-30, 2026-12-03), D-71 |
 
 ## Profile backlog
 
@@ -65,6 +66,8 @@ Source content that waits for a technology profile that is deferred or not yet s
 | Profile | Waiting content | Source |
 |---|---|---|
 | 1. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
+| 2. AWS agent toolkit | Global skills and an MCP server installed by the toolkit's setup; its `@latest` pin conflicts with AI-LLMSEC-005; the setup writes rules into instruction files that AI-INSTR-001 says are generated | Harness note 2026-12-01; D-71 |
+| 3. Power BI | Power BI Desktop, semantic models and the Power BI authoring MCP server: no KB content | Harness note 2026-12-02; D-71 |
 
 **Done (D-66):** K065 Next.js took its waiting content: `tsc` and ESLint conventions (FE-NEXT-003, GAP-CODE for TypeScript), frontend architecture specifics (FE-NEXT-001, FE-NEXT-002), Route Handlers and Server Actions as endpoints (SEC-NEXT-001, SEC-NEXT-002) and client-exposed variables (SEC-NEXT-003).
 
