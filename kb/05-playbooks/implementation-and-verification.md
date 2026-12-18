@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.0
+version: 1.4.0
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-18
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
-related: [K061, K099, K100, K081]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71]
+related: [K061, K099, K100, K081, K043, K044, K079]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74]
 supersedes: []
 ---
 
@@ -41,6 +41,8 @@ After an approver has granted an approval record (K088), or a project register e
 
 Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092.
 
+For a task that changes a user interface, also load K043 and K044, and the "Roles (optional delegation)" and "Design criteria (default rubric)" sections of K079 (D-74).
+
 ## Governing rules
 
 This playbook applies the rules below. Their text lives only in the referenced standards.
@@ -69,6 +71,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | DOC-ENG-007 | sidecar records |
 | GOV-DOD-002 | Definition of Done in the task |
 | AI-LLMSEC-008 | log modifying commands |
+| UX-UI-009 | verifying a UI change (UI tasks) |
+| UX-UI-013 | scored design criteria (UI tasks) |
+| UX-A11Y-002 | accessibility check per UI change (UI tasks) |
+| UX-UI-014 | visual-regression baselines change only in an approved task; the verifier never updates one (UI tasks) |
 
 ## Allowed actions
 
@@ -105,7 +111,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
 2. **Review** the change (K024), including the security pass. When CI has not run, local runs stand in for CQ-REVIEW-002; record that *(guidance)*.
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
-4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval.
+4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval. For a UI task, also apply UX-UI-009, UX-A11Y-002 and UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). Never update a visual-regression baseline (UX-UI-014).
 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
    - **Changes requested:** set IN_PROGRESS with the reasons and stop.
    - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
@@ -207,7 +213,11 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "AI-VERIFY-001",
     "DOC-ENG-007",
     "GOV-DOD-002",
-    "AI-LLMSEC-008"
+    "AI-LLMSEC-008",
+    "UX-UI-009",
+    "UX-UI-013",
+    "UX-A11Y-002",
+    "UX-UI-014"
   ],
   "allowed_actions": [
     "Change only the files the approval's conditions name, on the branch it names",

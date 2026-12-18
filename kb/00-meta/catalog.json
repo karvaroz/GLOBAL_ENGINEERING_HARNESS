@@ -652,6 +652,14 @@
       "path": "08-references/tooling-catalog.md",
       "title": "Tooling catalog",
       "status": "written"
+    },
+    {
+      "id": "K112",
+      "layer": "reference",
+      "layer_order": 8,
+      "path": "08-references/ui-pattern-library.md",
+      "title": "UI pattern reference library",
+      "status": "written"
     }
   ]
 }

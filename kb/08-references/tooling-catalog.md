@@ -6,9 +6,9 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.0
+version: 1.5.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-18
 depends_on: []
 related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
 sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, discovery/outdated-content.md §6.2]
@@ -146,6 +146,33 @@ Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays r
 | Unit and integration test frameworks | QA-STRAT-002 | The stack's own test framework, per profile |
 | Code coverage | QA-STRAT-004 | The coverage tool of that test framework, per profile; coverage is never a pass criterion |
 | Build validation | CICD-PIPE-003 | The project's own build tool, run in CI (K062) |
+
+## Browser inspection for agents (D-72)
+
+Tools an agent uses to see the rendered interface (UX-UI-011): open pages at fixed sizes, take screenshots and accessibility snapshots, and interact with workflows. Approved by Karina Vargas Rios on 2026-12-18 (D-72). None is a gate. Pin the version of any MCP server (AI-LLMSEC-005).
+
+| Need | Rule | Tool | Fits | Status | Licence and cost | Source |
+|---|---|---|---|---|---|---|
+| Browser inspection for agents | UX-UI-011 | Playwright MCP (`@playwright/mcp`, version pinned; `--headless --isolated` so no browser profile is read or written) | Any web UI; Node 20+, and the Chromium build of the Playwright version it depends on (0.0.88 depends on `playwright` 1.67.0-alpha-2026-12-17, verified 2026-12-18, npm registry) | Researched (connected 2026-12-18; not yet piloted) | Apache-2.0, free (licence not re-verified for the MCP package; Playwright verified 2026-11-17, row above) | github.com/microsoft/playwright-mcp |
+| Browser inspection for agents | UX-UI-011 | Claude in Chrome | Chrome extension used from Claude apps (product and plan availability not verified). Drives the user's own Chrome profile with real cookies, so it is a fallback only: third-party pages read-only (K079 step 5), or the project's own screens in local or staging environments the user authorized with a test account (GOV-AUTH-003); never production or customer data (GOV-PRIN-017, AI-LLMSEC-014) | Researched | Not verified | claude.com |
+| Design-file access (optional) | UX-DS-001 | Figma MCP (official Figma plugin) | Projects whose design lives in Figma | Researched | Needs a Figma account; cost depends on the Figma plan (not verified) | help.figma.com (Figma MCP server) |
+
+## Design quality gates (D-73)
+
+Tools for scored verification (UX-UI-013), visual regression (UX-UI-009) and the token source (UX-DS-003). Approved by Karina Vargas Rios on 2026-12-18 (D-73). Verified 2026-12-18 from the npm and PyPI registries, the projects' READMEs and official docs (`discovery/ux-design-gates-pack.md` §F). None is a gate by default; pin every version used (AI-LLMSEC-005).
+
+| Need | Rule | Tool | Status | Licence and cost | Note |
+|---|---|---|---|---|---|
+| Visual regression | UX-UI-009 | Playwright Test `expect(page).toHaveScreenshot()` (`@playwright/test` 1.66.1) | Researched | Apache-2.0, free | Default. Baselines differ by OS: create and compare them in the same environment; mask dynamic areas |
+| Token lint and drift | UX-DS-003 | `@google/design.md` CLI 0.5.0 (`lint`, `diff`, `export`) | Researched | Apache-2.0 per GitHub (npm licence field empty), free | Format `alpha` |
+| Generic-pattern detector | UX-UI-013 (advisory) | Impeccable `npx impeccable detect` (4.13.16) | Researched | Apache-2.0, free | Advisory only. 63 deterministic rules, no model; reads DESIGN.md. Downloads its engine once to `~/.impeccable/bin/` (whether that engine is pinned with the npm version is not verified); running it installs at run time, so not in a read-only phase (GOV-AUTH-002). Use `detect`, not the skill, which fetches from impeccable.style and has opt-out telemetry |
+| Accessibility score assertion | UX-A11Y-001 | Lighthouse CI `@lhci/cli` 0.18.0 | Researched | Apache-2.0, free | Upload target `filesystem` only; `temporary-public-storage` makes reports public. Same partial coverage as CHK-A11Y-AUTO: a score is not WCAG conformance |
+| Accessibility via MCP | UX-A11Y-001 | `mcp-accessibility-scanner` 6.1.3 | Candidate | MIT, free | axe-core plus Playwright; same partial coverage as CHK-A11Y-AUTO |
+| Hosted visual and accessibility review | UX-UI-009 | Chromatic MCP (Beta, hosted) | Candidate, only for projects already on Chromatic | Paid SaaS, free tier: 5,000 snapshots per month, then $179 or $399 per month | Needs an account; data on Chromatic's servers |
+| Responsive and hover QA | UX-UI-003 | Argus (`argusqa-os` 10.0.0; not the npm `argus-mcp`) | Candidate | MIT; optional paid cloud | Single maintainer; needs Chrome on a debug port |
+| Mobile device QA | UX-UI-003 | `watchr-mcp` 0.40.0 (PyPI) | Candidate, mobile apps only | MIT | No source repository listed; telemetry policy not found |
+| — | — | `axe-devtools-mcp` | Rejected | MIT | Not from Deque despite its name; no source repository. Deque's own axe MCP Server is a separate proprietary product needing an account |
+| — | — | `frontend-design-loop-mcp` 1.0.0 (PyPI) | Rejected | MIT | One release; its documented result fields have since changed |
 
 ## Starters (D-65)
 

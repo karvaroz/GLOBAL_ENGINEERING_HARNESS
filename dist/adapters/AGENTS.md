@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: bc197fddf6100eb9 -->
+<!-- fingerprint: 6ffc411baf4f83c6 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -29,7 +29,7 @@ Pick the playbook for the current stage and load it with its `depends_on` closur
 | K076 | `kb/05-playbooks/requirements-to-qa-plan.md` | When requirements exist and the team needs a test plan or release gates. In greenfield mode, run it once the requirements have been approved. |
 | K077 | `kb/05-playbooks/project-planning.md` | At project start, at a major scope change, or before delegating work to several agents. |
 | K078 | `kb/05-playbooks/architecture-blueprint.md` | When a project needs an architecture and cost baseline, before infrastructure decisions, or when onboarding stakeholders. |
-| K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort. |
+| K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort; or when the user asks to compare the interface with other products, to adapt another site's design approach, or which components to use. |
 | K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36). |
 | K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one. |
 | K083 | `kb/05-playbooks/system-design.md` | After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012). |

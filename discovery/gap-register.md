@@ -49,7 +49,7 @@
 
 | Gap | Covered by | Still open |
 |---|---|---|
-| GAP-UXSPEC UX/UI specifications | K043, K044 (WCAG 2.2 A/AA checklist, D-59); UX-UI-010 and the K099 T9 interface-specification template (D-64) | Microcopy and error-message standard, token specification, component acceptance checklist, usability-testing method; accessibility testing method (manual procedure and assistive technologies) |
+| GAP-UXSPEC UX/UI specifications | K043, K044 (WCAG 2.2 A/AA checklist, D-59); UX-UI-010 and the K099 T9 interface-specification template (D-64) | Microcopy and error-message standard, token specification (naming and tiers; a single machine-readable source is UX-DS-003, D-73), component acceptance checklist, usability-testing method; accessibility testing method (manual procedure and assistive technologies) |
 | GAP-TEST Test strategy | K045 (flaky tests: QA-STRAT-010, D-58) | Test-data management and test-environment strategy; coverage numbers stay project-set by design (D-26, D-56) |
 
 ## Open
