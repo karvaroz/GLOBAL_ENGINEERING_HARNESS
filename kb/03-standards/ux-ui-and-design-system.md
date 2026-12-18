@@ -6,12 +6,12 @@ domains: [UX, UX-DS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 4.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-18
 depends_on: [K010, K012, K013]
-related: [K042, K044, K079, K090, K091, K046]
-sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC]
+related: [K042, K044, K079, K090, K091, K046, K111]
+sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC, decision-log D-72, decision-log D-73, decision-log D-74]
 supersedes: []
 ---
 
@@ -52,7 +52,7 @@ These rules govern UX work. Their text lives in their home documents.
 GAP-UXSPEC remains open for these items. No rules are written for them yet:
 
 - a UX specification format beyond UX-UI-010 and the K099 T9 interface-specification template (D-64): content and microcopy, error-message standard;
-- a design-token specification (naming, tiers, format) beyond UX-DS-001's list of contents;
+- a design-token specification (naming, tiers, format) beyond UX-DS-001's list of contents and UX-DS-003's single machine-readable source (D-73);
 - a component acceptance checklist;
 - a usability-testing method.
 
@@ -180,6 +180,58 @@ Before UI tasks for a new screen or flow are approved, its interface specificati
 - **Checks:** —
 - **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
 
+### UX-UI-011 · MUST
+
+When a running interface is available, base findings on visual design, interactions, states and responsive behaviour on the rendered interface at each supported screen size, with a screenshot, accessibility snapshot or reproducible steps as evidence. Source code alone is enough only to locate a problem, or when no running interface can be reached, which the report then states (GOV-PRIN-020).
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-18 (UX design workflow); discovery/ux-design-workflow-pack.md P2; decision-log D-72
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Each such finding in the UX audit report cites rendered evidence, or the report records why none was possible.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Browser tools for agents are listed in K111. Approved by Karina Vargas Rios on 2026-12-18 (D-72, "Approve all"; grade MUST chosen).
+
+### UX-UI-012 · MUST
+
+When studying other products for design direction, adapt their principles and patterns, never their identity. Do not copy logos, illustrations, written copy, trademarked names, proprietary fonts, or a palette or layout so close that the result passes as the other product. Record each reference with its URL, the date it was accessed and the captured evidence. Report only references actually accessed: a page behind a login or paywall that could not be opened is a limitation, not a source. Assess usability separately from visual appeal.
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-18 (UX design workflow); discovery/ux-design-workflow-pack.md P2; decision-log D-72
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The References section of the audit or proposal lists URL, date and evidence per reference; review of the proposed design for copied identity.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-18 (D-72, "Approve all").
+
+### UX-UI-013 · MUST
+
+The verifier of a UI change (AI-VERIFY-001) scores it against the project's design criteria: each criterion has a written scale and a pass threshold, and each score cites rendered evidence (UX-UI-011). A criterion below its threshold fails the round, and the task goes back to implementation within the retry limit (AI-ORCH-006). Criteria that express taste rather than user impact are advisory and never fail a round (GOV-PRIN-018).
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-18 (UX design gates); discovery/ux-design-gates-pack.md P1; decision-log D-73
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The verification record lists each criterion, its score, threshold and evidence, and the round outcome.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed").
+
+### UX-UI-014 · MUST
+
+A visual-regression baseline changes only as part of an approved task (GOV-AUTH-004) whose record names the screens whose baselines change and why. The verifier never updates a baseline. A baseline diff with no such task is a regression until a person decides otherwise.
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-18 (UX design operations); discovery/ux-design-operations-pack.md P1; decision-log D-74
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Each baseline change in a commit maps to an approved task that names it.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-UI-VISUAL-REGRESSION
+- **Note:** Approved by Karina Vargas Rios on 2026-12-18 (D-74, "Approve D-74, option a").
+
 ### UX-DS-001 · MUST
 
 Where the project has a user interface, establish or improve a reusable design system that defines:
@@ -214,3 +266,16 @@ Prefer improving shared components to building one-off solutions. Consolidate du
 - **Verification:** Review of component changes against the design system.
 - **Enforceability:** E-JUDG
 - **Checks:** —
+
+### UX-DS-003 · SHOULD
+
+Keep the design system's token values in one machine-readable source that both people and agents read: the project's existing token source where it has one (GOV-SSOT-002), otherwise a DESIGN.md in the Google Labs format. UI code resolves colours, type, spacing, radii and motion from it; a value that is missing is added to the source first, not hard-coded. Validate the source with a linter where one exists.
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-18 (UX design gates); discovery/ux-design-gates-pack.md P1; decision-log D-73
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The token source exists and lints; review finds no hard-coded values where a token exists.
+- **Enforceability:** E-TOOL
+- **Checks:** CHK-DESIGN-TOKENS
+- **Note:** SHOULD because the DESIGN.md format is still `alpha` (verified 2026-12-18, github.com/google-labs-code/design.md). Tools in K111. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed").

@@ -5,7 +5,7 @@ Usage:  python -I kb/tools/kb_check.py [--kb PATH] [--register PATH]
 Exit code: 0 = no blocking failures, 1 = at least one blocking failure, 2 = checker error.
 Report-only checks print WARN/INFO but never fail the run (C233: report-only before blocking).
 """
-import argparse, csv, glob, json, os, re, sys
+import argparse, csv, datetime, glob, json, os, re, sys
 
 RULE_HDR = re.compile(r'^### ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}) · (MUST|SHOULD|MAY)\s*$')
 BULLET = re.compile(r'^- \*\*([A-Za-z ]+):\*\* (.*)$')
@@ -139,6 +139,65 @@ def asvs_id_errors(k110_text, data, data_sha, rule_ids):
             if x not in ('—', '') and x not in rule_ids:
                 errs.append(f"{i}: unknown rule {x}")
     return errs, len(seen)
+
+
+UXREF_FIELDS = ['Pattern', 'Source products', 'Evidence type', 'Status', 'Last reviewed', 'Sources', 'What it is',
+                'Why it works', 'When to use', 'When not to use', 'Responsive behaviour', 'Accessibility',
+                'Implementation notes', 'Evidence and caveats']
+
+
+def uxref_problems(body, today):
+    """CHK-KB-UXREF (D-75): K112 entries carry every field with a value, known values, a source URL when
+    verified, a review date that is neither in the future nor over 12 months old, unique IDs listed in the Index."""
+    probs = []
+    if '\n## Entries' not in body:
+        return ['no "## Entries" section']
+    head, sect = body.split('\n## Entries', 1)
+    index = head.split('\n## Index', 1)[-1]
+    chunks = sect.split('\n### ')[1:]
+    if not chunks:
+        probs.append('no entries')
+    seen = set()
+    for chunk in chunks:
+        eid = chunk.split('\n', 1)[0].strip()
+        if eid in seen:
+            probs.append(f"{eid}: duplicate id")
+        seen.add(eid)
+        if f'`{eid}`' not in index:
+            probs.append(f"{eid}: not listed in the Index")
+        fields = dict(re.findall(r'^- \*\*([^*]+):\*\*[ ]?(.*)$', chunk, re.M))
+        missing = [f for f in UXREF_FIELDS if f not in fields]
+        if missing:
+            probs.append(f"{eid}: missing {', '.join(missing)}")
+        empty = [f for f in UXREF_FIELDS if f in fields and f != 'Sources' and not fields[f].strip()]
+        if empty:
+            probs.append(f"{eid}: empty {', '.join(empty)}")
+        if not re.match(r'^[a-z-]+/[a-z0-9-]+$', eid):
+            probs.append(f"{eid}: id is not category/pattern-name")
+        et = fields.get('Evidence type', '').strip('` ')
+        if et and et not in ('published-primary', 'published-secondary', 'inspected'):
+            probs.append(f"{eid}: unknown evidence type {et}")
+        st = fields.get('Status', '').strip('` ')
+        if st == 'needs-review':
+            probs.append(f"{eid}: status needs-review")
+        elif st and st != 'verified':
+            probs.append(f"{eid}: unknown status {st}")
+        src = re.split(r'^- \*\*(?!Sources:)[^*]+:\*\*', chunk.split('**Sources:**', 1)[-1], maxsplit=1, flags=re.M)[0] if '**Sources:**' in chunk else ''
+        if st == 'verified' and not re.search(r'https?://[^\s/]+\.[^\s]+', src):
+            probs.append(f"{eid}: verified without a source URL")
+        lr = fields.get('Last reviewed', '').strip()
+        try:
+            age = (today - datetime.date.fromisoformat(lr)).days
+            if age < 0:
+                probs.append(f"{eid}: last reviewed {lr} is in the future")
+            elif age > 365:
+                probs.append(f"{eid}: last reviewed {lr}, over 12 months ago")
+        except ValueError:
+            if 'Last reviewed' in fields:
+                probs.append(f"{eid}: last reviewed is not YYYY-MM-DD")
+    for iid in sorted(set(re.findall(r'`([a-z-]+/[a-z0-9-]+)`', index)) - seen):
+        probs.append(f"{iid}: in the Index but has no entry")
+    return probs
 
 
 def split_list(v):
@@ -661,6 +720,35 @@ def main():
         rep.add('CHK-KB-VERSIONS-PINNED', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or f"{len(rows)} standards listed with verified_on; no unversioned OWASP references in other documents")
         if unpinned:
             rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
+
+    # --- UI pattern library (D-75): K112 entry fields, status and review age; report-only ---
+    k112 = docs.get('K112')
+    if k112 and k112['status'] == 'written':
+        _today = datetime.date.today()
+        _plant = ('## Index\n`forms/x` `forms/ghost`\n\n## Entries\n\n### Bad Id\n- **Pattern:**\n- **Evidence type:** `rumour`\n'
+                  '- **Status:** `needs-review`\n- **Last reviewed:** 2020-01-01\n'
+                  '\n### forms/x\n- **Status:** `draft`\n- **Last reviewed:** 2999-01-01\n'
+                  '\n### forms/y\n- **Status:** `verified`\n- **Sources:** see http notes\n- **What it is:** y\n'
+                  '- **Evidence and caveats:** https://example.org\n- **Last reviewed:** soon\n\n### forms/y\n')
+        _probe = ' | '.join(uxref_problems(_plant, _today))
+        _want = ['duplicate id', 'not listed in the Index', 'missing', 'empty Pattern', 'not category/pattern-name',
+                 'unknown evidence type', 'status needs-review', 'unknown status', 'verified without a source URL',
+                 'over 12 months', 'in the future', 'not YYYY-MM-DD', 'has no entry']
+        _miss = [w for w in _want if w not in _probe]
+        if uxref_problems('\n## Entries\n', _today) != ['no entries']:
+            _miss.append('no entries')
+        if uxref_problems('no sections', _today) != ['no "## Entries" section']:
+            _miss.append('no Entries section')
+        if _miss:
+            rep.add('CHK-KB-UXREF', 'FAIL', f"self-test: planted problems not caught: {', '.join(_miss)}")
+        else:
+            _body = bodies.get(k112['path'], '')
+            _n = _body.split('\n## Entries', 1)[-1].count('\n### ')
+            _p = uxref_problems(_body, _today)
+            if _p:
+                rep.add('CHK-KB-UXREF', 'WARN', '; '.join(_p), blocking=False)
+            else:
+                rep.add('CHK-KB-UXREF', 'PASS', f"{_n} K112 entries complete, verified and reviewed within 12 months")
 
     # --- Playbook consistency (W6 pilot F5/F6, D-39): skill outputs vs Outputs table; depends_on vs context + outputs ---
     if playbooks:
