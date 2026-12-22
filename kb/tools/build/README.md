@@ -1,6 +1,6 @@
 # KB build scripts
 
-These scripts generated `kb/`. They are kept so the KB can be regenerated reproducibly.
+These scripts generated `kb/`. The six KB generators are frozen (see "Frozen" below) and kept only as the record of how `kb/` was first built.
 
 **Rule:** once a human edits or approves a file in `kb/`, that file becomes the source of truth. Do **not** regenerate over approved content.
 
@@ -8,7 +8,7 @@ These scripts generated `kb/`. They are kept so the KB can be regenerated reprod
 
 **Frozen files (D-33, 2026-11-17):** every file `gen_w2_docs.py` writes (K025, K032–K038, K045, K062, K110). It skips them when they exist (`FROZEN_ALL`).
 
-**Frozen files (D-37, 2026-11-17):** playbooks K071, K077, K078 and K079 (`FROZEN` in `gen_w3_playbooks.py`). Schemas and fixtures still regenerate from `gen_w1_schemas.py` and `gen_fixtures.py`, which now include the D-37 requirement fields.
+**Frozen files (D-37, 2026-11-17):** playbooks K071, K077, K078 and K079 (`FROZEN` in `gen_w3_playbooks.py`). Schemas and fixtures were then still regenerated from `gen_w1_schemas.py` and `gen_fixtures.py`, until the freeze (D-NEXT).
 
 ## Frozen (D-NEXT)
 

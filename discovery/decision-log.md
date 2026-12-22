@@ -1796,6 +1796,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | `kb/tools/build/README.md` | "Rebuild order" replaced by "Frozen": `kb/` is the source of truth; the byte-for-byte claim removed; `gen_asvs_data.py` (D-60) and `gen_top10_cwe.py` (D-84) stay runnable (G2) |
 | Versions | No KB document changed; tooling only |
 | Evidence basis (AI-INSTR-004) | `observed`: a scratch run of the six generators on `main` at 515c492 overwrote 10 files (catalog K112–K114, vocabularies D-79 and D-89, finding schema D-89 to D-99, K072–K075, the D-99 fixture) |
+| Regression proof | After G1, each of the six generators, run on a scratch copy of the branch, exited with code 1 and the freeze message, and changed no file |
 | Not checked | `gen_asvs_data.py` and `gen_top10_cwe.py` were not run (they need the external release files) |
-| Review | Pending |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 7390be0: request changes, 1 blocking. Fixed: README line 3 still said the scripts are kept so the KB can be regenerated (B1, GOV-SSOT-003); line 11 still said schemas and fixtures regenerate (N1); this entry now records the regression proof (N2). Confirmed: each generator exits 1 and writes nothing; WVR-001 line 634 unchanged; the two Gitleaks findings (`gen_top10_cwe.py:15`, `top10-2025-cwe.json:6`) already exist on `main` (N3, harness note recorded) |
+| Re-review | Pending |
 | Status | Applied on branch `generators-drift`; not merged |
