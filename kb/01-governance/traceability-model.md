@@ -6,12 +6,12 @@ domains: [GOV, REQ, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K013]
 related: [K020, K022, K045, K094]
-sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10]
+sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87]
 supersedes: []
 ---
 
@@ -162,4 +162,4 @@ IDs that a branch allocates (register entries, ADR numbers, approval IDs, migrat
 - **Verification:** Duplicate-ID check on the tree; merge procedure review.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-ID-UNIQUE
-- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G3; harness notes of 2026-11-19, 2026-11-25, 2026-11-30 and 2026-12-04). CHK-ID-UNIQUE checks one tree only; the comparison with other open pull requests stays a merge-procedure step.
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G3; harness notes of 2026-11-19, 2026-11-25, 2026-11-30 and 2026-12-04). CHK-ID-UNIQUE checks one tree only; the comparison with other open pull requests stays a merge-procedure step. The harness's own decision log avoids collisions by assigning decision IDs at merge: a branch writes the placeholder `D-NEXT`, and the merging session replaces it with the next free ID on `main` (harness-review skill, Phase 2; CHK-KB-DECISION-PLACEHOLDER; D-87).
