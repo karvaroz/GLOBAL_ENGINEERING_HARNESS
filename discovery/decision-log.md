@@ -1700,3 +1700,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of a758431: approve, no blocking comments. Non-blocking, left open: K099 T11's Reference column still names only the scope exclusion for OUT_OF_SCOPE (N1, needs its own PATCH pack); no tool checks that the reference lies outside the declared focus, so review is the guard (N2); merge before the approval expires (N3) |
 | Merge | `main` (D-92) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; K013 unchanged on `main`, so 2.1.1 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — K099 T11 Reference column aligned with K013 OUT_OF_SCOPE (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/t11-out-of-scope-reference-pack.md` (owner request in session, following D-93 review comment N1) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:54-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K099 1.3.1 → 1.3.2 | T11 Reference column: "scope exclusion" becomes "scope exclusion or declared focus", matching K013 `candidate_outcome` OUT_OF_SCOPE (D-93) (G1) |
+| Versions | PATCH as approved: wording only, no obligation changed |
+| Evidence basis (AI-INSTR-004) | `reported`: D-93 independent review comment N1; no trial ran |
+| Review | Pending |
+| Status | Applied on branch `t11-out-of-scope-reference`; not merged |
