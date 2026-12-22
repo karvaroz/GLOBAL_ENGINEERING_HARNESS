@@ -1297,6 +1297,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K100 2.3.3 → 2.4.0 | Rows for CHK-ID-UNIQUE and CHK-DIFF-HYGIENE (MINOR: checks added); CHK-ASVS-LEVEL-RECORDED row widened |
 | Self-tests | `check_outputs.py` and `check_project.py` self-tests drop inherited `GIT_*` variables (QA-STRAT-012) and plant: a duplicate record ID, a duplicate migration version, a threat model at a declared location, a table-form level, a mode change and a CRLF file. Both pass with a bogus `GIT_DIR` set |
 | Notes | All 56 notes moved to `processed/` in the inbox |
+| Version correction (D-82) | MINOR bumps for new MUST rules in this entry are superseded by D-82 (K001 §2.1); current versions are in the D-82 entry |
 
 **Review:** independent reviewer subagent (CQ-REVIEW-003, security pass CQ-REVIEW-004): request changes, 1 blocking comment, fixed (CHK-ID-UNIQUE reported `.up`/`.down` migration pairs as duplicates; a pair now counts once, with a self-test case). Non-blocking comments taken: template, example and sample threat-model files are skipped (a planted template is in the self-test); ADR numbers are compared among `.md` files only; the pack's "nothing is changed" line marked as the pre-approval state. Left as recorded deviations below.
 
@@ -1381,6 +1382,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | AI-SPEND-001 says "owner's config", not "project's owner artifact"; AI-SPEND-005 drops "fixed" and the Windows/WSL example; AI-ORCH-001 says "run limits" for "budget"; P3 became four normative profile rules, and AI-CLAUDE-001 (MUST on user settings) overlaps P4; K113 approved at 1.0.0 directly; AI-CLAUDE-002 scoped for forks after review |
 | Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking, 7 non-blocking. Fixed: forks cannot set a model, so AI-CLAUDE-002 limits forks to when the parent tier is right (B1); verbatim costs.md quote (N1); `ccusage` cost class "not verified" (N2); AI-SPEND-004 row in Implements (N3); `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` cited in AI-CLAUDE-002 (N4); "for example K113" in K053 (N5); deviations recorded (N6); AI-CLAUDE domain (N7) |
 | Re-review | Per CQ-REVIEW-008: approve, all findings resolved; its nit applied (FORCE exceptions are those sub-agents.md lists, forks included) |
+| Version correction (D-82) | MINOR bumps for new MUST rules in this entry are superseded by D-82 (K001 §2.1); current versions are in the D-82 entry |
 | Status | Done 2026-12-22; nothing committed. Installed `~/.claude/engineering-harness/AGENTS.md` refreshed from the worktree KB before merge, at the owner's request |
 
 ## D-77 — Harness inbox 2026-12-22: CI outages, reviewer independence, gate enforcement, repository rules, tooling (2026-12-22)
@@ -1404,6 +1406,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | G2: owner-directed reviewer fixes were already in the CQ-REVIEW-007 note (D-71, G12b), so G2 widens that note instead of adding a sentence to the rule; the note is not exported to the adapters. G4c: consumption recorded in `conditions` and the executing task or run record, since the approval schema has no field for it. CQ-REVIEW-002's statement gains a cross-reference to CQ-REVIEW-010. MINOR bumps for new MUST rules follow the D-71 and D-76 practice, which differs from K001 (harness note recorded) |
 | Review | Independent read-only review (CQ-REVIEW-007): approve, no blocking comments, 8 non-blocking. Applied: check message cites GOV-PRIN-011 and the docstring lists the check (N1); where "single use" consumption is recorded (N2); CQ-REVIEW-002 cross-reference, and CQ-REVIEW-010 in K082's governing rules and skill block (N5); D-77 in K024 and K011 sources (N6); approval sentence removed from the G4b option text (N7). Recorded, not changed: N3 and N4 as harness notes; N8 (installed copy's two leading blank lines) goes away when the installed copy is regenerated with `--global` |
 | Notes | 54 handled notes moved to `processed/`; 10 notes that arrived during phase 2 and the 2 new notes from this review stay in the inbox for the next review |
+| Version correction (D-82) | MINOR bumps for new MUST rules in this entry are superseded by D-82 (K001 §2.1); current versions are in the D-82 entry |
 | Status | Done 2026-12-22 |
 
 ## D-78 — Grilling skill: interview the owner to settle decisions before commitment (2026-12-22)
@@ -1436,6 +1439,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | D-77 and then another D-78 landed on `main` while this change was drafted and applied: renumbered D-77 → D-79, AI-INSTR-003 → AI-INSTR-004, K053 bump 1.2.0 → 1.3.0, content unchanged. `edit_effect` also added to `common.defs.schema.json` (CHK-KB-VOCAB-SYNC). AI-INSTR-004 says "a base-versus-candidate trial ran" instead of "the procedure in P3 ran" |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier): approve, no blocking comments, 6 non-blocking. Applied: wording deviation recorded (N4); this entry and the note move in the same commit (N5); K053 added to the skill's `required_context` and `depends_on` (N6a). Recorded as harness notes, not changed because they go beyond the approved text: N1 (a single pair of runs is always CONFOUNDED under the approved default, `wrong-rule`), N2 (trial runs also load the installed global adapter, `gap`), N3 (`run_session.py` has no model option, `tool`). N6b (comparison on the standard tier) kept as approved |
 | Notes | The 2026-12-22 `gap` note moved to `processed/`; the three review notes stay in the inbox |
+| Version correction (D-82) | MINOR bumps for new MUST rules in this entry are superseded by D-82 (K001 §2.1); current versions are in the D-82 entry |
 
 ## D-80 — Run cleanup and resource reconciliation: run manifest, safe removal, cleanup report, run_cleanup.py (2026-12-22)
 
@@ -1476,4 +1480,25 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Renumbering | Approved and reviewed as D-78; D-78 to D-80 landed on `main` before the merge, so renumbered D-78 → D-81 in every file of this change; content unchanged |
 | Evidence basis (AI-INSTR-004, added by D-79 after this pack was approved) | Observed: upstream files read at the pinned commit (licence, verdict names, runner default, OSV prompt) and confirmed by the independent review and its re-reviews of `8098836` and `e5bd9f7`. Reported: cost, time and accuracy figures are the vendor's own measurements. No trial ran |
 | Notes | 1 handled note moved to `processed/` |
+| Status | Done 2026-12-22 |
+
+## D-82 — Harness inbox 2026-12-22 (fourth): pitfalls register, change notes, permissions, file roots, OWASP cheat sheets, obligations in statements, version numbers (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-4-pack.md` (12 harness notes, 2026-12-22; drafted as D-78) · **Decision:** "Approve as recommended" (G1–G8 approved, G9 option (a)), then "Do non-overlapping groups": this entry applies G3–G9 only. Approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:57-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| Parallel work | While this pack was applied, other sessions took D-78 (grilling skill, this pack's G2, merged), D-79 (harness trials, this pack's G1, merged), D-80 (run cleanup, merged) and D-81 (security audit skill, this pack's N03, merged). Branch `harness-inbox-2026-12-22-5` holds another D-79 and renumbers when it merges (GOV-TRC-007). This pack was drafted as D-78, renamed `inbox-2026-12-22-4-pack.md`, and renumbered D-82 |
+| K053 2.0.0 → 2.1.0 | AI-CONDUCT-004 (new SHOULD): project pitfalls register read before the first change (G3). D-80 had already taken K053 to 2.0.0 for its new MUST rules, which also covers the MUST rules added since 1.0.0 (G9) |
+| K026 1.1.0 → 1.2.0 | REL-DEPLOY-002: change summary names user-relied behaviour changes with what, why and how to change it back; per-change note files where a release gathers many changes (G4) |
+| K113 1.1.0 → 1.2.0 | "Permissions" section: rule order, scopes that cannot lift a higher deny, file-tool deny rules do not cover every shell command, non-interactive prompt handling; quotes checked 2026-12-22 against code.claude.com docs (G5) |
+| K054 1.1.1 → 2.0.0 | AI-LLMSEC-015 (new MUST): adopted MCP servers and tools with file access are limited to explicit roots (G6). Not exported to the adapters: `kb/tools/adapters/manifest.json` lists AI-LLMSEC-001…010 only |
+| K110 1.1.0 → 1.1.1 | OWASP Cheat Sheet Series pinned at commit 9b44ea2 (CC-BY-SA-4.0, GitHub API, 2026-12-22); cited by name and link only (G7) |
+| K024 1.2.1 → 2.0.0 (after D-81's PATCH), K001 1.1.0 → 1.1.1 | CQ-REVIEW-007 owner-directed and reviewer-started fix sentences moved from the Note into the statement, wording unchanged (G8); K001 §3: a Note never adds an obligation (G8); K024 MAJOR per G9 |
+| K011 2.2.0 → 3.0.0 | Corrective MAJOR per G9 (GOV-AUTH-014 obligations added in D-71 and D-77) |
+| Version corrections (G9) | D-71, D-76, D-77 and D-79 bumped MINOR for new MUST rules; K001 §2.1 calls for MAJOR. Corrected here for K024 and K011 (the approved list) and K054; K053 reached 2.0.0 through D-80. Other documents with MINOR bumps for new MUST rules in those entries keep their versions; a harness note of 2026-12-22 (kind `wrong-rule`, in the harness inbox) records them |
+| Deviations from the pack | AI-CONDUCT-004 and AI-LLMSEC-015 reworded slightly ("Extends" became "applies"), meaning unchanged; G1 and G2 not applied here (parallel sessions, owner: "Do non-overlapping groups") |
+| Review | Independent read-only review (CQ-REVIEW-007): request changes, 3 blocking: ID taken on `main` (fixed: D-82), stale parallel-work row (rewritten), G9 corrections unrecorded (row above). Non-blocking applied: pack header and duplicate approval sentences, rows for G3–G9, wording deviations listed. Recorded, not changed: K001 §3 sentence wording |
+| Re-review | Per CQ-REVIEW-008: request changes, 1 blocking (`main` moved to D-80 during the fix). Fixed: merged `main` at 01f13d6; K053 2.0.0 → 2.1.0 on top of D-80; parallel-work row says D-80 merged; harness note location named; pack says G1 and G2 were applied as D-79 and D-78. Staged tree differs from `main` only in the 12 D-82 files; kb_check 25 pass, 0 fail |
+| Notes | 9 notes moved to `processed/`; N01, N02 and N03 had already been moved by the sessions that handled them. 6 newer notes stay in the inbox |
 | Status | Done 2026-12-22 |

@@ -6,12 +6,12 @@ domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR, AI-SPEND]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K011, K012, K014, K022]
 related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113, K013, K082, K100]
-sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82]
 supersedes: []
 ---
 
@@ -83,6 +83,19 @@ An agent ends each implementation batch with an implementation report in the T3 
 - **Verification:** Report review against template T3.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
+
+### AI-CONDUCT-004 · SHOULD
+
+A project keeps a pitfalls register in its owner artifact (default `docs/registers/pitfalls.md`): each mistake an agent made that cost rework, what it cost, and the rule, check or instruction that now prevents it. An agent reads it before its first change in a session. Lessons about the harness itself go to harness notes instead.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-4-pack.md; decision-log D-82
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The register exists and its entries name a preventing rule, check or instruction.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-82, "Approve as recommended"), G3.
 
 ### AI-INSTR-001 · MUST
 

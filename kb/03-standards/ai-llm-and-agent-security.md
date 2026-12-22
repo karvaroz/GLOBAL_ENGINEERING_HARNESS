@@ -6,12 +6,12 @@ domains: [AI, AI-LLMSEC, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.1
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K032, K110]
 related: [K053, K037, K039, K024, K062]
-sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17]
+sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17, decision-log D-82]
 supersedes: []
 ---
 
@@ -228,3 +228,16 @@ Content retrieved for a user (retrieval-augmented generation, vector search) res
 - **Enforceability:** E-DET
 - **Checks:** —
 - **Note:** LLM09:2026, LLM02:2026. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+
+### AI-LLMSEC-015 · MUST
+
+An MCP server or tool that the harness adopts and that reads or writes files is configured with explicit allowed roots, and refuses paths outside them. One that cannot be restricted this way is not adopted, or runs only in an isolated environment. This applies AI-LLMSEC-002 (least privilege) to file access and is checked in the AI-LLMSEC-005 adoption review.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-4-pack.md; decision-log D-82
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Adoption record shows the configured roots and a refused out-of-root path.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-82, "Approve as recommended"), G6.

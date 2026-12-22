@@ -6,12 +6,12 @@ domains: [SEC, UX-A11Y, GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.1.1
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: []
 related: [K032, K044, K072, K073]
-sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json]
+sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json, decision-log D-82]
 supersedes: []
 ---
 
@@ -33,6 +33,7 @@ This is the single place where external standards are pinned and mapped (D-17). 
 | CVSS | **4.0** | first.org/cvss | — |
 | WCAG | **2.2**, level AA | w3.org/WAI/standards-guidelines/wcag; https://www.w3.org/TR/WCAG22/ (verified_on 2026-11-18) | WCAG 3 is a draft and is not used. Recommendation of 12 December 2024 (first published 5 October 2023); 4.1.1 removed. K044 holds the A/AA checklist (D-59) |
 | OWASP Developer Guide | **accessed 2026-11-12** | owasp.org | Has no version numbers. Pinned by access date (D-29), an explicit exception to D-17. Replaces the archived Secure Coding Practices (OUT-09). |
+| OWASP Cheat Sheet Series | **commit `9b44ea2`** (master, 2026-12-21) | github.com/OWASP/CheatSheetSeries, commit 9b44ea2c3c0cda4ae91bfb46874151cdf60c2dd0, licence CC-BY-SA-4.0 (GitHub API, verified 2026-12-22) | Implementation guidance for security rules. Cited by sheet name and link only; no text copied (CC BY-SA). Per-rule citations are added when each security standard is next revised (D-82) |
 | OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles verified 2026-11-18 against the official document ("Version 2026, December 2025", genai.owasp.org resource download) | Used by K054. Entries below. |
 | OWASP Top 10 for LLM Applications | **2026** (published 4 Aug 2026) | github.com/GenAI-Security-Project/GenAI-LLM-Top10, verified 2026-11-17 | Used by K054. Entries below. Resolves OUT-17a: the genai.owasp.org list page still showed 2025 entries; the project repository is authoritative. Do not mix 2025 and 2026 IDs. |
 
