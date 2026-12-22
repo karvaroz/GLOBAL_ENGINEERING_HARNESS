@@ -175,29 +175,30 @@ Never report a vulnerability, defect or dead code based only on a keyword match 
 Every security or defect candidate that an agent raises during an assessment, whether from a tool, a code read, a crawl or a request probe, ends in exactly one recorded outcome in the assessment's report:
 
 - a finding (K090) with confidence CONFIRMED, backed by a reproduction or by a complete source-to-sink trace with evidence that the path is reachable (GOV-EVID-009);
-- a finding with confidence LIKELY or INCONCLUSIVE, which states what was tried and what evidence or access would settle it (GOV-PRIN-020);
-- ruled out, naming the control that prevents it, where that control is (file and line, or the observed behaviour), and the evidence that it runs on every path an attacker can reach.
+- a finding with confidence LIKELY, INCONCLUSIVE or UNVERIFIED (K013), which states what was tried, or why it was not tested (for example, a run limit was reached), and what evidence or access would settle it (GOV-PRIN-020);
+- ruled out, naming the control that prevents it, where that control is (file and line, or the observed behaviour), and the evidence that it runs on every path that can reach the issue;
+- not assessed here: out of scope (GOV-PRIN-014), or handed to the playbook named for it, as discovery does with its candidates.
 
-None of these rules a candidate out on its own: general trust in a library, framework or helper; the absence of a tool alert; or one failed probe. A candidate is never dropped without one of these outcomes.
+Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share one outcome. None of these rules a candidate out on its own: general trust in a library, framework or helper; the absence of a tool alert; or one failed probe. A candidate is never dropped without one of these outcomes. When a tool's report is validated through K075, a candidate marked FALSE_POSITIVE also meets the ruled-out evidence above.
 
 - **Concepts:** —
 - **Sources:** discovery/inbox-2026-12-22-2-pack.md; decision-log D-79; idea adapted from github.com/usestrix/strix `strix/skills/analysis/counterevidence.md` (Apache-2.0, commit 60da59c)
 - **Origin:** new
 - **Status:** approved
-- **Verification:** The assessment report lists every candidate raised, with its outcome; each ruled-out entry names a control, its location and its path evidence.
+- **Verification:** The assessment report lists every candidate raised, with its outcome; each ruled-out entry names a control, its location and its path evidence; each not-assessed entry names the scope exclusion or the receiving playbook.
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-79, harness inbox 2026-12-22 (2) pack, G1; harness note of 2026-12-22). The wording is the KB's own; no text was copied from the source.
 
 ### GOV-EVID-019 · MUST
 
-Set a finding's severity (K013) only after its reachability is established and the ruled-out checks of GOV-EVID-018 are done. Rate the weakness the evidence demonstrates, not the worst case that a further, unproven chain could reach. Critical and High need evidence of the exploit path and of its impact. Where a step of the chain is unproven, rate the proven part and name the missing step in the finding.
+Rate a finding's severity (K013) on the impact its evidence demonstrates, not on the worst case that a further, unproven chain could reach. Critical and High need evidence of the exploit or failure path and of its impact. For a finding whose path is not established (confidence LIKELY, INCONCLUSIVE or UNVERIFIED), rate the proven part, name the missing step, and record in the finding the severity it would have if that step were proven, so triage does not lose it.
 
 - **Concepts:** —
 - **Sources:** discovery/inbox-2026-12-22-2-pack.md; decision-log D-79; GOV-PRIN-018; idea adapted from github.com/usestrix/strix `strix/skills/analysis/severity_calibration.md` (Apache-2.0, commit 60da59c)
 - **Origin:** new
 - **Status:** approved
-- **Verification:** Each Critical or High finding cites the exploit-path and impact evidence; findings with an unproven step name it.
+- **Verification:** Each Critical or High finding cites the exploit- or failure-path and impact evidence; findings with an unproven step name it and the severity it would have if proven.
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-79, harness inbox 2026-12-22 (2) pack, G1; harness note of 2026-12-22).
