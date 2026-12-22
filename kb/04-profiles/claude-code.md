@@ -6,12 +6,12 @@ domains: [AI, AI-SPEND, AI-CLAUDE]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K061, K052, K053, K054]
 related: [K111, K012]
-sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, support.claude.com/en/articles/12429409]
+sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, code.claude.com/docs/en/permissions.md, code.claude.com/docs/en/skills.md, support.claude.com/en/articles/12429409, decision-log D-81]
 supersedes: []
 ---
 
@@ -70,6 +70,15 @@ Plugins, skills, subagents, hooks and plugin MCP servers are harness components 
 - **Validate.** `claude plugin validate <path>` checks a plugin or marketplace manifest; `--strict` turns warnings into failures. It does not catch a missing source directory, which fails at install.
 - **Record.** `~/.claude/plugins/installed_plugins.json` records each install with its scope, install path and version; `enabledPlugins` in settings records what is on. There is no lock file of commit hashes, so the dependency record (GOV-PRIN-005) keeps the pinned `sha`.
 - **Review.** Plugins can bundle hooks and MCP servers. Whether bundled hooks run with the user's full permissions was not found in the docs (2026-12-22); review them as code that runs with them.
+
+## Permissions (D-81)
+
+How AI-LLMSEC-002 (least privilege per role) and AI-ORCH-003 (change only listed files) map onto Claude Code. Facts from code.claude.com/docs/en/permissions.md, settings.md, cli-reference.md and skills.md, checked 2026-12-22:
+
+- **Rules.** Settings hold `allow`, `ask` and `deny` lists with rules per tool and path, for example `Read(./secrets/**)` or `Bash(git push *)`. "Rules are evaluated in order: deny, then ask, then allow"; "An allow rule can't carve an exception out of a deny rule."
+- **Scopes.** "If a tool is denied at any level, no other level can allow it." A session or a lower settings scope can add restrictions but cannot lift a higher scope's deny. An agent therefore tightens its own permissions (for example a skill's `disallowed-tools`, or `--disallowedTools`) and never loosens them; a skill's `allowed-tools` only pre-approves tools and restricts nothing.
+- **Out-of-scope folders.** Deny `Read` and `Edit` rules for paths outside the assignment's file list. They cover the built-in file tools and some recognised shell commands, but "In Bash, some commands can still read or change a denied file", and Bash rules are not a security boundary. Where the boundary matters, use sandboxing or a PreToolUse hook as well; an agent that meets a refused tool escalates instead of working around it (AI-ORCH-003).
+- **Non-interactive runs.** `--permission-prompt-tool` names an MCP tool that answers permission prompts; `--permission-prompts none` (v2.1.259 or later) or the `permissions.denyInsteadOfPrompting` setting denies them instead.
 
 ## Automated checks
 

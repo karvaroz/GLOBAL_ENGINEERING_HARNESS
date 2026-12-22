@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.2.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K013]
 related: [K012, K015, K024, K025, K053]
-sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64, decision-log D-77]
+sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64, decision-log D-77, decision-log D-81]
 supersedes: []
 ---
 

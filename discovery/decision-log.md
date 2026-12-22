@@ -1405,3 +1405,12 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007): approve, no blocking comments, 8 non-blocking. Applied: check message cites GOV-PRIN-011 and the docstring lists the check (N1); where "single use" consumption is recorded (N2); CQ-REVIEW-002 cross-reference, and CQ-REVIEW-010 in K082's governing rules and skill block (N5); D-77 in K024 and K011 sources (N6); approval sentence removed from the G4b option text (N7). Recorded, not changed: N3 and N4 as harness notes; N8 (installed copy's two leading blank lines) goes away when the installed copy is regenerated with `--global` |
 | Notes | 54 handled notes moved to `processed/`; 10 notes that arrived during phase 2 and the 2 new notes from this review stay in the inbox for the next review |
 | Status | Done 2026-12-22 |
+
+## D-81 — Harness inbox 2026-12-22 (fourth): pitfalls register, change notes, permissions, file roots, OWASP cheat sheets, obligations in statements, version numbers (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-4-pack.md` (12 harness notes, 2026-12-22; drafted as D-78) · **Decision:** "Approve as recommended" (G1–G8 approved, G9 option (a)), then "Do non-overlapping groups": this entry applies G3–G9 only. Approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:57-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| Parallel work | Found 2026-12-22 15:00: branch `harness-inbox-2026-12-22-2` holds a different D-78 (security audit skill, this pack's N03) and its own `inbox-2026-12-22-2-pack.md`; branch `claude/nice-swirles-f79673` holds a second D-77 (grilling skill, this pack's G2); branch `harness-trials-d78` is likely G1. This pack was renamed `-4` and renumbered D-81. The duplicate D-77 and D-78 entries need new IDs when their branches merge (GOV-TRC-007) |
+| Status | In progress |
