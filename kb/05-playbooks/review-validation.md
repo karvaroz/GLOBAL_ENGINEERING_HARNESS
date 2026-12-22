@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K070, K025, K012, K013, K016, K090, K091, K094]
 related: [K071, K072, K073]
-sources: [D04]
+sources: [D04, decision-log D-81]
 supersedes: []
 ---
 
@@ -88,6 +88,17 @@ This playbook applies the rules below. Their text lives only in the referenced s
 5. **Root cause and solution.** For each confirmed, partially confirmed or new finding, record: problem, root cause, files, evidence, impact, solution, alternatives, dependencies, risks, tests, and complexity. Prefer solutions consistent with the existing architecture.
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
 7. **Roadmap.** Group tasks (K091) into phases by priority, dependencies, implementation order, regression risk, parallelization and testing. Each task must be implementable by another agent without rediscovery.
+
+
+**Verdicts of the code-level hunt skill (K111, D-81).** Its verdicts are claims, not validation statuses; step 3 assigns the status. Each mode uses its own names; read them as follows (no new K013 values):
+
+| Verdict (mode) | Treated as |
+|---|---|
+| `confirmed` (unit review, diff review, six-phase) | An external claim; step 3 assigns `validation_status` |
+| `confirmed` with `holds_if` (unit review, diff review) | Candidate `PARTIALLY_CONFIRMED`, with the outside fact as `unverifiable_part` |
+| `primitive` (unit review) | A finding; step 3 assigns the status, and the record keeps what it would need and would give |
+| `unclear` (unit review, diff review), `needs_validation` (six-phase) | Candidate `UNVERIFIABLE`, with the step or fact the tool named |
+| `refuted` (unit review, diff review), `not-security` (unit review), `rejected` (six-phase) | Still validated under step 3, never closed on the tool's verdict alone: candidate `FALSE_POSITIVE` or `OUT_OF_SCOPE` after reading the reason the tool cites |
 
 ## Outputs
 

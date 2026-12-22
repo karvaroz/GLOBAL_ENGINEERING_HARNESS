@@ -1459,19 +1459,42 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Not done | The installed `~/.claude/engineering-harness/AGENTS.md` is regenerated after merge (`gen_adapters.py --global`, D-77) |
 | Status | Done 2026-12-22 |
 
+## D-81 — Security audit skill adoption (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-2-pack.md` (1 harness note, 2026-12-22, scoped by the owner to this item) · **Decision:** "Approve all" (G1–G5); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:53-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K111 1.6.0 → 1.7.0 | Security row "Code-level vulnerability hunt (agent skill)": Cloudflare `security-audit` skill pinned to commit `ff8913c`, optional, never a merge gate, container, AI-SPEND-004 concurrency, top tier, paid model usage disclosed (G1) |
+| `discovery/registers/dependencies/DEP-H001.json` | Dependency record for the skill (AI-LLMSEC-005, K087); passes CHK-SCHEMA-VALID (G1) |
+| K072 1.0.0 → 1.1.0 | Procedure step 2a: optional code-level hunt, output to scratch, OSV only with the owner's agreement, results validated under K075 (G2) |
+| K073 1.0.0 → 1.0.1 | Step 3 pointer to K072 step 2a; six-phase mode is a dynamic test (G2) |
+| K075 1.0.0 → 1.0.1 | Mapping of the skill's verdicts to validation input, no new K013 values (G2) |
+| K024 1.2.0 → 1.2.1 | CQ-REVIEW-004 note: the skill's diff review may supply evidence; no CI job before a pilot (G3) |
+| K039 2.0.0 → 2.1.0 | SEC-TM-012 (new SHOULD): review guidance in the threat model (G4) |
+| G5 | Pilot approved to run when asked; it needs the repository named at run time and an approval in force then |
+| Deviations from the pack | `main` gained D-77 after drafting: K111 started at 1.6.0 (pack said 1.5.0) and K024 at 1.2.0 (pack said 1.1.0); same bump kinds applied. The pack's "SEC-TM-0nn" is SEC-TM-012. Wording: K072 step 2a sends the tool's questions for the owners to "limitations and open questions" (pack: "open questions") and adds "K075 maps the tool's verdicts"; the K111 row says "with links resolved" (pack: "no symlink") and "the agents per fan-out of the owner's config" (pack: "at most 5 agents", the value AI-SPEND-004 sets) |
+| Not verified | Whether the skill's runner logs each tool call (AI-LLMSEC-008); stated in the K111 row. The pinned scripts (`*.cjs`, `*.py`) were not reviewed as code, only the documentation read as data: AI-LLMSEC-005 review of the scripts is due before the first install |
+| Review | Independent read-only review (CQ-REVIEW-007, opus subagent): request changes, 1 blocking, 6 non-blocking. B1 confirmed against upstream `UNIT-REVIEW.md` (second-check verdicts `confirmed`, `primitive`, `refuted`, `not-security`, `unclear`) and `diff-review/gate.cjs`. Owner approved corrections C1–C3 in session on 2026-12-22 ("Approve C1–C3"): C1 replaces the K075 verdict table per mode, maps `primitive` and `refuted`, and moves it out of the numbered list (B1, N2); C2 adds to SEC-TM-012 that an accepted kind is recorded against its residual risk, not dropped (N5); C3 adds container mount and network limits to the K111 row (N6). Applied as author with no change of meaning: deviations listed (N3), SEC-TM-012 Sources cite D-81 (N4), script review recorded as not done (N7). The pack keeps its original table with a correction note (GOV-PRIN-019) |
+| Re-review | Per CQ-REVIEW-008, same reviewer, `0500dca..8098836`: approve, no blocking comments; B1 and N2–N7 resolved. Two new non-blocking label errors in the K075 table, confirmed against upstream and fixed at the owner's request ("Fix labels, then merge"), with a re-review of that commit before merge: `not-security` is unit review only (the diff-review gate emits `confirmed`, `refuted`, `unclear`); `holds_if` is also carried by the diff review (`diff-review/gate.cjs:376`). Treatment is unaffected |
+| Renumbering | Approved and reviewed as D-78; D-78 to D-80 landed on `main` before the merge, so renumbered D-78 → D-81 in every file of this change; content unchanged |
+| Evidence basis (AI-INSTR-004, added by D-79 after this pack was approved) | Observed: upstream files read at the pinned commit (licence, verdict names, runner default, OSV prompt) and confirmed by the independent review and its re-reviews of `8098836` and `e5bd9f7`. Reported: cost, time and accuracy figures are the vendor's own measurements. No trial ran |
+| Notes | 1 handled note moved to `processed/` |
+| Status | Done 2026-12-22 |
+
 ## D-82 — Harness inbox 2026-12-22 (fourth): pitfalls register, change notes, permissions, file roots, OWASP cheat sheets, obligations in statements, version numbers (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-4-pack.md` (12 harness notes, 2026-12-22; drafted as D-78) · **Decision:** "Approve as recommended" (G1–G8 approved, G9 option (a)), then "Do non-overlapping groups": this entry applies G3–G9 only. Approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:57-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
-| Parallel work | While this pack was applied, other sessions took D-78 (grilling skill, this pack's G2, merged), D-79 (harness trials, this pack's G1, merged) and D-80 (run cleanup, merged). Branch `harness-inbox-2026-12-22-2` holds another D-78 (security audit skill, this pack's N03) and `harness-inbox-2026-12-22-5` another D-79; both renumber when they merge (GOV-TRC-007). This pack was drafted as D-78, renamed `inbox-2026-12-22-4-pack.md`, and renumbered D-82 |
+| Parallel work | While this pack was applied, other sessions took D-78 (grilling skill, this pack's G2, merged), D-79 (harness trials, this pack's G1, merged), D-80 (run cleanup, merged) and D-81 (security audit skill, this pack's N03, merged). Branch `harness-inbox-2026-12-22-5` holds another D-79 and renumbers when it merges (GOV-TRC-007). This pack was drafted as D-78, renamed `inbox-2026-12-22-4-pack.md`, and renumbered D-82 |
 | K053 2.0.0 → 2.1.0 | AI-CONDUCT-004 (new SHOULD): project pitfalls register read before the first change (G3). D-80 had already taken K053 to 2.0.0 for its new MUST rules, which also covers the MUST rules added since 1.0.0 (G9) |
 | K026 1.1.0 → 1.2.0 | REL-DEPLOY-002: change summary names user-relied behaviour changes with what, why and how to change it back; per-change note files where a release gathers many changes (G4) |
 | K113 1.1.0 → 1.2.0 | "Permissions" section: rule order, scopes that cannot lift a higher deny, file-tool deny rules do not cover every shell command, non-interactive prompt handling; quotes checked 2026-12-22 against code.claude.com docs (G5) |
 | K054 1.1.1 → 2.0.0 | AI-LLMSEC-015 (new MUST): adopted MCP servers and tools with file access are limited to explicit roots (G6). Not exported to the adapters: `kb/tools/adapters/manifest.json` lists AI-LLMSEC-001…010 only |
 | K110 1.1.0 → 1.1.1 | OWASP Cheat Sheet Series pinned at commit 9b44ea2 (CC-BY-SA-4.0, GitHub API, 2026-12-22); cited by name and link only (G7) |
-| K024 1.2.0 → 2.0.0, K001 1.1.0 → 1.1.1 | CQ-REVIEW-007 owner-directed and reviewer-started fix sentences moved from the Note into the statement, wording unchanged (G8); K001 §3: a Note never adds an obligation (G8); K024 MAJOR per G9 |
+| K024 1.2.1 → 2.0.0 (after D-81's PATCH), K001 1.1.0 → 1.1.1 | CQ-REVIEW-007 owner-directed and reviewer-started fix sentences moved from the Note into the statement, wording unchanged (G8); K001 §3: a Note never adds an obligation (G8); K024 MAJOR per G9 |
 | K011 2.2.0 → 3.0.0 | Corrective MAJOR per G9 (GOV-AUTH-014 obligations added in D-71 and D-77) |
 | Version corrections (G9) | D-71, D-76, D-77 and D-79 bumped MINOR for new MUST rules; K001 §2.1 calls for MAJOR. Corrected here for K024 and K011 (the approved list) and K054; K053 reached 2.0.0 through D-80. Other documents with MINOR bumps for new MUST rules in those entries keep their versions; a harness note of 2026-12-22 (kind `wrong-rule`, in the harness inbox) records them |
 | Deviations from the pack | AI-CONDUCT-004 and AI-LLMSEC-015 reworded slightly ("Extends" became "applies"), meaning unchanged; G1 and G2 not applied here (parallel sessions, owner: "Do non-overlapping groups") |

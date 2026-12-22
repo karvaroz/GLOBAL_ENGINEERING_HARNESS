@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K014]
 related: [K025, K031, K032, K048, K054, K062, K075, K015, K111]
-sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77, decision-log D-82]
+sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77, decision-log D-81, decision-log D-82]
 supersedes: []
 ---
 
@@ -107,7 +107,7 @@ A change that touches authentication, authorization, session handling, cryptogra
 - **Verification:** Review record has a security section for changes touching the listed areas.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). The diff review of the code-level hunt skill pinned in K111 may supply evidence for this pass. Its result is input for the reviewer, not the review: the reviewer still records the outcome (CQ-REVIEW-006) and runs separately from the author (CQ-REVIEW-007). A CI job that runs it is not adopted until a pilot shows its false-positive rate (D-81).
 
 ### CQ-REVIEW-005 · SHOULD
 
