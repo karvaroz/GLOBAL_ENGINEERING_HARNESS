@@ -1366,3 +1366,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | K112 goes into K079 `depends_on` and Required context, not the governing-rules table (rules only) or `related`; 13 entries, not about 12, and landing pages has none although U1 (a) said at least one per category (no source found, GOV-PRIN-002); K112 approved at 1.0.0 directly; Index has one row per category; coverage note folded into Usage; the check also validates IDs, values, dates, uniqueness and the Index; a failing self-test FAILs the run (a broken checker is not report-only) |
 | Review | Independent read-only review (CQ-REVIEW-007): request changes, 2 blocking. Fixed: Carbon cited per file at a pinned commit (B1); Linear icon and separator claims moved to the URL that states them (B2). Non-blocking applied: UX-UI-012 record sentence in step 5; check catches empty fields, future dates, "http" without a URL, duplicate IDs, entries missing from the Index, zero entries, and its self-test checks each message; Reforge credited for the onboarding stages; PatternFly, Stripe, Apple and modal-dialog citation fixes; K112 cites UX-UI-012 instead of paraphrasing it; D-74 round outcome says "blocker or reason". Re-review per CQ-REVIEW-008: approve, all findings resolved; its nits applied (guidance marker placement, Stripe wording here, the check also reports Index IDs with no entry) |
 | Status | Done 2026-12-18; nothing committed |
+
+## D-76 — Agent spend governance: model tiers, session hygiene, fan-out limits, spend review (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/agent-spend-governance-pack.md` · **Decision:** "Approve as recommended" (P1–P5; U1 option a with (b) as follow-up, U2 manual `ccusage`, U3 keep "Auto"); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:29-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K053 1.0.0 → 1.1.0 | New section "Agent spend": AI-SPEND-001…005 (Origin: new, domain AI-SPEND); AI-ORCH-001 field list gains model tier and run limits |
+| K054 1.1.0 → 1.1.1 | AI-LLMSEC-009 note: task limits in the assignment record, session-wide limits in the owner's config |
+| K113 1.0.0 (new) | `kb/04-profiles/claude-code.md`: Claude Code profile, AI-CLAUDE-001…004, facts verified 2026-12-22 against code.claude.com docs and support article 12429409; catalog entry added |
+| P4 | Spend section added by hand to the WSL and Windows user `CLAUDE.md` files (owner said "Save it", then asked for Windows too) |
+| P5 / U1–U3 | No helper script (U2); monthly cap only, the proxy's daily-budget ability unknown (V6, U1 b follow-up); "Auto" model option kept (U3) |
+| Deviations from the pack | AI-SPEND-001 says "owner's config", not "project's owner artifact"; AI-SPEND-005 drops "fixed" and the Windows/WSL example; AI-ORCH-001 says "run limits" for "budget"; P3 became four normative profile rules, and AI-CLAUDE-001 (MUST on user settings) overlaps P4; K113 approved at 1.0.0 directly; AI-CLAUDE-002 scoped for forks after review |
+| Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking, 7 non-blocking. Fixed: forks cannot set a model, so AI-CLAUDE-002 limits forks to when the parent tier is right (B1); verbatim costs.md quote (N1); `ccusage` cost class "not verified" (N2); AI-SPEND-004 row in Implements (N3); `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` cited in AI-CLAUDE-002 (N4); "for example K113" in K053 (N5); deviations recorded (N6); AI-CLAUDE domain (N7) |
+| Re-review | Per CQ-REVIEW-008: approve, all findings resolved; its nit applied (FORCE exceptions are those sub-agents.md lists, forks included) |
+| Status | Done 2026-12-22; nothing committed. Installed `~/.claude/engineering-harness/AGENTS.md` refreshed from the worktree KB before merge, at the owner's request |

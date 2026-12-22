@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 6ffc411baf4f83c6 -->
+<!-- fingerprint: 2ac7e4f560f1ad2a -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -267,6 +267,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - expected deliverables and acceptance criteria;
 - dependencies on other assignments;
 - the files and modules it may change;
+- the model tier (AI-SPEND-002) and the task's run limits (AI-LLMSEC-009);
 - how and when to report back (AI-CONDUCT-003).
 
 #### AI-ORCH-002 · MUST
@@ -292,6 +293,26 @@ Retry a failing step only with a changed approach or new information, never by r
 #### AI-ORCH-007 · MUST
 
 Where the platform supports subagents, delegate through bounded assignments (AI-ORCH-001). Where it does not, write each assignment as a self-contained brief that a separate development session can carry out on its own.
+
+#### AI-SPEND-001 · MUST
+
+Each task runs on the lowest model tier that meets it. The owner's config maps task classes to tiers. By default, routine edits, searches, summaries and mechanical changes use the standard tier. The top tier is for design, security review, independent review (CQ-REVIEW-007) and debugging that a lower tier did not resolve. A session that changes tier for a task says so in its report.
+
+#### AI-SPEND-002 · MUST
+
+A delegated agent (subagent, workflow agent or background session) gets its model tier set explicitly in its assignment record (AI-ORCH-001), chosen under AI-SPEND-001. It does not inherit the delegating session's tier by default.
+
+#### AI-SPEND-003 · SHOULD
+
+Start a fresh session, or clear the context, when a task ends. Carry facts forward through the records the harness already keeps (task, assignment record, T3 report, running-state file), not through conversation history (AI-ORCH-005).
+
+#### AI-SPEND-004 · MUST
+
+The owner's config sets a concurrency limit: the maximum number of parallel sessions and the maximum number of agents per fan-out (workflow or parallel subagents). An agent that would exceed it asks the owner first.
+
+#### AI-SPEND-005 · MUST
+
+Spend is reviewed on a cadence set in the owner's config. The review reports billed spend from the provider's usage page separately from local estimates, labelled `estimated` (INF-COST-002). It covers every machine and environment that runs agents, and names the top days, sessions and model tiers. A review that misses an environment says so (GOV-PRIN-020).
 
 ### Agent security (harness) (K054, `kb/03-standards/ai-llm-and-agent-security.md`)
 

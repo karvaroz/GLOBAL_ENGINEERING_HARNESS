@@ -1,0 +1,125 @@
+---
+id: K113
+title: Claude Code Profile
+layer: profile
+domains: [AI, AI-SPEND, AI-CLAUDE]
+scope: tech
+modes: [greenfield, brownfield-feature, brownfield-audit]
+status: approved
+version: 1.0.0
+owner: kb-maintainer
+last_reviewed: 2026-12-22
+depends_on: [K061, K052, K053, K054]
+related: [K111, K012]
+sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, support.claude.com/en/articles/12429409]
+supersedes: []
+---
+
+# Claude Code Profile
+
+## Purpose
+
+This profile applies wherever Claude Code (CLI, desktop app or IDE extension) runs the harness's agents. It implements the agent spend rules (AI-SPEND-001…005, K053) and the run limits (AI-LLMSEC-009, K054) for Claude Code, following the profile template (K061). It never relaxes a universal rule (GOV-PROF-003).
+
+Facts were verified on 2026-12-22 against the pages in `sources`; each rule names its page. Quotes are verbatim. Anything not found there is marked unknown (GOV-PRIN-002). This profile states no prices (K052).
+
+## Implements
+
+| Universal rule | Implemented or tightened by |
+|---|---|
+| AI-SPEND-001 (lowest tier that meets the task) | AI-CLAUDE-001 |
+| AI-SPEND-002 (delegated agents get an explicit tier) | AI-CLAUDE-002 |
+| AI-SPEND-003 (fresh session per task) | Recommended practice below |
+| AI-SPEND-004 (concurrency limit) | Owner's config only. Claude Code's `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (sub-agents.md) caps subagents far above the owner's limit by default, so it is not relied on |
+| AI-SPEND-005 (spend review, billed separate from estimated) | AI-CLAUDE-004 |
+| AI-LLMSEC-009 (token or cost budget per run) | AI-CLAUDE-003 |
+
+## Recommended architecture
+
+NOT_APPLICABLE: Claude Code is the agent runtime, not part of the project's architecture.
+
+## Coding standards
+
+NOT_APPLICABLE: the profile governs agent configuration, not project code.
+
+## Security requirements
+
+Covered by K054. Spend-related only: a spend limit is changed by the account owner, never by an agent (GOV-AUTH-006 applies by analogy: an account setting is outward-facing).
+
+## Testing strategy
+
+NOT_APPLICABLE: no project code is produced by this profile.
+
+## Performance considerations
+
+Each turn resends the session's context, so cost grows with session length. Practice for AI-SPEND-003: run `/clear` or start a new session when a task ends. `/usage` (alias `/cost`) shows the session's "Estimated cost": "Claude Code computes the dollar figure locally from token counts at list price" (costs.md).
+
+## Recommended tooling
+
+| Tool | Use | Cost class | Note |
+|---|---|---|---|
+| `/usage` (alias `/cost`, `/stats`) | Session estimate and plan usage | free (built in) | "Show session cost, plan usage limits, and activity stats." (commands.md) |
+| claude.ai Settings → Usage | Billed spend and the monthly usage-credits limit | free (built in) | The billed figure; the source of truth for AI-SPEND-005 |
+| `ccusage` (npm, run with `npx`) | Per-day and per-session estimate from local transcripts | not verified (no K111 entry; licence not recorded) | Not adopted as a harness dependency (D-76 U2). Run by hand, pinned (`npx ccusage@<version>`); version not yet recorded (unknown). Its figures are list-rate estimates. It reads only the transcripts of the environment it runs in, so run it in each one (Windows and WSL) |
+
+## Automated checks
+
+None. A spend-review helper was not adopted (D-76 U2).
+
+## Compatibility requirements
+
+`CLAUDE_CODE_SUBAGENT_MODEL_FORCE` needs Claude Code v2.1.257 or later; `Budget limit reached` for subagent spawns needs v2.1.217 or later (sub-agents.md, cli-reference.md).
+
+## Rules
+
+### AI-CLAUDE-001 · MUST
+
+Set the user-settings `model` key to the standard-tier alias in every environment that runs agents (for example Windows and WSL user settings). Select the top tier per task with `/model` or the model picker, under AI-SPEND-001. The key sets "the model every new session uses"; it "doesn't stop you from switching mid-session" (settings-reference.md). Aliases include `default`, `sonnet`, `opus`, `haiku`, `best`, `fable`, `sonnet[1m]`, `opus[1m]` and `opusplan` (model-config.md).
+
+- **Concepts:** —
+- **Sources:** code.claude.com/docs/en/settings-reference.md; code.claude.com/docs/en/model-config.md; implements AI-SPEND-001
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Each environment's user settings file has the key.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Whether the desktop app's model picker overrides the key was not found in the docs (2026-12-22); a D-76 planning session ran on the top tier with the key set to `sonnet`. Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-CLAUDE-002 · MUST
+
+Every subagent definition sets `model` in its frontmatter, and every fresh subagent or workflow agent started for delegated work sets its model in the invocation, chosen under AI-SPEND-001. A fork always runs on the delegating session's model (sub-agents.md lists "A fork" among subagents that "still run on their parent conversation's model"), so use a fork only when that tier is right under AI-SPEND-001; otherwise start a fresh subagent with an explicit model. "By default, a subagent you define runs on the same model as the conversation that starts it" (sub-agents.md); resolution order is the invocation's `model`, then the definition's `model`, then `CLAUDE_CODE_SUBAGENT_MODEL`, then the main conversation's model. The owner may set `CLAUDE_CODE_SUBAGENT_MODEL` to the standard tier as the fallback; by itself it "doesn't change the model the built-in Explore and Plan subagents run on"; adding `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (v2.1.257 or later) forces it on subagents except those sub-agents.md lists as still running on the parent's model, forks included.
+
+- **Concepts:** —
+- **Sources:** code.claude.com/docs/en/sub-agents.md; implements AI-SPEND-002
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Agent definitions and assignment records name a model.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-CLAUDE-003 · SHOULD
+
+A non-interactive run (`claude -p`) passes `--max-budget-usd` with the task's budget. The flag "Stop[s] the run once estimated spend on API calls reaches this amount (print mode only)"; it is a client-side estimate, subagent spend counts, and spend can overshoot the cap (cli-reference.md). Interactive sessions have no per-session budget flag documented; their limits come from AI-SPEND-004 and AI-LLMSEC-009.
+
+- **Concepts:** —
+- **Sources:** code.claude.com/docs/en/cli-reference.md; implements AI-LLMSEC-009
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Scripted `claude -p` invocations carry the flag.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-CLAUDE-004 · MUST
+
+The spend review (AI-SPEND-005) takes billed spend from claude.ai Settings → Usage, and labels `/usage` and `ccusage` figures `estimated`. The monthly cap is the usage-credits limit, set there with "Adjust limit"; "Usage credits apply to both Claude conversations and Claude Code terminal usage" (support article 12429409). No daily cap was found in the docs (costs.md, 2026-12-22); a daily limit would need a gateway, which is a new dependency (GOV-PRIN-005, GOV-PRIN-021).
+
+- **Concepts:** —
+- **Sources:** support.claude.com/en/articles/12429409; code.claude.com/docs/en/costs.md; implements AI-SPEND-005
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Review records cite the usage page for billed figures.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
