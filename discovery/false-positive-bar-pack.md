@@ -1,6 +1,6 @@
 # FALSE_POSITIVE Meets the Ruled-Out Bar (K013, K075) — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the FALSE_POSITIVE alignment"), open item since D-83 · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), Option A
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the FALSE_POSITIVE alignment"), open item since D-83 · **Decision ID if approved:** D-102 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-102), Option A
 
 Nothing was changed in `kb/` before the decision.
 

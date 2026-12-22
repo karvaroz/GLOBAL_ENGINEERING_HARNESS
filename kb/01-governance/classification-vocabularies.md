@@ -123,7 +123,7 @@ Used by K075 for each finding of a reviewed document.
 |---|---|
 | CONFIRMED | The issue exists as described, with evidence. An accepted risk is CONFIRMED, with the acceptance recorded as the finding's disposition (GOV-TRC-002). |
 | PARTIALLY_CONFIRMED | Part of the issue exists; another part of the description, scope or location is wrong. The correction is recorded. |
-| FALSE_POSITIVE | The issue does not exist: the control or behaviour the finding says is missing is present. The evidence names that control, where it is (file and line, or the observed behaviour) and shows that it runs on every path that can reach the issue, the ruled-out bar of GOV-EVID-018 (D-NEXT). General trust in a library, framework or helper, the absence of a tool alert, or one failed probe is not enough. Includes register entries that record a verified control rather than a weakness. |
+| FALSE_POSITIVE | The issue does not exist: the control or behaviour the finding says is missing is present. The evidence names that control, where it is (file and line, or the observed behaviour) and shows that it runs on every path that can reach the issue, the ruled-out bar of GOV-EVID-018 (D-102). General trust in a library, framework or helper, the absence of a tool alert, or one failed probe is not enough. Includes register entries that record a verified control rather than a weakness. |
 | ALREADY_FIXED | The issue existed and is fixed in the reviewed revision; record the evidence level of the fix (K012). |
 | UNVERIFIABLE | The available access or evidence cannot establish it; name what would. |
 | OUT_OF_SCOPE | Not assessed: excluded, or in neither `focus_areas` nor `exclusions` (K075). |
