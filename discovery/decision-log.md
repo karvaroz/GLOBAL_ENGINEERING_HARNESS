@@ -1502,3 +1502,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Per CQ-REVIEW-008: request changes, 1 blocking (`main` moved to D-80 during the fix). Fixed: merged `main` at 01f13d6; K053 2.0.0 → 2.1.0 on top of D-80; parallel-work row says D-80 merged; harness note location named; pack says G1 and G2 were applied as D-79 and D-78. Staged tree differs from `main` only in the 12 D-82 files; kb_check 25 pass, 0 fail |
 | Notes | 9 notes moved to `processed/`; N01, N02 and N03 had already been moved by the sessions that handled them. 6 newer notes stay in the inbox |
 | Status | Done 2026-12-22 |
+
+## D-NEXT — Harness inbox 2026-12-22 (sixth): capacity estimate, trial isolation, edit_effect fix, decision IDs at merge, version corrections (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-6-pack.md` (15 harness notes; 9 decided in D-82, 6 proposed here) · **Decision:** "Approve all, end of today" (G1–G5; G4 option a); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:07-05:00), the message time was not available. The ID is assigned at merge (this decision's own G4).
+
+| Item | Done |
+|---|---|
+| K046 1.0.0 → 1.1.0 | PERF-ENG-008 (new SHOULD): design-time capacity estimate with sourced inputs, labelled as an estimate, never a measurement (G1). Origin: new |
+| K083 1.1.0 → 1.1.1 | Step 2 cites PERF-ENG-008; governing-rules table and skill block gain it (G1) |
+| `run_session.py`, `harness-review` skill | `--model` and `--instructions FILE` (safe mode plus the appended adapter); Trial step 2 uses both and starts with a dry run of safe mode (G2). Not verified: how `--safe-mode` combines with `--append-system-prompt-file`; the dry run checks it before the first trial |
+| K013 1.1.0 → 1.1.1 | CONFOUNDED no longer covers a single clean pair of runs; confidence carries it (G3) |
+| Decision IDs at merge (G4) | Skill: packs and entries use `D-NEXT`; Phase 2 step 10 assigns the ID at merge with `kb_check.py --assign-decision-id D-nn` (refuses an ID already in the log; leaves placeholders in backticks). `kb_check.py` CHK-KB-DECISION-PLACEHOLDER (WARN on a branch, FAIL on `main`, with self-test); K100 2.8.0 → 2.9.0; GOV-TRC-007 Note points to the procedure |
+| G5 version corrections | K012 1.1.0 → 2.0.0, K016 1.1.0 → 2.0.0 (also carries the G4 Note), K026 1.2.0 → 2.0.0, K045 3.2.0 → 4.0.0: new MUST rules added in D-71 under MINOR bumps (K001 §2.1, D-82 G9 a) |
+| Evidence basis (AI-INSTR-004) | G1 `reported`; G2, G3, G4, G5 `observed` (see the pack) |
+| Notes | All 15 notes were already in `processed/` when this pack was applied (moved by other sessions, not by this one); nothing to move. Three notes that arrived after the pack (15:09–15:14) stay pending for the next review |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier): approve, no blocking findings. Non-blocking, all applied: K100 row added to the pack's version table; CLI claim corrected (`--append-system-prompt-file` appears only inside the `--bare` help text); Trial step 2 names the `AGENTS.md` adapter; `kb_check.py` comments no longer carry the placeholder; the pack header placeholder is bare so it gets the real ID; assignment refuses when nothing is left and when the ID is not the next free one; K100 notes that a detached HEAD gets WARN, not FAIL; Usage docstring names the writing option; K083 step 2 marks the estimate SHOULD and conditional |
+| Re-review | Per CQ-REVIEW-008, of the fixes: approve, no findings |
+| Deviation | G4 gained `kb_check.py --assign-decision-id` to do the merge-time replacement, in place of a hand-written command; the reviewer judged it within G4 item 2 |
+| Status | Done 2026-12-22 on branch `harness-inbox-2026-12-22-6`; not merged. At merge: `kb_check.py --assign-decision-id` with the next free ID on `main` |

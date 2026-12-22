@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.1.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -87,14 +87,14 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 
 ## Edit effect (harness changes) — D-79
 
-Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary.
+Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary. How much a single pair of runs shows is carried by `confidence`, at most LIKELY, not by CONFOUNDED (D-NEXT).
 
 | Value | Meaning |
 |---|---|
 | HELPED | A run with the change did better on the stated criterion than a run without it, and the change is the only difference between the runs |
 | HURT | As HELPED, but worse |
 | NO_OBSERVED_EFFECT | The runs did not differ on the criterion |
-| CONFOUNDED | The runs differed, but more than one thing changed between them, or a single pair of runs is all the evidence |
+| CONFOUNDED | The runs differed, but more than one thing changed between them |
 
 ## Complexity and effort — D-05
 

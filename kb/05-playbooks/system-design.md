@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 1.1.0
+version: 1.1.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
 related: [K077, K078, K080, K082, K088]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -68,6 +68,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | PRIV-DATA-002 | retention |
 | UX-UI-010 | interface specification |
 | UX-A11Y-001 | accessibility |
+| PERF-ENG-008 | design-time capacity estimate |
 
 ## Allowed actions
 
@@ -89,7 +90,7 @@ Work through the steps in this order: each step uses the ones before it (D-64). 
 | Step | Work | Output (template) |
 |---|---|---|
 | 1 | **Domain model.** Entities, their relationships and owners, business rules, workflows and state transitions (each state, what moves it, who may move it), edge cases and failure scenarios (REQ-AC-006). | `docs/design/domain-model.md` (K099 T6) |
-| 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set (K046). Record each significant decision as an ADR (ARC-ADR-001). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
+| 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set, and, where the requirements name load or data volumes, a capacity estimate (K046, PERF-ENG-008, SHOULD). Record each significant decision as an ADR (ARC-ADR-001). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
 | 3 | **Data model.** Tables or collections with keys, constraints, indexes and the trigger for each index, audit fields, retention (PRIV-DATA-002) and the access rule for each table, following the project's database conventions (DB-ENG-005, DB-ENG-006). Name the migration and rollback approach (REL-DEPLOY-005). | `docs/design/data-model.md` (K099 T7) |
 | 4 | **API and integration contract.** Endpoints or operations, request and response schemas, status codes and error shape, authentication and authorization, validation, rate limits, pagination, idempotency for retried calls, versioning, webhooks and external integrations, following the project's API standard (API-ENG-001, API-ENG-002). Name the single source of truth for each contract and how other layers derive their types (API-ENG-005). | `docs/design/api-contract.md` (K099 T8), or an OpenAPI file beside it |
 | 5 | **Security design.** Run the threat model (K039) against steps 1–4, write the security requirements (SEC-TM-010) and record the ASVS level (SEC-TM-009). | `docs/security/threat-model.md` |
@@ -191,7 +192,8 @@ Present the design set, the cross-check result, the decisions only the owner can
     "SEC-TM-010",
     "PRIV-DATA-002",
     "UX-UI-010",
-    "UX-A11Y-001"
+    "UX-A11Y-001",
+    "PERF-ENG-008"
   ],
   "allowed_actions": [
     "Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)",

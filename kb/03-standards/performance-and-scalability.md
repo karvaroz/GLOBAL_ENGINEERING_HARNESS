@@ -6,12 +6,12 @@ domains: [PERF]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K012]
 related: [K030, K041, K042, K045, K047, K055, K111]
-sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16]
+sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -143,3 +143,16 @@ Avoid premature optimization: do not optimize code that measurements have not sh
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Graded SHOULD because the source says "Avoid"; D-27 needed an explicit decision to treat a D10 "Avoid" as MUST.
+
+### PERF-ENG-008 · SHOULD
+
+At design time (K083 step 2), record a capacity estimate for the paths the requirements name: expected traffic (average and peak, with the peak factor), stored data and its growth, and bandwidth, each with the source of its input. Label it as an estimate. It sets the design's assumptions and the thresholds to test against; it never stands in for a measurement (PERF-ENG-005), and it is replaced by measurements once they exist.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-6-pack.md G1; decision-log D-NEXT
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The design record (K083) holds the estimate with its inputs and their sources, labelled as an estimate.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-NEXT, harness inbox 2026-12-22 sixth pack), G1.

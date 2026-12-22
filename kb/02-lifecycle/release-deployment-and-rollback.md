@@ -6,12 +6,12 @@ domains: [REL, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K016]
 related: [K045, K048, K041, K047, K049, K027, K062, K064]
-sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL, decision-log D-82]
+sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL, decision-log D-82, decision-log D-NEXT]
 supersedes: []
 ---
 
