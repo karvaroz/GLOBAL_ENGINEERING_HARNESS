@@ -6,9 +6,9 @@ domains: [AI, AI-LLMSEC, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.1.1
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 depends_on: [K011, K012, K032, K110]
 related: [K053, K037, K039, K024, K062]
 sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17]
@@ -160,7 +160,7 @@ Bound every agent run: limits on iterations and retries, a token or cost budget,
 - **Verification:** Harness configuration review.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** LLM06:2026, ASI08. The specific limits are set per project. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** LLM06:2026, ASI08. The specific limits are set per project. A task's limits are recorded in its assignment record (AI-ORCH-001); session-wide limits are in the owner's config (AI-SPEND-004), D-76. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
 
 ### AI-LLMSEC-010 · MUST
 

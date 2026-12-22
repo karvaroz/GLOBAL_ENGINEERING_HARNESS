@@ -2,16 +2,16 @@
 id: K053
 title: AI Agent Conduct and Orchestration
 layer: standard
-domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR]
+domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR, AI-SPEND]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K011, K012, K014, K022]
-related: [K054, K096, K025, K024, K077, K081, K099, K000]
-sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH]
+related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76]
 supersedes: []
 ---
 
@@ -19,7 +19,7 @@ supersedes: []
 
 ## Purpose
 
-This standard governs how AI agents behave while working on a project and how several agents are coordinated. It covers agent conduct (D06 §12, D05 §10), agent instruction files (D05 §10, D06 §4, D-06), skills (D05 §10, D10 §10, D-07), delegation and handoff (D02 §6), and implementation reporting (D06 §14). The orchestration protocol (file ownership, escalation, retry, context loading) is a gap in the sources (GAP-ORCH); those rules are `origin: new`.
+This standard governs how AI agents behave while working on a project and how several agents are coordinated. It covers agent conduct (D06 §12, D05 §10), agent instruction files (D05 §10, D06 §4, D-06), skills (D05 §10, D10 §10, D-07), delegation and handoff (D02 §6), implementation reporting (D06 §14), and agent spend (D-76). The orchestration protocol (file ownership, escalation, retry, context loading) is a gap in the sources (GAP-ORCH); those rules are `origin: new`.
 
 **Split of C264 (delegation) with K022.** K022 owns the *planning* half: classifying tasks as parallel, sequential, shared or blocked, and recording the shared artifacts each one touches (PLAN-005). This document owns the *execution* half: the assignment record handed to an agent, keeping concurrent assignments apart, escalation and handoff.
 
@@ -157,6 +157,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - expected deliverables and acceptance criteria;
 - dependencies on other assignments;
 - the files and modules it may change;
+- the model tier (AI-SPEND-002) and the task's run limits (AI-LLMSEC-009);
 - how and when to report back (AI-CONDUCT-003).
 
 - **Concepts:** C264
@@ -166,7 +167,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - **Verification:** Assignment records validate against the field list.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written. Scope (W6 pilot, D-39): the assignment record is required when work is delegated to another session or agent that can change files. A read-only helper inside one session (for example a sub-agent that only reads code) needs only a one-line brief in the run report: what it read and why.
+- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written. The model tier and run-limits item was added by D-76. Scope (W6 pilot, D-39): the assignment record is required when work is delegated to another session or agent that can change files. A read-only helper inside one session (for example a sub-agent that only reads code) needs only a one-line brief in the run report: what it read and why.
 
 ### AI-ORCH-002 · MUST
 
@@ -243,3 +244,72 @@ Where the platform supports subagents, delegate through bounded assignments (AI-
 - **Verification:** Assignment records or briefs exist for every delegated task.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
+
+## Agent spend
+
+These rules govern what the agents themselves cost across sessions. K052 covers what a project buys, and AI-LLMSEC-009 bounds a single run. The rules name tiers and roles, never model names or prices. The tier mapping, the limits and the cap amount are values in the owner's config, the agent instruction file that the owner maintains outside the generated block. How the rules map onto a specific tool is in its profile, for example K113 (Claude Code).
+
+### AI-SPEND-001 · MUST
+
+Each task runs on the lowest model tier that meets it. The owner's config maps task classes to tiers. By default, routine edits, searches, summaries and mechanical changes use the standard tier. The top tier is for design, security review, independent review (CQ-REVIEW-007) and debugging that a lower tier did not resolve. A session that changes tier for a task says so in its report.
+
+- **Concepts:** —
+- **Sources:** decision-log D-76
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Session reports name the tier used; spend review (AI-SPEND-005) shows the share of each tier.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-SPEND-002 · MUST
+
+A delegated agent (subagent, workflow agent or background session) gets its model tier set explicitly in its assignment record (AI-ORCH-001), chosen under AI-SPEND-001. It does not inherit the delegating session's tier by default.
+
+- **Concepts:** —
+- **Sources:** decision-log D-76
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Assignment records name a tier; agent definitions or invocations set a model.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-SPEND-003 · SHOULD
+
+Start a fresh session, or clear the context, when a task ends. Carry facts forward through the records the harness already keeps (task, assignment record, T3 report, running-state file), not through conversation history (AI-ORCH-005).
+
+- **Concepts:** —
+- **Sources:** decision-log D-76
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Spend review (AI-SPEND-005) lists the longest sessions.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-SPEND-004 · MUST
+
+The owner's config sets a concurrency limit: the maximum number of parallel sessions and the maximum number of agents per fan-out (workflow or parallel subagents). An agent that would exceed it asks the owner first.
+
+- **Concepts:** —
+- **Sources:** decision-log D-76
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Owner's config holds both limits; spend review reports peak concurrency where the data shows it.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").
+
+### AI-SPEND-005 · MUST
+
+Spend is reviewed on a cadence set in the owner's config. The review reports billed spend from the provider's usage page separately from local estimates, labelled `estimated` (INF-COST-002). It covers every machine and environment that runs agents, and names the top days, sessions and model tiers. A review that misses an environment says so (GOV-PRIN-020).
+
+- **Concepts:** —
+- **Sources:** decision-log D-76
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Review record with billed and estimated figures, environments covered and top items.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-76, "Approve as recommended").

@@ -660,6 +660,14 @@
       "path": "08-references/ui-pattern-library.md",
       "title": "UI pattern reference library",
       "status": "written"
+    },
+    {
+      "id": "K113",
+      "layer": "profile",
+      "layer_order": 4,
+      "path": "04-profiles/claude-code.md",
+      "title": "Claude Code profile",
+      "status": "written"
     }
   ]
 }
