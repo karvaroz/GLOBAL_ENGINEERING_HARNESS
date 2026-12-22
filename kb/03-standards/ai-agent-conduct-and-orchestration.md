@@ -6,12 +6,12 @@ domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR, AI-SPEND]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K011, K012, K014, K022]
-related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113]
-sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77]
+related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113, K013]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79]
 supersedes: []
 ---
 
@@ -122,6 +122,19 @@ An agent acting in a repository applies that repository's own instruction files,
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended"), G4a; harness notes of 2026-12-17 and 2026-12-21, where agents applied another repository's or a stale copy's relaxed rules and merged migrations without the gate.
+
+### AI-INSTR-004 · MUST
+
+A proposed change to the harness's own rules, playbooks, skills or agent instruction files states its evidence basis: `reported` (a session noted it), `observed` (a recorded session shows the behaviour, with its reference) or `trial` (a base-versus-candidate trial ran). Where a trial ran, each changed component gets one `edit_effect` (K013) with the runs it rests on. A change whose only support is `CONFOUNDED` rows is presented as unproven, never as shown to help. A trial result informs the owner's decision; it never approves or applies a change by itself (GOV-AUTH-004).
+
+- **Concepts:** —
+- **Sources:** discovery/harness-trials-pack.md; decision-log D-79
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Each proposed edit in an approval pack names its evidence basis; trial rows carry an `edit_effect`, a `confidence` and run references.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-79, "Approve as recommended"), P2. The trial procedure is in the `harness-review` skill. Adapted from the per-edit verdict and blind comparison in an external research project (Harness², Apache-2.0); ideas restated, no text copied.
 
 ### AI-SKILL-001 · MUST
 

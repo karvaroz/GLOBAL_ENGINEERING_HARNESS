@@ -80,6 +80,14 @@
         "INCONCLUSIVE"
       ]
     },
+    "edit_effect": {
+      "enum": [
+        "HELPED",
+        "HURT",
+        "NO_OBSERVED_EFFECT",
+        "CONFOUNDED"
+      ]
+    },
     "complexity": {
       "enum": [
         "LOW",
