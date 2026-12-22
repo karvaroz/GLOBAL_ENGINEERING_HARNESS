@@ -4,7 +4,7 @@
   "description": "Function never invoked.",
   "domain": "CQ-DEAD",
   "severity": "Low",
-  "confidence": "LIKELY",
+  "confidence": "UNVERIFIED",
   "evidence": [],
   "impact": "Maintenance cost.",
   "remediation": "Trace per K074 before any removal.",

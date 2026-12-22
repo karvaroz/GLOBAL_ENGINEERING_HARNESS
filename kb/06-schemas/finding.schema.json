@@ -538,6 +538,35 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "dead_code": {
+            "properties": {
+              "disposition": {
+                "const": "UNCLEAR"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          }
+        },
+        "required": [
+          "dead_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "INCONCLUSIVE",
+              "UNVERIFIED"
+            ]
+          }
+        }
+      }
     }
   ]
 }
