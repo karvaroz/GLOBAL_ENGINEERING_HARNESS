@@ -408,19 +408,9 @@
         ]
       },
       "then": {
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "unproven_step"
-              ]
-            },
-            {
-              "required": [
-                "severity_if_proven"
-              ]
-            }
-          ]
+        "properties": {
+          "unproven_step": false,
+          "severity_if_proven": false
         }
       }
     }
