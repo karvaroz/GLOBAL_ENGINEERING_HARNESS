@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 8ef43d4425c3b38a -->
+<!-- fingerprint: 50ed5ac6c7199edd -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -247,6 +247,10 @@ Create instruction files only for the coding agents the project actually uses. W
 #### AI-INSTR-003 · MUST
 
 An agent acting in a repository applies that repository's own instruction files, read from its default branch, for every action there. On entering another repository during a session, it loads that repository's instruction files before acting. Where a worktree's copy differs from the default branch's, the stricter rule applies and the difference is reported.
+
+#### AI-INSTR-004 · MUST
+
+A proposed change to the harness's own rules, playbooks, skills or agent instruction files states its evidence basis: `reported` (a session noted it), `observed` (a recorded session shows the behaviour, with its reference) or `trial` (a base-versus-candidate trial ran). Where a trial ran, each changed component gets one `edit_effect` (K013) with the runs it rests on. A change whose only support is `CONFOUNDED` rows is presented as unproven, never as shown to help. A trial result informs the owner's decision; it never approves or applies a change by itself (GOV-AUTH-004).
 
 #### AI-SKILL-001 · MUST
 

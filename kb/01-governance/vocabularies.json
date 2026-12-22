@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Canonical closed vocabularies (K013). Single source of truth for every enum used by schemas and agent outputs. See classification-vocabularies.md for definitions.",
-  "last_reviewed": "2026-11-12",
+  "last_reviewed": "2026-12-22",
   "vocabularies": {
     "severity": {
       "values": [
@@ -96,6 +96,16 @@
       ],
       "applies_to": "test case run",
       "decision": "D-03a"
+    },
+    "edit_effect": {
+      "values": [
+        "HELPED",
+        "HURT",
+        "NO_OBSERVED_EFFECT",
+        "CONFOUNDED"
+      ],
+      "applies_to": "harness change",
+      "decision": "D-79"
     },
     "complexity": {
       "values": [

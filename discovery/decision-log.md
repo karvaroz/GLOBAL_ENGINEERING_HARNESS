@@ -1421,3 +1421,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking (record mode wrote outputs no playbook declared, GOV-AUTH-001/002), 6 non-blocking; all fixed. Re-review (CQ-REVIEW-008): approve, 2 non-blocking nits, both applied |
 | Security review | Separate CQ-REVIEW-004 pass: request changes, 1 blocking (unbounded fact-finding subagents, AI-ORCH-001, AI-LLMSEC-002/009), 3 non-blocking; all fixed. Re-review: approve, 2 non-blocking, both applied; second re-review: approve, none open |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Commit, merge, link"): merged to `main` (908c3cc), kb_check 25 pass, 0 fail on `main`; P2 symlink `~/.claude/skills/grilling` → main checkout `.claude/skills/grilling` created; gap note moved to `processed/`. Not pushed |
+
+## D-79 — Harness trials: evidence basis for harness changes, edit effect vocabulary, optional base-versus-candidate trial (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/harness-trials-pack.md` (1 harness note of 2026-12-22, kind `gap`; read of an external research project, Harness², Apache-2.0) · **Decision:** "Approve as recommended" (P1–P4 approved; U1 option a, U2 option a, U3 a synthetic repository named at the first trial); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:53-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 1.0.0 → 1.1.0 | New vocabulary `edit_effect` (HELPED, HURT, NO_OBSERVED_EFFECT, CONFOUNDED) in `vocabularies.json`, `classification-vocabularies.md` and `common.defs.schema.json` (P1) |
+| K053 1.2.0 → 1.3.0 | AI-INSTR-004 (new MUST): a proposed harness change states its evidence basis (reported, observed, trial); trial rows carry an `edit_effect`; CONFOUNDED-only support is presented as unproven; a trial never approves or applies a change (P2) |
+| `harness-review` skill | Optional Trial section (two `run_session.py` runs, blind read-only comparison, record, budget), only when the owner asks and names the test repository (P3); Evidence basis column in pack section 3 (P4); skill block gains AI-INSTR-004, AI-SPEND-001, AI-SPEND-004, K053 and two prohibited actions |
+| Adapters | `dist/adapters` regenerated; `kb_check.py` 25 pass, 0 fail |
+| Not done | No trial run: none was requested and no test repository is named (U3) |
+| Deviations from the pack | D-77 and then another D-78 landed on `main` while this change was drafted and applied: renumbered D-77 → D-79, AI-INSTR-003 → AI-INSTR-004, K053 bump 1.2.0 → 1.3.0, content unchanged. `edit_effect` also added to `common.defs.schema.json` (CHK-KB-VOCAB-SYNC). AI-INSTR-004 says "a base-versus-candidate trial ran" instead of "the procedure in P3 ran" |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier): approve, no blocking comments, 6 non-blocking. Applied: wording deviation recorded (N4); this entry and the note move in the same commit (N5); K053 added to the skill's `required_context` and `depends_on` (N6a). Recorded as harness notes, not changed because they go beyond the approved text: N1 (a single pair of runs is always CONFOUNDED under the approved default, `wrong-rule`), N2 (trial runs also load the installed global adapter, `gap`), N3 (`run_session.py` has no model option, `tool`). N6b (comparison on the standard tier) kept as approved |
+| Notes | The 2026-12-22 `gap` note moved to `processed/`; the three review notes stay in the inbox |
+| Status | Done 2026-12-22 |
