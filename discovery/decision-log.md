@@ -1559,7 +1559,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | CQ-REVIEW-008: approve, all blocking findings resolved. Its nit applied: the Conditional context row says K114 is draft. The N1 harness note is confirmed in the inbox (`20261222-150949-26593769`). Left open: where the capacity estimate lives (better as a future K099 template section) |
 | Status | Done 2026-12-22. Merged `main` at 83e5983 (D-78 to D-83) and then at 76bfcd9 (D-84, OWASP sources) into the branch: K083 1.1.0 (D-78 grilling) → 1.2.0, K100 2.9.0 (D-84) → 2.10.0; then merged into `main` |
 
-## D-86 — Harness inbox 2026-12-22 (seventh): design-time capacity estimates, trial procedure, decision IDs across branches, version corrections (2026-12-22)
+## D-86 — Harness inbox 2026-12-22 (seventh): capacity estimate (superseded by D-85), trial procedure, decision IDs across branches, version corrections (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-7-pack.md` (6 harness notes, 2026-12-22) · **Decision:** "Approve all" (G1–G5); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. G5 timing: "Apply G1–G4 now", given while branch `harness-inbox-2026-12-22-4` was unmerged. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:08-05:00), the message time was not available.
 
@@ -1578,5 +1578,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Not applied | K082 step 4 gained "every check of the project's merge gate that needs no running services" under a MINOR bump in D-77 (1.4.0 → 1.5.0). The pack's search listed new MUST headings only and missed it. Whether a playbook procedure step is an obligation under K001 §2.1 is the owner's decision; recorded as a harness note (kind `wrong-rule`) for the next inbox review |
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 4442d34: request changes, 1 blocking. B1: `main` moved (D-83, then D-84), so the ID, Deviations and Notes rows were out of date. Fixed: merged `main` at 76bfcd9 and rewrote those rows. Non-blocking: N1, the G5 search could miss widened obligations (K082, recorded above as not applied); N2, K013 guidance sits outside rule format, matches the approved text, no change; N3, G3 wording difference, now listed under Deviations. kb_check 25 pass, 0 fail |
 | Re-review | Per CQ-REVIEW-008, same reviewer, 6056347: approve, no blocking comments; diff scope is the 11 D-86 files, D-86 free on `main` at 76bfcd9, kb_check 25 pass, 0 fail |
-| Re-review after renumbering | Pending (CQ-REVIEW-008) |
-| Status | Done 2026-12-22; merge pending re-review |
+| Re-review after renumbering | Per CQ-REVIEW-008, same reviewer, c1eac9d: approve, no blocking comments; diff is the 9 inbox-7 files, K046 and K083 identical to `main`, D-86 free on `main` at d82575c, kb_check 25 pass, 0 fail, 1 report-only WARN (CHK-KB-DPREF, also on `main`) |
+| Status | Done 2026-12-22; merged into `main` on the owner's instruction ("Merge it") |
