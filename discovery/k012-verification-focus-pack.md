@@ -1,6 +1,6 @@
 # GOV-EVID-018 Verification Line Aligned with K013 OUT_OF_SCOPE — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("Draft the pack"), following the D-94 independent review (non-blocking comment N1) · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("Draft the pack"), following the D-94 independent review (non-blocking comment N1) · **Decision ID if approved:** D-95 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-95), G1
 
 Nothing was changed in `kb/` before the decision.
 
