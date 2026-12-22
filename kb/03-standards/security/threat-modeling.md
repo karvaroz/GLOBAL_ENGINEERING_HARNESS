@@ -236,10 +236,10 @@ A threat model states, for reviewers and review tools:
 - which they accept and will not act on, each tied to a residual risk with its owner (SEC-TM-002);
 - what a finding must show to count, for example the attacker, the path and the impact.
 
-Reviewers treat this as guidance, not a filter: a finding against it is still reported, with the reason, when the code contradicts it or the impact is serious.
+Reviewers treat this as guidance, not a filter: a finding against it is still reported, with the reason, when the code contradicts it or the impact is serious. A finding in a kind the owners accept is recorded against that residual risk, not dropped (GOV-PRIN-010).
 
 - **Concepts:** C073, C144
-- **Sources:** cloudflare/security-audit-skill `THREAT-MODEL.md` at commit ff8913c (read 2026-12-22); harness note 2026-12-22
+- **Sources:** decision-log D-78; cloudflare/security-audit-skill `THREAT-MODEL.md` at commit ff8913c (read 2026-12-22)
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Artifact review: the threat model has the three items, and each accepted kind names a residual risk and its owner.

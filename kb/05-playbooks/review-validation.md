@@ -87,16 +87,18 @@ This playbook applies the rules below. Their text lives only in the referenced s
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
 5. **Root cause and solution.** For each confirmed, partially confirmed or new finding, record: problem, root cause, files, evidence, impact, solution, alternatives, dependencies, risks, tests, and complexity. Prefer solutions consistent with the existing architecture.
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
-**Verdicts of the code-level hunt skill (K111, D-78).** Its verdicts are claims, not validation statuses; step 3 assigns the status. Read them as follows (no new K013 values):
-
-| Tool verdict | Treated as |
-|---|---|
-| `confirmed` | An external claim; step 3 assigns `validation_status` from its own check |
-| `conditional` ("Holds if …") | Candidate `PARTIALLY_CONFIRMED`, with the condition as `unverifiable_part` |
-| `needs_validation` or `unclear` | Candidate `UNVERIFIABLE`, with the tool's unresolved fact as the reason |
-| `rejected` or "not security" | Kept in the audit's evidence, not in the findings register |
-
 7. **Roadmap.** Group tasks (K091) into phases by priority, dependencies, implementation order, regression risk, parallelization and testing. Each task must be implementable by another agent without rediscovery.
+
+
+**Verdicts of the code-level hunt skill (K111, D-78).** Its verdicts are claims, not validation statuses; step 3 assigns the status. Each mode uses its own names; read them as follows (no new K013 values):
+
+| Verdict (mode) | Treated as |
+|---|---|
+| `confirmed` (unit review, diff review, six-phase) | An external claim; step 3 assigns `validation_status` |
+| `confirmed` with `holds_if` (unit review) | Candidate `PARTIALLY_CONFIRMED`, with the outside fact as `unverifiable_part` |
+| `primitive` (unit review) | A finding; step 3 assigns the status, and the record keeps what it would need and would give |
+| `unclear` (unit review, diff review), `needs_validation` (six-phase) | Candidate `UNVERIFIABLE`, with the step or fact the tool named |
+| `refuted`, `not-security` (unit review, diff review), `rejected` (six-phase) | Still validated under step 3, never closed on the tool's verdict alone: candidate `FALSE_POSITIVE` or `OUT_OF_SCOPE` after reading the reason the tool cites |
 
 ## Outputs
 
