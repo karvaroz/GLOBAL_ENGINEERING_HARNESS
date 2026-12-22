@@ -1700,3 +1700,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of a758431: approve, no blocking comments. Non-blocking, left open: K099 T11's Reference column still names only the scope exclusion for OUT_OF_SCOPE (N1, needs its own PATCH pack); no tool checks that the reference lies outside the declared focus, so review is the guard (N2); merge before the approval expires (N3) |
 | Merge | `main` (D-92) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; K013 unchanged on `main`, so 2.1.1 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — Harness inbox 2026-12-22 (eleventh): decision ID assignment reads every file before writing any (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-11-pack.md` (1 harness note, 2026-12-22, kind `check`, from the D-92 independent review) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:53-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | Placeholder; assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). The branch starts from local `main` with D-93, which was not pushed yet and touches no file this change does except this log |
+| `kb/tools/kb_check.py` | `assign_decision_id` reads every file that holds a placeholder before writing any; a file that is not valid UTF-8 raises `ValueError` naming it, and nothing is written. New self-test case: a valid and a non-UTF-8 file, each with a placeholder; the assignment fails naming the bad file and the valid file keeps its placeholder (G1) |
+| KB documents | None changed; no version effect |
+| Deviations from the pack | None |
+| Evidence basis (AI-INSTR-004) | `observed`: before the change, a scratch tree reproduced the partial rewrite (`UnicodeDecodeError` after the valid file was rewritten). Mutation check, restored afterwards: writing each file during the read pass makes the self-test FAIL ("a readable file was rewritten although the assignment failed"). No trial ran |
+| Notes | 1 note moved from `claimed/inbox-2026-12-22-11-pack/` to `processed/` |
+| Status | Applied 2026-12-22; review and merge pending |
