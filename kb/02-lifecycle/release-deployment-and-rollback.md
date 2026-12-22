@@ -6,7 +6,7 @@ domains: [REL, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K016]
