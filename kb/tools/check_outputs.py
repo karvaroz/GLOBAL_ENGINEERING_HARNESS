@@ -445,6 +445,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
 
     asvs_checks(rep, root, recs)
     id_unique_check(rep, root, recs)
+    top10_cwe_check(rep, recs)
     return rep
 
 
@@ -486,6 +487,29 @@ def id_unique_check(rep, root, recs):
         rep.add('CHK-ID-UNIQUE', 'FAIL' if dups else 'PASS',
                 (f'{len(dups)} duplicate IDs: ' + '; '.join(dups[:10])) if dups
                 else f'{n} IDs unique within their register or folder (this tree only, GOV-TRC-007)')
+
+
+TOP10_CWE_DATA = os.path.join(KB, '08-references', 'top10-2025-cwe.json')
+
+
+def top10_cwe_check(rep, recs):
+    """CHK-FINDING-TOP10-CWE (SEC-BASE-006, D-84), report-only: a finding that lists a CWE mapped in the
+    Top 10:2025 data (K110) also lists that CWE's category. CWEs not in the data map to no category."""
+    cmap = load_json(TOP10_CWE_DATA)['cwe_to_category']
+    errs, n = [], 0
+    for path, r in recs['finding']:
+        sec = r.get('security') or {}
+        cats = set(sec.get('owasp_top10_2025') or [])
+        for c in sec.get('cwe') or []:
+            if c in cmap:
+                n += 1
+                if cmap[c] not in cats:
+                    errs.append(f'{rid(r)}: {c} maps to {cmap[c]}, which is not in owasp_top10_2025')
+    if not n:
+        rep.add('CHK-FINDING-TOP10-CWE', 'N/A', 'no finding lists a CWE mapped in the Top 10:2025 data')
+    else:
+        rep.add('CHK-FINDING-TOP10-CWE', 'FAIL' if errs else 'PASS',
+                '; '.join(errs[:20]) or f'{n} mapped CWEs on findings agree with their Top 10:2025 category')
 
 
 ASVS_DATA = os.path.join(KB, '08-references', 'asvs-5.0.0-requirements.json')
@@ -679,6 +703,19 @@ def self_test():
         g = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}
         if g.get('CHK-APPROVAL-REF') != 'WARN':
             problems.append(f"design: a missing design approval should WARN, got {g.get('CHK-APPROVAL-REF')}")
+    with tempfile.TemporaryDirectory() as td:  # D-84: Top 10:2025 category agrees with the finding's CWEs
+        proj = os.path.join(td, 'top10')
+        shutil.copytree(os.path.join(base, 'good'), proj)
+        fp = os.path.join(proj, 'docs', 'registers', 'findings', 'FND-001.json')
+        f = load_json(fp)
+        for cwe, cats, want in ((['CWE-89', 'CWE-99999'], ['A05:2025'], 'PASS'), (['CWE-89'], ['A01:2025'], 'FAIL'),
+                                (['CWE-99999'], [], 'N/A')):
+            f['security'] = {'cwe': cwe, 'owasp_top10_2025': cats}
+            with open(fp, 'w') as fh:
+                json.dump(f, fh)
+            got = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}.get('CHK-FINDING-TOP10-CWE')
+            if got != want:
+                problems.append(f'top10: cwe {cwe} with {cats} should be {want}, got {got}')
     if any(r['check'] == 'CHK-ID-UNIQUE' and r['status'] == 'FAIL' for r in good.rows):
         problems.append('good: CHK-ID-UNIQUE failed')
     with tempfile.TemporaryDirectory() as td:  # D-71: duplicate IDs, and a threat model at a declared location
