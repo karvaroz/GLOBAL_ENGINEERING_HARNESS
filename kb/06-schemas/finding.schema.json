@@ -127,11 +127,11 @@
     "unproven_step": {
       "type": "string",
       "minLength": 1,
-      "description": "The step of the exploit or failure path that is not proven (GOV-EVID-019, D-NEXT)."
+      "description": "The step of the exploit or failure path that is not proven (GOV-EVID-019, D-89)."
     },
     "severity_if_proven": {
       "$ref": "common.defs.schema.json#/$defs/severity",
-      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-NEXT)."
+      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-89)."
     },
     "security": {
       "type": "object",

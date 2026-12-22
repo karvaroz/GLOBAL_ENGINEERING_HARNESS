@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-NEXT]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89]
 supersedes: []
 ---
 
@@ -130,7 +130,7 @@ Used by K075 for each finding of a reviewed document.
 
 Also (D-49): a finding whose repository part is confirmed but whose hosted part cannot be checked is PARTIALLY_CONFIRMED, with the unverifiable part named (`unverifiable_part`). K075's own new findings are labelled NEW in the T5 matrix; they have no validation status. An accepted risk keeps the severity it had before acceptance.
 
-## Candidate outcome (GOV-EVID-018) — D-NEXT
+## Candidate outcome (GOV-EVID-018) — D-89
 
 One value per candidate in a candidate log (K099 T11).
 

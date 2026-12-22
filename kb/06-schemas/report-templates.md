@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-NEXT]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89]
 supersedes: []
 ---
 
@@ -112,7 +112,7 @@ A matrix that maps each original or source item to its validation result and to 
 6. Manual steps left for a human, with the exact command where one is safe to give
 7. Limitations (GOV-PRIN-020)
 
-## T11 — Candidate log (GOV-EVID-018, D-NEXT)
+## T11 — Candidate log (GOV-EVID-018, D-89)
 
 One row per candidate an agent raised during the assessment, whether from a tool, a code read, a crawl or a request probe.
 

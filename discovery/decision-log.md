@@ -1622,7 +1622,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Per CQ-REVIEW-008, same reviewer, d2a3198: approve, no blocking comments; diff is this change's 7 files, D-87's skill text intact, a dry run of `--assign-decision-id D-88` in a scratch copy passed CHK-KB-DECISION-PLACEHOLDER (26 pass, 0 fail). Non-blocking N7 and N8 applied to this entry |
 | Status | Done 2026-12-22; merge pending the owner |
 
-## D-NEXT — Candidate log and unproven-step fields for GOV-EVID-018/019 (2026-12-22)
+## D-89 — Candidate log and unproven-step fields for GOV-EVID-018/019 (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/candidate-log-fields-pack.md` (owner request in session, following D-83 review comments) · **Decision:** "Approve, end of today" (G1–G4); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:25-05:00), the message time was not available.
 
@@ -1636,4 +1636,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Not done | No JSON schema for the log; K075 and K013 FALSE_POSITIVE alignment left as a separate change |
 | Versions | K012 is PATCH, as the pack proposed and the owner approved: GOV-EVID-019 still requires the same two facts, only where they are recorded moved from the description to named fields, and the description wording was hours old with no findings relying on it. K073 stays PATCH under K001 as amended by D-88 (MAJOR for a mandatory playbook step added or widened): it adds no procedure step, only names the T11 log in an output whose duty GOV-EVID-018 already sets (K012 2.0.0) |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of e8fc99c: approve, no blocking, 7 non-blocking. Applied with no change of meaning: the CONFIRMED constraint names the offending field (`properties: false` instead of `not`/`anyOf`, same accepted set), `source: GOV-EVID-018` added to the vocabulary entry, this Versions row. Left for a later decision: `candidate_outcome` OUT_OF_SCOPE covers only declared exclusions while K075's `validation_status` OUT_OF_SCOPE also covers items outside the focus areas; K074 already keeps a candidate register with its own disposition values, so its T11 log needs a mapping; a check that `severity_if_proven` is not below `severity`. Recheck versions and the ID on `main` at merge |
-| Status | Applied on branch `candidate-log-fields`; not merged, not pushed |
+| Re-review | CQ-REVIEW-008 of b482258: approve, no comments; the CONFIRMED constraint accepts and rejects the same set (20 probe findings, both versions) |
+| Merge | `main` merged into the branch (D-88 added); decision-log conflict resolved, main's entries first; versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Re-review and merge"): merged to `main`. Not pushed |

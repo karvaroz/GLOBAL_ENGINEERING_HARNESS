@@ -1,6 +1,6 @@
 # Candidate Log and Unproven-Step Fields for GOV-EVID-018/019 — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("add the template and schema fields for GOV-EVID-018"), following two non-blocking comments of the D-83 independent review · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1–G4, and applied
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("add the template and schema fields for GOV-EVID-018"), following two non-blocking comments of the D-83 independent review · **Decision ID if approved:** D-89 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-89), G1–G4, and applied
 
 Nothing was changed in `kb/` before the decision.
 
@@ -19,7 +19,7 @@ Nothing was changed in `kb/` before the decision.
 
 Add a new section to K013, after "Validation status meanings":
 
-> ## Candidate outcome (GOV-EVID-018) — D-NEXT
+> ## Candidate outcome (GOV-EVID-018) — D-89
 >
 > One value per candidate in a candidate log (K099 T11).
 >
@@ -55,7 +55,7 @@ Add three fixtures under `kb/tools/fixtures/finding/`:
 
 Add a new K099 section after T10:
 
-> ## T11 — Candidate log (GOV-EVID-018, D-NEXT)
+> ## T11 — Candidate log (GOV-EVID-018, D-89)
 >
 > One row per candidate an agent raised during the assessment, whether from a tool, a code read, a crawl or a request probe.
 >
@@ -97,5 +97,5 @@ Wire it in at two places:
 
 ## Decision
 
-**Decision (D-NEXT), G1–G4 together** (they reference each other):
+**Decision (D-89), G1–G4 together** (they reference each other):
 ☑ Approve ☐ Approve without G2's CONFIRMED constraint ☐ Reject — *Notes:* Approved by the owner on 2026-12-22 ("Approve, end of today").
