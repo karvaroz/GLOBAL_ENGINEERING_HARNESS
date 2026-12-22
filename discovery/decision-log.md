@@ -1671,3 +1671,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | CQ-REVIEW-008 of 5ab362c: approve, no comments; both blocking items resolved, N3–N6 applied |
 | Merge | Branch already contained `main` (D-90); versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — `candidate_outcome` OUT_OF_SCOPE aligned with K075 (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/out-of-scope-alignment-pack.md` (owner request in session, open item after D-89 and D-91) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:49-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 2.1.0 → 2.1.1 | `candidate_outcome` OUT_OF_SCOPE: not assessed, excluded by the declared scope or outside the declared focus (K075 `focus_areas`), same meaning as `validation_status` OUT_OF_SCOPE; reference is the exclusion or the declared focus (G1) |
+| Versions | PATCH as approved: the value set is unchanged, and the meaning matches what K075 step 1 already applies |
+| Evidence basis (AI-INSTR-004) | `reported`: the two definitions read side by side in session; no trial ran |
+| Review | Pending |
+| Status | Applied on branch `out-of-scope-alignment`; not merged |

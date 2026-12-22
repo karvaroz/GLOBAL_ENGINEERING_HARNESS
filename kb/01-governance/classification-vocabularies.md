@@ -6,7 +6,7 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.1.0
+version: 2.1.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
@@ -138,7 +138,7 @@ One value per candidate in a candidate log (K099 T11).
 |---|---|---|
 | FINDING | Recorded as a finding at the confidence its evidence supports | The finding ID (K090) |
 | RULED_OUT | A named control prevents it on every path that can reach it | The control, its location (file and line, or the observed behaviour) and the path evidence |
-| OUT_OF_SCOPE | Excluded by the assessment's declared scope (GOV-PRIN-014) | The scope exclusion |
+| OUT_OF_SCOPE | Not assessed: excluded by the assessment's declared scope, or outside the focus it declares (for K075, in neither `focus_areas` nor `exclusions`) (GOV-PRIN-014). Same meaning as `validation_status` OUT_OF_SCOPE (D-NEXT). | The exclusion, or the declared focus the candidate falls outside |
 | HANDED_OFF | Left for another playbook to assess | The receiving playbook |
 
 ## Disposition meanings (D01 §4, verbatim)
