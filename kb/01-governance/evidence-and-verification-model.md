@@ -6,7 +6,7 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.1
+version: 2.0.2
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K013]
@@ -185,7 +185,7 @@ Candidates with one root cause, such as repeated alerts of one rule on one code 
 - **Sources:** discovery/inbox-2026-12-22-5-pack.md; decision-log D-83; idea adapted from github.com/usestrix/strix `strix/skills/analysis/counterevidence.md` (Apache-2.0, commit 60da59c)
 - **Origin:** new
 - **Status:** approved
-- **Verification:** The assessment report's candidate log (K099 T11) lists every candidate raised, with its outcome (K013 `candidate_outcome`); each ruled-out entry names a control, its location and its path evidence; each not-assessed entry names the scope exclusion or the receiving playbook.
+- **Verification:** The assessment report's candidate log (K099 T11) lists every candidate raised, with its outcome (K013 `candidate_outcome`); each ruled-out entry names a control, its location and its path evidence; each not-assessed entry names the scope exclusion, the declared focus it falls outside, or the receiving playbook.
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-83, harness inbox 2026-12-22 (5) pack, G1; harness note of 2026-12-22). The wording is the KB's own; no text was copied from the source.

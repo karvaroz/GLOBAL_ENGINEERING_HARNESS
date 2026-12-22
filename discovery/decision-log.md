@@ -1713,3 +1713,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of bc9911d: approve, no blocking comments. Non-blocking, left open: GOV-EVID-018's Verification line (K012) still names only the scope exclusion for a not-assessed entry (N1, needs its own PATCH pack); merge before the approval expires (N2) |
 | Merge | Branch already contained `main` (D-93); K099 unchanged on `main`, so 1.3.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — GOV-EVID-018 Verification line aligned with K013 OUT_OF_SCOPE (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/k012-verification-focus-pack.md` (owner request in session, following D-94 review comment N1) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:57-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K012 2.0.1 → 2.0.2 | GOV-EVID-018 Verification line: a not-assessed entry names the scope exclusion, the declared focus it falls outside, or the receiving playbook, matching K013 (D-93) and K099 T11 (D-94) (G1) |
+| Versions | PATCH as approved: Verification-line correction, no obligation changed |
+| Evidence basis (AI-INSTR-004) | `reported`: D-94 independent review comment N1; no trial ran |
+| Review | Pending |
+| Status | Applied on branch `k012-verification-focus`; not merged |
