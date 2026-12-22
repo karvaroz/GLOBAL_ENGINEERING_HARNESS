@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K025, K012, K013, K016, K090, K091, K094]
 related: [K071, K072, K073]
-sources: [D04, decision-log D-81]
+sources: [D04, decision-log D-81, decision-log D-102 D-103]
 supersedes: []
 ---
 
@@ -59,6 +59,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-PRIN-016 | no stylistic rewrites |
 | GOV-PRIN-018 | no exaggerated severity |
 | GOV-EVID-009 | trace, not keywords |
+| GOV-EVID-018 | candidate outcomes and false-positive evidence |
 | AI-VERIFY-002 | eight validation questions |
 | AI-VERIFY-003 | status for every finding |
 | AI-VERIFY-004 | find missing issues |
@@ -195,6 +196,7 @@ Add the **T5** traceability matrix.
     "GOV-PRIN-016",
     "GOV-PRIN-018",
     "GOV-EVID-009",
+    "GOV-EVID-018",
     "AI-VERIFY-002",
     "AI-VERIFY-003",
     "AI-VERIFY-004",
