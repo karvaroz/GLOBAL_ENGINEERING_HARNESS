@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K038, K040]
 related: [K030, K041, K046, K047, K114]
-sources: [D05 §4, D05 §8, D03 §5, D12 §3D, D12 §3E, discovery/missing-coverage.md GAP-BE, decision-log D-84]
+sources: [D05 §4, D05 §8, D03 §5, D12 §3D, D12 §3E, discovery/missing-coverage.md GAP-BE, decision-log D-85]
 supersedes: []
 ---
 
@@ -37,7 +37,7 @@ Rules that apply here and are not repeated:
 
 Measuring performance belongs to K046; monitoring jobs and queues belongs to K047.
 
-**Monetary value (D-84).** BE-MONEY-001 to 004 apply only where a project moves or stores monetary value (payments, balances, credits, payouts); elsewhere they are NOT_APPLICABLE (GOV-PRIN-007). They assume card details go only to a provider-hosted page or SDK. Handling card data (PCI DSS) is out of scope here and needs its own security review. A write that spans several stores or services follows ARC-DES-012.
+**Monetary value (D-85).** BE-MONEY-001 to 004 apply only where a project moves or stores monetary value (payments, balances, credits, payouts); elsewhere they are NOT_APPLICABLE (GOV-PRIN-007). They assume card details go only to a provider-hosted page or SDK. Handling card data (PCI DSS) is out of scope here and needs its own security review. A write that spans several stores or services follows ARC-DES-012.
 
 ## Rules
 
@@ -118,52 +118,52 @@ For each cache, record what it holds, what invalidates it (an event or an expiry
 Where the project moves or stores monetary value, store and compute amounts as integers in the currency's minor unit, or as a fixed-precision decimal type, always together with an ISO 4217 currency code. Never use binary floating point for money. State the rounding rule wherever an amount is divided or converted.
 
 - **Concepts:** —
-- **Sources:** decision-log D-84; discovery/system-design-patterns-pack.md P4
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P4
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Data-model review (DB-ENG-006); code review (K024).
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Candidate E-TOOL: a per-stack lint or schema check for floating-point money columns. Approved by Karina Vargas Rios on 2026-12-22 (D-84, "Approve as recommended").
+- **Note:** Candidate E-TOOL: a per-stack lint or schema check for floating-point money columns. Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").
 
 ### BE-MONEY-002 · MUST
 
 Where the project moves or stores monetary value, record every movement of value in an append-only, double-entry ledger: the entries of each transaction sum to zero per currency. Correct a mistake with a reversing entry, never by updating or deleting an entry. Balances are derived from the ledger, or cached from it and checkable against it.
 
 - **Concepts:** —
-- **Sources:** decision-log D-84; discovery/system-design-patterns-pack.md P4
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P4
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Data-model review (DB-ENG-006); a test that a transaction with unbalanced entries is rejected; database permissions that deny UPDATE and DELETE on ledger tables.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-84, "Approve as recommended").
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").
 
 ### BE-MONEY-003 · MUST
 
 Every request that moves money carries an idempotency key from the point where the user acts through to the payment provider. The key is stored under a uniqueness constraint; a repeated key returns the original result and moves nothing. When a provider call times out, the payment enters an `unknown` state and is resolved by querying the provider, never by sending a new request without the same key. This extends BE-ENG-003 for money.
 
 - **Concepts:** —
-- **Sources:** decision-log D-84; discovery/system-design-patterns-pack.md P4
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P4
 - **Origin:** new
 - **Status:** approved
 - **Verification:** A test that sends the same request twice and a test of the timeout path; code review.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-84, "Approve as recommended").
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").
 
 ### BE-MONEY-004 · MUST
 
 Reconcile the ledger against the external records (provider settlement reports, bank statements) on a stated schedule. Each mismatch becomes a visible record with an owner role and a resolution; it is never adjusted silently. The schedule and the owner role are recorded in the project's owner artifact.
 
 - **Concepts:** —
-- **Sources:** decision-log D-84; discovery/system-design-patterns-pack.md P4
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P4
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The reconciliation job exists and runs on its schedule, with an alert on failure (K047); its mismatch records are reviewed.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-84, "Approve as recommended").
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").
 
 ## Open gaps (GAP-BE)
 

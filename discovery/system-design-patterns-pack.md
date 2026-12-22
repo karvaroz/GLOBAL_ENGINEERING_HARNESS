@@ -1,6 +1,6 @@
 # System design: capacity estimates, distributed-patterns reference, money and multi-store consistency, Approval Pack
 
-**Prepared:** 2026-12-22 · **Applies to:** `main` at 77c2109 · **Decision ID if approved:** D-78, renumbered D-84 at merge (D-78 to D-83 were taken on `main`) · **Approver:** the KB maintainer · **Outcome:** ☑ approved 2026-12-22 as D-84 ("Approve as recommended": P1–P4; U1 all, U2 (a) K055 section, U3 yes, U4 card data out of scope), expires 2026-12-22 23:59 local ("End of today", set by the approver when asked). Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:01-05:00), the message time was not available
+**Prepared:** 2026-12-22 · **Applies to:** `main` at 77c2109 · **Decision ID if approved:** D-78, renumbered D-85 at merge (D-78 to D-84 were taken on `main`) · **Approver:** the KB maintainer · **Outcome:** ☑ approved 2026-12-22 as D-78, now D-85 ("Approve as recommended": P1–P4; U1 all, U2 (a) K055 section, U3 yes, U4 card data out of scope), expires 2026-12-22 23:59 local ("End of today", set by the approver when asked). Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:01-05:00), the message time was not available
 
 The owner asked (2026-12-22) how to bring what the repository `liquidslr/system-design-notes` offers into the
 harness, and then to draft the proposal. This pack proposes changes; you decide them. Nothing in `kb/` has been
@@ -222,14 +222,14 @@ at `needs-review` (K112 convention).
    (`gen_adapters.py`); `kb_check.py` passes.
 3. P4: K055 section.
 4. P3: K114 from verified sources only; catalog entry; optional check (U3).
-5. Independent read-only review (CQ-REVIEW-007), re-review after fixes, D-84 entry in `decision-log.md`.
+5. Independent read-only review (CQ-REVIEW-007), re-review after fixes, D-85 entry in `decision-log.md`.
 
 ## Addendum (2026-12-22, after implementation)
 
-The KB was changed under D-84; see the D-84 entry in `decision-log.md`. Deviations from this pack:
+The KB was changed under D-85; see the D-85 entry in `decision-log.md`. Deviations from this pack:
 
 - **K114 stays `draft` 0.1.0.** 7 of its 9 entries could not be traced to their sources (see "Verification results"), and kb-conventions §2.1 item 3 forbids `approved` while text is marked for re-check, unless the gap is accepted in the gap register. That acceptance is the approver's decision and was not given. K114 becomes `approved` when its entries are verified, or when the approver accepts the gap.
 - **K083 loads K114 only through a `## Conditional context` row** (kb-conventions §5.1), not `depends_on`, so the approved K083 does not depend on a draft document.
 - **K083 went from 1.0.0 to 1.1.0 (MINOR), not PATCH.** It gains rows in its Governing rules table and a procedural sentence. Step 2 names where the capacity estimate goes: a "Capacity estimate" section in `docs/design/domain-model.md`.
 - **PERF-ENG-008 says who confirms an `ASSUMPTION`:** it must become an approved requirement, or the approver confirms it in the design approval.
-- **The tension between PERF-ENG-006 and ARC-DES-003 / PERF-ENG-008** is outside D-84. It was recorded as a harness note.
+- **The tension between PERF-ENG-006 and ARC-DES-003 / PERF-ENG-008** is outside D-85. It was recorded as a harness note.

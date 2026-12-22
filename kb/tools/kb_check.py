@@ -151,7 +151,7 @@ DPREF_FIELDS = ['Pattern', 'Decision it answers', 'Options', 'Trade-offs', 'When
 
 
 def uxref_problems(body, today, field_list=None):
-    """CHK-KB-UXREF (D-75), and CHK-KB-DPREF (D-84) with field_list=DPREF_FIELDS: K112 / K114 entries carry every field with a value, known values, a source URL when
+    """CHK-KB-UXREF (D-75), and CHK-KB-DPREF (D-85) with field_list=DPREF_FIELDS: K112 / K114 entries carry every field with a value, known values, a source URL when
     verified, a review date that is neither in the future nor over 12 months old, unique IDs listed in the Index."""
     probs = []
     if '\n## Entries' not in body:
@@ -733,11 +733,14 @@ def main():
                 unpinned.append(cells[0])
         # Universal standards must not cite core security/accessibility standards without a version.
         unversioned = re.compile(r'OWASP (Top 10|ASVS|WSTG|API Security Top 10)(?!:?\s*(?:20\d\d|v?\d|for ))')
+        unpinned_cs = re.compile(r'Cheat ?Sheets?(?: ?Series)?(?![^\n]{0,40}(?:pinned by commit|commit [0-9a-f]{7}|K110))', re.I)
         for f, b in bodies.items():
             if f == k110['path']:
                 continue
             for m in unversioned.finditer(b):
                 verrs.append(f"{f}: unversioned reference '{m.group(0)}'")
+            for m in unpinned_cs.finditer(b):  # D-84: the Cheat Sheet Series is cited through its K110 commit pin
+                verrs.append(f"{f}: Cheat Sheet Series cited without its commit pin '{m.group(0)}'")
         rep.add('CHK-KB-VERSIONS-PINNED', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or f"{len(rows)} standards listed with verified_on; no unversioned OWASP references in other documents")
         if unpinned:
             rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
@@ -771,7 +774,7 @@ def main():
             else:
                 rep.add('CHK-KB-UXREF', 'PASS', f"{_n} K112 entries complete, verified and reviewed within 12 months")
 
-    # --- Distributed design pattern reference (D-84): K114 entries, same checks as K112 with K114's fields; report-only ---
+    # --- Distributed design pattern reference (D-85): K114 entries, same checks as K112 with K114's fields; report-only ---
     k114 = docs.get('K114')
     if k114 and k114['status'] == 'written':
         _today = datetime.date.today()

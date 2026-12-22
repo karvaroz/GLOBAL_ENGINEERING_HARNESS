@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K012]
 related: [K030, K041, K042, K045, K047, K055, K083, K111, K114]
-sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16, decision-log D-84]
+sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16, decision-log D-85]
 supersedes: []
 ---
 
@@ -118,7 +118,7 @@ When a measurement is not available, state that it is missing and recommend how 
 - **Verification:** Performance reports label missing measurements and give an acquisition method.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** This rule covers assessments of a running system. A design-time capacity estimate under PERF-ENG-008 is not a measurement and is labelled `ESTIMATE` (D-84).
+- **Note:** This rule covers assessments of a running system. A design-time capacity estimate under PERF-ENG-008 is not a measurement and is labelled `ESTIMATE` (D-85).
 
 ### PERF-ENG-006 · MUST
 
@@ -156,10 +156,10 @@ When a design under K083 sets performance or scale assumptions, record a capacit
 Label every derived figure `ESTIMATE`. An estimate whose inputs all trace to approved requirements may serve as the requirement evidence that ARC-DES-003 asks for; one that rests on an `ASSUMPTION` input may not, until that assumption becomes an approved requirement or the approver confirms it in the design approval (GOV-AUTH-012). Once the system runs, replace the estimate with a measurement (PERF-ENG-001). Never cite an estimate as a measurement (PERF-ENG-005).
 
 - **Concepts:** —
-- **Sources:** decision-log D-84; discovery/system-design-patterns-pack.md P1
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P1
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The design record has a capacity section with traced inputs, labelled outputs and the arithmetic; an ADR that cites it as evidence for new infrastructure cites only requirement-traced figures.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-84, "Approve as recommended").
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").
