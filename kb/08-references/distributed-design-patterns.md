@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: []
 related: [K030, K046, K055, K083]
-sources: [decision-log D-78, discovery/system-design-patterns-pack.md]
+sources: [decision-log D-84, discovery/system-design-patterns-pack.md]
 supersedes: []
 ---
 
@@ -27,7 +27,7 @@ This document lists the standard options for decisions that recur when a system 
 - K083 step 2 says how an ADR cites an entry.
 - A finding may cite an entry as supporting evidence, but never as the rule a design breaks (GOV-PRIN-018).
 - When a cited entry is `needs-review`, the ADR or finding says so.
-- Entries are written in the KB's own words from primary sources: papers, standards and the builders' own documentation. The KB copies no text or diagrams from books or course notes; those may only point to a primary source (D-78).
+- Entries are written in the KB's own words from primary sources: papers, standards and the builders' own documentation. The KB copies no text or diagrams from books or course notes; those may only point to a primary source (D-84).
 - New entries come from a harness note and a reviewed KB change.
 
 ## Entry format

@@ -151,7 +151,7 @@ DPREF_FIELDS = ['Pattern', 'Decision it answers', 'Options', 'Trade-offs', 'When
 
 
 def uxref_problems(body, today, field_list=None):
-    """CHK-KB-UXREF (D-75), and CHK-KB-DPREF (D-78) with field_list=DPREF_FIELDS: K112 / K114 entries carry every field with a value, known values, a source URL when
+    """CHK-KB-UXREF (D-75), and CHK-KB-DPREF (D-84) with field_list=DPREF_FIELDS: K112 / K114 entries carry every field with a value, known values, a source URL when
     verified, a review date that is neither in the future nor over 12 months old, unique IDs listed in the Index."""
     probs = []
     if '\n## Entries' not in body:
@@ -771,7 +771,7 @@ def main():
             else:
                 rep.add('CHK-KB-UXREF', 'PASS', f"{_n} K112 entries complete, verified and reviewed within 12 months")
 
-    # --- Distributed design pattern reference (D-78): K114 entries, same checks as K112 with K114's fields; report-only ---
+    # --- Distributed design pattern reference (D-84): K114 entries, same checks as K112 with K114's fields; report-only ---
     k114 = docs.get('K114')
     if k114 and k114['status'] == 'written':
         _today = datetime.date.today()
@@ -911,7 +911,7 @@ def main():
 
     # --- Project checks self-tests (K100 group C, D-50): each project-check script must catch every planted problem ---
     _probs, _ran = [], []
-    for _name in ('check_supabase', 'check_project', 'harness_note'):
+    for _name in ('check_supabase', 'check_project', 'harness_note', 'run_cleanup'):
         _sp = os.path.join(here, f'{_name}.py')
         if os.path.exists(_sp):
             _spec = _ilu.spec_from_file_location(_name, _sp)

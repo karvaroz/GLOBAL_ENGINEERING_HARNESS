@@ -6,9 +6,9 @@ domains: [GOV, AI-VERIFY]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013]
 related: [K075, K073, K024]
 sources: [D04, D09 §6, C044, C045, C141, C266, decision-log D-03c]
@@ -29,6 +29,7 @@ Governance rules that apply here without being repeated:
 | GOV-EVID-006 | Retest before declaring something fixed |
 | GOV-EVID-009 | Trace execution paths, not keywords |
 | GOV-PRIN-014 | Scope and exclusions |
+| GOV-EVID-018 | Close every candidate: finding or named ruled-out control |
 
 ## Rules
 

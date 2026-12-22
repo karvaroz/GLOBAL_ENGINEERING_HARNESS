@@ -6,12 +6,12 @@ domains: [REL, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K016]
 related: [K045, K048, K041, K047, K049, K027, K062, K064]
-sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL]
+sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL, decision-log D-82]
 supersedes: []
 ---
 
@@ -64,6 +64,8 @@ Every release has a release record with:
 - deployment instructions;
 - rollback instructions.
 
+The change summary names each change to behaviour that users already rely on, with what changed, why, and how to change it back. Where a release gathers many changes, each change carries its own note file, and the release record collects them.
+
 - **Concepts:** C240
 - **Sources:** D10§14
 - **Origin:** source
@@ -71,7 +73,7 @@ Every release has a release record with:
 - **Verification:** Release record review.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Graded SHOULD because the source says "Every release should have" (D-30), although the concept register lists C240 as mandatory. REL-DEPLOY-004 makes the rollback part mandatory.
+- **Note:** Graded SHOULD because the source says "Every release should have" (D-30), although the concept register lists C240 as mandatory. REL-DEPLOY-004 makes the rollback part mandatory. User-facing change notes added by D-82 (G4); approved by Karina Vargas Rios on 2026-12-22 (D-82, "Approve as recommended").
 
 ### REL-DEPLOY-003 · MUST
 
