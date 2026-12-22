@@ -507,6 +507,37 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "dead_code": {
+            "properties": {
+              "disposition_confidence": {
+                "enum": [
+                  "MEDIUM",
+                  "LOW"
+                ]
+              }
+            },
+            "required": [
+              "disposition_confidence"
+            ]
+          }
+        },
+        "required": [
+          "dead_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "confidence": {
+            "not": {
+              "const": "CONFIRMED"
+            }
+          }
+        }
+      }
     }
   ]
 }
