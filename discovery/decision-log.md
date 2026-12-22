@@ -1601,3 +1601,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Second merge | Before merging, `main` gained D-86 (seventh inbox pack), which another session applied from the same six notes under a separate owner approval. On the owner's instruction ("Add only what's new"), everything D-86 already did was dropped from this branch: the K013 CONFOUNDED fix (D-86 released it as 2.0.0), the K016, K026 and K045 corrections, and `run_session.py --model`. What this decision still adds: `run_session.py --instructions` (safe mode plus the appended adapter) in the Trial step, which D-86 lists as not verified; and the decision-ID placeholder procedure with CHK-KB-DECISION-PLACEHOLDER and `--assign-decision-id`. In the skill, this procedure replaces D-86's rule (ID free on `main` and every unmerged inbox branch, checked again at merge), since the owner chose it later. The K016 G4 Note is now a PATCH (2.0.0 → 2.0.1); K100 2.10.0 → 2.11.0. The rows above that describe K013, G5 and `--model` record what was applied before this merge and no longer hold on `main`. Renumbered D-86 → D-87 by hand: the branch's own ID was already assigned, so `--assign-decision-id` no longer applied |
 | Merge re-review | Per CQ-REVIEW-008, of the second merge (4699e35): approve, no blocking findings; two wording notes applied |
 | Status | Done 2026-12-22; merged into `main` on the owner's instruction ("Merge now", then "Add only what's new") |
+
+## D-NEXT — Candidate log and unproven-step fields for GOV-EVID-018/019 (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/candidate-log-fields-pack.md` (owner request in session, following D-83 review comments) · **Decision:** "Approve, end of today" (G1–G4); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:25-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 2.0.0 → 2.1.0, `vocabularies.json`, `common.defs.schema.json` | Vocabulary `candidate_outcome`: FINDING, RULED_OUT, OUT_OF_SCOPE, HANDED_OFF, each with the reference a log row gives (G1) |
+| K090 `finding.schema.json` | Optional `unproven_step` and `severity_if_proven`, each requiring the other; neither allowed on a CONFIRMED finding; fixtures `valid-likely-unproven-step.json`, `invalid-severity-if-proven-without-step.json`, `invalid-confirmed-with-unproven-step.json` (G2) |
+| K099 1.2.0 → 1.3.0, K073 1.0.2 → 1.0.3 | T11 candidate log; T2 item 13; K073 `05-security-findings.md` carries the T11 log (G3) |
+| K012 2.0.0 → 2.0.1 | GOV-EVID-018 Verification names the T11 log and `candidate_outcome`; GOV-EVID-019 records the unproven step and would-be severity in the new fields instead of the description, obligation unchanged (G4) |
+| Evidence basis (AI-INSTR-004) | `reported`: D-83 independent review comment 5 and re-review comment 3; no trial ran |
+| Not done | No JSON schema for the log; K075 and K013 FALSE_POSITIVE alignment left as a separate change |
+| Status | Applied on branch `candidate-log-fields`; not merged, not pushed |

@@ -124,6 +124,15 @@
       "type": "string",
       "description": "Required when no task is linked (GOV-TRC-002)."
     },
+    "unproven_step": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The step of the exploit or failure path that is not proven (GOV-EVID-019, D-NEXT)."
+    },
+    "severity_if_proven": {
+      "$ref": "common.defs.schema.json#/$defs/severity",
+      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-NEXT)."
+    },
     "security": {
       "type": "object",
       "additionalProperties": false,
@@ -331,6 +340,14 @@
       }
     }
   },
+  "dependentRequired": {
+    "unproven_step": [
+      "severity_if_proven"
+    ],
+    "severity_if_proven": [
+      "unproven_step"
+    ]
+  },
   "allOf": [
     {
       "if": {
@@ -377,6 +394,34 @@
         "required": [
           "disposition_note"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "CONFIRMED"
+          }
+        },
+        "required": [
+          "confidence"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "unproven_step"
+              ]
+            },
+            {
+              "required": [
+                "severity_if_proven"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

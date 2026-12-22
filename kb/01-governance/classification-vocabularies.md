@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -129,6 +129,17 @@ Used by K075 for each finding of a reviewed document.
 | OUT_OF_SCOPE | Not assessed: excluded, or in neither `focus_areas` nor `exclusions` (K075). |
 
 Also (D-49): a finding whose repository part is confirmed but whose hosted part cannot be checked is PARTIALLY_CONFIRMED, with the unverifiable part named (`unverifiable_part`). K075's own new findings are labelled NEW in the T5 matrix; they have no validation status. An accepted risk keeps the severity it had before acceptance.
+
+## Candidate outcome (GOV-EVID-018) — D-NEXT
+
+One value per candidate in a candidate log (K099 T11).
+
+| Value | Meaning | Reference the row gives |
+|---|---|---|
+| FINDING | Recorded as a finding at the confidence its evidence supports | The finding ID (K090) |
+| RULED_OUT | A named control prevents it on every path that can reach it | The control, its location (file and line, or the observed behaviour) and the path evidence |
+| OUT_OF_SCOPE | Excluded by the assessment's declared scope (GOV-PRIN-014) | The scope exclusion |
+| HANDED_OFF | Left for another playbook to assess | The receiving playbook |
 
 ## Disposition meanings (D01 §4, verbatim)
 

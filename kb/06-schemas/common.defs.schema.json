@@ -88,6 +88,14 @@
         "CONFOUNDED"
       ]
     },
+    "candidate_outcome": {
+      "enum": [
+        "FINDING",
+        "RULED_OUT",
+        "OUT_OF_SCOPE",
+        "HANDED_OFF"
+      ]
+    },
     "complexity": {
       "enum": [
         "LOW",

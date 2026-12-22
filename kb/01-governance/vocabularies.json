@@ -107,6 +107,16 @@
       "applies_to": "harness change",
       "decision": "D-79"
     },
+    "candidate_outcome": {
+      "values": [
+        "FINDING",
+        "RULED_OUT",
+        "OUT_OF_SCOPE",
+        "HANDED_OFF"
+      ],
+      "applies_to": "agent-raised candidate (candidate log, K099 T11)",
+      "decision": "D-NEXT"
+    },
     "complexity": {
       "values": [
         "LOW",

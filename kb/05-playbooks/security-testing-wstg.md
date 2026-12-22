@@ -6,12 +6,12 @@ domains: [SEC, SEC-TEST]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.0.2
+version: 1.0.3
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K032, K033, K034, K035, K036, K037, K038, K025, K110, K090, K091, K095]
 related: [K072, K025]
-sources: [D09, duplicate-analysis NOT-DUP-01, decision-log D-81, decision-log D-84]
+sources: [D09, duplicate-analysis NOT-DUP-01, decision-log D-81, decision-log D-84, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -142,7 +142,7 @@ Default locations apply only where the project has no owner artifact for that in
 | 02-wstg-test-matrix.md | Markdown | `docs/security/wstg/02-wstg-test-matrix.md` |
 | 03-static-analysis.md | Markdown | `docs/security/wstg/03-static-analysis.md` |
 | 04-dynamic-testing.md | Markdown | `docs/security/wstg/04-dynamic-testing.md` |
-| 05-security-findings.md | Markdown + K090 findings | `docs/security/wstg/05-security-findings.md` |
+| 05-security-findings.md | Markdown + K090 findings + K099 T11 candidate log | `docs/security/wstg/05-security-findings.md` |
 | 06-existing-controls-validation.md | Markdown + K095 control assessment | `docs/security/wstg/06-existing-controls-validation.md` |
 | 07-coverage-gaps.md | Markdown | `docs/security/wstg/07-coverage-gaps.md` |
 | 08-risk-assessment.md | Markdown | `docs/security/wstg/08-risk-assessment.md` |
