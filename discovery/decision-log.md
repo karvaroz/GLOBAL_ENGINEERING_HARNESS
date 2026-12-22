@@ -1701,13 +1701,26 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | `main` (D-92) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; K013 unchanged on `main`, so 2.1.1 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
+## D-94 — K099 T11 Reference column aligned with K013 OUT_OF_SCOPE (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/t11-out-of-scope-reference-pack.md` (owner request in session, following D-93 review comment N1) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:54-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K099 1.3.1 → 1.3.2 | T11 Reference column: "scope exclusion" becomes "scope exclusion or declared focus", matching K013 `candidate_outcome` OUT_OF_SCOPE (D-93) (G1) |
+| Versions | PATCH as approved: wording only, no obligation changed |
+| Evidence basis (AI-INSTR-004) | `reported`: D-93 independent review comment N1; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of bc9911d: approve, no blocking comments. Non-blocking, left open: GOV-EVID-018's Verification line (K012) still names only the scope exclusion for a not-assessed entry (N1, needs its own PATCH pack); merge before the approval expires (N2) |
+| Merge | Branch already contained `main` (D-93); K099 unchanged on `main`, so 1.3.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
 ## D-NEXT — Harness inbox 2026-12-22 (eleventh): decision ID assignment reads every file before writing any (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-11-pack.md` (1 harness note, 2026-12-22, kind `check`, from the D-92 independent review) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:53-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
-| ID | Placeholder; assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). The branch starts from local `main` with D-93, which was not pushed yet and touches no file this change does except this log |
+| ID | D-95, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). The branch started from local `main` with D-93; local `main` then took D-94 (K099 T11 Reference column), merged into this branch before assignment. Neither was pushed at the time, and neither touches a file this change does except this log |
 | `kb/tools/kb_check.py` | `assign_decision_id` reads every file that holds a placeholder before writing any; a file that is not valid UTF-8 raises `ValueError` naming it, and nothing is written. New self-test case: a valid and a non-UTF-8 file, each with a placeholder; the assignment fails naming the bad file and the valid file keeps its placeholder (G1) |
 | KB documents | None changed; no version effect |
 | Deviations from the pack | Self-test file placement: the bad file is `kb/tools/z.py`, scanned after the valid `kb/tools/y.py` (review B1). Pack wording corrected: the command line printed a one-line error that did not name the file, not a traceback (review N1) |
@@ -1715,4 +1728,4 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Notes | 1 note moved from `claimed/inbox-2026-12-22-11-pack/` to `processed/` |
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 56af919: request changes, 1 blocking. B1: the self-test's bad file was scanned before the valid one, so a version that writes as it goes and stops with a named error at the bad file passed. Fixed: the bad file now follows the valid one; that mutant and the original one-pass loop both make the self-test FAIL (each restored afterwards). Non-blocking: N1 pack wording corrected; N2 (a permission or directory error still gives a traceback, and a failure during the write pass can still leave a partial rewrite) accepted, the second already in the pack's section 5; N3 approval expiry noted |
 | Re-review | Per CQ-REVIEW-008, same reviewer, f22c4f1: approve, no blocking comments; the fail-fast mutant now fails the self-test, check 0 FAIL, dry run of `--assign-decision-id D-94` passed (26 pass, 0 fail) |
-| Status | Applied 2026-12-22; merge pending the owner |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge and push"): merged to `main` and pushed, together with D-93 and D-94 |
