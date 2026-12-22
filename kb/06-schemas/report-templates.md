@@ -6,7 +6,7 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.0
+version: 1.3.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K012, K013]
@@ -124,7 +124,7 @@ One row per candidate an agent raised during the assessment, whether from a tool
 | Outcome | K013 `candidate_outcome` |
 | Reference | What the outcome requires (K013): finding ID; control, location and path evidence; scope exclusion; or receiving playbook |
 
-Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share a row that lists their IDs and the shared cause. A candidate never leaves the log without an outcome.
+Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share a row that lists their IDs and the shared cause. A candidate never leaves the log without an outcome. A playbook whose own register already lists every candidate with an outcome (K074's master table) uses that register as its candidate log. It states how its values map to `candidate_outcome` and does not write a second list (D-91).
 
 ## Design records (K083, D-64)
 

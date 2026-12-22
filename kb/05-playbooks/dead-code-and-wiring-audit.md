@@ -6,12 +6,12 @@ domains: [CQ-DEAD]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
 related: [K071, K075]
-sources: [D01, D04 §3, decision-log D-11 D-13]
+sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91]
 supersedes: []
 ---
 
@@ -133,6 +133,17 @@ Use repository evidence, commit history, documentation, migrations and tests.
 
 Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not aim for 100% code utilization.** Components may legitimately exist for internal, administrative, security, external-integration or operational purposes.
 
+**Candidate log (GOV-EVID-018, D-91).** The master table is this playbook's candidate log (K099 T11). T2 item 13 points to it, and no separate T11 table is written. Each `disposition` maps to one `candidate_outcome` (K013):
+
+| `disposition` | `candidate_outcome` | Outcome reference in the row |
+|---|---|---|
+| CONNECTED | RULED_OUT | The verified connection: the caller, consumer or workflow step found in step B, with its location |
+| MANUAL | RULED_OUT | The step C evidence that the use is intentionally manual or external: an existing runbook, operations configuration or scheduler entry, commit history, or a named owner's statement. The documentation written in step E is not evidence for this |
+| MISSING_UI, MISSING_CALLER, MISSING_WORKER, INCOMPLETE, DUPLICATE, OBSOLETE, DEAD | FINDING | The finding ID (K090, `dead_code` extension) |
+| UNCLEAR | FINDING | The finding ID; its K090 confidence is INCONCLUSIVE or UNVERIFIED, and it names the evidence that would settle it (GOV-EVID-018) |
+
+For a dead-code candidate, the control that rules it out is the verified connection or the evidenced operational use. CONNECTED and MANUAL candidates are not raised as findings. The master table's `Confidence` column holds `disposition_confidence`; a finding's K090 confidence is recorded on the finding its row cites. Every candidate in scope is investigated (completion criteria). A candidate that the user's `candidates` input or scope excludes gets a row whose `Classification` holds its `candidate_outcome` (OUT_OF_SCOPE or HANDED_OFF) instead of a `disposition`, and whose `Outcome reference` names the exclusion or the receiving playbook.
+
 ### E. Backlog and hand-off
 
 - Write tasks P0–P3 (K091). Every task created here fills `depends_on`, `acceptance_criteria`, `tests` and `risks` (D01 §5E). Removals use `type: REMOVAL` with a named `deletions` list; approval comes later, before implementation (GOV-AUTH-005).
@@ -145,13 +156,13 @@ Default locations apply only where the project has no owner artifact for that in
 
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
-| Investigation report | K099 T2 + master table | `docs/reviews/dead-code-investigation.md` |
+| Investigation report | K099 T2, with the master table as its candidate log (T11) | `docs/reviews/dead-code-investigation.md` |
 | Findings | K090 with `dead_code` extension | `docs/registers/findings` |
 | Backlog | K091 | `docs/registers/tasks` |
 
 ## Completion criteria
 
-- [ ] 100% disposition coverage: every candidate is investigated
+- [ ] Every candidate has an outcome; every candidate in scope has a disposition
 - [ ] Every retained component has a justified purpose
 - [ ] Every required workflow has a verified connection or a tracked task
 - [ ] Missing interfaces and integrations are identified
@@ -164,8 +175,8 @@ Default locations apply only where the project has no owner artifact for that in
 
 **Master table:**
 
-| # | Component | Intended purpose | Current usage | Missing connection / root cause | Classification | Confidence | Recommended action |
-|---|---|---|---|---|---|---|---|
+| # | Component | Intended purpose | Current usage | Missing connection / root cause | Classification | Confidence | Outcome reference | Recommended action |
+|---|---|---|---|---|---|---|---|---|
 
 Then list:
 
@@ -237,16 +248,16 @@ Then list:
     "Backlog"
   ],
   "validation_requirements": [
-    "100% disposition coverage: every candidate is investigated",
+    "Every candidate has an outcome; every candidate in scope has a disposition",
     "Every retained component has a justified purpose",
     "Every required workflow has a verified connection or a tracked task",
     "Missing interfaces and integrations are identified",
     "Manual operations are documented",
     "Unresolved items have an explanation and an owner"
   ],
-  "expected_report_format": "report-templates.md T2 + D01 master table",
+  "expected_report_format": "report-templates.md T2, with the D01 master table as its candidate log (T11)",
   "acceptance_criteria": [
-    "100% disposition coverage"
+    "Every candidate has an outcome; every candidate in scope has a disposition"
   ],
   "inputs": [
     {
