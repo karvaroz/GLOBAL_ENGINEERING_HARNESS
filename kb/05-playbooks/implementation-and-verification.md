@@ -6,7 +6,7 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.6.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
