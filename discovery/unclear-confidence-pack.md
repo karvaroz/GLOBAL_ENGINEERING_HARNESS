@@ -1,6 +1,6 @@
 # K074: UNCLEAR Findings Never LIKELY or CONFIRMED — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("Draft the pack"), following the D-98 independent review (non-blocking comments N1 and N3) · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1, G2 and G3
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("Draft the pack"), following the D-98 independent review (non-blocking comments N1 and N3) · **Decision ID if approved:** D-99 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-99), G1, G2 and G3
 
 Nothing was changed in `kb/` before the decision.
 
@@ -50,7 +50,7 @@ Add a new fixture, `kb/tools/fixtures/finding/invalid-unclear-likely.json`: the 
 
 ### G3 — K074 `sources:` front matter
 
-Change `sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91]` to `[D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-NEXT]`.
+Change `sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91]` to `[D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99]`.
 
 ## 3. Alternative not proposed
 
