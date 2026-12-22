@@ -20,7 +20,7 @@
     "checked_at": "2026-12-22",
     "tool": "GitHub repository security advisories (gh api)",
     "known": [],
-    "note": "0 published advisories. The skill's scripts declare no third-party packages (upstream README), so no package audit applies"
+    "note": "0 published advisories. The skill's scripts declare no third-party packages (upstream README), so no package audit applies. Scripts reviewed as code on 2026-12-22 before install: no blocking issue (decision-log D-81, row Script review and install)"
   },
   "recorded_at": "2026-12-22"
 }
