@@ -246,7 +246,10 @@ def schema_validator(jsonschema, schemas, name, base_dir):
 # Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4). A bare placeholder is a reference still waiting for its
 # ID; one in backticks names the placeholder itself and is never replaced.
 PLACEHOLDER = re.compile(r'(?<![`\w-])D-NEXT(?![`\w])')
-PLACEHOLDER_DIRS = (('kb', ('.md', '.json')), ('discovery', ('.md',)), ('dist', ('.md',)), ('.claude/skills', ('.md',)))
+# kb/ includes the harness tools' Python code (inbox 2026-12-22 tenth pack, G1).
+PLACEHOLDER_DIRS = (('kb', ('.md', '.json', '.py')), ('discovery', ('.md',)), ('dist', ('.md',)), ('.claude/skills', ('.md',)))
+# This file holds the placeholder on purpose (its pattern and self-test), so the scan never reports or rewrites it.
+SELF = os.path.realpath(__file__)
 
 
 def placeholder_files(root):
@@ -257,10 +260,34 @@ def placeholder_files(root):
             for f in sorted(fn):
                 if f.endswith(exts):
                     fp = os.path.join(dp, f)
+                    if os.path.realpath(fp) == SELF:
+                        continue
                     n = len(PLACEHOLDER.findall(open(fp, encoding='utf-8', errors='replace').read()))
                     if n:
                         hits.append((os.path.relpath(fp, root), n))
     return hits
+
+
+def _placeholder_tree_selftest():
+    """A placeholder in tool code is found and assigned (in a temporary tree), and the scan of this repository never
+    reports this file, which holds the placeholder on purpose. Returns an error message, or '' when the scan behaves."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as root:
+        os.makedirs(os.path.join(root, 'kb', 'tools'))
+        os.makedirs(os.path.join(root, 'discovery'))
+        open(os.path.join(root, 'discovery', 'decision-log.md'), 'w', encoding='utf-8').write('## D-1 x\n')
+        open(os.path.join(root, 'kb', 'tools', 'x.py'), 'w', encoding='utf-8').write('# cites D-NEXT\n')
+        hits = placeholder_files(root)
+        if hits != [(os.path.join('kb', 'tools', 'x.py'), 1)]:
+            return f'tool code scan gave {hits}'
+        if assign_decision_id(root, 'D-2') != [os.path.join('kb', 'tools', 'x.py')]:
+            return 'assignment did not rewrite the tool file'
+        if open(os.path.join(root, 'kb', 'tools', 'x.py'), encoding='utf-8').read() != '# cites D-2\n':
+            return 'tool file not rewritten to D-2'
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(SELF)))
+    if any(os.path.realpath(os.path.join(repo, r)) == SELF for r, _ in placeholder_files(repo)):
+        return 'the checker reported its own file'
+    return ''
 
 
 def assign_decision_id(root, new_id):
@@ -941,8 +968,11 @@ def main():
 
     # --- Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4): assigned at merge ---
     _probe = [len(PLACEHOLDER.findall(t)) for t in ('decision-log D-NEXT]', 'use `D-NEXT` here', 'D-NEXTX', '(D-NEXT, G1)')]
+    _tree_err = _placeholder_tree_selftest()
     if _probe != [1, 0, 0, 1]:
         rep.add('CHK-KB-DECISION-PLACEHOLDER', 'FAIL', f'self-test: placeholder scan gave {_probe}, expected [1, 0, 0, 1]')
+    elif _tree_err:
+        rep.add('CHK-KB-DECISION-PLACEHOLDER', 'FAIL', 'self-test: ' + _tree_err)
     else:
         _root = os.path.dirname(os.path.dirname(here))
         _hits = [f'{r} ({n})' for r, n in placeholder_files(_root)]

@@ -1656,3 +1656,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 3baedfb: request changes, 1 blocking. B1: local `main` held D-89, unpushed, conflicting in this log. Fixed: merged local `main` at 013e3da. Non-blocking applied: N1 skill step 11 wording; N2 pack naming sentence; N4 `list` self-test asserts each claimed summary; N5 self-test for a symlinked pack folder (mutation check: removing the symlink guard now fails it); N6 singular "note". N3 recorded as a known limitation; N7 accepted (`status` stays silent on failure) |
 | Re-review | Per CQ-REVIEW-008, same reviewer, 0c7705a: approve, no blocking comments; D-89 entry intact, symlink mutation caught, dry run of `--assign-decision-id D-90` passed (26 pass, 0 fail) |
 | Status | Done 2026-12-22; merge pending the owner |
+
+## D-NEXT — Harness inbox 2026-12-22 (tenth): decision placeholder scan covers harness tool code (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-10-pack.md` (1 harness note, 2026-12-22, kind `check`, recorded during the D-90 merge) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:44-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | Placeholder; assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure) |
+| `kb/tools/kb_check.py` | `PLACEHOLDER_DIRS` scans `.py` under `kb/` as well; `placeholder_files` skips the checker's own file (resolved path), whose pattern and self-test hold the placeholder on purpose; new self-test: in a temporary tree a placeholder in `kb/tools/x.py` is found and `assign_decision_id` rewrites it, and the scan of this repository never reports the checker's own file (G1) |
+| K100 2.11.0 → 2.12.0 | CHK-KB-DECISION-PLACEHOLDER row: scope includes the harness tools' Python code except the checker itself; self-test sentence extended (G1). MINOR as proposed: an existing check's scope widened, no rule added or regraded (D-87 added the check itself as MINOR) |
+| Deviations from the pack | The pack's self-test wording "a copy of the checker's own file is not reported" cannot hold: a copy at another path is a different file and is reported. The test instead checks that the live scan never reports the checker's own file, which is what the skip protects |
+| Evidence basis (AI-INSTR-004) | `reported` (harness note from the D-90 merge). Also observed: mutation checks, each restored afterwards: removing the self-skip makes the check FAIL ("the checker reported its own file"); dropping `.py` makes it FAIL ("tool code scan gave []"). No trial ran |
+| Notes | 1 note moved from `claimed/inbox-2026-12-22-10-pack/` to `processed/` |
+| Status | Applied 2026-12-22; review and merge pending |
