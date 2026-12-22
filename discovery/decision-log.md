@@ -1755,3 +1755,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 9e86aa3: approve, no blocking comments. All 25 severity pairs behave as intended; findings without `severity_if_proven` and the D-89 items are unaffected; the new fixture fails only on the new rule. Non-blocking, left as is: the schema description writes `severity` without backticks (N1); the rewrite added a trailing newline to the schema file (N2) |
 | Merge | `main` (D-96) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; `main` had not changed the finding schema or its fixtures; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-98 — K074: `disposition_confidence` limits a finding's confidence (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/disposition-confidence-limit-pack.md` (owner request in session, left open by the D-91 review) · **Decision:** "Approve A, end of today" (Option A, G1 and G2); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:05-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K074 2.0.0 → 3.0.0 | Step D: a finding is CONFIRMED only when its `disposition_confidence` is HIGH; with MEDIUM or LOW it is LIKELY, INCONCLUSIVE or UNVERIFIED and names what would raise the classification to HIGH (G1) |
+| K090 `finding.schema.json` | One `allOf` item: a `dead_code` finding with `disposition_confidence` MEDIUM or LOW is not CONFIRMED; fixture `invalid-confirmed-with-low-disposition-confidence.json` (G2) |
+| Versions | K074 MAJOR: a constraint added to the mandatory step D (D-88). The schema has no version field (as D-89, D-97) |
+| Evidence basis (AI-INSTR-004) | `reported`: left open by the D-91 review; K074, K013 and K090 read in session; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of fe95850: approve, no blocking comments. All 12 `disposition_confidence` × `confidence` pairs behave as intended; findings without `dead_code` and the D-89 and D-97 items are unaffected; the new fixture fails only on the new item (its added evidence entry is within the pack's "whatever CONFIRMED already requires"). Non-blocking, left open: the UNCLEAR mapping row (INCONCLUSIVE or UNVERIFIED) is not enforced and `valid-dead-code-no-task.json` is UNCLEAR at LIKELY, which predates this change (N1, needs its own pack); the new sentence names no field for what would raise the classification (N2); K074 `sources:` front matter does not cite this decision (N3) |
+| Merge | Branch already contained `main` (D-97); K074 and the finding schema unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
