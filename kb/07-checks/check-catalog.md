@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.9.0
+version: 2.11.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-NEXT]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-86]
 supersedes: []
 ---
 
@@ -58,8 +58,9 @@ Three groups:
 | CHK-KB-ASVS-IDS | Every ASVS 5.0.0 ID in K110's mapping exists in the data file with the right level and cites real rules; the data file and CSV hashes match K110 (D-60) | — (new) | Blocking | — |
 | CHK-KB-DOC-STATUS | Every `approved` document meets the D-53 criteria: rules and `depends_on` approved (schemas count when a review decision names them: K087–K097 in D-55), version ≥ 1.0.0, owner set | — (new, D-55) | Blocking | — |
 | CHK-KB-PROJECT-CHECKS | `check_supabase.py`, `check_project.py` and `harness_note.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
+| CHK-KB-DPREF | K114 entries have every K114 field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; reuses the CHK-KB-UXREF logic with K114's field list, plus a self-test (D-85) | — (new, D-85) | Report-only (WARN; FAIL only when the self-test fails) | — |
 | CHK-KB-UXREF | K112 entries have every field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; a self-test plants bad entries and checks each is caught (D-75) | — (new, D-75) | Report-only (WARN; FAIL only when the self-test fails) | — |
-| CHK-KB-DECISION-PLACEHOLDER | A decision ID written as the placeholder `D-NEXT` (outside backticks) in `kb/`, `discovery/`, `dist/` or skills: WARN on a branch, FAIL on `main`, so a decision gets its ID at merge and never reaches `main` without one (GOV-TRC-007; D-NEXT G4). A self-test checks the scan. The FAIL fires only when the checked-out branch is `main` or `master`; on a detached HEAD (for example a CI merge ref) it is a WARN | — (new, D-NEXT) | WARN on a branch; **Blocking** on `main` | — |
+| CHK-KB-DECISION-PLACEHOLDER | A decision ID written as the placeholder `D-NEXT` (outside backticks) in `kb/`, `discovery/`, `dist/` or skills: WARN on a branch, FAIL on `main`, so a decision gets its ID at merge and never reaches `main` without one (GOV-TRC-007; D-86 G4). A self-test checks the scan. The FAIL fires only when the checked-out branch is `main` or `master`; on a detached HEAD (for example a CI merge ref) it is a WARN | — (new, D-86) | WARN on a branch; **Blocking** on `main` | — |
 
 ## B. Harness-output checks (§6.2)
 
@@ -82,6 +83,7 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-SECREQ-ASVS-REF | SEC-TM-010 | — (new, D-60) | Report-only | ASVS IDs in requirement and finding records exist in the data file; IDs above the level are INFO; non-official forms in findings WARN. Blocking candidate after a pilot |
 | CHK-SECREQ-COVERAGE | SEC-TM-011 | — (new, D-60) | Report-only, permanently | Every requirement at or below the level in the chapters in scope has a disposition (K095 rows with rule_id SEC-TM-011): an inventory, never a gate |
 | CHK-ID-UNIQUE | GOV-TRC-007 | — (new, D-71) | Report-only | `check_outputs.py`: duplicate record IDs within a register, duplicate version prefixes among files in a `migrations` folder (an `.up`/`.down` pair counts once), duplicate ADR numbers among `.md` files in one folder. One tree only; comparison with other open pull requests stays a merge-procedure step |
+| CHK-FINDING-TOP10-CWE | SEC-BASE-006 | — (new, D-84) | Report-only | `check_outputs.py`: a finding whose `security.cwe` lists a CWE in K110's Top 10:2025 data file (`top10-2025-cwe.json`) also lists that CWE's category in `security.owasp_top10_2025`. CWEs not in the file are ignored. Blocking candidate after a pilot |
 | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
 | CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
 | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records |

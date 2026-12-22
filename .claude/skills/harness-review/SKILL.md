@@ -5,7 +5,7 @@ description: Use when the owner asks to review the harness inbox or turn harness
 
 # harness-review
 
-Turns harness notes captured in other sessions (`kb/tools/harness_note.py`) into an anonymized approval pack, and after the owner's recorded decision applies the approved edits to the KB. Decisions: D-68; evidence basis and trials D-79; trial isolation and decision IDs at merge D-NEXT.
+Turns harness notes captured in other sessions (`kb/tools/harness_note.py`) into an anonymized approval pack, and after the owner's recorded decision applies the approved edits to the KB. Decisions: D-68; evidence basis and trials D-79; trial isolation and decision IDs at merge D-86.
 
 ```json skill
 {

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-NEXT]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-86]
 supersedes: []
 ---
 
@@ -87,7 +87,7 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 
 ## Edit effect (harness changes) — D-79
 
-Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary. How much a single pair of runs shows is carried by `confidence`, at most LIKELY, not by CONFOUNDED (D-NEXT).
+Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary. How much a single pair of runs shows is carried by `confidence`, at most LIKELY, not by CONFOUNDED (D-86).
 
 | Value | Meaning |
 |---|---|

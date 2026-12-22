@@ -6,9 +6,9 @@ domains: [SEC, SEC-CONFIG]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K012, K013]
 related: [K033, K034, K035, K036, K037, K038, K039, K050, K110]
 sources: [D08, D09, D03 §3, D06 §6, D10 §5, D12 §3B, D05 §7, D07 §6]
@@ -74,11 +74,12 @@ Security work uses the external standards pinned in K110, at the versions record
 - CWE Top 25 2025
 - OWASP WSTG v4.2
 - OWASP Developer Guide, pinned by access date 2026-11-12 (D-29; replaces the archived Secure Coding Practices)
+- OWASP Cheat Sheet Series, pinned by commit in K110, as implementation guidance (D-84)
 
 Do not cite an unversioned standard.
 
 - **Concepts:** C110, C111, C112, C113, C114, C115
-- **Sources:** D08§3; unversioned refs D03§3; D06§2; D07§6; D10§5; D12§3B; D08§1; D03§3; D06§6; D09§3; decision-log D-17; decision-log D-29; outdated-content.md §6
+- **Sources:** D08§3; unversioned refs D03§3; D06§2; D07§6; D10§5; D12§3B; D08§1; D03§3; D06§6; D09§3; decision-log D-17; decision-log D-29; outdated-content.md §6; decision-log D-84
 - **Origin:** decision
 - **Status:** approved
 - **Verification:** Findings and reports cite versioned references.
