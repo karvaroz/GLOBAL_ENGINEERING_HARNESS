@@ -6,12 +6,12 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.8.0
+version: 1.9.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: []
 related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
-sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2]
+sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84]
 supersedes: []
 ---
 
@@ -77,6 +77,7 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Dependency audit, SCA | OWASP Dependency-Check | Java (Maven, Gradle), .NET; Node.js and PHP only as a second source | **Optional**; primary where no stack-native audit exists; report-only for Node.js and PHP. Composer analyzer is experimental; Node Audit repeats `npm audit` | Apache-2.0, free (verified 2026-11-18, github.com/dependency-check/DependencyCheck). NVD API key strongly recommended | D08 §8 |
 | DAST | ZAP (formerly "OWASP ZAP"; now "ZAP by Checkmarx", still an independent open-source project) | Web | **Yes**, authorized environments only (GOV-AUTH-003) | Open source (OUT-11). Latest stable seen: 2.17.0. | D03 §7, D08 §8, D09 §5 |
 | Agentic DAST and pentest (AI agents probe a running application and try to prove each issue with a proof of concept; optional source-aware mode) | Strix (`strix-agent`) | Web applications and APIs (OpenAPI, Postman); Python 3.12+ CLI with a Docker sandbox | **Optional**, researched (D-83); authorized local or staging environments only (GOV-AUTH-003); report-only, never gates a merge; conditions below | Apache-2.0, free (verified 2026-12-22, LICENSE at commit 60da59c). **Usage-limited**: every run spends LLM tokens on the project's own provider key (GOV-PRIN-021). A hosted service (Strix Cloud, Enterprise) exists; not needed, and the CLI's `strix cloud` commands upload source, so they are not used without separate approval | github.com/usestrix/strix (README, `docs/` and code) |
+| Network and infrastructure reconnaissance (ports, services, subdomains, known-CVE checks) | OWASP Nettacker | Hosts and domains the project owns | **Optional**, authorized local or staging targets only (GOV-AUTH-003). Never in CI by default. Brute-force and flooding modules only with explicit authorization specific to that environment and test (GOV-AUTH-003, D-31). Docker image pinned by digest (SEC-SUPPLY-005) | Apache-2.0, free (verified 2026-12-22, github.com/OWASP/Nettacker, release 0.4.1). Module names and outbound data not verified | D-84 |
 | Manual request testing | curl | Any | Candidate | not verified | D09 §5 |
 | Manual client-side inspection | Browser developer tools | Web | Candidate | not verified | D09 §5 |
 | Database and permission testing | Database-native testing tools (for example policy and permission checks of the database itself) | Per database | Candidate | Per tool, not verified | D03 §7, D09 §5 |
