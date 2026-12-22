@@ -1714,7 +1714,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-93); K099 unchanged on `main`, so 1.3.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — Harness inbox 2026-12-22 (eleventh): decision ID assignment reads every file before writing any (2026-12-22)
+## D-95 — Harness inbox 2026-12-22 (eleventh): decision ID assignment reads every file before writing any (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-11-pack.md` (1 harness note, 2026-12-22, kind `check`, from the D-92 independent review) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:53-05:00), the message time was not available.
 
