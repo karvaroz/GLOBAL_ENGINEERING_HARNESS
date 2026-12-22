@@ -6,7 +6,7 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.6.0
+version: 1.7.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: []
@@ -75,6 +75,7 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Dependency audit, second source | OSV-Scanner | Any with a lockfile (Node.js, PHP, Java, .NET) | **Optional**; report-only second source beside `npm audit` / `composer audit`, which stay the blocking gate; never gates a merge (D-65) | Apache-2.0, free (verified 2026-11-18, github.com/google/osv-scanner). Data sent to OSV.dev not verified | D08 §8 |
 | Dependency audit, SCA | OWASP Dependency-Check | Java (Maven, Gradle), .NET; Node.js and PHP only as a second source | **Optional**; primary where no stack-native audit exists; report-only for Node.js and PHP. Composer analyzer is experimental; Node Audit repeats `npm audit` | Apache-2.0, free (verified 2026-11-18, github.com/dependency-check/DependencyCheck). NVD API key strongly recommended | D08 §8 |
 | DAST | ZAP (formerly "OWASP ZAP"; now "ZAP by Checkmarx", still an independent open-source project) | Web | **Yes**, authorized environments only (GOV-AUTH-003) | Open source (OUT-11). Latest stable seen: 2.17.0. | D03 §7, D08 §8, D09 §5 |
+| Agentic DAST and pentest (AI agents probe a running application and try to prove each issue with a proof of concept; optional source-aware mode) | Strix (`strix-agent`) | Web applications and APIs (OpenAPI, Postman); Python 3.12+ CLI with a Docker sandbox | **Optional**, researched (D-79); authorized local or staging environments only (GOV-AUTH-003); report-only, never gates a merge; conditions below | Apache-2.0, free (verified 2026-12-22, LICENSE at commit 60da59c). **Usage-limited**: every run spends LLM tokens on the project's own provider key (GOV-PRIN-021). A paid hosted service (Strix Cloud, Enterprise) exists; not needed | github.com/usestrix/strix (README, `docs/`) |
 | Manual request testing | curl | Any | Candidate | not verified | D09 §5 |
 | Manual client-side inspection | Browser developer tools | Web | Candidate | not verified | D09 §5 |
 | Database and permission testing | Database-native testing tools (for example policy and permission checks of the database itself) | Per database | Candidate | Per tool, not verified | D03 §7, D09 §5 |
@@ -84,6 +85,16 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | RLS test helpers | basejump `supabase_test_helpers` | Supabase | Researched (K060) | MIT, free (verified 2026-11-18); last updated May 2024 | K060 |
 
 **Trivy supply-chain compromise (CVE-2026-33634, GHSA-69fq-xp46-6x23, critical; verified 2026-11-18 on github.com/advisories):** on 19–23 March 2026 attackers published a malicious Trivy v0.69.4 release and v0.69.5 / v0.69.6 Docker Hub images, force-pushed most `aquasecurity/trivy-action` tags and replaced all `aquasecurity/setup-trivy` tags with credential-stealing code. The advisory names Trivy v0.69.2 or v0.69.3, `trivy-action` v0.35.0 and `setup-trivy` v0.2.6 as safe. A project that uses Trivy pins the binary or image to a verified version or digest and its actions to full commit SHAs (SEC-SUPPLY-005, CICD-GHA-003), and rotates any secret a pipeline exposed during that window. For CHK-LICENSE, `trivy fs --scanners license` excludes dev dependencies by default (npm, Yarn, pnpm, Bun, Composer), which is the shipped set; `--include-dev-deps` adds them (verified 2026-11-18 in Trivy's language coverage docs).
+
+**Strix conditions (D-79; verified 2026-12-22 at commit 60da59c, v1.8.1):**
+- **Install:** pin the package (`strix-agent==<version>` through pipx or uv). Do not use the `curl | bash` installer or `strix --update`. Pin the sandbox image `ghcr.io/usestrix/strix-sandbox` (default tag 1.4.2 in the docs) by digest (SEC-SUPPLY-005). Adoption needs a dependency record (GOV-PRIN-005).
+- **Data leaving the machine:** telemetry is on by default and goes to PostHog and Scarf, plus a remote OTEL endpoint when one is configured; set `STRIX_TELEMETRY=0`. Source code, requests and responses go to the configured LLM provider, so a source-aware run needs the project's acceptance of sending its code to that provider. The web-search tool calls Perplexity or Exa when their keys are set; leave those keys unset.
+- **Scope:** targets and "out of scope" instructions are prompt text, and the proxy scope is managed by the agent. No enforced target allowlist was found in the code reviewed (wider enforcement not verified). Its recon skills (subdomain, port and network scanning) can reach third-party hosts. Limit network egress to the authorized target at the container or host level; that, not the instructions, is the control (GOV-AUTH-003).
+- **Credentials:** test accounts and synthetic data only. Never put real credentials in `--instruction`, because that text goes into the model prompt (GOV-PRIN-017).
+- **Run limits:** set `--max-budget` and `--max-turns` on every run, and start with `--scan-mode quick` (AI-LLMSEC-009, AI-SPEND-001).
+- **Output:** its reports and proofs of concept are another agent's claims. They are validated through K075 before they become findings (AI-LLMSEC-007, GOV-EVID-009, GOV-EVID-018). Its generated patches go through K082 with an approval and an independent review; they are never applied or merged directly.
+- **Agent skills:** do not install its agent skills with `npx skills add usestrix/strix`; that installs unpinned, unreviewed skills (AI-LLMSEC-005).
+- A run with no findings proves nothing on its own (GOV-EVID-010).
 
 These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them proves nothing on its own (GOV-EVID-010).
 

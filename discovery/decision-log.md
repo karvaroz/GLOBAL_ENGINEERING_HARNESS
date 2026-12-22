@@ -1421,3 +1421,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking (record mode wrote outputs no playbook declared, GOV-AUTH-001/002), 6 non-blocking; all fixed. Re-review (CQ-REVIEW-008): approve, 2 non-blocking nits, both applied |
 | Security review | Separate CQ-REVIEW-004 pass: request changes, 1 blocking (unbounded fact-finding subagents, AI-ORCH-001, AI-LLMSEC-002/009), 3 non-blocking; all fixed. Re-review: approve, 2 non-blocking, both applied; second re-review: approve, none open |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Commit, merge, link"): merged to `main` (908c3cc), kb_check 25 pass, 0 fail on `main`; P2 symlink `~/.claude/skills/grilling` → main checkout `.claude/skills/grilling` created; gap note moved to `processed/`. Not pushed |
+
+## D-79 — Harness inbox 2026-12-22 (2): candidate closure, severity calibration, agentic DAST tool (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-2-pack.md` (2 harness notes of 2026-12-22, from a review of the open-source agentic pentest tool Strix at commit 60da59c) · **Decision:** "Approve both" (G1 and G2); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:59-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K012 1.1.0 → 1.2.0 | GOV-EVID-018 (new MUST): every candidate an agent raises ends as a finding (CONFIRMED, or LIKELY / INCONCLUSIVE with the missing evidence) or as ruled out with a named control, its location and path evidence; GOV-EVID-019 (new MUST): severity set after reachability and ruled-out checks, rating the demonstrated weakness (G1) |
+| K025 1.0.0 → 1.0.1 | GOV-EVID-018 row in "Governance rules that apply here" (G1) |
+| K111 1.6.0 → 1.7.0 | Security row "Agentic DAST and pentest" (Strix, optional, report-only, authorized environments only) and its conditions note: pinning, telemetry off, data to the LLM provider, egress limits, credentials, run limits, output through K075 and K082, no `npx skills add` (G2) |
+| Not done | No Strix profile (GOV-PROF-001: no project uses it yet); fix verification already covered (GOV-EVID-006, QA-STRAT-007, SEC-BASE-006); K073 wiring and a K100 check wait for a first report-only pilot |
+| Deviations from the pack | Renumbered D-78 → D-79: D-78 was taken on `main` while the pack was pending. MINOR bump for new MUST rules follows the D-71, D-76 and D-77 practice, which differs from K001 (pending harness note) |
+| Notes | 2 handled notes moved to `processed/`; the other pending notes stay in the inbox |
+| Status | Applied on branch `harness-inbox-2026-12-22-5`; not merged, not pushed |
