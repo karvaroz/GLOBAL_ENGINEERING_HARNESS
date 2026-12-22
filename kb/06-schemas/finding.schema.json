@@ -131,7 +131,7 @@
     },
     "severity_if_proven": {
       "$ref": "common.defs.schema.json#/$defs/severity",
-      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-89)."
+      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-89). Never below severity (D-97)."
     },
     "security": {
       "type": "object",
@@ -411,6 +411,100 @@
         "properties": {
           "unproven_step": false,
           "severity_if_proven": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severity": {
+            "const": "Critical"
+          }
+        },
+        "required": [
+          "severity",
+          "severity_if_proven"
+        ]
+      },
+      "then": {
+        "properties": {
+          "severity_if_proven": {
+            "enum": [
+              "Critical"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severity": {
+            "const": "High"
+          }
+        },
+        "required": [
+          "severity",
+          "severity_if_proven"
+        ]
+      },
+      "then": {
+        "properties": {
+          "severity_if_proven": {
+            "enum": [
+              "Critical",
+              "High"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severity": {
+            "const": "Medium"
+          }
+        },
+        "required": [
+          "severity",
+          "severity_if_proven"
+        ]
+      },
+      "then": {
+        "properties": {
+          "severity_if_proven": {
+            "enum": [
+              "Critical",
+              "High",
+              "Medium"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severity": {
+            "const": "Low"
+          }
+        },
+        "required": [
+          "severity",
+          "severity_if_proven"
+        ]
+      },
+      "then": {
+        "properties": {
+          "severity_if_proven": {
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low"
+            ]
+          }
         }
       }
     }

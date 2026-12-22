@@ -1742,3 +1742,16 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 56af919: request changes, 1 blocking. B1: the self-test's bad file was scanned before the valid one, so a version that writes as it goes and stops with a named error at the bad file passed. Fixed: the bad file now follows the valid one; that mutant and the original one-pass loop both make the self-test FAIL (each restored afterwards). Non-blocking: N1 pack wording corrected; N2 (a permission or directory error still gives a traceback, and a failure during the write pass can still leave a partial rewrite) accepted, the second already in the pack's section 5; N3 approval expiry noted |
 | Re-review | Per CQ-REVIEW-008, same reviewer, f22c4f1: approve, no blocking comments; the fail-fast mutant now fails the self-test, check 0 FAIL, dry run of `--assign-decision-id D-94` passed (26 pass, 0 fail) |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge and push"): merged to `main` and pushed, together with D-93, D-94 and D-95 |
+
+## D-97 — K090: `severity_if_proven` never below `severity` (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/severity-if-proven-check-pack.md` (owner request in session, open item since D-89) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:00-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K090 `finding.schema.json` | Four `allOf` items (severity Critical, High, Medium, Low): when both fields are present, `severity_if_proven` is that severity or higher; equal values allowed; `severity_if_proven` description notes the order; fixture `invalid-severity-if-proven-below-severity.json` (G1) |
+| Versions | The schema has no version field; no KB document text changed, so no document version is bumped (as D-89 G2) |
+| Evidence basis (AI-INSTR-004) | `reported`: the D-89 schema read in session; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 9e86aa3: approve, no blocking comments. All 25 severity pairs behave as intended; findings without `severity_if_proven` and the D-89 items are unaffected; the new fixture fails only on the new rule. Non-blocking, left as is: the schema description writes `severity` without backticks (N1); the rewrite added a trailing newline to the schema file (N2) |
+| Merge | `main` (D-96) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; `main` had not changed the finding schema or its fixtures; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
