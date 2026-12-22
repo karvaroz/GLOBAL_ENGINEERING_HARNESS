@@ -1,0 +1,18 @@
+{
+  "id": "WVR-002",
+  "rule_ids": [
+    "SEC-SECRETS-001"
+  ],
+  "scope": [
+    "kb/tools/build/gen_top10_cwe.py:generic-api-key:15",
+    "kb/08-references/top10-2025-cwe.json:generic-api-key:6",
+    "9aed1edeb266cf090dfe62f0dca027c67c3c14f1:kb/tools/build/gen_top10_cwe.py:generic-api-key:15",
+    "9aed1edeb266cf090dfe62f0dca027c67c3c14f1:kb/08-references/top10-2025-cwe.json:generic-api-key:6"
+  ],
+  "justification": "Gitleaks generic-api-key false positive: the matched value is the SHA-256 of the public OWASP Top 10:2025 page A01_2025-Broken_Access_Control.md at commit 3a31f35, recorded by D-84 so the generator can check its input; the key matched only because the category name contains \"Access\". Verified by reading both lines on 2026-12-22. The history entries are the same two lines as first committed in 9aed1ed (D-84), which history scans report.",
+  "risk_accepted": "A real secret added at exactly these fingerprints would not be reported. Mitigated by the fingerprints being line-specific: any change to either line produces a new fingerprint that is scanned. The history entries name a fixed commit, so they cannot cover any new content.",
+  "approver": "Karina Vargas Rios",
+  "granted_at": "2026-12-22",
+  "expires_at": "2027-06-22",
+  "review_at": "2027-03-22"
+}
