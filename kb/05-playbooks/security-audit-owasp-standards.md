@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K032, K033, K034, K035, K036, K037, K038, K062, K110, K090, K091, K095]
 related: [K073, K071, K025, K050]
-sources: [D08, duplicate-analysis NOT-DUP-01, decision-log D-78]
+sources: [D08, duplicate-analysis NOT-DUP-01, decision-log D-81]
 supersedes: []
 ---
 
@@ -83,7 +83,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 1. **Discovery.** Run K070 with the `security` extension. Identify the security-sensitive files and workflows. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
 2. **Security analysis.** For each OWASP Top 10:2025 category, assess the standard rules that K110 maps to it, including security design (SEC-BASE-016) for A06. For APIs, also map findings to the API Security Top 10 2023 (K110). Then assess the additional technical checks in K032–K038. Trace critical data flows and evaluate attack paths. Assess privacy and sensitive-data protection against K050.
-   2a. **Code-level hunt (optional, D-78).** Where the owner agrees to the disclosed cost (GOV-PRIN-021), run the unit review of the code-level hunt skill pinned in K111 over the scope. Run it in a disposable container or VM, with at most the agents per fan-out set in the owner's config (AI-SPEND-004), and write its output only to a scratch area (GOV-AUTH-001). Its dependency check sends package names to an outside service: run it only after the owner agrees. Treat every result as an external finding and validate it under K075 (AI-VERIFY-002, AI-VERIFY-003) before it enters the findings register (K090); K075 maps the tool's verdicts. Its questions for the owners go to the audit's limitations and open questions. A clean run does not show the absence of vulnerabilities (GOV-EVID-010).
+   2a. **Code-level hunt (optional, D-81).** Where the owner agrees to the disclosed cost (GOV-PRIN-021), run the unit review of the code-level hunt skill pinned in K111 over the scope. Run it in a disposable container or VM, with at most the agents per fan-out set in the owner's config (AI-SPEND-004), and write its output only to a scratch area (GOV-AUTH-001). Its dependency check sends package names to an outside service: run it only after the owner agrees. Treat every result as an external finding and validate it under K075 (AI-VERIFY-002, AI-VERIFY-003) before it enters the findings register (K090); K075 maps the tool's verdicts. Its questions for the owners go to the audit's limitations and open questions. A clean run does not show the absence of vulnerabilities (GOV-EVID-010).
 3. **Validation.** For each potential issue, record:
    - the affected file and exact location;
    - an explanation of the issue;

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K025, K012, K013, K016, K090, K091, K094]
 related: [K071, K072, K073]
-sources: [D04, decision-log D-78]
+sources: [D04, decision-log D-81]
 supersedes: []
 ---
 
@@ -90,7 +90,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 7. **Roadmap.** Group tasks (K091) into phases by priority, dependencies, implementation order, regression risk, parallelization and testing. Each task must be implementable by another agent without rediscovery.
 
 
-**Verdicts of the code-level hunt skill (K111, D-78).** Its verdicts are claims, not validation statuses; step 3 assigns the status. Each mode uses its own names; read them as follows (no new K013 values):
+**Verdicts of the code-level hunt skill (K111, D-81).** Its verdicts are claims, not validation statuses; step 3 assigns the status. Each mode uses its own names; read them as follows (no new K013 values):
 
 | Verdict (mode) | Treated as |
 |---|---|

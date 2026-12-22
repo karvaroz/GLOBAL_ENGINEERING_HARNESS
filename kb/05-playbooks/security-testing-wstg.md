@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K032, K033, K034, K035, K036, K037, K038, K025, K110, K090, K091, K095]
 related: [K072, K025]
-sources: [D09, duplicate-analysis NOT-DUP-01, decision-log D-78]
+sources: [D09, duplicate-analysis NOT-DUP-01, decision-log D-81]
 supersedes: []
 ---
 
@@ -125,7 +125,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
    For each potential issue, trace the execution path, identify the security boundary, check existing protections, examine bypasses, inspect related tests, and determine exploitability.
 
-   Optional source of candidates: the code-level hunt of K072 step 2a, under the same conditions; its results are validated under K075 before they enter the matrix. Its six-phase mode runs target code and counts as a dynamic test (GOV-AUTH-003) (D-78).
+   Optional source of candidates: the code-level hunt of K072 step 2a, under the same conditions; its results are validated under K075 before they enter the matrix. Its six-phase mode runs target code and counts as a dynamic test (GOV-AUTH-003) (D-81).
 4. **Dynamic validation.** Run only in authorized environments. Tools may include ZAP, Semgrep, CodeQL (public repositories), dependency and secret scanners, browser developer tools, curl, application test suites, and database policy checks. Record the exact test conditions. If no runtime environment exists, mark the affected tests as requiring dynamic validation.
 5. **Existing-controls validation.** Apply AI-VERIFY-005 to every documented control.
 6. **Classification.** Record findings to K090 per SEC-BASE-006, SEC-BASE-007 and SEC-BASE-008, adding the WSTG v4.2 ID. For every false positive, explain why it is not exploitable.

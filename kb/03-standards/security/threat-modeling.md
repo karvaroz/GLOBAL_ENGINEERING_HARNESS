@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K012, K013, K016, K032]
 related: [K030, K020, K045, K054, K078, K110]
-sources: [C029, C073, C144, D08 A06, D09 §2, D11 §8, discovery/missing-coverage.md GAP-TM, decision-log D-78]
+sources: [C029, C073, C144, D08 A06, D09 §2, D11 §8, discovery/missing-coverage.md GAP-TM, decision-log D-81]
 supersedes: []
 ---
 
@@ -239,10 +239,10 @@ A threat model states, for reviewers and review tools:
 Reviewers treat this as guidance, not a filter: a finding against it is still reported, with the reason, when the code contradicts it or the impact is serious. A finding in a kind the owners accept is recorded against that residual risk, not dropped (GOV-PRIN-010).
 
 - **Concepts:** C073, C144
-- **Sources:** decision-log D-78; cloudflare/security-audit-skill `THREAT-MODEL.md` at commit ff8913c (read 2026-12-22)
+- **Sources:** decision-log D-81; cloudflare/security-audit-skill `THREAT-MODEL.md` at commit ff8913c (read 2026-12-22)
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Artifact review: the threat model has the three items, and each accepted kind names a residual risk and its owner.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** The harness keeps its own threat model location and format (SEC-TM-002); the upstream file format is not adopted. Approved by Karina Vargas Rios on 2026-12-22 (D-78, security audit skill approval pack).
+- **Note:** The harness keeps its own threat model location and format (SEC-TM-002); the upstream file format is not adopted. Approved by Karina Vargas Rios on 2026-12-22 (D-81, security audit skill approval pack).
