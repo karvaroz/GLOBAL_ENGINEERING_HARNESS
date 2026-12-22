@@ -6,9 +6,9 @@ domains: [PERF]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K012]
 related: [K030, K041, K042, K045, K047, K055, K111]
 sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16]
@@ -143,3 +143,16 @@ Avoid premature optimization: do not optimize code that measurements have not sh
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Graded SHOULD because the source says "Avoid"; D-27 needed an explicit decision to treat a D10 "Avoid" as MUST.
+
+### PERF-ENG-008 · SHOULD
+
+A design records the capacity assumptions its requirements imply: expected request rate, data volume and growth, bandwidth, and peak factor. Each is labelled as an estimate and gives its source (a requirement, a stakeholder, comparable usage). These estimates are design inputs, not measurements: PERF-ENG-005 applies as soon as the system or a prototype can be measured, and the estimate is then checked against the measurement.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-7-pack.md; decision-log D-85
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Design record review (K083 step 2): each capacity figure is labelled as an estimate with its source; performance reports compare it with the measurement once one exists.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve all"), G1; harness note of 2026-12-22 (the System Design playbook asks for scale assumptions, but no rule said how a design-time estimate relates to PERF-ENG-005).

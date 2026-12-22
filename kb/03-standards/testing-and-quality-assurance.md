@@ -6,7 +6,7 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.2.0
+version: 4.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K012, K013, K016, K021]

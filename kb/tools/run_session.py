@@ -7,7 +7,7 @@ that used background agents or scheduled wake-ups).
 
 Usage:
   python3 -I kb/tools/run_session.py --worktree DIR --identity pilot4-session-1 --prompt-file PROMPT.md \\
-      --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON]
+      --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON] [--model MODEL]
       [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--dry-run]
 
 Allowlist templates for K082 roles: kb/tools/allowlists/ (pass each line with --allow).
@@ -82,6 +82,7 @@ def main():
                     help='default: only allowlisted tools run (D-61). acceptEdits also auto-accepts edits inside --add-dir folders, such as the KB')
     ap.add_argument('--scratch-dir', help='create this empty directory and pass it with --add-dir, for a throwaway worktree (D-61)')
     ap.add_argument('--offline-note', help='one line added to the prompt saying how tests are kept offline (D-61)')
+    ap.add_argument('--model', help='model passed to the CLI, e.g. sonnet; recorded in the session record so trial runs can show the same model (D-85)')
     ap.add_argument('--settings', help='settings file or JSON for this session only, e.g. \'{"disableAllHooks": true}\' when a user-level hook rewrites commands (pilot 4)')
     ap.add_argument('--target-branch', help='branch the run\'s work merges into; temporary branches merged into it may be removed at cleanup (D-80)')
     ap.add_argument('--dry-run', action='store_true')
@@ -99,6 +100,8 @@ def main():
     cmd = ['claude', '-p', prompt, '--output-format', 'json', '--permission-mode', a.permission_mode]
     for d in a.add_dir:
         cmd += ['--add-dir', d]
+    if a.model:
+        cmd += ['--model', a.model]
     if a.settings:
         cmd += ['--settings', a.settings]
     if a.allow:
@@ -121,7 +124,7 @@ def main():
     if a.scratch_dir:
         os.makedirs(a.scratch_dir, exist_ok=True)
     rec = {'identity': a.identity, 'worktree': os.path.abspath(a.worktree), 'run_id': run_id, 'manifest': manifest,
-           'started_at': utc()}
+           'model': a.model, 'started_at': utc()}
     cleanup_path = os.path.join(a.notes, f'{a.identity}.cleanup.md')
     try:
         p = subprocess.run(cmd, cwd=a.worktree, capture_output=True, text=True)

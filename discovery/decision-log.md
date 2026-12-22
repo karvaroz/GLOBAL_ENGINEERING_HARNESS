@@ -1502,3 +1502,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Per CQ-REVIEW-008: request changes, 1 blocking (`main` moved to D-80 during the fix). Fixed: merged `main` at 01f13d6; K053 2.0.0 → 2.1.0 on top of D-80; parallel-work row says D-80 merged; harness note location named; pack says G1 and G2 were applied as D-79 and D-78. Staged tree differs from `main` only in the 12 D-82 files; kb_check 25 pass, 0 fail |
 | Notes | 9 notes moved to `processed/`; N01, N02 and N03 had already been moved by the sessions that handled them. 6 newer notes stay in the inbox |
 | Status | Done 2026-12-22 |
+
+## D-85 — Harness inbox 2026-12-22 (seventh): design-time capacity estimates, trial procedure, decision IDs across branches, version corrections (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-7-pack.md` (6 harness notes, 2026-12-22) · **Decision:** "Approve all" (G1–G5); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. G5 timing: "Apply G1–G4 now", given while branch `harness-inbox-2026-12-22-4` was unmerged. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:08-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | D-85, not D-83: under G4, D-83 and D-84 are left for the unmerged branches `harness-inbox-2026-12-22-3` (written as D-81) and `-5` (written as D-79), which renumber when they merge (GOV-TRC-007). Checked again against `main` before merge |
+| K046 1.0.0 → 1.1.0 | PERF-ENG-008 (new SHOULD): design-time capacity assumptions recorded as labelled estimates with their source, checked against measurement once one exists; PERF-ENG-005 unchanged (G1) |
+| K083 1.1.0 → 1.1.1 | Step 2 cites PERF-ENG-008 (G1) |
+| K013 1.1.0 → 2.0.0 | `edit_effect`: CONFOUNDED no longer includes "a single pair of runs is all the evidence"; run count goes into `confidence` (one pair at most LIKELY; a single pair with no difference is NO_OBSERVED_EFFECT at LIKELY or lower) (G2). `vocabularies.json` and `common.defs.schema.json` hold values only, unchanged |
+| harness-review skill | Trial step 2: same model passed with `--model`; each run loads exactly one version of the harness rules, confirmed from the session records, otherwise CONFOUNDED (G3). Phase 1 header and Phase 2 step 3: decision ID free on `main` and every unmerged `harness-inbox-*` branch, re-checked before merge (G4) |
+| `kb/tools/run_session.py` | `--model` option passed to the CLI and recorded in the session record (G3). Flag checked against the installed CLI's `--help` on 2026-12-22 |
+| Version corrections (G5) | K016 1.1.0 → 2.0.0 (GOV-TRC-007), K026 1.2.0 → 2.0.0 (REL-DEPLOY-008), K045 3.2.0 → 4.0.0 (QA-STRAT-011, -012), K035 1.1.0 → 2.0.0 (SEC-CLIENT-001 widened); versions and `last_reviewed` only |
+| Deviations from the pack | Branch `-4` (D-82) merged into `main` during the session, which met the pack's condition for G5, so G5 was applied with G1–G4 instead of being left BLOCKED. K012 was left out: branch `harness-inbox-2026-12-22-5` changes K012 (adds GOV-EVID-018, -019 as MUST under a MINOR bump to 1.2.0); that branch takes K012 to 2.0.0 when it merges, which also covers GOV-EVID-017 (AI-ORCH-002). K026 started at 1.2.0 (D-82), not the pack's 1.1.0 |
+| Evidence basis (AI-INSTR-004) | G1–G3 reported (harness notes; the D-79 independent review for G2 and G3). G4 and G5 observed (decision log renumberings; git history of the D-71, D-76, D-77 and D-79 commits). No trial ran |
+| Not verified | A method that isolates trial runs from the installed global adapter (G3 requires it to be confirmed per trial; none is named) |
+| Notes | 5 handled notes moved to `processed/`; the version-corrections note stays in the inbox until K012 is corrected |
+| Status | Applied; independent review pending |

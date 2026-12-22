@@ -6,7 +6,7 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
@@ -94,7 +94,9 @@ Used for each changed component of the harness's own rules, playbooks, skills or
 | HELPED | A run with the change did better on the stated criterion than a run without it, and the change is the only difference between the runs |
 | HURT | As HELPED, but worse |
 | NO_OBSERVED_EFFECT | The runs did not differ on the criterion |
-| CONFOUNDED | The runs differed, but more than one thing changed between them, or a single pair of runs is all the evidence |
+| CONFOUNDED | The runs differed, but more than one thing changed between them |
+
+How many runs support a value is expressed through `confidence`: one pair of runs is at most LIKELY. A single pair with no difference is NO_OBSERVED_EFFECT at LIKELY or lower.
 
 ## Complexity and effort — D-05
 
