@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80]
 supersedes: []
 ---
 
@@ -98,6 +98,18 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 ## T5 — Traceability appendix (from D04 §8)
 
 A matrix that maps each original or source item to its validation result and to the corresponding task, or to its disposition (GOV-TRC-002).
+
+## T10 — Cleanup report (AI-ORCH-010, D-80)
+
+`kb/tools/run_cleanup.py reconcile --report` writes this from the run's manifest; a run without the tool writes the same sections by hand.
+
+1. Header: run ID, playbook, task IDs, approval ID, outcome of the run, target branch and deliverable branch
+2. Resource table, one row per type (git worktrees, git branches, Docker Compose projects, containers, networks, volumes, images, temporary files, background processes, temporary databases and fixtures), with the columns Created, Removed, Already gone, Kept and Reason (Already gone: no longer there when cleanup ran, so no command was used). A type the run never used is marked NOT_APPLICABLE with the reason (GOV-EVID-008)
+3. Removed: each resource, the command used, and the AI-ORCH-009 checks it passed; then the resources already gone
+4. Kept on purpose: each deliverable, persistent or evidence resource, and why
+5. Could not identify or remove: each resource and the check that failed or could not run
+6. Manual steps left for a human, with the exact command where one is safe to give
+7. Limitations (GOV-PRIN-020)
 
 ## Design records (K083, D-64)
 
