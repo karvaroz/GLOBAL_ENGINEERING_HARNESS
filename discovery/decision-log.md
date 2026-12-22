@@ -1839,8 +1839,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Item | Done |
 |---|---|
 | K013 3.0.0 → 3.0.1 | FALSE_POSITIVE meaning: the D-102 tag moved to the end of the sentence, so it no longer reads as GOV-EVID-018's decision (G1) |
-| K073 1.0.3 → 1.0.4 | Step 6: a false positive's explanation carries the K013 FALSE_POSITIVE evidence (GOV-EVID-018); `applicable_standards` lists GOV-EVID-018; `sources:` cites this decision (G2) |
-| K075 2.0.0 → 2.0.1 | `applicable_standards` lists GOV-EVID-018; `sources:` cites D-102 and this decision (G3) |
+| K073 1.0.3 → 1.0.4 | Step 6: a false positive's explanation carries the evidence K013 requires for FALSE_POSITIVE (GOV-EVID-018); `applicable_standards` and the Governing rules table list GOV-EVID-018; `sources:` cites this decision (G2). Deviations from the pack, forced by kb_check: step 6 cites the bar instead of restating GOV-EVID-018's words (CHK-KB-NO-RESTATE), and the Governing rules table gains the GOV-EVID-018 row the skill block needs (CHK-KB-PLAYBOOK-TABLES) |
+| K075 2.0.0 → 2.0.1 | `applicable_standards` and the Governing rules table list GOV-EVID-018; `sources:` cites D-102 and this decision (G3). Deviation forced by kb_check: the table row (CHK-KB-PLAYBOOK-TABLES) |
 | Versions | PATCH for all three as the pack set: the obligation exists since D-83 and D-102; step 6 now points to it |
 | Evidence basis (AI-INSTR-004) | `reported`: D-102 review comments, confirmed by reading the files in session; no trial ran |
 | Review | Pending |

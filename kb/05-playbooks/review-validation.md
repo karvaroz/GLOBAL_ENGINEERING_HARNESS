@@ -59,6 +59,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-PRIN-016 | no stylistic rewrites |
 | GOV-PRIN-018 | no exaggerated severity |
 | GOV-EVID-009 | trace, not keywords |
+| GOV-EVID-018 | candidate outcomes and false-positive evidence |
 | AI-VERIFY-002 | eight validation questions |
 | AI-VERIFY-003 | status for every finding |
 | AI-VERIFY-004 | find missing issues |
