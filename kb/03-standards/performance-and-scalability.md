@@ -6,7 +6,7 @@ domains: [PERF]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K012]
@@ -122,15 +122,16 @@ When a measurement is not available, state that it is missing and recommend how 
 
 ### PERF-ENG-006 · MUST
 
-Evaluate caching, queues, asynchronous processing and CDN options only where a measured bottleneck justifies them. Introducing any of them is governed by GOV-PRIN-005.
+Evaluate caching, queues, asynchronous processing and CDN options only where evidence under ARC-DES-003 justifies them: a measured bottleneck, an incident, or a requirement-traced capacity estimate (PERF-ENG-008). An estimate that rests on an `ASSUMPTION` input does not justify them. Introducing any of them is governed by GOV-PRIN-005.
 
 - **Concepts:** C212
 - **Sources:** D10§7; D05§8
 - **Origin:** source
 - **Status:** approved
-- **Verification:** Each caching, queue, async or CDN recommendation links to a PERF-ENG-004 record.
+- **Verification:** Each caching, queue, async or CDN recommendation links to a PERF-ENG-004 record, an incident, or a requirement-traced PERF-ENG-008 estimate.
 - **Enforceability:** E-JUDG
 - **Checks:** —
+- **Note:** Statement widened from "a measured bottleneck" to the ARC-DES-003 evidence on 2026-12-22 (D-88, "Approve as recommended"), G2: a new design has nothing to measure yet.
 
 ### PERF-ENG-007 · SHOULD
 
