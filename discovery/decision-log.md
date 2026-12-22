@@ -1297,6 +1297,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K100 2.3.3 → 2.4.0 | Rows for CHK-ID-UNIQUE and CHK-DIFF-HYGIENE (MINOR: checks added); CHK-ASVS-LEVEL-RECORDED row widened |
 | Self-tests | `check_outputs.py` and `check_project.py` self-tests drop inherited `GIT_*` variables (QA-STRAT-012) and plant: a duplicate record ID, a duplicate migration version, a threat model at a declared location, a table-form level, a mode change and a CRLF file. Both pass with a bogus `GIT_DIR` set |
 | Notes | All 56 notes moved to `processed/` in the inbox |
+| Version correction (D-81) | MINOR bumps for new MUST rules in this entry are superseded by D-81 (K001 §2.1); current versions are in the D-81 entry |
 
 **Review:** independent reviewer subagent (CQ-REVIEW-003, security pass CQ-REVIEW-004): request changes, 1 blocking comment, fixed (CHK-ID-UNIQUE reported `.up`/`.down` migration pairs as duplicates; a pair now counts once, with a self-test case). Non-blocking comments taken: template, example and sample threat-model files are skipped (a planted template is in the self-test); ADR numbers are compared among `.md` files only; the pack's "nothing is changed" line marked as the pre-approval state. Left as recorded deviations below.
 
@@ -1381,6 +1382,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | AI-SPEND-001 says "owner's config", not "project's owner artifact"; AI-SPEND-005 drops "fixed" and the Windows/WSL example; AI-ORCH-001 says "run limits" for "budget"; P3 became four normative profile rules, and AI-CLAUDE-001 (MUST on user settings) overlaps P4; K113 approved at 1.0.0 directly; AI-CLAUDE-002 scoped for forks after review |
 | Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking, 7 non-blocking. Fixed: forks cannot set a model, so AI-CLAUDE-002 limits forks to when the parent tier is right (B1); verbatim costs.md quote (N1); `ccusage` cost class "not verified" (N2); AI-SPEND-004 row in Implements (N3); `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` cited in AI-CLAUDE-002 (N4); "for example K113" in K053 (N5); deviations recorded (N6); AI-CLAUDE domain (N7) |
 | Re-review | Per CQ-REVIEW-008: approve, all findings resolved; its nit applied (FORCE exceptions are those sub-agents.md lists, forks included) |
+| Version correction (D-81) | MINOR bumps for new MUST rules in this entry are superseded by D-81 (K001 §2.1); current versions are in the D-81 entry |
 | Status | Done 2026-12-22; nothing committed. Installed `~/.claude/engineering-harness/AGENTS.md` refreshed from the worktree KB before merge, at the owner's request |
 
 ## D-77 — Harness inbox 2026-12-22: CI outages, reviewer independence, gate enforcement, repository rules, tooling (2026-12-22)
@@ -1404,6 +1406,40 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | G2: owner-directed reviewer fixes were already in the CQ-REVIEW-007 note (D-71, G12b), so G2 widens that note instead of adding a sentence to the rule; the note is not exported to the adapters. G4c: consumption recorded in `conditions` and the executing task or run record, since the approval schema has no field for it. CQ-REVIEW-002's statement gains a cross-reference to CQ-REVIEW-010. MINOR bumps for new MUST rules follow the D-71 and D-76 practice, which differs from K001 (harness note recorded) |
 | Review | Independent read-only review (CQ-REVIEW-007): approve, no blocking comments, 8 non-blocking. Applied: check message cites GOV-PRIN-011 and the docstring lists the check (N1); where "single use" consumption is recorded (N2); CQ-REVIEW-002 cross-reference, and CQ-REVIEW-010 in K082's governing rules and skill block (N5); D-77 in K024 and K011 sources (N6); approval sentence removed from the G4b option text (N7). Recorded, not changed: N3 and N4 as harness notes; N8 (installed copy's two leading blank lines) goes away when the installed copy is regenerated with `--global` |
 | Notes | 54 handled notes moved to `processed/`; 10 notes that arrived during phase 2 and the 2 new notes from this review stay in the inbox for the next review |
+| Version correction (D-81) | MINOR bumps for new MUST rules in this entry are superseded by D-81 (K001 §2.1); current versions are in the D-81 entry |
+| Status | Done 2026-12-22 |
+
+## D-78 — Grilling skill: interview the owner to settle decisions before commitment (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/grilling-skill-pack.md` · **Decision:** "Approve as recommended" (P1–P3, drafted as D-77; renumbered D-78 at merge because D-77 was taken by the harness inbox decision merged meanwhile; U1 option a symlink, U2 no `/grill-me` alias, U3 no K070 change); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:50-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| P1 `.claude/skills/grilling/` (new) | `SKILL.md` with a K096 skill block (SKILL-GRILLING) and `LICENSE-upstream`; adapted from `skills/productivity/grilling/SKILL.md` in github.com/mattpocock/skills at commit 6634aff3416b6cd9cc6ac825ab68349096ff35eb, MIT, Copyright (c) 2026 Matt Pocock; licence text kept verbatim. Not a K087 dependency: nothing installed, the harness owns the adapted text |
+| P3 K083 1.0.0 → 1.1.0 | Step 8: clear open owner decisions with the grilling skill in record mode and cite its record; Outputs: optional grilling record row |
+| Checks | `kb_check.py`: 25 pass, 0 fail; CHK-KB-SKILL-BLOCKS counts 2 repository skill blocks. Adapters regenerated |
+| P2 | Symlink `~/.claude/skills/grilling` → main checkout `.claude/skills/grilling`, after merge |
+| Inbox | Gap note of 2026-12-22 (REQ-ENG-003) answered by this decision; moved to `processed/` at the last step |
+| Deviations from the pack | Record mode is opt-in: default chat-only; record only when the active playbook declares the record (K083) or the owner asks in their own message (pack said "default record inside a project"). Description and when_to_use narrowed to an explicit owner request or K083 step 8 (pack also listed "interview me", "poke holes"). Fact-finding subagents need an assignment record, run limits (default 20 tool calls, 10 minutes), a read-only agent type or tool list, and non-mutating commands only. K083 step 8 says "may" and where the skill lives. ADR drafts use K013 `adr_status` PROPOSED |
+| Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking (record mode wrote outputs no playbook declared, GOV-AUTH-001/002), 6 non-blocking; all fixed. Re-review (CQ-REVIEW-008): approve, 2 non-blocking nits, both applied |
+| Security review | Separate CQ-REVIEW-004 pass: request changes, 1 blocking (unbounded fact-finding subagents, AI-ORCH-001, AI-LLMSEC-002/009), 3 non-blocking; all fixed. Re-review: approve, 2 non-blocking, both applied; second re-review: approve, none open |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Commit, merge, link"): merged to `main` (908c3cc), kb_check 25 pass, 0 fail on `main`; P2 symlink `~/.claude/skills/grilling` → main checkout `.claude/skills/grilling` created; gap note moved to `processed/`. Not pushed |
+
+## D-79 — Harness trials: evidence basis for harness changes, edit effect vocabulary, optional base-versus-candidate trial (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/harness-trials-pack.md` (1 harness note of 2026-12-22, kind `gap`; read of an external research project, Harness², Apache-2.0) · **Decision:** "Approve as recommended" (P1–P4 approved; U1 option a, U2 option a, U3 a synthetic repository named at the first trial); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:53-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 1.0.0 → 1.1.0 | New vocabulary `edit_effect` (HELPED, HURT, NO_OBSERVED_EFFECT, CONFOUNDED) in `vocabularies.json`, `classification-vocabularies.md` and `common.defs.schema.json` (P1) |
+| K053 1.2.0 → 1.3.0 | AI-INSTR-004 (new MUST): a proposed harness change states its evidence basis (reported, observed, trial); trial rows carry an `edit_effect`; CONFOUNDED-only support is presented as unproven; a trial never approves or applies a change (P2) |
+| `harness-review` skill | Optional Trial section (two `run_session.py` runs, blind read-only comparison, record, budget), only when the owner asks and names the test repository (P3); Evidence basis column in pack section 3 (P4); skill block gains AI-INSTR-004, AI-SPEND-001, AI-SPEND-004, K053 and two prohibited actions |
+| Adapters | `dist/adapters` regenerated; `kb_check.py` 25 pass, 0 fail |
+| Not done | No trial run: none was requested and no test repository is named (U3) |
+| Deviations from the pack | D-77 and then another D-78 landed on `main` while this change was drafted and applied: renumbered D-77 → D-79, AI-INSTR-003 → AI-INSTR-004, K053 bump 1.2.0 → 1.3.0, content unchanged. `edit_effect` also added to `common.defs.schema.json` (CHK-KB-VOCAB-SYNC). AI-INSTR-004 says "a base-versus-candidate trial ran" instead of "the procedure in P3 ran" |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier): approve, no blocking comments, 6 non-blocking. Applied: wording deviation recorded (N4); this entry and the note move in the same commit (N5); K053 added to the skill's `required_context` and `depends_on` (N6a). Recorded as harness notes, not changed because they go beyond the approved text: N1 (a single pair of runs is always CONFOUNDED under the approved default, `wrong-rule`), N2 (trial runs also load the installed global adapter, `gap`), N3 (`run_session.py` has no model option, `tool`). N6b (comparison on the standard tier) kept as approved |
+| Notes | The 2026-12-22 `gap` note moved to `processed/`; the three review notes stay in the inbox |
+| Version correction (D-81) | MINOR bumps for new MUST rules in this entry are superseded by D-81 (K001 §2.1); current versions are in the D-81 entry |
 | Status | Done 2026-12-22 |
 
 ## D-81 — Harness inbox 2026-12-22 (fourth): pitfalls register, change notes, permissions, file roots, OWASP cheat sheets, obligations in statements, version numbers (2026-12-22)
@@ -1412,5 +1448,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 
 | Item | Done |
 |---|---|
-| Parallel work | Found 2026-12-22 15:00: branch `harness-inbox-2026-12-22-2` holds a different D-78 (security audit skill, this pack's N03) and its own `inbox-2026-12-22-2-pack.md`; branch `claude/nice-swirles-f79673` holds a second D-77 (grilling skill, this pack's G2); branch `harness-trials-d78` is likely G1. This pack was renamed `-4` and renumbered D-81. The duplicate D-77 and D-78 entries need new IDs when their branches merge (GOV-TRC-007) |
+| Parallel work | While this pack was applied, other sessions took D-78 (grilling skill, this pack's G2, merged), D-79 (harness trials, this pack's G1, merged) and D-80 (open branch). Branch `harness-inbox-2026-12-22-2` holds another D-78 (security audit skill, this pack's N03) and `harness-inbox-2026-12-22-5` another D-79; both renumber when they merge (GOV-TRC-007). This pack was drafted as D-78, renamed `inbox-2026-12-22-4-pack.md`, and renumbered D-81 |
+| K053 → 2.0.0 | AI-CONDUCT-004 (new SHOULD): project pitfalls register read before the first change (G3). MAJOR per G9: covers the MUST rules added since 1.0.0 (AI-SPEND-001…005, AI-INSTR-003, AI-INSTR-004) |
+| K026 1.1.0 → 1.2.0 | REL-DEPLOY-002: change summary names user-relied behaviour changes with what, why and how to change it back; per-change note files where a release gathers many changes (G4) |
+| K113 1.1.0 → 1.2.0 | "Permissions" section: rule order, scopes that cannot lift a higher deny, file-tool deny rules do not cover every shell command, non-interactive prompt handling; quotes checked 2026-12-22 against code.claude.com docs (G5) |
+| K054 1.1.1 → 2.0.0 | AI-LLMSEC-015 (new MUST): adopted MCP servers and tools with file access are limited to explicit roots (G6). Not exported to the adapters: `kb/tools/adapters/manifest.json` lists AI-LLMSEC-001…010 only |
+| K110 1.1.0 → 1.1.1 | OWASP Cheat Sheet Series pinned at commit 9b44ea2 (CC-BY-SA-4.0, GitHub API, 2026-12-22); cited by name and link only (G7) |
+| K024 1.2.0 → 2.0.0, K001 1.1.0 → 1.1.1 | CQ-REVIEW-007 owner-directed and reviewer-started fix sentences moved from the Note into the statement, wording unchanged (G8); K001 §3: a Note never adds an obligation (G8); K024 MAJOR per G9 |
+| K011 2.2.0 → 3.0.0 | Corrective MAJOR per G9 (GOV-AUTH-014 obligations added in D-71 and D-77) |
+| Version corrections (G9) | D-71, D-76, D-77 and D-79 bumped MINOR for new MUST rules; K001 §2.1 calls for MAJOR. Corrected here for K024, K053 and K011 (the approved list) and K054. Other documents with MINOR bumps for new MUST rules in those entries keep their versions; a harness note records them |
+| Deviations from the pack | AI-CONDUCT-004 and AI-LLMSEC-015 reworded slightly ("Extends" became "applies"), meaning unchanged; G1 and G2 not applied here (parallel sessions, owner: "Do non-overlapping groups") |
+| Review | Independent read-only review (CQ-REVIEW-007): request changes, 3 blocking: ID taken on `main` (fixed: D-81), stale parallel-work row (rewritten), G9 corrections unrecorded (row above). Non-blocking applied: pack header and duplicate approval sentences, rows for G3–G9, wording deviations listed. Recorded, not changed: K001 §3 sentence wording |
 | Status | In progress |
