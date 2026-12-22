@@ -6,7 +6,7 @@ domains: [CQ-DEAD]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.1.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
@@ -138,11 +138,11 @@ Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not 
 | `disposition` | `candidate_outcome` | Outcome reference in the row |
 |---|---|---|
 | CONNECTED | RULED_OUT | The verified connection: the caller, consumer or workflow step found in step B, with its location |
-| MANUAL | RULED_OUT | Where the intended manual or external use is documented (step E) |
+| MANUAL | RULED_OUT | The step C evidence that the use is intentionally manual or external: an existing runbook, operations configuration or scheduler entry, commit history, or a named owner's statement. The documentation written in step E is not evidence for this |
 | MISSING_UI, MISSING_CALLER, MISSING_WORKER, INCOMPLETE, DUPLICATE, OBSOLETE, DEAD | FINDING | The finding ID (K090, `dead_code` extension) |
-| UNCLEAR | FINDING | The finding ID; its confidence is LIKELY, INCONCLUSIVE or UNVERIFIED, and it names the evidence that would settle it (GOV-EVID-018) |
+| UNCLEAR | FINDING | The finding ID; its K090 confidence is INCONCLUSIVE or UNVERIFIED, and it names the evidence that would settle it (GOV-EVID-018) |
 
-Every candidate is investigated (completion criteria), so K074 has no OUT_OF_SCOPE or HANDED_OFF rows unless the user's `candidates` input or scope excludes some. An excluded candidate gets a row with that outcome and no `disposition`.
+For a dead-code candidate, the control that rules it out is the verified connection or the evidenced operational use. CONNECTED and MANUAL candidates are not raised as findings. The master table's `Confidence` column holds `disposition_confidence`; a finding's K090 confidence is recorded on the finding its row cites. Every candidate in scope is investigated (completion criteria). A candidate that the user's `candidates` input or scope excludes gets a row whose `Classification` holds its `candidate_outcome` (OUT_OF_SCOPE or HANDED_OFF) instead of a `disposition`, and whose `Outcome reference` names the exclusion or the receiving playbook.
 
 ### E. Backlog and hand-off
 
@@ -162,7 +162,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Completion criteria
 
-- [ ] 100% disposition coverage: every candidate is investigated
+- [ ] Every candidate has an outcome; every candidate in scope has a disposition
 - [ ] Every retained component has a justified purpose
 - [ ] Every required workflow has a verified connection or a tracked task
 - [ ] Missing interfaces and integrations are identified
@@ -248,16 +248,16 @@ Then list:
     "Backlog"
   ],
   "validation_requirements": [
-    "100% disposition coverage: every candidate is investigated",
+    "Every candidate has an outcome; every candidate in scope has a disposition",
     "Every retained component has a justified purpose",
     "Every required workflow has a verified connection or a tracked task",
     "Missing interfaces and integrations are identified",
     "Manual operations are documented",
     "Unresolved items have an explanation and an owner"
   ],
-  "expected_report_format": "report-templates.md T2 + D01 master table",
+  "expected_report_format": "report-templates.md T2, with the D01 master table as its candidate log (T11)",
   "acceptance_criteria": [
-    "100% disposition coverage"
+    "Every candidate has an outcome; every candidate in scope has a disposition"
   ],
   "inputs": [
     {
