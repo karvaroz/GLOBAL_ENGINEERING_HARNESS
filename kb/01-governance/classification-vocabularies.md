@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.1
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-86]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79]
 supersedes: []
 ---
 
@@ -87,7 +87,7 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 
 ## Edit effect (harness changes) — D-79
 
-Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary. How much a single pair of runs shows is carried by `confidence`, at most LIKELY, not by CONFOUNDED (D-86).
+Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary.
 
 | Value | Meaning |
 |---|---|
@@ -95,6 +95,8 @@ Used for each changed component of the harness's own rules, playbooks, skills or
 | HURT | As HELPED, but worse |
 | NO_OBSERVED_EFFECT | The runs did not differ on the criterion |
 | CONFOUNDED | The runs differed, but more than one thing changed between them |
+
+How many runs support a value is expressed through `confidence`: one pair of runs is at most LIKELY. A single pair with no difference is NO_OBSERVED_EFFECT at LIKELY or lower.
 
 ## Complexity and effort — D-05
 
