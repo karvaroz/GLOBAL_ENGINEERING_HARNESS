@@ -1769,3 +1769,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of fe95850: approve, no blocking comments. All 12 `disposition_confidence` × `confidence` pairs behave as intended; findings without `dead_code` and the D-89 and D-97 items are unaffected; the new fixture fails only on the new item (its added evidence entry is within the pack's "whatever CONFIRMED already requires"). Non-blocking, left open: the UNCLEAR mapping row (INCONCLUSIVE or UNVERIFIED) is not enforced and `valid-dead-code-no-task.json` is UNCLEAR at LIKELY, which predates this change (N1, needs its own pack); the new sentence names no field for what would raise the classification (N2); K074 `sources:` front matter does not cite this decision (N3) |
 | Merge | Branch already contained `main` (D-97); K074 and the finding schema unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — K074: UNCLEAR findings never LIKELY or CONFIRMED (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/unclear-confidence-pack.md` (owner request in session, following D-98 review comments N1 and N3) · **Decision:** "Approve, end of today" (G1, G2 and G3); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:10-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| Fixture `valid-dead-code-no-task.json` | `confidence` LIKELY → UNVERIFIED, matching K074's UNCLEAR row (D-91) (G1) |
+| K090 `finding.schema.json` | One `allOf` item: a `dead_code` finding with disposition UNCLEAR is INCONCLUSIVE or UNVERIFIED; fixture `invalid-unclear-likely.json` (the old fixture) (G2) |
+| K074 3.0.0 → 3.0.1 | `sources:` cites D-98 and this decision (G3) |
+| Versions | K074 PATCH: references only; the obligation exists since D-91. The schema has no version field (as D-89, D-97, D-98) |
+| Evidence basis (AI-INSTR-004) | `reported`: D-98 review N1 and N3, confirmed by reading the files in session; no trial ran |
+| Left open | `kb/tools/build/gen_fixtures.py` still writes the old fixture; the generators already trail D-89, D-97 and D-98. D-98 review N2 (which field holds what would raise the classification) |
+| Review | Pending |
+| Status | Applied on branch `unclear-confidence`; not merged |
