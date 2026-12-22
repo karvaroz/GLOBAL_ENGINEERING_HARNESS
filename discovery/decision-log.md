@@ -1580,3 +1580,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Per CQ-REVIEW-008, same reviewer, 6056347: approve, no blocking comments; diff scope is the 11 D-86 files, D-86 free on `main` at 76bfcd9, kb_check 25 pass, 0 fail |
 | Re-review after renumbering | Per CQ-REVIEW-008, same reviewer, c1eac9d: approve, no blocking comments; diff is the 9 inbox-7 files, K046 and K083 identical to `main`, D-86 free on `main` at d82575c, kb_check 25 pass, 0 fail, 1 report-only WARN (CHK-KB-DPREF, also on `main`) |
 | Status | Done 2026-12-22; merged into `main` on the owner's instruction ("Merge it") |
+
+## D-88 — Harness inbox 2026-12-22 (eighth): headless child sessions, PERF-ENG-006 aligned with ARC-DES-003, playbook steps in versioning, notes claimed at phase 1 (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-8-pack.md` (4 harness notes, 2026-12-22) · **Decision:** "Approve as recommended" (G1, G2, G3 option (a), G4, R1 reconcile); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:21-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | D-88: `main` ends at D-86; the unmerged branch `harness-inbox-2026-12-22-6` also says D-86 and takes D-87 if it merges (D-86 G4). Checked again against `main` before merge (GOV-TRC-007) |
+| K113 1.2.0 → 1.3.0 | Section "Headless child sessions": `--bare`, `--setting-sources`, `--strict-mcp-config` from `claude --help` of 2.1.334, with `--bare`'s API-key sign-in and billing; AI-CLAUDE-005 (new SHOULD): runners state and limit what user-level items each headless child loads (G1) |
+| K046 2.0.0 → 3.0.0 | PERF-ENG-006 statement: the ARC-DES-003 evidence (measured bottleneck, incident, requirement-traced PERF-ENG-008 estimate; not an `ASSUMPTION`-based estimate) instead of "a measured bottleneck" only (G2) |
+| K001 1.1.1 → 1.1.2, K082 1.6.0 → 2.0.0 | K001 §2.1: a mandatory playbook step added or widened is MAJOR; K082 corrective MAJOR for the D-77 step 4 merge-gate obligation (G3 option a) |
+| harness-review skill | Phase 1 step 11: notes the pack covers move to `<inbox>/claimed/<pack>/`; Phase 2 step 8 moves them from there to `processed/`, or back if the pack is rejected or abandoned; skill block's steps and allowed actions follow (G4) |
+| R1 | The session that owns branch `harness-inbox-2026-12-22-6` was asked to merge `main`, keep only what `main` lacks, present the differing approaches (decision IDs, trial isolation) to the owner, and take D-87 with a re-review. That branch is not changed by this decision |
+| Deviations from the pack | PERF-ENG-006 Verification widened to match the statement (PERF-ENG-004 record, incident or requirement-traced estimate) and a dated Note added; the pack named the statement only |
+| Evidence basis (AI-INSTR-004) | G1 reported (harness note) and observed (CLI help); G2 reported; G3 observed (D-77 commit diff of K082); G4 observed (two packs for the same six notes, both approved 2026-12-22). No trial ran |
+| Not verified | Whether `--setting-sources` without `user` also stops the user-level CLAUDE.md from loading (stated in K113) |
+| Notes | 4 handled notes moved to `processed/` (this pack predates the G4 claim step) |
+| Status | Applied; independent review pending |

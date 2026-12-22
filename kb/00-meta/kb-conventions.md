@@ -6,7 +6,7 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.1
+version: 1.1.2
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: []
@@ -67,7 +67,7 @@ A document's front-matter `status` describes the document as a whole; each rule 
   3. nothing in its text is marked for re-check or "to be verified" (gaps accepted in the gap register are allowed: `approved` does not mean complete);
   4. everything in its `depends_on` is `approved`; a schema counts once a schema review decision covers it.
 - **`owner`** holds a role, not a person: `kb-maintainer` for every document. The decision log records who holds the role, so a handover is one entry there.
-- **`version`** is `0.1.0` while `draft` and `1.0.0` on approval. After that, semver by obligation: **MAJOR** when an obligation changes (a new MUST, a changed grade, a rule removed or deprecated); **MINOR** for a new SHOULD or MAY rule or a new section; **PATCH** for wording, Notes, references and corrections that change no obligation. `last_reviewed` is updated on every reviewed change.
+- **`version`** is `0.1.0` while `draft` and `1.0.0` on approval. After that, semver by obligation: **MAJOR** when an obligation changes (a new MUST, a changed grade, a rule removed or deprecated, or a mandatory step added to or widened in a playbook procedure, D-88); **MINOR** for a new SHOULD or MAY rule or a new section; **PATCH** for wording, Notes, references and corrections that change no obligation. `last_reviewed` is updated on every reviewed change.
 - **Schemas** have no front matter. They carry no per-file status or version; a schema review decision and the KB release version cover them.
 - **The KB release** is `1.0.0` when every document is `approved` and the schema review is done, recorded in K000 and the decision log.
 
