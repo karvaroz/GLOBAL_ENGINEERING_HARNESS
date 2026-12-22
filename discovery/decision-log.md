@@ -1672,7 +1672,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-90); versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — `candidate_outcome` OUT_OF_SCOPE aligned with K075 (2026-12-22)
+## D-92 — Harness inbox 2026-12-22 (tenth): decision placeholder scan covers harness tool code (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-10-pack.md` (1 harness note, 2026-12-22, kind `check`, recorded during the D-90 merge) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:44-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | D-92, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). Local `main` took D-91 (K074 candidate log) while this was reviewed, unpushed at the time; merged into this branch, log entries in order, no other file overlapped |
+| `kb/tools/kb_check.py` | `PLACEHOLDER_DIRS` scans `.py` under `kb/` as well; `placeholder_files` skips the checker's own file (resolved path), whose pattern and self-test hold the placeholder on purpose; new self-test: in a temporary tree a placeholder in `kb/tools/x.py` is found and `assign_decision_id` rewrites it, and the scan of this repository never reports the checker's own file (G1) |
+| K100 2.11.0 → 2.12.0 | CHK-KB-DECISION-PLACEHOLDER row: scope includes the harness tools' Python code except the checker itself; self-test sentence extended (G1). MINOR as proposed: an existing check's scope widened, no rule added or regraded (D-87 added the check itself as MINOR) |
+| Deviations from the pack | The pack's self-test wording "a copy of the checker's own file is not reported" cannot hold: a copy at another path is a different file and is reported. The test instead checks that the live scan never reports the checker's own file, which is what the skip protects. The pack also said the row's Sources would add this decision; the K100 table has no Sources column, so the decision is cited in the check's text instead |
+| Evidence basis (AI-INSTR-004) | `reported` (harness note from the D-90 merge). Also observed: mutation checks, each restored afterwards: removing the self-skip makes the check FAIL ("the checker reported its own file"); dropping `.py` makes it FAIL ("tool code scan gave []"). No trial ran |
+| Notes | 1 note moved from `claimed/inbox-2026-12-22-10-pack/` to `processed/` |
+| Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of ef7f0aa: approve, no blocking comments. Dry run of `--assign-decision-id D-91` in a scratch copy rewrote only the 3 intended files, left `kb_check.py` byte-identical, and the check then passed (26 pass, 0 fail). Non-blocking applied: N1 pack count corrected (17, not 16); N2 Sources wording recorded as a deviation. N3 (`assign_decision_id` reads strict UTF-8 and can stop partway on a non-UTF-8 file; predates this change) recorded as a harness note. N4 (two repository walks) and N5 (an unwritable temporary directory stops the run instead of failing this check) accepted as is |
+| Re-review | Per CQ-REVIEW-008, same reviewer, 57d0e37: approve, no blocking comments; the count of 17 confirmed with a whole-word search, check 0 FAIL. Non-blocking wording comment on the pack's evidence sentence (two parentheticals in a row) left as is |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge and push"): merged to `main` and pushed, together with D-91 |
+
+## D-93 — `candidate_outcome` OUT_OF_SCOPE aligned with K075 (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/out-of-scope-alignment-pack.md` (owner request in session, open item after D-89 and D-91) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:49-05:00), the message time was not available.
 
@@ -1681,5 +1697,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K013 2.1.0 → 2.1.1 | `candidate_outcome` OUT_OF_SCOPE: not assessed, excluded by the declared scope or outside the declared focus (K075 `focus_areas`), same meaning as `validation_status` OUT_OF_SCOPE; reference is the exclusion or the declared focus (G1) |
 | Versions | PATCH as approved: the value set is unchanged, and the meaning matches what K075 step 1 already applies |
 | Evidence basis (AI-INSTR-004) | `reported`: the two definitions read side by side in session; no trial ran |
-| Review | Pending |
-| Status | Applied on branch `out-of-scope-alignment`; not merged |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of a758431: approve, no blocking comments. Non-blocking, left open: K099 T11's Reference column still names only the scope exclusion for OUT_OF_SCOPE (N1, needs its own PATCH pack); no tool checks that the reference lies outside the declared focus, so review is the guard (N2); merge before the approval expires (N3) |
+| Merge | `main` (D-92) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; K013 unchanged on `main`, so 2.1.1 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |

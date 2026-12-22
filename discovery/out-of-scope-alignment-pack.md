@@ -1,6 +1,6 @@
 # OUT_OF_SCOPE: One Meaning in `candidate_outcome` and K075 — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the OUT_OF_SCOPE mismatch with K075"), following the open item left after D-89 and D-91 · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the OUT_OF_SCOPE mismatch with K075"), following the open item left after D-89 and D-91 · **Decision ID if approved:** D-93 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-93), G1
 
 Nothing was changed in `kb/` before the decision.
 
