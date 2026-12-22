@@ -95,10 +95,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | Verdict (mode) | Treated as |
 |---|---|
 | `confirmed` (unit review, diff review, six-phase) | An external claim; step 3 assigns `validation_status` |
-| `confirmed` with `holds_if` (unit review) | Candidate `PARTIALLY_CONFIRMED`, with the outside fact as `unverifiable_part` |
+| `confirmed` with `holds_if` (unit review, diff review) | Candidate `PARTIALLY_CONFIRMED`, with the outside fact as `unverifiable_part` |
 | `primitive` (unit review) | A finding; step 3 assigns the status, and the record keeps what it would need and would give |
 | `unclear` (unit review, diff review), `needs_validation` (six-phase) | Candidate `UNVERIFIABLE`, with the step or fact the tool named |
-| `refuted`, `not-security` (unit review, diff review), `rejected` (six-phase) | Still validated under step 3, never closed on the tool's verdict alone: candidate `FALSE_POSITIVE` or `OUT_OF_SCOPE` after reading the reason the tool cites |
+| `refuted` (unit review, diff review), `not-security` (unit review), `rejected` (six-phase) | Still validated under step 3, never closed on the tool's verdict alone: candidate `FALSE_POSITIVE` or `OUT_OF_SCOPE` after reading the reason the tool cites |
 
 ## Outputs
 
