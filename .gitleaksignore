@@ -3,3 +3,9 @@
 kb/tools/build/gen_w3_playbooks.py:generic-api-key:634
 # WVR-001: the same line as first committed (initial commit cbde57a, line 628), reported by history scans
 cbde57a22874dd57c0c5585a00260ce3e6b87491:kb/tools/build/gen_w3_playbooks.py:generic-api-key:628
+# WVR-002
+kb/tools/build/gen_top10_cwe.py:generic-api-key:15
+kb/08-references/top10-2025-cwe.json:generic-api-key:6
+# WVR-002: the same lines as first committed (commit 9aed1ed, D-84), reported by history scans
+9aed1edeb266cf090dfe62f0dca027c67c3c14f1:kb/tools/build/gen_top10_cwe.py:generic-api-key:15
+9aed1edeb266cf090dfe62f0dca027c67c3c14f1:kb/08-references/top10-2025-cwe.json:generic-api-key:6
