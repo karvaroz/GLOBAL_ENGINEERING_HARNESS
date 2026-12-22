@@ -284,14 +284,15 @@ def _placeholder_tree_selftest():
             return 'assignment did not rewrite the tool file'
         if open(os.path.join(root, 'kb', 'tools', 'x.py'), encoding='utf-8').read() != '# cites D-2\n':
             return 'tool file not rewritten to D-2'
-        # A file that is not valid UTF-8 blocks the whole assignment; the readable file keeps its placeholder.
+        # A file that is not valid UTF-8 blocks the whole assignment; the readable file, scanned before it (y before z),
+        # keeps its placeholder, so a version that writes as it goes and stops at the bad file fails this test.
         open(os.path.join(root, 'kb', 'tools', 'y.py'), 'w', encoding='utf-8').write('# cites D-NEXT\n')
-        open(os.path.join(root, 'kb', 'z.md'), 'wb').write(b'caf\xe9 D-NEXT\n')
+        open(os.path.join(root, 'kb', 'tools', 'z.py'), 'wb').write(b'# caf\xe9 D-NEXT\n')
         try:
             assign_decision_id(root, 'D-2')
             return 'assignment went ahead despite a file that is not valid UTF-8'
         except ValueError as x:
-            if os.path.join('kb', 'z.md') not in str(x):
+            if os.path.join('kb', 'tools', 'z.py') not in str(x):
                 return f'error does not name the unreadable file: {x}'
         if open(os.path.join(root, 'kb', 'tools', 'y.py'), encoding='utf-8').read() != '# cites D-NEXT\n':
             return 'a readable file was rewritten although the assignment failed'
