@@ -138,7 +138,7 @@ def status_line(inbox, today):
     stale = [p for p in claimed(inbox) if (today - p[1]).days > REMIND_DAYS]
     if stale:
         count = sum(len(p[2]) for p in stale)
-        lines.append(f'Harness inbox: {count} notes claimed by undecided packs (oldest claimed {stale[0][1]}): '
+        lines.append(f'Harness inbox: {count} note{"" if count == 1 else "s"} claimed by undecided packs (oldest claimed {stale[0][1]}): '
                      f'{", ".join(clean(p[0]) for p in stale)}. Decide or abandon them in the harness repo.')
     return '\n'.join(lines)
 
@@ -263,8 +263,15 @@ def self_test():
         def list_claimed():
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 rc = main(['list', '--inbox', cl])
-            return rc == 0 and 'claimed by inbox-x-pack' in out.getvalue() and out.getvalue().count('c') >= 6
+            text = out.getvalue()
+            return rc == 0 and 'claimed by inbox-x-pack' in text and all(f'  gap  -  c{i}' in text for i in range(6))
         check('list shows claimed notes', list_claimed)
+
+        sym = fresh('h')
+        add_note(os.path.join(sym, 'elsewhere'), 'gap', 's0')
+        os.makedirs(os.path.join(sym, 'claimed'))
+        os.symlink(os.path.join(sym, 'elsewhere'), os.path.join(sym, 'claimed', 'linked-pack'))
+        check('symlinked pack folder skipped', lambda: claimed(sym) == [])
     return problems
 
 
