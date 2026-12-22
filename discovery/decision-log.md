@@ -1640,13 +1640,13 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | `main` merged into the branch (D-88 added); decision-log conflict resolved, main's entries first; versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Re-review and merge"): merged to `main`. Not pushed |
 
-## D-NEXT — Harness inbox 2026-12-22 (ninth): PERF-ENG-006 cites ARC-DES-003 and PERF-ENG-008, claimed notes listed and reminded (2026-12-22)
+## D-90 — Harness inbox 2026-12-22 (ninth): PERF-ENG-006 cites ARC-DES-003 and PERF-ENG-008, claimed notes listed and reminded (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-9-pack.md` (3 harness notes, 2026-12-22, from the D-88 independent review) · **Decision:** "Approve all" (G1, G2); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:31-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
-| ID | D-NEXT, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). Local `main` took D-89 (candidate log fields) while this was applied, unpushed at the time; merged into this branch before review |
+| ID | D-90, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). Local `main` took D-89 (candidate log fields) while this was applied, unpushed at the time; merged into this branch before review |
 | K046 3.0.0 → 4.0.0 | PERF-ENG-006 statement and Verification cite ARC-DES-003 (a measurement, an incident or a requirement) and PERF-ENG-008's terms for capacity estimates instead of restating them; a direct requirement now counts, and an `ASSUMPTION`-based estimate counts once approved or confirmed; dated Note extended (G1) |
 | `kb/tools/harness_note.py` | `list` also shows notes claimed by packs, grouped by pack folder with the claim date (folder modification time); `status` adds one line when a pack folder was claimed over 14 days ago; three self-test cases plus a `list` case (G2) |
 | harness-review skill | Phase 1 step 1: `list` shows claimed notes too; the pack says if another pack still holds notes; Decisions line cites this decision (G2) |

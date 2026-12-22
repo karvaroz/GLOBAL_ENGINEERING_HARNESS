@@ -131,7 +131,7 @@ Evaluate caching, queues, asynchronous processing and CDN options only where the
 - **Verification:** Each caching, queue, async or CDN recommendation links to its ARC-DES-003 evidence: a PERF-ENG-004 record, an incident, a requirement ID, or a PERF-ENG-008 estimate that meets that rule's terms.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Statement widened from "a measured bottleneck" to the ARC-DES-003 evidence on 2026-12-22 (D-88, "Approve as recommended"), G2: a new design has nothing to measure yet. Reworded on 2026-12-22 (D-NEXT, "Approve all"), G1, to cite ARC-DES-003 and PERF-ENG-008 instead of restating them: a direct requirement counts, and an `ASSUMPTION`-based estimate counts on PERF-ENG-008's terms.
+- **Note:** Statement widened from "a measured bottleneck" to the ARC-DES-003 evidence on 2026-12-22 (D-88, "Approve as recommended"), G2: a new design has nothing to measure yet. Reworded on 2026-12-22 (D-90, "Approve all"), G1, to cite ARC-DES-003 and PERF-ENG-008 instead of restating them: a direct requirement counts, and an `ASSUMPTION`-based estimate counts on PERF-ENG-008's terms.
 
 ### PERF-ENG-007 · SHOULD
 
