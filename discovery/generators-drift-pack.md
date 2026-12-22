@@ -1,6 +1,6 @@
 # KB Generators: Frozen, `kb/` Is the Source of Truth — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the generators drift"). The item was left open in D-99 · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1 and G2
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the generators drift"). The item was left open in D-99 · **Decision ID if approved:** D-100 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-100), G1 and G2
 
 Nothing was changed in `kb/` before the decision.
 
@@ -28,7 +28,7 @@ The README rule ("do not regenerate over approved content") is already the inten
 In each of `gen_w1_data.py`, `gen_w1_docs.py`, `gen_w1_schemas.py`, `gen_w2_docs.py`, `gen_w3_playbooks.py` and `gen_fixtures.py`, extend the existing `import … sys` line so that the script stops before writing anything:
 
 ```python
-import json, os, sys; sys.exit("Frozen (D-NEXT): kb/ is the source of truth. See kb/tools/build/README.md.")
+import json, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 ```
 
 The guard is on an existing line on purpose. Gitleaks suppression WVR-001 is pinned to `gen_w3_playbooks.py` line 634, so adding a line would break the suppression. The rest of each script stays unchanged as a historical record (GOV-PRIN-019).
@@ -37,7 +37,7 @@ The guard is on an existing line on purpose. Gitleaks suppression WVR-001 is pin
 
 In `kb/tools/build/README.md`:
 
-- Replace the "Rebuild order" section with "Frozen (D-NEXT)". The six KB generators exit without writing. Every file in `kb/`, including the schemas, `vocabularies.json`, `catalog.json` and the fixtures, is edited in `kb/` directly, and `kb_check.py` checks consistency.
+- Replace the "Rebuild order" section with "Frozen (D-100)". The six KB generators exit without writing. Every file in `kb/`, including the schemas, `vocabularies.json`, `catalog.json` and the fixtures, is edited in `kb/` directly, and `kb_check.py` checks consistency.
 - Remove the sentence "the generators reproduce them byte-for-byte as of commit `cbde57a`", which is no longer true.
 - Keep `gen_asvs_data.py` (D-60) and `gen_top10_cwe.py` (D-84) as runnable. They rebuild one data file each from a hash-verified external source and are not part of the drift.
 

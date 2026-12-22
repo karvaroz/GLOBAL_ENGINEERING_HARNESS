@@ -1,6 +1,6 @@
 """One-time generator for W1 data files: catalog.json, vocabularies.json, common.defs.schema.json.
 After generation these files are canonical and hand-maintained; kb_check.py verifies consistency."""
-import json, os, sys; sys.exit("Frozen (D-NEXT): kb/ is the source of truth. See kb/tools/build/README.md.")
+import json, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 kb = sys.argv[1]
 
 L = {0:'meta',1:'governance',2:'lifecycle',3:'standard',4:'profile',5:'playbook',6:'schema',7:'check',8:'reference'}

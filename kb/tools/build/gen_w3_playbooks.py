@@ -1,5 +1,5 @@
 """One-time generator for W3 playbooks K070-K081, plus K082 (D-48). Playbooks cite rule IDs; they never restate rule text."""
-import json, os, sys; sys.exit("Frozen (D-NEXT): kb/ is the source of truth. See kb/tools/build/README.md.")
+import json, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 root = sys.argv[1]; kb = os.path.join(root, 'kb')
 ALL = ['greenfield', 'brownfield-feature', 'brownfield-audit']
 AUD = ['brownfield-audit']

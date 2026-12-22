@@ -1,5 +1,5 @@
 """One-time generator for W2 documents: K032-K038, K045, K025, K062, K110."""
-import csv, json, os, sys; sys.exit("Frozen (D-NEXT): kb/ is the source of truth. See kb/tools/build/README.md.")
+import csv, json, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 root, wstg_path = sys.argv[1], sys.argv[2]
 kb = os.path.join(root, 'kb')
 reg = {r['concept_id']: r for r in csv.DictReader(open(os.path.join(root, 'discovery', 'concept-register.csv'), encoding='utf-8'))}

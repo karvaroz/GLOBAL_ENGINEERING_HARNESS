@@ -8,9 +8,9 @@ These scripts generated `kb/`. The six KB generators are frozen (see "Frozen" be
 
 **Frozen files (D-33, 2026-11-17):** every file `gen_w2_docs.py` writes (K025, K032–K038, K045, K062, K110). It skips them when they exist (`FROZEN_ALL`).
 
-**Frozen files (D-37, 2026-11-17):** playbooks K071, K077, K078 and K079 (`FROZEN` in `gen_w3_playbooks.py`). Schemas and fixtures were then still regenerated from `gen_w1_schemas.py` and `gen_fixtures.py`, until the freeze (D-NEXT).
+**Frozen files (D-37, 2026-11-17):** playbooks K071, K077, K078 and K079 (`FROZEN` in `gen_w3_playbooks.py`). Schemas and fixtures were then still regenerated from `gen_w1_schemas.py` and `gen_fixtures.py`, until the freeze (D-100).
 
-## Frozen (D-NEXT)
+## Frozen (D-100)
 
 The six KB generators (`gen_w1_data.py`, `gen_w1_docs.py`, `gen_w1_schemas.py`, `gen_w2_docs.py`, `gen_w3_playbooks.py`, `gen_fixtures.py`) exit without writing. They no longer reproduce `kb/`: approved changes since `cbde57a` were made in `kb/` directly. Every file in `kb/`, including the schemas, `vocabularies.json`, `catalog.json` and the fixtures, is edited there, and `kb_check.py` checks consistency. The scripts stay as the record of how `kb/` was first built.
 

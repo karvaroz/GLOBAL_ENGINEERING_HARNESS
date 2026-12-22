@@ -1,5 +1,5 @@
 """Generator for W1 JSON Schemas K087-K097 (post-review version). Output is canonical afterwards."""
-import json, os, sys; sys.exit("Frozen (D-NEXT): kb/ is the source of truth. See kb/tools/build/README.md.")
+import json, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 d = os.path.join(sys.argv[1], '06-schemas')
 C = 'common.defs.schema.json#/$defs/'
 def ref(n): return {"$ref": C + n}

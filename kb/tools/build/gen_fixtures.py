@@ -1,6 +1,6 @@
 """Write schema sample fixtures: kb/tools/fixtures/<schema-stem>/{valid,invalid}-<name>.json.
 Each invalid fixture targets one rule; its name says which."""
-import json, os, sys; sys.exit("Frozen (D-NEXT): kb/ is the source of truth. See kb/tools/build/README.md.")
+import json, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 base = os.path.join(sys.argv[1], 'tools', 'fixtures')
 def W(schema, name, obj):
     d = os.path.join(base, schema); os.makedirs(d, exist_ok=True)
