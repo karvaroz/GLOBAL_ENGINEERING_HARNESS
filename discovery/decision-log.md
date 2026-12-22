@@ -1803,7 +1803,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-99); `kb/tools/build/` unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` (also replaces the placeholder in the six scripts and the README) |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — Waiver WVR-002: Gitleaks false positives in the Top 10:2025 CWE data (2026-12-22)
+## D-101 — Waiver WVR-002: Gitleaks false positives in the Top 10:2025 CWE data (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/gitleaks-top10-pack.md` (owner request in session; harness note 20261222-161718-4c3ab8c6) · **Decision:** "Approve, 6 and 3 months" (G1 and G2; waiver expires 2027-06-22, review 2027-03-22), then "End of today" for the approval itself; approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:23-05:00), the message time was not available.
 
@@ -1814,5 +1814,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | No KB document changed |
 | Evidence basis (AI-INSTR-004) | `observed`: Gitleaks working-tree and history scans of `main` at 938a0eb |
 | Proof | After G1 and G2: Gitleaks reports 0 findings outside `.claude/` in working-tree mode and in history mode; WVR-001 and WVR-002 validate against `waiver.schema.json`; kb_check 0 FAIL. Harness note 20261222-161718-4c3ab8c6 moved to `processed/` |
-| Review | Pending |
-| Status | Applied on branch `gitleaks-top10`; not merged |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of b4bd201 with a separate security pass (CQ-REVIEW-004): approve, no blocking comments. Security pass: the matched value equals the SHA-256 of the public page fetched at the pinned commit 3a31f35, so it is not a credential; each fingerprint is one file, one rule, one line; the history entries name the only commit that touched the files; a scan without `.gitleaksignore` reports exactly these two plus the WVR-001 line, so nothing else is hidden. Gitleaks 0 findings in both modes (141 commits). Non-blocking: `granted_at` is a date only, as in WVR-001 |
+| Merge | Branch already contained `main` (D-100); `.gitleaksignore`, the waiver register and the two files unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |

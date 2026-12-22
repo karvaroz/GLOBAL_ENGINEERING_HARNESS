@@ -1,6 +1,6 @@
 # Gitleaks False Positives in the Top 10:2025 CWE Data — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the Gitleaks findings"); harness note 20261222-161718-4c3ab8c6, recorded during D-100 · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1 and G2
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the Gitleaks findings"); harness note 20261222-161718-4c3ab8c6, recorded during D-100 · **Decision ID if approved:** D-101 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-101), G1 and G2
 
 Nothing was changed in the repository before the decision.
 
