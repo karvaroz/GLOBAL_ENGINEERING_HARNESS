@@ -145,9 +145,13 @@ UXREF_FIELDS = ['Pattern', 'Source products', 'Evidence type', 'Status', 'Last r
                 'Why it works', 'When to use', 'When not to use', 'Responsive behaviour', 'Accessibility',
                 'Implementation notes', 'Evidence and caveats']
 
+DPREF_FIELDS = ['Pattern', 'Decision it answers', 'Options', 'Trade-offs', 'When to use', 'When not to use',
+                'Failure modes', 'Related KB rules', 'Evidence type', 'Status', 'Last reviewed', 'Sources',
+                'Evidence and caveats']
 
-def uxref_problems(body, today):
-    """CHK-KB-UXREF (D-75): K112 entries carry every field with a value, known values, a source URL when
+
+def uxref_problems(body, today, field_list=None):
+    """CHK-KB-UXREF (D-75), and CHK-KB-DPREF (D-78) with field_list=DPREF_FIELDS: K112 / K114 entries carry every field with a value, known values, a source URL when
     verified, a review date that is neither in the future nor over 12 months old, unique IDs listed in the Index."""
     probs = []
     if '\n## Entries' not in body:
@@ -166,10 +170,10 @@ def uxref_problems(body, today):
         if f'`{eid}`' not in index:
             probs.append(f"{eid}: not listed in the Index")
         fields = dict(re.findall(r'^- \*\*([^*]+):\*\*[ ]?(.*)$', chunk, re.M))
-        missing = [f for f in UXREF_FIELDS if f not in fields]
+        missing = [f for f in (field_list or UXREF_FIELDS) if f not in fields]
         if missing:
             probs.append(f"{eid}: missing {', '.join(missing)}")
-        empty = [f for f in UXREF_FIELDS if f in fields and f != 'Sources' and not fields[f].strip()]
+        empty = [f for f in (field_list or UXREF_FIELDS) if f in fields and f != 'Sources' and not fields[f].strip()]
         if empty:
             probs.append(f"{eid}: empty {', '.join(empty)}")
         if not re.match(r'^[a-z-]+/[a-z0-9-]+$', eid):
@@ -766,6 +770,24 @@ def main():
                 rep.add('CHK-KB-UXREF', 'WARN', '; '.join(_p), blocking=False)
             else:
                 rep.add('CHK-KB-UXREF', 'PASS', f"{_n} K112 entries complete, verified and reviewed within 12 months")
+
+    # --- Distributed design pattern reference (D-78): K114 entries, same checks as K112 with K114's fields; report-only ---
+    k114 = docs.get('K114')
+    if k114 and k114['status'] == 'written':
+        _today = datetime.date.today()
+        _plant = '## Index\n`a/b`\n\n## Entries\n\n### a/b\n- **Pattern:** p\n- **Status:** `verified`\n- **Last reviewed:** 2026-01-01\n'
+        _probe = ' | '.join(uxref_problems(_plant, _today, DPREF_FIELDS))
+        _miss = [w for w in ('missing Decision it answers', 'verified without a source URL') if w not in _probe]
+        if _miss:
+            rep.add('CHK-KB-DPREF', 'FAIL', f"self-test: planted problems not caught: {', '.join(_miss)}")
+        else:
+            _body = bodies.get(k114['path'], '')
+            _n = _body.split('\n## Entries', 1)[-1].count('\n### ')
+            _p = uxref_problems(_body, _today, DPREF_FIELDS)
+            if _p:
+                rep.add('CHK-KB-DPREF', 'WARN', '; '.join(_p), blocking=False)
+            else:
+                rep.add('CHK-KB-DPREF', 'PASS', f"{_n} K114 entries complete, verified and reviewed within 12 months")
 
     # --- Playbook consistency (W6 pilot F5/F6, D-39): skill outputs vs Outputs table; depends_on vs context + outputs ---
     if playbooks:
