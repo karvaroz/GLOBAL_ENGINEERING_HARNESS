@@ -1714,13 +1714,26 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-93); K099 unchanged on `main`, so 1.3.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
+## D-95 — GOV-EVID-018 Verification line aligned with K013 OUT_OF_SCOPE (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/k012-verification-focus-pack.md` (owner request in session, following D-94 review comment N1) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:57-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K012 2.0.1 → 2.0.2 | GOV-EVID-018 Verification line: a not-assessed entry names the scope exclusion, the declared focus it falls outside, or the receiving playbook, matching K013 (D-93) and K099 T11 (D-94) (G1) |
+| Versions | PATCH as approved: Verification-line correction, no obligation changed |
+| Evidence basis (AI-INSTR-004) | `reported`: D-94 independent review comment N1; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 6f4326a: approve, no blocking comments. Non-blocking: K074 (dead-code-and-wiring-audit.md:145) still names only the exclusion, which is correct there because K074 declares no focus; align it if one is ever added. A search found no other narrow wording in `kb/` |
+| Merge | Branch already contained `main` (D-94); K012 unchanged on `main`, so 2.0.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
 ## D-96 — Harness inbox 2026-12-22 (eleventh): decision ID assignment reads every file before writing any (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-11-pack.md` (1 harness note, 2026-12-22, kind `check`, from the D-92 independent review) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:53-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
-| ID | D-96, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure); first assigned D-95, renumbered when another branch merged D-95 (GOV-TRC-007 verification focus) into `main` first. The branch started from local `main` with D-93; local `main` then took D-94 (K099 T11 Reference column), merged into this branch before assignment. Neither was pushed at the time, and neither touches a file this change does except this log |
+| ID | D-96, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure); first assigned D-95, renumbered when another branch merged D-95 (GOV-EVID-018 Verification line) into `main` first, per GOV-TRC-007. The branch started from local `main` with D-93; local `main` then took D-94 (K099 T11 Reference column), merged into this branch before assignment. Neither was pushed at the time, and neither touches a file this change does except this log |
 | `kb/tools/kb_check.py` | `assign_decision_id` reads every file that holds a placeholder before writing any; a file that is not valid UTF-8 raises `ValueError` naming it, and nothing is written. New self-test case: a valid and a non-UTF-8 file, each with a placeholder; the assignment fails naming the bad file and the valid file keeps its placeholder (G1) |
 | KB documents | None changed; no version effect |
 | Deviations from the pack | Self-test file placement: the bad file is `kb/tools/z.py`, scanned after the valid `kb/tools/y.py` (review B1). Pack wording corrected: the command line printed a one-line error that did not name the file, not a traceback (review N1) |
