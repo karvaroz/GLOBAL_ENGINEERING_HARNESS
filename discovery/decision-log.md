@@ -1785,3 +1785,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of c4d74d5: approve, no blocking comments, no deviations from the pack. UNCLEAR passes only at INCONCLUSIVE or UNVERIFIED at every `disposition_confidence`; DEAD and findings without `dead_code` unchanged; all 3 valid fixtures pass and each of the 9 invalid fixtures fails only on its own rule. Non-blocking: the new fixture ends with a newline (N1, cosmetic); `gen_fixtures.py` still writes the old fixture (N3, already left open) |
 | Merge | Branch already contained `main` (D-98); K074, the finding schema and its fixtures unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-100 — KB generators frozen; `kb/` is the source of truth (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/generators-drift-pack.md` (owner request in session, left open in D-99) · **Decision:** "Approve, end of today" (G1 and G2); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:16-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| Six KB generators | `gen_w1_data.py`, `gen_w1_docs.py`, `gen_w1_schemas.py`, `gen_w2_docs.py`, `gen_w3_playbooks.py`, `gen_fixtures.py`: the existing `import … sys` line now ends with `sys.exit(...)`, so each exits before writing; no line added, so Gitleaks suppression WVR-001 (`gen_w3_playbooks.py` line 634) still matches (G1) |
+| `kb/tools/build/README.md` | "Rebuild order" replaced by "Frozen": `kb/` is the source of truth; the byte-for-byte claim removed; `gen_asvs_data.py` (D-60) and `gen_top10_cwe.py` (D-84) stay runnable (G2) |
+| Versions | No KB document changed; tooling only |
+| Evidence basis (AI-INSTR-004) | `observed`: a scratch run of the six generators on `main` at 515c492 overwrote 10 files (catalog K112–K114, vocabularies D-79 and D-89, finding schema D-89 to D-99, K072–K075, the D-99 fixture) |
+| Regression proof | After G1, each of the six generators, run on a scratch copy of the branch, exited with code 1 and the freeze message, and changed no file |
+| Not checked | `gen_asvs_data.py` and `gen_top10_cwe.py` were not run (they need the external release files) |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 7390be0: request changes, 1 blocking. Fixed: README line 3 still said the scripts are kept so the KB can be regenerated (B1, GOV-SSOT-003); line 11 still said schemas and fixtures regenerate (N1); this entry now records the regression proof (N2). Confirmed: each generator exits 1 and writes nothing; WVR-001 line 634 unchanged; the two Gitleaks findings (`gen_top10_cwe.py:15`, `top10-2025-cwe.json:6`) already exist on `main` (N3, harness note recorded) |
+| Re-review | CQ-REVIEW-008 of 4037d8f: approve; B1 and N1 resolved, README consistent with the code, nothing else changed. Non-blocking: line 11 lost the historical note on D-37 requirement fields (cosmetic) |
+| Merge | Branch already contained `main` (D-99); `kb/tools/build/` unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` (also replaces the placeholder in the six scripts and the README) |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |

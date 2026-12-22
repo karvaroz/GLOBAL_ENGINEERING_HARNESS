@@ -1,6 +1,6 @@
 """One-time generator for W1 governance Markdown documents.
 Rule provenance (sources) is pulled from discovery/concept-register.csv so it matches the audit exactly."""
-import csv, os, sys
+import csv, os, sys; sys.exit("Frozen (D-100): kb/ is the source of truth. See kb/tools/build/README.md.")
 root = sys.argv[1]
 kb = os.path.join(root, 'kb')
 reg = {r['concept_id']: r for r in csv.DictReader(open(os.path.join(root, 'discovery', 'concept-register.csv'), encoding='utf-8'))}
