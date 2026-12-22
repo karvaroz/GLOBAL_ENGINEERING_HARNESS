@@ -1,7 +1,8 @@
 """Harness notes: record a gap, wrong rule or preference found in any session, outside git.
 
 Notes are small JSON files in an inbox (default ~/.claude/engineering-harness/inbox/). A later review
-in the harness repo reads them; handled notes move to inbox/processed/ and are never counted as pending.
+in the harness repo reads them; a review claims the notes its pack covers by moving them to inbox/claimed/<pack>/,
+and handled notes move to inbox/processed/. Neither is counted as pending; `list` also shows claimed notes.
 
 Usage:
   python3 -I kb/tools/harness_note.py add --kind gap|wrong-rule|check|tool|preference --summary TEXT
@@ -12,7 +13,8 @@ Usage:
 
 `add` prints the note path (exit 2 when the note is refused: unknown kind, empty or over-long summary,
 or text matching a secret pattern; the matched value is never echoed). `status` prints one reminder line
-when 5 or more notes are pending or the oldest is over 14 days old, otherwise nothing; it always exits 0.
+when 5 or more notes are pending or the oldest is over 14 days old, and one more when a pack folder under
+claimed/ was claimed over 14 days ago, otherwise nothing; it always exits 0.
 Standard library only.
 """
 import argparse, contextlib, datetime, io, json, os, re, secrets, sys, tempfile
@@ -105,17 +107,40 @@ def pending(inbox):
     return sorted(notes, key=lambda n: n['date'])
 
 
+def claimed(inbox):
+    """Packs holding claimed notes: (pack folder name, claim date from the folder's mtime, notes), oldest first."""
+    root = os.path.join(os.path.expanduser(inbox), 'claimed')
+    packs = []
+    try:
+        names = sorted(os.listdir(root))
+    except OSError:
+        return packs
+    for name in names:
+        path = os.path.join(root, name)
+        if not os.path.isdir(path) or os.path.islink(path):
+            continue
+        notes = pending(path)
+        if notes:
+            packs.append((name, datetime.date.fromtimestamp(os.path.getmtime(path)), notes))
+    return sorted(packs, key=lambda p: p[1])
+
+
 def status_line(inbox, today):
-    """One reminder line, or '' when the inbox is quiet."""
+    """Reminder lines, or '' when the inbox is quiet."""
+    lines = []
     notes = pending(inbox)
-    if not notes:
-        return ''
-    oldest = notes[0]['date']
-    age = (today - datetime.date.fromisoformat(oldest)).days
-    if len(notes) < REMIND_COUNT and age <= REMIND_DAYS:
-        return ''
-    return (f'Harness inbox: {len(notes)} pending notes (oldest {oldest}). '
-            'Review them in the harness repo: "review the harness inbox".')
+    if notes:
+        oldest = notes[0]['date']
+        age = (today - datetime.date.fromisoformat(oldest)).days
+        if len(notes) >= REMIND_COUNT or age > REMIND_DAYS:
+            lines.append(f'Harness inbox: {len(notes)} pending notes (oldest {oldest}). '
+                         'Review them in the harness repo: "review the harness inbox".')
+    stale = [p for p in claimed(inbox) if (today - p[1]).days > REMIND_DAYS]
+    if stale:
+        count = sum(len(p[2]) for p in stale)
+        lines.append(f'Harness inbox: {count} note{"" if count == 1 else "s"} claimed by undecided packs (oldest claimed {stale[0][1]}): '
+                     f'{", ".join(clean(p[0]) for p in stale)}. Decide or abandon them in the harness repo.')
+    return '\n'.join(lines)
 
 
 def self_test():
@@ -223,6 +248,30 @@ def self_test():
             return rc == 0 and out.getvalue() == ''
         check('status --bogus exits 0 silently', status_bogus)
         check('processed notes not counted', lambda: len(pending(proc)) == 1 and status_line(proc, today) == '')
+
+        cl = fresh('g')
+        pack = os.path.join(cl, 'claimed', 'inbox-x-pack')
+        for i in range(6):
+            add_note(pack, 'gap', f'c{i}')
+        check('claimed notes not pending', lambda: pending(cl) == [] and len(claimed(cl)) == 1)
+        check('fresh claim is quiet', lambda: status_line(cl, today) == '')
+        then = datetime.datetime.combine(today - datetime.timedelta(days=15), datetime.time(12))
+        os.utime(pack, (then.timestamp(), then.timestamp()))
+        check('15-day-old claim reminds', lambda: 'inbox-x-pack' in status_line(cl, today)
+              and '6 notes claimed' in status_line(cl, today))
+
+        def list_claimed():
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = main(['list', '--inbox', cl])
+            text = out.getvalue()
+            return rc == 0 and 'claimed by inbox-x-pack' in text and all(f'  gap  -  c{i}' in text for i in range(6))
+        check('list shows claimed notes', list_claimed)
+
+        sym = fresh('h')
+        add_note(os.path.join(sym, 'elsewhere'), 'gap', 's0')
+        os.makedirs(os.path.join(sym, 'claimed'))
+        os.symlink(os.path.join(sym, 'elsewhere'), os.path.join(sym, 'claimed', 'linked-pack'))
+        check('symlinked pack folder skipped', lambda: claimed(sym) == [])
     return problems
 
 
@@ -276,6 +325,10 @@ def _main(argv):
     if args.cmd == 'list':
         for n in pending(args.inbox):
             print(f"{clean(n['date'])}  {clean(n['kind'])}  {clean(n.get('rule') or '-')}  {clean(n['summary'])}")
+        for name, day, notes in claimed(args.inbox):
+            print(f'claimed by {clean(name)} on {day}:')
+            for n in notes:
+                print(f"  {clean(n['date'])}  {clean(n['kind'])}  {clean(n.get('rule') or '-')}  {clean(n['summary'])}")
         return 0
     ap.print_usage(sys.stderr)
     return 2

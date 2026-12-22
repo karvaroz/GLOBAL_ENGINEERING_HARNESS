@@ -1639,3 +1639,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | CQ-REVIEW-008 of b482258: approve, no comments; the CONFIRMED constraint accepts and rejects the same set (20 probe findings, both versions) |
 | Merge | `main` merged into the branch (D-88 added); decision-log conflict resolved, main's entries first; versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Re-review and merge"): merged to `main`. Not pushed |
+
+## D-90 — Harness inbox 2026-12-22 (ninth): PERF-ENG-006 cites ARC-DES-003 and PERF-ENG-008, claimed notes listed and reminded (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-9-pack.md` (3 harness notes, 2026-12-22, from the D-88 independent review) · **Decision:** "Approve all" (G1, G2); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:31-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | D-90, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure). Local `main` took D-89 (candidate log fields) while this was applied, unpushed at the time; merged into this branch before review |
+| K046 3.0.0 → 4.0.0 | PERF-ENG-006 statement and Verification cite ARC-DES-003 (a measurement, an incident or a requirement) and PERF-ENG-008's terms for capacity estimates instead of restating them; a direct requirement now counts, and an `ASSUMPTION`-based estimate counts once approved or confirmed; dated Note extended (G1) |
+| `kb/tools/harness_note.py` | `list` also shows notes claimed by packs, grouped by pack folder with the claim date (folder modification time); `status` adds one line when a pack folder was claimed over 14 days ago; three self-test cases plus a `list` case (G2) |
+| harness-review skill | Phase 1 step 1: `list` shows claimed notes too; the pack says if another pack still holds notes; Decisions line cites this decision (G2) |
+| Deviations from the pack | None in content. The tool's docstring does not cite this decision: the merge-time ID assignment scans only `.md` and `.json` files, recorded as a harness note (kind `check`). Known limitation: the claim date is the pack folder's modification time, so adding or removing a file in that folder (a partial move to `processed/`, a stray file) restarts the 14-day clock |
+| Evidence basis (AI-INSTR-004) | G1 and G2 reported (D-88 independent review). G2 also observed: `harness_note.py --self-test` passes, and `status --today 2027-01-10` on the live inbox printed the claimed-notes line for this pack. No trial ran |
+| Notes | 3 notes moved from `claimed/inbox-2026-12-22-9-pack/` to `processed/` |
+| Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 3baedfb: request changes, 1 blocking. B1: local `main` held D-89, unpushed, conflicting in this log. Fixed: merged local `main` at 013e3da. Non-blocking applied: N1 skill step 11 wording; N2 pack naming sentence; N4 `list` self-test asserts each claimed summary; N5 self-test for a symlinked pack folder (mutation check: removing the symlink guard now fails it); N6 singular "note". N3 recorded as a known limitation; N7 accepted (`status` stays silent on failure) |
+| Re-review | Per CQ-REVIEW-008, same reviewer, 0c7705a: approve, no blocking comments; D-89 entry intact, symlink mutation caught, dry run of `--assign-decision-id D-90` passed (26 pass, 0 fail) |
+| Status | Done 2026-12-22; merge pending the owner |
