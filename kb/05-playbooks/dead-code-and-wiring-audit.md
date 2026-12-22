@@ -6,12 +6,12 @@ domains: [CQ-DEAD]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
 related: [K071, K075]
-sources: [D01, D04 §3, decision-log D-11 D-13]
+sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -133,6 +133,17 @@ Use repository evidence, commit history, documentation, migrations and tests.
 
 Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not aim for 100% code utilization.** Components may legitimately exist for internal, administrative, security, external-integration or operational purposes.
 
+**Candidate log (GOV-EVID-018, D-NEXT).** The master table is this playbook's candidate log (K099 T11). T2 item 13 points to it, and no separate T11 table is written. Each `disposition` maps to one `candidate_outcome` (K013):
+
+| `disposition` | `candidate_outcome` | Outcome reference in the row |
+|---|---|---|
+| CONNECTED | RULED_OUT | The verified connection: the caller, consumer or workflow step found in step B, with its location |
+| MANUAL | RULED_OUT | Where the intended manual or external use is documented (step E) |
+| MISSING_UI, MISSING_CALLER, MISSING_WORKER, INCOMPLETE, DUPLICATE, OBSOLETE, DEAD | FINDING | The finding ID (K090, `dead_code` extension) |
+| UNCLEAR | FINDING | The finding ID; its confidence is LIKELY, INCONCLUSIVE or UNVERIFIED, and it names the evidence that would settle it (GOV-EVID-018) |
+
+Every candidate is investigated (completion criteria), so K074 has no OUT_OF_SCOPE or HANDED_OFF rows unless the user's `candidates` input or scope excludes some. An excluded candidate gets a row with that outcome and no `disposition`.
+
 ### E. Backlog and hand-off
 
 - Write tasks P0–P3 (K091). Every task created here fills `depends_on`, `acceptance_criteria`, `tests` and `risks` (D01 §5E). Removals use `type: REMOVAL` with a named `deletions` list; approval comes later, before implementation (GOV-AUTH-005).
@@ -145,7 +156,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
-| Investigation report | K099 T2 + master table | `docs/reviews/dead-code-investigation.md` |
+| Investigation report | K099 T2, with the master table as its candidate log (T11) | `docs/reviews/dead-code-investigation.md` |
 | Findings | K090 with `dead_code` extension | `docs/registers/findings` |
 | Backlog | K091 | `docs/registers/tasks` |
 
@@ -164,8 +175,8 @@ Default locations apply only where the project has no owner artifact for that in
 
 **Master table:**
 
-| # | Component | Intended purpose | Current usage | Missing connection / root cause | Classification | Confidence | Recommended action |
-|---|---|---|---|---|---|---|---|
+| # | Component | Intended purpose | Current usage | Missing connection / root cause | Classification | Confidence | Outcome reference | Recommended action |
+|---|---|---|---|---|---|---|---|---|
 
 Then list:
 

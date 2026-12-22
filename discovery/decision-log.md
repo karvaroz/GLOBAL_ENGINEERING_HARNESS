@@ -1656,3 +1656,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 3baedfb: request changes, 1 blocking. B1: local `main` held D-89, unpushed, conflicting in this log. Fixed: merged local `main` at 013e3da. Non-blocking applied: N1 skill step 11 wording; N2 pack naming sentence; N4 `list` self-test asserts each claimed summary; N5 self-test for a symlinked pack folder (mutation check: removing the symlink guard now fails it); N6 singular "note". N3 recorded as a known limitation; N7 accepted (`status` stays silent on failure) |
 | Re-review | Per CQ-REVIEW-008, same reviewer, 0c7705a: approve, no blocking comments; D-89 entry intact, symlink mutation caught, dry run of `--assign-decision-id D-90` passed (26 pass, 0 fail) |
 | Status | Done 2026-12-22; merge pending the owner |
+
+## D-NEXT — K074 master table as its candidate log (GOV-EVID-018) (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/k074-candidate-log-mapping-pack.md` (owner request in session, following D-89 review comment 3) · **Decision:** "Approve, end of today" (G1 and G2); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:40-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K074 1.0.0 → 1.1.0 | "Candidate log" subsection at the end of step D: the master table is the T11 log, with a `disposition` → `candidate_outcome` mapping (CONNECTED and MANUAL → RULED_OUT; the missing, incomplete, duplicate, obsolete and dead values → FINDING; UNCLEAR → FINDING not CONFIRMED); master table gains `Outcome reference`; Outputs row names the master table as the candidate log (G1) |
+| K099 1.3.0 → 1.3.1 | T11: a playbook with its own complete candidate register uses it, states its mapping and writes no second list (G2) |
+| Versions | K074 MINOR as approved: no procedure step added (D-88); the outcome duty comes from GOV-EVID-018, and the change replaces a second list with a mapping |
+| Evidence basis (AI-INSTR-004) | `reported`: D-89 independent review comment 3; no trial ran |
+| Status | Applied on branch `k074-candidate-log`; not merged, not pushed |
