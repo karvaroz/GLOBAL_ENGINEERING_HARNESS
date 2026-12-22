@@ -179,7 +179,7 @@ Every security or defect candidate that an agent raises during an assessment, wh
 - ruled out, naming the control that prevents it, where that control is (file and line, or the observed behaviour), and the evidence that it runs on every path that can reach the issue;
 - not assessed here: out of scope (GOV-PRIN-014), or handed to the playbook named for it, as discovery does with its candidates.
 
-Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share one outcome. None of these rules a candidate out on its own: general trust in a library, framework or helper; the absence of a tool alert; or one failed probe. A candidate is never dropped without one of these outcomes. When a tool's report is validated through K075, a candidate marked FALSE_POSITIVE also meets the ruled-out evidence above.
+Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share one outcome. None of these rules a candidate out on its own: general trust in a library, framework or helper; the absence of a tool alert; or one failed probe. A candidate is never dropped without one of these outcomes. When a tool's report is validated through K075, a candidate marked FALSE_POSITIVE must also meet the ruled-out evidence above.
 
 - **Concepts:** —
 - **Sources:** discovery/inbox-2026-12-22-2-pack.md; decision-log D-79; idea adapted from github.com/usestrix/strix `strix/skills/analysis/counterevidence.md` (Apache-2.0, commit 60da59c)
@@ -192,7 +192,7 @@ Candidates with one root cause, such as repeated alerts of one rule on one code 
 
 ### GOV-EVID-019 · MUST
 
-Rate a finding's severity (K013) on the impact its evidence demonstrates, not on the worst case that a further, unproven chain could reach. Critical and High need evidence of the exploit or failure path and of its impact. For a finding whose path is not established (confidence LIKELY, INCONCLUSIVE or UNVERIFIED), rate the proven part, name the missing step, and record in the finding the severity it would have if that step were proven, so triage does not lose it.
+Rate a finding's severity (K013) on the impact its evidence demonstrates, not on the worst case that a further, unproven chain could reach. Critical and High need evidence of the exploit or failure path and of its impact. For a finding whose path is not established (confidence LIKELY, INCONCLUSIVE or UNVERIFIED), rate the proven part, name the missing step, and record in the finding's description the severity it would have if that step were proven, so triage does not lose it.
 
 - **Concepts:** —
 - **Sources:** discovery/inbox-2026-12-22-2-pack.md; decision-log D-79; GOV-PRIN-018; idea adapted from github.com/usestrix/strix `strix/skills/analysis/severity_calibration.md` (Apache-2.0, commit 60da59c)
