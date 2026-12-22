@@ -131,7 +131,7 @@
     },
     "severity_if_proven": {
       "$ref": "common.defs.schema.json#/$defs/severity",
-      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-89). Never below severity (D-NEXT)."
+      "description": "The severity the finding would have if unproven_step were proven; severity rates the proven part (GOV-EVID-019, D-89). Never below severity (D-97)."
     },
     "security": {
       "type": "object",

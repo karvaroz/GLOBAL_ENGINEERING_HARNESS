@@ -1,6 +1,6 @@
 # K090: `severity_if_proven` Never Below `severity` — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the severity_if_proven check"), an open item since D-89 · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), G1
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the severity_if_proven check"), an open item since D-89 · **Decision ID if approved:** D-97 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-97), G1
 
 Nothing was changed in `kb/` before the decision.
 
@@ -40,7 +40,7 @@ Item shape (High shown):
 }
 ```
 
-The `severity_if_proven` description gains: "Never below `severity` (D-NEXT)."
+The `severity_if_proven` description gains: "Never below `severity` (D-97)."
 
 New fixture `kb/tools/fixtures/finding/invalid-severity-if-proven-below-severity.json`: a copy of `valid-likely-unproven-step.json` with `severity: High` and `severity_if_proven: Medium`. kb_check already runs every fixture, so this fixture becomes the regression proof. It must fail only on the new rule.
 

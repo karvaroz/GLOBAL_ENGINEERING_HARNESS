@@ -284,6 +284,18 @@ def _placeholder_tree_selftest():
             return 'assignment did not rewrite the tool file'
         if open(os.path.join(root, 'kb', 'tools', 'x.py'), encoding='utf-8').read() != '# cites D-2\n':
             return 'tool file not rewritten to D-2'
+        # A file that is not valid UTF-8 blocks the whole assignment; the readable file, scanned before it (y before z),
+        # keeps its placeholder, so a version that writes as it goes and stops at the bad file fails this test.
+        open(os.path.join(root, 'kb', 'tools', 'y.py'), 'w', encoding='utf-8').write('# cites D-NEXT\n')
+        open(os.path.join(root, 'kb', 'tools', 'z.py'), 'wb').write(b'# caf\xe9 D-NEXT\n')
+        try:
+            assign_decision_id(root, 'D-2')
+            return 'assignment went ahead despite a file that is not valid UTF-8'
+        except ValueError as x:
+            if os.path.join('kb', 'tools', 'z.py') not in str(x):
+                return f'error does not name the unreadable file: {x}'
+        if open(os.path.join(root, 'kb', 'tools', 'y.py'), encoding='utf-8').read() != '# cites D-NEXT\n':
+            return 'a readable file was rewritten although the assignment failed'
     repo = os.path.dirname(os.path.dirname(os.path.dirname(SELF)))
     if any(os.path.realpath(os.path.join(repo, r)) == SELF for r, _ in placeholder_files(repo)):
         return 'the checker reported its own file'
@@ -303,13 +315,18 @@ def assign_decision_id(root, new_id):
     nums = [int(n) for n in re.findall(r'^## D-(\d+) ', log, re.M)]
     if nums and int(new_id[2:]) != max(nums) + 1:
         raise ValueError(f'{new_id} is not the next free ID: the log ends at D-{max(nums)}')
-    done = []
+    # Read every file before writing any, so the assignment rewrites all of them or none (inbox 2026-12-22 eleventh pack, G1).
+    texts, unreadable = {}, []
     for rel, _ in hits:
-        fp = os.path.join(root, rel)
-        text = open(fp, encoding='utf-8').read()
-        open(fp, 'w', encoding='utf-8').write(PLACEHOLDER.sub(new_id, text))
-        done.append(rel)
-    return done
+        try:
+            texts[rel] = open(os.path.join(root, rel), encoding='utf-8').read()
+        except UnicodeDecodeError:
+            unreadable.append(rel)
+    if unreadable:
+        raise ValueError('not valid UTF-8, nothing assigned: ' + ', '.join(unreadable))
+    for rel, text in texts.items():
+        open(os.path.join(root, rel), 'w', encoding='utf-8').write(PLACEHOLDER.sub(new_id, text))
+    return list(texts)
 
 
 def main():
