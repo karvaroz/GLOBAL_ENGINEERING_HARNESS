@@ -68,6 +68,7 @@ Source content that waits for a technology profile that is deferred or not yet s
 | 1. Deno | Edge-function runtime (auth stays in K060 SEC-SUPA-009); `deno lint` / `fmt` / `check`; permission flags; tooling gap for dependency and licence checks | D06 §6; D09 §2; licence-policy-and-gaps-pack.md B.3 |
 | 2. AWS agent toolkit | Global skills and an MCP server installed by the toolkit's setup; its `@latest` pin conflicts with AI-LLMSEC-005; the setup writes rules into instruction files that AI-INSTR-001 says are generated | Harness note 2026-12-01; D-71 |
 | 3. Power BI | Power BI Desktop, semantic models and the Power BI authoring MCP server: no KB content | Harness note 2026-12-02; D-71 |
+| 4. Go | Deferred until a Go project is in scope (GOV-PRIN-007). Candidates, verified 2026-12-22: `govulncheck` as the stack-native dependency audit (BSD-3-Clause), gosec as SAST beside Semgrep (Apache-2.0), staticcheck as lint (MIT); OWASP Go-SCP (CC BY-SA 4.0, last commit `e6c92359`, 2024-05-31) as background only, since it is too old to pin as a standard and the OWASP Developer Guide stays the general reference (D-29) | Harness note 2026-12-22; D-84 |
 
 **Done (D-66):** K065 Next.js took its waiting content: `tsc` and ESLint conventions (FE-NEXT-003, GAP-CODE for TypeScript), frontend architecture specifics (FE-NEXT-001, FE-NEXT-002), Route Handlers and Server Actions as endpoints (SEC-NEXT-001, SEC-NEXT-002) and client-exposed variables (SEC-NEXT-003).
 

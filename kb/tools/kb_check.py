@@ -729,11 +729,14 @@ def main():
                 unpinned.append(cells[0])
         # Universal standards must not cite core security/accessibility standards without a version.
         unversioned = re.compile(r'OWASP (Top 10|ASVS|WSTG|API Security Top 10)(?!:?\s*(?:20\d\d|v?\d|for ))')
+        unpinned_cs = re.compile(r'Cheat ?Sheets?(?: ?Series)?(?![^\n]{0,40}(?:pinned by commit|commit [0-9a-f]{7}|K110))', re.I)
         for f, b in bodies.items():
             if f == k110['path']:
                 continue
             for m in unversioned.finditer(b):
                 verrs.append(f"{f}: unversioned reference '{m.group(0)}'")
+            for m in unpinned_cs.finditer(b):  # D-84: the Cheat Sheet Series is cited through its K110 commit pin
+                verrs.append(f"{f}: Cheat Sheet Series cited without its commit pin '{m.group(0)}'")
         rep.add('CHK-KB-VERSIONS-PINNED', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or f"{len(rows)} standards listed with verified_on; no unversioned OWASP references in other documents")
         if unpinned:
             rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
