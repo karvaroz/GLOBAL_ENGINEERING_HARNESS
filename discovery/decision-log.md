@@ -1726,3 +1726,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 6f4326a: approve, no blocking comments. Non-blocking: K074 (dead-code-and-wiring-audit.md:145) still names only the exclusion, which is correct there because K074 declares no focus; align it if one is ever added. A search found no other narrow wording in `kb/` |
 | Merge | Branch already contained `main` (D-94); K012 unchanged on `main`, so 2.0.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-96 — Harness inbox 2026-12-22 (eleventh): decision ID assignment reads every file before writing any (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-11-pack.md` (1 harness note, 2026-12-22, kind `check`, from the D-92 independent review) · **Decision:** "Approve G1"; approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:53-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| ID | D-96, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure); first assigned D-95, renumbered when another branch merged D-95 (GOV-EVID-018 Verification line) into `main` first, per GOV-TRC-007. The branch started from local `main` with D-93; local `main` then took D-94 (K099 T11 Reference column), merged into this branch before assignment. Neither was pushed at the time, and neither touches a file this change does except this log |
+| `kb/tools/kb_check.py` | `assign_decision_id` reads every file that holds a placeholder before writing any; a file that is not valid UTF-8 raises `ValueError` naming it, and nothing is written. New self-test case: a valid and a non-UTF-8 file, each with a placeholder; the assignment fails naming the bad file and the valid file keeps its placeholder (G1) |
+| KB documents | None changed; no version effect |
+| Deviations from the pack | Self-test file placement: the bad file is `kb/tools/z.py`, scanned after the valid `kb/tools/y.py` (review B1). Pack wording corrected: the command line printed a one-line error that did not name the file, not a traceback (review N1) |
+| Evidence basis (AI-INSTR-004) | `observed`: before the change, a scratch tree reproduced the partial rewrite (`UnicodeDecodeError` after the valid file was rewritten). Mutation check, restored afterwards: writing each file during the read pass makes the self-test FAIL ("a readable file was rewritten although the assignment failed"). No trial ran |
+| Notes | 1 note moved from `claimed/inbox-2026-12-22-11-pack/` to `processed/` |
+| Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 56af919: request changes, 1 blocking. B1: the self-test's bad file was scanned before the valid one, so a version that writes as it goes and stops with a named error at the bad file passed. Fixed: the bad file now follows the valid one; that mutant and the original one-pass loop both make the self-test FAIL (each restored afterwards). Non-blocking: N1 pack wording corrected; N2 (a permission or directory error still gives a traceback, and a failure during the write pass can still leave a partial rewrite) accepted, the second already in the pack's section 5; N3 approval expiry noted |
+| Re-review | Per CQ-REVIEW-008, same reviewer, f22c4f1: approve, no blocking comments; the fail-fast mutant now fails the self-test, check 0 FAIL, dry run of `--assign-decision-id D-94` passed (26 pass, 0 fail) |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge and push"): merged to `main` and pushed, together with D-93, D-94 and D-95 |
