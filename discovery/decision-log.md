@@ -1831,3 +1831,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of e633dfe: approve, no blocking comments. Matches Option A apart from the added decision tag, rewritten at merge. Nothing contradicts the change; GOV-EVID-018's K075 sentence becomes a special case; the bar is workable for findings from a human review and for register entries. Non-blocking, left open: the tag in K013 sits next to GOV-EVID-018 and could read as that rule's decision; K073 step 6 still says only "not exploitable"; K075's `applicable_standards` does not list GOV-EVID-018. Corrected in this entry: the input no longer calls this an open item since D-83 |
 | Merge | Branch already contained `main` (D-101); K013 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — D-102 review follow-ups (K013, K073, K075) (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/d102-followups-pack.md` (owner request in session, three non-blocking comments from the D-102 review) · **Decision:** "Approve, end of today" (G1, G2 and G3); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:40-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 3.0.0 → 3.0.1 | FALSE_POSITIVE meaning: the D-102 tag moved to the end of the sentence, so it no longer reads as GOV-EVID-018's decision (G1) |
+| K073 1.0.3 → 1.0.4 | Step 6: a false positive's explanation carries the K013 FALSE_POSITIVE evidence (GOV-EVID-018); `applicable_standards` lists GOV-EVID-018; `sources:` cites this decision (G2) |
+| K075 2.0.0 → 2.0.1 | `applicable_standards` lists GOV-EVID-018; `sources:` cites D-102 and this decision (G3) |
+| Versions | PATCH for all three as the pack set: the obligation exists since D-83 and D-102; step 6 now points to it |
+| Evidence basis (AI-INSTR-004) | `reported`: D-102 review comments, confirmed by reading the files in session; no trial ran |
+| Review | Pending |
+| Status | Applied on branch `d102-followups`; not merged |
