@@ -6,12 +6,12 @@ domains: [PERF]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K012]
-related: [K030, K041, K042, K045, K047, K055, K111]
-sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16]
+related: [K030, K041, K042, K045, K047, K055, K083, K111, K114]
+sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16, decision-log D-85]
 supersedes: []
 ---
 
@@ -118,6 +118,7 @@ When a measurement is not available, state that it is missing and recommend how 
 - **Verification:** Performance reports label missing measurements and give an acquisition method.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
+- **Note:** This rule covers assessments of a running system. A design-time capacity estimate under PERF-ENG-008 is not a measurement and is labelled `ESTIMATE` (D-85).
 
 ### PERF-ENG-006 · MUST
 
@@ -144,15 +145,21 @@ Avoid premature optimization: do not optimize code that measurements have not sh
 - **Checks:** —
 - **Note:** Graded SHOULD because the source says "Avoid"; D-27 needed an explicit decision to treat a D10 "Avoid" as MUST.
 
-### PERF-ENG-008 · SHOULD
+### PERF-ENG-008 · MUST
 
-A design records the capacity assumptions its requirements imply: expected request rate, data volume and growth, bandwidth, and peak factor. Each is labelled as an estimate and gives its source (a requirement, a stakeholder, comparable usage). These estimates are design inputs, not measurements: PERF-ENG-005 applies as soon as the system or a prototype can be measured, and the estimate is then checked against the measurement.
+When a design under K083 sets performance or scale assumptions, record a capacity estimate in the design record:
+
+- the inputs (users, actions per user per day, payload and object sizes, retention period, read/write ratio, peak-to-average factor), each traced to a requirement ID or labelled `ASSUMPTION` (GOV-EVID-002);
+- the derived figures: average and peak requests per second, storage at the end of the retention period, bandwidth, and concurrent connections where they matter;
+- the arithmetic, so that a reviewer can redo it.
+
+Label every derived figure `ESTIMATE`. An estimate whose inputs all trace to approved requirements may serve as the requirement evidence that ARC-DES-003 asks for; one that rests on an `ASSUMPTION` input may not, until that assumption becomes an approved requirement or the approver confirms it in the design approval (GOV-AUTH-012). Once the system runs, replace the estimate with a measurement (PERF-ENG-001). Never cite an estimate as a measurement (PERF-ENG-005).
 
 - **Concepts:** —
-- **Sources:** discovery/inbox-2026-12-22-7-pack.md; decision-log D-85
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P1
 - **Origin:** new
 - **Status:** approved
-- **Verification:** Design record review (K083 step 2): each capacity figure is labelled as an estimate with its source; performance reports compare it with the measurement once one exists.
-- **Enforceability:** E-JUDG
+- **Verification:** The design record has a capacity section with traced inputs, labelled outputs and the arithmetic; an ADR that cites it as evidence for new infrastructure cites only requirement-traced figures.
+- **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve all"), G1; harness note of 2026-12-22 (the System Design playbook asks for scale assumptions, but no rule said how a design-time estimate relates to PERF-ENG-005).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").

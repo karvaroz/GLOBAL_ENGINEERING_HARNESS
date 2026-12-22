@@ -6,12 +6,12 @@ domains: [ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K012, K023]
-related: [K039, K046, K049, K052, K078, K031]
-sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8]
+related: [K039, K046, K049, K052, K078, K031, K114]
+sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85]
 supersedes: []
 ---
 
@@ -178,3 +178,16 @@ Before a design set is approved (GOV-AUTH-012), check it against itself and reco
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-DESIGN-CONSISTENT
 - **Note:** CHK-DESIGN-CONSISTENT is planned, report-only, after one pilot (K100); until then the checklist is applied by hand in K083 step 7. Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
+
+### ARC-DES-012 · MUST
+
+A write that must change more than one data store or service consistently states its consistency mechanism in an ADR (ARC-ADR-001): a single local transaction (preferred where the data can live together), two-phase commit, try-confirm/cancel, or a saga with compensating actions. For each step, the ADR names its compensation or why none is needed, what happens when the coordinator fails part-way, and the state a user sees in the meantime. "Eventually consistent" without a named mechanism does not meet this rule.
+
+- **Concepts:** —
+- **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P2
+- **Origin:** new
+- **Status:** approved
+- **Verification:** ADR review; the ARC-DES-011 cross-check finds each cross-store write in the data model and in an ADR.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** K114 entry `consistency/distributed-transactions` lists the options. Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").

@@ -1542,15 +1542,31 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Harness notes | The two notes of 2026-12-22 (`gap`, `tool`) moved to `processed/` |
 | Status | Applied 2026-12-22 on branch `harness-inbox-2026-12-22-3`, rebased onto main after D-83; kb_check 25 pass, 0 fail; check_outputs self-test PASS |
 
-## D-85 — Harness inbox 2026-12-22 (seventh): design-time capacity estimates, trial procedure, decision IDs across branches, version corrections (2026-12-22)
+## D-85 — System design: capacity estimates, multi-store consistency, money handling, distributed pattern reference (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/system-design-patterns-pack.md` (prompted by the unlicensed notes repository `liquidslr/system-design-notes`, used only as a pointer to topics and primary sources) · **Renumbered:** drafted and approved as D-78; renumbered at merge to D-84 and then D-85 because `main` had taken D-78 to D-84 (GOV-TRC-007) · **Decision:** "Approve as recommended" (P1–P4; U1 all, U2 (a) K055 section, U3 add the check, U4 card data out of scope). The approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014. granted_at is the system clock (2026-12-22T15:01-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K046 1.0.0 → 2.0.0 | PERF-ENG-008 (new MUST): design-time capacity estimate. Inputs are traced to requirements or labelled `ASSUMPTION`, outputs are labelled `ESTIMATE`, and the arithmetic is shown. Only requirement-traced figures count as ARC-DES-003 evidence. PERF-ENG-005 note added |
+| K030 2.0.0 → 3.0.0 | ARC-DES-012 (new MUST): a write that spans several stores or services names its consistency mechanism in an ADR |
+| K055 1.0.0 → 2.0.0 | BE-MONEY-001…004 (new MUSTs, apply only where money is handled): minor units or fixed decimal; double-entry, append-only ledger; end-to-end idempotency key and an `unknown` state on timeout; scheduled reconciliation. Card data (PCI DSS) is out of scope |
+| K083 1.0.0 → 1.1.0 | Step 2 records the capacity estimate in `docs/design/domain-model.md` and cites K114 entries in ADRs. Governing rules and skill block gain ARC-DES-012 and PERF-ENG-008. Conditional context row loads K114 |
+| K114 0.1.0 (new, draft) | `kb/08-references/distributed-design-patterns.md`: 9 entries. 2 are `verified` (Kafka delivery semantics, Fowler on event sourcing and CQRS) and 7 are `needs-review`, because their sources were unreachable or the PDFs could not be read as text. Catalog entry added |
+| K100 2.7.0 → 2.8.0, `kb_check.py` | CHK-KB-DPREF, report-only, with a self-test. It reuses the CHK-KB-UXREF logic with K114's field list |
+| Deviations from the pack | K114 stays draft rather than approved (kb-conventions §2.1 item 3; accepting a gap is the approver's decision, not given). K114 is loaded through Conditional context, not depends_on. K083 bump is MINOR. PERF-ENG-008 names who confirms an assumption. See the pack's addendum |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier): request changes, 4 blocking findings and 11 non-blocking. Fixed: D-85 entry added (B1); K114 set to draft (B2); untraced claims in the CQRS entry marked *(guidance)* (B3); K083 Conditional context row (B4); who confirms an assumption (N2); where the estimate goes (N3); SEC-ABUSE-001 wording (N5); feeds evidence note (N6); Kafka trace added to the pack's V7 result (N7); BE-MONEY Verification and E-TOOL note (N8); docstring (N10); single home for the ADR sentence, plus pack addendum (N11). Recorded as a harness note rather than fixed: the PERF-ENG-006 tension (N1). Not done: N4 (`ESTIMATE` / `ASSUMPTION` not added to K013), N9 (erasure versus append-only ledger, since the KB has no erasure rule), and N10's clean fixture |
+| Re-review | CQ-REVIEW-008: approve, all blocking findings resolved. Its nit applied: the Conditional context row says K114 is draft. The N1 harness note is confirmed in the inbox (`20261222-150949-26593769`). Left open: where the capacity estimate lives (better as a future K099 template section) |
+| Status | Done 2026-12-22. Merged `main` at 83e5983 (D-78 to D-83) and then at 76bfcd9 (D-84, OWASP sources) into the branch: K083 1.1.0 (D-78 grilling) → 1.2.0, K100 2.9.0 (D-84) → 2.10.0; then merged into `main` |
+
+## D-86 — Harness inbox 2026-12-22 (seventh): design-time capacity estimates, trial procedure, decision IDs across branches, version corrections (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-7-pack.md` (6 harness notes, 2026-12-22) · **Decision:** "Approve all" (G1–G5); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. G5 timing: "Apply G1–G4 now", given while branch `harness-inbox-2026-12-22-4` was unmerged. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:08-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
-| ID | D-85. While this was applied, `main` gained D-83 (branch `harness-inbox-2026-12-22-5`, written as D-79) and D-84 (branch `-3`, written as D-81 and then D-83). Checked again against `main` at 76bfcd9 before merge under G4 and GOV-TRC-007: D-85 is the next free ID and no unmerged `harness-inbox-*` branch holds an ID |
-| K046 1.0.0 → 1.1.0 | PERF-ENG-008 (new SHOULD): design-time capacity assumptions recorded as labelled estimates with their source, checked against measurement once one exists; PERF-ENG-005 unchanged (G1) |
-| K083 1.1.0 → 1.1.1 | Step 2 cites PERF-ENG-008 (G1) |
+| ID | D-86. Applied as D-85; while it waited for merge, `main` gained D-83 (branch `harness-inbox-2026-12-22-5`), D-84 (branch `-3`) and then another D-85 (system design patterns). Renumbered D-85 → D-86 under GOV-TRC-007 (this branch merged later), checked against `main` at d82575c |
+| K046, K083 (G1) | Not applied: `main`'s D-85 had already added PERF-ENG-008 as a MUST rule that covers G1 in full (traced inputs, labelled `ESTIMATE`, arithmetic, replaced by measurement under PERF-ENG-005) and the K083 step 2 pointer. The approved G1 text (a SHOULD with the same ID) would have duplicated the ID and weakened it, so `main`'s text was kept |
 | K013 1.1.0 → 2.0.0 | `edit_effect`: CONFOUNDED no longer includes "a single pair of runs is all the evidence"; run count goes into `confidence` (one pair at most LIKELY; a single pair with no difference is NO_OBSERVED_EFFECT at LIKELY or lower) (G2). `vocabularies.json` and `common.defs.schema.json` hold values only, unchanged |
 | harness-review skill | Trial step 2: same model passed with `--model`; each run loads exactly one version of the harness rules, confirmed from the session records, otherwise CONFOUNDED (G3). Phase 1 header and Phase 2 step 3: decision ID free on `main` and every unmerged `harness-inbox-*` branch, re-checked before merge (G4) |
 | `kb/tools/run_session.py` | `--model` option passed to the CLI and recorded in the session record (G3). Flag checked against the installed CLI's `--help` on 2026-12-22 |
@@ -1561,5 +1577,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Notes | All 6 notes moved to `processed/`. The review found one more candidate (K082 below); a new harness note records it |
 | Not applied | K082 step 4 gained "every check of the project's merge gate that needs no running services" under a MINOR bump in D-77 (1.4.0 → 1.5.0). The pack's search listed new MUST headings only and missed it. Whether a playbook procedure step is an obligation under K001 §2.1 is the owner's decision; recorded as a harness note (kind `wrong-rule`) for the next inbox review |
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of 4442d34: request changes, 1 blocking. B1: `main` moved (D-83, then D-84), so the ID, Deviations and Notes rows were out of date. Fixed: merged `main` at 76bfcd9 and rewrote those rows. Non-blocking: N1, the G5 search could miss widened obligations (K082, recorded above as not applied); N2, K013 guidance sits outside rule format, matches the approved text, no change; N3, G3 wording difference, now listed under Deviations. kb_check 25 pass, 0 fail |
-| Re-review | Per CQ-REVIEW-008, same reviewer, 6056347: approve, no blocking comments; diff scope is the 11 D-85 files, D-85 free on `main` at 76bfcd9, kb_check 25 pass, 0 fail |
-| Status | Done 2026-12-22; merge pending the owner |
+| Re-review | Per CQ-REVIEW-008, same reviewer, 6056347: approve, no blocking comments; diff scope is the 11 D-86 files, D-86 free on `main` at 76bfcd9, kb_check 25 pass, 0 fail |
+| Re-review after renumbering | Pending (CQ-REVIEW-008) |
+| Status | Done 2026-12-22; merge pending re-review |

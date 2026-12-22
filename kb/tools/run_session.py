@@ -82,7 +82,7 @@ def main():
                     help='default: only allowlisted tools run (D-61). acceptEdits also auto-accepts edits inside --add-dir folders, such as the KB')
     ap.add_argument('--scratch-dir', help='create this empty directory and pass it with --add-dir, for a throwaway worktree (D-61)')
     ap.add_argument('--offline-note', help='one line added to the prompt saying how tests are kept offline (D-61)')
-    ap.add_argument('--model', help='model passed to the CLI, e.g. sonnet; recorded in the session record so trial runs can show the same model (D-85)')
+    ap.add_argument('--model', help='model passed to the CLI, e.g. sonnet; recorded in the session record so trial runs can show the same model (D-86)')
     ap.add_argument('--settings', help='settings file or JSON for this session only, e.g. \'{"disableAllHooks": true}\' when a user-level hook rewrites commands (pilot 4)')
     ap.add_argument('--target-branch', help='branch the run\'s work merges into; temporary branches merged into it may be removed at cleanup (D-80)')
     ap.add_argument('--dry-run', action='store_true')
