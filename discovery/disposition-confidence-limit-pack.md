@@ -1,6 +1,6 @@
 # K074: `disposition_confidence` Limits a Finding's Confidence — Approval Pack
 
-**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the disposition_confidence limit"). The item was left open by the D-91 review · **Decision ID if approved:** D-NEXT (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-NEXT), Option A
+**Prepared:** 2026-12-22 · **Input:** owner request in session ("fix the disposition_confidence limit"). The item was left open by the D-91 review · **Decision ID if approved:** D-98 (assigned at merge, D-87 G4) · **Approver:** owner (per the approval register) · **Outcome:** approved on 2026-12-22 (decision-log D-98), Option A
 
 Nothing was changed in `kb/` before the decision.
 
