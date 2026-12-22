@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79]
 supersedes: []
 ---
 
@@ -84,6 +84,17 @@ See K012 for the definitions and the minimum evidence each claim needs.
 ## Test result — D-03a
 
 NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
+
+## Edit effect (harness changes) — D-79
+
+Used for each changed component of the harness's own rules, playbooks, skills or agent instruction files when a trial ran (AI-INSTR-004). Confidence uses the `confidence` vocabulary.
+
+| Value | Meaning |
+|---|---|
+| HELPED | A run with the change did better on the stated criterion than a run without it, and the change is the only difference between the runs |
+| HURT | As HELPED, but worse |
+| NO_OBSERVED_EFFECT | The runs did not differ on the criterion |
+| CONFOUNDED | The runs differed, but more than one thing changed between them, or a single pair of runs is all the evidence |
 
 ## Complexity and effort — D-05
 

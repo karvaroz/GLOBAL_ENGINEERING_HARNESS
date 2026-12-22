@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 8ef43d4425c3b38a -->
+<!-- fingerprint: 14fabd5adff32be7 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -236,6 +236,10 @@ An agent explains each change it proposes and reviews that change's security imp
 
 An agent ends each implementation batch with an implementation report in the T3 format of K099. The report lists the files created and modified, configuration changes, commands executed, tests performed with their results and evidence references, outstanding risks and remaining tasks.
 
+#### AI-CONDUCT-004 · SHOULD
+
+A project keeps a pitfalls register in its owner artifact (default `docs/registers/pitfalls.md`): each mistake an agent made that cost rework, what it cost, and the rule, check or instruction that now prevents it. An agent reads it before its first change in a session. Lessons about the harness itself go to harness notes instead.
+
 #### AI-INSTR-001 · MUST
 
 The harness generates the agent instruction files from this KB: `AGENTS.md` as the canonical, tool-neutral file and `CLAUDE.md` as a thin adapter derived from it. Neither is edited by hand. Other tool files (`.github/copilot-instructions.md`, `.cursor/rules/`) are not generated for now; adding one later needs only a new adapter template, never a change to KB content.
@@ -247,6 +251,10 @@ Create instruction files only for the coding agents the project actually uses. W
 #### AI-INSTR-003 · MUST
 
 An agent acting in a repository applies that repository's own instruction files, read from its default branch, for every action there. On entering another repository during a session, it loads that repository's instruction files before acting. Where a worktree's copy differs from the default branch's, the stricter rule applies and the difference is reported.
+
+#### AI-INSTR-004 · MUST
+
+A proposed change to the harness's own rules, playbooks, skills or agent instruction files states its evidence basis: `reported` (a session noted it), `observed` (a recorded session shows the behaviour, with its reference) or `trial` (a base-versus-candidate trial ran). Where a trial ran, each changed component gets one `edit_effect` (K013) with the runs it rests on. A change whose only support is `CONFOUNDED` rows is presented as unproven, never as shown to help. A trial result informs the owner's decision; it never approves or applies a change by itself (GOV-AUTH-004).
 
 #### AI-SKILL-001 · MUST
 
@@ -297,6 +305,25 @@ Retry a failing step only with a changed approach or new information, never by r
 #### AI-ORCH-007 · MUST
 
 Where the platform supports subagents, delegate through bounded assignments (AI-ORCH-001). Where it does not, write each assignment as a self-contained brief that a separate development session can carry out on its own.
+
+#### AI-ORCH-008 · MUST
+
+Every agent run that creates a resource outside its declared outputs gets a run ID and keeps a resource manifest from its first such action. The run records each resource in the manifest when it creates it, before using it: git worktrees and local branches; Docker containers, Compose projects, networks, volumes and images; temporary files and directories; background processes and the ports they listen on; temporary databases and fixtures. Each entry names the resource, how it was created, and whether it is temporary, a deliverable or persistent. A resource that existed before the run is never added to the manifest. The manifest lives outside the repository, with the run's notes, and contains no secret values (GOV-PRIN-017).
+
+#### AI-ORCH-009 · MUST
+
+At the end of every run, whether it succeeded, failed or was stopped, the run reconciles its manifest and removes each temporary resource that passes all of these checks:
+
+1. it is in this run's manifest (ownership is never inferred from a name, label or age);
+2. no other project, process or run uses it (for example a volume declared `external`, a network another container is attached to, a database another stack reads);
+3. nothing unique would be lost: a worktree has no uncommitted, untracked or unrecorded ignored files and its commits are on a branch or pushed ref; a branch is an ancestor of the target branch or of a pushed ref the run recorded; a database or volume holds only data the run seeded;
+4. it is not the deliverable: the branch or worktree meant for review, merge or hand-over, and the evidence the run keeps (runs, logs, reports, screenshots), always stay.
+
+Removal uses the non-forcing form of each command (`git worktree remove` without `--force`, `git branch -d`, `docker compose -p <run-id> down`) and names the resource. A run never uses global or unscoped cleanup (`docker system prune`, `docker volume prune`, `docker image prune`, `docker builder prune`, `git clean` outside its own worktree), never deletes a remote branch, and never removes a resource whose checks it could not complete: it keeps it and reports it. A resource that passes the checks and was recorded in the manifest at creation is covered by the run's approval (or, in a read-only phase, by GOV-AUTH-001 as scratch); removing anything else needs the approvals in GOV-AUTH-005 and GOV-AUTH-007.
+
+#### AI-ORCH-010 · MUST
+
+A run is not finished until it has written a cleanup report (K099 T10) that lists, per resource type, what it created, removed and kept, with the reason for each kept item, every resource it could not identify or remove, and the manual steps left for a human. After removals the run confirms with `git worktree list` that no worktree it removed is still listed. It never runs `git worktree prune`, which is repository-wide and also drops the records of worktrees the run does not own. A run that ends without the report is reported as unfinished (GOV-DOD-003).
 
 #### AI-SPEND-001 · MUST
 
@@ -399,7 +426,7 @@ Every review ends in one recorded outcome: approve, request changes, or reject. 
 
 #### CQ-REVIEW-007 · MUST
 
-An agent acting as reviewer runs in a separate session from the author, with no access to the author's conversation context. It has read-only access to the change. It never pushes fixes to the change it reviews: requested changes go back to the author.
+An agent acting as reviewer runs in a separate session from the author, with no access to the author's conversation context. It has read-only access to the change. It never pushes fixes to the change it reviews: requested changes go back to the author. If the owner directs the reviewer session to fix a finding, or the reviewer starts another session that writes the fixes, that session is an author of the change: its review no longer counts, the new head needs a fresh independent review (CQ-REVIEW-008), and the override is recorded in the review record with the owner's words.
 
 #### CQ-REVIEW-008 · MUST
 

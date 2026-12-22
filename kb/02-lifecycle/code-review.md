@@ -6,12 +6,12 @@ domains: [CQ, GOV, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K014]
 related: [K025, K031, K032, K048, K054, K062, K075, K015, K111]
-sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77]
+sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77, decision-log D-81, decision-log D-82]
 supersedes: []
 ---
 
@@ -107,7 +107,7 @@ A change that touches authentication, authorization, session handling, cryptogra
 - **Verification:** Review record has a security section for changes touching the listed areas.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). The diff review of the code-level hunt skill pinned in K111 may supply evidence for this pass. Its result is input for the reviewer, not the review: the reviewer still records the outcome (CQ-REVIEW-006) and runs separately from the author (CQ-REVIEW-007). A CI job that runs it is not adopted until a pilot shows its false-positive rate (D-81).
 
 ### CQ-REVIEW-005 · SHOULD
 
@@ -137,7 +137,7 @@ Every review ends in one recorded outcome: approve, request changes, or reject. 
 
 ### CQ-REVIEW-007 · MUST
 
-An agent acting as reviewer runs in a separate session from the author, with no access to the author's conversation context. It has read-only access to the change. It never pushes fixes to the change it reviews: requested changes go back to the author.
+An agent acting as reviewer runs in a separate session from the author, with no access to the author's conversation context. It has read-only access to the change. It never pushes fixes to the change it reviews: requested changes go back to the author. If the owner directs the reviewer session to fix a finding, or the reviewer starts another session that writes the fixes, that session is an author of the change: its review no longer counts, the new head needs a fresh independent review (CQ-REVIEW-008), and the override is recorded in the review record with the owner's words.
 
 - **Concepts:** C266
 - **Sources:** D04§ROLE; decision-log D-03c; missing-coverage.md GAP-CR
@@ -146,7 +146,7 @@ An agent acting as reviewer runs in a separate session from the author, with no 
 - **Verification:** Session and identity comparison; permission configuration of the reviewer role.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VERIFIER-INDEPENDENT
-- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Clarified by Karina Vargas Rios on 2026-12-10 (D-71, G12b): if the owner directs a reviewer session to fix a finding, that session becomes an author of the change; its review no longer counts, and the new head needs a fresh independent review (CQ-REVIEW-008). Widened on 2026-12-22 (D-77, G2): the same applies when the reviewer starts another session that writes the fixes; that session's commits count as the reviewer's own. The override is recorded in the review record with the owner's words.
+- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). The owner-directed fix sentences were added as a clarification on 2026-12-10 (D-71, G12b), widened to reviewer-started sessions on 2026-12-22 (D-77, G2), and moved from this note into the statement on 2026-12-22 (D-82, G8; wording unchanged).
 
 ### CQ-REVIEW-008 · MUST
 

@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.1.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: []
 related: [K097, K013]
-sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3]
+sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82]
 supersedes: []
 ---
 
@@ -89,6 +89,8 @@ Every normative statement is a rule in the document's `## Rules` section, writte
 - **Checks:** CHK-... | —
 - **Note:** optional
 ```
+
+A Note explains, traces or dates a rule; it never adds an obligation. A review that finds an obligation in a Note moves it into the statement (D-82).
 
 **Rule ID format:** `<DOMAIN>[-<SUB>]-<NNN>`, for example `GOV-EVID-004`. IDs are unique across the KB and are never reused.
 

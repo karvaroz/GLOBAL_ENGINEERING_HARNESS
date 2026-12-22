@@ -8,7 +8,7 @@ that used background agents or scheduled wake-ups).
 Usage:
   python3 -I kb/tools/run_session.py --worktree DIR --identity pilot4-session-1 --prompt-file PROMPT.md \\
       --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON]
-      [--scratch-dir DIR] [--offline-note TEXT] [--dry-run]
+      [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--dry-run]
 
 Allowlist templates for K082 roles: kb/tools/allowlists/ (pass each line with --allow).
 
@@ -16,13 +16,33 @@ Writes to --notes (keep it outside the repository; results may be confidential):
   <identity>.session.json   session record
   <identity>.report.md      final report
   <identity>.raw.json       the CLI's JSON output
+  <run-id>.manifest.jsonl   the run's resource manifest (AI-ORCH-008, D-80), named in the prompt
+  <identity>.cleanup.md     dry-run cleanup report (K099 T10) written after the session ends for any reason, so a
+                            session that stopped before its own cleanup still leaves one (AI-ORCH-009, AI-ORCH-010)
 The session's prompt should name its identity; the runner adds a line asking the session to take times
 from the clock (AI-LLMSEC-008 note, D-49).
 """
-import argparse, datetime, json, os, subprocess, sys
+import argparse, datetime, importlib.util, json, os, re, subprocess, sys
 
 CLOCK_LINE = ('Take every time you record from the clock (run `date -u +%FT%TZ`); never write an estimated time. '
               'The harness records this session\'s identity and start and end times itself.')
+
+
+def cleanup_module():
+    here = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location('run_cleanup', os.path.join(here, 'run_cleanup.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def cleanup_line(run_id, manifest):
+    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run_cleanup.py')
+    return (f'Run ID: {run_id}. Resource manifest: {manifest} (AI-ORCH-008). Record each worktree, branch, container, '
+            f'Compose project (start it with -p {run_id}), temporary path or background process when you create it: '
+            f'`python3 -I {tool} record --manifest {manifest} --type <type> --id <id>`. Before you finish, also after a '
+            f'failure, run `python3 -I {tool} reconcile --manifest {manifest} --apply --report <path>` and put its T10 '
+            'report in your final report (AI-ORCH-009, AI-ORCH-010).')
 
 
 def utc():
@@ -63,10 +83,15 @@ def main():
     ap.add_argument('--scratch-dir', help='create this empty directory and pass it with --add-dir, for a throwaway worktree (D-61)')
     ap.add_argument('--offline-note', help='one line added to the prompt saying how tests are kept offline (D-61)')
     ap.add_argument('--settings', help='settings file or JSON for this session only, e.g. \'{"disableAllHooks": true}\' when a user-level hook rewrites commands (pilot 4)')
+    ap.add_argument('--target-branch', help='branch the run\'s work merges into; temporary branches merged into it may be removed at cleanup (D-80)')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
-    prompt = open(a.prompt_file, encoding='utf-8').read().rstrip() + '\n\n' + CLOCK_LINE
+    run_id = (re.sub(r'[^a-z0-9_-]+', '-', a.identity.lower()).strip('-_') or 'run') + '-' + datetime.datetime.now(
+        datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
+    manifest = os.path.join(os.path.abspath(a.notes), f'{run_id}.manifest.jsonl')
+
+    prompt = open(a.prompt_file, encoding='utf-8').read().rstrip() + '\n\n' + CLOCK_LINE + '\n' + cleanup_line(run_id, manifest)
     if a.offline_note:
         prompt += '\n' + a.offline_note.strip()
     if a.scratch_dir:
@@ -82,14 +107,38 @@ def main():
         print(json.dumps({'cwd': os.path.abspath(a.worktree), 'cmd': cmd}, indent=2))
         return 0
 
+    if a.scratch_dir and os.path.isdir(a.scratch_dir) and os.listdir(a.scratch_dir):
+        sys.exit(f'--scratch-dir {a.scratch_dir} exists and is not empty')
+    rc_mod = cleanup_module()
+    deliverable = subprocess.run(['git', '-C', a.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'],
+                                 capture_output=True, text=True).stdout.strip() or None
+    try:
+        rc_mod.init(a.notes, a.worktree, a.target_branch, deliverable if deliverable != 'HEAD' else None,
+                    a.scratch_dir, run_id)
+    except ValueError as x:
+        sys.exit(f'run_session.py: cannot start the run manifest: {x}')
     os.makedirs(a.notes, exist_ok=True)
     if a.scratch_dir:
-        if os.path.isdir(a.scratch_dir) and os.listdir(a.scratch_dir):
-            sys.exit(f'--scratch-dir {a.scratch_dir} exists and is not empty')
         os.makedirs(a.scratch_dir, exist_ok=True)
-    rec = {'identity': a.identity, 'worktree': os.path.abspath(a.worktree), 'started_at': utc()}
-    p = subprocess.run(cmd, cwd=a.worktree, capture_output=True, text=True)
-    rec['finished_at'] = utc()
+    rec = {'identity': a.identity, 'worktree': os.path.abspath(a.worktree), 'run_id': run_id, 'manifest': manifest,
+           'started_at': utc()}
+    cleanup_path = os.path.join(a.notes, f'{a.identity}.cleanup.md')
+    try:
+        p = subprocess.run(cmd, cwd=a.worktree, capture_output=True, text=True)
+    finally:
+        rec['finished_at'] = utc()
+        rec['cleanup_report'] = cleanup_path
+        try:
+            head, res, prune = rc_mod.reconcile(manifest, apply=False)
+            text = rc_mod.report(head, res, prune, False, {'outcome': 'session ended; dry run by run_session.py'})
+            rec['cleanup_left'] = sum(r[1] != 'gone' and r[0].get('role', 'temporary') == 'temporary' for r in res)
+        except Exception as x:  # never lose the session record because the manifest is unreadable
+            text = (f'# Cleanup report: run {run_id}\n\nReconcile FAILED: {type(x).__name__}: {x}\n\n'
+                    f'Nothing was removed. Fix or inspect the manifest {manifest} by hand, then run '
+                    '`run_cleanup.py reconcile` again (AI-ORCH-010).\n')
+            rec['cleanup_error'] = f'{type(x).__name__}: {x}'
+        with open(cleanup_path, 'w', encoding='utf-8') as f:
+            f.write(text)
     if a.scratch_dir:
         rec['scratch_dir_left'] = sorted(os.listdir(a.scratch_dir)) if os.path.isdir(a.scratch_dir) else None
     rec['exit_code'] = p.returncode
