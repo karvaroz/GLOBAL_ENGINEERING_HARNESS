@@ -6,12 +6,12 @@ domains: [AI, AI-SPEND, AI-CLAUDE]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K061, K052, K053, K054]
 related: [K111, K012]
-sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, support.claude.com/en/articles/12429409]
+sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, support.claude.com/en/articles/12429409]
 supersedes: []
 ---
 
@@ -61,6 +61,15 @@ Each turn resends the session's context, so cost grows with session length. Prac
 | `/usage` (alias `/cost`, `/stats`) | Session estimate and plan usage | free (built in) | "Show session cost, plan usage limits, and activity stats." (commands.md) |
 | claude.ai Settings → Usage | Billed spend and the monthly usage-credits limit | free (built in) | The billed figure; the source of truth for AI-SPEND-005 |
 | `ccusage` (npm, run with `npx`) | Per-day and per-session estimate from local transcripts | not verified (no K111 entry; licence not recorded) | Not adopted as a harness dependency (D-76 U2). Run by hand, pinned (`npx ccusage@<version>`); version not yet recorded (unknown). Its figures are list-rate estimates. It reads only the transcripts of the environment it runs in, so run it in each one (Windows and WSL) |
+
+## Plugins and hooks (D-77)
+
+Plugins, skills, subagents, hooks and plugin MCP servers are harness components (AI-LLMSEC-005): each is pinned, recorded and reviewed before adoption and on every change. Facts from code.claude.com/docs/en/plugins/, checked 2026-12-22:
+
+- **Pin.** Marketplace sources of type `github`, `url` and `git-subdir` take `ref` and `sha`; "When you set both `ref` and `sha`, Claude Code checks out `sha`" (marketplace reference). Pin with a full commit `sha`. A plugin's `version` in `plugin.json` "pins the plugin to that version until you change it".
+- **Validate.** `claude plugin validate <path>` checks a plugin or marketplace manifest; `--strict` turns warnings into failures. It does not catch a missing source directory, which fails at install.
+- **Record.** `~/.claude/plugins/installed_plugins.json` records each install with its scope, install path and version; `enabledPlugins` in settings records what is on. There is no lock file of commit hashes, so the dependency record (GOV-PRIN-005) keeps the pinned `sha`.
+- **Review.** Plugins can bundle hooks and MCP servers. Whether bundled hooks run with the user's full permissions was not found in the docs (2026-12-22); review them as code that runs with them.
 
 ## Automated checks
 

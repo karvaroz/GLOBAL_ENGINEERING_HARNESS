@@ -200,6 +200,23 @@ def uxref_problems(body, today):
     return probs
 
 
+def conditional_context_problems(did, body, known):
+    """G12b (K001): rows of an optional '## Conditional context' table (Condition | Documents or sections)
+    may name only K-IDs that exist in the catalog."""
+    m = re.search(r'^## Conditional context[ \t]*\n(.*?)(?=^## |\Z)', body, re.S | re.M)
+    if not m:
+        return []
+    errs = []
+    for row in m.group(1).splitlines():
+        cells = [c.strip() for c in row.strip().strip('|').split('|')]
+        if not row.lstrip().startswith('|') or len(cells) < 2 or set(row) <= set('|-: ') or cells[0].lower() == 'condition':
+            continue
+        for k in sorted(set(re.findall(r'\bK[0-9]{3}\b', ' '.join(cells[1:])))):
+            if k not in known:
+                errs.append(f"{did}: Conditional context names {k}, which is not in the catalog")
+    return errs
+
+
 def split_list(v):
     return [] if v in ('—', '-', '') else [x.strip() for x in re.split(r'[;,]', v) if x.strip()]
 
@@ -782,6 +799,11 @@ def main():
                 perr.append(f"{d['id']}: Required context {k} is missing from depends_on")
             if set(sk.get('depends_on', [])) != set(fm.get('depends_on', [])):
                 perr.append(f"{d['id']}: skill depends_on differs from front matter depends_on")
+            perr += conditional_context_problems(d['id'], body, set(docs))
+        _cc = '## Conditional context\n\n| Condition | Documents or sections |\n|---|---|\n| a task | K010, K999 |\n\n## Next\n'
+        if conditional_context_problems('KX', _cc, set(docs)) != ['KX: Conditional context names K999, which is not in the catalog'] \
+                or conditional_context_problems('KX', _cc.replace('K999', 'K011'), set(docs)):
+            perr.append('self-test: planted unknown K-ID in a Conditional context table not caught, or a valid one rejected')
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
 
     # --- Playbook tables (D-44): rule rows only in Governing rules; every table has a separator; table matches skill ---

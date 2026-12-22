@@ -6,9 +6,9 @@ domains: [UX, UX-DS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 4.0.0
+version: 4.0.1
 owner: kb-maintainer
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K012, K013]
 related: [K042, K044, K079, K090, K091, K046, K111]
 sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC, decision-log D-72, decision-log D-73, decision-log D-74]
@@ -204,7 +204,7 @@ When studying other products for design direction, adapt their principles and pa
 - **Verification:** The References section of the audit or proposal lists URL, date and evidence per reference; review of the proposed design for copied identity.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-18 (D-72, "Approve all").
+- **Note:** Approved by Karina Vargas Rios on 2026-12-18 (D-72, "Approve all"). Clarified 2026-12-22 (D-77, G12c): a K112 entry's per-URL claims and `last_reviewed` date are the captured evidence this rule asks for; approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended").
 
 ### UX-UI-013 · MUST
 

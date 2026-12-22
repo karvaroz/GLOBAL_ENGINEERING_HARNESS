@@ -6,9 +6,9 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.4.0
+version: 1.5.0
 owner: kb-maintainer
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-22
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092]
 related: [K061, K099, K100, K081, K043, K044, K079]
 sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74]
@@ -41,7 +41,11 @@ After an approver has granted an approval record (K088), or a project register e
 
 Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013, K014, K016, K024, K025, K045, K088, K091, K092.
 
-For a task that changes a user interface, also load K043 and K044, and the "Roles (optional delegation)" and "Design criteria (default rubric)" sections of K079 (D-74).
+## Conditional context
+
+| Condition | Documents or sections |
+|---|---|
+| The task changes a user interface (D-74) | K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
 
 ## Governing rules
 
@@ -65,6 +69,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-TRC-003 | task traceability |
 | GOV-TRC-005 | test traceability |
 | CQ-REVIEW-002 | checks before review |
+| CQ-REVIEW-010 | CI platform cannot run |
 | CQ-REVIEW-004 | security review pass |
 | CQ-REVIEW-007 | read-only reviewer |
 | AI-VERIFY-001 | independent verification |
@@ -97,7 +102,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 1. **Check the approval** is unexpired and names the task. Stop otherwise.
 2. **Plan batches.** Before each batch, write what it changes and why (GOV-PRIN-004) in the run log under `evidence_dir`.
 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*.
-4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run.
+4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run. Each batch also runs every check of the project's merge gate that needs no running services (tests, lint, types, build, static and security analysis), not a subset (GOV-PRIN-004, D-77); checks that need services run at least before review.
 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
 6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it. Where the owner register keeps its own status list, write the value that the project's recorded mapping gives for the `work_status`; record that mapping once (for example in the discovery report) and never write a value outside the owner's list.
 7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
@@ -109,7 +114,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ### Verifier (a different session)
 
 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
-2. **Review** the change (K024), including the security pass. When CI has not run, local runs stand in for CQ-REVIEW-002; record that *(guidance)*.
+2. **Review** the change (K024), including the security pass. When the CI platform cannot run, follow CQ-REVIEW-010.
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
 4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, and compare the changed files with the approval. For a UI task, also apply UX-UI-009, UX-A11Y-002 and UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). Never update a visual-regression baseline (UX-UI-014).
 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
@@ -208,6 +213,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "GOV-TRC-003",
     "GOV-TRC-005",
     "CQ-REVIEW-002",
+    "CQ-REVIEW-010",
     "CQ-REVIEW-004",
     "CQ-REVIEW-007",
     "AI-VERIFY-001",

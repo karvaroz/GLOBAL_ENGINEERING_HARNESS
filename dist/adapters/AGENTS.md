@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 2ac7e4f560f1ad2a -->
+<!-- fingerprint: 8ef43d4425c3b38a -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -216,7 +216,7 @@ When a project already owns an approval register (GOV-SSOT-002), that register s
 
 #### GOV-AUTH-014 · MUST
 
-When the approver grants an approval in a session, in words that name the tasks or the change, the agent may transcribe it into an approval record. The record names the human as `approver`, and its `conditions` state that it was transcribed, by which session, and quote the approving words. Only the approver sets `expires_at`; when they gave none, the agent asks and records nothing until they answer. A request to do work is not by itself an approval: the agent first states the exact change (AI-LLMSEC-010) and records the approval only after the approver confirms it. `granted_at` is the time of the approving message, or the system clock when the record is written if the message time is not available, and the record says which. Times are never estimated or reconstructed later.
+When the approver grants an approval in a session, in words that name the tasks or the change, the agent may transcribe it into an approval record. The record names the human as `approver`, and its `conditions` state that it was transcribed, by which session, and quote the approving words. Only the approver sets `expires_at`; when they gave none, the agent asks and records nothing until they answer. The approver may answer "single use": the record then sets `expires_at` to the end of that local day, its `conditions` say "single use", and the task or run record that executes the named operation cites the approval as consumed; a consumed approval is not reused. A request to do work is not by itself an approval: the agent first states the exact change (AI-LLMSEC-010) and records the approval only after the approver confirms it. `granted_at` is the time of the approving message, or the system clock when the record is written if the message time is not available, and the record says which. Times are never estimated or reconstructed later.
 
 #### GOV-AUTH-015 · SHOULD
 
@@ -244,6 +244,10 @@ The harness generates the agent instruction files from this KB: `AGENTS.md` as t
 
 Create instruction files only for the coding agents the project actually uses. Where a project already has an equivalent instruction file, do not add a second, duplicate or conflicting one: integrate with the existing file, keeping it the owner (GOV-SSOT-002).
 
+#### AI-INSTR-003 · MUST
+
+An agent acting in a repository applies that repository's own instruction files, read from its default branch, for every action there. On entering another repository during a session, it loads that repository's instruction files before acting. Where a worktree's copy differs from the default branch's, the stricter rule applies and the difference is reported.
+
 #### AI-SKILL-001 · MUST
 
 Define every skill with the fields of the skill schema (K096) and validate it against that schema: purpose, when to use, required context, inspection procedure, required evidence, applicable standards, allowed actions, prohibited actions, execution steps, validation requirements, expected report format, acceptance criteria, inputs, outputs and dependencies.
@@ -266,7 +270,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - the required context to load;
 - expected deliverables and acceptance criteria;
 - dependencies on other assignments;
-- the files and modules it may change;
+- the files and modules it may change, in a location the assignee can write to: the orchestrator starts the assignee there, or checks write access, before handing off;
 - the model tier (AI-SPEND-002) and the task's run limits (AI-LLMSEC-009);
 - how and when to report back (AI-CONDUCT-003).
 
@@ -276,7 +280,7 @@ Concurrent assignments never modify the same shared file, database schema, API c
 
 #### AI-ORCH-003 · MUST
 
-An agent changes only the files that its assignment record lists. The orchestrator records which active assignment owns each listed file until that assignment ends. If the agent finds it needs a file outside its list, it stops changing files and escalates (AI-ORCH-004) instead of widening its own scope.
+An agent changes only the files that its assignment record lists. The orchestrator records which active assignment owns each listed file until that assignment ends. If the agent finds it needs a file outside its list, it stops changing files and escalates (AI-ORCH-004) instead of widening its own scope. An agent whose file tools are refused does not make the change through another tool (shell commands, scripts); it stops and escalates. A guard that blocks one tool and not the others is reported as a gap.
 
 #### AI-ORCH-004 · MUST
 
@@ -364,7 +368,7 @@ Every change submitted for review states: the task ID(s) it implements, what cha
 
 #### CQ-REVIEW-002 · MUST
 
-Review of judgement items starts only after the required automated checks pass. A reviewer may look at a failing change only to help diagnose the failure, and does not approve it.
+Review of judgement items starts only after the required automated checks pass. A reviewer may look at a failing change only to help diagnose the failure, and does not approve it; when the CI platform cannot run, CQ-REVIEW-010 applies.
 
 #### CQ-REVIEW-003 · MUST
 
@@ -403,7 +407,11 @@ A commit added after approval invalidates the approval for the parts it changes.
 
 #### CQ-REVIEW-009 · MUST
 
-Before merging, confirm that every check on the head commit has finished and passed, not only the required ones, and that the required review is recorded. Use the platform's auto-merge only where the platform requires those checks. Before pushing more commits to a pull request, confirm it is still open; work for a merged pull request goes to a new one.
+Before merging, confirm that every check on the head commit has finished and passed, not only the required ones, and that the required review is recorded. Use the platform's auto-merge only where the platform requires those checks. Before pushing more commits to a pull request, confirm it is still open; work for a merged pull request goes to a new one. Before relying on a documented merge gate, confirm the host enforces it (branch protection or rulesets that require the checks and reviews); when it does not, report it and apply the gate by hand. Confirm each required approval by reading it back from the platform (author, identifier, body), never from the output of the command that posted it; a failed command is reported as failed, and its error output is never discarded (GOV-PRIN-010).
+
+#### CQ-REVIEW-010 · MUST
+
+When the CI platform cannot run a required check for a reason outside the change (an outage, an exhausted budget, a registry sign-in failure), the author runs each CI job locally at the head commit from the workflow definition: the same commands, the same working directory and tool versions that match the workflow, listing every skipped step as NOT_RUN. That record is the check evidence (GOV-EVID-001), and review may start on it. Merge needs either a green platform run at the same head or the owner's waiver (K015) that names the change, the head commit, the failed checks and an expiry. The checks run on the platform once it is available; a failure there is handled as a regression.
 
 ### Independent verification (K025, `kb/02-lifecycle/independent-verification.md`)
 

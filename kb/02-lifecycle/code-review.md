@@ -6,12 +6,12 @@ domains: [CQ, GOV, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K014]
-related: [K025, K031, K032, K048, K054, K062, K075]
-sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR]
+related: [K025, K031, K032, K048, K054, K062, K075, K015, K111]
+sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77]
 supersedes: []
 ---
 
@@ -61,7 +61,7 @@ Every change submitted for review states: the task ID(s) it implements, what cha
 
 ### CQ-REVIEW-002 · MUST
 
-Review of judgement items starts only after the required automated checks pass. A reviewer may look at a failing change only to help diagnose the failure, and does not approve it.
+Review of judgement items starts only after the required automated checks pass. A reviewer may look at a failing change only to help diagnose the failure, and does not approve it; when the CI platform cannot run, CQ-REVIEW-010 applies.
 
 - **Concepts:** —
 - **Sources:** D11§4; missing-coverage.md GAP-CR
@@ -70,7 +70,7 @@ Review of judgement items starts only after the required automated checks pass. 
 - **Verification:** Required status checks precede approval (platform setting).
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Clarified 2026-12-22 (D-77, G1): checks that fail or did not run for infrastructure reasons still block approval; an approval "conditional on a re-run" is not an approval. CQ-REVIEW-010 is the path when the CI platform cannot run.
 
 ### CQ-REVIEW-003 · MUST
 
@@ -146,7 +146,7 @@ An agent acting as reviewer runs in a separate session from the author, with no 
 - **Verification:** Session and identity comparison; permission configuration of the reviewer role.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VERIFIER-INDEPENDENT
-- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Clarified by Karina Vargas Rios on 2026-12-10 (D-71, G12b): if the owner directs a reviewer session to fix a finding, that session becomes an author of the change; its review no longer counts, and the new head needs a fresh independent review (CQ-REVIEW-008).
+- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). Clarified by Karina Vargas Rios on 2026-12-10 (D-71, G12b): if the owner directs a reviewer session to fix a finding, that session becomes an author of the change; its review no longer counts, and the new head needs a fresh independent review (CQ-REVIEW-008). Widened on 2026-12-22 (D-77, G2): the same applies when the reviewer starts another session that writes the fixes; that session's commits count as the reviewer's own. The override is recorded in the review record with the owner's words.
 
 ### CQ-REVIEW-008 · MUST
 
@@ -163,7 +163,7 @@ A commit added after approval invalidates the approval for the parts it changes.
 
 ### CQ-REVIEW-009 · MUST
 
-Before merging, confirm that every check on the head commit has finished and passed, not only the required ones, and that the required review is recorded. Use the platform's auto-merge only where the platform requires those checks. Before pushing more commits to a pull request, confirm it is still open; work for a merged pull request goes to a new one.
+Before merging, confirm that every check on the head commit has finished and passed, not only the required ones, and that the required review is recorded. Use the platform's auto-merge only where the platform requires those checks. Before pushing more commits to a pull request, confirm it is still open; work for a merged pull request goes to a new one. Before relying on a documented merge gate, confirm the host enforces it (branch protection or rulesets that require the checks and reviews); when it does not, report it and apply the gate by hand. Confirm each required approval by reading it back from the platform (author, identifier, body), never from the output of the command that posted it; a failed command is reported as failed, and its error output is never discarded (GOV-PRIN-010).
 
 - **Concepts:** —
 - **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
@@ -172,4 +172,17 @@ Before merging, confirm that every check on the head commit has finished and pas
 - **Verification:** Merge record: check states at merge time and review record.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G4; harness notes of 2026-11-19 and 2026-12-01). With no required status check, auto-merge merges at once without waiting for running CI.
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G4; harness notes of 2026-11-19 and 2026-12-01). With no required status check, auto-merge merges at once without waiting for running CI. Host-enforcement and read-back sentences added by D-77 (G3, harness notes of 2026-12-15); approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended").
+
+### CQ-REVIEW-010 · MUST
+
+When the CI platform cannot run a required check for a reason outside the change (an outage, an exhausted budget, a registry sign-in failure), the author runs each CI job locally at the head commit from the workflow definition: the same commands, the same working directory and tool versions that match the workflow, listing every skipped step as NOT_RUN. That record is the check evidence (GOV-EVID-001), and review may start on it. Merge needs either a green platform run at the same head or the owner's waiver (K015) that names the change, the head commit, the failed checks and an expiry. The checks run on the platform once it is available; a failure there is handled as a regression.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-pack.md; decision-log D-77
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Merge record cites either the platform run or the local-run record and waiver ID.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended"), G1; harness notes of 2026-12-16 and 2026-12-17. Tooling pitfalls for local runs are in K111 ("Running CI jobs locally").

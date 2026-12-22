@@ -6,9 +6,9 @@ domains: [REL, SEC, OBS, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K061, K011, K026, K032, K036, K037, K038, K047, K049, K052]
 related: [K062, K060, K111, K100, K048, K015, K016, K013, K065]
 sources: [C234, C012, C222, C223, C124, C125, C146, D06 §8, D06 §10, D05 §5, D08 §2, D08 §3, D08 §4, discovery/pilot-3-report.md, vercel.com/docs, vercel.com/changelog, github.com/vercel/vercel]
@@ -54,7 +54,7 @@ Facts about Vercel were verified on 2026-11-18 against vercel.com/docs, vercel.c
 |---|---|
 | Recommended architecture | Keep everything a repository audit must see in the repository: `vercel.json` (or `vercel.ts`) for Git deployment switches, headers, function settings and crons. Keep the rest in a dated hosted-settings record (INF-VERCEL-001). Use one gated route to production (REL-VERCEL-001). For staging with separate credentials use a custom environment (Pro and Enterprise) or a preview branch with its own domain and branch-scoped variables (all plans); a staged production deployment is not a staging environment, because it builds with Production variables (INF-VERCEL-003). |
 | Coding standards | NOT_APPLICABLE for application code (that belongs to the framework's profile). Configuration as code: use only one configuration file, `vercel.json` or `vercel.ts` (Vercel: "Use only one configuration file"); prefer `vercel.json`, or keep the security-relevant properties of `vercel.ts` as literals, because `vercel.ts` "executes at build time" and a static review cannot always read its result. Include `"$schema": "https://openapi.vercel.sh/vercel.json"`. Do not use deprecated `github.enabled` or `github.silent`; use `git.deploymentEnabled`. |
-| Security requirements | SEC-VERCEL-001 … SEC-VERCEL-005; the production gate in REL-VERCEL-001. |
+| Security requirements | SEC-VERCEL-001 … SEC-VERCEL-005; the production gate in REL-VERCEL-001. Deploying from a clean copy (D-77, G10c, observed in one CLI version, not verified against vendor docs): the project link step can write a production environment file into the linked folder without asking; delete `.env*` files after linking, unread, or copy the project link file instead of linking. |
 | Testing strategy | Post-deployment validation (REL-DEPLOY-004) runs against the deployment's generated URL before promotion where the project stages production (REL-VERCEL-001 M1, M3). Protected deployments are reached with a Protection Bypass for Automation secret in the `x-vercel-protection-bypass` header (SEC-VERCEL-003). Requests to a deployed environment are dynamic tests (GOV-AUTH-003): only against deployments the user has authorized, never a production domain without explicit authorization. |
 | Performance considerations | Guidance, not rules: function duration limits are platform facts recorded per INF-VERCEL-002; values for timeouts and budgets stay project-set (D07 §9, GAP-BE closed by design, D-56). Measure before optimizing (K046). Rolling Releases compare Speed Insights between canary and current deployment (REL-VERCEL-003). |
 | Recommended tooling | The table below; licences verified 2026-11-18, to be mirrored in K111. |

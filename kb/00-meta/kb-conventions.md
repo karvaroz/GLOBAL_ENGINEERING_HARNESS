@@ -6,9 +6,9 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: []
 related: [K097, K013]
 sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3]
@@ -117,6 +117,10 @@ Every normative statement is a rule in the document's `## Rules` section, writte
 ## 5. One rule, one home
 
 A rule is stated in exactly one document. Other documents cite it by ID and do not restate its text.
+
+## 5.1 Conditional context (D-77)
+
+A playbook that loads some context only for some tasks lists it in a `## Conditional context` table with two columns, `Condition` and `Documents or sections`, after its Required context. The skill block's `required_context` keeps only what every run loads. CHK-KB-PLAYBOOK-CONSISTENCY checks that each K-ID in the table exists. Added under D-77 (G12b), approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended").
 
 ## 6. Naming
 

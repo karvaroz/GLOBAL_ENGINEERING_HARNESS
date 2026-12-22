@@ -1382,3 +1382,26 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking, 7 non-blocking. Fixed: forks cannot set a model, so AI-CLAUDE-002 limits forks to when the parent tier is right (B1); verbatim costs.md quote (N1); `ccusage` cost class "not verified" (N2); AI-SPEND-004 row in Implements (N3); `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` cited in AI-CLAUDE-002 (N4); "for example K113" in K053 (N5); deviations recorded (N6); AI-CLAUDE domain (N7) |
 | Re-review | Per CQ-REVIEW-008: approve, all findings resolved; its nit applied (FORCE exceptions are those sub-agents.md lists, forks included) |
 | Status | Done 2026-12-22; nothing committed. Installed `~/.claude/engineering-harness/AGENTS.md` refreshed from the worktree KB before merge, at the owner's request |
+
+## D-77 — Harness inbox 2026-12-22: CI outages, reviewer independence, gate enforcement, repository rules, tooling (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-pack.md` (54 harness notes, 2026-12-10 to 2026-12-22) · **Decision:** "Approve as recommended" (G1–G3, G4a, G4c, G6–G12 approved; G4b option (a), no change; G5 rejected; dispositions agreed); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:46-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K024 1.1.0 → 1.2.0 | CQ-REVIEW-010 (new MUST): local CI run from the workflow when the platform cannot run, merge on a green platform run or the owner's waiver (G1); CQ-REVIEW-002 note: no approval conditional on a re-run (G1); CQ-REVIEW-007 note widened to a reviewer-started fix session, override recorded with the owner's words (G2); CQ-REVIEW-009: host enforcement checked, approvals read back, failed commands reported (G3) |
+| K053 1.1.0 → 1.2.0 | AI-INSTR-003 (new MUST): instruction files of the repository acted in, from its default branch; stricter rule where a worktree copy differs (G4a); AI-ORCH-001 file item gains a writable location checked before handoff; AI-ORCH-003: refused file tools are not bypassed through other tools (G6) |
+| K011 2.1.0 → 2.2.0 | GOV-AUTH-014: "single use" expiry, end of local day, consumed when the operation runs (G4c) |
+| K082 1.4.0 → 1.5.0 | Green step runs the whole service-free merge gate per batch (G7); verifier step 2 cites CQ-REVIEW-010; UI-task context moved into a "Conditional context" table (G12b) |
+| K045 3.1.0 → 3.2.0 | QA-STRAT-013 (new SHOULD): no absolute wall-clock bounds in tests (G8) |
+| K100 2.6.0 → 2.7.0, `check_project.py` | CHK-SRC-INVISIBLE, report-only, with self-test (G9) |
+| K113 1.0.0 → 1.1.0 | "Plugins and hooks" section: pin by `sha`, `claude plugin validate`, where installs are recorded; facts checked 2026-12-22 against code.claude.com/docs/en/plugins/ (G10a) |
+| K111 1.5.0 → 1.6.0 | Rows "Running CI jobs locally" (G1) and "Responsive capture at small viewports" (G10b) |
+| K064 1.0.1 → 1.1.0, K065 1.0.0 → 1.1.0 | Vercel: env file written by the link step, observed, not verified against docs (G10c); Next.js: dev servers on one host share cookies across ports (G10d) |
+| K043 4.0.0 → 4.0.1, K001 1.0.0 → 1.1.0, `gen_adapters.py`, `kb_check.py` | UX-UI-012 note (G12c); K001 §5.1 conditional context convention and its check (G12b); `gen_adapters.py --global` writes the installed global AGENTS.md exactly (G12a) |
+| G11 | Section "Desktop app and WSL repositories" (items 1–4, pack text) added to the WSL user `CLAUDE.md` |
+| Not done | G4b option (a): no change; G5 rejected; N07 and N36 stay deferred |
+| Deviations from the pack | G2: owner-directed reviewer fixes were already in the CQ-REVIEW-007 note (D-71, G12b), so G2 widens that note instead of adding a sentence to the rule; the note is not exported to the adapters. G4c: consumption recorded in `conditions` and the executing task or run record, since the approval schema has no field for it. CQ-REVIEW-002's statement gains a cross-reference to CQ-REVIEW-010. MINOR bumps for new MUST rules follow the D-71 and D-76 practice, which differs from K001 (harness note recorded) |
+| Review | Independent read-only review (CQ-REVIEW-007): approve, no blocking comments, 8 non-blocking. Applied: check message cites GOV-PRIN-011 and the docstring lists the check (N1); where "single use" consumption is recorded (N2); CQ-REVIEW-002 cross-reference, and CQ-REVIEW-010 in K082's governing rules and skill block (N5); D-77 in K024 and K011 sources (N6); approval sentence removed from the G4b option text (N7). Recorded, not changed: N3 and N4 as harness notes; N8 (installed copy's two leading blank lines) goes away when the installed copy is regenerated with `--global` |
+| Notes | 54 handled notes moved to `processed/`; 10 notes that arrived during phase 2 and the 2 new notes from this review stay in the inbox for the next review |
+| Status | Done 2026-12-22 |
