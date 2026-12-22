@@ -1657,7 +1657,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Per CQ-REVIEW-008, same reviewer, 0c7705a: approve, no blocking comments; D-89 entry intact, symlink mutation caught, dry run of `--assign-decision-id D-90` passed (26 pass, 0 fail) |
 | Status | Done 2026-12-22; merge pending the owner |
 
-## D-NEXT — K074 master table as its candidate log (GOV-EVID-018) (2026-12-22)
+## D-91 — K074 master table as its candidate log (GOV-EVID-018) (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/k074-candidate-log-mapping-pack.md` (owner request in session, following D-89 review comment 3) · **Decision:** "Approve, end of today" (G1 and G2); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:40-05:00), the message time was not available.
 
@@ -1667,6 +1667,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K099 1.3.0 → 1.3.1 | T11: a playbook with its own complete candidate register uses it, states its mapping and writes no second list (G2) |
 | Versions | K074 2.0.0 (MAJOR), the option pack §3 provides when the reviewer reads step D as widened (D-88): every row now needs an outcome reference, and excluded candidates need rows. K099 PATCH as approved |
 | Evidence basis (AI-INSTR-004) | `reported`: D-89 independent review comment 3; no trial ran |
-| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 1f69997: request changes, 2 blocking, 4 non-blocking. Fixed: excluded candidates record OUT_OF_SCOPE or HANDED_OFF in `Classification`, and the coverage criterion (completion criteria, skill block) reads "every candidate has an outcome; every candidate in scope has a disposition" (B1); MANUAL is ruled out by step C evidence, not by the step E documentation the audit writes (B2, GOV-EVID-018); CONNECTED and MANUAL are not raised as findings and the dead-code control is named (N3); the `Confidence` column is `disposition_confidence`, and UNCLEAR findings are INCONCLUSIVE or UNVERIFIED (N4); MAJOR version (N5); skill-block report format (N6). Deviations from the pack: heading and T11 sentence carry a D-NEXT tag. Left open: how `disposition_confidence` LOW limits a finding's confidence |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 1f69997: request changes, 2 blocking, 4 non-blocking. Fixed: excluded candidates record OUT_OF_SCOPE or HANDED_OFF in `Classification`, and the coverage criterion (completion criteria, skill block) reads "every candidate has an outcome; every candidate in scope has a disposition" (B1); MANUAL is ruled out by step C evidence, not by the step E documentation the audit writes (B2, GOV-EVID-018); CONNECTED and MANUAL are not raised as findings and the dead-code control is named (N3); the `Confidence` column is `disposition_confidence`, and UNCLEAR findings are INCONCLUSIVE or UNVERIFIED (N4); MAJOR version (N5); skill-block report format (N6). Deviations from the pack: heading and T11 sentence carry a D-91 tag. Left open: how `disposition_confidence` LOW limits a finding's confidence |
 | Re-review | CQ-REVIEW-008 of 5ab362c: approve, no comments; both blocking items resolved, N3–N6 applied |
-| Status | Applied on branch `k074-candidate-log`; not merged, not pushed |
+| Merge | Branch already contained `main` (D-90); versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |

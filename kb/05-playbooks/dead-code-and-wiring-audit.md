@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
 related: [K071, K075]
-sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-NEXT]
+sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91]
 supersedes: []
 ---
 
@@ -133,7 +133,7 @@ Use repository evidence, commit history, documentation, migrations and tests.
 
 Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not aim for 100% code utilization.** Components may legitimately exist for internal, administrative, security, external-integration or operational purposes.
 
-**Candidate log (GOV-EVID-018, D-NEXT).** The master table is this playbook's candidate log (K099 T11). T2 item 13 points to it, and no separate T11 table is written. Each `disposition` maps to one `candidate_outcome` (K013):
+**Candidate log (GOV-EVID-018, D-91).** The master table is this playbook's candidate log (K099 T11). T2 item 13 points to it, and no separate T11 table is written. Each `disposition` maps to one `candidate_outcome` (K013):
 
 | `disposition` | `candidate_outcome` | Outcome reference in the row |
 |---|---|---|
