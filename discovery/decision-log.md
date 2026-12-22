@@ -1687,3 +1687,16 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of ef7f0aa: approve, no blocking comments. Dry run of `--assign-decision-id D-91` in a scratch copy rewrote only the 3 intended files, left `kb_check.py` byte-identical, and the check then passed (26 pass, 0 fail). Non-blocking applied: N1 pack count corrected (17, not 16); N2 Sources wording recorded as a deviation. N3 (`assign_decision_id` reads strict UTF-8 and can stop partway on a non-UTF-8 file; predates this change) recorded as a harness note. N4 (two repository walks) and N5 (an unwritable temporary directory stops the run instead of failing this check) accepted as is |
 | Re-review | Per CQ-REVIEW-008, same reviewer, 57d0e37: approve, no blocking comments; the count of 17 confirmed with a whole-word search, check 0 FAIL. Non-blocking wording comment on the pack's evidence sentence (two parentheticals in a row) left as is |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge and push"): merged to `main` and pushed, together with D-91 |
+
+## D-93 — `candidate_outcome` OUT_OF_SCOPE aligned with K075 (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/out-of-scope-alignment-pack.md` (owner request in session, open item after D-89 and D-91) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:49-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 2.1.0 → 2.1.1 | `candidate_outcome` OUT_OF_SCOPE: not assessed, excluded by the declared scope or outside the declared focus (K075 `focus_areas`), same meaning as `validation_status` OUT_OF_SCOPE; reference is the exclusion or the declared focus (G1) |
+| Versions | PATCH as approved: the value set is unchanged, and the meaning matches what K075 step 1 already applies |
+| Evidence basis (AI-INSTR-004) | `reported`: the two definitions read side by side in session; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of a758431: approve, no blocking comments. Non-blocking, left open: K099 T11's Reference column still names only the scope exclusion for OUT_OF_SCOPE (N1, needs its own PATCH pack); no tool checks that the reference lies outside the declared focus, so review is the guard (N2); merge before the approval expires (N3) |
+| Merge | `main` (D-92) merged into the branch, decision-log conflict resolved by keeping `main`'s entries first; K013 unchanged on `main`, so 2.1.1 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
