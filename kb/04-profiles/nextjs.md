@@ -6,9 +6,9 @@ domains: [FE, SEC, QA]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K061, K042, K040, K031, K032, K033, K034, K035, K036, K037, K045]
 related: [K064, K060, K083, K062, K111, K100]
 sources: [C132, C125, C116, C117, C118, C133, D06 §5, D10 §2, discovery/pilot-3-report.md, nextjs.org/docs, nextjs.org/blog, github.com/vercel/next.js/security/advisories]
@@ -51,7 +51,7 @@ Facts about Next.js were verified on 2026-11-18 against nextjs.org, github.com/v
 | Recommended architecture | Server Components by default; `"use client"` only at the leaves that need state, effects or browser APIs (FE-NEXT-001). In a new project, a `server-only` data access layer that authorizes and returns minimal DTOs (FE-NEXT-002). Route Handlers and Server Actions are listed in the API contract (K083) and each checks access itself (SEC-NEXT-001). `proxy.ts` is a convenience layer, never the only check (SEC-NEXT-005). |
 | Coding standards | TypeScript strict, `next typegen` then `tsc --noEmit`, ESLint CLI with `eslint-config-next` (`core-web-vitals` and `typescript` flat configs) plus `react/no-danger` (FE-NEXT-003, SEC-NEXT-008; D-66 O3: no `eslint-plugin-security`, since Semgrep covers SAST). Prettier is guidance, not a rule (D-66 O7). Node.js ≥ 20.9.0 (Node 26, 24 and 22 on Vercel, D-65); TypeScript ≥ 5.1, and TypeScript 7 with the TypeScript 6 API aliased for linting. |
 | Security requirements | SEC-NEXT-001 … SEC-NEXT-011. |
-| Testing strategy | QA-NEXT-001: unit tests for the data access layer, Server Actions and Route Handlers with a real session supplied by the test; Playwright against `next build` and `next start` for async Server Components and journeys; a two-user test for caching (SEC-NEXT-006). |
+| Testing strategy | QA-NEXT-001: unit tests for the data access layer, Server Actions and Route Handlers with a real session supplied by the test; Playwright against `next build` and `next start` for async Server Components and journeys; a two-user test for caching (SEC-NEXT-006). Parallel local dev servers (D-77, G10d): cookies are not isolated by port, so servers on different `localhost` ports share auth sessions; give each session its own host name (for example `NAME.localhost`) and allow it as a dev origin in local configuration only. |
 | Performance considerations | Guidance, not rules: measure before optimizing (K046). Cache Components and `use cache` are performance features; SEC-NEXT-006 limits what they may hold. Values for budgets stay project-set. |
 | Recommended tooling | The table below; licences verified 2026-11-18, mirrored in K111. `NEXT_TELEMETRY_DISABLED=1` in CI (nextjs.org/telemetry). |
 | Automated checks | Existing: CHK-BUILD, CHK-LINT-FORMAT-TYPES, CHK-SUPPRESSION-WAIVER, CHK-VERCEL-PUBLIC-ENV and CHK-SERVICE-KEY-CLIENT (SEC-NEXT-003; D-66 O2: no new `NEXT_PUBLIC_` check), CHK-SEC-HEADERS, CHK-DEPS-VULN, CHK-LOCKFILE, CHK-SAST-NEW, CHK-TESTS-CRITICAL. Proposed: CHK-NEXT-SERVER-BOUNDARY, CHK-NEXT-CONFIG, CHK-NEXT-ENDPOINTS. All report-only (K100, CICD-PIPE-005). |

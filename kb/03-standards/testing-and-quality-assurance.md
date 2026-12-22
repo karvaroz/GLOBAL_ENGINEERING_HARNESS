@@ -6,9 +6,9 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.1.0
+version: 3.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 depends_on: [K012, K013, K016, K021]
 related: [K034, K035, K039, K040, K041, K026, K092, K093, K076]
 sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16]
@@ -196,6 +196,19 @@ A test that creates a temporary git repository unsets the variables git sets for
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G7; harness note of 2026-12-01). Under a hook, `git -C <tmp>` otherwise acts on the real repository.
+
+### QA-STRAT-013 · SHOULD
+
+Tests do not assert absolute wall-clock bounds. They measure elapsed time with a monotonic clock, use an injected or fake clock, or assert relative bounds. A timing test that fails under load is flaky (QA-STRAT-010).
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-pack.md; decision-log D-77
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Code review of tests that measure time.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended"), G8; harness notes of 2026-12-10 and 2026-12-14 (a millisecond bound failing under full-suite load; wall-clock steps under a virtualized clock).
 
 ### QA-CASE-001 · MUST
 

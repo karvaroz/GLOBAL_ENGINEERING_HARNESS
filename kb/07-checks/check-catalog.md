@@ -6,9 +6,9 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.6.0
+version: 2.7.0
 owner: kb-maintainer
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
 sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75]
@@ -121,6 +121,7 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-DESIGN-TOKENS | UX-DS-003 | — (new, D-73) | Report-only | `design.md lint` (`@google/design.md`, K111) on the project's DESIGN.md where it exists; exit 1 is a finding. Not applicable where the project keeps tokens in another source (D-73) |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns (including LLM provider API keys, D-69) FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording. Pilot 4: 4 matches in stage-B run files, all TP by user triage (OS username in home-directory paths) |
 | CHK-DIFF-HYGIENE | GOV-PRIN-014, GOV-PRIN-003 | — (new, D-71) | Report-only, WARN only | `check_project.py --diff-base`: files whose mode changed, and text files that gained CRLF line endings, in the committed changes. CRLF that `core.autocrlf` converts on commit never reaches a blob and is not reported |
+| CHK-SRC-INVISIBLE | GOV-PRIN-011 | — (new, D-77) | Report-only, WARN only | `check_project.py`: tracked text files with raw bidirectional-control, zero-width or NUL characters; reports file, line and code point, never the line. Intended characters are written as escapes |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
 | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
 | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |

@@ -11,6 +11,8 @@
   CHK-LOG-SENSITIVE       SEC-LOG-001                   stored test-run logs hold no secrets or personal data
   CHK-DIFF-HYGIENE        GOV-PRIN-014, GOV-PRIN-003    no file in the changes since --diff-base changed its
                                                         mode or gained CRLF line endings it did not have (D-71)
+  CHK-SRC-INVISIBLE       GOV-PRIN-011                  tracked text files hold no raw bidirectional-control,
+                                                        zero-width or NUL characters (D-77; WARN only)
 
 Usage:
   python -I kb/tools/check_project.py --root REPO [--diff-base REF] [--waivers DIR ...] [--dep-records DIR ...]
@@ -34,7 +36,7 @@ only, and personal-data matches are WARN for a human to triage (E-TOOL).
 import argparse, datetime, fnmatch, json, os, re, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
-from project_common import SECRET_PATTERNS, fmt, git, lineno, print_rows, read_text, tracked_files
+from project_common import MAX_BYTES, SECRET_PATTERNS, fmt, git, lineno, print_rows, read_text, tracked_files
 
 try:
     import tomllib
@@ -708,6 +710,53 @@ def check_licences(root, trivy_json, waiver_dirs, dep_dirs, today):
     return ('FAIL' if fails else 'WARN' if warns or notes else 'PASS'), msg, {'inventory': inv, 'policy': pol_src}
 
 
+# ---------- CHK-SRC-INVISIBLE (G9, D-77) ----------
+
+INVISIBLE = {}
+for _lo, _hi, _cls in ((0x202A, 0x202E, 'bidirectional control'), (0x2066, 0x2069, 'bidirectional control'),
+                       (0x200E, 0x200F, 'bidirectional mark'), (0x061C, 0x061C, 'bidirectional mark'),
+                       (0x200B, 0x200D, 'zero-width'), (0x2060, 0x2060, 'zero-width'), (0xFEFF, 0xFEFF, 'zero-width')):
+    for _c in range(_lo, _hi + 1):
+        INVISIBLE[chr(_c)] = _cls
+INVISIBLE_RE = re.compile('[' + ''.join(INVISIBLE) + '\0]')
+
+
+def invisible_in(data):
+    """[(line, code point label, class)] for one file's bytes. Binary means not valid UTF-8: skipped. A BOM at byte 0 is allowed."""
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError:
+        return []
+    out = []
+    for m in INVISIBLE_RE.finditer(text):
+        if m.start() == 0 and m.group() == '\ufeff':
+            continue
+        ch = m.group()
+        out.append((lineno(text, m.start()), 'NUL' if ch == '\0' else f'U+{ord(ch):04X}', 'NUL' if ch == '\0' else INVISIBLE[ch]))
+    return out
+
+
+def check_src_invisible(root):
+    """CHK-SRC-INVISIBLE (D-77): tracked text files with raw bidirectional-control, zero-width or NUL characters. WARN only.
+    Reports file:line and code point, never the line content. Write intended ones as escapes."""
+    files, how = tracked_files(root)
+    hits, n = [], 0
+    for p in files:
+        try:
+            if not os.path.isfile(p) or os.path.islink(p) or os.path.getsize(p) > MAX_BYTES:
+                continue
+            with open(p, 'rb') as f:
+                data = f.read()
+        except OSError:
+            continue
+        n += 1
+        rel = os.path.relpath(p, root)
+        hits += [f'{rel}:{ln} {cp} ({cls})' for ln, cp, cls in invisible_in(data)]
+    if hits:
+        return 'WARN', f'{len(hits)} raw invisible characters: {fmt(hits)}; write intended ones as escapes (GOV-PRIN-011)', {'hits': hits}
+    return 'PASS', f'{n} files from {how}: no raw bidirectional-control, zero-width or NUL characters', {'hits': []}
+
+
 # ---------- run ----------
 
 EOL_LIMIT = 2000  # changed files inspected for line endings
@@ -756,6 +805,7 @@ def run(root, diff_base=None, waivers=('docs/registers/waivers',), dep_dirs=('do
                     ('CHK-CI-LOCAL-PARITY', lambda: check_ci_parity(root)),
                     ('CHK-LOG-SENSITIVE', lambda: check_logs(root, list(logs))),
                     ('CHK-DIFF-HYGIENE', lambda: check_diff_hygiene(root, diff_base)),
+                    ('CHK-SRC-INVISIBLE', lambda: check_src_invisible(root)),
                     ('CHK-LICENSE', lambda: check_licences(root, trivy_json, list(waivers), list(dep_dirs), today))):
         st, msg, d = fn()
         rows.append({'check': cid, 'status': st, 'message': msg})
@@ -855,6 +905,16 @@ def _repo(d, good):
         pkg['scripts']['format'] = 'prettier --check .'
         files['package.json'] = json.dumps(pkg)
     _write(d, files)
+    if not good:  # D-77: one planted file per class
+        for name, data in (('bidi.txt', 'ok\n' + 'x\u202ey\n'), ('zw.txt', 'a\nb\nc\u200bd\n'), ('nul.txt', 'text\n\0more\n'),
+                           ('bom-late.txt', 'a\ufeffb\n')):
+            with open(os.path.join(d, name), 'wb') as f:
+                f.write(data.encode('utf-8'))
+        with open(os.path.join(d, 'bin.dat'), 'wb') as f:
+            f.write(b'\0\x01\xe2\x80\xae\xff')  # binary: skipped
+    else:  # a BOM at byte 0 is allowed
+        with open(os.path.join(d, 'bom.txt'), 'wb') as f:
+            f.write(b'\xef\xbb\xbfhello\n')
     if not good:  # D-71: a mode change and CRLF added by the change
         os.chmod(os.path.join(d, 'tools/check-all.sh'), 0o755)
         with open(os.path.join(d, 'docs/notes.md'), 'wb') as f:
@@ -942,6 +1002,15 @@ def self_test():
                                 ('Artistic-2.0', False, 'review')):
             if classify(expr, LICENCE_POLICY, dev) != want:
                 probs.append(f'classify({expr!r}, dev={dev}) should be {want}')
+        m = st['CHK-SRC-INVISIBLE']['message']
+        if st['CHK-SRC-INVISIBLE']['status'] != 'WARN':
+            probs.append(f'bad repo: SRC-INVISIBLE not WARN: {m}')
+        for want in ('bidi.txt:2 U+202E (bidirectional control)', 'zw.txt:3 U+200B (zero-width)', 'nul.txt:2 NUL (NUL)',
+                     'bom-late.txt:1 U+FEFF (zero-width)'):
+            if want not in m:
+                probs.append(f'bad repo: SRC-INVISIBLE missed "{want}"')
+        if 'bin.dat' in m or 'bom.txt' in m or 'x\u202ey' in m:
+            probs.append('bad repo: SRC-INVISIBLE reported a binary file or printed line content')
         rows, _ = run(b, None, today='2026-11-18')
         st = {r['check']: r for r in rows}
         if st['CHK-DIFF-HYGIENE']['status'] != 'N/A':

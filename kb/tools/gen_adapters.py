@@ -10,6 +10,8 @@ marked block is replaced; a file without markers keeps its content and gets the 
 
 Usage:
   python -I kb/tools/gen_adapters.py --out DIR [--kb-ref TEXT] [--kb-path PATH]   write/merge DIR/AGENTS.md and DIR/CLAUDE.md
+  python -I kb/tools/gen_adapters.py --global --kb-path ABS_KB --out DIR   write DIR/AGENTS.md as the installed global variant
+                                                                            (absolute KB path in the intro and the playbook table; no CLAUDE.md)
   python -I kb/tools/gen_adapters.py --check DIR [--kb-ref TEXT] [--kb-path PATH]  exit 1 if DIR differs from a fresh generation
 
 A CLAUDE.md that has no generated block and already points to AGENTS.md is the project's own adapter: --out leaves
@@ -176,7 +178,21 @@ def main():
     g.add_argument('--check')
     ap.add_argument('--kb-ref', default=DEFAULT_KB_REF)
     ap.add_argument('--kb-path', default='kb', help='where the KB lives relative to the target project')
+    ap.add_argument('--global', dest='glob', action='store_true',
+                    help='installed global variant: needs --out and an absolute --kb-path; writes AGENTS.md only')
     a = ap.parse_args()
+    if a.glob:
+        if not a.out or not os.path.isabs(a.kb_path):
+            ap.error('--global needs --out and an absolute --kb-path')
+        kb_path = a.kb_path.rstrip('/')
+        a.kb_ref = f'the Global Engineering Harness knowledge base (`{kb_path}/`)'
+        agents = build(a.kb_ref, kb_path)['AGENTS.md']
+        os.makedirs(a.out, exist_ok=True)
+        p = os.path.join(a.out, 'AGENTS.md')
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(agents)
+        print(f'wrote {p} (global variant)')
+        return 0
     files = build(a.kb_ref, a.kb_path.rstrip('/'))
     target = a.out or a.check
     drift = []

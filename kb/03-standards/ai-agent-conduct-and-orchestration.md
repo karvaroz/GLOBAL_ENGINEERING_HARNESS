@@ -6,12 +6,12 @@ domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR, AI-SPEND]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K011, K012, K014, K022]
 related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113]
-sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77]
 supersedes: []
 ---
 
@@ -110,6 +110,19 @@ Create instruction files only for the coding agents the project actually uses. W
 - **Checks:** —
 - **Note:** How generated content is merged into an existing hand-written file (for example a delimited generated section) is not yet specified; it belongs to the W5 adapter design.
 
+### AI-INSTR-003 · MUST
+
+An agent acting in a repository applies that repository's own instruction files, read from its default branch, for every action there. On entering another repository during a session, it loads that repository's instruction files before acting. Where a worktree's copy differs from the default branch's, the stricter rule applies and the difference is reported.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-pack.md; decision-log D-77
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Session log names the instruction files loaded per repository acted in.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended"), G4a; harness notes of 2026-12-17 and 2026-12-21, where agents applied another repository's or a stale copy's relaxed rules and merged migrations without the gate.
+
 ### AI-SKILL-001 · MUST
 
 Define every skill with the fields of the skill schema (K096) and validate it against that schema: purpose, when to use, required context, inspection procedure, required evidence, applicable standards, allowed actions, prohibited actions, execution steps, validation requirements, expected report format, acceptance criteria, inputs, outputs and dependencies.
@@ -156,7 +169,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - the required context to load;
 - expected deliverables and acceptance criteria;
 - dependencies on other assignments;
-- the files and modules it may change;
+- the files and modules it may change, in a location the assignee can write to: the orchestrator starts the assignee there, or checks write access, before handing off;
 - the model tier (AI-SPEND-002) and the task's run limits (AI-LLMSEC-009);
 - how and when to report back (AI-CONDUCT-003).
 
@@ -167,7 +180,7 @@ Every piece of delegated work is handed over as an assignment record. The record
 - **Verification:** Assignment records validate against the field list.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written. The model tier and run-limits item was added by D-76. Scope (W6 pilot, D-39): the assignment record is required when work is delegated to another session or agent that can change files. A read-only helper inside one session (for example a sub-agent that only reads code) needs only a one-line brief in the run report: what it read and why.
+- **Note:** Fields from D02 §6; the approval ID and the explicit out-of-scope list are added from GAP-ORCH and AI-LLMSEC-007. A machine-readable assignment schema is not yet written. The model tier and run-limits item was added by D-76. Scope (W6 pilot, D-39): the assignment record is required when work is delegated to another session or agent that can change files. A read-only helper inside one session (for example a sub-agent that only reads code) needs only a one-line brief in the run report: what it read and why. Write-access item added by D-77 (G6); approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended").
 
 ### AI-ORCH-002 · MUST
 
@@ -183,7 +196,7 @@ Concurrent assignments never modify the same shared file, database schema, API c
 
 ### AI-ORCH-003 · MUST
 
-An agent changes only the files that its assignment record lists. The orchestrator records which active assignment owns each listed file until that assignment ends. If the agent finds it needs a file outside its list, it stops changing files and escalates (AI-ORCH-004) instead of widening its own scope.
+An agent changes only the files that its assignment record lists. The orchestrator records which active assignment owns each listed file until that assignment ends. If the agent finds it needs a file outside its list, it stops changing files and escalates (AI-ORCH-004) instead of widening its own scope. An agent whose file tools are refused does not make the change through another tool (shell commands, scripts); it stops and escalates. A guard that blocks one tool and not the others is reported as a gap.
 
 - **Concepts:** C264
 - **Sources:** missing-coverage.md GAP-ORCH
@@ -192,7 +205,7 @@ An agent changes only the files that its assignment record lists. The orchestrat
 - **Verification:** Diff of the assignment's changes compared with its declared file list.
 - **Enforceability:** E-DET
 - **Checks:** —
-- **Note:** Ownership and locking model (GAP-ORCH). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack).
+- **Note:** Ownership and locking model (GAP-ORCH). Approved by Karina Vargas Rios on 2026-11-17 (D-35, W4 batch 1 approval pack). Refused-tool sentences added by D-77 (G6, harness note of 2026-12-16); approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended").
 
 ### AI-ORCH-004 · MUST
 

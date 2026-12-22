@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.1.0
+version: 2.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 depends_on: [K010, K013]
 related: [K012, K015, K024, K025, K053]
-sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64]
+sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64, decision-log D-77]
 supersedes: []
 ---
 
@@ -241,7 +241,7 @@ When a project already owns an approval register (GOV-SSOT-002), that register s
 
 ### GOV-AUTH-014 · MUST
 
-When the approver grants an approval in a session, in words that name the tasks or the change, the agent may transcribe it into an approval record. The record names the human as `approver`, and its `conditions` state that it was transcribed, by which session, and quote the approving words. Only the approver sets `expires_at`; when they gave none, the agent asks and records nothing until they answer. A request to do work is not by itself an approval: the agent first states the exact change (AI-LLMSEC-010) and records the approval only after the approver confirms it. `granted_at` is the time of the approving message, or the system clock when the record is written if the message time is not available, and the record says which. Times are never estimated or reconstructed later.
+When the approver grants an approval in a session, in words that name the tasks or the change, the agent may transcribe it into an approval record. The record names the human as `approver`, and its `conditions` state that it was transcribed, by which session, and quote the approving words. Only the approver sets `expires_at`; when they gave none, the agent asks and records nothing until they answer. The approver may answer "single use": the record then sets `expires_at` to the end of that local day, its `conditions` say "single use", and the task or run record that executes the named operation cites the approval as consumed; a consumed approval is not reused. A request to do work is not by itself an approval: the agent first states the exact change (AI-LLMSEC-010) and records the approval only after the approver confirms it. `granted_at` is the time of the approving message, or the system clock when the record is written if the message time is not available, and the record says which. Times are never estimated or reconstructed later.
 
 - **Concepts:** C025
 - **Sources:** discovery/inbox-2026-12-10-pack.md; decision-log D-71
@@ -250,7 +250,7 @@ When the approver grants an approval in a session, in words that name the tasks 
 - **Verification:** Transcribed records carry the transcription statement, the quoted words and the source of `granted_at`.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G1b and G1c; harness notes of 2026-12-02, 2026-12-03 and 2026-12-09).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G1b and G1c; harness notes of 2026-12-02, 2026-12-03 and 2026-12-09). "Single use" sentence added by D-77 (G4c, harness notes of 2026-12-18); approved by Karina Vargas Rios on 2026-12-22 (D-77, "Approve as recommended").
 
 ### GOV-AUTH-015 · SHOULD
 

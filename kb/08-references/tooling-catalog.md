@@ -6,9 +6,9 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.5.0
+version: 1.6.0
 owner: kb-maintainer
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-22
 depends_on: []
 related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
 sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, discovery/outdated-content.md §6.2]
@@ -95,6 +95,7 @@ These tools do not cover the whole WSTG v4.2 methodology (D09 §5). Passing them
 | Pre-commit checks | Git pre-commit hooks running the local check scripts; for JavaScript and TypeScript, Husky with lint-staged (D-65) | Any | Candidate. A convenience only: CI is authoritative | Husky and lint-staged: MIT (verified 2026-11-18, D-65 vetting, npm registry) | D03 §7 |
 | AI pull-request review comments | CodeRabbit | Any | **Optional**, off by default; opt-in per repository with its cost recorded, because it receives the code. Never counts as the required review (GOV-AUTH-011, AI-VERIFY-001) (D-65) | Proprietary service. "Free reviews forever for public repositories"; no free plan for private repositories (14-day trial); Essentials $24 per user per month annual, $30 monthly (verified 2026-11-18, D-65 vetting, coderabbit.ai/pricing) | D-65 |
 | Hosting deploys, promotion, rollback | Vercel CLI (`vercel deploy`, `promote`, `rollback`, `rolling-release`) | Vercel | Researched (K064) | Apache-2.0, free (verified 2026-11-18). Pin an exact version in pipelines, never `vercel@latest` (SEC-VERCEL-005) | K064 |
+| Running CI jobs locally (CQ-REVIEW-010) | The workflow's own commands, run by hand or by a project script | Any | When the CI platform cannot run (D-77) | free | Match the workflow's tool versions (an unpinned major version can resolve differently); run each job from the workflow's working directory; secret scanning in a git worktree needs the common git directory, or it scans no commits; list steps that cannot run locally as NOT_RUN |
 | CI-to-deploy trigger | `vercel/repository-dispatch` | Vercel + GitHub | Researched (K064) | not verified | K064 |
 | Logs and metrics, log export | Vercel Observability; Vercel Drains | Vercel | Researched (K064) | Plan-priced platform features; Drains on Pro and Enterprise only (verified 2026-11-18) | K064 |
 
@@ -155,6 +156,7 @@ Tools an agent uses to see the rendered interface (UX-UI-011): open pages at fix
 |---|---|---|---|---|---|---|
 | Browser inspection for agents | UX-UI-011 | Playwright MCP (`@playwright/mcp`, version pinned; `--headless --isolated` so no browser profile is read or written) | Any web UI; Node 20+, and the Chromium build of the Playwright version it depends on (0.0.88 depends on `playwright` 1.67.0-alpha-2026-12-17, verified 2026-12-18, npm registry) | Researched (connected 2026-12-18; not yet piloted) | Apache-2.0, free (licence not re-verified for the MCP package; Playwright verified 2026-11-17, row above) | github.com/microsoft/playwright-mcp |
 | Browser inspection for agents | UX-UI-011 | Claude in Chrome | Chrome extension used from Claude apps (product and plan availability not verified). Drives the user's own Chrome profile with real cookies, so it is a fallback only: third-party pages read-only (K079 step 5), or the project's own screens in local or staging environments the user authorized with a test account (GOV-AUTH-003); never production or customer data (GOV-PRIN-017, AI-LLMSEC-014) | Researched | Not verified | claude.com |
+| Responsive capture at small viewports | UX-UI-003, UX-UI-011 | A browser automation library (for example Playwright) driving its own installed browser engine, with an explicit viewport per size | Any web UI | Guidance (D-77) | as the library's row | A browser-extension window may not shrink below its minimum width, so it is not used for small viewports; an automation server can expect a browser build that is not installed (observed 2026-12-18); when no route works, the size is recorded NOT_RUN |
 | Design-file access (optional) | UX-DS-001 | Figma MCP (official Figma plugin) | Projects whose design lives in Figma | Researched | Needs a Figma account; cost depends on the Figma plan (not verified) | help.figma.com (Figma MCP server) |
 
 ## Design quality gates (D-73)
