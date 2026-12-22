@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K061, K052, K053, K054]
 related: [K111, K012]
-sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, code.claude.com/docs/en/permissions.md, code.claude.com/docs/en/skills.md, support.claude.com/en/articles/12429409, decision-log D-81]
+sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, code.claude.com/docs/en/permissions.md, code.claude.com/docs/en/skills.md, support.claude.com/en/articles/12429409, decision-log D-82]
 supersedes: []
 ---
 
@@ -71,7 +71,7 @@ Plugins, skills, subagents, hooks and plugin MCP servers are harness components 
 - **Record.** `~/.claude/plugins/installed_plugins.json` records each install with its scope, install path and version; `enabledPlugins` in settings records what is on. There is no lock file of commit hashes, so the dependency record (GOV-PRIN-005) keeps the pinned `sha`.
 - **Review.** Plugins can bundle hooks and MCP servers. Whether bundled hooks run with the user's full permissions was not found in the docs (2026-12-22); review them as code that runs with them.
 
-## Permissions (D-81)
+## Permissions (D-82)
 
 How AI-LLMSEC-002 (least privilege per role) and AI-ORCH-003 (change only listed files) map onto Claude Code. Facts from code.claude.com/docs/en/permissions.md, settings.md, cli-reference.md and skills.md, checked 2026-12-22:
 

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K014]
 related: [K025, K031, K032, K048, K054, K062, K075, K015, K111]
-sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77, decision-log D-81]
+sources: [C015, C261, C266, C291, D05 §4, D05 §11, D11 §4, discovery/missing-coverage.md GAP-CR, decision-log D-77, decision-log D-82]
 supersedes: []
 ---
 
@@ -146,7 +146,7 @@ An agent acting as reviewer runs in a separate session from the author, with no 
 - **Verification:** Session and identity comparison; permission configuration of the reviewer role.
 - **Enforceability:** E-DET
 - **Checks:** CHK-VERIFIER-INDEPENDENT
-- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). The owner-directed fix sentences were added as a clarification on 2026-12-10 (D-71, G12b), widened to reviewer-started sessions on 2026-12-22 (D-77, G2), and moved from this note into the statement on 2026-12-22 (D-81, G8; wording unchanged).
+- **Note:** Extends GOV-AUTH-011 from "not the author" to "not the author's session". Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack). The owner-directed fix sentences were added as a clarification on 2026-12-10 (D-71, G12b), widened to reviewer-started sessions on 2026-12-22 (D-77, G2), and moved from this note into the statement on 2026-12-22 (D-82, G8; wording unchanged).
 
 ### CQ-REVIEW-008 · MUST
 

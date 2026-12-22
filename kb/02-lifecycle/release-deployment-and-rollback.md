@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K016]
 related: [K045, K048, K041, K047, K049, K027, K062, K064]
-sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL, decision-log D-81]
+sources: [C240, C241, C242, D10 §14, D11 §4, discovery/missing-coverage.md GAP-REL, decision-log D-82]
 supersedes: []
 ---
 
@@ -73,7 +73,7 @@ The change summary names each change to behaviour that users already rely on, wi
 - **Verification:** Release record review.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Graded SHOULD because the source says "Every release should have" (D-30), although the concept register lists C240 as mandatory. REL-DEPLOY-004 makes the rollback part mandatory. User-facing change notes added by D-81 (G4); approved by Karina Vargas Rios on 2026-12-22 (D-81, "Approve as recommended").
+- **Note:** Graded SHOULD because the source says "Every release should have" (D-30), although the concept register lists C240 as mandatory. REL-DEPLOY-004 makes the rollback part mandatory. User-facing change notes added by D-82 (G4); approved by Karina Vargas Rios on 2026-12-22 (D-82, "Approve as recommended").
 
 ### REL-DEPLOY-003 · MUST
 
