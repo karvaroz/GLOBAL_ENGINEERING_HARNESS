@@ -1832,16 +1832,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-101); K013 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — D-102 review follow-ups (K013, K073, K075) (2026-12-22)
+## D-103 — D-102 review follow-ups (K013, K073, K075) (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/d102-followups-pack.md` (owner request in session, three non-blocking comments from the D-102 review) · **Decision:** "Approve, end of today" (G1, G2 and G3); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:40-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
 | K013 3.0.0 → 3.0.1 | FALSE_POSITIVE meaning: the D-102 tag moved to the end of the sentence, so it no longer reads as GOV-EVID-018's decision (G1) |
-| K073 1.0.3 → 1.0.4 | Step 6: a false positive's explanation carries the evidence K013 requires for FALSE_POSITIVE (GOV-EVID-018); `applicable_standards` and the Governing rules table list GOV-EVID-018; `sources:` cites this decision (G2). Deviations from the pack, forced by kb_check: step 6 cites the bar instead of restating GOV-EVID-018's words (CHK-KB-NO-RESTATE), and the Governing rules table gains the GOV-EVID-018 row the skill block needs (CHK-KB-PLAYBOOK-TABLES) |
+| K073 1.0.3 → 1.0.4 | Step 6: a false positive's explanation carries the evidence K013 requires for FALSE_POSITIVE (GOV-EVID-018); `applicable_standards` and the Governing rules table list GOV-EVID-018; `sources:` cites this decision (G2). Deviations from the pack, required by kb_check: the pack's wording repeated GOV-EVID-018, so step 6 cites the bar instead (CHK-KB-NO-RESTATE; K075's short form "the control, its location and its path evidence" would also have passed), and the Governing rules table gains the GOV-EVID-018 row the skill block needs (CHK-KB-PLAYBOOK-TABLES) |
 | K075 2.0.0 → 2.0.1 | `applicable_standards` and the Governing rules table list GOV-EVID-018; `sources:` cites D-102 and this decision (G3). Deviation forced by kb_check: the table row (CHK-KB-PLAYBOOK-TABLES) |
 | Versions | PATCH for all three as the pack set: the obligation exists since D-83 and D-102; step 6 now points to it |
 | Evidence basis (AI-INSTR-004) | `reported`: D-102 review comments, confirmed by reading the files in session; no trial ran |
-| Review | Pending |
-| Status | Applied on branch `d102-followups`; not merged |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 7b8a42c and 01a9b7d together: approve, no blocking comments. G1 and G3 match the pack; the G2 deviations are justified and minimal; PATCH correct for all three (step 6 points to an existing obligation). Non-blocking: K073 records candidates as RULED_OUT, so step 6 reaches the bar through K013's FALSE_POSITIVE row, indirect but accurate. The first commit carried 2 kb_check FAILs, fixed in the second before review |
+| Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
