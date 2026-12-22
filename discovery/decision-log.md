@@ -1726,3 +1726,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 6f4326a: approve, no blocking comments. Non-blocking: K074 (dead-code-and-wiring-audit.md:145) still names only the exclusion, which is correct there because K074 declares no focus; align it if one is ever added. A search found no other narrow wording in `kb/` |
 | Merge | Branch already contained `main` (D-94); K012 unchanged on `main`, so 2.0.2 stands; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — K090: `severity_if_proven` never below `severity` (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/severity-if-proven-check-pack.md` (owner request in session, open item since D-89) · **Decision:** "Approve, end of today" (G1); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T16:00-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K090 `finding.schema.json` | Four `allOf` items (severity Critical, High, Medium, Low): when both fields are present, `severity_if_proven` is that severity or higher; equal values allowed; `severity_if_proven` description notes the order; fixture `invalid-severity-if-proven-below-severity.json` (G1) |
+| Versions | The schema has no version field; no KB document text changed, so no document version is bumped (as D-89 G2) |
+| Evidence basis (AI-INSTR-004) | `reported`: the D-89 schema read in session; no trial ran |
+| Review | Pending |
+| Status | Applied on branch `severity-if-proven-check`; not merged |
