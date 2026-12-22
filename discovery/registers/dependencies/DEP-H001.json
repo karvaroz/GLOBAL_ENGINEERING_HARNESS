@@ -1,0 +1,26 @@
+{
+  "id": "DEP-H001",
+  "package": "cloudflare/security-audit-skill",
+  "ecosystem": "agent-skill",
+  "version": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "dependency_type": "optional",
+  "need": "Code-level vulnerability hunt for K072 step 2a and K073, and evidence for the CQ-REVIEW-004 security pass. The harness security playbooks map standards and test methods but have no agent workflow that hunts defects across a codebase (D-78; AI-LLMSEC-005 requires this record).",
+  "alternatives": [
+    "Semgrep CE and CodeQL (K111): rule-based, already in the toolchain, no reasoning across units or questions for the owners; they stay the default SAST",
+    "Manual review under K072 step 2 only: no extra tool, but no structured per-unit coverage and no second independent check of each finding",
+    "Copying the skill's text into the KB: duplicates upstream content that changes (GOV-SSOT-001); rejected in the D-78 pack"
+  ],
+  "licence": "MIT",
+  "maintenance": {
+    "last_release": "2026-12-17",
+    "maintainers": 28,
+    "note": "No tagged releases; last_release is the pinned commit date (last push 2026-12-17T12:50:39Z). maintainers is the GitHub contributor count, not a verified maintainer count. Checked 2026-12-22 with gh api"
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-12-22",
+    "tool": "GitHub repository security advisories (gh api)",
+    "known": [],
+    "note": "0 published advisories. The skill's scripts declare no third-party packages (upstream README), so no package audit applies"
+  },
+  "recorded_at": "2026-12-22"
+}

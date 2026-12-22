@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K070, K025, K012, K013, K016, K090, K091, K094]
 related: [K071, K072, K073]
-sources: [D04]
+sources: [D04, decision-log D-78]
 supersedes: []
 ---
 
@@ -87,6 +87,15 @@ This playbook applies the rules below. Their text lives only in the referenced s
 4. **Find what is missing.** Apply AI-VERIFY-004. Look for bugs, missing functionality, security and authentication/authorization weaknesses, integration problems, performance, error handling, validation, duplication, dead code, missing tests, and maintainability. Record these as NEW findings.
 5. **Root cause and solution.** For each confirmed, partially confirmed or new finding, record: problem, root cause, files, evidence, impact, solution, alternatives, dependencies, risks, tests, and complexity. Prefer solutions consistent with the existing architecture.
 6. **Prioritize** P0–P3 (K013). Explain each priority in `priority_rationale` and record the dependencies between tasks.
+**Verdicts of the code-level hunt skill (K111, D-78).** Its verdicts are claims, not validation statuses; step 3 assigns the status. Read them as follows (no new K013 values):
+
+| Tool verdict | Treated as |
+|---|---|
+| `confirmed` | An external claim; step 3 assigns `validation_status` from its own check |
+| `conditional` ("Holds if …") | Candidate `PARTIALLY_CONFIRMED`, with the condition as `unverifiable_part` |
+| `needs_validation` or `unclear` | Candidate `UNVERIFIABLE`, with the tool's unresolved fact as the reason |
+| `rejected` or "not security" | Kept in the audit's evidence, not in the findings register |
+
 7. **Roadmap.** Group tasks (K091) into phases by priority, dependencies, implementation order, regression risk, parallelization and testing. Each task must be implementable by another agent without rediscovery.
 
 ## Outputs

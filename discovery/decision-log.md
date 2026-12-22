@@ -1405,3 +1405,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007): approve, no blocking comments, 8 non-blocking. Applied: check message cites GOV-PRIN-011 and the docstring lists the check (N1); where "single use" consumption is recorded (N2); CQ-REVIEW-002 cross-reference, and CQ-REVIEW-010 in K082's governing rules and skill block (N5); D-77 in K024 and K011 sources (N6); approval sentence removed from the G4b option text (N7). Recorded, not changed: N3 and N4 as harness notes; N8 (installed copy's two leading blank lines) goes away when the installed copy is regenerated with `--global` |
 | Notes | 54 handled notes moved to `processed/`; 10 notes that arrived during phase 2 and the 2 new notes from this review stay in the inbox for the next review |
 | Status | Done 2026-12-22 |
+
+## D-78 — Security audit skill adoption (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-2-pack.md` (1 harness note, 2026-12-22, scoped by the owner to this item) · **Decision:** "Approve all" (G1–G5); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:53-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K111 1.6.0 → 1.7.0 | Security row "Code-level vulnerability hunt (agent skill)": Cloudflare `security-audit` skill pinned to commit `ff8913c`, optional, never a merge gate, container, AI-SPEND-004 concurrency, top tier, paid model usage disclosed (G1) |
+| `discovery/registers/dependencies/DEP-H001.json` | Dependency record for the skill (AI-LLMSEC-005, K087); passes CHK-SCHEMA-VALID (G1) |
+| K072 1.0.0 → 1.1.0 | Procedure step 2a: optional code-level hunt, output to scratch, OSV only with the owner's agreement, results validated under K075 (G2) |
+| K073 1.0.0 → 1.0.1 | Step 3 pointer to K072 step 2a; six-phase mode is a dynamic test (G2) |
+| K075 1.0.0 → 1.0.1 | Mapping of the skill's verdicts to validation input, no new K013 values (G2) |
+| K024 1.2.0 → 1.2.1 | CQ-REVIEW-004 note: the skill's diff review may supply evidence; no CI job before a pilot (G3) |
+| K039 2.0.0 → 2.1.0 | SEC-TM-012 (new SHOULD): review guidance in the threat model (G4) |
+| G5 | Pilot approved to run when asked; it needs the repository named at run time and an approval in force then |
+| Deviations from the pack | `main` gained D-77 after drafting: K111 started at 1.6.0 (pack said 1.5.0) and K024 at 1.2.0 (pack said 1.1.0); same bump kinds applied. The pack's "SEC-TM-0nn" is SEC-TM-012 |
+| Not verified | Whether the skill's runner logs each tool call (AI-LLMSEC-008); stated in the K111 row |
+| Notes | 1 handled note moved to `processed/` |
+| Status | Done 2026-12-22 |
