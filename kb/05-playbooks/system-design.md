@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-22
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
 related: [K077, K078, K080, K082, K088]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78]
 supersedes: []
 ---
 
@@ -95,7 +95,7 @@ Work through the steps in this order: each step uses the ones before it (D-64). 
 | 5 | **Security design.** Run the threat model (K039) against steps 1–4, write the security requirements (SEC-TM-010) and record the ASVS level (SEC-TM-009). | `docs/security/threat-model.md` |
 | 6 | **Interface specification.** User journeys, navigation, screens and their states (loading, empty, error, success), validation messages, role differences, responsive behaviour and accessibility checks (UX-UI-010, K044). Use the project's design system where one exists (UX-DS-001). | `docs/design/interface-spec.md` (K099 T9) |
 | 7 | **Cross-check.** Apply the five checks of ARC-DES-011 to steps 1–6. | a "Cross-check" section in `docs/design/domain-model.md` |
-| 8 | **Approval request** (GOV-AUTH-012). List the design set as `DESIGN-<id>`: requirements, the four design documents, the threat model and the ADRs. List the decisions only the owner can make. **This playbook ends here.** K077 then plans feature slices from the approved design. | approval request (K088) in `docs/engineering/implementation-plan.md` |
+| 8 | **Approval request** (GOV-AUTH-012). List the design set as `DESIGN-<id>`: requirements, the four design documents, the threat model and the ADRs. Where decisions only the owner can make are still open, you may clear them first with the grilling skill (`.claude/skills/grilling/` in the harness repository, installed as a personal skill) in record mode; if you do, cite its record. List the decisions only the owner can make. **This playbook ends here.** K077 then plans feature slices from the approved design. | approval request (K088) in `docs/engineering/implementation-plan.md` |
 
 **Size the design to the change.** A new module may need only some of the four documents. Mark a document NOT_APPLICABLE with a reason (GOV-EVID-008) rather than writing an empty one.
 
@@ -111,6 +111,7 @@ Default locations apply only where the project has no owner artifact for that in
 | Interface specification | K099 T9 | `docs/design/interface-spec.md` |
 | ADRs | K098 | `docs/architecture/decisions/` |
 | Threat model and security requirements | K039 | `docs/security/threat-model.md` |
+| Grilling record (optional) | grilling skill, record mode | `docs/design/grilling-<topic>-YYYY-MM-DD.md` |
 | Design approval request | K088 with a DESIGN- scope entry | `docs/engineering/implementation-plan.md` |
 
 ## Completion criteria

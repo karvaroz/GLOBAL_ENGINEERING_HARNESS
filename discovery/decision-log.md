@@ -1405,3 +1405,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007): approve, no blocking comments, 8 non-blocking. Applied: check message cites GOV-PRIN-011 and the docstring lists the check (N1); where "single use" consumption is recorded (N2); CQ-REVIEW-002 cross-reference, and CQ-REVIEW-010 in K082's governing rules and skill block (N5); D-77 in K024 and K011 sources (N6); approval sentence removed from the G4b option text (N7). Recorded, not changed: N3 and N4 as harness notes; N8 (installed copy's two leading blank lines) goes away when the installed copy is regenerated with `--global` |
 | Notes | 54 handled notes moved to `processed/`; 10 notes that arrived during phase 2 and the 2 new notes from this review stay in the inbox for the next review |
 | Status | Done 2026-12-22 |
+
+## D-78 — Grilling skill: interview the owner to settle decisions before commitment (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/grilling-skill-pack.md` · **Decision:** "Approve as recommended" (P1–P3, drafted as D-77; renumbered D-78 at merge because D-77 was taken by the harness inbox decision merged meanwhile; U1 option a symlink, U2 no `/grill-me` alias, U3 no K070 change); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T14:50-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| P1 `.claude/skills/grilling/` (new) | `SKILL.md` with a K096 skill block (SKILL-GRILLING) and `LICENSE-upstream`; adapted from `skills/productivity/grilling/SKILL.md` in github.com/mattpocock/skills at commit 6634aff3416b6cd9cc6ac825ab68349096ff35eb, MIT, Copyright (c) 2026 Matt Pocock; licence text kept verbatim. Not a K087 dependency: nothing installed, the harness owns the adapted text |
+| P3 K083 1.0.0 → 1.1.0 | Step 8: clear open owner decisions with the grilling skill in record mode and cite its record; Outputs: optional grilling record row |
+| Checks | `kb_check.py`: 25 pass, 0 fail; CHK-KB-SKILL-BLOCKS counts 2 repository skill blocks. Adapters regenerated |
+| P2 | Symlink `~/.claude/skills/grilling` → main checkout `.claude/skills/grilling`, after merge |
+| Inbox | Gap note of 2026-12-22 (REQ-ENG-003) answered by this decision; moved to `processed/` at the last step |
+| Deviations from the pack | Record mode is opt-in: default chat-only; record only when the active playbook declares the record (K083) or the owner asks in their own message (pack said "default record inside a project"). Description and when_to_use narrowed to an explicit owner request or K083 step 8 (pack also listed "interview me", "poke holes"). Fact-finding subagents need an assignment record, run limits (default 20 tool calls, 10 minutes), a read-only agent type or tool list, and non-mutating commands only. K083 step 8 says "may" and where the skill lives. ADR drafts use K013 `adr_status` PROPOSED |
+| Review | Independent read-only review (CQ-REVIEW-007): request changes, 1 blocking (record mode wrote outputs no playbook declared, GOV-AUTH-001/002), 6 non-blocking; all fixed. Re-review (CQ-REVIEW-008): approve, 2 non-blocking nits, both applied |
+| Security review | Separate CQ-REVIEW-004 pass: request changes, 1 blocking (unbounded fact-finding subagents, AI-ORCH-001, AI-LLMSEC-002/009), 3 non-blocking; all fixed. Re-review: approve, 2 non-blocking, both applied; second re-review: approve, none open |
+| Status | Implemented 2026-12-22; kb_check 25 pass, 0 fail; nothing committed. Open: commit and merge, then P2 symlink and moving the inbox note, at the owner's go-ahead |
