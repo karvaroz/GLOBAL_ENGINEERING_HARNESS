@@ -1602,13 +1602,13 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge re-review | Per CQ-REVIEW-008, of the second merge (4699e35): approve, no blocking findings; two wording notes applied |
 | Status | Done 2026-12-22; merged into `main` on the owner's instruction ("Merge now", then "Add only what's new") |
 
-## D-NEXT — Harness inbox 2026-12-22 (eighth): headless child sessions, PERF-ENG-006 aligned with ARC-DES-003, playbook steps in versioning, notes claimed at phase 1 (2026-12-22)
+## D-88 — Harness inbox 2026-12-22 (eighth): headless child sessions, PERF-ENG-006 aligned with ARC-DES-003, playbook steps in versioning, notes claimed at phase 1 (2026-12-22)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-22-8-pack.md` (4 harness notes, 2026-12-22) · **Decision:** "Approve as recommended" (G1, G2, G3 option (a), G4, R1 reconcile); approval expires "End of today" (2026-12-22 23:59 local), set by the approver when asked. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:21-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
-| ID | D-NEXT, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure, GOV-TRC-007). First written as D-88 on the branch; `main` took D-87 (branch `harness-inbox-2026-12-22-6`) while this was applied, and D-87 replaced the ID procedure, so the entry was converted to the placeholder when `main` was merged |
+| ID | D-88, assigned at merge with `kb_check.py --assign-decision-id` (D-87 procedure, GOV-TRC-007). First written as D-88 on the branch; `main` took D-87 (branch `harness-inbox-2026-12-22-6`) while this was applied, and D-87 replaced the ID procedure, so the entry was converted to the placeholder when `main` was merged |
 | K113 1.2.0 → 1.3.0 | Section "Headless child sessions": `--bare`, `--setting-sources`, `--strict-mcp-config`, `--safe-mode` from `claude --help` of 2.1.334, with `--bare`'s API-key sign-in and billing; AI-CLAUDE-005 (new SHOULD): runners state and limit what user-level items each headless child loads (G1) |
 | K046 2.0.0 → 3.0.0 | PERF-ENG-006 statement: the ARC-DES-003 evidence (measured bottleneck, incident, requirement-traced PERF-ENG-008 estimate; not an `ASSUMPTION`-based estimate) instead of "a measured bottleneck" only (G2) |
 | K001 1.1.1 → 1.1.2, K082 1.6.0 → 2.0.0 | K001 §2.1: a mandatory playbook step added or widened is MAJOR; K082 corrective MAJOR for the D-77 step 4 merge-gate obligation (G3 option a) |
@@ -1618,6 +1618,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | G1 reported (harness note) and observed (CLI help); G2 reported; G3 observed (D-77 commit diff of K082); G4 observed (two packs for the same six notes, both approved 2026-12-22). No trial ran |
 | Not verified | Whether `--setting-sources` without `user` also stops the user-level CLAUDE.md from loading, and whether `--safe-mode` stops every user-level instruction file in a real run (both stated in K113) |
 | Notes | 4 handled notes moved to `processed/` (this pack predates the G4 claim step). Review N2, N3 and the stale-note reminder part of N4 recorded as harness notes |
-| Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of b09f14d: request changes, 1 blocking. B1: branch out of date with `main` (D-87), conflicts in the skill and this log, stale ID and R1 rows. Fixed: merged `main` at a4f3e02, G4 re-applied on D-87's skill text, rows rewritten, entry converted to D-NEXT. Non-blocking: N1 and N5 applied; N4 fallback applied, reminder part noted; N2, N3 noted; N6 informational (the log records the K082 bump) |
+| Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of b09f14d: request changes, 1 blocking. B1: branch out of date with `main` (D-87), conflicts in the skill and this log, stale ID and R1 rows. Fixed: merged `main` at a4f3e02, G4 re-applied on D-87's skill text, rows rewritten, entry converted to D-88. Non-blocking: N1 and N5 applied; N4 fallback applied, reminder part noted; N2, N3 noted; N6 informational (the log records the K082 bump) |
 | Re-review | Per CQ-REVIEW-008, same reviewer, d2a3198: approve, no blocking comments; diff is this change's 7 files, D-87's skill text intact, a dry run of `--assign-decision-id D-88` in a scratch copy passed CHK-KB-DECISION-PLACEHOLDER (26 pass, 0 fail). Non-blocking N7 and N8 applied to this entry |
 | Status | Done 2026-12-22; merge pending the owner |

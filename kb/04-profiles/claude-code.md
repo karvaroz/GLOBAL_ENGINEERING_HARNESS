@@ -80,7 +80,7 @@ How AI-LLMSEC-002 (least privilege per role) and AI-ORCH-003 (change only listed
 - **Out-of-scope folders.** Deny `Read` and `Edit` rules for paths outside the assignment's file list. They cover the built-in file tools and some recognised shell commands, but "In Bash, some commands can still read or change a denied file", and Bash rules are not a security boundary. Where the boundary matters, use sandboxing or a PreToolUse hook as well; an agent that meets a refused tool escalates instead of working around it (AI-ORCH-003).
 - **Non-interactive runs.** `--permission-prompt-tool` names an MCP tool that answers permission prompts; `--permission-prompts none` (v2.1.259 or later) or the `permissions.denyInsteadOfPrompting` setting denies them instead.
 
-## Headless child sessions (D-NEXT)
+## Headless child sessions (D-88)
 
 How AI-LLMSEC-002 and AI-CLAUDE-005 map onto runners that start `claude -p` children for delegated agents. Facts from `claude --help` of Claude Code 2.1.334, checked 2026-12-22:
 
@@ -156,10 +156,10 @@ The spend review (AI-SPEND-005) takes billed spend from claude.ai Settings → U
 A runner that starts headless child sessions for delegated agents (`claude -p`) states which user-level settings, hooks, plugins, MCP servers and instruction files each child loads, and excludes those the assignment does not need, using the CLI's isolation options. The run record lists the options used. Where a child must load user-level items, the assignment record says so (AI-ORCH-001).
 
 - **Concepts:** —
-- **Sources:** discovery/inbox-2026-12-22-8-pack.md; decision-log D-NEXT; implements AI-LLMSEC-002
+- **Sources:** discovery/inbox-2026-12-22-8-pack.md; decision-log D-88; implements AI-LLMSEC-002
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Run records of headless runners list the isolation options per child; assignment records name any user-level items a child needs.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-NEXT, "Approve as recommended"), G1; harness note of 2026-12-22 (a third-party agent runner loaded user hooks, plugins and global instructions into every delegated reviewer).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-88, "Approve as recommended"), G1; harness note of 2026-12-22 (a third-party agent runner loaded user hooks, plugins and global instructions into every delegated reviewer).
