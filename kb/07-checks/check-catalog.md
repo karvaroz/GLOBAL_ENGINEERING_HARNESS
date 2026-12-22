@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.10.0
+version: 2.11.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87]
 supersedes: []
 ---
 
@@ -60,6 +60,7 @@ Three groups:
 | CHK-KB-PROJECT-CHECKS | `check_supabase.py`, `check_project.py` and `harness_note.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
 | CHK-KB-DPREF | K114 entries have every K114 field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; reuses the CHK-KB-UXREF logic with K114's field list, plus a self-test (D-85) | — (new, D-85) | Report-only (WARN; FAIL only when the self-test fails) | — |
 | CHK-KB-UXREF | K112 entries have every field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; a self-test plants bad entries and checks each is caught (D-75) | — (new, D-75) | Report-only (WARN; FAIL only when the self-test fails) | — |
+| CHK-KB-DECISION-PLACEHOLDER | A decision ID written as the placeholder `D-NEXT` (outside backticks) in `kb/`, `discovery/`, `dist/` or skills: WARN on a branch, FAIL on `main`, so a decision gets its ID at merge and never reaches `main` without one (GOV-TRC-007; D-87). A self-test checks the scan. The FAIL fires only when the checked-out branch is `main` or `master`; on a detached HEAD (for example a CI merge ref) it is a WARN | — (new, D-87) | WARN on a branch; **Blocking** on `main` | — |
 
 ## B. Harness-output checks (§6.2)
 

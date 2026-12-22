@@ -8,7 +8,7 @@ that used background agents or scheduled wake-ups).
 Usage:
   python3 -I kb/tools/run_session.py --worktree DIR --identity pilot4-session-1 --prompt-file PROMPT.md \\
       --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON] [--model MODEL]
-      [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--dry-run]
+      [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--instructions FILE] [--dry-run]
 
 Allowlist templates for K082 roles: kb/tools/allowlists/ (pass each line with --allow).
 
@@ -85,6 +85,9 @@ def main():
     ap.add_argument('--model', help='model passed to the CLI, e.g. sonnet; recorded in the session record so trial runs can show the same model (D-86)')
     ap.add_argument('--settings', help='settings file or JSON for this session only, e.g. \'{"disableAllHooks": true}\' when a user-level hook rewrites commands (pilot 4)')
     ap.add_argument('--target-branch', help='branch the run\'s work merges into; temporary branches merged into it may be removed at cleanup (D-80)')
+    ap.add_argument('--instructions', help='adapter file to give the session instead of the user\'s own instructions: starts '
+                    'the CLI with --safe-mode (no CLAUDE.md, skills, plugins, hooks or MCP servers) and '
+                    '--append-system-prompt-file FILE, so a trial run loads only the adapter under test')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
@@ -104,6 +107,10 @@ def main():
         cmd += ['--model', a.model]
     if a.settings:
         cmd += ['--settings', a.settings]
+    if a.instructions:
+        if not os.path.isfile(a.instructions):
+            sys.exit(f'--instructions {a.instructions} is not a file')
+        cmd += ['--safe-mode', '--append-system-prompt-file', os.path.abspath(a.instructions)]
     if a.allow:
         cmd += ['--allowedTools'] + a.allow
     if a.dry_run:
@@ -124,7 +131,8 @@ def main():
     if a.scratch_dir:
         os.makedirs(a.scratch_dir, exist_ok=True)
     rec = {'identity': a.identity, 'worktree': os.path.abspath(a.worktree), 'run_id': run_id, 'manifest': manifest,
-           'model': a.model, 'started_at': utc()}
+           'model': a.model, 'instructions': os.path.abspath(a.instructions) if a.instructions else None,
+           'started_at': utc()}
     cleanup_path = os.path.join(a.notes, f'{a.identity}.cleanup.md')
     try:
         p = subprocess.run(cmd, cwd=a.worktree, capture_output=True, text=True)

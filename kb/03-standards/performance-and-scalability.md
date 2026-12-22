@@ -131,7 +131,7 @@ Evaluate caching, queues, asynchronous processing and CDN options only where evi
 - **Verification:** Each caching, queue, async or CDN recommendation links to a PERF-ENG-004 record, an incident, or a requirement-traced PERF-ENG-008 estimate.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Statement widened from "a measured bottleneck" to the ARC-DES-003 evidence on 2026-12-22 (D-88, "Approve as recommended"), G2: a new design has nothing to measure yet.
+- **Note:** Statement widened from "a measured bottleneck" to the ARC-DES-003 evidence on 2026-12-22 (D-NEXT, "Approve as recommended"), G2: a new design has nothing to measure yet.
 
 ### PERF-ENG-007 · SHOULD
 

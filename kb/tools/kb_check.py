@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """KB integrity checks (consolidation-plan.md §6.3). Python standard library only.
 
-Usage:  python -I kb/tools/kb_check.py [--kb PATH] [--register PATH]
+Usage:  python -I kb/tools/kb_check.py [--kb PATH] [--register PATH] [--assign-decision-id D-NN]
+Checks only read, except --assign-decision-id: at merge it rewrites the decision placeholder in kb/, discovery/,
+dist/ and skills to the given ID, then runs the checks.
 Exit code: 0 = no blocking failures, 1 = at least one blocking failure, 2 = checker error.
 Report-only checks print WARN/INFO but never fail the run (C233: report-only before blocking).
 """
-import argparse, csv, datetime, glob, json, os, re, sys
+import argparse, csv, datetime, glob, json, os, re, subprocess, sys
 
 RULE_HDR = re.compile(r'^### ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}) · (MUST|SHOULD|MAY)\s*$')
 BULLET = re.compile(r'^- \*\*([A-Za-z ]+):\*\* (.*)$')
@@ -241,12 +243,64 @@ def schema_validator(jsonschema, schemas, name, base_dir):
         return jsonschema.Draft202012Validator(schemas[name], resolver=res)
 
 
+# Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4). A bare placeholder is a reference still waiting for its
+# ID; one in backticks names the placeholder itself and is never replaced.
+PLACEHOLDER = re.compile(r'(?<![`\w-])D-NEXT(?![`\w])')
+PLACEHOLDER_DIRS = (('kb', ('.md', '.json')), ('discovery', ('.md',)), ('dist', ('.md',)), ('.claude/skills', ('.md',)))
+
+
+def placeholder_files(root):
+    """[(relative path, count)] of files with an unassigned placeholder."""
+    hits = []
+    for d, exts in PLACEHOLDER_DIRS:
+        for dp, _, fn in os.walk(os.path.join(root, d)):
+            for f in sorted(fn):
+                if f.endswith(exts):
+                    fp = os.path.join(dp, f)
+                    n = len(PLACEHOLDER.findall(open(fp, encoding='utf-8', errors='replace').read()))
+                    if n:
+                        hits.append((os.path.relpath(fp, root), n))
+    return hits
+
+
+def assign_decision_id(root, new_id):
+    """Replace every unassigned placeholder with new_id (for example D-83); return the files changed."""
+    if not re.fullmatch(r'D-\d+', new_id):
+        raise ValueError(f'{new_id!r} is not a decision ID like D-83')
+    log = open(os.path.join(root, 'discovery', 'decision-log.md'), encoding='utf-8').read()
+    if re.search(r'^## ' + re.escape(new_id) + r' ', log, re.M):
+        raise ValueError(f'{new_id} is already in the decision log')
+    hits = placeholder_files(root)
+    if not hits:
+        raise ValueError('no unassigned decision placeholder to replace')
+    nums = [int(n) for n in re.findall(r'^## D-(\d+) ', log, re.M)]
+    if nums and int(new_id[2:]) != max(nums) + 1:
+        raise ValueError(f'{new_id} is not the next free ID: the log ends at D-{max(nums)}')
+    done = []
+    for rel, _ in hits:
+        fp = os.path.join(root, rel)
+        text = open(fp, encoding='utf-8').read()
+        open(fp, 'w', encoding='utf-8').write(PLACEHOLDER.sub(new_id, text))
+        done.append(rel)
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
     ap.add_argument('--kb', default=os.path.dirname(here))
     ap.add_argument('--register', default=os.path.join(os.path.dirname(os.path.dirname(here)), 'discovery', 'concept-register.csv'))
+    ap.add_argument('--assign-decision-id', metavar='D-NN', help='at merge: replace every unassigned decision placeholder '
+                    'with this ID (the next free one on main), then run the checks (inbox 2026-12-22 sixth pack, G4)')
     a = ap.parse_args()
+    if a.assign_decision_id:
+        _root = os.path.dirname(os.path.dirname(here))
+        try:
+            _done = assign_decision_id(_root, a.assign_decision_id)
+        except ValueError as x:
+            print(f'kb_check.py: {x}', file=sys.stderr)
+            return 2
+        print(f"assigned {a.assign_decision_id} in {len(_done)} files: {', '.join(_done)}")
     kb, rep = a.kb, Report()
 
     # --- JSON well-formedness ---
@@ -884,6 +938,26 @@ def main():
                     _bad.append(f"{_id}: hash differs from source-map.yaml")
             rep.add('CHK-KB-ARCHIVE-HASHES', 'FAIL' if _bad else 'PASS',
                     '; '.join(_bad) or f"{len(_ents)} archived sources match their SHA-256 in source-map.yaml")
+
+    # --- Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4): assigned at merge ---
+    _probe = [len(PLACEHOLDER.findall(t)) for t in ('decision-log D-NEXT]', 'use `D-NEXT` here', 'D-NEXTX', '(D-NEXT, G1)')]
+    if _probe != [1, 0, 0, 1]:
+        rep.add('CHK-KB-DECISION-PLACEHOLDER', 'FAIL', f'self-test: placeholder scan gave {_probe}, expected [1, 0, 0, 1]')
+    else:
+        _root = os.path.dirname(os.path.dirname(here))
+        _hits = [f'{r} ({n})' for r, n in placeholder_files(_root)]
+        _env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        try:
+            _br = subprocess.run(['git', '-C', _root, 'rev-parse', '--abbrev-ref', 'HEAD'], capture_output=True,
+                                 text=True, env=_env).stdout.strip()
+        except OSError:
+            _br = ''
+        if not _hits:
+            rep.add('CHK-KB-DECISION-PLACEHOLDER', 'PASS', 'no unassigned decision placeholders')
+        elif _br in ('main', 'master'):
+            rep.add('CHK-KB-DECISION-PLACEHOLDER', 'FAIL', 'assign the decision ID before merge (--assign-decision-id): ' + ', '.join(_hits))
+        else:
+            rep.add('CHK-KB-DECISION-PLACEHOLDER', 'WARN', f"branch {_br or '?'}: placeholder awaits its ID at merge in " + ', '.join(_hits), blocking=False)
 
     # --- Unique-content retention (consolidation-plan §8 item 3; W8): sampled source phrases still present in kb/ ---
     import subprocess as _sp
