@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89]
 supersedes: []
 ---
 
@@ -62,6 +62,7 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 10. Automation recommendations: local, IDE, pre-commit and CI; free vs paid (D03 §7, GOV-PRIN-021)
 11. Limitations, missing access and dependencies
 12. Files reviewed (D12 §8)
+13. Candidate log (T11)
 
 ## T3 — Implementation report (from D06 §14)
 
@@ -110,6 +111,20 @@ A matrix that maps each original or source item to its validation result and to 
 5. Could not identify or remove: each resource and the check that failed or could not run
 6. Manual steps left for a human, with the exact command where one is safe to give
 7. Limitations (GOV-PRIN-020)
+
+## T11 — Candidate log (GOV-EVID-018, D-89)
+
+One row per candidate an agent raised during the assessment, whether from a tool, a code read, a crawl or a request probe.
+
+| Column | Content |
+|---|---|
+| ID | Candidate ID, unique in the report |
+| Candidate | What was suspected, and where |
+| Raised by | The tool and rule, or the method (code read, crawl, request probe) |
+| Outcome | K013 `candidate_outcome` |
+| Reference | What the outcome requires (K013): finding ID; control, location and path evidence; scope exclusion; or receiving playbook |
+
+Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share a row that lists their IDs and the shared cause. A candidate never leaves the log without an outcome.
 
 ## Design records (K083, D-64)
 

@@ -1621,3 +1621,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, opus subagent) of b09f14d: request changes, 1 blocking. B1: branch out of date with `main` (D-87), conflicts in the skill and this log, stale ID and R1 rows. Fixed: merged `main` at a4f3e02, G4 re-applied on D-87's skill text, rows rewritten, entry converted to D-88. Non-blocking: N1 and N5 applied; N4 fallback applied, reminder part noted; N2, N3 noted; N6 informational (the log records the K082 bump) |
 | Re-review | Per CQ-REVIEW-008, same reviewer, d2a3198: approve, no blocking comments; diff is this change's 7 files, D-87's skill text intact, a dry run of `--assign-decision-id D-88` in a scratch copy passed CHK-KB-DECISION-PLACEHOLDER (26 pass, 0 fail). Non-blocking N7 and N8 applied to this entry |
 | Status | Done 2026-12-22; merge pending the owner |
+
+## D-89 — Candidate log and unproven-step fields for GOV-EVID-018/019 (2026-12-22)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/candidate-log-fields-pack.md` (owner request in session, following D-83 review comments) · **Decision:** "Approve, end of today" (G1–G4); approval expires 2026-12-22 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-22T15:25-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K013 2.0.0 → 2.1.0, `vocabularies.json`, `common.defs.schema.json` | Vocabulary `candidate_outcome`: FINDING, RULED_OUT, OUT_OF_SCOPE, HANDED_OFF, each with the reference a log row gives (G1) |
+| K090 `finding.schema.json` | Optional `unproven_step` and `severity_if_proven`, each requiring the other; neither allowed on a CONFIRMED finding; fixtures `valid-likely-unproven-step.json`, `invalid-severity-if-proven-without-step.json`, `invalid-confirmed-with-unproven-step.json` (G2) |
+| K099 1.2.0 → 1.3.0, K073 1.0.2 → 1.0.3 | T11 candidate log; T2 item 13; K073 `05-security-findings.md` carries the T11 log (G3) |
+| K012 2.0.0 → 2.0.1 | GOV-EVID-018 Verification names the T11 log and `candidate_outcome`; GOV-EVID-019 records the unproven step and would-be severity in the new fields instead of the description, obligation unchanged (G4) |
+| Evidence basis (AI-INSTR-004) | `reported`: D-83 independent review comment 5 and re-review comment 3; no trial ran |
+| Not done | No JSON schema for the log; K075 and K013 FALSE_POSITIVE alignment left as a separate change |
+| Versions | K012 is PATCH, as the pack proposed and the owner approved: GOV-EVID-019 still requires the same two facts, only where they are recorded moved from the description to named fields, and the description wording was hours old with no findings relying on it. K073 stays PATCH under K001 as amended by D-88 (MAJOR for a mandatory playbook step added or widened): it adds no procedure step, only names the T11 log in an output whose duty GOV-EVID-018 already sets (K012 2.0.0) |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of e8fc99c: approve, no blocking, 7 non-blocking. Applied with no change of meaning: the CONFIRMED constraint names the offending field (`properties: false` instead of `not`/`anyOf`, same accepted set), `source: GOV-EVID-018` added to the vocabulary entry, this Versions row. Left for a later decision: `candidate_outcome` OUT_OF_SCOPE covers only declared exclusions while K075's `validation_status` OUT_OF_SCOPE also covers items outside the focus areas; K074 already keeps a candidate register with its own disposition values, so its T11 log needs a mapping; a check that `severity_if_proven` is not below `severity`. Recheck versions and the ID on `main` at merge |
+| Re-review | CQ-REVIEW-008 of b482258: approve, no comments; the CONFIRMED constraint accepts and rejects the same set (20 probe findings, both versions) |
+| Merge | `main` merged into the branch (D-88 added); decision-log conflict resolved, main's entries first; versions unchanged on `main`, so the bumps stand; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-22 at the owner's go-ahead ("Re-review and merge"): merged to `main`. Not pushed |

@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-22
 depends_on: [K010, K013]
 related: [K025, K045, K090, K095]
-sources: [C003–C008, C019, C040–C046, C064, C071, C137–C139, decision-log D-02 D-03 D-13 D-83]
+sources: [C003–C008, C019, C040–C046, C064, C071, C137–C139, decision-log D-02 D-03 D-13 D-83, decision-log D-89]
 supersedes: []
 ---
 
@@ -185,20 +185,20 @@ Candidates with one root cause, such as repeated alerts of one rule on one code 
 - **Sources:** discovery/inbox-2026-12-22-5-pack.md; decision-log D-83; idea adapted from github.com/usestrix/strix `strix/skills/analysis/counterevidence.md` (Apache-2.0, commit 60da59c)
 - **Origin:** new
 - **Status:** approved
-- **Verification:** The assessment report lists every candidate raised, with its outcome; each ruled-out entry names a control, its location and its path evidence; each not-assessed entry names the scope exclusion or the receiving playbook.
+- **Verification:** The assessment report's candidate log (K099 T11) lists every candidate raised, with its outcome (K013 `candidate_outcome`); each ruled-out entry names a control, its location and its path evidence; each not-assessed entry names the scope exclusion or the receiving playbook.
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-83, harness inbox 2026-12-22 (5) pack, G1; harness note of 2026-12-22). The wording is the KB's own; no text was copied from the source.
 
 ### GOV-EVID-019 · MUST
 
-Rate a finding's severity (K013) on the impact its evidence demonstrates, not on the worst case that a further, unproven chain could reach. Critical and High need evidence of the exploit or failure path and of its impact. For a finding whose path is not established (confidence LIKELY, INCONCLUSIVE or UNVERIFIED), rate the proven part, name the missing step, and record in the finding's description the severity it would have if that step were proven, so triage does not lose it.
+Rate a finding's severity (K013) on the impact its evidence demonstrates, not on the worst case that a further, unproven chain could reach. Critical and High need evidence of the exploit or failure path and of its impact. For a finding whose path is not established (confidence LIKELY, INCONCLUSIVE or UNVERIFIED), rate the proven part, name the missing step, and record that step and the severity it would have if proven in the finding (`unproven_step`, `severity_if_proven`, K090), so triage does not lose it.
 
 - **Concepts:** —
 - **Sources:** discovery/inbox-2026-12-22-5-pack.md; decision-log D-83; GOV-PRIN-018; idea adapted from github.com/usestrix/strix `strix/skills/analysis/severity_calibration.md` (Apache-2.0, commit 60da59c)
 - **Origin:** new
 - **Status:** approved
-- **Verification:** Each Critical or High finding cites the exploit- or failure-path and impact evidence; findings with an unproven step name it and the severity it would have if proven.
+- **Verification:** Each Critical or High finding cites the exploit- or failure-path and impact evidence; findings with an unproven step name it and the severity it would have if proven (`unproven_step`, `severity_if_proven`).
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-83, harness inbox 2026-12-22 (5) pack, G1; harness note of 2026-12-22).
