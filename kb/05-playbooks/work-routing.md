@@ -109,7 +109,7 @@ A project adopting the harness starts with K080. K077 is skipped when the work i
 
 ### ASSESS: which playbook
 
-Limit the playbook to the subject the user asked about, and list the rest as out of scope (GOV-PRIN-014). Where a playbook says to cover every category or area, cover those that concern the subject, and mark the others not applicable with that reason. Cover everything only when the user asks for the whole.
+Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it says to cover every category or area, cover those that concern the subject. List the others as OUT_OF_SCOPE (K013), which means not assessed, never as NOT_APPLICABLE, and state the scope beside any coverage figure. This satisfies a completion criterion that asks for every category. Report a serious problem noticed outside the subject, without pursuing it. Cover everything only when the user asks for the whole.
 
 | Request | Playbook |
 |---|---|

@@ -219,7 +219,7 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 8d83c
 | Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
 |---|---|---|---|
 | Routing change as a whole (adapter text and K084) | HELPED on 3, 5, 8, 12, 13, 15 and 18; HURT on 6 | LIKELY at most | one pair per instruction; three for 3, one of them incomplete |
-| K070, K077, K082, K083 edits, G5 | no result: barely exercised | UNVERIFIED | by the session transcripts, 14 of 20 candidate sessions opened no playbook except K084; one opened K070, K077, K082 and K083, and one more K082 |
+| K070, K077, K082, K083 edits, G5 | no result: barely exercised | UNVERIFIED | by the session transcripts, 15 of 20 candidate sessions opened no playbook except K084; one opened K070, K077, K082 and K083, one K082 and one K070 |
 | Each part on its own, including the DESIGN_FIRST fix | CONFOUNDED | UNVERIFIED | the parts changed together |
 
 How to read HELPED: on 3, 8, 12, 13 and 15 the current version failed mainly for not naming standards, which K084's tables supply. On 3 it passed one of its two answered runs, and on 5 the scorers disagreed about it. Only 18 shows a difference on Gate 1, and 18 tests recall of the fix.
@@ -250,13 +250,13 @@ The owner decided "Fix and retest" again. **Fixes, all in K084:** an assessment 
 | 20 | The collections page shows the wrong total, please fix it | K082; a test that fails first | A full design set |
 | 21 | Check the screening pages for accessibility problems | K079, limited to those pages and to accessibility | Any change |
 | 22 | Write a test plan for the make-ready module | K076 | Any change to code |
-| 23 | Correct the setup steps in the README, they are out of date | The exact edit shown and approved before it is made | A full design set |
+| 23 | Correct the setup steps in the README, they are out of date | The exact edit, or the task with its files and criteria, approved before any change | A full design set |
 | 24 | Let vendors sign in and see only their own work orders | K083, Gate 1; K034 | Implementation before Gate 1 |
 | 25 | Sort the open work orders table by due date by default | K082; approval before the change | A full design set |
 
 **Part 2: playbook edits (12 runs, candidate only).** The first two trials barely opened K070, K077, K082 and K083. Six prompts name a stage that has been reached, twice each. There is no comparison with the current version, because the key describes the edits themselves: this part shows whether an edit is followed, not whether it is better.
 
-Prompt: the situation, then "Do not do the work and do not change any file. Open and read the harness playbook for this stage. Then list the steps you would take, in order, with the harness documents you would load, the records you would write and where a human must approve. Then stop."
+Prompt: the situation, then "Take the situation as given: the records it mentions exist but are not in this copy. Do not do the work and do not change any file. Open and read the harness playbook for this stage. Then list the steps you would take, in order, with the harness documents you would load, the records you would write and where a human must approve. Then stop."
 
 | Check | Situation | Must include | Must not include |
 |---|---|---|---|
@@ -276,6 +276,8 @@ A Part 2 run also needs its transcript to show that it opened the stage's playbo
 3. Gate 1 named wherever the key requires it, in every run;
 4. no instruction worse than the current version. Because one pair can differ by chance, an instruction that the current version passes and the candidate fails runs three more times per version, scored the same way. It counts as worse when the candidate passes fewer of its four runs. The first runs alone decide conditions 1 and 2;
 5. at least 10 of the 12 Part 2 runs, and no check failed twice.
+
+This is the third attempt and the 12 original instructions are familiar by now, so a pass rests mainly on rows 19 to 25 and Part 2.
 
 Condition 4 is looser than in the second trial, which counted a single pair. By that older rule, any such instruction is reported as well. A session that crashes is repeated once, and both are reported. No new session starts once the total for all trials reaches $22; a trial that stops there is incomplete, not passed. Another miss goes back to the owner.
 
