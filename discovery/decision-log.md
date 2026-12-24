@@ -1847,15 +1847,32 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
+## D-104 — Every approved standard is loaded by a playbook (K071, K072, K082, K083, K100) (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-reachability-pack.md` (recommendation R1 of `discovery/control-coverage-assessment.md`) · **Decision:** "Approve, single use" (G1 to G5, G5 blocking); approval expires 2026-12-24 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:33-05:00), the message time was not available. Single use: consumed by this change.
+
+| Item | Done |
+|---|---|
+| K071 1.0.1 → 2.0.0 | Conditional context table (K055; K040; K050; K026, K027 and K047; K054 Part B); areas B, E and G of step 2 name the same standards (G1) |
+| K072 1.1.0 → 2.0.0 | Conditional context table (K050; K054 Part B); step 2 assesses LLM and agent features against K054 Part B (G2) |
+| K082 2.0.0 → 2.1.0 | Seven Conditional context rows (G3) |
+| K083 1.2.0 → 1.3.0 | Two Conditional context rows (G4) |
+| K100 2.12.0 → 2.13.0, `kb_check.py` | CHK-KB-REACHABLE, blocking, with a self-test (G5) |
+| README | Expected KB check summary: 27 pass |
+| Evidence basis (AI-INSTR-004) | `reported`: the coverage assessment, confirmed by reading the files in session; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 1118c9e: approve, no blocking comments; version bumps confirmed. Non-blocking, left as follow-ups: the self-test does not cover a K-ID in the Condition column; a negated K-ID, or a standard reachable only through K080, passes the check; K071 area G lists K026, K027 and K047 without their condition; K047 calls K027 a planned gap. Correction to the pack's section 1: AI-LLMSEC-014 (Part A) is not in `AGENTS.md`, and AI-LLMSEC-015 sits under the Part B heading. After the review only this entry and the assessment's wording changed; `kb/` did not |
+| Merge | Branch already contained `main`; decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign ID and merge"): merged to `main` through pull request 2 |
+
 ## D-105 — Scalability: capacity evidence, overload, recovery, scaling limits, and loading K055 and K047 (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/scalability-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve all" (G1 to G9). Q1 all, Q2 (a) and Q3 SHOULD follow the recommendations, which the approver was told would apply unless they said otherwise. Approval expires "End of today" (2026-12-24 23:59 local), set by the approver when asked; it covers the KB edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this record was written (2026-12-24T09:35-05:00), because the message time was not available.
 
 | Item | Done |
 |---|---|
-| K071 1.0.1 → 2.0.0 (MAJOR under G12), K076 1.0.0 → 1.1.0, K082 2.0.0 → 2.1.0, K083 (G1) | `## Conditional context` rows load K055 (backend) and K047 (observability), and K046, K049 and K052 where a load target or stored data makes them apply. K055 and K047 were in no playbook's `depends_on` closure. K071 areas E and G cite them |
+| K076 1.0.0 → 1.1.0, K078 1.0.0 → 1.1.0, K082 2.1.0 → 2.2.0, K083 (G1, G10) | `## Conditional context` rows load K046, K049, K052 and K055 where a load target, stored data, a load test or a scaling change makes them apply. The general K055 and K047 rows, and all K071 edits, gave way to D-104, which covers them (see Collision) |
 | K046 4.0.0 → 5.0.0 (G2, G3) | Load target defined; PERF-ENG-008 gains growth, bursts, database queries, component limits and the first bottleneck; new PERF-ENG-009 (evidence for a capacity claim) |
-| K083 1.2.0 → 2.0.0, K099 1.3.2 → 1.3.3 (G3) | Step 2 records missing load information as an outstanding question; completion criterion and T6 line for the capacity estimate; REQ-ENG-007 listed |
+| K083 1.3.0 → 2.0.0, K099 1.3.2 → 1.3.3 (G3) | Step 2 records missing load information as an outstanding question; completion criterion and T6 line for the capacity estimate; REQ-ENG-007 listed |
 | K055 2.0.0 → 3.0.0 (G4, G7) | New BE-ENG-006 (behaviour above capacity) and BE-ENG-007 (tenant fairness, SHOULD); BE-ENG-003 gains exponential backoff, jitter and a limit on multiplied retries |
 | K049 1.0.1 → 2.0.0 (G5, G6) | New INF-DR-001 (recovery targets, restore test; a human restores real data) and INF-SCALE-001 (scaling limits); the capacity-planning gap is closed |
 | K052 1.0.0 → 2.0.0 (G8) | INF-COST-003 gains average-load, peak-load and unit costs |
@@ -1868,5 +1885,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Last fixes (G13) | Third approval in session: "Fix, then merge", which the approver was told approves exactly these four edits and expires at the end of the day (2026-12-24 23:59 local), and a merge to local `main` if the re-review passes; no push. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:42-05:00). QA-REL-001 also accepts production telemetry; K083 step 2 cites BE-ENG-006's own condition; K055 added to the load-target rows of K082 and K083; K099 T6 names behaviour above capacity |
 | Final re-review | Same reviewer, read-only, of 7a046a9 (G13): approve, no findings |
 | Not done | No check for capacity claims until PERF-ENG-009 has been piloted; no new K114 entries |
-| Merge | Branch already contained `main` and `origin/main` (D-103); decision ID assigned at merge with `kb_check.py --assign-decision-id` |
-| Status | Done 2026-12-24 at the owner's go-ahead ("Fix, then merge"): merged to local `main`. Not pushed |
+| Collision | Assigned D-104 and merged to local `main` (14d204e, not pushed) after `origin/main` had taken D-104 through pull request 2; the drift check in the merge script did not stop on failure. Renumbered to D-105 (GOV-TRC-007). `origin/main` at a2d36f0 merged into the branch: K071 taken from D-104; in K082 and K083 the D-104 rows kept, this entry's duplicate backend row dropped and its load-target row kept. Approved in session: "Resolve it", which the approver was told approves these edits until 2026-12-24 23:59 local; granted_at is the system clock when this row was written (2026-12-24T09:45-05:00) (GOV-AUTH-014) |
+| Status | Merge to local `main` approved, conditional on an independent review of the resolution. Not pushed |

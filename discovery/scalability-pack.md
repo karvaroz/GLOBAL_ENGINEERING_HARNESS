@@ -297,3 +297,7 @@ No other version changes: the documents were already bumped on this branch and a
 Four edits stated to the approver in session: QA-REL-001's load-target gate also accepts production telemetry (GOV-AUTH-009); K083 step 2 says "Where BE-ENG-006 applies"; the load-target rows of K082 and K083 also load K055; K099 T6 names behaviour above capacity.
 
 **Decision G13 (K045, K082, K083, K099):** ☑ Approve ☐ Reject — *Notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-105)
+
+### Collision with D-104 (2026-12-24)
+
+D-104 (`standards-reachability-pack.md`) reached `main` first and fixes the loading gap of G1 more completely. Its rows replace this pack's general K055 and K047 rows in K071, K082 and K083. The load-target rows (G1, G10, G13), the K076 and K078 rows, and every rule in G2 to G9 are unchanged. Approved in session ("Resolve it").
