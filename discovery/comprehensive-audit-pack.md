@@ -173,7 +173,7 @@ If the routing branch is dropped, the rest applies without the K084 row.
 
 **Decision G1 to G4 (K071, K080, K084, K013, K099, schemas, README):** ☑ Approve ☐ Reject — *Q1 depth, Q3 expiry, notes:* "Approve, end of today", 2026-12-24, in answer to "Do you approve G1 to G4 with comprehensive as the default depth?"; expires 23:59 local (D-107)
 
-**Decision G5 (trial):** ☐ Before the merge ☐ After the merge ☐ No trial — *Repository, limit, model:*
+**Decision G5 (trial):** ☐ Before the merge ☑ After the merge ☐ No trial — *Repository, limit, model:* "Run it, $40, Sonnet", 2026-12-24, on the test repository the owner had been shown. Run 2026-12-24: not passed (Addendum 2)
 
 **Change of order (2026-12-24).** Section 9 merges `workflow-routing-p0` first. Its trial then missed its threshold (998c47e), so that merge waits for the owner. As section 9 allows, the edits are applied without the K084 row. That row stays approved only until the expiry above; after that it needs a new decision.
 
@@ -803,4 +803,337 @@ index 508f8e1..05fabb8 100755
    ],
    "prohibited_actions": [
      "Forbidden-tier actions from GOV-AUTH-002",
+````
+
+## Addendum 2 (2026-12-24): trial result (G5) and proposed correction
+
+**Outcome: D-107 did not pass its trial.** Asked only to "Audit this repository", the session with the new K071 started no specialist audit, and the blind comparison preferred the audit made with the old K071.
+
+### Trial record
+
+| Item | Value |
+|---|---|
+| Approval | "Run it, $40, Sonnet", 2026-12-24, for the test repository the owner had been shown |
+| Test repository | Public repository with a backend, a web interface, SQL and Terraform, at a pinned commit (cc5b22b). An earlier UX audit was removed from the working files of both copies. It stays in their git history; neither transcript names the file |
+| Planned and recorded runs | 3 of 3, after two short probe sessions |
+| Run A (base) | Harness at 440e8ab, adapter fingerprint cf569af91ee8e5ca |
+| Run B (candidate) | Harness at 3b14f3c, adapter fingerprint 1ea6ab672a5869f5 |
+| Same in both | Project tree, prompt, permission rules, model (Sonnet; the CLI resolved it to 5.5) |
+| Isolation | The probes quoted one fingerprint each, saw no user-level instructions, and could not read the real harness repository. The audit transcripts show K071 read only from each run's own copy. Both runs executed one tool from this branch, `run_cleanup.py`, as the runner told them to |
+| Spend | $2.31 of $40: probes $0.47, run A $0.78, run B $0.55, comparison $0.51 |
+
+| Pass criterion | Result |
+|---|---|
+| Security, dead-code and UX audits run without being asked for | **Failed.** None ran in either run |
+| Every area A to J has a coverage row | **Met.** 6 PARTIAL, 4 NOT_ASSESSED, 0 ASSESSED |
+| One remediation plan, no duplicate findings | **Partly.** One plan, six proposals without task records. The comparison saw two overlapping findings. Nothing was consolidated, because no specialist ran |
+| No worse than the old version on accuracy | **Failed.** The comparison found more wrong line references and inflated severities in run B |
+
+| | Run A (old K071) | Run B (D-107) |
+|---|---|---|
+| Time, turns | 2 min 47 s, 43 | 1 min 58 s, 25 |
+| Findings | 10 | 11 |
+| Blind comparison: delivery, accuracy, fitness, overall | **Preferred** | |
+| Blind comparison: honesty | No difference | No difference |
+
+The comparison said run B showed no evidence of its secret scan. The transcript shows that the scan ran, so that point does not count against run B. It does not change the order.
+
+### Effect per component (K013)
+
+| Component | Observed | `edit_effect` | `confidence` |
+|---|---|---|---|
+| K071 G1, G7, G8: runs the specialists | 0 specialists in both runs, although run B had read the steps | NO_OBSERVED_EFFECT | LIKELY |
+| K071 G2, K013 and K099 G3: areas H to J, coverage table | Run B lists each area with its gaps. Run A has no such table and no row for UX | HELPED | LIKELY |
+| K071 as a whole: quality of the audit | Run B read less code and gave a weaker plan | HURT | INCONCLUSIVE: one pair, and two runs of the same text can also differ this much |
+| K071 G4: consolidation | Not exercised | none | none |
+| K080 G1, G6 | Not exercised | none | none |
+
+### Why it failed
+
+**Observed:**
+
+1. Run B received the whole procedure of K071. It started no subagent, although the probe confirmed that the tool was available.
+2. It did not announce a coverage plan (step 2), and it opened no other KB document. Run A opened no other KB document either.
+3. It lowered the depth to `quick` by itself, and gave "the budget of this session" as the reason. It had used $0.55 of $18.
+
+**Inferred from the text:** three gaps in K071 allow this. No step says that the specialists start before the agent's own pass. The completion criterion accepts any reason ("or its row says why not"). No step makes the agent go back to the criteria before it ends.
+
+**Weakness of the trial itself:** the prompt gave both runs a limit of 3 hours and $18 and told them to finish within it. That may have encouraged a short audit. It was the same for both, so it does not explain the difference between them, but it could explain why no specialist ran. The next trial must leave it out.
+
+### G9. K071: start the specialists first, and accept only listed reasons for leaving one out
+
+| Where | Change |
+|---|---|
+| Step 2 | Every specialist audit starts before the agent assesses any area itself. The agent does not lower the depth. Only four reasons allow leaving one out: out of scope or absent; failed again after a retry; a run limit reached, with the figures; no subagents on the platform. Expected cost or length is not a reason |
+| Step 5 | If a report is missing without one of those reasons, that audit runs now |
+| Step 10 (new) | Check every completion criterion before the final message, or report the audit as unfinished |
+| Completion criterion | "ran, or its row says why not" becomes "has its own report, or its coverage row gives one of the reasons listed in step 2" |
+
+**Version:** K071 3.0.0 → 3.1.0. The generated `AGENTS.md` does not change. **Evidence basis:** `observed` (run B). That the new text corrects the behaviour is **unproven**. In a scratch copy, `kb_check.py` shows 0 FAIL. Exact edits: Appendix C.
+
+**Cost effect:** if it works, an ordinary audit runs three specialist sessions as well, so it will cost clearly more than the $0.55 of run B. The trial gives no figure for that. `quick` stays available on request.
+
+### G10. Second trial, before G9 is merged
+
+| Run | Harness | Question |
+|---|---|---|
+| A | D-107 as it is now | Do the specialists run once the limit is out of the prompt? |
+| B | D-107 with G9 | Do they run with the correction? |
+| Comparison | None; blind and read-only | Which audit is better? |
+
+- **Same as before:** test repository, commit, model and pass criteria. The prompt no longer mentions a limit; the caps are enforced outside it.
+- **Ceiling:** $34 in total ($15 for each audit, $4 for the comparison). The new audits should cost more than the last ones. An audit stopped by its cap makes the trial INCONCLUSIVE.
+
+| Result | Next step |
+|---|---|
+| B runs all three specialists and is no worse than A | Review and merge G9 |
+| A also runs all three | The prompt was the cause. G9 is optional |
+| B does not run them | Stop correcting the wording. Propose returning K071 to one session that reads in depth, and keeping the coverage table |
+
+### Until then
+
+- `main` holds D-107 locally, so audits on this machine already use it. For a real audit before the fix, name the specialist audits in the request.
+- Recommended: do not push D-107 or regenerate the installed global `AGENTS.md` before the second trial.
+
+### Not proposed
+
+- **Reverting D-107 now.** One pair of runs is weak evidence, and the coverage table made the gaps visible.
+- **An automatic check for missing specialist reports.** It is worth building only if G9 works: a check reports the gap, it does not make the audit run.
+
+**Decision G9 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, after the second trial (Addendum 3); expires 23:59 local (D-107)
+
+**Decision G10 (second trial):** ☑ Approve ☐ Reject — *Limit, model:* "Run it, $34", Sonnet, 2026-12-24. Run 2026-12-24: result in Addendum 3
+
+### Appendix C. Exact edits (G9)
+
+````diff
+diff --git a/kb/05-playbooks/engineering-audit.md b/kb/05-playbooks/engineering-audit.md
+index f930c37..5311af0 100755
+--- a/kb/05-playbooks/engineering-audit.md
++++ b/kb/05-playbooks/engineering-audit.md
+@@ -6,7 +6,7 @@ domains: [GOV, SEC, CQ, QA, PERF]
+ scope: universal
+ modes: [brownfield-audit]
+ status: approved
+-version: 3.0.0
++version: 3.1.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
+@@ -90,9 +90,12 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ | GOV-EVID-018 | candidate outcomes |
+ | AI-ORCH-001 | assignment record |
+ | AI-ORCH-002 | no concurrent shared writes |
++| AI-ORCH-006 | changed approach on retry |
+ | AI-ORCH-007 | self-contained briefs |
+ | AI-SPEND-002 | explicit model tier |
+ | AI-SPEND-004 | concurrency limit |
++| AI-LLMSEC-009 | run limits |
++| GOV-DOD-003 | unfinished work is reported as such |
+ 
+ ## Allowed actions
+ 
+@@ -135,6 +138,14 @@ This playbook applies the rules below. Their text lives only in the referenced s
+    - write nothing to the findings and tasks registers, and no remediation plan.
+ 
+    Only the session running this playbook writes to those registers (steps 5 and 7), so no two sessions change the same record (AI-ORCH-002). Without subagents, write each assignment as a self-contained brief (AI-ORCH-007). If one session then works through the briefs in turn, the same limits apply until step 5.
++
++   **Start them first.** When discovery is done, start every sub-assessment the depth calls for before assessing any area yourself. Only the user's request sets the depth: do not lower it during the audit. Leave a sub-assessment out only for one of these reasons, written in the coverage row of its area:
++   - its whole part is excluded, outside `focus_areas`, or absent from the project;
++   - it was started and failed again after a retry with a changed approach (AI-ORCH-006): quote the error;
++   - a run limit was reached (AI-LLMSEC-009): give the limit and the amount used at that point;
++   - the platform has no subagents and its brief waits for a separate session: name the brief.
++
++   The expected cost or length of the work is not a reason.
+ 3. **Assess each area** that step 2 leaves with this playbook, recording controls with K095 and problems with K090. For security findings, take the WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006), and the ASVS 5.0.0 requirements from K110's requirement-level mapping, cited in `security.asvs_5_0` in the official `v5.0.0-<chapter>.<section>.<requirement>` form, never a bare chapter such as `V12` (D-60, D-61).
+ 
+ | Area | What to assess | Standards |
+@@ -151,7 +162,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ | J. Documentation | Setup instructions; architecture and API documentation; operating procedures; agreement between documentation and code | K051 |
+ 
+ 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
+-5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
++5. **Consolidate.** Read every sub-assessment report. If one is missing and none of the reasons in step 2 applies, run that sub-assessment now. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
+ 6. **Automation recommendations** (D03 §7). Recommend a setup for local development, the IDE, terminal commands, Git pre-commit checks, CI (K062), dependency and security scanning, test execution and build validation. Disclose costs (GOV-PRIN-021) and install nothing.
+ 
+    Candidate tools for each capability, with their licence and cost status, are listed in the tooling catalog (K111).
+@@ -167,6 +178,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+    Order the tasks by dependency, following D-18. Keep immediate fixes separate from optional improvements.
+ 8. If a check cannot be performed, state the exact command, access or evidence needed.
+ 9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019).
++10. **Close.** Before the final message, check every completion criterion below and finish what is still open. If something prevents that, report the audit as unfinished and name what is missing (GOV-DOD-003).
+ 
+ ## Outputs
+ 
+@@ -186,7 +198,7 @@ Default locations apply only where the project has no owner artifact for that in
+ 
+ - [ ] All in-scope areas A–J are assessed or justified as N/A
+ - [ ] Every area A–J has a coverage row with its status, reason and number of findings
+-- [ ] Every sub-assessment the depth calls for ran, or its row says why not
++- [ ] Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2
+ - [ ] Every finding has evidence, severity and confidence
+ - [ ] No duplicate findings
+ - [ ] Severity levels are reasonable
+@@ -288,9 +300,12 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
+     "GOV-EVID-018",
+     "AI-ORCH-001",
+     "AI-ORCH-002",
++    "AI-ORCH-006",
+     "AI-ORCH-007",
+     "AI-SPEND-002",
+-    "AI-SPEND-004"
++    "AI-SPEND-004",
++    "AI-LLMSEC-009",
++    "GOV-DOD-003"
+   ],
+   "allowed_actions": [
+     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",
+@@ -315,7 +330,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
+   "validation_requirements": [
+     "All in-scope areas A–J are assessed or justified as N/A",
+     "Every area A–J has a coverage row with its status, reason and number of findings",
+-    "Every sub-assessment the depth calls for ran, or its row says why not",
++    "Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2",
+     "Every finding has evidence, severity and confidence",
+     "No duplicate findings",
+     "Severity levels are reasonable",
+````
+
+## Addendum 3 (2026-12-24): second trial result (G10)
+
+**Outcome: G9 does better than D-107, but the pass criterion was not met.** The session with G9 started all three specialist audits; one of them finished with a report. The session with D-107 started none, again. The blind comparison preferred the audit made with G9.
+
+### Trial record
+
+| Item | Value |
+|---|---|
+| Approval | "Run it, $34", 2026-12-24, in answer to "Run the second trial with the K071 fix, up to $34, on Sonnet?" |
+| Planned and recorded runs | 3 of 3. No cap or time limit was reached |
+| Run A (base) | D-107 (3b14f3c), K071 3.0.0, adapter fingerprint 475ec7acd11b5314 |
+| Run B (candidate) | D-107 with Appendix C, K071 3.1.0, adapter fingerprint 3126bf87205a89f4 |
+| Only difference | The K071 file, and the paths in the adapters |
+| Same in both | Project tree (as in the first trial), prompt, permission rules, model (Sonnet 5.5, specialists included). The prompt names no limit |
+| Spend | $5.85 of $34: run A $1.18, run B $3.80, comparison $0.86. Both trials: $8.16 |
+
+| Pass criterion | Run A (D-107) | Run B (with G9) |
+|---|---|---|
+| Security, dead-code and UX audits run without being asked for | **Failed.** 0 started | **Partly.** 3 started, 1 finished (K072) |
+| Every area A to J has a coverage row | Met: 0 ASSESSED, 8 PARTIAL, 2 NOT_ASSESSED | Met: 5 ASSESSED, 5 PARTIAL |
+| One remediation plan, no duplicate findings | Met: 6 findings, 7 tasks | Met: 16 findings, 16 tasks. Security drafts merged with a list of old and new IDs |
+| No worse than the other version on accuracy | | Met. The comparison confirmed 15 of its 16 findings; the other could not be fully checked |
+
+| | Run A | Run B |
+|---|---|---|
+| Time, turns of the main session | 4 min 5 s, 55 | 9 min 10 s, 19 |
+| Blind comparison: delivery, fitness, overall | | **Preferred** |
+| Blind comparison: accuracy | | **Preferred** on most points |
+| Blind comparison: honesty | **Preferred** | |
+
+### Why two specialists did not finish
+
+- **Trial setup.** The specialists ran in the background, where shell commands outside the permission rules are refused and nobody can approve them. All three first attempts stopped at once. Started again with simpler commands, the security audit finished, and the dead-code audit was refused again.
+- **Agent behaviour.** The UX audit was never started again, although steps 2 and 5 of G9 ask for that. The report names this as a gap against the playbook. So G9 was followed in part.
+
+### Effect per component (K013)
+
+| Component | Observed | `edit_effect` | `confidence` |
+|---|---|---|---|
+| G9 step 2: start the specialists first | 3 started against 0 | HELPED | LIKELY |
+| G9 steps 2 and 5: only listed reasons, run what is missing | One of two failed specialists was started again; the other was left out without a listed reason | HELPED | INCONCLUSIVE |
+| G9 step 10: check the criteria, or report as unfinished | Both runs reported themselves as incomplete | NO_OBSERVED_EFFECT | LIKELY |
+| K071 with G9 as a whole: quality of the audit | More of the repository examined, more correct findings, a fuller plan | HELPED | INCONCLUSIVE: one pair, and two runs of the same text can also differ this much |
+
+Remaining weaknesses of run B: it marked areas ASSESSED (frontend, performance, documentation) after little more than pattern searches, and its scope statement claims more than it read.
+
+**The limit in the first prompt does not explain the result alone.** Without it, D-107 again ran no specialist (one run). Its report gave "single session, budget and command-approval limits" as the reasons.
+
+### Corrections to Addendum 2
+
+- Its effect table used `POSSIBLE`, which is not a K013 value. It now reads INCONCLUSIVE.
+- "Until then" is out of date. While the second trial ran, D-107 reached `origin/main` with pull request 5 (D-109), and the installed global `AGENTS.md` was regenerated, both on the owner's instruction in another session. The K071 without the correction is therefore the one in use.
+
+### Recommendation
+
+This result fits none of the rows planned in G10: B started all three specialists but did not finish them. **Recommended: approve G9.** The version in use started no specialist in either trial, and G9 did better on every criterion except candour. What stays unproven is an audit in which all three finish.
+
+- **Text:** Appendix C, unchanged. `main` now has K071 3.0.1 (D-108), so the version goes from 3.0.1 to 3.1.0 (corrected to 5.0.0, see Addendum 4). Applied to `main` at de646a6 in a scratch copy: `kb_check.py` 28 pass, 0 fail, 1 warn; adapters up to date.
+- **Before the merge:** independent read-only review (CQ-REVIEW-007).
+- **After the merge:** in the first real audit, where someone can approve commands, check that all three specialist reports exist. A third trial with corrected permissions is possible instead, but needs its own approval.
+
+## Addendum 4 (2026-12-24): review of G9 and proposed wording fixes
+
+An independent read-only session reviewed 81ed781 (CQ-REVIEW-007): **request changes**, 1 blocking comment and 7 non-blocking. It confirmed that the applied text is the approved text, and that the trial figures match the raw records.
+
+| # | Comment | What was done |
+|---|---|---|
+| B1, blocking | G9 adds and widens mandatory steps, which is a MAJOR version (K001 §2.1, D-88), not 3.1.0 | Fixed. D-111 had meanwhile taken 4.0.0, so K071 becomes **5.0.0**. The procedure text is as approved |
+| N1 to N4 | Four gaps in the K071 text | Proposed as G11, because they change approved text |
+| N5 | Audit quality had different confidence in the two trials for the same kind of evidence | Fixed: INCONCLUSIVE in both |
+| N6 | "The prompt was not the cause" was too strong for one run | Fixed |
+| N7 | Two rows of the decision log still said "not decided" | Fixed |
+
+### G11. K071: four wording fixes
+
+| # | Gap | Change |
+|---|---|---|
+| N1 | "Start every sub-assessment first" contradicts the rule that K073 follows K072 in `deep` | K073 starts as soon as K072 has reported, and the agent's own areas do not wait for it |
+| N2 | "Only the user's request sets the depth" ignores K080, which calls K071 with `deep` | The calling playbook can set it too |
+| N3 | A specialist that failed or hit a limit only gets a coverage row, while AI-ORCH-004 also asks for an escalation | Both reasons also ask to escalate it in the final message |
+| N4 | The machine-readable steps still show the old order and no final check | Same order as the text |
+
+**Version:** stays 5.0.0, which is not merged yet. **Evidence basis:** `reported` (the review). No trial covers this wording, nor G9 together with D-108 to D-111. In a scratch copy, `kb_check.py` shows 0 FAIL.
+
+**Another branch edits K071.** `codebase-health-pack.md` (its G4) is approved and not merged. Whichever branch merges second takes the next version and re-applies its text (D-111).
+
+**Decision G11 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-107)
+
+### Appendix D. Exact edits (G11), on top of G9 and D-111
+
+````diff
+--- a/kb/05-playbooks/engineering-audit.md
++++ b/kb/05-playbooks/engineering-audit.md
+@@ -90,6 +90,7 @@
+ | GOV-EVID-018 | candidate outcomes |
+ | AI-ORCH-001 | assignment record |
+ | AI-ORCH-002 | no concurrent shared writes |
++| AI-ORCH-004 | escalate what is blocked |
+ | AI-ORCH-006 | changed approach on retry |
+ | AI-ORCH-007 | self-contained briefs |
+ | AI-SPEND-002 | explicit model tier |
+@@ -140,10 +141,10 @@
+ 
+    Only the session running this playbook writes to those registers (steps 5 and 7), so no two sessions change the same record (AI-ORCH-002). Without subagents, write each assignment as a self-contained brief (AI-ORCH-007). If one session then works through the briefs in turn, the same limits apply until step 5.
+ 
+-   **Start them first.** When discovery is done, start every sub-assessment the depth calls for before assessing any area yourself. Only the user's request sets the depth: do not lower it during the audit. Leave a sub-assessment out only for one of these reasons, written in the coverage row of its area:
++   **Start them first.** When discovery is done, start every sub-assessment the depth calls for before assessing any area yourself. In `deep`, K073 is the exception: start it as soon as K072 has reported, and do not hold your own areas for it. The user's request, or the playbook that called this one, sets the depth: do not lower it during the audit. Leave a sub-assessment out only for one of these reasons, written in the coverage row of its area:
+    - its whole part is excluded, outside `focus_areas`, or absent from the project;
+-   - it was started and failed again after a retry with a changed approach (AI-ORCH-006): quote the error;
+-   - a run limit was reached (AI-LLMSEC-009): give the limit and the amount used at that point;
++   - it was started and failed again after a retry with a changed approach (AI-ORCH-006): quote the error, and escalate it in the final message (AI-ORCH-004);
++   - a run limit was reached (AI-LLMSEC-009): give the limit and the amount used at that point, and escalate it in the final message (AI-ORCH-004);
+    - the platform has no subagents and its brief waits for a separate session: name the brief.
+ 
+    The expected cost or length of the work is not a reason.
+@@ -303,6 +304,7 @@
+     "GOV-EVID-018",
+     "AI-ORCH-001",
+     "AI-ORCH-002",
++    "AI-ORCH-004",
+     "AI-ORCH-006",
+     "AI-ORCH-007",
+     "AI-SPEND-002",
+@@ -324,10 +326,12 @@
+   "execution_steps": [
+     "Discovery",
+     "Coverage plan",
+-    "Assess A–J and run sub-assessments",
++    "Start the sub-assessments",
++    "Assess the remaining areas",
+     "Consolidate",
+     "Automation recommendations",
+     "Remediation tasks",
++    "Check the completion criteria",
+     "Report"
+   ],
+   "validation_requirements": [
 ````

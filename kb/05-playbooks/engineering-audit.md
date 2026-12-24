@@ -6,7 +6,7 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 4.0.0
+version: 5.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
@@ -90,9 +90,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-EVID-018 | candidate outcomes |
 | AI-ORCH-001 | assignment record |
 | AI-ORCH-002 | no concurrent shared writes |
+| AI-ORCH-004 | escalate what is blocked |
+| AI-ORCH-006 | changed approach on retry |
 | AI-ORCH-007 | self-contained briefs |
 | AI-SPEND-002 | explicit model tier |
 | AI-SPEND-004 | concurrency limit |
+| AI-LLMSEC-009 | run limits |
+| GOV-DOD-003 | unfinished work is reported as such |
 
 ## Allowed actions
 
@@ -136,6 +140,14 @@ This playbook applies the rules below. Their text lives only in the referenced s
    - write nothing to the findings and tasks registers, and no remediation plan.
 
    Only the session running this playbook writes to those registers (steps 5 and 7), so no two sessions change the same record (AI-ORCH-002). Without subagents, write each assignment as a self-contained brief (AI-ORCH-007). If one session then works through the briefs in turn, the same limits apply until step 5.
+
+   **Start them first.** When discovery is done, start every sub-assessment the depth calls for before assessing any area yourself. In `deep`, K073 is the exception: start it as soon as K072 has reported, and do not hold your own areas for it. The user's request, or the playbook that called this one, sets the depth: do not lower it during the audit. Leave a sub-assessment out only for one of these reasons, written in the coverage row of its area:
+   - its whole part is excluded, outside `focus_areas`, or absent from the project;
+   - it was started and failed again after a retry with a changed approach (AI-ORCH-006): quote the error, and escalate it in the final message (AI-ORCH-004);
+   - a run limit was reached (AI-LLMSEC-009): give the limit and the amount used at that point, and escalate it in the final message (AI-ORCH-004);
+   - the platform has no subagents and its brief waits for a separate session: name the brief.
+
+   The expected cost or length of the work is not a reason.
 3. **Assess each area** that step 2 leaves with this playbook, recording controls with K095 and problems with K090. For security findings, take the WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006), and the ASVS 5.0.0 requirements from K110's requirement-level mapping, cited in `security.asvs_5_0` in the official `v5.0.0-<chapter>.<section>.<requirement>` form, never a bare chapter such as `V12` (D-60, D-61).
 
 | Area | What to assess | Standards |
@@ -154,7 +166,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
    A standard that the Conditional context table lists is loaded only when its condition holds.
 
 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
-5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
+5. **Consolidate.** Read every sub-assessment report. If one is missing and none of the reasons in step 2 applies, run that sub-assessment now. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
 6. **Automation recommendations** (D03 §7). Recommend a setup for local development, the IDE, terminal commands, Git pre-commit checks, CI (K062), dependency and security scanning, test execution and build validation. Disclose costs (GOV-PRIN-021) and install nothing.
 
    Candidate tools for each capability, with their licence and cost status, are listed in the tooling catalog (K111).
@@ -170,6 +182,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
    Order the tasks by dependency, following D-18. Keep immediate fixes separate from optional improvements.
 8. If a check cannot be performed, state the exact command, access or evidence needed.
 9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019).
+10. **Close.** Before the final message, check every completion criterion below and finish what is still open. If something prevents that, report the audit as unfinished and name what is missing (GOV-DOD-003).
 
 ## Outputs
 
@@ -189,7 +202,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 - [ ] All in-scope areas A–J are assessed or justified as N/A
 - [ ] Every area A–J has a coverage row with its status, reason and number of findings
-- [ ] Every sub-assessment the depth calls for ran, or its row says why not
+- [ ] Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2
 - [ ] Every finding has evidence, severity and confidence
 - [ ] No duplicate findings
 - [ ] Severity levels are reasonable
@@ -291,9 +304,13 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "GOV-EVID-018",
     "AI-ORCH-001",
     "AI-ORCH-002",
+    "AI-ORCH-004",
+    "AI-ORCH-006",
     "AI-ORCH-007",
     "AI-SPEND-002",
-    "AI-SPEND-004"
+    "AI-SPEND-004",
+    "AI-LLMSEC-009",
+    "GOV-DOD-003"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",
@@ -309,16 +326,18 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
   "execution_steps": [
     "Discovery",
     "Coverage plan",
-    "Assess A–J and run sub-assessments",
+    "Start the sub-assessments",
+    "Assess the remaining areas",
     "Consolidate",
     "Automation recommendations",
     "Remediation tasks",
+    "Check the completion criteria",
     "Report"
   ],
   "validation_requirements": [
     "All in-scope areas A–J are assessed or justified as N/A",
     "Every area A–J has a coverage row with its status, reason and number of findings",
-    "Every sub-assessment the depth calls for ran, or its row says why not",
+    "Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2",
     "Every finding has evidence, severity and confidence",
     "No duplicate findings",
     "Severity levels are reasonable",
