@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.2
+version: 1.3.3
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -141,6 +141,7 @@ T6–T9 are the design-record templates of K083. They live in `docs/design/` (DO
 - Business rules (with the requirement each comes from)
 - Workflows and state transitions: each state, what moves it, who may move it
 - Edge cases and failure scenarios (REQ-AC-006)
+- Capacity estimate (PERF-ENG-008): inputs, derived figures, arithmetic, component limits, or NOT_APPLICABLE with a reason
 - Cross-check (ARC-DES-011): the five checks, each with its result and gaps
 - Open decisions for the owner
 - Limitations

@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 1.2.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
-related: [K077, K078, K080, K082, K088, K114]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85]
+related: [K077, K078, K080, K082, K088, K114, K049, K052, K055]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -44,6 +44,8 @@ Load these KB documents, plus their `depends_on` closure: K070, K010, K011, K012
 | Condition | Documents or sections |
 |---|---|
 | The design makes a partitioning, replication, ID, delivery-semantics, feed or multi-store consistency decision (D-85) | K114 (draft; cite an entry's status with it) |
+| The design has a backend, background jobs or external integrations (D-NEXT) | K055 |
+| The requirements set a load target (K046), or the design stores data (D-NEXT) | K049, K052 |
 
 ## Governing rules
 
@@ -66,6 +68,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | ARC-DES-011 | design cross-check |
 | ARC-DES-012 | consistency mechanism for multi-store writes |
 | PERF-ENG-008 | design-time capacity estimate |
+| REQ-ENG-007 | sourced non-functional targets |
 | ARC-ADR-001 | when an ADR is required |
 | DB-ENG-005 | database conventions |
 | DB-ENG-006 | data model content |
@@ -97,7 +100,7 @@ Work through the steps in this order: each step uses the ones before it (D-64). 
 | Step | Work | Output (template) |
 |---|---|---|
 | 1 | **Domain model.** Entities, their relationships and owners, business rules, workflows and state transitions (each state, what moves it, who may move it), edge cases and failure scenarios (REQ-AC-006). | `docs/design/domain-model.md` (K099 T6) |
-| 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set (K046), with the capacity estimate (PERF-ENG-008) recorded in a "Capacity estimate" section of `docs/design/domain-model.md` before the ADRs that depend on it. Record each significant decision as an ADR (ARC-ADR-001); where a decision matches a K114 entry, the ADR names the entry and the options it rejected. A write that spans several stores or services names its consistency mechanism (ARC-DES-012). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
+| 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set (K046), with the capacity estimate (PERF-ENG-008) recorded in a "Capacity estimate" section of `docs/design/domain-model.md` before the ADRs that depend on it. Where the requirements say nothing about load, record that as an outstanding question (REQ-ENG-007) and do not assume a load. Record each significant decision as an ADR (ARC-ADR-001); where a decision matches a K114 entry, the ADR names the entry and the options it rejected. A write that spans several stores or services names its consistency mechanism (ARC-DES-012). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
 | 3 | **Data model.** Tables or collections with keys, constraints, indexes and the trigger for each index, audit fields, retention (PRIV-DATA-002) and the access rule for each table, following the project's database conventions (DB-ENG-005, DB-ENG-006). Name the migration and rollback approach (REL-DEPLOY-005). | `docs/design/data-model.md` (K099 T7) |
 | 4 | **API and integration contract.** Endpoints or operations, request and response schemas, status codes and error shape, authentication and authorization, validation, rate limits, pagination, idempotency for retried calls, versioning, webhooks and external integrations, following the project's API standard (API-ENG-001, API-ENG-002). Name the single source of truth for each contract and how other layers derive their types (API-ENG-005). | `docs/design/api-contract.md` (K099 T8), or an OpenAPI file beside it |
 | 5 | **Security design.** Run the threat model (K039) against steps 1–4, write the security requirements (SEC-TM-010) and record the ASVS level (SEC-TM-009). | `docs/security/threat-model.md` |
@@ -126,6 +129,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 - [ ] Each ID in `requirement_ids` maps to a design element, or the design says why not
 - [ ] The ARC-DES-011 cross-check is recorded with its result
+- [ ] The capacity estimate is recorded (PERF-ENG-008), or the design says why none is needed
 - [ ] Every value the design needs and the sources do not give is listed as a decision for the owner
 - [ ] Existing and proposed states are kept apart (brownfield-feature mode)
 - [ ] The approval request names the design set as a DESIGN- scope entry (K088)
@@ -192,6 +196,7 @@ Present the design set, the cross-check result, the decisions only the owner can
     "ARC-DES-011",
     "ARC-DES-012",
     "PERF-ENG-008",
+    "REQ-ENG-007",
     "ARC-ADR-001",
     "DB-ENG-005",
     "DB-ENG-006",
@@ -227,6 +232,7 @@ Present the design set, the cross-check result, the decisions only the owner can
   "validation_requirements": [
     "Each ID in `requirement_ids` maps to a design element, or the design says why not",
     "The ARC-DES-011 cross-check is recorded with its result",
+    "The capacity estimate is recorded (PERF-ENG-008), or the design says why none is needed",
     "Every value the design needs and the sources do not give is listed as a decision for the owner",
     "Existing and proposed states are kept apart (brownfield-feature mode)",
     "The approval request names the design set as a DESIGN- scope entry (K088)"

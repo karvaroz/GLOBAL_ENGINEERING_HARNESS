@@ -6,12 +6,12 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 4.0.0
+version: 5.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K012, K013, K016, K021]
-related: [K034, K035, K039, K040, K041, K026, K092, K093, K076]
-sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16]
+related: [K034, K035, K039, K040, K041, K026, K092, K093, K076, K046, K049, K055]
+sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -435,6 +435,7 @@ Before a release is called ready, evaluate at least these gates:
 - integration testing completed;
 - backup and recovery requirements validated;
 - performance targets met, where the requirements set them (QA-NFR-001);
+- where the project has a load target (K046): peak load demonstrated (PERF-ENG-009), behaviour above peak tested (BE-ENG-006) and scaling limits recorded (INF-SCALE-001);
 - known limitations documented;
 - required evidence available.
 
@@ -447,4 +448,4 @@ Never mark a release ready on assumptions or incomplete evidence.
 - **Verification:** Release readiness checklist with evidence per gate.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** The performance gate was added by D-64 (design-first lifecycle pack P8); it applies only to targets the requirements set and invents none. Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
+- **Note:** The performance gate was added by D-64 (design-first lifecycle pack P8); it applies only to targets the requirements set and invents none. Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all"). The load-target gate was added on 2026-12-24 (D-NEXT, "Approve all").
