@@ -1887,4 +1887,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Not done | No check for capacity claims until PERF-ENG-009 has been piloted; no new K114 entries |
 | Collision | Assigned D-104 and merged to local `main` (14d204e, not pushed) after `origin/main` had taken D-104 through pull request 2; the drift check in the merge script did not stop on failure. Renumbered to D-105 (GOV-TRC-007). `origin/main` at a2d36f0 merged into the branch: K071 taken from D-104; in K082 and K083 the D-104 rows kept, this entry's duplicate backend row dropped and its load-target row kept. Approved in session: "Resolve it", which the approver was told approves these edits until 2026-12-24 23:59 local; granted_at is the system clock when this row was written (2026-12-24T09:45-05:00) (GOV-AUTH-014) |
 | Resolution review | Same reviewer, read-only, of 28d3f4f: approve, no blocking findings. Non-blocking: K082's backend row (D-104) may not load K055 for a task that changes per-tenant limits in a project without a load target (BE-ENG-007), left open; this entry's title named the K047 loading that D-104 now owns, corrected |
-| Status | Done 2026-12-24 at the owner's go-ahead ("Resolve it"): merged to local `main`. Not pushed |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Resolve it"): merged to local `main`, then to `main` on GitHub through pull request 3 (20ff997) |
+
+## D-106 — K082 loads the backend standard for tenant-limit tasks (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/tenant-limit-loading-pack.md` (follow-up left open by the D-105 resolution review) · **Decision:** "Apply now, today" (G1 and G2, applied before the workflow-routing branch merges); approval expires 2026-12-24 23:59 local and covers the edits, a review and a pull request, not its merge. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:57-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K082 2.2.0 → 2.3.0 (G1) | The K055 row also covers a task that changes the limits or usage measurement of a resource that several tenants share, so BE-ENG-007 is loaded without a load target |
+| D-105 entry (G2) | Status names pull request 3 |
+| Evidence basis (AI-INSTR-004) | `reported`: the rows of K071, K076, K082 and K083 read and compared; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 40cc0fc: approve, no blocking findings. Non-blocking, fixed: the pack overstated how much the `backend` facet of `workflow-routing-p0` covers |
+| Follow-up | `workflow-routing-p0` (read at 9782e85) edits the same K082 table. When it merges, keep this condition and the D-105 load-target row, or carry both into its facets (pack section 5) |
+| Merge | Branch already contained `main` on GitHub (D-105); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign and merge"): merged to `main` through pull request 4 |
