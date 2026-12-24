@@ -6,12 +6,12 @@ domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR, AI-SPEND]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 4.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K014, K022]
 related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113, K013, K082, K100]
-sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82, decision-log D-109]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82, decision-log D-109, decision-log D-115]
 supersedes: []
 ---
 
@@ -342,6 +342,19 @@ An agent routes every request before its first action, using K084: it chooses on
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-24 (D-109, "Approve G1–G5, today"), G1.
+
+### AI-ORCH-012 · MUST
+
+An agent does not write git configuration that outlives its own work or that other worktrees share: a repository's local configuration, or the user-level or system one. A linked worktree shares the repository's local configuration, so a plain `git config` run there changes every worktree and stays after that worktree is removed. A value needed for one command is passed with `git -c <name>=<value>`. A value a worktree needs for longer is set with `git config --worktree`, only where `extensions.worktreeConfig` is already on, and is unset when the work ends if the worktree stays. A throwaway commit identity is used only for commits that are never pushed. This does not apply to a repository the run itself created, to the branch tracking entries git writes on its own, or to a change that the user or an approved task names.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-24-4-pack.md; decision-log D-115
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The tool-call log shows no `git config` write outside these cases.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-24 (D-115, harness inbox 2026-12-24 (4) pack, G1 and G5; harness note of 2026-12-24). Observed: a throwaway identity set in a temporary worktree stayed in the repository's configuration for 15 days after the worktree was removed.
 
 ## Agent spend
 

@@ -6,12 +6,12 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 7.0.0
+version: 8.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
 related: [K072, K073, K074, K079, K075]
-sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-111, decision-log D-112, decision-log D-113]
+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-111, decision-log D-112, decision-log D-113, decision-log D-115]
 supersedes: []
 ---
 
@@ -117,7 +117,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Discover once.** Run **K070** with the `audit` extension, plus `security` in every depth except `quick`, and `ux` where there is an interface. Every sub-assessment reuses this one report and re-verifies only the facts it relies on. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
-2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). Where K079 does not run, as in `quick`, this session captures them. Where it runs, the capture belongs to its assignment: give the address to the K079 session if it can still take messages; otherwise, start a new K079 session once the first has ended. The new session's assignment record names the instance and the existing report, and covers only the capture and what it changes. Without subagents, the session working through the briefs does the same under the K079 brief. K079 then checks its code-based findings against the screens and updates its own report, and step 5 waits for it. If the user names no instance, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
+2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). Where K079 does not run, as in `quick`, or has failed for good or reached a run limit (see the reasons below), this session captures them within its own run limits (AI-LLMSEC-009). In the second case, the coverage row of area I keeps the reason K079 stopped and is at most PARTIAL. Where it runs, the capture belongs to its assignment: give the address to the K079 session if it can still take messages; otherwise, start a new K079 session once the first has ended. The new session's assignment record names the instance and the existing report, and covers only the capture and what it changes. Without subagents, the session working through the briefs does the same under the K079 brief. K079 then checks its code-based findings against the screens and updates its own report, and step 5 waits for it. If the user names no instance, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
 
 | Depth | What runs | Use it for |
 |---|---|---|

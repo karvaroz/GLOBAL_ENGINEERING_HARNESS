@@ -2085,3 +2085,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review of G6 | Same reviewer, read-only (CQ-REVIEW-008), of `g6.patch` before it was applied: approve, 3 non-blocking remarks included, then approve on the final patch. One note left open: a capture stored under a `registers/` folder is not accepted as evidence |
 | Decision ID | Assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders and these last rows |
 | Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Approve, merge, push") |
+
+## D-115 — Harness inbox 2026-12-24 (4): shared git settings, runner self-test, late screens, browser options (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-4-pack.md` (4 harness notes) · **Decision:** "Approve all, today", in answer to "Approve all four harness changes (G1–G4), valid until the end of today?"; approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T16:33-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K053 3.0.0 → 4.0.0 (G1) | AI-ORCH-012 MUST: an agent does not write git configuration that outlives its work or that other worktrees share |
+| `run_session.py --self-test` (G2) | Runs `main` once against a stand-in CLI and reads the saved session record; checks that the permission mode and the allowed tools reach the command exactly as given. The four faults named in the pack were planted again and each is now reported |
+| K071 7.0.0 → 8.0.0 (G3) | Step 2: the audit session captures late screens when K079 failed for good or reached a run limit; area I is then at most PARTIAL |
+| K111 1.10.0 → 1.10.1 (G4) | "Browser inspection for agents": `--browser chromium`, the exact build it needs, and the fallback |
+| `README.md`, `dist/adapters/` | 481 rules, 422 MUST and 59 SHOULD; adapters regenerated. The README counts are not named in the pack; they follow from G1 and CHK-KB-README-COUNTS requires them |
+| Evidence basis (AI-INSTR-004) | `observed` for G1, G2 and G4; `reported` for G3. No trial ran, so the effect on agent behaviour is unproven |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of 2a46a31: approve, 0 blocking and 5 non-blocking (R1 to R5); the security pass has no finding that weakens a control. The applied text matched the approved text. R1, R2, R4 and R5 change approved text and R3 changes the self-test; all five are proposed as G5 in the pack |
+| Review fixes (G5) and merge approval | Second approval in session: "Approve, merge, push", in answer to "Approve G5, then merge and push the harness changes, valid until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T16:38-05:00), because the message time was not available. R1 to R5 applied as approved. No version change, because G1, G3 and G4 were not merged |
+| Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 2a46a31..d14aeee: approve, no findings |
+| Decision ID | Assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders and these last rows |
+| Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Approve, merge, push") |

@@ -6,12 +6,12 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.10.0
+version: 1.10.1
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: []
 related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
-sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84, decision-log D-112]
+sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84, decision-log D-112, decision-log D-115]
 supersedes: []
 ---
 
@@ -172,7 +172,7 @@ Tools an agent uses to see the rendered interface (UX-UI-011): open pages at fix
 
 | Need | Rule | Tool | Fits | Status | Licence and cost | Source |
 |---|---|---|---|---|---|---|
-| Browser inspection for agents | UX-UI-011 | Playwright MCP (`@playwright/mcp`, version pinned; `--headless --isolated` so no browser profile is read or written) | Any web UI; Node 20+, and the Chromium build of the Playwright version it depends on (0.0.88 depends on `playwright` 1.67.0-alpha-2026-12-17, verified 2026-12-18, npm registry) | Researched (connected 2026-12-18; not yet piloted) | Apache-2.0, free (licence not re-verified for the MCP package; Playwright verified 2026-11-17, row above) | github.com/microsoft/playwright-mcp |
+| Browser inspection for agents | UX-UI-011 | Playwright MCP (`@playwright/mcp`, version pinned; `--browser chromium`, so that Playwright's own build is used instead of an installed Google Chrome; `--headless --isolated` so no browser profile is read or written) | Any web UI; Node 20+, and the Chromium build of the Playwright version it depends on (0.0.88 depends on `playwright` 1.67.0-alpha-2026-12-17, verified 2026-12-18, npm registry). Without `--browser chromium` it looks for Google Chrome. It needs the exact browser build of its own Playwright version; another installed build is not used. When the build is missing, use the library in 'Responsive capture at small viewports'. Installing the missing build is a tool installation (GOV-AUTH-002) (observed 2026-12-24, 0.0.88) | Researched (connected 2026-12-18; not yet piloted) | Apache-2.0, free (licence not re-verified for the MCP package; Playwright verified 2026-11-17, row above) | github.com/microsoft/playwright-mcp |
 | Browser inspection for agents | UX-UI-011 | Claude in Chrome | Chrome extension used from Claude apps (product and plan availability not verified). Drives the user's own Chrome profile with real cookies, so it is a fallback only: third-party pages read-only (K079 step 5), or the project's own screens in local or staging environments the user authorized with a test account (GOV-AUTH-003); never production or customer data (GOV-PRIN-017, AI-LLMSEC-014) | Researched | Not verified | claude.com |
 | Responsive capture at small viewports | UX-UI-003, UX-UI-011 | A browser automation library (for example Playwright) driving its own installed browser engine, with an explicit viewport per size | Any web UI | Guidance (D-77) | as the library's row | A browser-extension window may not shrink below its minimum width, so it is not used for small viewports; an automation server can expect a browser build that is not installed (observed 2026-12-18); when no route works, the size is recorded NOT_RUN |
 | Design-file access (optional) | UX-DS-001 | Figma MCP (official Figma plugin) | Projects whose design lives in Figma | Researched | Needs a Figma account; cost depends on the Figma plan (not verified) | help.figma.com (Figma MCP server) |

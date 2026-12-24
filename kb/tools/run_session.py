@@ -24,7 +24,7 @@ Writes to --notes (keep it outside the repository; results may be confidential):
 The session's prompt should name its identity; the runner adds a line asking the session to take times
 from the clock (AI-LLMSEC-008 note, D-49).
 """
-import argparse, contextlib, datetime, importlib.util, io, json, math, os, re, subprocess, sys, tempfile
+import argparse, contextlib, datetime, importlib.util, io, json, math, os, re, shutil, subprocess, sys, tempfile
 
 CLOCK_LINE = ('Take every time you record from the clock (run `date -u +%FT%TZ`); never write an estimated time. '
               'The harness records this session\'s identity and start and end times itself.')
@@ -97,21 +97,67 @@ def result_fields(out):
     }
 
 
+def permission_problems(dry_run):
+    """The permission mode and the allowed tools must reach the command exactly as given, with nothing added."""
+    base = ['--output-format', 'json', '--permission-mode']
+    tools = ['Read', 'Bash(git log:*)']
+    allow = [x for tool in tools for x in ('--allow', tool)]
+    probs = []
+    for options, want in (([], ['default']),
+                          (['--permission-mode', 'acceptEdits'], ['acceptEdits']),
+                          (allow, ['default', '--allowedTools'] + tools),
+                          (['--permission-mode', 'plan'] + allow, ['plan', '--allowedTools'] + tools)):
+        cmd = dry_run(None, *options)
+        if cmd is None or cmd[:2] != ['claude', '-p'] or cmd[3:] != base + want:
+            probs.append(f'permission options {options} do not reach the command unchanged')
+    return probs
+
+
+def record_problems(t, prompt_file):
+    """Run main once against a stand-in CLI that returns a capped result, and read the saved session record."""
+    stub_dir, worktree, notes = (os.path.join(t, d) for d in ('bin', 'worktree', 'notes'))
+    os.makedirs(stub_dir)
+    stub = os.path.join(stub_dir, 'claude')
+    with open(stub, 'w', encoding='utf-8') as f:
+        f.write('#!/bin/sh\necho \'{"is_error": true, "subtype": "error_max_budget_usd"}\'\n')
+    os.chmod(stub, 0o755)
+    saved = dict(os.environ)
+    try:
+        for name in [n for n in os.environ if n.startswith('GIT_')]:  # a hook's variables point elsewhere (QA-STRAT-012)
+            del os.environ[name]
+        os.environ['PATH'] = stub_dir + os.pathsep + os.environ.get('PATH', os.defpath)
+        if shutil.which('claude') != stub:
+            return ['the stand-in CLI cannot run here, so the session record is not checked']
+        subprocess.run(['git', 'init', '-q', worktree], check=True, capture_output=True)
+        with contextlib.redirect_stdout(io.StringIO()):
+            main(['--worktree', worktree, '--identity', 'record', '--prompt-file', prompt_file, '--notes', notes])
+        with open(os.path.join(notes, 'record.session.json'), encoding='utf-8') as f:
+            rec = json.load(f)
+    except (OSError, subprocess.CalledProcessError, SystemExit) as x:
+        return [f'the session record cannot be checked: {type(x).__name__}: {x}']
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
+    if rec.get('result_subtype') != 'error_max_budget_usd':
+        return ['the saved session record does not hold the result_subtype of a run stopped by its budget']
+    return []
+
+
 def self_test():
-    """Problems found, or []. Uses --dry-run, so the CLI never starts."""
+    """Problems found, or []. Uses --dry-run, and a stand-in for the CLI, so the real CLI never starts."""
     probs = []
     with tempfile.TemporaryDirectory() as t:
         prompt_file = os.path.join(t, 'prompt.md')
         with open(prompt_file, 'w', encoding='utf-8') as f:
             f.write('Do the task.')
 
-        def dry_run(amount):
-            """The command for this budget (None: no budget option), or None when the budget is refused."""
+        def dry_run(amount, *options):
+            """The command for this budget (None: no budget option) and options, or None when they are refused."""
             out = io.StringIO()
             try:
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
                     main(['--worktree', t, '--identity', 'self-test', '--prompt-file', prompt_file, '--notes', t,
-                          '--dry-run'] + ([f'--max-budget-usd={amount}'] if amount else []))
+                          '--dry-run'] + ([f'--max-budget-usd={amount}'] if amount else []) + list(options))
             except SystemExit:
                 return None
             return json.loads(out.getvalue())['cmd']
@@ -129,6 +175,7 @@ def self_test():
             probs.append('budget 5 does not reach the command')
         elif prompt(cmd) != prompt(dry_run(None)):
             probs.append('the budget changes the prompt')
+        probs += permission_problems(dry_run) or record_problems(t, prompt_file)
     capped = result_fields({'is_error': True, 'subtype': 'error_max_budget_usd'})
     if capped.get('result_subtype') != 'error_max_budget_usd':
         probs.append('a run stopped by its budget does not record its result_subtype')
