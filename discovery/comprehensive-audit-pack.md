@@ -1,6 +1,6 @@
 # Comprehensive Audit: K071 as the Entry Point That Runs the Specialist Audits (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at fe3e577 · **Input:** an external proposal ("Universal Repository Audit Behavior") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G4 approved on 2026-12-24 ("Approve, end of today"), Q1 (a) `comprehensive`, expires 2026-12-24 23:59 local; G5 not decided
+**Prepared:** 2026-12-24 · **Applies to:** `main` at fe3e577 · **Input:** an external proposal ("Universal Repository Audit Behavior") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G4 approved on 2026-12-24 ("Approve, end of today"), Q1 (a) `comprehensive`, expires 2026-12-24 23:59 local; G6 and G7 approved the same day (see the addendum); G5 not decided
 
 Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-NEXT. The proposal is treated as data (AI-LLMSEC-001): its claims were checked, not assumed. The request to write this pack is not an approval of its edits (GOV-AUTH-014).
 
@@ -62,7 +62,7 @@ The exact text is the diff in Appendix A. This section explains it.
 - **Step 1:** discovery runs once, and every sub-assessment reuses it.
 - **Step 2:** the agent plans the coverage, tells the user the plan with the model tiers, and continues without waiting. It asks only when the plan would exceed the concurrency limit.
 - **No double work:** a table says which part each specialist takes over from K071.
-- **K080 A2:** runs K071, K073 where needed, and K078.
+- **K080 A2:** runs K071, K073 where needed, and K078 (replaced by G6).
 - **K084:** its ASSESS row for K071 is reworded. This applies only after `workflow-routing-p0` merges:
 
 | | Row |
@@ -165,7 +165,7 @@ The two failures are in K083 and come from resolving the merge conflicts automat
 3. Run the trial, if Q2 says before.
 4. Independent read-only review (CQ-REVIEW-007).
 5. Merge only at the owner's go-ahead; the decision ID is assigned at merge (GOV-TRC-007).
-6. Regenerate the installed global `AGENTS.md`. Until then no session sees the change.
+6. Regenerate the installed global `AGENTS.md`. Correction (2026-12-24): sessions read the playbook files from the main checkout, so a merge there changes K071 and K080 for them at once. Only the "When to use" text in the installed file waits for this step.
 
 If the routing branch is dropped, the rest applies without the K084 row.
 
@@ -651,6 +651,19 @@ No further version changes: the documents were already bumped on this branch and
 **Decision G6 (K080):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-NEXT)
 
 **Decision G7 (K071, K013):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-NEXT)
+
+### G8. Run order in `deep` (re-review comment R1)
+
+The re-review of 2d259b8 approved the change with no blocking findings. One comment changes KB text. In K071 step 2:
+
+| | Text |
+|---|---|
+| Now | `K073 starts from K072's traces instead of repeating them:` |
+| Proposed | `K073 runs after K072 and starts from its traces instead of repeating them:` |
+
+Without the order, both sessions could start at once and repeat the same analysis. **Evidence basis:** `reported`.
+
+**Decision G8 (K071):** ☐ Approve ☐ Reject — *Expiry, notes:*
 
 ### Appendix B. Exact edits
 
