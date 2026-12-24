@@ -442,7 +442,7 @@ index 9ccdedb..fa9f935 100644
 
 ## Addendum (2026-12-24): corrections from the independent review
 
-The review of d77accd asked for changes: 1 blocking, 6 non-blocking. It confirmed that the applied text equals Appendix A. The pack's own wording errors (N5, N6, sections 1, 3, 6 and 7) are corrected above. The rest changes KB text and **needs a new approval**.
+The review of d77accd asked for changes: 1 blocking, 6 non-blocking. It confirmed that the applied text equals Appendix A. The pack's own wording errors (N5, N6, sections 1, 3, 6 and 7) are corrected above. The rest changes KB text and needed a new approval, given below.
 
 | Group | Change | Why |
 |---|---|---|
@@ -457,7 +457,7 @@ G6 is needed before a merge. G7 is recommended with it: without it, K074 can sti
 
 **Checked** in a throwaway clone of the branch: 27 pass, 0 fail, 2 warn, as before. No trial ran (`reported`).
 
-**Decision G6 and G7:** ☐ Approve both ☐ G6 only ☐ Reject — *Expiry:* ____
+**Decision G6 and G7:** ☑ Approve both ☐ G6 only ☐ Reject — "Approve, end of today", 2026-12-24, in answer to "Do you approve corrections G6 and G7, expiring at the end of today?"; expires 23:59 local (D-NEXT)
 
 ### Exact edits for G6 and G7
 

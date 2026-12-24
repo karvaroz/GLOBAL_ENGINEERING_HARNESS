@@ -155,18 +155,18 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
    A standard that the Conditional context table lists is loaded only when its condition holds.
 
-   **Standards enforcement table (area A).** It shows what keeps the code from getting worse, not only its state today. Put it with the detailed results (K099 T2 item 4), one row per standard that applies: formatting, linting, type checking, static analysis, tests, dependency scanning, duplication and complexity, module boundaries, and each naming or structure convention the project has.
+   **Standards enforcement table (area A).** It shows what keeps the code from getting worse, not only its state today. Put it with the detailed results (K099 T2 item 4), one row per standard that applies: formatting, linting, type checking, static analysis, tests, dependency scanning, duplication, complexity, module boundaries, and each naming or structure convention the project has.
 
 | Column | Content |
 |---|---|
 | Documented | Where the standard is written down, or "no" |
-| Configured | The tool and its configuration file, and which folders it covers and leaves out |
+| Configured | The tool, its version and its configuration file, and which folders it covers and leaves out |
 | Runs locally | The command, or "no" |
 | CI mode | none, report-only or blocking |
-| Latest result | The result of a run, with its evidence, or NOT_RUN |
+| Latest result | The result of a run, with any figure it measured and its evidence, or NOT_RUN |
 | Exceptions | Suppressions and exclusions, and whether each has a reason |
 
-   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. Do not recommend a second tool for a capability the project already covers.
+   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. This playbook fills the table; when K074 ran, the duplication result comes from its report. Do not recommend a second tool for a capability the project already covers.
 
 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
 5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
@@ -184,7 +184,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
    Order the tasks by dependency, following D-18. Keep immediate fixes separate from optional improvements.
 8. If a check cannot be performed, state the exact command, access or evidence needed.
-9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019). Compare the standards enforcement table with the previous audit's, and report each row that moved forward or back. Compare duplication, complexity and dependency-cycle figures only when the same tool, version and configuration produced both; otherwise record a new baseline.
+9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019). Compare the standards enforcement table with the previous audit's, and report each row that moved forward or back; when that audit has no table, this one is the baseline. Compare duplication, complexity and dependency-cycle figures only when the same tool, version and configuration produced both; otherwise record a new baseline.
 
 ## Outputs
 

@@ -130,9 +130,10 @@ Do not fix all static-analysis and lint findings automatically. Review them, the
 
 ### CQ-QUAL-007 · MUST
 
-Report a structural problem (size, complexity, nesting, naming, duplication, abstraction, or where files and folders sit) as a finding only when the finding names the maintenance cost it causes in this project, with evidence: for example a defect it led to, a change that had to be repeated in several places, or a responsibility whose home cannot be found.
+Report a structural problem (size, complexity, nesting, naming, duplication, abstraction, or where files and folders sit) as a finding only when the finding names the maintenance cost it causes in this project, with evidence: for example a defect it led to, a change that has to be repeated in several places, or a responsibility whose home cannot be found.
 
 - A size or complexity value above a limit is a candidate (GOV-EVID-009), never a finding on its own. Weigh the language, the framework and the purpose of the code.
+- A structural candidate with no such cost shown is not a defect candidate under GOV-EVID-018. The report still lists it, apart from the findings, with its location, its value and why no cost was shown. Values raised by one tool rule may share a row.
 - Recommend merging similar code only when the copies serve the same responsibility and are expected to change together. Otherwise record why they stay apart.
 - Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
 
@@ -140,9 +141,9 @@ Report a structural problem (size, complexity, nesting, naming, duplication, abs
 - **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-NEXT
 - **Origin:** new
 - **Status:** approved
-- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps.
+- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps; structural candidates without a cost are listed with their reason.
 - **Enforceability:** E-JUDG
-- **Checks:** —
+- **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
 - **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
 
 ### CQ-DEAD-001 · MUST

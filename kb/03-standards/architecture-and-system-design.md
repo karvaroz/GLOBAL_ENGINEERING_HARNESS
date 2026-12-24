@@ -198,8 +198,8 @@ Record the project's intended modules. For each one, state its responsibility, w
 
 An existing project starts from the boundaries its code already follows. Each departure from the record is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). A project with a single module marks this NOT_APPLICABLE.
 
-- **Concepts:** C095
-- **Sources:** D10§2; D06§5; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
+- **Concepts:** C080
+- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The record exists; the actual imports between modules are compared with it, and every departure has one of the three outcomes.
