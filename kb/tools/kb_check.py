@@ -325,7 +325,27 @@ def _placeholder_tree_selftest():
             except ValueError as x:
                 if want not in str(x):
                     return f'wrong refusal for {new}: {x}'
-        if assign_decision_id(root, 'D-2') != [os.path.join('kb', 'tools', 'x.py')]:
+        # Without logs given, both copies of main are read from git: D-2 is taken on origin/main only.
+        git = ['git', '-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false']
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        log = os.path.join(root, 'discovery', 'decision-log.md')
+
+        def run_git(*args):
+            subprocess.run(git + list(args), check=True, capture_output=True, env=env)
+        run_git('init', '-q', '-b', 'main')
+        open(log, 'a', encoding='utf-8').write('## D-2 y\n')
+        run_git('add', 'discovery')
+        run_git('commit', '-q', '-m', 'taken')
+        run_git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        open(log, 'w', encoding='utf-8').write('## D-1 x\n')
+        run_git('commit', '-q', '-a', '-m', 'behind')
+        try:
+            assign_decision_id(root, 'D-2')
+            return 'an ID taken on origin/main in git was assigned'
+        except ValueError as x:
+            if 'already taken on refs/remotes/origin/main' not in str(x):
+                return f'wrong refusal for an ID taken in git: {x}'
+        if assign_decision_id(root, 'D-2', {}) != [os.path.join('kb', 'tools', 'x.py')]:
             return 'assignment did not rewrite the tool file'
         if open(os.path.join(root, 'kb', 'tools', 'x.py'), encoding='utf-8').read() != '# cites D-2\n':
             return 'tool file not rewritten to D-2'
@@ -334,7 +354,7 @@ def _placeholder_tree_selftest():
         open(os.path.join(root, 'kb', 'tools', 'y.py'), 'w', encoding='utf-8').write('# cites D-NEXT\n')
         open(os.path.join(root, 'kb', 'tools', 'z.py'), 'wb').write(b'# caf\xe9 D-NEXT\n')
         try:
-            assign_decision_id(root, 'D-2')
+            assign_decision_id(root, 'D-2', {})
             return 'assignment went ahead despite a file that is not valid UTF-8'
         except ValueError as x:
             if os.path.join('kb', 'tools', 'z.py') not in str(x):
@@ -367,19 +387,24 @@ def main_decision_logs(root):
 
 def assign_decision_id(root, new_id, main_logs=None):
     """Replace every unassigned placeholder with new_id (for example D-83); return the files changed.
-    main_logs: {ref: decision log text} of the copies of main, whose IDs are taken too (GOV-TRC-007)."""
+    main_logs: {ref: decision log text} of the copies of main, whose IDs are taken too (GOV-TRC-007); read from git
+    when not given, with a notice for each copy that cannot be read."""
+    if main_logs is None:
+        main_logs, missing = main_decision_logs(root)
+        for ref in missing:
+            print(f'kb_check.py: no decision log readable at {ref}; IDs taken there are not checked', file=sys.stderr)
     if not re.fullmatch(r'D-\d+', new_id):
         raise ValueError(f'{new_id!r} is not a decision ID like D-83')
     log = open(os.path.join(root, 'discovery', 'decision-log.md'), encoding='utf-8').read()
     if re.search(r'^## ' + re.escape(new_id) + r' ', log, re.M):
         raise ValueError(f'{new_id} is already in the decision log')
-    for ref, text in (main_logs or {}).items():
+    for ref, text in main_logs.items():
         if re.search(r'^## ' + re.escape(new_id) + r' ', text, re.M):
             raise ValueError(f'{new_id} is already taken on {ref}')
     hits = placeholder_files(root)
     if not hits:
         raise ValueError('no unassigned decision placeholder to replace')
-    nums = [int(n) for text in (log, *(main_logs or {}).values()) for n in re.findall(r'^## D-(\d+) ', text, re.M)]
+    nums = [int(n) for text in (log, *main_logs.values()) for n in re.findall(r'^## D-(\d+) ', text, re.M)]
     if nums and int(new_id[2:]) != max(nums) + 1:
         raise ValueError(f'{new_id} is not the next free ID: the highest in this tree and on main is D-{max(nums)}')
     # Read every file before writing any, so the assignment rewrites all of them or none (inbox 2026-12-22 eleventh pack, G1).
@@ -407,10 +432,7 @@ def main():
     if a.assign_decision_id:
         _root = os.path.dirname(os.path.dirname(here))
         try:
-            _logs, _missing = main_decision_logs(_root)
-            for _ref in _missing:
-                print(f'kb_check.py: no decision log readable at {_ref}; IDs taken there are not checked', file=sys.stderr)
-            _done = assign_decision_id(_root, a.assign_decision_id, _logs)
+            _done = assign_decision_id(_root, a.assign_decision_id)
         except ValueError as x:
             print(f'kb_check.py: {x}', file=sys.stderr)
             return 2

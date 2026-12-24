@@ -93,7 +93,7 @@ Effect: every session is told not to search or capture secrets indirectly, and t
 | K080 stage E | Add: "Where the project keeps JSON registers, CI also runs `check_outputs.py` from a pinned KB commit. For each check, the check list (CICD-PIPE-006) records where it runs, its mode and how it can be bypassed." | reported |
 | K080 stage G | Add: "`check_outputs.py` blocks through `--strict`." | reported |
 
-**Open point:** the KB repository is private, so a target's CI needs read access to it or a copy of the scripts at the pinned commit. Recommendation: the copy, because it needs no credential.
+**Open point:** the KB repository is private, so a target's CI needs read access to it or a copy of the scripts at the pinned commit. Recommendation: the copy, because it needs no credential. (Corrected after the review: the scripts also need `06-schemas/` and `08-references/`, so the copy is those folders and `kb/tools/`, in the same layout.)
 
 ### G6. Waiver due dates (N6)
 
