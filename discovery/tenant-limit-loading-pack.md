@@ -53,7 +53,7 @@ The row's K082 follow-up stays as written; the entry for this pack closes it.
 
 Read on 2026-12-24 at 9782e85 (`workflow-routing-p0`, approved in part, not merged). It branched from cb6b8fa, before D-104 and D-105, and edits the same K082 table.
 
-- Its new playbook K084 loads documents by facet. The `backend` facet ("Jobs, queues, server functions or money") loads K055, so it covers most tenant-limit tasks, though it does not name them.
+- Its new playbook K084 loads documents by facet. The `backend` facet ("Jobs, queues, server functions or money") loads K055, so it covers some tenant-limit tasks, though it does not name them. A per-tenant API rate limit fits the `api` facet better, which does not load K055.
 - Its `performance` facet loads K046 only. If the facets replace K082's conditional rows when that branch is merged, the D-105 load-target row (K046, K049, K055) must be kept, or a load-target task may miss BE-ENG-006 and INF-SCALE-001.
 
 **Recommended timing:** decide now, but apply G1 after that branch is merged, in whichever table then selects K055. If the facets have replaced the row, G1 becomes: add "or limits on what a tenant can consume" to the `backend` facet. Applying G1 first also works, at the cost of one more conflict for that branch.

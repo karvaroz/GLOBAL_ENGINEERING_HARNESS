@@ -1898,4 +1898,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K082 2.2.0 → 2.3.0 (G1) | The K055 row also covers a task that changes the limits or usage measurement of a resource that several tenants share, so BE-ENG-007 is loaded without a load target |
 | D-105 entry (G2) | Status names pull request 3 |
 | Evidence basis (AI-INSTR-004) | `reported`: the rows of K071, K076, K082 and K083 read and compared; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 40cc0fc: approve, no blocking findings. Non-blocking, fixed: the pack overstated how much the `backend` facet of `workflow-routing-p0` covers |
 | Follow-up | `workflow-routing-p0` (read at 9782e85) edits the same K082 table. When it merges, keep this condition and the D-105 load-target row, or carry both into its facets (pack section 5) |
