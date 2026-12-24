@@ -175,8 +175,7 @@ def self_test():
             probs.append('budget 5 does not reach the command')
         elif prompt(cmd) != prompt(dry_run(None)):
             probs.append('the budget changes the prompt')
-        probs += permission_problems(dry_run)
-        probs += record_problems(t, prompt_file)
+        probs += permission_problems(dry_run) or record_problems(t, prompt_file)
     capped = result_fields({'is_error': True, 'subtype': 'error_max_budget_usd'})
     if capped.get('result_subtype') != 'error_max_budget_usd':
         probs.append('a run stopped by its budget does not record its result_subtype')

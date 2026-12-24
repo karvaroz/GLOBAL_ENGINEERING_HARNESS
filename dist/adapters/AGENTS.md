@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 76fc13c5ac3ca60e -->
+<!-- fingerprint: 8210fb3eff305f43 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -344,7 +344,7 @@ An agent routes every request before its first action, using K084: it chooses on
 
 #### AI-ORCH-012 · MUST
 
-An agent does not write git configuration that outlives its own work or that other worktrees share: a repository's local configuration, or the user-level or system one. A linked worktree shares the repository's local configuration, so a plain `git config` run there changes every worktree and stays after that worktree is removed. A value needed for one command is passed with `git -c <name>=<value>`. A value a worktree needs for longer is set with `git config --worktree`, only where `extensions.worktreeConfig` is already on. A throwaway commit identity is used only for commits that are never pushed. This does not apply to a repository the run itself created, to the branch tracking entries git writes on its own, or to a change the user asked for by name.
+An agent does not write git configuration that outlives its own work or that other worktrees share: a repository's local configuration, or the user-level or system one. A linked worktree shares the repository's local configuration, so a plain `git config` run there changes every worktree and stays after that worktree is removed. A value needed for one command is passed with `git -c <name>=<value>`. A value a worktree needs for longer is set with `git config --worktree`, only where `extensions.worktreeConfig` is already on, and is unset when the work ends if the worktree stays. A throwaway commit identity is used only for commits that are never pushed. This does not apply to a repository the run itself created, to the branch tracking entries git writes on its own, or to a change that the user or an approved task names.
 
 #### AI-SPEND-001 · MUST
 
