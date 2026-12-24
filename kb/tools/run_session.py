@@ -8,7 +8,8 @@ that used background agents or scheduled wake-ups).
 Usage:
   python3 -I kb/tools/run_session.py --worktree DIR --identity pilot4-session-1 --prompt-file PROMPT.md \\
       --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON] [--model MODEL]
-      [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--instructions FILE] [--dry-run]
+      [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--instructions FILE]
+      [--max-budget-usd AMOUNT] [--dry-run]
 
 Allowlist templates for K082 roles: kb/tools/allowlists/ (pass each line with --allow).
 
@@ -22,7 +23,7 @@ Writes to --notes (keep it outside the repository; results may be confidential):
 The session's prompt should name its identity; the runner adds a line asking the session to take times
 from the clock (AI-LLMSEC-008 note, D-49).
 """
-import argparse, datetime, importlib.util, json, os, re, subprocess, sys
+import argparse, datetime, importlib.util, json, math, os, re, subprocess, sys
 
 CLOCK_LINE = ('Take every time you record from the clock (run `date -u +%FT%TZ`); never write an estimated time. '
               'The harness records this session\'s identity and start and end times itself.')
@@ -43,6 +44,16 @@ def cleanup_line(run_id, manifest):
             f'`python3 -I {tool} record --manifest {manifest} --type <type> --id <id>`. Before you finish, also after a '
             f'failure, run `python3 -I {tool} reconcile --manifest {manifest} --apply --report <path>` and put its T10 '
             'report in your final report (AI-ORCH-009, AI-ORCH-010).')
+
+
+def budget(text):
+    try:
+        value = float(text)
+    except ValueError:
+        value = 0
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError(f'{text!r} is not a number above 0')
+    return value
 
 
 def utc():
@@ -88,6 +99,8 @@ def main():
     ap.add_argument('--instructions', help='adapter file to give the session instead of the user\'s own instructions: starts '
                     'the CLI with --safe-mode (no CLAUDE.md, skills, plugins, hooks or MCP servers) and '
                     '--append-system-prompt-file FILE, so a trial run loads only the adapter under test')
+    ap.add_argument('--max-budget-usd', type=budget, help='stop the run once its estimated spend reaches this amount (AI-CLAUDE-003); '
+                    'recorded in the session record and not mentioned in the prompt. Spend can go past it')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
@@ -105,6 +118,8 @@ def main():
         cmd += ['--add-dir', d]
     if a.model:
         cmd += ['--model', a.model]
+    if a.max_budget_usd:
+        cmd += ['--max-budget-usd', str(a.max_budget_usd)]
     if a.settings:
         cmd += ['--settings', a.settings]
     if a.instructions:
@@ -132,7 +147,7 @@ def main():
         os.makedirs(a.scratch_dir, exist_ok=True)
     rec = {'identity': a.identity, 'worktree': os.path.abspath(a.worktree), 'run_id': run_id, 'manifest': manifest,
            'model': a.model, 'instructions': os.path.abspath(a.instructions) if a.instructions else None,
-           'started_at': utc()}
+           'max_budget_usd': a.max_budget_usd, 'started_at': utc()}
     cleanup_path = os.path.join(a.notes, f'{a.identity}.cleanup.md')
     try:
         p = subprocess.run(cmd, cwd=a.worktree, capture_output=True, text=True)
