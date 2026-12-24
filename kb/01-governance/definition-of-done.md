@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109]
 supersedes: []
 ---
 
@@ -34,7 +34,7 @@ Most checklist items are not new obligations. They point to the rule that alread
 | # | Item | Home rule |
 |---|---|---|
 | U1 | Acceptance criteria are met, each with evidence | GOV-EVID-013, GOV-EVID-016 |
-| U2 | Linked to its requirement or finding, and to its milestone | GOV-TRC-003 |
+| U2 | Linked as GOV-TRC-003 requires | GOV-TRC-003 |
 | U3 | Reviewed by someone other than the author | GOV-AUTH-011, K024 |
 | U4 | Verified by someone other than the author | AI-VERIFY-001 |
 | U5 | Relevant tests, lint, type checks and build were run and pass | GOV-PRIN-004 |

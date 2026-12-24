@@ -6,12 +6,12 @@ domains: [GOV, ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K013, K099]
-related: [K071, K072, K073, K074, K075, K076, K077, K078, K079, K080]
-sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01]
+related: [K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K084]
+sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-109]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ Establish an evidence-based inventory of the actual project before any assessmen
 
 ## When to use
 
-At the start of every engagement. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.
+When the K084 route names it, or when another playbook runs it as its first step. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.
 
 **Modes:** greenfield, brownfield-feature, brownfield-audit
 
@@ -32,6 +32,7 @@ At the start of every engagement. In greenfield mode, it inventories the require
 | Name | Required | Description |
 |---|---|---|
 | `repo_path` | yes | Repository or project root |
+| `depth` | no | `full` (default): the whole core inventory. `targeted`: only the items the route's facets touch (K084) |
 | `extension` | no | Extension block(s) to add: security, ux, review, architecture, framework, audit, planning |
 | `supplied_documents` | no | Requirements, previous reports, or the review document (D04) |
 
@@ -56,6 +57,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-EVID-004 | docs are not implementation |
 | GOV-EVID-005 | config is not active config |
 | GOV-SSOT-002 | existing owners stay owners |
+| GOV-PRIN-008 | reuse existing |
+| GOV-EVID-015 | re-verify persisted facts |
 
 ## Allowed actions
 
@@ -107,10 +110,11 @@ Also record where the documentation and the implementation disagree.
 
 ### Steps
 
-1. Run the core inventory, then each requested extension block.
+1. **Reuse first.** If a discovery report for the same revision exists, use it and re-verify the facts you rely on. Then run what is missing: the core inventory at the requested `depth`, and each requested extension block. In `targeted` depth, list the items you left out as not inspected. When a report already exists, update the sections you inspected in place, note the revision each was checked at, and keep the rest (GOV-PRIN-019).
 2. For every item, classify its provenance: CONFIRMED, INFERRED, PROPOSED or UNKNOWN (K013).
 3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009). Existence is not use: do not treat a dependency, feature or endpoint as used just because it exists (GOV-EVID-003, CQ-DEAD-001).
 4. List the missing information and the access needed to obtain it.
+5. **Reuse findings.** When the request will add something (a component, helper, table, endpoint, dependency or service), record for each one what already exists that could serve, with its location, or the search that found nothing. Include earlier decisions (ADRs) on the same subject.
 
 ## Outputs
 
@@ -123,7 +127,8 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Completion criteria
 
-- [ ] Every core item has evidence or is marked UNKNOWN
+- [ ] Every core item in the requested depth has evidence or is marked UNKNOWN; items left out are listed
+- [ ] Each planned addition has a reuse finding
 - [ ] Every requested extension block is completed
 - [ ] No secret values appear in the output
 - [ ] Limitations section lists missing access
@@ -141,7 +146,7 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
   "id": "SK-project-discovery",
   "name": "Project Discovery",
   "purpose": "Establish an evidence-based inventory of the actual project before any assessment, plan or change. This is a shared module: every other playbook runs it first, together with its own extension block.",
-  "when_to_use": "At the start of every engagement. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.",
+  "when_to_use": "When the K084 route names it, or when another playbook runs it as its first step. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.",
   "modes": [
     "greenfield",
     "brownfield-feature",
@@ -178,7 +183,9 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
     "GOV-PRIN-020",
     "GOV-EVID-004",
     "GOV-EVID-005",
-    "GOV-SSOT-002"
+    "GOV-SSOT-002",
+    "GOV-PRIN-008",
+    "GOV-EVID-015"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",
@@ -190,14 +197,17 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
     "Printing or copying secrets or personal data (GOV-PRIN-017)"
   ],
   "execution_steps": [
+    "Reuse an existing report",
     "Core inventory",
     "Extension blocks",
     "Provenance classification",
     "Candidate list",
-    "Limitations"
+    "Limitations",
+    "Reuse findings"
   ],
   "validation_requirements": [
-    "Every core item has evidence or is marked UNKNOWN",
+    "Every core item in the requested depth has evidence or is marked UNKNOWN; items left out are listed",
+    "Each planned addition has a reuse finding",
     "Every requested extension block is completed",
     "No secret values appear in the output",
     "Limitations section lists missing access"
@@ -211,6 +221,11 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
       "name": "repo_path",
       "description": "Repository or project root",
       "required": true
+    },
+    {
+      "name": "depth",
+      "description": "full (default) or targeted: only the items the route's facets touch (K084)",
+      "required": false
     },
     {
       "name": "extension",

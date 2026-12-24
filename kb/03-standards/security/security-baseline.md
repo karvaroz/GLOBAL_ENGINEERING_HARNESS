@@ -6,12 +6,12 @@ domains: [SEC, SEC-CONFIG]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.0.1
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K010, K012, K013]
 related: [K033, K034, K035, K036, K037, K038, K039, K050, K110]
-sources: [D08, D09, D03 §3, D06 §6, D10 §5, D12 §3B, D05 §7, D07 §6]
+sources: [D08, D09, D03 §3, D06 §6, D10 §5, D12 §3B, D05 §7, D07 §6, decision-log D-108]
 supersedes: []
 ---
 
@@ -298,7 +298,7 @@ Assess information-gathering exposure:
 
 ### SEC-BASE-016 · MUST
 
-Assess security design: missing security controls, abuse cases, sensitive workflows, insecure architectural decisions, and trust boundaries. The structured threat-modeling method will live in K039 (gap); until then, record these items as an assessment.
+Assess security design: missing security controls, abuse cases, sensitive workflows, insecure architectural decisions, and trust boundaries. Record these items as an assessment; where SEC-TM-001 requires a threat model, use the method in K039.
 
 - **Concepts:** C144
 - **Sources:** D08§9; D09§2; D11§8; D08 §3 A06

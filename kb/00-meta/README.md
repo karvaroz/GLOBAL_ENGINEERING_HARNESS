@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.5
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-24
 depends_on: []
 related: [K001, K010, K013]
-sources: [discovery/knowledge-architecture.md]
+sources: [discovery/knowledge-architecture.md, decision-log D-108, decision-log D-109]
 supersedes: []
 ---
 
@@ -41,13 +41,14 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
 | Design-first lifecycle | Design approval GOV-AUTH-012 (Gate 1), System Design playbook K083, `docs/design/` homes and templates (K099 T6–T9), ARC-DES-011, API-ENG-005, DB-ENG-006, UX-UI-010 | Approved 2026-11-18 (D-64) |
 | Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | **Done 2026-11-18 (D-53, D-55): all 66 documents approved and the 11 schemas reviewed. KB release 1.0.0.** |
+| Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-109) |
 | Learning loop | harness_note.py, harness-review skill | Approved and built 2026-11-19 (D-68) |
 
-`00-meta/catalog.json` lists all 80 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 80 are `written`.
+`00-meta/catalog.json` lists every canonical artifact with its path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
 
 ## Layers
 
-Each layer may depend only on layers above it:
+A document may depend only on its own layer or the layers above it in this table, with two exceptions: any layer except references may depend on schemas (layer 6), and layers 3 to 5 may cite references (layer 8). Schemas depend on layers 0 and 1 only; references depend on nothing. CHK-KB-LAYER-DIRECTION enforces this.
 
 | # | Layer | Folder |
 |---|---|---|
@@ -64,16 +65,30 @@ Each layer may depend only on layers above it:
 ## How agents load context
 
 1. Always load K010 (principles), K011 (authority), K012 (evidence) and K013 (vocabularies).
-2. Load the playbook for the current stage and mode, then the transitive `depends_on` closure of that playbook, plus the assignment record (AI-ORCH-005).
-3. Validate every output against the schemas in `06-schemas/`.
+2. **Route the request yourself** with K084 (AI-ORCH-011). The user does not need to name a playbook. Choose one track:
+   - INCIDENT: production is failing now.
+   - ANSWER: a question; nothing is produced or changed.
+   - ASSESS: an audit, investigation or research, or a goal too vague to build.
+   - DESIGN_FIRST: GOV-AUTH-012 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need one, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, or a new module. Step down to STANDARD only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
+   - LIGHT: a text or chore edit that can be stated exactly now, changes no behaviour and is easy to undo.
+   - STANDARD: any other change.
+
+   Take the first that fits. When unsure, take the one with more process.
+3. Load the track's playbooks for the current stage and mode with their transitive `depends_on` closure, the documents K084 lists for each facet the work touches, and the assignment record (AI-ORCH-005).
+4. Look for what already exists before designing or writing anything new, and record what you reuse (GOV-PRIN-008).
+5. Move through read-only stages without asking. Stop at the human gates, and change files only under an approval that names the task (GOV-AUTH-004).
+6. Finish with proof: check the result against the original request, and report what was not verified. Implemented is not done (GOV-VOC-005).
+7. Validate every output against the schemas in `06-schemas/`.
 
 ## Integrity
 
 Run the full KB checks, including schema validation against fixtures, with:
 
 ```bash
-.venv/Scripts/python -I kb/tools/kb_check.py
+.venv/bin/python -I kb/tools/kb_check.py
 ```
+
+On Windows: `.venv/Scripts/python`.
 
 `.venv` is a project-local environment. Its pinned dev-only dependencies are listed in `kb/tools/requirements-dev.txt`. The same command run with plain `python` runs every other check and reports schema validation as N/A.
 

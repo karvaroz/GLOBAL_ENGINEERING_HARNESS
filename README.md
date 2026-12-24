@@ -109,7 +109,7 @@ There are three levels of control, and only the last two are automated:
 | Detection | Check scripts run over records and repositories | Reliable for what they cover, and only when they are run |
 | Blocking | `--strict` on output checks, or a failing `kb_check.py` | Stops a pipeline, if you wire it into one |
 
-This repository contains no CI workflow of its own. The checks run when a person, an agent or a target project's pipeline runs them.
+In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. It reports but cannot block a merge, because the repository's GitHub plan has no branch protection. The other checks run when a person, an agent or a target project's pipeline runs them.
 
 ## 3. Quick start
 
@@ -141,7 +141,7 @@ On Windows the interpreter is `.venv/Scripts/python`. A virtual environment made
 A healthy result has `0 fail` and exit code 0. On the snapshot date the summary was:
 
 ```text
-Summary: 27 pass, 0 fail, 1 warn, 0 info, 0 n/a
+Summary: 28 pass, 0 fail, 1 warn, 0 info, 0 n/a
 ```
 
 The one warning is expected: seven entries in the distributed design reference are still marked `needs-review`.
@@ -156,7 +156,7 @@ python3 -I kb/tools/gen_adapters.py --out /path/to/project --kb-path /path/to/GL
 
 This writes to the target project. Existing files are kept: the generated block is appended, or replaced if it is already there.
 
-**2. Ask the agent for the work, naming a playbook.** Examples:
+**2. Ask the agent for the work.** It routes the request with K084. You can also name a playbook:
 
 | You want | Ask for |
 |---|---|
@@ -207,16 +207,16 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 83 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **474 approved rules: 415 MUST and 59 SHOULD**.
+The KB has 84 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **475 approved rules: 416 MUST and 59 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
 | 1 Governance | `01-governance` | 8 | 84 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
-| 3 Standards | `03-standards` | 26 | 252 | Rules by engineering domain |
+| 3 Standards | `03-standards` | 26 | 253 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 7 | 76 | Rules by technology |
-| 5 Playbooks | `05-playbooks` | 14 | 0 | Procedures that cite rules |
+| 5 Playbooks | `05-playbooks` | 15 | 0 | Procedures that cite rules |
 | 6 Schemas | `06-schemas` | 13 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 4 | 0 | External standards, tools, patterns |
@@ -277,9 +277,9 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 | Class | Meaning | Rules |
 |---|---|---:|
 | `E-DET` | A machine can decide pass or fail | 88 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 193 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 197 |
 | `E-TOOL` | A tool finds candidates and a person or agent judges them | 45 |
-| `E-JUDG` | Needs expert judgment | 143 |
+| `E-JUDG` | Needs expert judgment | 145 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -389,6 +389,7 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
 
 | ID | Playbook | Use it to | Main result |
 |---|---|---|---|
+| [K084](kb/05-playbooks/work-routing.md) | Work routing | Choose the track, facets and playbooks for any request; carry out small changes | Route line |
 | [K070](kb/05-playbooks/project-discovery.md) | Project discovery | Build an evidence-based inventory; other playbooks reuse it | Discovery report |
 | [K071](kb/05-playbooks/engineering-audit.md) | Engineering audit | Audit a whole codebase; runs K072, K073, K074 and K079 as its depth requires | One audit report, coverage table, findings, remediation tasks |
 | [K072](kb/05-playbooks/security-audit-owasp-standards.md) | Security audit, OWASP | Assess security posture against standards | Compliance matrix, controls inventory |
@@ -405,9 +406,11 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
 
 [K081](kb/05-playbooks/_playbook-skeleton.md) is the template for new playbooks.
 
-**Only K082 implements product code.** The others produce analysis, plans or designs and stop at an approval request.
+**Only K082 implements product code**, apart from the small text and chore edits of the LIGHT track in K084. The others produce analysis, plans or designs and stop at an approval request.
 
 ### Typical paths
+
+K084 holds the full routing. In outline:
 
 ```mermaid
 flowchart TB
@@ -416,7 +419,7 @@ flowchart TB
     START -- "A new system or module" --> G070["K070 Discovery"]
     START -- "Someone's review" --> K075["K075 Validate it"]
     K070 --> AUD["K071 to K074, K079<br/>Audits"]
-    G070 --> REQ["Approved requirements<br/>K020, K021"] --> K083["K083 System design"]
+    G070 --> K083["K083 Requirements<br/>and system design"]
     K083 --> G1{"Gate 1<br/>design approval"} --> K077["K077 Planning"]
     AUD --> APP{"Task approval"}
     K075 --> APP
@@ -424,7 +427,7 @@ flowchart TB
     APP --> K082["K082 Implement and verify"]
 ```
 
-K083 works in a fixed order because each step uses the previous ones: domain model, architecture, data model, API contract, security design, interface specification, cross-check, approval request. Small changes skip it and record their design in the task.
+K083 works in a fixed order because each step uses the previous ones: requirements, domain model, architecture, data model, API contract, security design, interface specification, cross-check, approval request. Small changes skip it and record their design in the task.
 
 ## 9. From task to done
 
@@ -814,7 +817,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 474, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 475, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.
@@ -860,7 +863,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 
 ## Refreshing the numbers
 
-`kb_check.py` prints the totals for artifacts, rules, fixtures and concepts. For rules by strength:
+CHK-KB-README-COUNTS fails when the artifact, rule, layer or enforceability counts above differ from the KB, and names each one. `kb_check.py` also prints the totals for fixtures and concepts. For rules by strength:
 
 ```bash
 grep -rhoE '^### [A-Z0-9-]+-[0-9]{3} · (MUST|SHOULD|MAY)' kb --include='*.md' | awk '{print $NF}' | sort | uniq -c

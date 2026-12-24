@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
-depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
-related: [K077, K078, K080, K082, K088, K114, K049, K052, K055]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105]
+depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K093, K099]
+related: [K077, K078, K080, K082, K084, K088, K114, K049, K052, K055]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ Design a system, module or major feature before it is implemented: the domain mo
 
 ## When to use
 
-After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012).
+After K070 discovery, before K077 planning, whenever GOV-AUTH-012 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook (GOV-AUTH-012).
 
 **Modes:** greenfield, brownfield-feature
 
@@ -32,7 +32,7 @@ After K070 discovery and once the requirements (K020, K021) are approved, before
 | Name | Required | Description |
 |---|---|---|
 | `repo_path` | yes | Project root (may be empty in greenfield mode) |
-| `requirement_ids` | yes | The approved requirements (K093) the design covers |
+| `requirement_ids` | no | Existing requirements (K093) the design covers. Step 0 writes the ones that are missing |
 | `design_id` | yes | The design set ID, `DESIGN-<id>`, that the approval will name |
 
 ## Required context
@@ -47,6 +47,7 @@ Load these KB documents, plus their `depends_on` closure: K070, K010, K011, K012
 | The design adds or changes an LLM or agent feature | K054 Part B |
 | The design makes a partitioning, replication, ID, delivery-semantics, feed or multi-store consistency decision (D-85) | K114 (draft; cite an entry's status with it) |
 | The requirements set a load target (K046), or the design stores data (D-105) | K049, K052, K055 |
+| The design has any facet of K084 | The documents the K084 Facets table lists for it, including the matching technology profile |
 
 ## Governing rules
 
@@ -64,6 +65,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-EVID-002 | facts vs assumptions |
 | GOV-PRIN-020 | report limitations |
 | GOV-SSOT-002 | existing owners stay |
+| REQ-ENG-005 | requirement sources and proposals |
+| REQ-AC-001 | acceptance criteria |
 | ARC-DES-003 | evidence before new infrastructure |
 | ARC-DES-010 | keep the existing stack unless justified |
 | ARC-DES-011 | design cross-check |
@@ -101,6 +104,7 @@ Work through the steps in this order: each step uses the ones before it (D-64). 
 
 | Step | Work | Output (template) |
 |---|---|---|
+| 0 | **Requirements.** Take them from the request and the project's documents (REQ-ENG-005), with measurable acceptance criteria (REQ-AC-001) and the roles, edge cases, failures and exclusions. Label what you propose yourself. Ask now only about an open question that would change the design; list the rest for step 8. Skip this step when approved requirements cover the scope. | K093 records in `docs/qa/requirements-traceability.md` |
 | 1 | **Domain model.** Entities, their relationships and owners, business rules, workflows and state transitions (each state, what moves it, who may move it), edge cases and failure scenarios (REQ-AC-006). | `docs/design/domain-model.md` (K099 T6) |
 | 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set (K046), with the capacity estimate (PERF-ENG-008) recorded in a "Capacity estimate" section of `docs/design/domain-model.md` before the ADRs that depend on it. Where the requirements say nothing about load, record that as an outstanding question (REQ-ENG-007); do not invent a load target, and label any assumed input `ASSUMPTION` (PERF-ENG-008). Where BE-ENG-006 applies, state the behaviour above capacity in the same section. Record each significant decision as an ADR (ARC-ADR-001); where a decision matches a K114 entry, the ADR names the entry and the options it rejected. A write that spans several stores or services names its consistency mechanism (ARC-DES-012). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
 | 3 | **Data model.** Tables or collections with keys, constraints, indexes and the trigger for each index, audit fields, retention (PRIV-DATA-002) and the access rule for each table, following the project's database conventions (DB-ENG-005, DB-ENG-006). Name the migration and rollback approach (REL-DEPLOY-005). | `docs/design/data-model.md` (K099 T7) |
@@ -118,6 +122,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
+| Requirements (step 0) | K093 | `docs/qa/requirements-traceability.md` |
 | Domain model with the cross-check | K099 T6 | `docs/design/domain-model.md` |
 | Data model | K099 T7 | `docs/design/data-model.md` |
 | API and integration contract | K099 T8 (or OpenAPI) | `docs/design/api-contract.md` |
@@ -129,7 +134,8 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Completion criteria
 
-- [ ] Each ID in `requirement_ids` maps to a design element, or the design says why not
+- [ ] Each requirement in scope has a source and measurable acceptance criteria, and proposed ones are labelled
+- [ ] Each ID in `requirement_ids`, and each requirement from step 0, maps to a design element, or the design says why not
 - [ ] The ARC-DES-011 cross-check is recorded with its result
 - [ ] The capacity estimate is recorded (PERF-ENG-008), or the design says why none is needed
 - [ ] Every value the design needs and the sources do not give is listed as a decision for the owner
@@ -147,7 +153,7 @@ Present the design set, the cross-check result, the decisions only the owner can
   "id": "SK-system-design",
   "name": "System Design",
   "purpose": "Design a system, module or major feature before it is implemented: the domain model, architecture decisions, data model, API and integration contract, security design and interface specification, in that order, cross-checked against each other. The result is a design record in `docs/design/` and the ADRs it needs, submitted for the design approval of GOV-AUTH-012 (Gate 1). This playbook writes designs only; implementation is a separate stage (K077 plans it, K082 builds it).",
-  "when_to_use": "After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012).",
+  "when_to_use": "After K070 discovery, before K077 planning, whenever GOV-AUTH-012 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook (GOV-AUTH-012).",
   "modes": [
     "greenfield",
     "brownfield-feature"
@@ -175,7 +181,7 @@ Present the design set, the cross-check result, the decisions only the owner can
     "K099"
   ],
   "inspection_procedure": [
-    "K070 discovery report and the approved requirements",
+    "K070 discovery report and the existing requirements",
     "Existing architecture, data and API conventions (brownfield-feature)"
   ],
   "required_evidence": [
@@ -193,6 +199,8 @@ Present the design set, the cross-check result, the decisions only the owner can
     "GOV-EVID-002",
     "GOV-PRIN-020",
     "GOV-SSOT-002",
+    "REQ-ENG-005",
+    "REQ-AC-001",
     "ARC-DES-003",
     "ARC-DES-010",
     "ARC-DES-011",
@@ -223,6 +231,7 @@ Present the design set, the cross-check result, the decisions only the owner can
     "Printing or copying secrets or personal data (GOV-PRIN-017)"
   ],
   "execution_steps": [
+    "0 Requirements",
     "1 Domain model",
     "2 Architecture and ADRs",
     "3 Data model",
@@ -233,7 +242,8 @@ Present the design set, the cross-check result, the decisions only the owner can
     "8 Design approval request (GOV-AUTH-012)"
   ],
   "validation_requirements": [
-    "Each ID in `requirement_ids` maps to a design element, or the design says why not",
+    "Each requirement in scope has a source and measurable acceptance criteria, and proposed ones are labelled",
+    "Each ID in `requirement_ids`, and each requirement from step 0, maps to a design element, or the design says why not",
     "The ARC-DES-011 cross-check is recorded with its result",
     "The capacity estimate is recorded (PERF-ENG-008), or the design says why none is needed",
     "Every value the design needs and the sources do not give is listed as a decision for the owner",
@@ -252,8 +262,8 @@ Present the design set, the cross-check result, the decisions only the owner can
     },
     {
       "name": "requirement_ids",
-      "description": "The approved requirements (K093) the design covers",
-      "required": true
+      "description": "Existing requirements (K093) the design covers; step 0 writes the missing ones",
+      "required": false
     },
     {
       "name": "design_id",
@@ -262,6 +272,7 @@ Present the design set, the cross-check result, the decisions only the owner can
     }
   ],
   "outputs": [
+    "requirement.schema.json",
     "report-templates.md#T6",
     "report-templates.md#T7",
     "report-templates.md#T8",
@@ -288,6 +299,7 @@ Present the design set, the cross-check result, the decisions only the owner can
     "K046",
     "K050",
     "K051",
+    "K093",
     "K099"
   ]
 }

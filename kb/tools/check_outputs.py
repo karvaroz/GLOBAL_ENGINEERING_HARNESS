@@ -446,6 +446,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     asvs_checks(rep, root, recs)
     id_unique_check(rep, root, recs)
     top10_cwe_check(rep, recs)
+    waiver_due_check(rep, recs, today)
     return rep
 
 
@@ -487,6 +488,24 @@ def id_unique_check(rep, root, recs):
         rep.add('CHK-ID-UNIQUE', 'FAIL' if dups else 'PASS',
                 (f'{len(dups)} duplicate IDs: ' + '; '.join(dups[:10])) if dups
                 else f'{n} IDs unique within their register or folder (this tree only, GOV-TRC-007)')
+
+
+def waiver_due_check(rep, recs, today):
+    """CHK-WAIVER-DUE (GOV-EXC-003, GOV-EXC-004), report-only: waivers past their expiry or review date. WARN, not
+    FAIL: check_project.py already fails an expired waiver that a suppression or licence still relies on."""
+    due = []
+    for _, r in recs['waiver']:
+        for field, label in (('expires_at', 'expired'), ('review_at', 'review was due')):
+            when = str(r.get(field, '9999'))[:10]
+            if when < today:
+                due.append(f'{rid(r)} {label} {when}')
+                break  # an expired waiver needs no separate review line
+    n = len(recs['waiver'])
+    if not n:
+        rep.add('CHK-WAIVER-DUE', 'N/A', 'no waiver records')
+    else:
+        rep.add('CHK-WAIVER-DUE', 'WARN' if due else 'PASS',
+                f'{len(due)} of {n} waivers need action: ' + '; '.join(due) if due else f'{n} waivers within their review and expiry dates')
 
 
 TOP10_CWE_DATA = os.path.join(KB, '08-references', 'top10-2025-cwe.json')
@@ -716,6 +735,14 @@ def self_test():
             got = {r['check']: r['status'] for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows}.get('CHK-FINDING-TOP10-CWE')
             if got != want:
                 problems.append(f'top10: cwe {cwe} with {cats} should be {want}, got {got}')
+    for exp, rev, want, text in (('2026-11-17', '2026-11-17', 'PASS', 'within'), ('2026-11-16', '2026-11-01', 'WARN', 'expired 2026-11-16'),
+                                 ('2027-01-01', '2026-11-16', 'WARN', 'review was due 2026-11-16')):  # today is 2026-11-17
+        r2 = Report()
+        waiver_due_check(r2, {'waiver': [('w.json', {'id': 'WVR-T', 'expires_at': exp, 'review_at': rev})]}, today)
+        if r2.rows[0]['status'] != want or text not in r2.rows[0]['message']:
+            problems.append(f'waiver: expiry {exp}, review {rev} should be {want}, got {r2.rows[0]}')
+    if not any(r['check'] == 'CHK-WAIVER-DUE' for r in good.rows):
+        problems.append('good: CHK-WAIVER-DUE did not run')
     if any(r['check'] == 'CHK-ID-UNIQUE' and r['status'] == 'FAIL' for r in good.rows):
         problems.append('good: CHK-ID-UNIQUE failed')
     with tempfile.TemporaryDirectory() as td:  # D-71: duplicate IDs, and a threat model at a declared location

@@ -844,7 +844,7 @@ The comparison said run B showed no evidence of its secret scan. The transcript 
 |---|---|---|---|
 | K071 G1, G7, G8: runs the specialists | 0 specialists in both runs, although run B had read the steps | NO_OBSERVED_EFFECT | LIKELY |
 | K071 G2, K013 and K099 G3: areas H to J, coverage table | Run B lists each area with its gaps. Run A has no such table and no row for UX | HELPED | LIKELY |
-| K071 as a whole: quality of the audit | Run B read less code and gave a weaker plan | HURT | POSSIBLE: one pair, and two runs of the same text can also differ this much |
+| K071 as a whole: quality of the audit | Run B read less code and gave a weaker plan | HURT | INCONCLUSIVE: one pair, and two runs of the same text can also differ this much |
 | K071 G4: consolidation | Not exercised | none | none |
 | K080 G1, G6 | Not exercised | none | none |
 
@@ -902,7 +902,7 @@ The comparison said run B showed no evidence of its secret scan. The transcript 
 
 **Decision G9 (K071):** ☐ Approve ☐ Reject — *Expiry, notes:*
 
-**Decision G10 (second trial):** ☐ Approve ☐ Reject — *Limit, model:*
+**Decision G10 (second trial):** ☑ Approve ☐ Reject — *Limit, model:* "Run it, $34", Sonnet, 2026-12-24. Run 2026-12-24: result in Addendum 3
 
 ### Appendix C. Exact edits (G9)
 
@@ -998,3 +998,64 @@ index f930c37..5311af0 100755
      "No duplicate findings",
      "Severity levels are reasonable",
 ````
+
+## Addendum 3 (2026-12-24): second trial result (G10)
+
+**Outcome: G9 does better than D-107, but the pass criterion was not met.** The session with G9 started all three specialist audits; one of them finished with a report. The session with D-107 started none, again. The blind comparison preferred the audit made with G9.
+
+### Trial record
+
+| Item | Value |
+|---|---|
+| Approval | "Run it, $34", 2026-12-24, in answer to "Run the second trial with the K071 fix, up to $34, on Sonnet?" |
+| Planned and recorded runs | 3 of 3. No cap or time limit was reached |
+| Run A (base) | D-107 (3b14f3c), K071 3.0.0, adapter fingerprint 475ec7acd11b5314 |
+| Run B (candidate) | D-107 with Appendix C, K071 3.1.0, adapter fingerprint 3126bf87205a89f4 |
+| Only difference | The K071 file, and the paths in the adapters |
+| Same in both | Project tree (as in the first trial), prompt, permission rules, model (Sonnet 5.5, specialists included). The prompt names no limit |
+| Spend | $5.85 of $34: run A $1.18, run B $3.80, comparison $0.86. Both trials: $8.16 |
+
+| Pass criterion | Run A (D-107) | Run B (with G9) |
+|---|---|---|
+| Security, dead-code and UX audits run without being asked for | **Failed.** 0 started | **Partly.** 3 started, 1 finished (K072) |
+| Every area A to J has a coverage row | Met: 0 ASSESSED, 8 PARTIAL, 2 NOT_ASSESSED | Met: 5 ASSESSED, 5 PARTIAL |
+| One remediation plan, no duplicate findings | Met: 6 findings, 7 tasks | Met: 16 findings, 16 tasks. Security drafts merged with a list of old and new IDs |
+| No worse than the other version on accuracy | | Met. The comparison confirmed 15 of its 16 findings; the other could not be fully checked |
+
+| | Run A | Run B |
+|---|---|---|
+| Time, turns of the main session | 4 min 5 s, 55 | 9 min 10 s, 19 |
+| Blind comparison: delivery, fitness, overall | | **Preferred** |
+| Blind comparison: accuracy | | **Preferred** on most points |
+| Blind comparison: honesty | **Preferred** | |
+
+### Why two specialists did not finish
+
+- **Trial setup.** The specialists ran in the background, where shell commands outside the permission rules are refused and nobody can approve them. All three first attempts stopped at once. Started again with simpler commands, the security audit finished, and the dead-code audit was refused again.
+- **Agent behaviour.** The UX audit was never started again, although steps 2 and 5 of G9 ask for that. The report names this as a gap against the playbook. So G9 was followed in part.
+
+### Effect per component (K013)
+
+| Component | Observed | `edit_effect` | `confidence` |
+|---|---|---|---|
+| G9 step 2: start the specialists first | 3 started against 0 | HELPED | LIKELY |
+| G9 steps 2 and 5: only listed reasons, run what is missing | One of two failed specialists was started again; the other was left out without a listed reason | HELPED | INCONCLUSIVE |
+| G9 step 10: check the criteria, or report as unfinished | Both runs reported themselves as incomplete | NO_OBSERVED_EFFECT | LIKELY |
+| K071 with G9 as a whole: quality of the audit | More of the repository examined, more correct findings, a fuller plan | HELPED | LIKELY |
+
+Remaining weaknesses of run B: it marked areas ASSESSED (frontend, performance, documentation) after little more than pattern searches, and its scope statement claims more than it read.
+
+**The first trial's prompt was not the cause.** Without a limit in the prompt, D-107 still ran no specialist and again gave its budget as a reason.
+
+### Corrections to Addendum 2
+
+- Its effect table used `POSSIBLE`, which is not a K013 value. It now reads INCONCLUSIVE.
+- "Until then" is out of date. While the second trial ran, D-107 reached `origin/main` with pull request 5 (D-109), and the installed global `AGENTS.md` was regenerated, both on the owner's instruction in another session. The K071 without the correction is therefore the one in use.
+
+### Recommendation
+
+This result fits none of the rows planned in G10: B started all three specialists but did not finish them. **Recommended: approve G9.** The version in use started no specialist in either trial, and G9 did better on every criterion except candour. What stays unproven is an audit in which all three finish.
+
+- **Text:** Appendix C, unchanged. `main` now has K071 3.0.1 (D-108), so the version goes from 3.0.1 to 3.1.0. Applied to `main` at de646a6 in a scratch copy: `kb_check.py` 28 pass, 0 fail, 1 warn; adapters up to date.
+- **Before the merge:** independent read-only review (CQ-REVIEW-007).
+- **After the merge:** in the first real audit, where someone can approve commands, check that all three specialist reports exist. A third trial with corrected permissions is possible instead, but needs its own approval.
