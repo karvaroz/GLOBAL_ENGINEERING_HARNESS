@@ -1,8 +1,8 @@
 # Load the Tenant-Fairness Rule for Tenant-Limit Tasks (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at 20ff997 · **Input:** open follow-up from the D-105 resolution review · **Decision ID:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** pending
+**Prepared:** 2026-12-24 · **Applies to:** `main` at 20ff997 · **Input:** open follow-up from the D-105 resolution review · **Decision ID:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** approved on 2026-12-24 ("Apply now, today", G1 and G2), expires 2026-12-24 23:59 local
 
-Nothing is changed in `kb/` yet.
+Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-NEXT.
 
 ## 1. Problem
 
@@ -64,6 +64,6 @@ Apply G1 and G2, run `kb_check.py` (0 FAIL), get an independent read-only review
 
 ## Decisions
 
-**Decision G1 (K055 row; K082):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G1 (K055 row; K082):** ☑ Approve ☐ Reject — *Notes:* "Apply now, today", 2026-12-24 (D-NEXT)
 
-**Decision G2 (D-105 status; decision log):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G2 (D-105 status; decision log):** ☑ Approve ☐ Reject — *Notes:* "Apply now, today", 2026-12-24 (D-NEXT)
