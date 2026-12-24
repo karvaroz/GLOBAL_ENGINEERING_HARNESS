@@ -59,6 +59,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-AUTH-010 | staged authority |
 | GOV-AUTH-011 | author is not the reviewer |
 | GOV-AUTH-012 | design approval (Gate 1) |
+| AI-VERIFY-001 | independent verification |
+| GOV-DOD-002 | Definition of Done in the task |
+| AI-CONDUCT-003 | implementation report |
 | GOV-AUTH-014 | approvals given in a session |
 | GOV-TRC-003 | task traceability |
 | GOV-VOC-005 | work status lifecycle |
@@ -67,7 +70,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Allowed actions
 
 - Read-only tier actions from GOV-AUTH-001, to choose the route
-- LIGHT only: the edit the approval names, and its task and approval records
+- Writing the records in the Outputs table, before the approval where the track needs them (GOV-AUTH-001)
+- LIGHT only: the edit the approval names
 
 ## Prohibited actions
 
@@ -95,9 +99,11 @@ A request with several outcomes gets one route per outcome when they can land se
 | ASSESS | An audit, investigation or research; or a goal too vague to build, such as "make it faster" | K070, then the playbook from the ASSESS table. Tasks it proposes are routed as new requests | None, except dynamic tests (GOV-AUTH-003) |
 | DESIGN_FIRST | GOV-AUTH-012 requires a design approval | K070 → K083 → Gate 1 → K077 → approval → K082 | Design set; tasks; acceptance |
 | LIGHT | Every LIGHT condition below holds | The LIGHT procedure below | The exact edit; acceptance |
-| STANDARD | Anything else that changes tracked files | K070 (`targeted`) → acceptance criteria in the task (K021) → approval → K082 | Criteria and task together; acceptance |
+| STANDARD | Anything else that changes tracked files | K070 (`targeted`) → record the request and write its task (below) → approval → K082 | Criteria and task together; acceptance |
 
 A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091).
+
+**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). Then write the task (K091) with its acceptance criteria (K021) and `depends_on`, linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014.
 
 ### ASSESS: which playbook
 
@@ -112,11 +118,13 @@ A project adopting the harness starts with K080. K077 is skipped when the work i
 | Architecture, provider or cost overview | K078 |
 | A confusing or inconsistent interface | K079 |
 | Slow or heavy behaviour | K071 area E only, with the `performance` facet. Measure before proposing a change |
+| A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007) |
 | Technical research or a choice between options | K070 (`targeted`), then an ADR with status Proposed (K023, K098) |
+| Any other investigation | K070 (`targeted`); record what it shows as findings (K090) |
 
 ### Facets
 
-Load only the rows that apply. Several usually do.
+Load only the rows that apply. Several usually do. A facet applies when the change affects its subject, not because of where the file sits: correcting a word on the sign-in page is `ui`, not `auth`.
 
 | Facet | It applies when the work touches | Documents |
 |---|---|---|
@@ -142,16 +150,16 @@ When a technology has no profile, say so in the report (GOV-PRIN-020).
 - the task type is DOCS or CHORE, and behaviour does not change;
 - the exact edit can be stated before it is made;
 - reverting the commit undoes it completely;
-- no facet applies, except `ui` for static text;
+- no facet applies, except `ui` for static text and the `stack` the file is written in;
 - no action that needs a named approval is involved (GOV-AUTH-005 to GOV-AUTH-008).
 
 **Procedure.** It replaces K070 and K082 for this track:
 
 1. **Find** every place the edit applies to.
 2. **Ask once.** Show the exact edit and the files, and ask the approver to confirm it with an expiry or as "single use" (GOV-AUTH-014).
-3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires.
-4. **Edit**, run the project's checks that cover the changed files, and set IN_REVIEW.
-5. **Show the diff** and the check results. The approver, who is not the author, reviews and accepts it; record them as `reviewer` and in `accepted_by` (GOV-AUTH-011). The task then passes through the GOV-VOC-005 states to DONE.
+3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires, with `author`, `acceptance_criteria`, `affected_files`, `depends_on` (empty if none) and `tests` (the checks that cover the change).
+4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, fill the `dod` checklist (GOV-DOD-002), and set IN_REVIEW.
+5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level` and `accepted_by`, moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
 
 If a condition stops holding, route again as STANDARD.
 
@@ -162,8 +170,11 @@ Default locations apply only where the project has no owner artifact for that in
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Route line | One line | the agent's first reply |
-| LIGHT approval | K088 | the project's approval register |
-| LIGHT task | K091 | `docs/registers/tasks` |
+| Approval (LIGHT, STANDARD) | K088 | the project's approval register |
+| Task (LIGHT, STANDARD) | K091 | `docs/registers/tasks` |
+| Requirement (STANDARD) | K093 | `docs/qa/requirements-traceability.md` |
+| Finding (STANDARD, ASSESS) | K090 | `docs/registers/findings` |
+| Proposed ADR (ASSESS research) | K098 | `docs/architecture/decisions/` |
 
 ## Completion criteria
 
@@ -174,7 +185,7 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Final report
 
-The last playbook of the track produces the report. For LIGHT, reply with the diff, the checks run and their results, the approval ID, and anything not verified.
+The last playbook of the track produces the report. For LIGHT it is a K099 T3 report kept short: the diff, the checks run and their results, the approval ID and anything not verified, with "none" for the sections that have nothing (AI-CONDUCT-003).
 
 ## Skill definition (machine-readable, K096)
 
@@ -214,6 +225,9 @@ The last playbook of the track produces the report. For LIGHT, reply with the di
     "GOV-AUTH-010",
     "GOV-AUTH-011",
     "GOV-AUTH-012",
+    "AI-VERIFY-001",
+    "GOV-DOD-002",
+    "AI-CONDUCT-003",
     "GOV-AUTH-014",
     "GOV-TRC-003",
     "GOV-VOC-005",
@@ -221,7 +235,8 @@ The last playbook of the track produces the report. For LIGHT, reply with the di
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, to choose the route",
-    "LIGHT only: the edit the approval names, and its task and approval records"
+    "Writing the records in the Outputs table, before the approval where the track needs them (GOV-AUTH-001)",
+    "LIGHT only: the edit the approval names"
   ],
   "prohibited_actions": [
     "Changing files before the track's approval exists (GOV-AUTH-004)",
@@ -242,7 +257,7 @@ The last playbook of the track produces the report. For LIGHT, reply with the di
     "Every stage of the track ran, or its skip is recorded with the reason",
     "The result was checked against the user's request, not only against the task"
   ],
-  "expected_report_format": "The report of the track's last playbook; for LIGHT, a short reply",
+  "expected_report_format": "The report of the track's last playbook; for LIGHT, a short K099 T3",
   "acceptance_criteria": [
     "Completion criteria met"
   ],
@@ -255,7 +270,9 @@ The last playbook of the track produces the report. For LIGHT, reply with the di
   ],
   "outputs": [
     "approval.schema.json",
-    "task.schema.json"
+    "task.schema.json",
+    "requirement.schema.json",
+    "finding.schema.json"
   ],
   "depends_on": [
     "K010",

@@ -92,7 +92,7 @@ def build(kb_ref, kb_path='kb'):
         '',
         'Collaborators and tools without access to the KB: the KB-only duties (loading K010–K013, K088 approval '
         'records, K099 T3 reports, tool-call logging) are NOT_APPLICABLE for them (GOV-PRIN-007); the rules below '
-        'and the project\'s own rules still apply.',
+        'and the project\'s own rules still apply. They route requests (AI-ORCH-011) from the track list below, without K084.',
         '',
         '## How to load context',
         '',

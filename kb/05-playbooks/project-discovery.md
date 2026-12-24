@@ -23,7 +23,7 @@ Establish an evidence-based inventory of the actual project before any assessmen
 
 ## When to use
 
-At the start of every engagement. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.
+When the K084 route names it, or when another playbook runs it as its first step. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.
 
 **Modes:** greenfield, brownfield-feature, brownfield-audit
 
@@ -110,7 +110,7 @@ Also record where the documentation and the implementation disagree.
 
 ### Steps
 
-1. **Reuse first.** If a discovery report for the same revision exists, use it and re-verify the facts you rely on. Then run what is missing: the core inventory at the requested `depth`, and each requested extension block. In `targeted` depth, list the items you left out as not inspected.
+1. **Reuse first.** If a discovery report for the same revision exists, use it and re-verify the facts you rely on. Then run what is missing: the core inventory at the requested `depth`, and each requested extension block. In `targeted` depth, list the items you left out as not inspected. When a report already exists, update the sections you inspected in place, note the revision each was checked at, and keep the rest (GOV-PRIN-019).
 2. For every item, classify its provenance: CONFIRMED, INFERRED, PROPOSED or UNKNOWN (K013).
 3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009). Existence is not use: do not treat a dependency, feature or endpoint as used just because it exists (GOV-EVID-003, CQ-DEAD-001).
 4. List the missing information and the access needed to obtain it.
@@ -146,7 +146,7 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
   "id": "SK-project-discovery",
   "name": "Project Discovery",
   "purpose": "Establish an evidence-based inventory of the actual project before any assessment, plan or change. This is a shared module: every other playbook runs it first, together with its own extension block.",
-  "when_to_use": "At the start of every engagement. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.",
+  "when_to_use": "When the K084 route names it, or when another playbook runs it as its first step. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code.",
   "modes": [
     "greenfield",
     "brownfield-feature",

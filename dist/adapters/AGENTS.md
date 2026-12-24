@@ -1,12 +1,12 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: eb25edac1860f8ee -->
+<!-- fingerprint: 85d2995643e89368 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
 
 This block is generated from the Global Engineering Harness knowledge base (`kb/`). The KB is the single source of truth for it: every rule below is quoted verbatim with its ID, and the KB holds its sources, verification method and checks. If this block and the KB disagree, the KB wins and this block must be regenerated. "Generated" and "never edited by hand" (AI-INSTR-001) apply to this block only: any text outside its markers belongs to the project and is maintained there.
 
-Collaborators and tools without access to the KB: the KB-only duties (loading K010–K013, K088 approval records, K099 T3 reports, tool-call logging) are NOT_APPLICABLE for them (GOV-PRIN-007); the rules below and the project's own rules still apply.
+Collaborators and tools without access to the KB: the KB-only duties (loading K010–K013, K088 approval records, K099 T3 reports, tool-call logging) are NOT_APPLICABLE for them (GOV-PRIN-007); the rules below and the project's own rules still apply. They route requests (AI-ORCH-011) from the track list below, without K084.
 
 ## How to load context
 
@@ -32,7 +32,7 @@ Start with K084: it chooses the playbooks for the request and their order. Load 
 
 | ID | File | When to use |
 |---|---|---|
-| K070 | `kb/05-playbooks/project-discovery.md` | At the start of every engagement. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code. |
+| K070 | `kb/05-playbooks/project-discovery.md` | When the K084 route names it, or when another playbook runs it as its first step. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code. |
 | K071 | `kb/05-playbooks/engineering-audit.md` | When the user asks for a general audit or health check of an existing project. For deep security work, follow up with K072 or K073. For dead code, follow up with K074. |
 | K072 | `kb/05-playbooks/security-audit-owasp-standards.md` | When the user needs a security posture assessment or an OWASP compliance matrix for an existing project. |
 | K073 | `kb/05-playbooks/security-testing-wstg.md` | When the user needs test-level security assurance, or a WSTG test matrix with an explicit coverage percentage. |
