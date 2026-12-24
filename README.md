@@ -6,7 +6,7 @@ The harness is not an application or a library you import. It is Markdown rules,
 
 > **This README is an overview, not a rulebook.** Rules live in [`kb/`](kb/) and are cited here by ID. If this file and the KB disagree, the KB wins.
 >
-> Counts and versions are a snapshot of 2026-12-24 (latest decision: D-103). [Refreshing the numbers](#refreshing-the-numbers) shows how to recompute them.
+> Counts and versions are a snapshot of 2026-12-24 (latest decision: D-106). [Refreshing the numbers](#refreshing-the-numbers) shows how to recompute them.
 
 ## Contents
 
@@ -141,7 +141,7 @@ On Windows the interpreter is `.venv/Scripts/python`. A virtual environment made
 A healthy result has `0 fail` and exit code 0. On the snapshot date the summary was:
 
 ```text
-Summary: 26 pass, 0 fail, 1 warn, 0 info, 0 n/a
+Summary: 27 pass, 0 fail, 1 warn, 0 info, 0 n/a
 ```
 
 The one warning is expected: seven entries in the distributed design reference are still marked `needs-review`.
@@ -207,14 +207,14 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 84 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **470 approved rules: 412 MUST and 58 SHOULD**.
+The KB has 84 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **475 approved rules: 416 MUST and 59 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
 | 1 Governance | `01-governance` | 8 | 84 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
-| 3 Standards | `03-standards` | 26 | 248 | Rules by engineering domain |
+| 3 Standards | `03-standards` | 26 | 253 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 7 | 76 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 15 | 0 | Procedures that cite rules |
 | 6 Schemas | `06-schemas` | 13 | 0 | Record formats and templates |
@@ -817,7 +817,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 470, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 475, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.

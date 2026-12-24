@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K013]
 related: [K020, K022, K045, K094]
-sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-NEXT]
+sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-107]
 supersedes: []
 ---
 

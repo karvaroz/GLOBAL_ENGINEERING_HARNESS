@@ -6,12 +6,12 @@ domains: [QA, REQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K070, K020, K045, K016, K032, K034, K092, K093, K094]
-related: [K077, K072]
-sources: [D07]
+related: [K077, K072, K046, K055, K049]
+sources: [D07, decision-log D-105]
 supersedes: []
 ---
 
@@ -37,6 +37,12 @@ When requirements exist and the team needs a test plan or release gates. In gree
 ## Required context
 
 Load these KB documents, plus their `depends_on` closure: K070, K020, K045, K016, K032, K034.
+
+## Conditional context
+
+| Condition | Documents or sections |
+|---|---|
+| A requirement sets a load target (K046) (D-105) | K046, K049, K055 |
 
 ## Governing rules
 

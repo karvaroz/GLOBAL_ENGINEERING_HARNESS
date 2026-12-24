@@ -1847,7 +1847,63 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — Workflow routing P0: K084, AI-ORCH-011, facets, requirements step, scoped discovery, request_ref (2026-12-24)
+## D-104 — Every approved standard is loaded by a playbook (K071, K072, K082, K083, K100) (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-reachability-pack.md` (recommendation R1 of `discovery/control-coverage-assessment.md`) · **Decision:** "Approve, single use" (G1 to G5, G5 blocking); approval expires 2026-12-24 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:33-05:00), the message time was not available. Single use: consumed by this change.
+
+| Item | Done |
+|---|---|
+| K071 1.0.1 → 2.0.0 | Conditional context table (K055; K040; K050; K026, K027 and K047; K054 Part B); areas B, E and G of step 2 name the same standards (G1) |
+| K072 1.1.0 → 2.0.0 | Conditional context table (K050; K054 Part B); step 2 assesses LLM and agent features against K054 Part B (G2) |
+| K082 2.0.0 → 2.1.0 | Seven Conditional context rows (G3) |
+| K083 1.2.0 → 1.3.0 | Two Conditional context rows (G4) |
+| K100 2.12.0 → 2.13.0, `kb_check.py` | CHK-KB-REACHABLE, blocking, with a self-test (G5) |
+| README | Expected KB check summary: 27 pass |
+| Evidence basis (AI-INSTR-004) | `reported`: the coverage assessment, confirmed by reading the files in session; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 1118c9e: approve, no blocking comments; version bumps confirmed. Non-blocking, left as follow-ups: the self-test does not cover a K-ID in the Condition column; a negated K-ID, or a standard reachable only through K080, passes the check; K071 area G lists K026, K027 and K047 without their condition; K047 calls K027 a planned gap. Correction to the pack's section 1: AI-LLMSEC-014 (Part A) is not in `AGENTS.md`, and AI-LLMSEC-015 sits under the Part B heading. After the review only this entry and the assessment's wording changed; `kb/` did not |
+| Merge | Branch already contained `main`; decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign ID and merge"): merged to `main` through pull request 2 |
+
+## D-105 — Scalability: capacity evidence, overload, recovery, and scaling limits (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/scalability-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve all" (G1 to G9). Q1 all, Q2 (a) and Q3 SHOULD follow the recommendations, which the approver was told would apply unless they said otherwise. Approval expires "End of today" (2026-12-24 23:59 local), set by the approver when asked; it covers the KB edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this record was written (2026-12-24T09:35-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K076 1.0.0 → 1.1.0, K078 1.0.0 → 1.1.0, K082 2.1.0 → 2.2.0, K083 (G1, G10) | `## Conditional context` rows load K046, K049, K052 and K055 where a load target, stored data, a load test or a scaling change makes them apply. The general K055 and K047 rows, and all K071 edits, gave way to D-104, which covers them (see Collision) |
+| K046 4.0.0 → 5.0.0 (G2, G3) | Load target defined; PERF-ENG-008 gains growth, bursts, database queries, component limits and the first bottleneck; new PERF-ENG-009 (evidence for a capacity claim) |
+| K083 1.3.0 → 2.0.0, K099 1.3.2 → 1.3.3 (G3) | Step 2 records missing load information as an outstanding question; completion criterion and T6 line for the capacity estimate; REQ-ENG-007 listed |
+| K055 2.0.0 → 3.0.0 (G4, G7) | New BE-ENG-006 (behaviour above capacity) and BE-ENG-007 (tenant fairness, SHOULD); BE-ENG-003 gains exponential backoff, jitter and a limit on multiplied retries |
+| K049 1.0.1 → 2.0.0 (G5, G6) | New INF-DR-001 (recovery targets, restore test; a human restores real data) and INF-SCALE-001 (scaling limits); the capacity-planning gap is closed |
+| K052 1.0.0 → 2.0.0 (G8) | INF-COST-003 gains average-load, peak-load and unit costs |
+| K045 4.0.0 → 5.0.0 (G9) | QA-REL-001 gains the load-target gate |
+| Deviations from the pack | INF-DR-001 states who restores real data in its statement, not only in the pack, because Q2 (a) is an obligation (D-82). INF-COST-003's Verification names the new figures. Trace Notes added to the amended rules |
+| Evidence basis (AI-INSTR-004) | `reported`: KB read and searched, playbook closures computed; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6: request changes, 1 blocking (K076, K078 and K082 did not load rules they apply) and 9 non-blocking. The applied text matched the approved groups |
+| Review fixes (G10 to G12) | Second approval in session: "Approve, end of today" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:40-05:00). G10: K049 added to K076's row, K046 and K049 to K082, K046 to K078 (1.0.0 → 1.1.0). G11: wording of PERF-ENG-008 (Verification), PERF-ENG-009, BE-ENG-006, QA-REL-001 and K083 step 2; K049 and K055 Purpose. G12: README counts, K071 version |
+| Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 1b1af98: approve, no blocking findings. Non-blocking, fixed under G13: QA-REL-001's load-target gate does not accept production telemetry (GOV-AUTH-009), which PERF-ENG-009 does; K083 step 2 asks for behaviour above capacity for any load target, BE-ENG-006 only for throughput, concurrency or latency; the load-target rows of K082 and K083 do not load K055; K099 T6 does not mention behaviour above capacity |
+| Last fixes (G13) | Third approval in session: "Fix, then merge", which the approver was told approves exactly these four edits and expires at the end of the day (2026-12-24 23:59 local), and a merge to local `main` if the re-review passes; no push. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:42-05:00). QA-REL-001 also accepts production telemetry; K083 step 2 cites BE-ENG-006's own condition; K055 added to the load-target rows of K082 and K083; K099 T6 names behaviour above capacity |
+| Final re-review | Same reviewer, read-only, of 7a046a9 (G13): approve, no findings |
+| Not done | No check for capacity claims until PERF-ENG-009 has been piloted; no new K114 entries |
+| Collision | Assigned D-104 and merged to local `main` (14d204e, not pushed) after `origin/main` had taken D-104 through pull request 2; the drift check in the merge script did not stop on failure. Renumbered to D-105 (GOV-TRC-007). `origin/main` at a2d36f0 merged into the branch: K071 taken from D-104; in K082 and K083 the D-104 rows kept, this entry's duplicate backend row dropped and its load-target row kept. Approved in session: "Resolve it", which the approver was told approves these edits until 2026-12-24 23:59 local; granted_at is the system clock when this row was written (2026-12-24T09:45-05:00) (GOV-AUTH-014) |
+| Resolution review | Same reviewer, read-only, of 28d3f4f: approve, no blocking findings. Non-blocking: K082's backend row (D-104) may not load K055 for a task that changes per-tenant limits in a project without a load target (BE-ENG-007), left open; this entry's title named the K047 loading that D-104 now owns, corrected |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Resolve it"): merged to local `main`, then to `main` on GitHub through pull request 3 (20ff997) |
+
+## D-106 — K082 loads the backend standard for tenant-limit tasks (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/tenant-limit-loading-pack.md` (follow-up left open by the D-105 resolution review) · **Decision:** "Apply now, today" (G1 and G2, applied before the workflow-routing branch merges); approval expires 2026-12-24 23:59 local and covers the edits, a review and a pull request, not its merge. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:57-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K082 2.2.0 → 2.3.0 (G1) | The K055 row also covers a task that changes the limits or usage measurement of a resource that several tenants share, so BE-ENG-007 is loaded without a load target |
+| D-105 entry (G2) | Status names pull request 3 |
+| Evidence basis (AI-INSTR-004) | `reported`: the rows of K071, K076, K082 and K083 read and compared; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 40cc0fc: approve, no blocking findings. Non-blocking, fixed: the pack overstated how much the `backend` facet of `workflow-routing-p0` covers |
+| Follow-up | `workflow-routing-p0` (read at 9782e85) edits the same K082 table. When it merges, keep this condition and the D-105 load-target row, or carry both into its facets (pack section 5) |
+| Merge | Branch already contained `main` on GitHub (D-105); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign and merge"): merged to `main` through pull request 4 |
+
+## D-107 — Workflow routing P0: K084, AI-ORCH-011, facets, requirements step, scoped discovery, request_ref (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/workflow-routing-p0-pack.md` (owner's request for a workflow audit and redesign) · **Decision:** "Approve G1–G5, today" (G1 to G5); later the same day "Run trial first" (G6); approval expires 2026-12-24 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-24T09:39-05:00), the message time was not available.
 
@@ -1857,16 +1913,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K053 2.1.0 → 3.0.0 | AI-ORCH-011 MUST: route every request before acting (G1) |
 | K000 1.0.5 → 2.0.0 | "How agents load context" holds the intake steps; artifact count 80 → 84; status row (G1) |
 | `gen_adapters.py`, `dist/adapters/`, root `README.md` | Sentence above the playbook index names K084; adapters regenerated; README counts, playbook table and typical paths (G1) |
-| K082 2.0.0 → 3.0.0 | Facet documents and the matching profile load for both roles; feature tests come from the acceptance criteria; the result is checked against the original request (G2) |
-| K083 1.2.0 → 2.0.0, K077 1.0.1 → 1.0.2 | Step 0 writes missing requirements, approved at Gate 1; facet documents load; K077 uses those requirements (G3) |
+| K082 2.3.0 → 3.0.0 | Facet documents and the matching profile load for both roles; feature tests come from the acceptance criteria; the result is checked against the original request (G2) |
+| K083 2.0.0 → 3.0.0, K077 1.0.1 → 1.0.2 | Step 0 writes missing requirements, approved at Gate 1; facet documents load; K077 uses those requirements (G3) |
 | K070 1.0.0 → 2.0.0 | `depth` parameter, report reuse, reuse findings (G4) |
 | K016 2.0.1 → 3.0.0, K014 1.0.0 → 1.0.1, `task.schema.json` | A DOCS or CHORE task may quote its request in `request_ref` instead of linking a requirement or finding; two fixtures (G5) |
 | Evidence basis (AI-INSTR-004) | `reported` for the gaps; `trial` for the adapter text: 26 sessions, $1.74. **Threshold not met**: blind score 10 of 12 (current version 5 of 12, 11 required), and one Gate 1 missed where the current version found it. K084's body and the playbook edits were not exercised. Result and limits in the pack, G6 |
 | After the trial | The owner decided "Fix and retest" (2026-12-24). K000 and K084: choose DESIGN_FIRST at once when a design trigger is probable, and step down only when discovery shows none is needed. Second trial rules fixed in the pack before it ran. **Second trial: threshold not met** (40 sessions; $6.61 for both trials): 10 of 12 original instructions (11 required; current version 7), 6 of 6 new ones (current version 3), no Gate 1 missed, one instruction worse than the current version (6: the audit was not limited to its subject). The K077, K082 and K083 edits remain barely tested. Result and limits in the pack, G6. The owner decided "Fix and retest" again: K084 now limits an assessment to its subject and asks for a failing regression test in a defect's task; third trial rules fixed in the pack before it ran. **Third trial: threshold not met** (56 sessions; $13.82 for the three trials): 11 of 12 original instructions (current version 10), 7 of 7 new ones (current version 6), no Gate 1 missed; but instruction 6 is still worse (3 of 4 runs, current version 4 of 4), and 9 of 12 playbook runs passed (10 required), with S3 failing twice |
 | Reviews of the fix and second trial (CQ-REVIEW-006) | Independent session: df23977 request changes (1 blocking, 7 non-blocking; all addressed in 8d83c9b); 6d3b4f3 request changes (2 blocking, 3 non-blocking; all applied in eef8fb9); eef8fb9 approve, before the third trial ran; ab4398d approve (4 non-blocking: three corrections to the record applied; one wording comment on K084 step 2 applied with the next fix). The approval covers the text and the record, not the merge |
-| Not done | The third trial missed its threshold, so the owner decides what happens next; nothing is merged. The record of the third trial has not been independently reviewed. The installed global `AGENTS.md` is regenerated after the merge |
+| Not done | The installed global `AGENTS.md` is regenerated after the merge |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of afdfea7: request changes, 2 blocking, 6 non-blocking; all applied. K084: STANDARD records the finding or requirement and the task before the approval, and Outputs declares them (B1); in LIGHT the approver is named as reviewer and verifier, with the task fields, `dod` and a short T3 (B2); a facet counts only when the change affects its subject, and `stack` does not exclude LIGHT (N1); ASSESS rows for reviewing a change and for any other investigation (N2); the Proposed ADR declared (N3). K070: trigger follows K084 (N4); a report is updated in place, by section and revision (N5). `gen_adapters.py`: collaborators without the KB route from the track list (N6) |
-| Deviations from the pack | The review fixes above; the pack's appendices keep the text as approved. N1 **widens** the LIGHT condition: the approved text allowed only the `ui` facet, and it now also allows `stack` and judges a facet by the subject changed, so a word on the sign-in page qualifies. DESIGN_FIRST also applies when a design trigger is only probable, which the approved text did not say. Both to be confirmed by the owner with the merge instruction |
+| Deviations from the pack | The review fixes above; the pack's appendices keep the text as approved. N1 **widens** the LIGHT condition: the approved text allowed only the `ui` facet, and it now also allows `stack` and judges a facet by the subject changed, so a word on the sign-in page qualifies. DESIGN_FIRST also applies when a design trigger is only probable, which the approved text did not say. Both confirmed by the owner with the merge instruction, see Exception |
 | Re-review | Same reviewer (CQ-REVIEW-008) of 9dbf585: approve, no blocking comments, 6 non-blocking, all applied: record for a refactor or removal (R1); `dod` completed after the approver answers (R2); `ai` facet covers agent instructions, skills and tool permissions, so they are never LIGHT (R3); this row's wording on N1 (R4); change review needs no K070 and declares its record (R5); K090 and K093 in `depends_on` (R6) |
 | Third review | Same reviewer of 9782e85: approve, no comments |
-| Status | Applied on branch `workflow-routing-p0`; not merged |
+| Exception | The owner decided "Merge as exception" (2026-12-24) after three trials that missed the threshold. The approver was told that this accepts the missed threshold, N1, and the K084 and K000 wording added since the approval (DESIGN_FIRST when probably needed, assessment scope, failing test), and that an independent review, a pull request, the merge and the update of the installed global rules follow. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:21-05:00), the message time was not available; the approval expires 2026-12-24 23:59 local |
+| Merge with `main` | D-104, D-105 and D-106 landed after this branch started. `origin/main` at aeafc53 merged into the branch; in K082 and K083 every row, step and criterion of both sides is kept, including D-106's tenant-limit condition and D-105's load-target row, as D-106 asked. K083 becomes 3.0.0, because both sides had used 2.0.0. The trials ran before this merge, so the combined text was not tested |
+| Status | Merged to `main` through a pull request at the owner's go-ahead ("Merge as exception") |

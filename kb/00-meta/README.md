@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: []
 related: [K001, K010, K013]
-sources: [discovery/knowledge-architecture.md, decision-log D-NEXT]
+sources: [discovery/knowledge-architecture.md, decision-log D-107]
 supersedes: []
 ---
 
@@ -41,7 +41,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
 | Design-first lifecycle | Design approval GOV-AUTH-012 (Gate 1), System Design playbook K083, `docs/design/` homes and templates (K099 T6–T9), ARC-DES-011, API-ENG-005, DB-ENG-006, UX-UI-010 | Approved 2026-11-18 (D-64) |
 | Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | **Done 2026-11-18 (D-53, D-55): all 66 documents approved and the 11 schemas reviewed. KB release 1.0.0.** |
-| Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-NEXT) |
+| Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-107) |
 | Learning loop | harness_note.py, harness-review skill | Approved and built 2026-11-19 (D-68) |
 
 `00-meta/catalog.json` lists all 84 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 84 are `written`.
