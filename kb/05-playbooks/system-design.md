@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
 related: [K077, K078, K080, K082, K088, K114]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -43,6 +43,8 @@ Load these KB documents, plus their `depends_on` closure: K070, K010, K011, K012
 
 | Condition | Documents or sections |
 |---|---|
+| The design has background jobs, caches, calls to external services, or money handling | K055 |
+| The design adds or changes an LLM or agent feature | K054 Part B |
 | The design makes a partitioning, replication, ID, delivery-semantics, feed or multi-store consistency decision (D-85) | K114 (draft; cite an entry's status with it) |
 
 ## Governing rules
