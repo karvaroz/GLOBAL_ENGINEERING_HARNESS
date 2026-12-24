@@ -434,3 +434,23 @@ An approval needs an expiry, or the words "single use" (GOV-AUTH-014). For examp
 **Decision G5 (task fields and two report-only checks; needs G1 to G3):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
 
 **Expiry of the approval:** 2026-12-24 23:59 local
+
+## Addendum: G6, corrections after the review of the applied change
+
+**Prepared:** 2026-12-24, after the review of 675108f (request changes: 2 blocking, 8 non-blocking). **Outcome:** open. Exact text: `ux-design-quality-edits/g6.patch`, which applies on top of G1 to G5. **Evidence basis (AI-INSTR-004):** `reported` (independent review); both blocking claims were checked again at their sources.
+
+| # | Target | Change |
+|---|---|---|
+| 1 (blocking) | K112 `data-tables/scannable-index` | PatternFly suggests a data list for content that does not fit into columns, not for "simple text items" |
+| 2 (blocking) | K112 `data-tables/density-by-use` | Adds the source's warning: do not make one page or component compact on its own, unless it offers that setting |
+| 3, 5 | `check_outputs.py` | An unreadable specification no longer stops the checker; a very long line no longer slows it down |
+| 4 | `check_outputs.py`, K100 | A capture outside the project gives WARN; project criteria must lie inside it; a specification or a register record is not accepted as a capture |
+| 6 | `check_outputs.py`, K100 | No warning for DONE tasks without the new field |
+| 7 | K084 STANDARD paragraph | Says where the text mock-up of a small change goes |
+| 8 | K083 step 6 | What to do when the browser tool refuses local files. Without this, an agent could wrongly fall back to text mock-ups, and nobody would see a picture |
+| 9 | K112 | Four statements marked *(guidance)* because no source makes them |
+| 10 | K112 `forms/explicit-save` | Adds the missing Carbon source |
+
+**Version effect:** none. The documents keep the versions of G1 to G5, which are not merged. **Checks:** in a scratch copy with G6 applied, `kb_check.py` shows 27 pass, 0 fail, 2 warn, and the self-test passes with 40 interface cases. The same reviewer checked this correction and approved it; its three small remarks are included.
+
+**Decision G6 (corrections after the review):** ☐ Approve ☐ Reject — *Notes:*

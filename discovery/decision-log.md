@@ -2080,5 +2080,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | Problem: `observed` for hierarchy, density, missing alternatives and scores for unseen items, otherwise `reported`. No trial ran, so the effect on interfaces is unproven |
 | Deviations from the pack | None: the five patches applied to `main` at 59dca53, with the approval date filled in |
 | Review before approval | Independent read-only review of the pack, three rounds: 7 blocking findings, then 1, then approve |
-| Review | Pending: independent read-only review of the applied change (CQ-REVIEW-007) |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of 675108f, by a session that wrote none of it and had not seen its author's conversation: request changes, 2 blocking (two claims in K112 that their sources do not support or that leave out a warning) and 8 non-blocking; the security pass has no blocking finding. The applied text matched the approved text. All 10 change approved text and are proposed as G6 in the pack, which the same reviewer checked before the decision |
 | Status | Applied on a branch; not merged, not pushed |
