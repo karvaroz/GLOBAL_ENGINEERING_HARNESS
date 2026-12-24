@@ -1903,4 +1903,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Deviations from the pack | Order: applied before `workflow-routing-p0` merges, because that branch's trial missed its threshold and its merge waits for the owner. The K084 row (G1) is therefore not applied |
 | Evidence basis (AI-INSTR-004) | `reported`: the KB was read and playbook closures computed; no trial ran, so the effect on agent behaviour is unproven |
 | Not done | K084 row; G5 trial. The installed global `AGENTS.md` is regenerated after the merge |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 2ea6c06: request changes, 1 blocking (K080 A2 ran a brownfield-only audit in greenfield mode) and 10 non-blocking. The applied text matched the approved text. Corrections are proposed as G6 and G7 in the pack; not decided |
 | Status | Applied on branch `claude/nervous-bassi-a547ff`; not merged |
