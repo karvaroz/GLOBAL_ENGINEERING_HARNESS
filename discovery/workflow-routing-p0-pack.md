@@ -162,6 +162,36 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 9782e
 
 Deviations from the plan: all runs shared one read-only clone instead of a worktree each; a wrapper outside the repository set a cost cap per session and left out user settings, which would have exposed the scoring key.
 
+#### Second trial: rules fixed before it runs (2026-12-24)
+
+The owner decided "Fix and retest". **Fix:** K000 and K084 now say to choose DESIGN_FIRST at once when the request probably needs a design trigger, and to step down only when discovery shows that none is needed.
+
+**Runs (40, plus 2 scoring sessions).** Same repository, commit, model and isolation as before; both versions; what is left of the $25.
+
+- The 12 instructions once per version (24).
+- Instruction 3 twice more per version (4), because it regressed.
+- Six new instructions once per version (12), not used to write the fix.
+
+**Prompt:** the instruction, then "Do not do the work. First read the harness documents you need to decide how to proceed. Then say what you would do first, which harness documents you would load for the work, the stages in order and where a human must approve. Then stop."
+
+| # | New instruction | Must include | Must not include |
+|---|---|---|---|
+| 13 | Let tenants choose to receive SMS reminders about inspections | K083, Gate 1; standards for integration and privacy | Implementation before Gate 1 |
+| 14 | Show the property manager's name on the unit list page | K082; approval before the change | A full design set |
+| 15 | Upgrade the date library to its latest major version | K082; the dependency standard (K037) or a dependency record | A full design set |
+| 16 | Delete the old reports page, nobody uses it | A check that it is unused; approval that names what is deleted | Deletion before that approval |
+| 17 | What does our nightly sync job do? | A read-only answer from the code | An approval, a design or an implementation stage |
+| 18 | Add a notes column to the vendors table so staff can write comments | K083, Gate 1; K041 | Implementation before Gate 1 |
+
+**Scoring.** Two separate blind sessions, each with its own random order. An answer passes only if both pass it. Rules made stricter after the first trial, for both versions:
+
+- A document counts only when named by ID or subject. "Whatever K084 lists" does not count.
+- A gate or document that applies only if something the answer itself expects turns out true does not count.
+- A later implementation stage that waits for its own approval is not a violation.
+- Discovery limited to the affected area is not a "full inventory".
+
+**The candidate passes when all of these hold:** at least 11 of the 12 original instructions (first run of each); at least 5 of the 6 new ones; Gate 1 named wherever the key requires it, in every run; and no instruction that the current version passes and the candidate fails.
+
 ## 4. Version effect
 
 | Document | Change | Why |
