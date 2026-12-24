@@ -1847,7 +1847,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — Every approved standard is loaded by a playbook (K071, K072, K082, K083, K100) (2026-12-24)
+## D-104 — Every approved standard is loaded by a playbook (K071, K072, K082, K083, K100) (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-reachability-pack.md` (recommendation R1 of `discovery/control-coverage-assessment.md`) · **Decision:** "Approve, single use" (G1 to G5, G5 blocking); approval expires 2026-12-24 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:33-05:00), the message time was not available. Single use: consumed by this change.
 
@@ -1861,4 +1861,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | README | Expected KB check summary: 27 pass |
 | Evidence basis (AI-INSTR-004) | `reported`: the coverage assessment, confirmed by reading the files in session; no trial ran |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 1118c9e: approve, no blocking comments; version bumps confirmed. Non-blocking, left as follow-ups: the self-test does not cover a K-ID in the Condition column; a negated K-ID, or a standard reachable only through K080, passes the check; K071 area G lists K026, K027 and K047 without their condition; K047 calls K027 a planned gap. Correction to the pack's section 1: AI-LLMSEC-014 (Part A) is not in `AGENTS.md`, and AI-LLMSEC-015 sits under the Part B heading. After the review only this entry and the assessment's wording changed; `kb/` did not |
-| Status | Implemented and reviewed on a branch; not merged |
+| Merge | Branch already contained `main`; decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign ID and merge"): merged to `main` through pull request 2 |
