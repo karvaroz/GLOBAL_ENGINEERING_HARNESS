@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: []
 related: [K001, K010, K013]
-sources: [discovery/knowledge-architecture.md, decision-log D-108, decision-log D-109]
+sources: [discovery/knowledge-architecture.md, decision-log D-108, decision-log D-109, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -69,7 +69,7 @@ A document may depend only on its own layer or the layers above it in this table
    - INCIDENT: production is failing now.
    - ANSWER: a question; nothing is produced or changed.
    - ASSESS: an audit, investigation or research, or a goal too vague to build.
-   - DESIGN_FIRST: GOV-AUTH-012 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need one, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, or a new module. Step down to STANDARD only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
+   - DESIGN_FIRST: GOV-AUTH-012 or UX-UI-010 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need one, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, a new module, or a new or redesigned screen. Step down to STANDARD only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
    - LIGHT: a text or chore edit that can be stated exactly now, changes no behaviour and is easy to undo.
    - STANDARD: any other change.
 

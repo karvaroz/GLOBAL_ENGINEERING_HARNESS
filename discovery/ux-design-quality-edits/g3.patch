@@ -1,0 +1,315 @@
+diff --git a/README.md b/README.md
+index 5888179..c0124e0 100644
+--- a/README.md
++++ b/README.md
+@@ -207,14 +207,14 @@ To load the rules in *every* project instead, see [the global install](#global-i
+ 
+ ## 5. Knowledge base architecture
+ 
+-The KB has 84 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **479 approved rules: 420 MUST and 59 SHOULD**.
++The KB has 84 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **480 approved rules: 421 MUST and 59 SHOULD**.
+ 
+ | Layer | Folder | Artifacts | Rules | Holds |
+ |---|---|---:|---:|---|
+ | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
+ | 1 Governance | `01-governance` | 8 | 84 | Rules that apply to all work |
+ | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
+-| 3 Standards | `03-standards` | 26 | 257 | Rules by engineering domain |
++| 3 Standards | `03-standards` | 26 | 258 | Rules by engineering domain |
+ | 4 Profiles | `04-profiles` | 7 | 76 | Rules by technology |
+ | 5 Playbooks | `05-playbooks` | 15 | 0 | Procedures that cite rules |
+ | 6 Schemas | `06-schemas` | 13 | 0 | Record formats and templates |
+@@ -277,7 +277,7 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
+ | Class | Meaning | Rules |
+ |---|---|---:|
+ | `E-DET` | A machine can decide pass or fail | 88 |
+-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 198 |
++| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 199 |
+ | `E-TOOL` | A tool finds candidates and a person or agent judges them | 46 |
+ | `E-JUDG` | Needs expert judgment | 147 |
+ 
+@@ -818,7 +818,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
+ ## 19. Known limits
+ 
+ - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
+-- **Most rules are not fully machine-decidable.** Of the 479, fewer than one in five is classed `E-DET`.
++- **Most rules are not fully machine-decidable.** Of the 480, fewer than one in five is classed `E-DET`.
+ - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
+ - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
+ - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.
+diff --git a/kb/03-standards/ux-ui-and-design-system.md b/kb/03-standards/ux-ui-and-design-system.md
+index 43345cd..4077234 100644
+--- a/kb/03-standards/ux-ui-and-design-system.md
++++ b/kb/03-standards/ux-ui-and-design-system.md
+@@ -6,7 +6,7 @@ domains: [UX, UX-DS]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 6.0.0
++version: 7.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K010, K012, K013]
+@@ -226,7 +226,13 @@ When studying other products for design direction, adapt their principles and pa
+ 
+ ### UX-UI-013 · MUST
+ 
+-The verifier of a UI change (AI-VERIFY-001) scores it against the project's design criteria: each criterion has a written scale and a pass threshold, and each score cites rendered evidence (UX-UI-011). A criterion below its threshold fails the round, and the task goes back to implementation within the retry limit (AI-ORCH-006). Criteria that express taste rather than user impact are advisory and never fail a round (GOV-PRIN-018).
++The verifier of a UI change (AI-VERIFY-001) scores it against the project's design criteria: each criterion has a written scale and a pass threshold, and each score cites rendered evidence (UX-UI-011).
++
++- Score what was seen: the changed screens at each supported size and in each state the change affects, beside the approved design where there is one and a capture from before the change where the screen existed. A criterion nobody saw rendered is NOT_RUN, never scored from the code; only the use of tokens is read from the code or from CHK-DESIGN-TOKENS.
++- A difference from the approved design that the implementation report does not list is a defect, not a matter of taste, and it fails the round.
++- A change to static text only needs no scored round.
++- A criterion below its threshold fails the round, whatever the other scores are, and the task goes back to implementation within the retry limit (AI-ORCH-006).
++- Criteria that express taste rather than user impact are advisory and never fail a round (GOV-PRIN-018).
+ 
+ - **Concepts:** —
+ - **Sources:** owner's request 2026-12-18 (UX design gates); discovery/ux-design-gates-pack.md P1; decision-log D-73
+@@ -235,7 +241,7 @@ The verifier of a UI change (AI-VERIFY-001) scores it against the project's desi
+ - **Verification:** The verification record lists each criterion, its score, threshold and evidence, and the round outcome.
+ - **Enforceability:** E-JUDG
+ - **Checks:** —
+-- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed").
++- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed"). Comparison with the approved design, and NOT_RUN for what was not seen, added: approved by the KB maintainer on <approval date> (D-NEXT).
+ 
+ ### UX-UI-014 · MUST
+ 
+@@ -269,6 +275,25 @@ When fewer than 2 references can be reached, record the limitation (GOV-PRIN-020
+ - **Checks:** —
+ - **Note:** Approved by the KB maintainer on <approval date> (D-NEXT).
+ 
++### UX-UI-016 · MUST
++
++Build an interface change from its approved specification or task mock-up, with the project's tokens and shared components. Before the task goes to review, its author:
++
++- renders the changed screens at each supported size and in each state the change affects;
++- compares them with the approved design and the project's design criteria, and fixes what falls short;
++- lists every deviation that remains in the implementation report, with its reason. A deviation that changes the structure, the primary action or the visual direction needs a new design approval first.
++
++A screen that could not be rendered is recorded as NOT_RUN with the reason. This check never replaces the independent verification (AI-VERIFY-001). An edit to static text only needs no rendering.
++
++- **Concepts:** —
++- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-NEXT
++- **Origin:** new
++- **Status:** approved
++- **Verification:** The implementation report links the author's captures per size and state, or records NOT_RUN, and lists the deviations or "none".
++- **Enforceability:** E-STRUCT
++- **Checks:** —
++- **Note:** Approved by the KB maintainer on <approval date> (D-NEXT).
++
+ ### UX-DS-001 · MUST
+ 
+ Where the project has a user interface, establish or improve a reusable design system that defines:
+diff --git a/kb/05-playbooks/implementation-and-verification.md b/kb/05-playbooks/implementation-and-verification.md
+index 05f9c83..4b09b16 100644
+--- a/kb/05-playbooks/implementation-and-verification.md
++++ b/kb/05-playbooks/implementation-and-verification.md
+@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 3.0.0
++version: 4.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
+ related: [K061, K099, K100, K081, K043, K044, K079, K055, K046, K049, K084]
+-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109]
++sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -53,7 +53,7 @@ Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013
+ | The task adds or changes an LLM or agent feature | K054 Part B |
+ | The task contains, recovers from or follows up an incident | K027, K026 |
+ | The project has a load target (K046), or the task runs a load test, states a capacity or changes scaling (D-105) | K046, K049, K055 |
+-| The task changes a user interface (D-74) | K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
++| The task changes a user interface (D-74) | The approved interface specification with its mock-ups, or the text mock-up in the task; K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
+ | The task has any facet of K084 | The documents the K084 Facets table lists for it, including the matching technology profile, in both roles |
+ 
+ ## Governing rules
+@@ -88,6 +88,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ | AI-LLMSEC-008 | log modifying commands |
+ | UX-UI-009 | verifying a UI change (UI tasks) |
+ | UX-UI-013 | scored design criteria (UI tasks) |
++| UX-UI-016 | build from the approved design, render and compare before review (UI tasks) |
+ | UX-A11Y-002 | accessibility check per UI change (UI tasks) |
+ | UX-UI-014 | visual-regression baselines change only in an approved task; the verifier never updates one (UI tasks) |
+ | AI-ORCH-008 | run ID and resource manifest |
+@@ -115,10 +116,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 1. **Check the approval** is unexpired and names the task. Stop otherwise. Load the documents for the task's facets (Conditional context).
+ 2. **Plan batches.** Before each batch, write what it changes and why (GOV-PRIN-004) in the run log under `evidence_dir`.
+ 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*. For a FEATURE, derive the tests from the acceptance criteria (QA-STRAT-008), including the failure and access cases; they are written with the change and need no failing run first.
+-4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run. Each batch also runs every check of the project's merge gate that needs no running services (tests, lint, types, build, static and security analysis), not a subset (GOV-PRIN-004, D-77); checks that need services run at least before review.
++4. **Green.** Make the change. For an interface change other than static text, capture the existing screens before the first edit, build from the approved design, then render, compare and fix as UX-UI-016 asks, in at most three rounds unless the task sets another limit (AI-LLMSEC-009). Rerun the test and the suites the approval names, storing each output as a run. Each batch also runs every check of the project's merge gate that needs no running services (tests, lint, types, build, static and security analysis), not a subset (GOV-PRIN-004, D-77); checks that need services run at least before review.
+ 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
+ 6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it. Where the owner register keeps its own status list, write the value that the project's recorded mapping gives for the `work_status`; record that mapping once (for example in the discovery report) and never write a value outside the owner's list.
+-7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
++7. **Report** with K099 T3: batches, commits, the runs before and after, deviations (for a UI task also the captures), and what is left for the verifier.
+ 8. **Finalize** (D-80), also when an earlier step failed or the task is BLOCKED: reconcile the run's manifest, remove only the temporary resources that pass AI-ORCH-009, keep the approved branch, and write the K099 T10 cleanup report (AI-ORCH-010).
+ 
+ **Feature slices** (D-64). Where the plan groups tasks into feature slices (K077 step 5), verify each slice before the next one starts. A task under Gate 1 (GOV-AUTH-012) builds only what its cited design approval (`design_approval_id`) covers; a design change goes back to K083 and a new design approval.
+@@ -130,9 +131,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
+ 2. **Review** the change (K024), including the security pass. When the CI platform cannot run, follow CQ-REVIEW-010.
+ 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. The throwaway worktree is recorded in the run's manifest when it is created (AI-ORCH-008), so Finalize can confirm it is gone. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
+-4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. For a UI task, also apply UX-UI-009, UX-A11Y-002 and UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). Never update a visual-regression baseline (UX-UI-014).
++4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. For a UI task, also apply UX-UI-009 and UX-A11Y-002. Unless only static text changes, also apply UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). For that round, make your own captures; the implementer's are a claim to check, not evidence. When you cannot render the screens, ask the approver for captures of the changed commit; without them the round is BLOCKED and the task is not VERIFIED. Never update a visual-regression baseline (UX-UI-014).
+ 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
+-   - **Changes requested:** set IN_PROGRESS with the reasons and stop.
++   - **Changes requested:** set IN_PROGRESS with the reasons, and for a UI task the number of the design round, and stop. After the third FAILED design round of a UI task, unless the task sets another limit, set BLOCKED instead and escalate with the open findings (AI-ORCH-004).
+    - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
+    - **Pass:** set IMPLEMENTED_UNVERIFIED, then VERIFIED, with the evidence level and the environment. A DoD item covered by a waiver is recorded as WAIVED with the waiver ID.
+ 6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3. Update only the records the approval names. A change other records need once the task is accepted (for example an audit control row) goes into your verification report as a proposal; the approver, or the session that records DONE, applies it (D-63).
+@@ -142,7 +143,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 
+ **Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the **test-case records** (K092) the task creates and the run files under `docs/test-runs/` (D-61); the project's running-state file if its own rules require it; the build and static checks, with whether they may reach the network (GOV-AUTH-004 note); and the throwaway location and commands for the verifier's "fails before" run; the target branch, the branch that is the deliverable, and any resource the run may create that is meant to persist (for example a database volume kept for the next run), so that Finalize knows what is not temporary (D-80). A later change of scope is a new approval that `amends` the first.
+ 
+-**After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). On acceptance, apply or decline the record changes the verifier proposed (D-63). Merging and deploying are separate decisions.
++For a task that changes an interface, name the instance the sessions may run and render (GOV-AUTH-003), the supported sizes, and where the captures are kept.
++
++**After verification**, read both reports. For a UI task, look at the captures before and after beside the approved design: an agent's score supports your judgement and does not replace it. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). On acceptance, apply or decline the record changes the verifier proposed (D-63). Merging and deploying are separate decisions.
+ 
+ ## Outputs
+ 
+@@ -163,6 +166,8 @@ Default locations apply only where the project has no owner artifact for that in
+ - [ ] Implementer: every changed file is in the approval's conditions
+ - [ ] Implementer: each fix has a regression test with a stored failing run and a stored passing run
+ - [ ] Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named
++- [ ] Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)
++- [ ] Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED
+ - [ ] Verifier: no reviewer is an author, and both are recorded
+ - [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept
+ - [ ] Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded
+@@ -242,6 +247,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
+     "AI-LLMSEC-008",
+     "UX-UI-009",
+     "UX-UI-013",
++    "UX-UI-016",
+     "UX-A11Y-002",
+     "UX-UI-014",
+     "AI-ORCH-008",
+@@ -276,6 +282,8 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
+     "Implementer: every changed file is in the approval's conditions",
+     "Implementer: each fix has a regression test with a stored failing run and a stored passing run",
+     "Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named",
++    "Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)",
++    "Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED",
+     "Verifier: no reviewer is an author, and both are recorded",
+     "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
+     "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",
+diff --git a/kb/05-playbooks/ux-audit.md b/kb/05-playbooks/ux-audit.md
+index 2297468..71e9425 100755
+--- a/kb/05-playbooks/ux-audit.md
++++ b/kb/05-playbooks/ux-audit.md
+@@ -6,7 +6,7 @@ domains: [UX, FE]
+ scope: universal
+ modes: [brownfield-audit]
+ status: approved
+-version: 2.0.0
++version: 3.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K070, K043, K044, K042, K013, K090, K091, K110, K112]
+@@ -79,6 +79,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ | UX-UI-015 | research, directions and mock-ups |
+ | UX-UI-013 | scored verification against design criteria |
+ | UX-UI-014 | baseline changes only in approved tasks |
++| UX-UI-016 | the author renders and compares before review |
+ | UX-DS-003 | one machine-readable token source |
+ | GOV-AUTH-003 | dynamic tests in authorized local or staging environments |
+ | GOV-PRIN-021 | cost class of tools and libraries |
+@@ -155,9 +156,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ | UI designer | hierarchy, type scale, spacing, colour roles, density, tokens, component consistency, design directions |
+ | Frontend architect | effort, complexity, reuse and regression risk of each proposal; whether it touches contracts, schemas, permissions or business rules (GOV-AUTH-008) |
+ 
+-Approved tasks are implemented under K082 with a K088 approval record (GOV-AUTH-004, GOV-AUTH-014). After implementation, a code review and a verification, each by a session other than the author: the code review (CQ-REVIEW-003, and CQ-REVIEW-004 where it applies) and the verification (AI-VERIFY-001, UX-UI-009), which checks the acceptance criteria, every supported size, UX-A11Y-002 and before/after screenshots. A browser check by the implementer is a pre-check, not verification. The verifier applies UX-UI-013 and returns a table of criterion, score, threshold and evidence, and a round outcome; results of CHK-UI-VISUAL-REGRESSION and CHK-DESIGN-TOKENS (K100) are attached as evidence.
++Approved tasks are implemented under K082 with a K088 approval record (GOV-AUTH-004, GOV-AUTH-014). After implementation, a code review and a verification, each by a session other than the author: the code review (CQ-REVIEW-003, and CQ-REVIEW-004 where it applies) and the verification (AI-VERIFY-001, UX-UI-009), which checks the acceptance criteria, every supported size, UX-A11Y-002, before/after screenshots and the approved design (UX-UI-013). A browser check by the implementer is a pre-check, not verification. The verifier applies UX-UI-013 and returns a table of criterion, score, threshold and evidence, and a round outcome; results of CHK-UI-VISUAL-REGRESSION and CHK-DESIGN-TOKENS (K100) are attached as evidence.
+ 
+-**Round outcome.** The verifier records the round with the K013 test results: PASSED only when every required check ran and passed; FAILED when a required check failed or a scored criterion fell below its threshold (UX-UI-013), while review items and advisory criteria do not fail a round; BLOCKED when the app, a route, a browser, test data or a baseline was unavailable. A check that did not run is NOT_RUN and missing evidence is never PASSED (GOV-EVID-001, GOV-PRIN-010). In K082 a PASSED round supports VERIFIED, a FAILED round is CHANGES_REQUESTED, and a BLOCKED, NOT_RUN or INCONCLUSIVE round leaves the task unverified with the blocker or reason named (AI-ORCH-004). Whether user journeys work comes from the project's functional tests (UX-UI-009); the rubric covers what tests cannot judge.
++**Round outcome.** The verifier records the round with the K013 test results: PASSED only when every required check ran and passed; FAILED when a required check failed or a scored criterion fell below its threshold, or an unlisted deviation from the approved design was found (UX-UI-013), while review items and advisory criteria do not fail a round; BLOCKED when the app, a route, a browser, test data or a baseline was unavailable. A check that did not run is NOT_RUN and missing evidence is never PASSED (GOV-EVID-001, GOV-PRIN-010). In K082 a PASSED round supports VERIFIED, a FAILED round is CHANGES_REQUESTED, and a BLOCKED, NOT_RUN or INCONCLUSIVE round leaves the task unverified with the blocker or reason named (AI-ORCH-004). Whether user journeys work comes from the project's functional tests (UX-UI-009); the rubric covers what tests cannot judge.
+ 
+ **Scope and budget** (INFO). Run checks on the screens the change touches plus a small smoke set. Deterministic checks (accessibility, overflow, functional tests) always run; visual regression runs when the change touches styling, layout or tokens, and rubric criteria the change cannot affect are recorded NOT_APPLICABLE with a justification (GOV-PRIN-007, GOV-EVID-008). Each task sets its round, time and token limits (AI-LLMSEC-009); when a limit is reached, the run stops and escalates with the open findings (AI-LLMSEC-009, AI-ORCH-004).
+ 
+@@ -165,21 +166,29 @@ Approved tasks are implemented under K082 with a K088 approval record (GOV-AUTH-
+ 
+ ## Design criteria (default rubric)
+ 
+-**INFO.** For UX-UI-013 when the project has no design criteria of its own. Each criterion is scored 1–5: 1 means missing or broken; 2 means it hinders the task; 3 means it supports the task with minor issues (pass, unless the project sets another threshold); 4 means only cosmetic issues remain; 5 means as described below.
++**INFO.** For UX-UI-013 when the project has no design criteria of its own. Each criterion is scored 1–5: 1 means missing or broken; 2, 3 and 5 are described in the table; 4 means as 5, with only cosmetic issues left.
+ 
+-| Criterion | 5 means |
+-|---|---|
+-| Visual hierarchy | the primary action and the screen's purpose are unmistakable |
+-| Typography and readability | a deliberate type scale; comfortable sizes, line height and line length |
+-| Spacing | every gap and padding comes from the spacing scale |
+-| Colour and token use | every colour, radius and type value resolves to a token (UX-DS-003); semantic colours used for their meaning. NOT_APPLICABLE where the project has no token source (GOV-PRIN-007) |
+-| Component consistency | the same job uses the same component and behaviour everywhere |
+-| Information density | density suits the task: scannable without wasted space |
+-| States | loading, empty, error and success exist and help the user (UX-UI-004) |
+-| Responsive | works at every supported size without overflow or lost actions (UX-UI-003) |
+-| Accessibility | no WCAG 2.2 AA failure found; any failure cites its criterion (UX-A11Y-003) and scores 1, so it fails the round under UX-UI-013 (D-73) |
+-
+-**Advisory, never failing a round (GOV-PRIN-018):** distinctiveness, and generic generated-design patterns (for example gradient text, nested cards, decoration without purpose) flagged by a detector such as Impeccable (K111).
++**Threshold.** 3 for every criterion, unless the project sets another. For substantial interface work (UX-UI-010), 4 for Task clarity, Visual hierarchy, and Layout and grouping, because the approved mock-up has already shown the target. There is no average: one criterion below its threshold fails the round.
++
++**How to score.** Look for the symptoms in column 2 first and write down where each one is, then score. Between two scores, give the lower. Count one problem once, under the criterion it harms most. A finding names the screen, the element and the user impact; without a user impact it is taste and goes to the advisory list. The same limits hold when an audit uses the rubric: what was not seen rendered is NOT_RUN.
++
++| Criterion | 2: fails | 3: passes with minor issues | 5 |
++|---|---|---|---|
++| Task clarity | someone in the target role cannot tell what the screen is for or what to do next, or must remember facts from another screen | purpose and next step are clear without help, after some reading | both are clear at first glance to a first-time user, and a returning user is not slowed down |
++| Visual hierarchy | several elements compete to be the main one, or the primary action is out of sight at the main size | one starting point and one primary action, with a secondary element that is too strong | the primary action and the screen's purpose are unmistakable |
++| Layout and grouping | boxes inside boxes; cards around things that are not separate objects; records to compare shown as cards; edges that do not line up; unrelated things grouped | related things sit together on one grid, with a container or two that adds nothing | the structure reads from alignment and space alone, and every container earns its place |
++| Typography and readability | headings do not stand out from body text; more sizes or weights than the type scale has; text the task needs is too small to read comfortably | the scale is followed, with minor lapses in secondary text | a deliberate type scale; comfortable sizes, line height and line length |
++| Spacing | gaps inside a group are as large as the gaps between groups, or like elements are spaced unevenly | groups are clear, with a few gaps off the spacing scale | every gap and padding comes from the spacing scale |
++| Colour and token use | a colour means different things in different places, decoration looks like status, or values are hard-coded where a token exists | colours keep their meaning, with an isolated value outside the tokens | every colour, radius and type value resolves to a token (UX-DS-003); semantic colours used for their meaning. Token points are NOT_APPLICABLE where the project has no token source (GOV-PRIN-007) |
++| Information density | overcrowded: the facts the task needs are hard to find or repeated; or so sparse that the main task takes avoidable scrolling | the needed facts are visible, among some that are not needed | density suits the task: scannable without wasted space |
++| Component consistency | the same job uses different components or behaviour on neighbouring screens | shared components throughout, with small differences in use | the same job uses the same component and behaviour everywhere |
++| Navigation and orientation | the screen does not show where the user is or how to go back, or a destination has a label the user would not recognise | location and way back are clear, and one route is longer than needed | every destination is where the user expects it, and the current place is always visible |
++| Interaction and feedback | an action gives no visible response; a control does not suit its input; a destructive action has neither undo nor a specific confirmation | every action responds, and one control could suit its input better | every action responds at once, and mistakes are easy to undo |
++| States | a state the change affects is missing, blank or misleading | all affected states exist, and one could help the user more | loading, empty, error and success exist and help the user (UX-UI-004) |
++| Responsive | overflow, overlap or a lost action at a supported size | everything works at every size, with some awkward wrapping | works at every supported size without overflow or lost actions (UX-UI-003), and the layout suits each one |
++| Accessibility | not used: a WCAG 2.2 AA failure scores 1 | no failure found; checks beyond the automated ones are partial and listed | no WCAG 2.2 AA failure found; any failure cites its criterion (UX-A11Y-003) and scores 1, so it fails the round under UX-UI-013 (D-73) |
++
++**Advisory, never failing a round (GOV-PRIN-018):** distinctiveness, and generic generated-design patterns (for example gradient text or decoration without purpose) flagged by a detector such as Impeccable (K111). A box inside a box is scored under Layout and grouping when it hides the structure of the screen; a detector flag alone never sets a score.
+ 
+ ## Outputs
+ 
+@@ -270,6 +279,7 @@ Present the findings and recommendations before any code change. Cover each work
+     "UX-UI-015",
+     "UX-UI-013",
+     "UX-UI-014",
++    "UX-UI-016",
+     "UX-DS-003",
+     "GOV-AUTH-003",
+     "GOV-PRIN-021",
+diff --git a/kb/06-schemas/report-templates.md b/kb/06-schemas/report-templates.md
+index f5e1409..ab02cb8 100755
+--- a/kb/06-schemas/report-templates.md
++++ b/kb/06-schemas/report-templates.md
+@@ -6,7 +6,7 @@ domains: [GOV, DOC]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 1.5.0
++version: 1.6.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K012, K013]
+@@ -78,6 +78,8 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
+ 9. Remaining tasks
+ 10. Recommended next steps
+ 
++For a UI task, section 7 also links the captures per size and state, and section 8 lists the deviations from the approved design (UX-UI-016), or "none".
++
+ **Verification variant (D-55).** A verifier's report (K082) uses these sections instead of sections 2–7; sections 1 and 8–10 above still apply:
+ 
+ 1. Verdict and resulting status (VERIFIED, BLOCKED or IN_PROGRESS), with `review_outcome` and `verification_outcome` (K091)
+@@ -86,6 +88,7 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
+ 4. Runs performed (K016 run IDs), including "fails before, passes after"
+ 5. Defects and concerns, each with its severity
+ 6. Records changed, and what would unblock a BLOCKED task
++7. For a UI task, the design round (UX-UI-013): the captures first, before and after, per size and state, beside the approved design; then the table with the columns Criterion, Score or NOT_RUN, Threshold, Evidence and Finding; then the round outcome and the advisory points
+ 
+ ## T4 — Executive summary block (union of D03 §11, D08 §9, D09 §9, D07 FINAL REPORT)
+ 

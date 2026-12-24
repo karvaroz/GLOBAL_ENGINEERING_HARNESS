@@ -6,12 +6,12 @@ domains: [PLAN, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.2
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K020, K022, K053, K013, K016, K091, K093]
 related: [K076, K080, K083, K084]
-sources: [D02, decision-log D-109]
+sources: [D02, decision-log D-109, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -98,7 +98,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 2. **Analyse the requirements** (K093). Read, record and check them per REQ-ENG-001…004. Existing code is not a completed requirement (GOV-EVID-003). Where K083 ran, use the requirements approved with its design set instead of writing them again.
 3. **Workstreams and epics** (PLAN-002). Typical streams include core logic, frontend/UX, backend/APIs, data, authentication and authorization, security and privacy, integrations, automation/AI, performance, testing, observability and documentation (**INFO**: adapt them to the project).
 4. **Priorities** (PLAN-003, GOV-VOC-003). Assign P0–P3 (K013) with a rationale; identify the critical path and apply the D-18 tie-break.
-5. **Task breakdown** (PLAN-004, K091). Group tasks into **feature slices** (D-64): one feature through its data, API, interface, security and tests. Plan a slice to be verified (K082) before the next one starts (GOV-PRIN-004, GOV-TRC-006). Where Gate 1 applies (GOV-AUTH-012), plan from the approved design record (K083) and cite its approval in each task's `design_approval_id`.
+5. **Task breakdown** (PLAN-004, K091). Group tasks into **feature slices** (D-64): one feature through its data, API, interface, security and tests. Plan a slice to be verified (K082) before the next one starts (GOV-PRIN-004, GOV-TRC-006). Where Gate 1 applies (GOV-AUTH-012), plan from the approved design record (K083) and cite its approval in each task's `design_approval_id`. A task that changes an interface sets `interface_change` and, when it is SUBSTANTIAL, cites the design approval that UX-UI-010 asks for.
 6. **Delegation.** Classify each task (PLAN-005). Hand each delegation over as an assignment record (AI-ORCH-001), with no overlapping file scopes (AI-ORCH-002), as subagent assignments or self-contained briefs (AI-ORCH-007).
 7. **Dependency and readiness register** (PLAN-006).
 8. **Risk register** (PLAN-007).

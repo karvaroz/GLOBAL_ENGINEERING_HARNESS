@@ -2061,3 +2061,24 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 35f7258..197b841: approve, no blocking findings, 1 non-blocking (R1: late screens when K079 failed or reached a run limit), left as a harness note |
 | Merge | Third approval in session: "Merge and push", in answer to "Merge harness-inbox-2026-12-24-3 into local main as D-113 today?", transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:56-05:00), because the message time was not available. Decision ID assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders and these last rows |
 | Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Merge and push") |
+
+## D-NEXT — UX design quality: design before code, research and mock-ups, verification against the approved design (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/ux-design-quality-pack.md` (the owner's request of 2026-12-24, audited read-only) · **Decision:** "Approve all, today", in answer to "Which groups of the UX design pack do you approve, and until when?" (G1 to G5); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T11:37-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K043 4.0.1 → 7.0.1 (G1, G2, G3, G5) | UX-UI-010 SHOULD → MUST, with the definition of substantial interface work; new MUST rules UX-UI-015 (research, directions, mock-ups) and UX-UI-016 (the author renders and compares); UX-UI-013 compares with the approved design |
+| K083 3.0.0 → 5.0.0 (G1, G2) | Interface path; step 6 in detail |
+| K084 1.0.1 → 3.0.0, K077 1.0.2 → 2.0.0 (G1, G5) | New and redesigned screens are DESIGN_FIRST; tasks set `interface_change` |
+| K079 1.4.1 → 3.0.0 (G2, G3) | Research required when the user asked for a better interface; rubric of 13 criteria with anchors for 2, 3 and 5. Nested boxes that hide the structure are scored, which changes one point of D-73 |
+| K082 3.0.0 → 5.0.0 (G3, G5) | UI steps for implementer, verifier and approver; escalation after the third failed round |
+| K099 1.4.1 → 1.6.0, K051 2.0.0 → 2.1.0 (G2, G3) | T9 and T3 sections; `docs/design/mockups/` |
+| K112 1.0.0 → 1.1.0 (G4) | 14 entries (27 in all) and starting templates |
+| K091 schema, `check_outputs.py`, K100 2.15.1 → 2.16.0 (G5) | `interface_change`, `ui_round`; CHK-UI-DESIGN-RECORD and CHK-UI-ROUND, report-only |
+| K000 2.0.0 → 3.0.0, `README.md`, `dist/adapters/` | Routing text; 480 rules, 421 MUST and 59 SHOULD; adapters regenerated |
+| Evidence basis (AI-INSTR-004) | Problem: `observed` for hierarchy, density, missing alternatives and scores for unseen items, otherwise `reported`. No trial ran, so the effect on interfaces is unproven |
+| Deviations from the pack | None: the five patches applied to `main` at 59dca53, with the approval date filled in |
+| Review before approval | Independent read-only review of the pack, three rounds: 7 blocking findings, then 1, then approve |
+| Review | Pending: independent read-only review of the applied change (CQ-REVIEW-007) |
+| Status | Applied on a branch; not merged, not pushed |

@@ -1,0 +1,63 @@
+{
+  "id": "TASK-010",
+  "title": "Add ownership check to GET /orders/:id",
+  "objective": "Close FND-001",
+  "type": "SECURITY_FIX",
+  "domain": "SEC-AUTHZ",
+  "priority": "P0",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "DONE",
+  "finding_ids": [
+    "FND-001"
+  ],
+  "affected_files": [
+    "src/api/orders.ts",
+    "tests/api/orders.test.ts"
+  ],
+  "proposed_solution": "Filter by owner_id from session.",
+  "acceptance_criteria": [
+    "Non-owner receives 404",
+    "Owner receives order"
+  ],
+  "tests": [
+    "TC-014"
+  ],
+  "approval_id": "APR-001",
+  "author": "agent:impl-1",
+  "reviewer": "agent:review-2",
+  "evidence_level": "VERIFIED_LOCAL",
+  "evidence": [
+    {
+      "kind": "test_run",
+      "ref": "RUN-2026-11-12-03",
+      "environment": "local"
+    }
+  ],
+  "accepted_by": "human:approver-1",
+  "interface_change": "SUBSTANTIAL",
+  "ui_round": {
+    "outcome": "PASSED",
+    "sizes": [
+      "1440x900",
+      "390x844"
+    ],
+    "rubric": "docs/design/criteria.md",
+    "criteria": [
+      {
+        "criterion": "Visual hierarchy",
+        "result": 7,
+        "threshold": 4,
+        "evidence": [
+          "docs/reviews/ux/orders-1440.png"
+        ]
+      },
+      {
+        "criterion": "Navigation and orientation",
+        "result": "NOT_APPLICABLE",
+        "threshold": 3,
+        "justification": "The change does not touch navigation"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 6d2a2cac161a32fd -->
+<!-- fingerprint: a0117f69a860ed1e -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -15,7 +15,7 @@ Collaborators and tools without access to the KB: the KB-only duties (loading K0
    - INCIDENT: production is failing now.
    - ANSWER: a question; nothing is produced or changed.
    - ASSESS: an audit, investigation or research, or a goal too vague to build.
-   - DESIGN_FIRST: GOV-AUTH-012 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need one, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, or a new module. Step down to STANDARD only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
+   - DESIGN_FIRST: GOV-AUTH-012 or UX-UI-010 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need one, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, a new module, or a new or redesigned screen. Step down to STANDARD only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
    - LIGHT: a text or chore edit that can be stated exactly now, changes no behaviour and is easy to undo.
    - STANDARD: any other change.
 
@@ -44,7 +44,7 @@ Start with K084: it chooses the playbooks for the request and their order. Load 
 | K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort; or when the user asks to compare the interface with other products, to adapt another site's design approach, or which components to use. |
 | K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36). |
 | K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one. A LIGHT task follows the short procedure in K084 instead. |
-| K083 | `kb/05-playbooks/system-design.md` | After K070 discovery, before K077 planning, whenever GOV-AUTH-012 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook (GOV-AUTH-012). |
+| K083 | `kb/05-playbooks/system-design.md` | After K070 discovery, before K077 planning, whenever GOV-AUTH-012 or UX-UI-010 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook. |
 | K084 | `kb/05-playbooks/work-routing.md` | First, for every request, before any other playbook. Again whenever the work reveals something the route did not cover. It also holds the short procedure for small changes (LIGHT). |
 
 ## Rules

@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 5.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
 related: [K061, K099, K100, K081, K043, K044, K079, K055, K046, K049, K084]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -53,7 +53,7 @@ Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013
 | The task adds or changes an LLM or agent feature | K054 Part B |
 | The task contains, recovers from or follows up an incident | K027, K026 |
 | The project has a load target (K046), or the task runs a load test, states a capacity or changes scaling (D-105) | K046, K049, K055 |
-| The task changes a user interface (D-74) | K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
+| The task changes a user interface (D-74) | The approved interface specification with its mock-ups, or the text mock-up in the task; K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
 | The task has any facet of K084 | The documents the K084 Facets table lists for it, including the matching technology profile, in both roles |
 
 ## Governing rules
@@ -88,6 +88,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | AI-LLMSEC-008 | log modifying commands |
 | UX-UI-009 | verifying a UI change (UI tasks) |
 | UX-UI-013 | scored design criteria (UI tasks) |
+| UX-UI-016 | build from the approved design, render and compare before review (UI tasks) |
 | UX-A11Y-002 | accessibility check per UI change (UI tasks) |
 | UX-UI-014 | visual-regression baselines change only in an approved task; the verifier never updates one (UI tasks) |
 | AI-ORCH-008 | run ID and resource manifest |
@@ -115,10 +116,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
 1. **Check the approval** is unexpired and names the task. Stop otherwise. Load the documents for the task's facets (Conditional context).
 2. **Plan batches.** Before each batch, write what it changes and why (GOV-PRIN-004) in the run log under `evidence_dir`.
 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*. For a FEATURE, derive the tests from the acceptance criteria (QA-STRAT-008), including the failure and access cases; they are written with the change and need no failing run first.
-4. **Green.** Make the change. Rerun the test and the suites the approval names, storing each output as a run. Each batch also runs every check of the project's merge gate that needs no running services (tests, lint, types, build, static and security analysis), not a subset (GOV-PRIN-004, D-77); checks that need services run at least before review.
+4. **Green.** Make the change. For an interface change other than static text, capture the existing screens before the first edit, build from the approved design, then render, compare and fix as UX-UI-016 asks, in at most three rounds unless the task sets another limit (AI-LLMSEC-009). Rerun the test and the suites the approval names, storing each output as a run. Each batch also runs every check of the project's merge gate that needs no running services (tests, lint, types, build, static and security analysis), not a subset (GOV-PRIN-004, D-77); checks that need services run at least before review.
 5. **Commit** the test with its change, citing the task ID and approval ID in the message. If register entries the task must update hold other sessions' uncommitted edits, update them in place, leave them uncommitted, and say so in the report *(guidance)*.
 6. **Record**, in the owner register and its sidecar: `work_status` IN_REVIEW (GOV-VOC-005), or BLOCKED with the item and reason named if a Definition of Done item cannot be met within the approval; your `session_id` added to `authors`; `approval_id`; `tests` and the test-case records, linked by `finding_ids` or `requirement_ids`; evidence references to the stored runs; and the `dod` checklist (K014) as far as the author can tick it. Where the owner register keeps its own status list, write the value that the project's recorded mapping gives for the `work_status`; record that mapping once (for example in the discovery report) and never write a value outside the owner's list.
-7. **Report** with K099 T3: batches, commits, the runs before and after, deviations, and what is left for the verifier.
+7. **Report** with K099 T3: batches, commits, the runs before and after, deviations (for a UI task also the captures), and what is left for the verifier.
 8. **Finalize** (D-80), also when an earlier step failed or the task is BLOCKED: reconcile the run's manifest, remove only the temporary resources that pass AI-ORCH-009, keep the approved branch, and write the K099 T10 cleanup report (AI-ORCH-010).
 
 **Feature slices** (D-64). Where the plan groups tasks into feature slices (K077 step 5), verify each slice before the next one starts. A task under Gate 1 (GOV-AUTH-012) builds only what its cited design approval (`design_approval_id`) covers; a design change goes back to K083 and a new design approval.
@@ -130,19 +131,21 @@ This playbook applies the rules below. Their text lives only in the referenced s
 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
 2. **Review** the change (K024), including the security pass. When the CI platform cannot run, follow CQ-REVIEW-010.
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. The throwaway worktree is recorded in the run's manifest when it is created (AI-ORCH-008), so Finalize can confirm it is gone. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
-4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. For a UI task, also apply UX-UI-009, UX-A11Y-002 and UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). Never update a visual-regression baseline (UX-UI-014).
+4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. For a UI task, also apply UX-UI-009 and UX-A11Y-002. Unless only static text changes, also apply UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). For that round, make your own captures; the implementer's are a claim to check, not evidence. When you cannot render the screens, ask the approver for captures of the changed commit; without them the round is BLOCKED and the task is not VERIFIED. Never update a visual-regression baseline (UX-UI-014).
 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
-   - **Changes requested:** set IN_PROGRESS with the reasons and stop.
+   - **Changes requested:** set IN_PROGRESS with the reasons, and for a UI task the number of the design round, and stop. After the third FAILED design round of a UI task, unless the task sets another limit, set BLOCKED instead and escalate with the open findings (AI-ORCH-004).
    - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
    - **Pass:** set IMPLEMENTED_UNVERIFIED, then VERIFIED, with the evidence level and the environment. A DoD item covered by a waiver is recorded as WAIVED with the waiver ID.
-6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3. Update only the records the approval names. A change other records need once the task is accepted (for example an audit control row) goes into your verification report as a proposal; the approver, or the session that records DONE, applies it (D-63).
+6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm and, for a UI task, the round in `ui_round` (K091), and report with K099 T3. Update only the records the approval names. A change other records need once the task is accepted (for example an audit control row) goes into your verification report as a proposal; the approver, or the session that records DONE, applies it (D-63).
 7. **Finalize** as the implementer's step 8: reconcile your own run's manifest and write T10. Never remove a resource from the implementer's manifest.
 
 ### Approver
 
 **Before granting the approval** (K088) for a SECURITY_FIX or BUGFIX task, name everything the Definition of Done touches: the code and test files; the owner-register entry and finding records; the **test-case records** (K092) the task creates and the run files under `docs/test-runs/` (D-61); the project's running-state file if its own rules require it; the build and static checks, with whether they may reach the network (GOV-AUTH-004 note); and the throwaway location and commands for the verifier's "fails before" run; the target branch, the branch that is the deliverable, and any resource the run may create that is meant to persist (for example a database volume kept for the next run), so that Finalize knows what is not temporary (D-80). A later change of scope is a new approval that `amends` the first.
 
-**After verification**, read both reports. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). On acceptance, apply or decline the record changes the verifier proposed (D-63). Merging and deploying are separate decisions.
+For a task that changes an interface, name the instance the sessions may run and render (GOV-AUTH-003), the supported sizes, and where the captures are kept.
+
+**After verification**, read both reports. For a UI task, look at the captures before and after beside the approved design: an agent's score supports your judgement and does not replace it. Accept the task (`accepted_by`, DONE) or send it back (IN_PROGRESS with reasons). On acceptance, apply or decline the record changes the verifier proposed (D-63). Merging and deploying are separate decisions.
 
 ## Outputs
 
@@ -163,8 +166,10 @@ Default locations apply only where the project has no owner artifact for that in
 - [ ] Implementer: every changed file is in the approval's conditions
 - [ ] Implementer: each fix has a regression test with a stored failing run and a stored passing run
 - [ ] Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named
+- [ ] Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)
+- [ ] Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED
 - [ ] Verifier: no reviewer is an author, and both are recorded
-- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept
+- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report
 - [ ] Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded
 - [ ] Both roles: the run's manifest is reconciled and its T10 cleanup report is written (AI-ORCH-009, AI-ORCH-010)
 - [ ] Approver: DONE only by the approver
@@ -242,6 +247,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "AI-LLMSEC-008",
     "UX-UI-009",
     "UX-UI-013",
+    "UX-UI-016",
     "UX-A11Y-002",
     "UX-UI-014",
     "AI-ORCH-008",
@@ -276,8 +282,10 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "Implementer: every changed file is in the approval's conditions",
     "Implementer: each fix has a regression test with a stored failing run and a stored passing run",
     "Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named",
+    "Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)",
+    "Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED",
     "Verifier: no reviewer is an author, and both are recorded",
-    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
+    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report",
     "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",
     "Both roles: the run's manifest is reconciled and its T10 cleanup report is written (AI-ORCH-009, AI-ORCH-010)",
     "Approver: DONE only by the approver"
