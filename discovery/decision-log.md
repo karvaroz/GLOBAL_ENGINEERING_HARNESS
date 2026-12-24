@@ -2055,4 +2055,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | harness-review skill (G1) | Trial step 5 names the field that shows a run stopped by its cap |
 | K100 2.15.0 → 2.15.1 (G1) | The CHK-KB-PROJECT-CHECKS row names all five scripts |
 | K071 6.0.0 → 7.0.0 (G2, G3) | Step 2: K079 captures late screens and checks its findings again. Steps 3 and 5: the duplication row is completed in step 5 |
-| Evidence basis (AI-INSTR-004) | `observed` for G1 (cap test of D-111), except the `kb_check.py` wiring (`reported`); `reported` for G2 and G3. No trial ran, so the effect on agent behaviour is unproven |
+| Evidence basis (AI-INSTR-004) | G1: `observed` for `result_subtype` and the skill (cap test of D-111) and for the self-test, K100 and README edits (the files were read), `reported` for the `kb_check.py` wiring; `reported` for G2 and G3. No trial ran, so the effect on agent behaviour is unproven |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of 35f7258: request changes, 1 blocking (B1: K071 step 2 gives the capture to K079 also in `quick`, where K079 does not run) and 6 non-blocking. The applied text matched the approved text. N4 (evidence basis in this entry) applied; B1 and N1 to N3 change KB text and are proposed as G4 in the pack; N5 and S1 left as a harness note |
