@@ -621,7 +621,7 @@ index 426bcb1..1af1cb9 100755
 
 ## Addendum (2026-12-24): corrections from the independent review
 
-**Outcome:** pending. The corrections change text the approver has not seen, so they need their own decision. Nothing below is applied yet.
+**Outcome:** approved on 2026-12-24 ("Approve, end of today", G6 and G7), expires 2026-12-24 23:59 local; applied under D-NEXT. The corrections changed text the approver had not seen, so they needed their own decision.
 
 An independent read-only review (CQ-REVIEW-007, top tier) of 2ea6c06 asked for changes: 1 blocking finding (B1) and 10 non-blocking (N1 to N10). It confirmed that the applied text is identical to Appendix A. **Evidence basis:** `reported`; the findings come from reading the text, and B1 was confirmed in the files.
 
@@ -648,9 +648,9 @@ An independent read-only review (CQ-REVIEW-007, top tier) of 2ea6c06 asked for c
 
 No further version changes: the documents were already bumped on this branch and are not merged. In a scratch copy, `kb_check.py` shows 0 FAIL with these edits.
 
-**Decision G6 (K080):** ☐ Approve ☐ Reject — *Expiry, notes:*
+**Decision G6 (K080):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-NEXT)
 
-**Decision G7 (K071, K013):** ☐ Approve ☐ Reject — *Expiry, notes:*
+**Decision G7 (K071, K013):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-NEXT)
 
 ### Appendix B. Exact edits
 

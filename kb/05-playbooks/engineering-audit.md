@@ -23,7 +23,7 @@ Run an independent, read-only engineering assessment of an existing project acro
 
 ## When to use
 
-For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject instead.
+For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject if there is one; otherwise use this one, limited with `focus_areas`.
 
 **Modes:** brownfield-audit
 
@@ -90,6 +90,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-EVID-018 | candidate outcomes |
 | AI-ORCH-001 | assignment record |
 | AI-ORCH-002 | no concurrent shared writes |
+| AI-ORCH-007 | self-contained briefs |
 | AI-SPEND-002 | explicit model tier |
 | AI-SPEND-004 | concurrency limit |
 
@@ -117,7 +118,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | `comprehensive` | This playbook in full, and as sub-assessments K072, K074 and, where there is an interface, K079 | The default |
 | `deep` | `comprehensive` plus K073, and the dynamic tests, load tests and profiling the user authorized for a named environment (GOV-AUTH-003) | Release or security assurance |
 
-   **Who assesses what.** An area is assessed once. A sub-assessment that runs replaces this playbook's own pass over its part:
+   **Limits first.** Do not run a sub-assessment whose whole part is excluded or outside `focus_areas`. Such an area gets the status NOT_ASSESSED with that reason, never NOT_APPLICABLE.
+
+   **Who assesses what.** An area is assessed once. A sub-assessment that runs replaces this playbook's own pass over its part. In `deep`, K072 owns the standards mapping and the controls, and K073 the WSTG matrix and the test cases; K073 starts from K072's traces instead of repeating them:
 
 | Sub-assessment | Takes over | Stays with this playbook |
 |---|---|---|
@@ -125,7 +128,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | K074 | Dead, unreachable, unwired and duplicated code in area A; disconnected features in area D | The rest of areas A and D |
 | K079 | Area I | Area H |
 
-   **Delegation.** Where the platform supports subagents, each sub-assessment runs in its own session under an assignment record (AI-ORCH-001) that names the discovery report, its part of the table above, and its model tier. It writes its own report and lists its findings there as drafts. Only the session running this playbook writes to the findings and tasks registers (step 5), so no two sessions change the same record (AI-ORCH-002). Without subagents, run them one after another.
+   **Delegation.** Where the platform supports subagents, each sub-assessment runs in its own session under an assignment record (AI-ORCH-001). Besides that rule's fields, the record states what replaces the sub-assessment's own text:
+   - use the named discovery report; do not run K070 again;
+   - cover only its part of the table above, within the audit's `focus_areas`, `exclusions` and `authorized_environments`;
+   - write its own report, with its findings as drafts in it;
+   - write nothing to the findings and tasks registers, and no remediation plan.
+
+   Only the session running this playbook writes to those registers (steps 5 and 7), so no two sessions change the same record (AI-ORCH-002). Without subagents, write each assignment as a self-contained brief (AI-ORCH-007). If one session then works through the briefs in turn, the same limits apply until step 5.
 3. **Assess each area** that step 2 leaves with this playbook, recording controls with K095 and problems with K090. For security findings, take the WSTG v4.2 IDs from the rule-to-standard mapping in K110 for the rule the finding violates (SEC-BASE-006), and the ASVS 5.0.0 requirements from K110's requirement-level mapping, cited in `security.asvs_5_0` in the official `v5.0.0-<chapter>.<section>.<requirement>` form, never a bare chapter such as `V12` (D-60, D-61).
 
 | Area | What to assess | Standards |
@@ -138,11 +147,11 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | F. Testing and QA | Existing coverage; missing scenarios; code that exists but was never tested or executed; critical workflows without automated verification; CI validation. Recommend tests based on the actual architecture. | K045 |
 | G. Infrastructure and DevOps | Hosting, environment separation, deployment, CI/CD, secrets, access, monitoring, backup, dependency scanning, configuration consistency; release and rollback; incident response procedure | K048, K049, K037, K026, K027, K047 |
 | H. Frontend | Component structure; state handling; data fetching; client-side error handling; type safety across the API boundary | K042 |
-| I. UX and accessibility | User journeys; navigation; consistency; forms; loading, empty, error and success states; responsive behaviour; accessibility. From code alone the result is at most PARTIAL (UX-UI-011) | K043, K044 |
+| I. UX and accessibility | User journeys; navigation; consistency; forms; loading, empty, error and success states; responsive behaviour; accessibility. When no running interface was reached (UX-UI-011), `coverage_status` is at most PARTIAL | K043, K044 |
 | J. Documentation | Setup instructions; architecture and API documentation; operating procedures; agreement between documentation and code | K051 |
 
 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
-5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location and names the assessments that raised it. Where two assessments disagree on severity or confidence, check the evidence and record which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
+5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
 6. **Automation recommendations** (D03 §7). Recommend a setup for local development, the IDE, terminal commands, Git pre-commit checks, CI (K062), dependency and security scanning, test execution and build validation. Disclose costs (GOV-PRIN-021) and install nothing.
 
    Candidate tools for each capability, with their licence and cost status, are listed in the tooling catalog (K111).
@@ -209,7 +218,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
   "id": "SK-engineering-audit",
   "name": "Engineering Audit",
   "purpose": "Run an independent, read-only engineering assessment of an existing project across every domain it has: architecture and code quality, security, data integrity, functionality, performance, testing, DevOps, frontend, UX and accessibility, and documentation. It is the entry point for general audits: it runs the specialist audits as sub-assessments and ends in one report, one set of findings, a coverage table and one prioritized remediation plan. It applies to any stack, including projects built with AI assistance ('vibe coding', D03).",
-  "when_to_use": "For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject instead.",
+  "when_to_use": "For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject if there is one; otherwise use this one, limited with `focus_areas`.",
   "modes": [
     "brownfield-audit"
   ],
@@ -279,6 +288,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "GOV-EVID-018",
     "AI-ORCH-001",
     "AI-ORCH-002",
+    "AI-ORCH-007",
     "AI-SPEND-002",
     "AI-SPEND-004"
   ],

@@ -147,8 +147,8 @@ One value per row of an audit's coverage table (K099 T2 item 14). It says how mu
 
 | Value | Meaning | What the row gives |
 |---|---|---|
-| ASSESSED | Everything in the area's scope was examined at the audit's depth | What was examined, and the evidence |
-| PARTIAL | Some of it was examined | What was not, why, and what would complete it |
+| ASSESSED | Everything in the area's scope was examined | What was examined, and the evidence |
+| PARTIAL | Some of it was examined, including when the audit's depth left parts out | What was not, why, and what would complete it |
 | NOT_ASSESSED | None of it was examined | Why, and the access, authorization or evidence needed |
 | NOT_APPLICABLE | The project has nothing in this area | The justification (GOV-EVID-008) |
 

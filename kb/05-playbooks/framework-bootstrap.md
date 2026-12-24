@@ -76,7 +76,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Allowed actions
 
 - Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)
-- Running K071 (with the sub-assessments it runs itself), K073 and K078 as sub-assessments
+- Running K071 (with the sub-assessments it runs itself) and K078 as sub-assessments
 
 ## Prohibited actions
 
@@ -96,7 +96,7 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | Stage | Name | Work |
 |---|---|---|
 | A | Discovery | K070 with the `framework` extension. Record the existing standards, tools and conventions. |
-| A2 | Assessment | Run K071 at its default depth (it runs K072, K074 and, where there is an interface, K079 itself), K073 where test-level security assurance is needed, and K078 (existing architecture). The rules of K045 and the traceability model (K016) shape the testing baseline. |
+| A2 | Assessment | For an existing application, run K071 (it runs K072, K074 and, where there is an interface, K079 itself; use `audit_depth: deep`, which adds K073, where test-level security assurance is needed) and K078 (existing architecture). In greenfield mode there is no code to audit: skip both and record why. The rules of K045 and the traceability model (K016) shape the testing baseline. |
 | B | Design | Map the KB to the project. For each standard (K030–K055), mark it MANDATORY, RECOMMENDED, OPTIONAL or NOT_APPLICABLE (K013 `applicability`). Select profiles (K062 if GitHub Actions; others as written). Select tools from K111 (the free default, D-15). Propose the output layout (D-08), respecting existing owners. |
 | C | Approval request | Present items **A–L** (below). Write K091 tasks for every stage D–H action, and request an approval scoped to those task IDs (K088). **This playbook ends here (D-20).** |
 | D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` and the `CLAUDE.md` adapter (D-06) with `kb/tools/gen_adapters.py`, which takes its rules from K010, K011, K053 and K054. Create the registers (K017). Record the standards-adoption decisions. |
@@ -156,7 +156,7 @@ Default locations apply only where the project has no owner artifact for that in
 | Discovery report | K099 T1 | `docs/engineering/discovery-report.md` |
 | Standards adoption record | Table: standard × applicability × rationale | `docs/engineering/standards-adoption.md` |
 | Planned for the implementation stage (tasks only) | K091 | `AGENTS.md`, `CLAUDE.md`, registers (K017), local checks + CI workflows, implementation report (T3) |
-| Assessment reports | K071 / K072 / K073 / K078 / K079 outputs, including K095 control assessments | their declared locations |
+| Assessment reports | K071 / K072 / K073 / K074 / K078 / K079 outputs, including K095 control assessments | their declared locations |
 | Approval request | K091 tasks + K088 request | `docs/engineering/implementation-plan.md` |
 
 ## Completion criteria
@@ -267,7 +267,7 @@ At Stage C, present the A–L assessment with the task list. The implementation 
   ],
   "allowed_actions": [
     "Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)",
-    "Running K071 (with the sub-assessments it runs itself), K073 and K078 as sub-assessments"
+    "Running K071 (with the sub-assessments it runs itself) and K078 as sub-assessments"
   ],
   "prohibited_actions": [
     "Forbidden-tier actions from GOV-AUTH-002",
