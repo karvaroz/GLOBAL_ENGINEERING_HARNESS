@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
 related: [K061, K099, K100, K081, K043, K044, K079]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104]
 supersedes: []
 ---
 
@@ -45,6 +45,13 @@ Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013
 
 | Condition | Documents or sections |
 |---|---|
+| The task changes backend error handling, a background job, a cache, a call to an external service, or money handling | K055 |
+| The task changes an API | K040 |
+| The task changes a database schema, or prepares a release or deployment | K026 |
+| The task changes logging, monitoring or alerts, or adds a service or scheduled job | K047 |
+| The task adds or changes the handling of personal data | K050 |
+| The task adds or changes an LLM or agent feature | K054 Part B |
+| The task contains, recovers from or follows up an incident | K027, K026 |
 | The task changes a user interface (D-74) | K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
 
 ## Governing rules

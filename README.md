@@ -6,7 +6,7 @@ The harness is not an application or a library you import. It is Markdown rules,
 
 > **This README is an overview, not a rulebook.** Rules live in [`kb/`](kb/) and are cited here by ID. If this file and the KB disagree, the KB wins.
 >
-> Counts and versions are a snapshot of 2026-12-24 (latest decision: D-103). [Refreshing the numbers](#refreshing-the-numbers) shows how to recompute them.
+> Counts and versions are a snapshot of 2026-12-24 (latest decision: D-104). [Refreshing the numbers](#refreshing-the-numbers) shows how to recompute them.
 
 ## Contents
 
@@ -141,7 +141,7 @@ On Windows the interpreter is `.venv/Scripts/python`. A virtual environment made
 A healthy result has `0 fail` and exit code 0. On the snapshot date the summary was:
 
 ```text
-Summary: 26 pass, 0 fail, 1 warn, 0 info, 0 n/a
+Summary: 27 pass, 0 fail, 1 warn, 0 info, 0 n/a
 ```
 
 The one warning is expected: seven entries in the distributed design reference are still marked `needs-review`.

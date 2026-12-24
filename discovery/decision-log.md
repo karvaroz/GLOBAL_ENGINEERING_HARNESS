@@ -1846,3 +1846,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 7b8a42c and 01a9b7d together: approve, no blocking comments. G1 and G3 match the pack; the G2 deviations are justified and minimal; PATCH correct for all three (step 6 points to an existing obligation). Non-blocking: K073 records candidates as RULED_OUT, so step 6 reaches the bar through K013's FALSE_POSITIVE row, indirect but accurate. The first commit carried 2 kb_check FAILs, fixed in the second before review |
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-104 — Every approved standard is loaded by a playbook (K071, K072, K082, K083, K100) (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-reachability-pack.md` (recommendation R1 of `discovery/control-coverage-assessment.md`) · **Decision:** "Approve, single use" (G1 to G5, G5 blocking); approval expires 2026-12-24 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:33-05:00), the message time was not available. Single use: consumed by this change.
+
+| Item | Done |
+|---|---|
+| K071 1.0.1 → 2.0.0 | Conditional context table (K055; K040; K050; K026, K027 and K047; K054 Part B); areas B, E and G of step 2 name the same standards (G1) |
+| K072 1.1.0 → 2.0.0 | Conditional context table (K050; K054 Part B); step 2 assesses LLM and agent features against K054 Part B (G2) |
+| K082 2.0.0 → 2.1.0 | Seven Conditional context rows (G3) |
+| K083 1.2.0 → 1.3.0 | Two Conditional context rows (G4) |
+| K100 2.12.0 → 2.13.0, `kb_check.py` | CHK-KB-REACHABLE, blocking, with a self-test (G5) |
+| README | Expected KB check summary: 27 pass |
+| Evidence basis (AI-INSTR-004) | `reported`: the coverage assessment, confirmed by reading the files in session; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 1118c9e: approve, no blocking comments; version bumps confirmed. Non-blocking, left as follow-ups: the self-test does not cover a K-ID in the Condition column; a negated K-ID, or a standard reachable only through K080, passes the check; K071 area G lists K026, K027 and K047 without their condition; K047 calls K027 a planned gap. Correction to the pack's section 1: AI-LLMSEC-014 (Part A) is not in `AGENTS.md`, and AI-LLMSEC-015 sits under the Part B heading. After the review only this entry and the assessment's wording changed; `kb/` did not |
+| Merge | Branch already contained `main`; decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign ID and merge"): merged to `main` through pull request 2 |

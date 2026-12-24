@@ -223,6 +223,29 @@ def conditional_context_problems(did, body, known):
     return errs
 
 
+def unreachable_standards(entries, bodies):
+    """Approved lifecycle documents and standards (layers 2 and 3) that no playbook loads, through its
+    depends_on closure or a Conditional context row. entries: {id: (path, status, scope, depends_on)}.
+    Technology profiles are selected from the detected stack (GOV-PROF-001), so they are not checked."""
+    seen = set()
+    for did, (path, _, scope, deps) in entries.items():
+        if not path.startswith('05-playbooks/') or scope == 'template':
+            continue
+        todo = list(deps)
+        while todo:
+            k = todo.pop()
+            if k not in seen:
+                seen.add(k)
+                todo += entries.get(k, ('', '', '', []))[3]
+        m = re.search(r'^## Conditional context[ \t]*\n(.*?)(?=^## |\Z)', bodies.get(path, ''), re.S | re.M)
+        for row in (m.group(1).splitlines() if m else []):
+            cells = row.strip().strip('|').split('|')
+            if row.lstrip().startswith('|') and len(cells) > 1:
+                seen |= set(re.findall(r'\bK[0-9]{3}\b', ' '.join(cells[1:])))
+    return sorted(k for k, (path, status, _, _) in entries.items()
+                  if path.startswith(('02-lifecycle/', '03-standards/')) and status == 'approved' and k not in seen)
+
+
 def split_list(v):
     return [] if v in ('—', '-', '') else [x.strip() for x in re.split(r'[;,]', v) if x.strip()]
 
@@ -927,6 +950,16 @@ def main():
         if conditional_context_problems('KX', _cc, set(docs)) != ['KX: Conditional context names K999, which is not in the catalog'] \
                 or conditional_context_problems('KX', _cc.replace('K999', 'K011'), set(docs)):
             perr.append('self-test: planted unknown K-ID in a Conditional context table not caught, or a valid one rejected')
+        _e = {'K1': ('05-playbooks/a.md', 'approved', 'universal', ['K200']), 'K200': ('03-standards/b.md', 'approved', 'universal', ['K201']),
+              'K201': ('02-lifecycle/c.md', 'approved', 'universal', []), 'K202': ('03-standards/d.md', 'approved', 'universal', []),
+              'K203': ('03-standards/e.md', 'approved', 'universal', []), 'K204': ('03-standards/f.md', 'draft', 'universal', [])}
+        _b = {'05-playbooks/a.md': '## Conditional context\n\n| Condition | Documents or sections |\n|---|---|\n| x | K202 |\n'}
+        reach = unreachable_standards({k: (d['path'], doc_fm.get(k, {}).get('status'), doc_fm.get(k, {}).get('scope'), doc_fm.get(k, {}).get('depends_on', []))
+                                       for k, d in docs.items()}, bodies)
+        if unreachable_standards(_e, _b) != ['K203']:
+            rep.add('CHK-KB-REACHABLE', 'FAIL', 'self-test: a planted unreachable standard was not the only one reported')
+        else:
+            rep.add('CHK-KB-REACHABLE', 'FAIL' if reach else 'PASS', f"no playbook loads {', '.join(reach)}" if reach else 'every approved lifecycle document and standard is loaded by a playbook')
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
 
     # --- Playbook tables (D-44): rule rows only in Governing rules; every table has a separator; table matches skill ---
