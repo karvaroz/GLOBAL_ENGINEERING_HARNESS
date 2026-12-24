@@ -342,6 +342,9 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
         msg = '; '.join((errs or warns)[:20]) or f'{len(active)} active tasks reference valid approvals'
         rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else ('WARN' if warns else 'PASS'), msg)
 
+    guarded(rep, 'CHK-UI-DESIGN-RECORD', ui_design_check, root, recs['task'], approvals)  # D-114
+    guarded(rep, 'CHK-UI-ROUND', ui_round_check, root, recs['task'])
+
     # CHK-DIFF-IN-SCOPE (AI-ORCH-003; warn only)
     if not (diff_base and task_id):
         rep.add('CHK-DIFF-IN-SCOPE', 'N/A', 'pass --diff-base and --task to compare changed files with a task')
@@ -624,6 +627,233 @@ def asvs_checks(rep, root, recs):
                 + (f'; missing: {", ".join(gap[:10])}' + (f' … {len(gap) - 10} more' if len(gap) > 10 else '') if gap else ''))
 
 
+UI_FILE = re.compile(r'\.(tsx|jsx|vue|svelte|css|scss|less|html|blade\.php|twig)$', re.I)
+CAPTURE = re.compile(r'(?<![\w./-])[\w./-]{1,300}\.(?:html|png|jpe?g|webp|svg)\b', re.I)
+EVIDENCE = re.compile(r'\.(?:html|png|jpe?g|webp|svg|md|txt|ya?ml|json)$', re.I)  # captures and accessibility snapshots
+K079_CRITERIA = ('Task clarity', 'Visual hierarchy', 'Layout and grouping', 'Typography and readability', 'Spacing', 'Colour and token use',
+                 'Information density', 'Component consistency', 'Navigation and orientation', 'Interaction and feedback', 'States', 'Responsive', 'Accessibility')
+DATE = re.compile(r'\b20\d\d-\d\d-\d\d\b')
+
+
+def library_ids():
+    """Entry IDs of the UI pattern library (K112)."""
+    try:
+        with open(os.path.join(KB, '08-references', 'ui-pattern-library.md'), encoding='utf-8') as f:
+            return set(re.findall(r'^### ([a-z-]+/[a-z0-9-]+)$', f.read(), re.M))
+    except OSError:
+        return set()
+
+
+def interface_specs(root):
+    """{relative path: text} of every docs/**/interface-spec*.md, wherever docs/ sits in the project."""
+    out = {}
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if not x.startswith('.') and x not in ('node_modules', 'vendor', 'dist', 'build')]
+        rel = os.path.relpath(d, root).replace(os.sep, '/')
+        if 'docs' not in rel.split('/'):
+            continue
+        for fn in files:
+            if fn.startswith('interface-spec') and fn.endswith('.md'):
+                try:
+                    with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
+                        out[f'{rel}/{fn}'] = f.read()
+                except OSError:
+                    continue  # reported as a specification that is not there
+    return out
+
+
+def inside(root, *parts):
+    """True for an existing file that stays in the project after links and `..` are resolved."""
+    p = os.path.realpath(os.path.join(root, *parts))
+    return p.startswith(os.path.realpath(root) + os.sep) and os.path.isfile(p)
+
+
+def spec_problems(root, path, text, known):
+    """Language-neutral signs that a specification rests on research and was drawn (UX-UI-015). Presence only."""
+    refs = {i for i in known if re.search(r'(?<![\w/-])' + re.escape(i) + r'(?![\w-])', text)}
+    for line in text.splitlines():
+        if DATE.search(line):  # UX-UI-012: a reference carries the date it was accessed
+            refs |= {u.rstrip('.,;') for u in re.findall(r'https?://[^\s)|>`"]+', line) if not re.search(r'//(localhost|127\.)', u)}
+    out = []
+    if len(refs) < 2:
+        out.append(f'{path}: {len(refs)} references (a K112 entry ID, or a URL with its access date on the same line)')
+    if not any(inside(root, b, c) for c in set(CAPTURE.findall(text)) for b in (os.path.dirname(path), '')):
+        out.append(f'{path}: links no mock-up or capture that exists')
+    return out
+
+
+def is_score(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v in (1, 2, 3, 4, 5)
+
+
+def guarded(rep, cid, check, root, tasks, *rest):
+    """A malformed record is this check's finding: name it, and still check the other tasks (CHK-SCHEMA-VALID names the field)."""
+    def readable(item):
+        try:
+            check(Report(), root, [item], *rest)
+            return True
+        except (TypeError, AttributeError, ValueError, KeyError):
+            return False
+
+    try:
+        return check(rep, root, tasks, *rest)  # each check adds its one row last, so a failure leaves none
+    except (TypeError, AttributeError, ValueError, KeyError):
+        bad = [item[1] for item in tasks if not readable(item)]
+    check(rep, root, [item for item in tasks if not any(item[1] is r for r in bad)], *rest)
+    row = rep.rows[-1]
+    rest_message = '' if row['status'] in ('PASS', 'N/A') else '; ' + row['message']
+    row.update(status='FAIL', message=f'malformed record, not checked: {", ".join(str(rid(r)) for r in bad)}{rest_message}')
+
+
+def ui_design_check(rep, root, tasks, approvals):
+    """CHK-UI-DESIGN-RECORD (UX-UI-010, UX-UI-015; D-114), report-only."""
+    live = [r for _, r in tasks if r.get('work_status') in ACTIVE and r.get('type') != 'AUDIT']
+    sub = [r for r in live if r.get('interface_change') == 'SUBSTANTIAL']
+    unset = [r for r in live if 'interface_change' not in r and r['work_status'] != 'DONE'  # finished work is not reopened
+             and any(UI_FILE.search(str(f)) for f in r.get('affected_files') or [])]
+    if not sub and not unset:
+        rep.add('CHK-UI-DESIGN-RECORD', 'N/A', 'no active task changes interface files or is marked SUBSTANTIAL')
+        return
+    errs, warns = [], [f'{rid(r)}: changes interface files but has no interface_change' for r in unset]
+    specs, known = (interface_specs(root), library_ids()) if sub else ({}, set())
+    for r in sub:
+        a = approvals.get(r.get('design_approval_id', ''))
+        ids = [str(x) for x in (a or {}).get('scope') or [] if str(x).startswith('DESIGN-')]
+        if not ids:
+            errs.append(f'{rid(r)}: SUBSTANTIAL without a design approval that lists a DESIGN- entry')
+            continue
+        mine = {p: t for p, t in specs.items() if any(re.search(re.escape(i) + r'(?![\w-])', t) for i in ids)}
+        if not mine:
+            errs.append(f'{rid(r)}: no docs/**/interface-spec*.md names {", ".join(ids)}')
+        for p, t in sorted(mine.items()):
+            warns += [f'{rid(r)}: {m}' for m in spec_problems(root, p, t, known)]
+    rep.add('CHK-UI-DESIGN-RECORD', 'FAIL' if errs else 'WARN' if warns else 'PASS',
+            '; '.join((errs + warns)[:20]) or f'{len(sub)} tasks of substantial interface work have an approved specification with references and mock-ups')
+
+
+def ui_round_check(rep, root, tasks):
+    """CHK-UI-ROUND (UX-UI-013; D-114), report-only: a verified interface task has a passed round whose scores meet
+    their thresholds and cite captures that exist. It cannot judge whether a score is right."""
+    done = [r for _, r in tasks if r.get('work_status') in ('VERIFIED', 'DONE') and r.get('interface_change') in ('SMALL', 'SUBSTANTIAL')]
+    if not done:
+        rep.add('CHK-UI-ROUND', 'N/A', 'no verified task with an interface change')
+        return
+    errs, warns = [], []
+    for r in done:
+        u, t = r.get('ui_round'), rid(r)
+        if not isinstance(u, dict):
+            errs.append(f'{t}: verified without a ui_round')
+            continue
+        if u.get('outcome') != 'PASSED':
+            errs.append(f'{t}: round outcome is {u.get("outcome")}')
+        if not u.get('sizes'):
+            errs.append(f'{t}: no rendered size')
+        crit = u.get('criteria') or []
+        rubric = u.get('rubric', 'K079')
+        if rubric == 'K079':
+            named = [c.get('criterion') for c in crit]
+            errs += [f'{t}: {n} is missing from the round' for n in K079_CRITERIA if n not in named]
+        elif not inside(root, str(rubric)):
+            errs.append(f'{t}: the project criteria {rubric} do not exist in the project')
+        if not any(is_score(c.get('result')) for c in crit):
+            errs.append(f'{t}: no criterion was scored')
+        for c in crit:
+            n, v, need = c.get('criterion'), c.get('result'), c.get('threshold')
+            floor = (4 if n in K079_CRITERIA[:3] and r['interface_change'] == 'SUBSTANTIAL' else 3) if rubric == 'K079' else 1
+            if v == 'NOT_RUN':
+                errs.append(f'{t}: {n} is NOT_RUN')
+            elif v == 'NOT_APPLICABLE':
+                if not str(c.get('justification') or '').strip():
+                    errs.append(f'{t}: {n} is NOT_APPLICABLE without a justification')
+            elif not is_score(v):
+                errs.append(f'{t}: {n} has no valid result')
+            else:
+                if not is_score(need) or need < floor:
+                    errs.append(f'{t}: {n} has threshold {need}, the rubric asks for {floor}')
+                elif v < need:
+                    errs.append(f'{t}: {n} scored {v}, threshold {need}')
+                ev = c.get('evidence') or []
+                if not ev or not all(os.path.isfile(os.path.join(root, str(e))) and EVIDENCE.search(str(e))
+                                     and not os.path.basename(str(e)).startswith('interface-spec')
+                                     and 'registers' not in str(e).split('/') for e in ev):
+                    errs.append(f'{t}: {n} cites no capture, or one that does not exist')
+                elif not all(inside(root, str(e)) for e in ev):
+                    warns.append(f'{t}: {n} cites a capture outside the project')
+    rep.add('CHK-UI-ROUND', 'FAIL' if errs else 'WARN' if warns else 'PASS', '; '.join((errs + warns)[:20]) or f'{len(done)} verified interface tasks have a passed round with captures')
+
+
+def ui_self_test(base, today):
+    """Plant each violation on its own and require its own message, so that no branch passes unseen."""
+    problems = []
+    with tempfile.TemporaryDirectory() as td:
+        proj = os.path.join(td, 'ui')
+        shutil.copytree(os.path.join(base, 'good'), proj)
+        design, regs = os.path.join(proj, 'docs', 'design'), os.path.join(proj, 'docs', 'registers')
+        os.makedirs(os.path.join(design, 'mockups'))
+        open(os.path.join(td, 'out.png'), 'w').close()
+        for f in ('mockups/a.html', 'cap.png'):
+            open(os.path.join(design, f), 'w').close()
+        with open(os.path.join(regs, 'approvals', 'APR-UI-1.json'), 'w') as f:
+            json.dump({'id': 'APR-UI-1', 'approver': 'owner', 'scope': ['DESIGN-UI-1'], 'granted_at': '2026-11-10', 'expires_at': '2026-12-31'}, f)
+        tf = os.path.join(regs, 'tasks', 'TASK-001.json')
+        task = load_json(tf)
+        full = [{'criterion': n, 'result': 4, 'threshold': 4 if i < 3 else 3, 'evidence': ['docs/design/cap.png']} for i, n in enumerate(K079_CRITERIA)]
+        good_spec = 'DESIGN-UI-1\n`data-tables/filter-chips`\nhttps://example.com/x seen 2026-11-01\n[a](mockups/a.html)\n'
+
+        def case(name, want, text, cid, spec=good_spec, round_=None, **over):
+            with open(os.path.join(design, 'interface-spec.md'), 'w') as f:
+                f.write(spec)
+            rec = {**task, 'interface_change': 'SUBSTANTIAL', 'design_approval_id': 'APR-UI-1',
+                   'ui_round': {'outcome': 'PASSED', 'sizes': ['1440x900'], 'criteria': full, **(round_ or {})}, **over}
+            with open(tf, 'w') as f:
+                json.dump({k: v for k, v in rec.items() if v is not None}, f)
+            row = [r for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows if r['check'] == cid]
+            if len(row) != 1 or row[0]['status'] != want or text not in row[0]['message']:
+                problems.append(f'ui {name}: expected {cid} {want} with "{text}", got {row}')
+
+        rec_, rnd = 'CHK-UI-DESIGN-RECORD', 'CHK-UI-ROUND'
+        case('good record', 'PASS', '1 tasks', rec_)
+        case('good round', 'PASS', '1 verified', rnd)
+        case('no design approval', 'FAIL', 'without a design approval', rec_, design_approval_id=None)
+        case('approval without DESIGN-', 'FAIL', 'without a design approval', rec_, design_approval_id='APR-001')
+        case('spec names another set', 'FAIL', 'names DESIGN-UI-1', rec_, spec=good_spec.replace('DESIGN-UI-1', 'DESIGN-UI-10'))
+        case('one reference', 'WARN', '1 references', rec_, spec=good_spec.replace('`data-tables/filter-chips`', ''))
+        case('undated URL', 'WARN', '1 references', rec_, spec=good_spec.replace(' seen 2026-11-01', ''))
+        case('missing mock-up', 'WARN', 'links no mock-up', rec_, spec=good_spec.replace('a.html', 'b.html'))
+        case('unmarked interface file', 'WARN', 'no interface_change', rec_, interface_change=None, affected_files=['src/a.tsx'], work_status='IN_REVIEW')
+        case('finished before the field', 'N/A', 'no active task', rec_, interface_change=None, affected_files=['src/a.tsx'], work_status='DONE')
+        case('verified without the field', 'WARN', 'no interface_change', rec_, interface_change=None, affected_files=['src/a.tsx'], work_status='VERIFIED')
+        case('mock-up outside', 'WARN', 'links no mock-up', rec_, spec=good_spec.replace('mockups/a.html', '../../../out.png'))
+        case('no interface work', 'N/A', 'no active task', rec_, interface_change=None)
+        case('small change', 'PASS', '1 verified', rnd, interface_change='SMALL')
+        case('text only', 'N/A', 'no verified task', rnd, interface_change='NONE', ui_round=None)
+        case('no round', 'FAIL', 'without a ui_round', rnd, ui_round=None)
+        case('blocked round', 'FAIL', 'outcome is BLOCKED', rnd, round_={'outcome': 'BLOCKED'})
+        case('no size', 'FAIL', 'no rendered size', rnd, round_={'sizes': []})
+        case('nothing scored', 'FAIL', 'no criterion was scored', rnd, round_={'criteria': []})
+        for label, change, text in (('below threshold', {'result': 2}, 'scored 2, threshold 3'), ('not run', {'result': 'NOT_RUN'}, 'is NOT_RUN'),
+                                    ('unjustified', {'result': 'NOT_APPLICABLE'}, 'without a justification'), ('no evidence', {'evidence': []}, 'cites no capture'),
+                                    ('missing capture', {'evidence': ['docs/design/none.png']}, 'cites no capture'),
+                                    ('record as capture', {'evidence': ['docs/registers/tasks/TASK-001.json']}, 'cites no capture'),
+                                    ('specification as capture', {'evidence': ['docs/design/interface-spec.md']}, 'cites no capture'),
+                                    ('float below threshold', {'result': 2.0}, 'scored 2.0, threshold 3'), ('unknown result', {'result': 'fine'}, 'no valid result'),
+                                    ('lowered threshold', {'result': 2, 'threshold': 2}, 'the rubric asks for 3'), ('text threshold', {'threshold': '3'}, 'the rubric asks for 3')):
+            case(label, 'FAIL', text, rnd, round_={'criteria': full[:-1] + [{**full[-1], **change}]})
+        case('criterion left out', 'FAIL', 'States is missing', rnd, round_={'criteria': [c for c in full if c['criterion'] != 'States']})
+        low = [{**full[1], 'result': 3, 'threshold': 3} if c is full[1] else c for c in full]
+        case('three on a new screen', 'FAIL', 'the rubric asks for 4', rnd, round_={'criteria': low})
+        case('three on a small change', 'PASS', '1 verified', rnd, interface_change='SMALL', round_={'criteria': low})
+        case('own criteria', 'PASS', '1 verified', rnd, round_={'rubric': 'docs/design/interface-spec.md', 'criteria': full[:1]})
+        case('own criteria missing', 'FAIL', 'do not exist', rnd, round_={'rubric': 'docs/none.md', 'criteria': full[:1]})
+        case('malformed criteria', 'FAIL', 'malformed record, not checked: TASK-001', rnd, round_={'criteria': ['Spacing']})
+        case('malformed files', 'FAIL', 'malformed record, not checked: TASK-001', rec_, interface_change=None, affected_files=3, work_status='IN_REVIEW')
+        case('capture outside', 'WARN', 'outside the project', rnd, round_={'criteria': full[:-1] + [{**full[-1], 'evidence': ['../out.png']}]})
+        case('own criteria outside', 'FAIL', 'do not exist', rnd, round_={'rubric': '../out.png', 'criteria': full[:1]})
+        os.symlink('nowhere', os.path.join(design, 'interface-spec-old.md'))
+        case('unreadable specification beside a good one', 'PASS', '1 tasks', rec_)
+    return problems
+
+
 def design_approval_warnings(tasks, approvals, today):
     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
@@ -651,6 +881,7 @@ def self_test():
     today = '2026-11-17'
     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
+    problems += ui_self_test(base, today)  # D-114
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')

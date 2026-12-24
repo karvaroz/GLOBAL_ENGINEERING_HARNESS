@@ -1,0 +1,679 @@
+diff --git a/kb/03-standards/ux-ui-and-design-system.md b/kb/03-standards/ux-ui-and-design-system.md
+index 4077234..b328e5b 100644
+--- a/kb/03-standards/ux-ui-and-design-system.md
++++ b/kb/03-standards/ux-ui-and-design-system.md
+@@ -6,7 +6,7 @@ domains: [UX, UX-DS]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 7.0.0
++version: 7.0.1
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K010, K012, K013]
+@@ -195,7 +195,7 @@ Facts about users that neither the project nor the owner can supply are labelled
+ - **Status:** approved
+ - **Verification:** For each task of substantial interface work, the cited approval has a `DESIGN-` scope entry and the interface specification covers each listed item. Other interface tasks have a text mock-up or the exact edit.
+ - **Enforceability:** E-STRUCT
+-- **Checks:** CHK-APPROVAL-REF
++- **Checks:** CHK-APPROVAL-REF, CHK-UI-DESIGN-RECORD
+ - **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). First approved on 2026-11-18 as a SHOULD (D-64). Raised to MUST, with the definition of substantial interface work, the users' work, the visual direction and the structure added: approved by the KB maintainer on <approval date> (D-NEXT).
+ 
+ ### UX-UI-011 · MUST
+@@ -240,7 +240,7 @@ The verifier of a UI change (AI-VERIFY-001) scores it against the project's desi
+ - **Status:** approved
+ - **Verification:** The verification record lists each criterion, its score, threshold and evidence, and the round outcome.
+ - **Enforceability:** E-JUDG
+-- **Checks:** —
++- **Checks:** CHK-UI-ROUND
+ - **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed"). Comparison with the approved design, and NOT_RUN for what was not seen, added: approved by the KB maintainer on <approval date> (D-NEXT).
+ 
+ ### UX-UI-014 · MUST
+@@ -272,7 +272,7 @@ When fewer than 2 references can be reached, record the limitation (GOV-PRIN-020
+ - **Status:** approved
+ - **Verification:** The specification has a References section with 2 to 4 records or the recorded limitation, the directions with the recommendation, and links to the mock-ups.
+ - **Enforceability:** E-STRUCT
+-- **Checks:** —
++- **Checks:** CHK-UI-DESIGN-RECORD
+ - **Note:** Approved by the KB maintainer on <approval date> (D-NEXT).
+ 
+ ### UX-UI-016 · MUST
+diff --git a/kb/05-playbooks/implementation-and-verification.md b/kb/05-playbooks/implementation-and-verification.md
+index 4b09b16..cf6b886 100644
+--- a/kb/05-playbooks/implementation-and-verification.md
++++ b/kb/05-playbooks/implementation-and-verification.md
+@@ -6,7 +6,7 @@ domains: [GOV, AI-VERIFY, QA, CQ]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 4.0.0
++version: 5.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
+@@ -136,7 +136,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+    - **Changes requested:** set IN_PROGRESS with the reasons, and for a UI task the number of the design round, and stop. After the third FAILED design round of a UI task, unless the task sets another limit, set BLOCKED instead and escalate with the open findings (AI-ORCH-004).
+    - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
+    - **Pass:** set IMPLEMENTED_UNVERIFIED, then VERIFIED, with the evidence level and the environment. A DoD item covered by a waiver is recorded as WAIVED with the waiver ID.
+-6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm, and report with K099 T3. Update only the records the approval names. A change other records need once the task is accepted (for example an audit control row) goes into your verification report as a proposal; the approver, or the session that records DONE, applies it (D-63).
++6. **Record** the verdicts where the author recorded theirs, with the `dod` items you confirm and, for a UI task, the round in `ui_round` (K091), and report with K099 T3. Update only the records the approval names. A change other records need once the task is accepted (for example an audit control row) goes into your verification report as a proposal; the approver, or the session that records DONE, applies it (D-63).
+ 7. **Finalize** as the implementer's step 8: reconcile your own run's manifest and write T10. Never remove a resource from the implementer's manifest.
+ 
+ ### Approver
+@@ -169,7 +169,7 @@ Default locations apply only where the project has no owner artifact for that in
+ - [ ] Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)
+ - [ ] Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED
+ - [ ] Verifier: no reviewer is an author, and both are recorded
+-- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept
++- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report
+ - [ ] Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded
+ - [ ] Both roles: the run's manifest is reconciled and its T10 cleanup report is written (AI-ORCH-009, AI-ORCH-010)
+ - [ ] Approver: DONE only by the approver
+@@ -285,7 +285,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
+     "Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)",
+     "Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED",
+     "Verifier: no reviewer is an author, and both are recorded",
+-    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept",
++    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report",
+     "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",
+     "Both roles: the run's manifest is reconciled and its T10 cleanup report is written (AI-ORCH-009, AI-ORCH-010)",
+     "Approver: DONE only by the approver"
+diff --git a/kb/05-playbooks/project-planning.md b/kb/05-playbooks/project-planning.md
+index 972c780..205d96b 100755
+--- a/kb/05-playbooks/project-planning.md
++++ b/kb/05-playbooks/project-planning.md
+@@ -6,12 +6,12 @@ domains: [PLAN, AI-ORCH]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 1.0.2
++version: 2.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K070, K020, K022, K053, K013, K016, K091, K093]
+ related: [K076, K080, K083, K084]
+-sources: [D02, decision-log D-109]
++sources: [D02, decision-log D-109, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -98,7 +98,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 2. **Analyse the requirements** (K093). Read, record and check them per REQ-ENG-001…004. Existing code is not a completed requirement (GOV-EVID-003). Where K083 ran, use the requirements approved with its design set instead of writing them again.
+ 3. **Workstreams and epics** (PLAN-002). Typical streams include core logic, frontend/UX, backend/APIs, data, authentication and authorization, security and privacy, integrations, automation/AI, performance, testing, observability and documentation (**INFO**: adapt them to the project).
+ 4. **Priorities** (PLAN-003, GOV-VOC-003). Assign P0–P3 (K013) with a rationale; identify the critical path and apply the D-18 tie-break.
+-5. **Task breakdown** (PLAN-004, K091). Group tasks into **feature slices** (D-64): one feature through its data, API, interface, security and tests. Plan a slice to be verified (K082) before the next one starts (GOV-PRIN-004, GOV-TRC-006). Where Gate 1 applies (GOV-AUTH-012), plan from the approved design record (K083) and cite its approval in each task's `design_approval_id`.
++5. **Task breakdown** (PLAN-004, K091). Group tasks into **feature slices** (D-64): one feature through its data, API, interface, security and tests. Plan a slice to be verified (K082) before the next one starts (GOV-PRIN-004, GOV-TRC-006). Where Gate 1 applies (GOV-AUTH-012), plan from the approved design record (K083) and cite its approval in each task's `design_approval_id`. A task that changes an interface sets `interface_change` and, when it is SUBSTANTIAL, cites the design approval that UX-UI-010 asks for.
+ 6. **Delegation.** Classify each task (PLAN-005). Hand each delegation over as an assignment record (AI-ORCH-001), with no overlapping file scopes (AI-ORCH-002), as subagent assignments or self-contained briefs (AI-ORCH-007).
+ 7. **Dependency and readiness register** (PLAN-006).
+ 8. **Risk register** (PLAN-007).
+diff --git a/kb/05-playbooks/work-routing.md b/kb/05-playbooks/work-routing.md
+index e028493..3a205c4 100644
+--- a/kb/05-playbooks/work-routing.md
++++ b/kb/05-playbooks/work-routing.md
+@@ -6,7 +6,7 @@ domains: [GOV, AI-ORCH]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 2.0.0
++version: 3.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
+@@ -104,11 +104,11 @@ A request with several outcomes gets one route per outcome when they can land se
+ | LIGHT | Every LIGHT condition below holds | The LIGHT procedure below | The exact edit; acceptance |
+ | STANDARD | Anything else that changes tracked files | K070 (`targeted`) → record the request and write its task (below) → approval → K082 | Criteria and task together; acceptance |
+ 
+-A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091).
++A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091). On every track, whoever writes a task that touches an interface sets `interface_change`; a SUBSTANTIAL one also cites `design_approval_id`.
+ 
+ **Interface work.** UX-UI-010 defines substantial interface work, which is DESIGN_FIRST even when no data, contract or permission changes; K083 then follows its interface path. When the interface already exists, K079 runs before K083, limited to the screens in question, unless a current audit covers them. K083 takes over what K079 found instead of repeating it, and K079 then asks for no implementation approval: that request comes from K083. Every other interface change is STANDARD, or LIGHT for static text.
+ 
+-**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021) and `depends_on`, linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
++**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021), `depends_on` and, where the `ui` facet applies, `interface_change` (NONE for static text), linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
+ 
+ ### ASSESS: which playbook
+ 
+@@ -165,7 +165,7 @@ When a technology has no profile, say so in the report (GOV-PRIN-020).
+ 
+ 1. **Find** every place the edit applies to.
+ 2. **Ask once.** Show the exact edit and the files, and ask the approver to confirm it with an expiry or as "single use" (GOV-AUTH-014).
+-3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires, with `author`, `acceptance_criteria`, `affected_files`, `depends_on` (empty if none) and `tests` (the checks that cover the change).
++3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires, with `author`, `acceptance_criteria`, `affected_files`, `depends_on` (empty if none), `tests` (the checks that cover the change) and, where the `ui` facet applies, `interface_change` NONE.
+ 4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
+ 5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level`, `accepted_by` and the `dod` items for review and verification (U3, U4), moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
+ 
+diff --git a/kb/06-schemas/task.schema.json b/kb/06-schemas/task.schema.json
+index ff75a3a..fe1a7d3 100755
+--- a/kb/06-schemas/task.schema.json
++++ b/kb/06-schemas/task.schema.json
+@@ -306,6 +306,88 @@
+       "pattern": "^APR-[A-Za-z0-9-]+$",
+       "description": "The approval of the design set this task builds on (GOV-AUTH-012, D-64)"
+     },
++    "interface_change": {
++      "enum": [
++        "NONE",
++        "SMALL",
++        "SUBSTANTIAL"
++      ],
++      "description": "NONE: no effect on a user interface, or static text only. SUBSTANTIAL: substantial interface work as UX-UI-010 defines it. SMALL: any other interface change (D-NEXT)"
++    },
++    "ui_round": {
++      "type": "object",
++      "description": "The verifier's latest design round (UX-UI-013, K079 Roles; D-NEXT)",
++      "additionalProperties": false,
++      "required": [
++        "outcome",
++        "sizes",
++        "criteria"
++      ],
++      "properties": {
++        "rubric": {
++          "type": "string",
++          "minLength": 1,
++          "description": "K079 (the default when absent) or the path of the project's own design criteria"
++        },
++        "outcome": {
++          "$ref": "common.defs.schema.json#/$defs/test_result"
++        },
++        "sizes": {
++          "type": "array",
++          "description": "Viewport sizes the verifier rendered, for example 1440x900",
++          "items": {
++            "type": "string",
++            "pattern": "^[0-9]+x[0-9]+$"
++          }
++        },
++        "criteria": {
++          "type": "array",
++          "items": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "criterion",
++              "result",
++              "threshold"
++            ],
++            "properties": {
++              "criterion": {
++                "type": "string",
++                "minLength": 1
++              },
++              "result": {
++                "enum": [
++                  1,
++                  2,
++                  3,
++                  4,
++                  5,
++                  "NOT_RUN",
++                  "NOT_APPLICABLE"
++                ]
++              },
++              "threshold": {
++                "type": "integer",
++                "minimum": 2,
++                "maximum": 5
++              },
++              "evidence": {
++                "type": "array",
++                "description": "Paths of the captures or accessibility snapshots the score rests on",
++                "items": {
++                  "type": "string",
++                  "minLength": 1
++                }
++              },
++              "justification": {
++                "type": "string",
++                "minLength": 1
++              }
++            }
++          }
++        }
++      }
++    },
+     "waiver_ids": {
+       "type": "array",
+       "items": {
+diff --git a/kb/07-checks/check-catalog.md b/kb/07-checks/check-catalog.md
+index 1868567..5a361f2 100644
+--- a/kb/07-checks/check-catalog.md
++++ b/kb/07-checks/check-catalog.md
+@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 2.15.1
++version: 2.16.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-24
+ depends_on: [K011, K012, K013, K015, K048]
+ related: [K062, K111, K045, K025]
+-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113]
++sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -89,6 +89,8 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
+ | CHK-WAIVER-DUE | GOV-EXC-003, GOV-EXC-004 | — (new, D-108) | Report-only | `check_outputs.py`: WARN for each waiver in the register past its `expires_at` or `review_at`. An expired waiver that a suppression or licence still relies on fails in `check_project.py` |
+ | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
+ | CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
++| CHK-UI-DESIGN-RECORD | UX-UI-010, UX-UI-015 | — (new, D-NEXT) | Report-only | `check_outputs.py`: FAIL when a task marked `interface_change` SUBSTANTIAL cites no design approval with a `DESIGN-` entry, or no `docs/**/interface-spec*.md` names that entry; WARN when the specification has fewer than two references (a K112 entry ID, or a URL with its access date on the same line) or links no mock-up that exists, and when a task changes interface files without `interface_change`. It proves presence, not quality. Known limits: it warns on text mock-ups, and it does not find a specification kept outside `docs/` or under another name. Blocking after two real projects with every result triaged |
++| CHK-UI-ROUND | UX-UI-013 | — (new, D-NEXT) | Report-only | `check_outputs.py`: a VERIFIED or DONE task with an interface change has a PASSED `ui_round`: at least one rendered size and one scored criterion, every criterion of the K079 rubric present and no threshold below the K079 one (neither is tested when `rubric` names a file with the project criteria), every score at or above its threshold and citing a file that exists, nothing NOT_RUN, every NOT_APPLICABLE justified. Whether a score is right stays a judgement (UX-UI-013, K082 Approver). Blocking on the same condition |
+ | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records |
+ | CHK-RUN-CLEANUP | AI-ORCH-008, AI-ORCH-009, AI-ORCH-010 | — (new, D-80) | Report-only | A run's resource manifest and its T10 cleanup report: every manifest entry appears in T10 with an outcome, every removal passed the AI-ORCH-009 checks, nothing removed lacks a manifest entry. `kb/tools/run_cleanup.py` writes T10 from the manifest, so a report it wrote meets the first and third conditions by construction; a hand-written T10 is checked in review. No separate checker yet |
+ 
+diff --git a/kb/tools/check_outputs.py b/kb/tools/check_outputs.py
+index fe29692..f65f04d 100644
+--- a/kb/tools/check_outputs.py
++++ b/kb/tools/check_outputs.py
+@@ -342,6 +342,9 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
+         msg = '; '.join((errs or warns)[:20]) or f'{len(active)} active tasks reference valid approvals'
+         rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else ('WARN' if warns else 'PASS'), msg)
+ 
++    guarded(rep, 'CHK-UI-DESIGN-RECORD', ui_design_check, root, recs['task'], approvals)  # D-NEXT
++    guarded(rep, 'CHK-UI-ROUND', ui_round_check, root, recs['task'])
++
+     # CHK-DIFF-IN-SCOPE (AI-ORCH-003; warn only)
+     if not (diff_base and task_id):
+         rep.add('CHK-DIFF-IN-SCOPE', 'N/A', 'pass --diff-base and --task to compare changed files with a task')
+@@ -624,6 +627,207 @@ def asvs_checks(rep, root, recs):
+                 + (f'; missing: {", ".join(gap[:10])}' + (f' … {len(gap) - 10} more' if len(gap) > 10 else '') if gap else ''))
+ 
+ 
++UI_FILE = re.compile(r'\.(tsx|jsx|vue|svelte|css|scss|less|html|blade\.php|twig)$', re.I)
++CAPTURE = re.compile(r'[\w./-]+\.(?:html|png|jpe?g|webp|svg)\b', re.I)
++K079_CRITERIA = ('Task clarity', 'Visual hierarchy', 'Layout and grouping', 'Typography and readability', 'Spacing', 'Colour and token use',
++                 'Information density', 'Component consistency', 'Navigation and orientation', 'Interaction and feedback', 'States', 'Responsive', 'Accessibility')
++DATE = re.compile(r'\b20\d\d-\d\d-\d\d\b')
++
++
++def library_ids():
++    """Entry IDs of the UI pattern library (K112)."""
++    try:
++        with open(os.path.join(KB, '08-references', 'ui-pattern-library.md'), encoding='utf-8') as f:
++            return set(re.findall(r'^### ([a-z-]+/[a-z0-9-]+)$', f.read(), re.M))
++    except OSError:
++        return set()
++
++
++def interface_specs(root):
++    """{relative path: text} of every docs/**/interface-spec*.md, wherever docs/ sits in the project."""
++    out = {}
++    for d, dirs, files in os.walk(root):
++        dirs[:] = [x for x in dirs if not x.startswith('.') and x not in ('node_modules', 'vendor', 'dist', 'build')]
++        rel = os.path.relpath(d, root).replace(os.sep, '/')
++        if 'docs' not in rel.split('/'):
++            continue
++        for fn in files:
++            if fn.startswith('interface-spec') and fn.endswith('.md'):
++                with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
++                    out[f'{rel}/{fn}'] = f.read()
++    return out
++
++
++def spec_problems(root, path, text, known):
++    """Language-neutral signs that a specification rests on research and was drawn (UX-UI-015). Presence only."""
++    refs = {i for i in known if re.search(r'(?<![\w/-])' + re.escape(i) + r'(?![\w-])', text)}
++    for line in text.splitlines():
++        if DATE.search(line):  # UX-UI-012: a reference carries the date it was accessed
++            refs |= {u.rstrip('.,;') for u in re.findall(r'https?://[^\s)|>`"]+', line) if not re.search(r'//(localhost|127\.)', u)}
++    out = []
++    if len(refs) < 2:
++        out.append(f'{path}: {len(refs)} references (a K112 entry ID, or a URL with its access date on the same line)')
++    base = os.path.dirname(os.path.join(root, path))
++    if not any(os.path.isfile(os.path.join(b, c)) for c in CAPTURE.findall(text) for b in (base, root)):
++        out.append(f'{path}: links no mock-up or capture that exists')
++    return out
++
++
++def is_score(v):
++    return isinstance(v, (int, float)) and not isinstance(v, bool) and v in (1, 2, 3, 4, 5)
++
++
++def guarded(rep, cid, check, root, tasks, *rest):
++    """A malformed record is this check's finding: name it, and still check the other tasks (CHK-SCHEMA-VALID names the field)."""
++    def readable(item):
++        try:
++            check(Report(), root, [item], *rest)
++            return True
++        except (TypeError, AttributeError, ValueError, KeyError):
++            return False
++
++    bad = [item[1] for item in tasks if not readable(item)]
++    check(rep, root, [item for item in tasks if not any(item[1] is r for r in bad)], *rest)
++    if bad:
++        row = rep.rows[-1]
++        rest_message = '' if row['status'] in ('PASS', 'N/A') else '; ' + row['message']
++        row.update(status='FAIL', message=f'malformed record, not checked: {", ".join(rid(r) for r in bad)}{rest_message}')
++
++
++def ui_design_check(rep, root, tasks, approvals):
++    """CHK-UI-DESIGN-RECORD (UX-UI-010, UX-UI-015; D-NEXT), report-only."""
++    live = [r for _, r in tasks if r.get('work_status') in ACTIVE and r.get('type') != 'AUDIT']
++    sub = [r for r in live if r.get('interface_change') == 'SUBSTANTIAL']
++    unset = [r for r in live if 'interface_change' not in r and any(UI_FILE.search(str(f)) for f in r.get('affected_files') or [])]
++    if not sub and not unset:
++        rep.add('CHK-UI-DESIGN-RECORD', 'N/A', 'no active task changes interface files or is marked SUBSTANTIAL')
++        return
++    errs, warns = [], [f'{rid(r)}: changes interface files but has no interface_change' for r in unset]
++    specs, known = (interface_specs(root), library_ids()) if sub else ({}, set())
++    for r in sub:
++        a = approvals.get(r.get('design_approval_id', ''))
++        ids = [str(x) for x in (a or {}).get('scope') or [] if str(x).startswith('DESIGN-')]
++        if not ids:
++            errs.append(f'{rid(r)}: SUBSTANTIAL without a design approval that lists a DESIGN- entry')
++            continue
++        mine = {p: t for p, t in specs.items() if any(re.search(re.escape(i) + r'(?![\w-])', t) for i in ids)}
++        if not mine:
++            errs.append(f'{rid(r)}: no docs/**/interface-spec*.md names {", ".join(ids)}')
++        for p, t in sorted(mine.items()):
++            warns += [f'{rid(r)}: {m}' for m in spec_problems(root, p, t, known)]
++    rep.add('CHK-UI-DESIGN-RECORD', 'FAIL' if errs else 'WARN' if warns else 'PASS',
++            '; '.join((errs + warns)[:20]) or f'{len(sub)} tasks of substantial interface work have an approved specification with references and mock-ups')
++
++
++def ui_round_check(rep, root, tasks):
++    """CHK-UI-ROUND (UX-UI-013; D-NEXT), report-only: a verified interface task has a passed round whose scores meet
++    their thresholds and cite captures that exist. It cannot judge whether a score is right."""
++    done = [r for _, r in tasks if r.get('work_status') in ('VERIFIED', 'DONE') and r.get('interface_change') in ('SMALL', 'SUBSTANTIAL')]
++    if not done:
++        rep.add('CHK-UI-ROUND', 'N/A', 'no verified task with an interface change')
++        return
++    errs = []
++    for r in done:
++        u, t = r.get('ui_round'), rid(r)
++        if not isinstance(u, dict):
++            errs.append(f'{t}: verified without a ui_round')
++            continue
++        if u.get('outcome') != 'PASSED':
++            errs.append(f'{t}: round outcome is {u.get("outcome")}')
++        if not u.get('sizes'):
++            errs.append(f'{t}: no rendered size')
++        crit = u.get('criteria') or []
++        rubric = u.get('rubric', 'K079')
++        if rubric == 'K079':
++            named = [c.get('criterion') for c in crit]
++            errs += [f'{t}: {n} is missing from the round' for n in K079_CRITERIA if n not in named]
++        elif not os.path.isfile(os.path.join(root, str(rubric))):
++            errs.append(f'{t}: the project criteria {rubric} do not exist')
++        if not any(is_score(c.get('result')) for c in crit):
++            errs.append(f'{t}: no criterion was scored')
++        for c in crit:
++            n, v, need = c.get('criterion'), c.get('result'), c.get('threshold')
++            floor = (4 if n in K079_CRITERIA[:3] and r['interface_change'] == 'SUBSTANTIAL' else 3) if rubric == 'K079' else 1
++            if v == 'NOT_RUN':
++                errs.append(f'{t}: {n} is NOT_RUN')
++            elif v == 'NOT_APPLICABLE':
++                if not str(c.get('justification') or '').strip():
++                    errs.append(f'{t}: {n} is NOT_APPLICABLE without a justification')
++            elif not is_score(v):
++                errs.append(f'{t}: {n} has no valid result')
++            else:
++                if not is_score(need) or need < floor:
++                    errs.append(f'{t}: {n} has threshold {need}, the rubric asks for {floor}')
++                elif v < need:
++                    errs.append(f'{t}: {n} scored {v}, threshold {need}')
++                ev = c.get('evidence') or []
++                if not ev or not all(os.path.isfile(os.path.join(root, str(e))) for e in ev):
++                    errs.append(f'{t}: {n} cites no capture, or one that does not exist')
++    rep.add('CHK-UI-ROUND', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(done)} verified interface tasks have a passed round with captures')
++
++
++def ui_self_test(base, today):
++    """Plant each violation on its own and require its own message, so that no branch passes unseen."""
++    problems = []
++    with tempfile.TemporaryDirectory() as td:
++        proj = os.path.join(td, 'ui')
++        shutil.copytree(os.path.join(base, 'good'), proj)
++        design, regs = os.path.join(proj, 'docs', 'design'), os.path.join(proj, 'docs', 'registers')
++        os.makedirs(os.path.join(design, 'mockups'))
++        for f in ('mockups/a.html', 'cap.png'):
++            open(os.path.join(design, f), 'w').close()
++        with open(os.path.join(regs, 'approvals', 'APR-UI-1.json'), 'w') as f:
++            json.dump({'id': 'APR-UI-1', 'approver': 'owner', 'scope': ['DESIGN-UI-1'], 'granted_at': '2026-11-10', 'expires_at': '2026-12-31'}, f)
++        tf = os.path.join(regs, 'tasks', 'TASK-001.json')
++        task = load_json(tf)
++        full = [{'criterion': n, 'result': 4, 'threshold': 4 if i < 3 else 3, 'evidence': ['docs/design/cap.png']} for i, n in enumerate(K079_CRITERIA)]
++        good_spec = 'DESIGN-UI-1\n`data-tables/filter-chips`\nhttps://example.com/x seen 2026-11-01\n[a](mockups/a.html)\n'
++
++        def case(name, want, text, cid, spec=good_spec, round_=None, **over):
++            with open(os.path.join(design, 'interface-spec.md'), 'w') as f:
++                f.write(spec)
++            rec = {**task, 'interface_change': 'SUBSTANTIAL', 'design_approval_id': 'APR-UI-1',
++                   'ui_round': {'outcome': 'PASSED', 'sizes': ['1440x900'], 'criteria': full, **(round_ or {})}, **over}
++            with open(tf, 'w') as f:
++                json.dump({k: v for k, v in rec.items() if v is not None}, f)
++            row = [r for r in run(proj, 'docs/registers', ['docs'], None, None, today).rows if r['check'] == cid]
++            if len(row) != 1 or row[0]['status'] != want or text not in row[0]['message']:
++                problems.append(f'ui {name}: expected {cid} {want} with "{text}", got {row}')
++
++        rec_, rnd = 'CHK-UI-DESIGN-RECORD', 'CHK-UI-ROUND'
++        case('good record', 'PASS', '1 tasks', rec_)
++        case('good round', 'PASS', '1 verified', rnd)
++        case('no design approval', 'FAIL', 'without a design approval', rec_, design_approval_id=None)
++        case('approval without DESIGN-', 'FAIL', 'without a design approval', rec_, design_approval_id='APR-001')
++        case('spec names another set', 'FAIL', 'names DESIGN-UI-1', rec_, spec=good_spec.replace('DESIGN-UI-1', 'DESIGN-UI-10'))
++        case('one reference', 'WARN', '1 references', rec_, spec=good_spec.replace('`data-tables/filter-chips`', ''))
++        case('undated URL', 'WARN', '1 references', rec_, spec=good_spec.replace(' seen 2026-11-01', ''))
++        case('missing mock-up', 'WARN', 'links no mock-up', rec_, spec=good_spec.replace('a.html', 'b.html'))
++        case('unmarked interface file', 'WARN', 'no interface_change', rec_, interface_change=None, affected_files=['src/a.tsx'])
++        case('no interface work', 'N/A', 'no active task', rec_, interface_change=None)
++        case('small change', 'PASS', '1 verified', rnd, interface_change='SMALL')
++        case('text only', 'N/A', 'no verified task', rnd, interface_change='NONE', ui_round=None)
++        case('no round', 'FAIL', 'without a ui_round', rnd, ui_round=None)
++        case('blocked round', 'FAIL', 'outcome is BLOCKED', rnd, round_={'outcome': 'BLOCKED'})
++        case('no size', 'FAIL', 'no rendered size', rnd, round_={'sizes': []})
++        case('nothing scored', 'FAIL', 'no criterion was scored', rnd, round_={'criteria': []})
++        for label, change, text in (('below threshold', {'result': 2}, 'scored 2, threshold 3'), ('not run', {'result': 'NOT_RUN'}, 'is NOT_RUN'),
++                                    ('unjustified', {'result': 'NOT_APPLICABLE'}, 'without a justification'), ('no evidence', {'evidence': []}, 'cites no capture'),
++                                    ('missing capture', {'evidence': ['docs/design/none.png']}, 'cites no capture'),
++                                    ('float below threshold', {'result': 2.0}, 'scored 2.0, threshold 3'), ('unknown result', {'result': 'fine'}, 'no valid result'),
++                                    ('lowered threshold', {'result': 2, 'threshold': 2}, 'the rubric asks for 3'), ('text threshold', {'threshold': '3'}, 'the rubric asks for 3')):
++            case(label, 'FAIL', text, rnd, round_={'criteria': full[:-1] + [{**full[-1], **change}]})
++        case('criterion left out', 'FAIL', 'States is missing', rnd, round_={'criteria': [c for c in full if c['criterion'] != 'States']})
++        low = [{**full[1], 'result': 3, 'threshold': 3} if c is full[1] else c for c in full]
++        case('three on a new screen', 'FAIL', 'the rubric asks for 4', rnd, round_={'criteria': low})
++        case('three on a small change', 'PASS', '1 verified', rnd, interface_change='SMALL', round_={'criteria': low})
++        case('own criteria', 'PASS', '1 verified', rnd, round_={'rubric': 'docs/design/interface-spec.md', 'criteria': full[:1]})
++        case('own criteria missing', 'FAIL', 'do not exist', rnd, round_={'rubric': 'docs/none.md', 'criteria': full[:1]})
++        case('malformed criteria', 'FAIL', 'malformed record, not checked: TASK-001', rnd, round_={'criteria': ['Spacing']})
++        case('malformed files', 'FAIL', 'malformed record, not checked: TASK-001', rec_, interface_change=None, affected_files=3)
++    return problems
++
++
+ def design_approval_warnings(tasks, approvals, today):
+     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
+     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
+@@ -651,6 +855,7 @@ def self_test():
+     today = '2026-11-17'
+     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
+     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
++    problems += ui_self_test(base, today)  # D-NEXT
+     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
+         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
+             problems.append(f'good: {cid} did not PASS')
+diff --git a/kb/tools/fixtures/task/invalid-interface-change-value.json b/kb/tools/fixtures/task/invalid-interface-change-value.json
+new file mode 100644
+index 0000000..d0456b6
+--- /dev/null
++++ b/kb/tools/fixtures/task/invalid-interface-change-value.json
+@@ -0,0 +1,39 @@
++{
++  "id": "TASK-010",
++  "title": "Add ownership check to GET /orders/:id",
++  "objective": "Close FND-001",
++  "type": "SECURITY_FIX",
++  "domain": "SEC-AUTHZ",
++  "priority": "P0",
++  "complexity": "LOW",
++  "effort": "S",
++  "work_status": "DONE",
++  "finding_ids": [
++    "FND-001"
++  ],
++  "affected_files": [
++    "src/api/orders.ts",
++    "tests/api/orders.test.ts"
++  ],
++  "proposed_solution": "Filter by owner_id from session.",
++  "acceptance_criteria": [
++    "Non-owner receives 404",
++    "Owner receives order"
++  ],
++  "tests": [
++    "TC-014"
++  ],
++  "approval_id": "APR-001",
++  "author": "agent:impl-1",
++  "reviewer": "agent:review-2",
++  "evidence_level": "VERIFIED_LOCAL",
++  "evidence": [
++    {
++      "kind": "test_run",
++      "ref": "RUN-2026-11-12-03",
++      "environment": "local"
++    }
++  ],
++  "accepted_by": "human:approver-1",
++  "interface_change": "BIG"
++}
+diff --git a/kb/tools/fixtures/task/invalid-ui-round-score.json b/kb/tools/fixtures/task/invalid-ui-round-score.json
+new file mode 100644
+index 0000000..1b72de6
+--- /dev/null
++++ b/kb/tools/fixtures/task/invalid-ui-round-score.json
+@@ -0,0 +1,63 @@
++{
++  "id": "TASK-010",
++  "title": "Add ownership check to GET /orders/:id",
++  "objective": "Close FND-001",
++  "type": "SECURITY_FIX",
++  "domain": "SEC-AUTHZ",
++  "priority": "P0",
++  "complexity": "LOW",
++  "effort": "S",
++  "work_status": "DONE",
++  "finding_ids": [
++    "FND-001"
++  ],
++  "affected_files": [
++    "src/api/orders.ts",
++    "tests/api/orders.test.ts"
++  ],
++  "proposed_solution": "Filter by owner_id from session.",
++  "acceptance_criteria": [
++    "Non-owner receives 404",
++    "Owner receives order"
++  ],
++  "tests": [
++    "TC-014"
++  ],
++  "approval_id": "APR-001",
++  "author": "agent:impl-1",
++  "reviewer": "agent:review-2",
++  "evidence_level": "VERIFIED_LOCAL",
++  "evidence": [
++    {
++      "kind": "test_run",
++      "ref": "RUN-2026-11-12-03",
++      "environment": "local"
++    }
++  ],
++  "accepted_by": "human:approver-1",
++  "interface_change": "SUBSTANTIAL",
++  "ui_round": {
++    "outcome": "PASSED",
++    "sizes": [
++      "1440x900",
++      "390x844"
++    ],
++    "rubric": "docs/design/criteria.md",
++    "criteria": [
++      {
++        "criterion": "Visual hierarchy",
++        "result": 7,
++        "threshold": 4,
++        "evidence": [
++          "docs/reviews/ux/orders-1440.png"
++        ]
++      },
++      {
++        "criterion": "Navigation and orientation",
++        "result": "NOT_APPLICABLE",
++        "threshold": 3,
++        "justification": "The change does not touch navigation"
++      }
++    ]
++  }
++}
+diff --git a/kb/tools/fixtures/task/valid-ui-round.json b/kb/tools/fixtures/task/valid-ui-round.json
+new file mode 100644
+index 0000000..387d0e2
+--- /dev/null
++++ b/kb/tools/fixtures/task/valid-ui-round.json
+@@ -0,0 +1,64 @@
++{
++  "id": "TASK-010",
++  "title": "Add ownership check to GET /orders/:id",
++  "objective": "Close FND-001",
++  "type": "SECURITY_FIX",
++  "domain": "SEC-AUTHZ",
++  "priority": "P0",
++  "complexity": "LOW",
++  "effort": "S",
++  "work_status": "DONE",
++  "finding_ids": [
++    "FND-001"
++  ],
++  "affected_files": [
++    "src/api/orders.ts",
++    "tests/api/orders.test.ts"
++  ],
++  "proposed_solution": "Filter by owner_id from session.",
++  "acceptance_criteria": [
++    "Non-owner receives 404",
++    "Owner receives order"
++  ],
++  "tests": [
++    "TC-014"
++  ],
++  "approval_id": "APR-001",
++  "author": "agent:impl-1",
++  "reviewer": "agent:review-2",
++  "evidence_level": "VERIFIED_LOCAL",
++  "evidence": [
++    {
++      "kind": "test_run",
++      "ref": "RUN-2026-11-12-03",
++      "environment": "local"
++    }
++  ],
++  "accepted_by": "human:approver-1",
++  "interface_change": "SUBSTANTIAL",
++  "design_approval_id": "APR-DES-1",
++  "ui_round": {
++    "outcome": "PASSED",
++    "sizes": [
++      "1440x900",
++      "390x844"
++    ],
++    "rubric": "docs/design/criteria.md",
++    "criteria": [
++      {
++        "criterion": "Visual hierarchy",
++        "result": 4,
++        "threshold": 4,
++        "evidence": [
++          "docs/reviews/ux/orders-1440.png"
++        ]
++      },
++      {
++        "criterion": "Navigation and orientation",
++        "result": "NOT_APPLICABLE",
++        "threshold": 3,
++        "justification": "The change does not touch navigation"
++      }
++    ]
++  }
++}

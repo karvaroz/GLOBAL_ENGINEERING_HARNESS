@@ -306,6 +306,88 @@
       "pattern": "^APR-[A-Za-z0-9-]+$",
       "description": "The approval of the design set this task builds on (GOV-AUTH-012, D-64)"
     },
+    "interface_change": {
+      "enum": [
+        "NONE",
+        "SMALL",
+        "SUBSTANTIAL"
+      ],
+      "description": "NONE: no effect on a user interface, or static text only. SUBSTANTIAL: substantial interface work as UX-UI-010 defines it. SMALL: any other interface change (D-114)"
+    },
+    "ui_round": {
+      "type": "object",
+      "description": "The verifier's latest design round (UX-UI-013, K079 Roles; D-114)",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "sizes",
+        "criteria"
+      ],
+      "properties": {
+        "rubric": {
+          "type": "string",
+          "minLength": 1,
+          "description": "K079 (the default when absent) or the path of the project's own design criteria"
+        },
+        "outcome": {
+          "$ref": "common.defs.schema.json#/$defs/test_result"
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Viewport sizes the verifier rendered, for example 1440x900",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+x[0-9]+$"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterion",
+              "result",
+              "threshold"
+            ],
+            "properties": {
+              "criterion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  "NOT_RUN",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "threshold": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 5
+              },
+              "evidence": {
+                "type": "array",
+                "description": "Paths of the captures or accessibility snapshots the score rests on",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "justification": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
     "waiver_ids": {
       "type": "array",
       "items": {

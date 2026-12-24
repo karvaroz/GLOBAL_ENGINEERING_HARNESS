@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.4.1
+version: 1.6.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114]
 supersedes: []
 ---
 
@@ -78,6 +78,8 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 9. Remaining tasks
 10. Recommended next steps
 
+For a UI task, section 7 also links the captures per size and state, and section 8 lists the deviations from the approved design (UX-UI-016), or "none".
+
 **Verification variant (D-55).** A verifier's report (K082) uses these sections instead of sections 2–7; sections 1 and 8–10 above still apply:
 
 1. Verdict and resulting status (VERIFIED, BLOCKED or IN_PROGRESS), with `review_outcome` and `verification_outcome` (K091)
@@ -86,6 +88,7 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 4. Runs performed (K016 run IDs), including "fails before, passes after"
 5. Defects and concerns, each with its severity
 6. Records changed, and what would unblock a BLOCKED task
+7. For a UI task, the design round (UX-UI-013): the captures first, before and after, per size and state, beside the approved design; then the table with the columns Criterion, Score or NOT_RUN, Threshold, Evidence and Finding; then the round outcome and the advisory points
 
 ## T4 — Executive summary block (union of D03 §11, D08 §9, D09 §9, D07 FINAL REPORT)
 
@@ -169,11 +172,17 @@ T6–T9 are the design-record templates of K083. They live in `docs/design/` (DO
 
 ## T9 — Interface specification
 
-- User journeys, by role
+- Users and their work (UX-UI-010): who, goal, frequency and experience, decisions and the information each needs, obstacles; assumptions labelled
+- User journeys, by role: first use, later use, alternative and error paths
+- References (UX-UI-012, UX-UI-015): per reference, the K112 entry ID, or the URL and the date accessed on one line; screen or component studied, what works and why, when it fits and does not, what is adapted; for a template or library also its licence and cost class
+- Directions (UX-UI-015): each with its structure, trade-offs and mock-up; the recommended one, the reasons, and the one the approver chose
+- Visual direction (UX-UI-010): what is seen first and second, the primary action, type scale, colour roles, spacing and grid, radii and elevation, icons, density, as tokens (UX-DS-003)
+- Structural choices, each with its reason
 - Navigation structure
 - Per screen (UX-UI-010): purpose; the operations it uses (T8); loading, empty, error and success states; validation messages; role differences; responsive behaviour
 - Components used from the design system (UX-DS-001), and new components needed
 - Accessibility checks (K044)
-- Text mock-ups or wireframe references
+- Mock-ups: links to the files and captures at each supported size, or text mock-ups with the statement that nothing was rendered
+- Sections on references, directions and visual direction are NOT_APPLICABLE where the work is not substantial interface work
 - Open decisions for the owner
 - Limitations

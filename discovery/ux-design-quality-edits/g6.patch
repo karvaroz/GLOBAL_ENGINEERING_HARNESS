@@ -1,0 +1,257 @@
+diff --git a/kb/05-playbooks/system-design.md b/kb/05-playbooks/system-design.md
+index 5656796..3d532c0 100644
+--- a/kb/05-playbooks/system-design.md
++++ b/kb/05-playbooks/system-design.md
+@@ -123,7 +123,7 @@ Work through the steps in this order: each step uses the ones before it (D-64).
+ 
+ 1. **Users and their work.** Answer the users and journey items of UX-UI-010 from the requirements, the project and the owner. Ask the owner only what would change the design (GOV-PRIN-015); label the rest `ASSUMPTION`.
+ 2. **Research** (UX-UI-015). Follow the method and the limits of K079 step 5: K112 first, then the live web for the gaps. Pick references by the user's task, not by looks.
+-3. **Directions** (UX-UI-015). Start from the project's own components, or from a template that fits the stack and that part 2 recorded. Write each mock-up as a self-contained HTML file with the project's token values, realistic synthetic content and no external requests, and capture it with a browser tool (K111) at the supported sizes. Look at the captures, and correct a mock-up that fails the K079 design criteria before showing it. A mock-up is a design record: the application never imports it.
++3. **Directions** (UX-UI-015). Start from the project's own components, or from a template that fits the stack and that part 2 recorded. Write each mock-up as a self-contained HTML file with the project's token values, realistic synthetic content and no external requests, and capture it with a browser tool (K111) at the supported sizes. If the tool refuses `file://` pages, serve only the mock-ups folder on 127.0.0.1 for the capture, record that process in the manifest (AI-ORCH-008) and stop it afterwards; do not switch off the tool's file restrictions. Look at the captures, and correct a mock-up that fails the K079 design criteria before showing it. A mock-up is a design record: the application never imports it.
+ 4. **Specification** (UX-UI-010, K099 T9) for the recommended direction. Where the project has no design system, list the token values the direction needs; the first implementation task creates the token source from them (UX-DS-003).
+ 
+ In step 8, show the captures and ask the approver to choose a direction. If they choose another one, rewrite the specification for it before the approval is recorded.
+diff --git a/kb/05-playbooks/work-routing.md b/kb/05-playbooks/work-routing.md
+index 3a205c4..6bc7418 100644
+--- a/kb/05-playbooks/work-routing.md
++++ b/kb/05-playbooks/work-routing.md
+@@ -108,7 +108,7 @@ A project adopting the harness starts with K080. K077 is skipped when the work i
+ 
+ **Interface work.** UX-UI-010 defines substantial interface work, which is DESIGN_FIRST even when no data, contract or permission changes; K083 then follows its interface path. When the interface already exists, K079 runs before K083, limited to the screens in question, unless a current audit covers them. K083 takes over what K079 found instead of repeating it, and K079 then asks for no implementation approval: that request comes from K083. Every other interface change is STANDARD, or LIGHT for static text.
+ 
+-**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021), `depends_on` and, where the `ui` facet applies, `interface_change` (NONE for static text), linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
++**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021), `depends_on` and, where the `ui` facet applies, `interface_change` (NONE for static text; when SMALL, `proposed_solution` holds the text mock-up of UX-UI-010), linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
+ 
+ ### ASSESS: which playbook
+ 
+diff --git a/kb/07-checks/check-catalog.md b/kb/07-checks/check-catalog.md
+index 5a361f2..73044f1 100644
+--- a/kb/07-checks/check-catalog.md
++++ b/kb/07-checks/check-catalog.md
+@@ -89,8 +89,8 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
+ | CHK-WAIVER-DUE | GOV-EXC-003, GOV-EXC-004 | — (new, D-108) | Report-only | `check_outputs.py`: WARN for each waiver in the register past its `expires_at` or `review_at`. An expired waiver that a suppression or licence still relies on fails in `check_project.py` |
+ | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
+ | CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
+-| CHK-UI-DESIGN-RECORD | UX-UI-010, UX-UI-015 | — (new, D-NEXT) | Report-only | `check_outputs.py`: FAIL when a task marked `interface_change` SUBSTANTIAL cites no design approval with a `DESIGN-` entry, or no `docs/**/interface-spec*.md` names that entry; WARN when the specification has fewer than two references (a K112 entry ID, or a URL with its access date on the same line) or links no mock-up that exists, and when a task changes interface files without `interface_change`. It proves presence, not quality. Known limits: it warns on text mock-ups, and it does not find a specification kept outside `docs/` or under another name. Blocking after two real projects with every result triaged |
+-| CHK-UI-ROUND | UX-UI-013 | — (new, D-NEXT) | Report-only | `check_outputs.py`: a VERIFIED or DONE task with an interface change has a PASSED `ui_round`: at least one rendered size and one scored criterion, every criterion of the K079 rubric present and no threshold below the K079 one (neither is tested when `rubric` names a file with the project criteria), every score at or above its threshold and citing a file that exists, nothing NOT_RUN, every NOT_APPLICABLE justified. Whether a score is right stays a judgement (UX-UI-013, K082 Approver). Blocking on the same condition |
++| CHK-UI-DESIGN-RECORD | UX-UI-010, UX-UI-015 | — (new, D-NEXT) | Report-only | `check_outputs.py`: FAIL when a task marked `interface_change` SUBSTANTIAL cites no design approval with a `DESIGN-` entry, or no `docs/**/interface-spec*.md` names that entry; WARN when the specification has fewer than two references (a K112 entry ID, or a URL with its access date on the same line) or links no mock-up that exists, and when a task that is not DONE changes interface files without `interface_change`. It proves presence, not quality. Known limits: it warns on text mock-ups, and it does not find a specification kept outside `docs/` or under another name. Blocking after two real projects with every result triaged |
++| CHK-UI-ROUND | UX-UI-013 | — (new, D-NEXT) | Report-only | `check_outputs.py`: a VERIFIED or DONE task with an interface change has a PASSED `ui_round`: at least one rendered size and one scored criterion, every criterion of the K079 rubric present and no threshold below the K079 one (neither is tested when `rubric` names a file with the project criteria), every score at or above its threshold and citing a capture or snapshot that exists (WARN when it lies outside the project), nothing NOT_RUN, every NOT_APPLICABLE justified. Whether a score is right stays a judgement (UX-UI-013, K082 Approver). Blocking on the same condition |
+ | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records |
+ | CHK-RUN-CLEANUP | AI-ORCH-008, AI-ORCH-009, AI-ORCH-010 | — (new, D-80) | Report-only | A run's resource manifest and its T10 cleanup report: every manifest entry appears in T10 with an outcome, every removal passed the AI-ORCH-009 checks, nothing removed lacks a manifest entry. `kb/tools/run_cleanup.py` writes T10 from the manifest, so a report it wrote meets the first and third conditions by construction; a hand-written T10 is checked in review. No separate checker yet |
+ 
+diff --git a/kb/08-references/ui-pattern-library.md b/kb/08-references/ui-pattern-library.md
+index 0f12cdf..b8e91d3 100644
+--- a/kb/08-references/ui-pattern-library.md
++++ b/kb/08-references/ui-pattern-library.md
+@@ -316,9 +316,9 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
+ - **Sources:**
+   - https://cloudscape.design/foundation/visual-foundation/content-density/: comfortable as the default; compact is an additional level for data-intensive views and can hinder readability
+ - **What it is:** A comfortable default, with a compact mode that users can choose for data-heavy work.
+-- **Why it works:** Experts see more rows; everyone else keeps readable text and targets.
+-- **When to use:** Tables that people work in for long sessions.
+-- **When not to use:** Occasional users and touch screens *(guidance)*.
++- **Why it works:** Experts see more rows; everyone else keeps readable text and targets. *(guidance)*
++- **When to use:** Data-intensive views, such as dashboards and resource lists.
++- **When not to use:** A single page or component on its own, unless the component offers a density setting: Cloudscape applies the mode to the whole application. Occasional users and touch screens *(guidance)*.
+ - **Responsive behaviour:** Not stated in the sources.
+ - **Accessibility:** Targets stay at least 24 by 24 CSS px (WCAG 2.5.8, K044). *(guidance)*
+ - **Implementation notes:** Change row height and padding, not the text size. *(guidance)*
+@@ -399,7 +399,7 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
+ - **What it is:** Name first, then columns by importance, numbers right-aligned, search and filters above the table with their state visible.
+ - **Why it works:** Users find a record by its name and compare values down a column.
+ - **When to use:** Lists where users find, compare or act on many records.
+-- **When not to use:** Simple text items without attributes to compare: PatternFly suggests a list.
++- **When not to use:** Content that does not fit into columns, or needs more formatting than a table allows: PatternFly suggests a data list.
+ - **Responsive behaviour:** PatternFly stacks rows into attribute and value pairs.
+ - **Accessibility:** Real table markup with header cells (WCAG 1.3.1, K044). *(guidance)*
+ - **Implementation notes:** Offer saved views only for filters that a team repeats. *(guidance)*
+@@ -426,13 +426,14 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
+ ### forms/explicit-save
+ 
+ - **Pattern:** One clear way to save
+-- **Source products:** GitHub Primer; Nielsen Norman Group
++- **Source products:** GitHub Primer; Nielsen Norman Group; IBM Carbon
+ - **Evidence type:** `published-primary`
+ - **Status:** `verified`
+ - **Last reviewed:** 2026-12-24
+ - **Sources:**
+   - https://primer.style/product/ui-patterns/saving/: choose one saving pattern per form and never mix them; one save button per page
+   - https://www.nngroup.com/articles/web-form-design/: fields in a single column; short related fields may share a row
++  - https://github.com/carbon-design-system/carbon-website/blob/5e9cd1da43c32d3d3b991dc947b427f674da61a8/src/pages/patterns/forms-pattern/index.mdx: disable the main button of a short form until it is complete, but not that of a longer form
+ - **What it is:** Settings and long forms use one column, grouped by topic, with one save action.
+ - **Why it works:** Users always know whether their changes are kept.
+ - **When to use:** Settings, record editing and long forms.
+@@ -584,8 +585,8 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
+   - https://shopify.dev/docs/api/app-home/patterns/templates/details: primary column for what defines the resource; secondary column for status, metadata and summaries
+   - https://knowledge.hubspot.com/records/work-with-records: a record has a left sidebar, a middle column and a right sidebar
+ - **What it is:** A header with the name, status and main action; a wide column for the content or the history; a narrow one for facts and related records.
+-- **Why it works:** Users confirm they are on the right record, see its state and act, without reading everything.
+-- **When to use:** Customers, orders, tickets, cases and properties.
++- **Why it works:** Users confirm they are on the right record, see its state and act, without reading everything. *(guidance)*
++- **When to use:** Customers, orders, tickets, cases and properties. *(guidance)*
+ - **When not to use:** Records with a handful of fields: one column is enough *(guidance)*.
+ - **Responsive behaviour:** Not stated in the sources. On phones, put the header and status first, then the main column. *(guidance)*
+ - **Accessibility:** One heading for the record name, then section headings (K044). *(guidance)*
+@@ -603,7 +604,7 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
+   - https://linear.app/docs/board-layout: nearly all views can be shown as a board or a list; boards group by status by default
+ - **What it is:** The same filtered set of work shown as columns by status or as a list.
+ - **Why it works:** A board shows where work piles up; a list shows more facts per item. *(guidance)*
+-- **When to use:** Work that moves through a few statuses.
++- **When to use:** Work that moves through a few statuses. *(guidance)*
+ - **When not to use:** Many statuses, many attributes or long queues: start with the list *(guidance)*.
+ - **Responsive behaviour:** Not stated in the sources.
+ - **Accessibility:** Moving a card needs an alternative to dragging (WCAG 2.5.7, K044). *(guidance)*
+diff --git a/kb/tools/check_outputs.py b/kb/tools/check_outputs.py
+index f65f04d..17d8fd1 100644
+--- a/kb/tools/check_outputs.py
++++ b/kb/tools/check_outputs.py
+@@ -628,7 +628,8 @@ def asvs_checks(rep, root, recs):
+ 
+ 
+ UI_FILE = re.compile(r'\.(tsx|jsx|vue|svelte|css|scss|less|html|blade\.php|twig)$', re.I)
+-CAPTURE = re.compile(r'[\w./-]+\.(?:html|png|jpe?g|webp|svg)\b', re.I)
++CAPTURE = re.compile(r'(?<![\w./-])[\w./-]{1,300}\.(?:html|png|jpe?g|webp|svg)\b', re.I)
++EVIDENCE = re.compile(r'\.(?:html|png|jpe?g|webp|svg|md|txt|ya?ml|json)$', re.I)  # captures and accessibility snapshots
+ K079_CRITERIA = ('Task clarity', 'Visual hierarchy', 'Layout and grouping', 'Typography and readability', 'Spacing', 'Colour and token use',
+                  'Information density', 'Component consistency', 'Navigation and orientation', 'Interaction and feedback', 'States', 'Responsive', 'Accessibility')
+ DATE = re.compile(r'\b20\d\d-\d\d-\d\d\b')
+@@ -653,11 +654,20 @@ def interface_specs(root):
+             continue
+         for fn in files:
+             if fn.startswith('interface-spec') and fn.endswith('.md'):
+-                with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
+-                    out[f'{rel}/{fn}'] = f.read()
++                try:
++                    with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
++                        out[f'{rel}/{fn}'] = f.read()
++                except OSError:
++                    continue  # reported as a specification that is not there
+     return out
+ 
+ 
++def inside(root, *parts):
++    """True for an existing file that stays in the project after links and `..` are resolved."""
++    p = os.path.realpath(os.path.join(root, *parts))
++    return p.startswith(os.path.realpath(root) + os.sep) and os.path.isfile(p)
++
++
+ def spec_problems(root, path, text, known):
+     """Language-neutral signs that a specification rests on research and was drawn (UX-UI-015). Presence only."""
+     refs = {i for i in known if re.search(r'(?<![\w/-])' + re.escape(i) + r'(?![\w-])', text)}
+@@ -667,8 +677,7 @@ def spec_problems(root, path, text, known):
+     out = []
+     if len(refs) < 2:
+         out.append(f'{path}: {len(refs)} references (a K112 entry ID, or a URL with its access date on the same line)')
+-    base = os.path.dirname(os.path.join(root, path))
+-    if not any(os.path.isfile(os.path.join(b, c)) for c in CAPTURE.findall(text) for b in (base, root)):
++    if not any(inside(root, b, c) for c in set(CAPTURE.findall(text)) for b in (os.path.dirname(path), '')):
+         out.append(f'{path}: links no mock-up or capture that exists')
+     return out
+ 
+@@ -686,19 +695,22 @@ def guarded(rep, cid, check, root, tasks, *rest):
+         except (TypeError, AttributeError, ValueError, KeyError):
+             return False
+ 
+-    bad = [item[1] for item in tasks if not readable(item)]
++    try:
++        return check(rep, root, tasks, *rest)  # each check adds its one row last, so a failure leaves none
++    except (TypeError, AttributeError, ValueError, KeyError):
++        bad = [item[1] for item in tasks if not readable(item)]
+     check(rep, root, [item for item in tasks if not any(item[1] is r for r in bad)], *rest)
+-    if bad:
+-        row = rep.rows[-1]
+-        rest_message = '' if row['status'] in ('PASS', 'N/A') else '; ' + row['message']
+-        row.update(status='FAIL', message=f'malformed record, not checked: {", ".join(rid(r) for r in bad)}{rest_message}')
++    row = rep.rows[-1]
++    rest_message = '' if row['status'] in ('PASS', 'N/A') else '; ' + row['message']
++    row.update(status='FAIL', message=f'malformed record, not checked: {", ".join(str(rid(r)) for r in bad)}{rest_message}')
+ 
+ 
+ def ui_design_check(rep, root, tasks, approvals):
+     """CHK-UI-DESIGN-RECORD (UX-UI-010, UX-UI-015; D-NEXT), report-only."""
+     live = [r for _, r in tasks if r.get('work_status') in ACTIVE and r.get('type') != 'AUDIT']
+     sub = [r for r in live if r.get('interface_change') == 'SUBSTANTIAL']
+-    unset = [r for r in live if 'interface_change' not in r and any(UI_FILE.search(str(f)) for f in r.get('affected_files') or [])]
++    unset = [r for r in live if 'interface_change' not in r and r['work_status'] != 'DONE'  # finished work is not reopened
++             and any(UI_FILE.search(str(f)) for f in r.get('affected_files') or [])]
+     if not sub and not unset:
+         rep.add('CHK-UI-DESIGN-RECORD', 'N/A', 'no active task changes interface files or is marked SUBSTANTIAL')
+         return
+@@ -726,7 +738,7 @@ def ui_round_check(rep, root, tasks):
+     if not done:
+         rep.add('CHK-UI-ROUND', 'N/A', 'no verified task with an interface change')
+         return
+-    errs = []
++    errs, warns = [], []
+     for r in done:
+         u, t = r.get('ui_round'), rid(r)
+         if not isinstance(u, dict):
+@@ -741,8 +753,8 @@ def ui_round_check(rep, root, tasks):
+         if rubric == 'K079':
+             named = [c.get('criterion') for c in crit]
+             errs += [f'{t}: {n} is missing from the round' for n in K079_CRITERIA if n not in named]
+-        elif not os.path.isfile(os.path.join(root, str(rubric))):
+-            errs.append(f'{t}: the project criteria {rubric} do not exist')
++        elif not inside(root, str(rubric)):
++            errs.append(f'{t}: the project criteria {rubric} do not exist in the project')
+         if not any(is_score(c.get('result')) for c in crit):
+             errs.append(f'{t}: no criterion was scored')
+         for c in crit:
+@@ -761,9 +773,13 @@ def ui_round_check(rep, root, tasks):
+                 elif v < need:
+                     errs.append(f'{t}: {n} scored {v}, threshold {need}')
+                 ev = c.get('evidence') or []
+-                if not ev or not all(os.path.isfile(os.path.join(root, str(e))) for e in ev):
++                if not ev or not all(os.path.isfile(os.path.join(root, str(e))) and EVIDENCE.search(str(e))
++                                     and not os.path.basename(str(e)).startswith('interface-spec')
++                                     and 'registers' not in str(e).split('/') for e in ev):
+                     errs.append(f'{t}: {n} cites no capture, or one that does not exist')
+-    rep.add('CHK-UI-ROUND', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(done)} verified interface tasks have a passed round with captures')
++                elif not all(inside(root, str(e)) for e in ev):
++                    warns.append(f'{t}: {n} cites a capture outside the project')
++    rep.add('CHK-UI-ROUND', 'FAIL' if errs else 'WARN' if warns else 'PASS', '; '.join((errs + warns)[:20]) or f'{len(done)} verified interface tasks have a passed round with captures')
+ 
+ 
+ def ui_self_test(base, today):
+@@ -774,6 +790,7 @@ def ui_self_test(base, today):
+         shutil.copytree(os.path.join(base, 'good'), proj)
+         design, regs = os.path.join(proj, 'docs', 'design'), os.path.join(proj, 'docs', 'registers')
+         os.makedirs(os.path.join(design, 'mockups'))
++        open(os.path.join(td, 'out.png'), 'w').close()
+         for f in ('mockups/a.html', 'cap.png'):
+             open(os.path.join(design, f), 'w').close()
+         with open(os.path.join(regs, 'approvals', 'APR-UI-1.json'), 'w') as f:
+@@ -803,7 +820,10 @@ def ui_self_test(base, today):
+         case('one reference', 'WARN', '1 references', rec_, spec=good_spec.replace('`data-tables/filter-chips`', ''))
+         case('undated URL', 'WARN', '1 references', rec_, spec=good_spec.replace(' seen 2026-11-01', ''))
+         case('missing mock-up', 'WARN', 'links no mock-up', rec_, spec=good_spec.replace('a.html', 'b.html'))
+-        case('unmarked interface file', 'WARN', 'no interface_change', rec_, interface_change=None, affected_files=['src/a.tsx'])
++        case('unmarked interface file', 'WARN', 'no interface_change', rec_, interface_change=None, affected_files=['src/a.tsx'], work_status='IN_REVIEW')
++        case('finished before the field', 'N/A', 'no active task', rec_, interface_change=None, affected_files=['src/a.tsx'], work_status='DONE')
++        case('verified without the field', 'WARN', 'no interface_change', rec_, interface_change=None, affected_files=['src/a.tsx'], work_status='VERIFIED')
++        case('mock-up outside', 'WARN', 'links no mock-up', rec_, spec=good_spec.replace('mockups/a.html', '../../../out.png'))
+         case('no interface work', 'N/A', 'no active task', rec_, interface_change=None)
+         case('small change', 'PASS', '1 verified', rnd, interface_change='SMALL')
+         case('text only', 'N/A', 'no verified task', rnd, interface_change='NONE', ui_round=None)
+@@ -814,6 +834,8 @@ def ui_self_test(base, today):
+         for label, change, text in (('below threshold', {'result': 2}, 'scored 2, threshold 3'), ('not run', {'result': 'NOT_RUN'}, 'is NOT_RUN'),
+                                     ('unjustified', {'result': 'NOT_APPLICABLE'}, 'without a justification'), ('no evidence', {'evidence': []}, 'cites no capture'),
+                                     ('missing capture', {'evidence': ['docs/design/none.png']}, 'cites no capture'),
++                                    ('record as capture', {'evidence': ['docs/registers/tasks/TASK-001.json']}, 'cites no capture'),
++                                    ('specification as capture', {'evidence': ['docs/design/interface-spec.md']}, 'cites no capture'),
+                                     ('float below threshold', {'result': 2.0}, 'scored 2.0, threshold 3'), ('unknown result', {'result': 'fine'}, 'no valid result'),
+                                     ('lowered threshold', {'result': 2, 'threshold': 2}, 'the rubric asks for 3'), ('text threshold', {'threshold': '3'}, 'the rubric asks for 3')):
+             case(label, 'FAIL', text, rnd, round_={'criteria': full[:-1] + [{**full[-1], **change}]})
+@@ -824,7 +846,11 @@ def ui_self_test(base, today):
+         case('own criteria', 'PASS', '1 verified', rnd, round_={'rubric': 'docs/design/interface-spec.md', 'criteria': full[:1]})
+         case('own criteria missing', 'FAIL', 'do not exist', rnd, round_={'rubric': 'docs/none.md', 'criteria': full[:1]})
+         case('malformed criteria', 'FAIL', 'malformed record, not checked: TASK-001', rnd, round_={'criteria': ['Spacing']})
+-        case('malformed files', 'FAIL', 'malformed record, not checked: TASK-001', rec_, interface_change=None, affected_files=3)
++        case('malformed files', 'FAIL', 'malformed record, not checked: TASK-001', rec_, interface_change=None, affected_files=3, work_status='IN_REVIEW')
++        case('capture outside', 'WARN', 'outside the project', rnd, round_={'criteria': full[:-1] + [{**full[-1], 'evidence': ['../out.png']}]})
++        case('own criteria outside', 'FAIL', 'do not exist', rnd, round_={'rubric': '../out.png', 'criteria': full[:1]})
++        os.symlink('nowhere', os.path.join(design, 'interface-spec-old.md'))
++        case('unreadable specification beside a good one', 'PASS', '1 tasks', rec_)
+     return problems
+ 
+ 

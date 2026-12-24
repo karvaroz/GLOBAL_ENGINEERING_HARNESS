@@ -6,12 +6,12 @@ domains: [DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K013, K015, K017]
 related: [K001, K014, K023, K024, K026, K045, K098, K099]
-sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112]
+sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112, decision-log D-114]
 supersedes: []
 ---
 
@@ -49,7 +49,7 @@ Unless the project already has its own conventions (GOV-SSOT-002), harness outpu
 docs/
   engineering/   discovery report, inventory, standards adoption record, implementation plan
   architecture/  blueprint, diagrams/, decisions/ (ADRs)
-  design/        domain-model, data-model, api-contract (or an OpenAPI file), interface-spec (K083, D-64)
+  design/        domain-model, data-model, api-contract (or an OpenAPI file), interface-spec, mockups/ (K083)
   security/      audit, owasp-mapping, controls, remediation-plan, wstg/ (matrix + numbered reports)
   qa/            strategy, traceability, test cases, permission matrix, journeys, release-readiness
   reviews/       review-validation, dead-code investigation, ux-audit

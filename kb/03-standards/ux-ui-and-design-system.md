@@ -6,12 +6,12 @@ domains: [UX, UX-DS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 4.0.1
+version: 7.0.1
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K010, K012, K013]
 related: [K042, K044, K079, K090, K091, K046, K111]
-sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC, decision-log D-72, decision-log D-73, decision-log D-74]
+sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC, decision-log D-72, decision-log D-73, decision-log D-74, decision-log D-114]
 supersedes: []
 ---
 
@@ -167,18 +167,36 @@ Verify an implemented UX change by validating the affected user interactions, ch
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 
-### UX-UI-010 · SHOULD
+### UX-UI-010 · MUST
 
-Before UI tasks for a new screen or flow are approved, its interface specification states: the user journey; the screens and, for each, its loading, empty, error and success states; validation messages; the differences between roles; and the accessibility checks (K044). For a small change, a text mock-up in the task is enough.
+Substantial interface work has an interface specification that a named human has approved. Its implementation tasks are approved later, or in the same decision when GOV-AUTH-012 asks for no design set, never earlier. The approval record (K088) lists the specification in a `DESIGN-` entry, and each task cites that approval in `design_approval_id` (K091).
+
+Substantial interface work is any of these:
+
+- a new application, module, screen or flow;
+- a major change to a workflow;
+- a new or restructured dashboard or other data-heavy view;
+- a significant redesign;
+- a request to make an interface look better or work better that goes beyond fixing named defects.
+
+The specification states:
+
+- **the users and their work:** who they are, their goal, how often they do it and with what experience, the decisions they make, the information each decision needs, and what gets in their way;
+- **the journey:** first use and later use, with the alternative and error paths;
+- **the screens:** for each, its loading, empty, error and success states, validation messages, the differences between roles, and the accessibility checks (K044);
+- **the visual direction:** what is seen first and second, the primary action, type scale, colour roles, spacing scale and grid, radii and elevation, icons and density, taken from the project's design system where it has one (UX-DS-001);
+- **the structure:** a reason for each choice the user will feel, such as table or cards, dialog or page, sidebar or top navigation.
+
+Facts about users that neither the project nor the owner can supply are labelled as assumptions (GOV-EVID-002). For any other interface change, a text mock-up in the task is enough, or the exact edit when only static text changes. Tasks approved before 2026-12-24 keep their approval: this rule applies to approvals granted from that date.
 
 - **Concepts:** —
-- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P6; decision-log D-64
+- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P6; decision-log D-64; owner's request 2026-12-24 (UX design quality); decision-log D-114
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** The interface specification (or the task's text mock-up) exists before the UI task is approved and covers each listed item.
+- **Verification:** For each task of substantial interface work, the cited approval has a `DESIGN-` scope entry and the interface specification covers each listed item. Other interface tasks have a text mock-up or the exact edit.
 - **Enforceability:** E-STRUCT
-- **Checks:** —
-- **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). Approved by Karina Vargas Rios on 2026-11-18 (D-64, "approve all").
+- **Checks:** CHK-APPROVAL-REF, CHK-UI-DESIGN-RECORD
+- **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). First approved on 2026-11-18 as a SHOULD (D-64). Raised to MUST, with the definition of substantial interface work, the users' work, the visual direction and the structure added: approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-UI-011 · MUST
 
@@ -208,7 +226,13 @@ When studying other products for design direction, adapt their principles and pa
 
 ### UX-UI-013 · MUST
 
-The verifier of a UI change (AI-VERIFY-001) scores it against the project's design criteria: each criterion has a written scale and a pass threshold, and each score cites rendered evidence (UX-UI-011). A criterion below its threshold fails the round, and the task goes back to implementation within the retry limit (AI-ORCH-006). Criteria that express taste rather than user impact are advisory and never fail a round (GOV-PRIN-018).
+The verifier of a UI change (AI-VERIFY-001) scores it against the project's design criteria: each criterion has a written scale and a pass threshold, and each score cites rendered evidence (UX-UI-011).
+
+- Score what was seen: the changed screens at each supported size and in each state the change affects, beside the approved design where there is one and a capture from before the change where the screen existed. A criterion nobody saw rendered is NOT_RUN, never scored from the code; only the use of tokens is read from the code or from CHK-DESIGN-TOKENS.
+- A difference from the approved design that the implementation report does not list is a defect, not a matter of taste, and it fails the round.
+- A change to static text only needs no scored round.
+- A criterion below its threshold fails the round, whatever the other scores are, and the task goes back to implementation within the retry limit (AI-ORCH-006).
+- Criteria that express taste rather than user impact are advisory and never fail a round (GOV-PRIN-018).
 
 - **Concepts:** —
 - **Sources:** owner's request 2026-12-18 (UX design gates); discovery/ux-design-gates-pack.md P1; decision-log D-73
@@ -216,8 +240,8 @@ The verifier of a UI change (AI-VERIFY-001) scores it against the project's desi
 - **Status:** approved
 - **Verification:** The verification record lists each criterion, its score, threshold and evidence, and the round outcome.
 - **Enforceability:** E-JUDG
-- **Checks:** —
-- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed").
+- **Checks:** CHK-UI-ROUND
+- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed"). Comparison with the approved design, and NOT_RUN for what was not seen, added: approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-UI-014 · MUST
 
@@ -231,6 +255,44 @@ A visual-regression baseline changes only as part of an approved task (GOV-AUTH-
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-UI-VISUAL-REGRESSION
 - **Note:** Approved by Karina Vargas Rios on 2026-12-18 (D-74, "Approve D-74, option a").
+
+### UX-UI-015 · MUST
+
+Substantial interface work (UX-UI-010) rests on reference research and on a choice between directions, made before its specification is approved:
+
+- **References.** Study 2 to 4 comparable products, design systems or templates whose users and tasks resemble the project's, and record them as UX-UI-012 asks. For each, name the screen or component studied, what works and why, when it fits and when it does not, and what is adapted. A `verified` K112 entry within its review window counts as a reference.
+- **Directions.** Propose 2 or 3 directions that differ in structure (layout, navigation or main component), not only in colour or type, and recommend one with its reasons. One direction is enough when the project's design system or an approved design already settles the structure; the specification names it.
+- **Mock-ups.** Render each direction with realistic content, and the recommended one at every supported size. Without a browser tool, use text mock-ups and say in the approval request that nobody has seen the design rendered.
+
+When fewer than 2 references can be reached, record the limitation (GOV-PRIN-020); never fill the gap from memory.
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-114
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The specification has a References section with 2 to 4 records or the recorded limitation, the directions with the recommendation, and links to the mock-ups.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-UI-DESIGN-RECORD
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-114).
+
+### UX-UI-016 · MUST
+
+Build an interface change from its approved specification or task mock-up, with the project's tokens and shared components. Before the task goes to review, its author:
+
+- renders the changed screens at each supported size and in each state the change affects;
+- compares them with the approved design and the project's design criteria, and fixes what falls short;
+- lists every deviation that remains in the implementation report, with its reason. A deviation that changes the structure, the primary action or the visual direction needs a new design approval first.
+
+A screen that could not be rendered is recorded as NOT_RUN with the reason. This check never replaces the independent verification (AI-VERIFY-001). An edit to static text only needs no rendering.
+
+- **Concepts:** —
+- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-114
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The implementation report links the author's captures per size and state, or records NOT_RUN, and lists the deviations or "none".
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-DS-001 · MUST
 
