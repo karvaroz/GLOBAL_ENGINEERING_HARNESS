@@ -1,6 +1,6 @@
 # Approval pack: routing follow-ups (after D-109)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at de646a6 · **Decision ID if approved:** the next free one at merge (`D-NEXT`) · **Approver:** the KB maintainer (owner approval per the approval register) · **Status:** draft, nothing applied
+**Prepared:** 2026-12-24 · **Applies to:** `main` at de646a6 · **Decision ID if approved:** the next free one at merge (`D-NEXT`) · **Approver:** the KB maintainer (owner approval per the approval register) · **Status:** G1 to G3 approved on 2026-12-24 ("Approve all, today"), expires 23:59 local
 
 **Evidence basis (AI-INSTR-004): `reported`** for every group, from reading the files in session. No trial ran.
 
@@ -65,10 +65,10 @@ Steps 1, 4 and 5, the introduction and the last line stay as they are. To apply 
 
 ## Decision
 
-**G1 (session-start message, outside the repository):** ☐ Approve ☐ Reject
+**G1 (session-start message, outside the repository):** ☑ Approve ☐ Reject
 
-**G2 (K084 row):** ☐ Approve ☐ Reject
+**G2 (K084 row):** ☑ Approve ☐ Reject
 
-**G3 (record correction):** ☐ Approve ☐ Reject
+**G3 (record correction):** ☑ Approve ☐ Reject
 
-**Expiry (GOV-AUTH-014):** ______ · Merging and pushing need their own go-ahead.
+**Expiry (GOV-AUTH-014):** 2026-12-24 23:59 local; "Approve all, today", in answer to "Do you approve G1 to G3, until 23:59 today?" · Merging and pushing need their own go-ahead.
