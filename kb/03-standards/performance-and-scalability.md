@@ -163,7 +163,7 @@ Label every derived figure `ESTIMATE`. An estimate whose inputs all trace to app
 - **Sources:** decision-log D-85; discovery/system-design-patterns-pack.md P1
 - **Origin:** new
 - **Status:** approved
-- **Verification:** The design record has a capacity section with traced inputs, labelled outputs and the arithmetic; an ADR that cites it as evidence for new infrastructure cites only requirement-traced figures.
+- **Verification:** The design record has a capacity section with traced inputs, labelled outputs, the arithmetic, the component limits and the component expected to run out first; an ADR that cites it as evidence for new infrastructure cites only requirement-traced figures.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended"). Growth, bursts, database queries, component limits and the first bottleneck added on 2026-12-24 (D-NEXT, "Approve all").
@@ -179,7 +179,7 @@ State that a system supports a given load only with a load-test record, or produ
 - the first bottleneck observed, or that none was reached;
 - the highest load sustained while the targets were still met.
 
-Report capacity as that highest sustained load, in that environment. Do not extrapolate it to a larger load or a different environment; a figure obtained that way is an `ESTIMATE` (PERF-ENG-008). Where a project has a load target, choose the test types (QA-NFR-001) from its targets and risks, and give a reason for each type left out.
+Report capacity as that highest sustained load, in that environment. Do not extrapolate it to a larger load or a different environment; a figure obtained that way is an `ESTIMATE` (PERF-ENG-008). Where a project has a load target, choose the load-related test types (QA-NFR-001: performance, load, stress, scalability) from its targets and risks, and give a reason for each type left out.
 
 - **Concepts:** —
 - **Sources:** decision-log D-NEXT; discovery/scalability-pack.md

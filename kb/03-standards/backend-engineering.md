@@ -19,7 +19,7 @@ supersedes: []
 
 ## Purpose
 
-D05 §4 names backend engineering, caching and data consistency, queues and asynchronous processing, and error handling and reliability as standards a project must have. The corpus only lists them as things to evaluate (D05 §8, D03 §5, D12 §3D–E); it has no positive rules for them (GAP-BE). This standard keeps that assessment and adds four lean rules for the four items the gap names: error-handling strategy, timeouts and retries, job idempotency, and cache invalidation.
+D05 §4 names backend engineering, caching and data consistency, queues and asynchronous processing, and error handling and reliability as standards a project must have. The corpus only lists them as things to evaluate (D05 §8, D03 §5, D12 §3D–E); it has no positive rules for them (GAP-BE). This standard keeps that assessment and adds four lean rules for the four items the gap names: error-handling strategy, timeouts and retries, job idempotency, and cache invalidation. BE-ENG-006 and BE-ENG-007 add overload behaviour and fairness between tenants (D-NEXT).
 
 Rules that apply here and are not repeated:
 
@@ -115,7 +115,7 @@ For each cache, record what it holds, what invalidates it (an event or an expiry
 
 ### BE-ENG-006 · MUST
 
-Where the project has a load target (K046), the design states what the system does when demand exceeds capacity:
+Where the project has a load target for throughput, concurrency or latency (K046), the design states what the system does when demand exceeds capacity:
 
 - which operations are protected, and which are delayed, degraded or refused first;
 - where the excess is stopped (for example a rate limit, a bounded queue or a concurrency limit), so that no queue, connection pool or worker pool grows without a bound;

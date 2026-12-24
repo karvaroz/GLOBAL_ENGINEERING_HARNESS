@@ -1853,7 +1853,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 
 | Item | Done |
 |---|---|
-| K071 1.0.1 → 1.1.0, K076 1.0.0 → 1.1.0, K082 2.0.0 → 2.1.0, K083 (G1) | `## Conditional context` rows load K055 (backend) and K047 (observability), and K046, K049 and K052 where a load target or stored data makes them apply. K055 and K047 were in no playbook's `depends_on` closure. K071 areas E and G cite them |
+| K071 1.0.1 → 2.0.0 (MAJOR under G12), K076 1.0.0 → 1.1.0, K082 2.0.0 → 2.1.0, K083 (G1) | `## Conditional context` rows load K055 (backend) and K047 (observability), and K046, K049 and K052 where a load target or stored data makes them apply. K055 and K047 were in no playbook's `depends_on` closure. K071 areas E and G cite them |
 | K046 4.0.0 → 5.0.0 (G2, G3) | Load target defined; PERF-ENG-008 gains growth, bursts, database queries, component limits and the first bottleneck; new PERF-ENG-009 (evidence for a capacity claim) |
 | K083 1.2.0 → 2.0.0, K099 1.3.2 → 1.3.3 (G3) | Step 2 records missing load information as an outstanding question; completion criterion and T6 line for the capacity estimate; REQ-ENG-007 listed |
 | K055 2.0.0 → 3.0.0 (G4, G7) | New BE-ENG-006 (behaviour above capacity) and BE-ENG-007 (tenant fairness, SHOULD); BE-ENG-003 gains exponential backoff, jitter and a limit on multiplied retries |
@@ -1862,4 +1862,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K045 4.0.0 → 5.0.0 (G9) | QA-REL-001 gains the load-target gate |
 | Deviations from the pack | INF-DR-001 states who restores real data in its statement, not only in the pack, because Q2 (a) is an obligation (D-82). INF-COST-003's Verification names the new figures. Trace Notes added to the amended rules |
 | Evidence basis (AI-INSTR-004) | `reported`: KB read and searched, playbook closures computed; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6: request changes, 1 blocking (K076, K078 and K082 did not load rules they apply) and 9 non-blocking. The applied text matched the approved groups |
+| Review fixes (G10 to G12) | Second approval in session: "Approve, end of today" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:40-05:00). G10: K049 added to K076's row, K046 and K049 to K082, K046 to K078 (1.0.0 → 1.1.0). G11: wording of PERF-ENG-008 (Verification), PERF-ENG-009, BE-ENG-006, QA-REL-001 and K083 step 2; K049 and K055 Purpose. G12: README counts, K071 version |
 | Not done | No check for capacity claims until PERF-ENG-009 has been piloted; no new K114 entries |

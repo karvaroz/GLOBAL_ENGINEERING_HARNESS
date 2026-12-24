@@ -435,7 +435,7 @@ Before a release is called ready, evaluate at least these gates:
 - integration testing completed;
 - backup and recovery requirements validated;
 - performance targets met, where the requirements set them (QA-NFR-001);
-- where the project has a load target (K046): peak load demonstrated (PERF-ENG-009), behaviour above peak tested (BE-ENG-006) and scaling limits recorded (INF-SCALE-001);
+- where the project has a load target for throughput, concurrency or latency (K046): peak load demonstrated (PERF-ENG-009) in an environment authorized under GOV-AUTH-003, with its differences from production recorded, behaviour above peak tested (BE-ENG-006) and scaling limits recorded (INF-SCALE-001);
 - known limitations documented;
 - required evidence available.
 

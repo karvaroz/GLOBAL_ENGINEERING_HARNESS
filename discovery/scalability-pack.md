@@ -253,7 +253,7 @@ A rejected group is left out. If G2 is rejected, the load-target definition stil
 
 ## Addendum (2026-12-24): fixes from the independent review
 
-**Outcome:** pending. Nothing in this addendum is applied yet.
+**Outcome:** approved on 2026-12-24 ("Approve, end of today", G10 to G12), expires 2026-12-24 23:59 local, set by the approver; applied under D-NEXT.
 
 An independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6 asked for changes: 1 blocking finding (three parts) and 9 non-blocking. It confirmed that the applied text matches the approved groups. The fixes below change text the approver has not seen, so they need their own decision. Evidence basis: `observed` for G10 (closures computed) and `reported` for G11 and G12.
 
@@ -286,8 +286,8 @@ An independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6 asked for c
 
 No other version changes: the documents were already bumped on this branch and are not merged.
 
-**Decision G10 (load rules; K076, K078, K082):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G10 (load rules; K076, K078, K082):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-NEXT)
 
-**Decision G11 (wording; K045, K046, K049, K055, K083):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G11 (wording; K045, K046, K049, K055, K083):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-NEXT)
 
-**Decision G12 (README counts, K071 version):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G12 (README counts, K071 version):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-NEXT)

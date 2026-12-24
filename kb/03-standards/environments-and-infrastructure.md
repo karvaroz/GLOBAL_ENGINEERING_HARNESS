@@ -21,7 +21,7 @@ supersedes: []
 
 This standard covers how a project's environments and infrastructure are described and kept separate. It consolidates D11 §5 and §8 and the environment items of D10 §14.
 
-Most of the security content in these sections already has a home in the security standards, so this document is short. It adds the environment map, the rule against assuming provider integrations, and the security architecture view.
+Most of the security content in these sections already has a home in the security standards, so this document is short. It adds the environment map, the rule against assuming provider integrations, the security architecture view, recovery targets with restore tests (INF-DR-001), and scaling limits (INF-SCALE-001).
 
 Rules that apply here and are not repeated:
 
