@@ -161,7 +161,7 @@ This writes to the target project. Existing files are kept: the generated block 
 | You want | Ask for |
 |---|---|
 | To adopt the harness properly in a project | K080, framework bootstrap |
-| A health check of an existing codebase | K071, engineering audit |
+| A full audit of an existing codebase | "Audit this repository" (K071 plans and runs the specialist audits) |
 | A design before building something new | K083, system design |
 | Approved tasks implemented | K082, with the approval ID |
 
@@ -390,7 +390,7 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
 | ID | Playbook | Use it to | Main result |
 |---|---|---|---|
 | [K070](kb/05-playbooks/project-discovery.md) | Project discovery | Build an evidence-based inventory; other playbooks reuse it | Discovery report |
-| [K071](kb/05-playbooks/engineering-audit.md) | Engineering audit | Check the general health of a codebase | Audit, findings, remediation tasks |
+| [K071](kb/05-playbooks/engineering-audit.md) | Engineering audit | Audit a whole codebase; runs K072, K073, K074 and K079 as its depth requires | One audit report, coverage table, findings, remediation tasks |
 | [K072](kb/05-playbooks/security-audit-owasp-standards.md) | Security audit, OWASP | Assess security posture against standards | Compliance matrix, controls inventory |
 | [K073](kb/05-playbooks/security-testing-wstg.md) | Security testing, WSTG | Test security case by case | Test matrix with explicit coverage |
 | [K074](kb/05-playbooks/dead-code-and-wiring-audit.md) | Dead code and wiring | Learn why code is unused before deciding its fate | Investigation report |
