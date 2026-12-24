@@ -92,7 +92,7 @@ def build(kb_ref, kb_path='kb'):
         '',
         'Collaborators and tools without access to the KB: the KB-only duties (loading K010–K013, K088 approval '
         'records, K099 T3 reports, tool-call logging) are NOT_APPLICABLE for them (GOV-PRIN-007); the rules below '
-        'and the project\'s own rules still apply.',
+        'and the project\'s own rules still apply. They route requests (AI-ORCH-011) from the track list below, without K084.',
         '',
         '## How to load context',
         '',
@@ -100,7 +100,7 @@ def build(kb_ref, kb_path='kb'):
         '',
     ]
     if man.get('include_playbook_index'):
-        parts += ['## Playbooks', '', 'Pick the playbook for the current stage and load it with its `depends_on` closure.', '',
+        parts += ['## Playbooks', '', 'Start with K084: it chooses the playbooks for the request and their order. Load each one with its `depends_on` closure when its stage starts.', '',
                   '| ID | File | When to use |', '|---|---|---|'] + playbook_index(docs, kb_path) + ['']
     parts += ['## Rules', '', 'MUST, SHOULD and MAY follow RFC 2119. Only approved KB rules are included.', '']
     for sec in man['sections']:
