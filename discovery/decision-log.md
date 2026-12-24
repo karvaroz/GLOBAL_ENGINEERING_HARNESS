@@ -1888,3 +1888,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Collision | Assigned D-104 and merged to local `main` (14d204e, not pushed) after `origin/main` had taken D-104 through pull request 2; the drift check in the merge script did not stop on failure. Renumbered to D-105 (GOV-TRC-007). `origin/main` at a2d36f0 merged into the branch: K071 taken from D-104; in K082 and K083 the D-104 rows kept, this entry's duplicate backend row dropped and its load-target row kept. Approved in session: "Resolve it", which the approver was told approves these edits until 2026-12-24 23:59 local; granted_at is the system clock when this row was written (2026-12-24T09:45-05:00) (GOV-AUTH-014) |
 | Resolution review | Same reviewer, read-only, of 28d3f4f: approve, no blocking findings. Non-blocking: K082's backend row (D-104) may not load K055 for a task that changes per-tenant limits in a project without a load target (BE-ENG-007), left open; this entry's title named the K047 loading that D-104 now owns, corrected |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Resolve it"): merged to local `main`. Not pushed |
+
+## D-NEXT — Comprehensive audit: K071 runs the specialist audits, with audit depth and a coverage table (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/comprehensive-audit-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve, end of today", in answer to "Do you approve G1 to G4 with comprehensive as the default depth?" (G1 to G4, Q1 (a)); G5, the trial, not decided. Approval expires 2026-12-24 23:59 local, set by the approver; it covers the KB edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this record was written (2026-12-24T09:57-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K071 2.0.0 → 3.0.0 (G1, G2, G4) | Entry point for any general audit; `audit_depth` (`quick`, `comprehensive` by default, `deep`); runs K072, K073, K074 and K079 by depth; areas H (frontend), I (UX and accessibility) and J (documentation); one consolidation step and one remediation plan |
+| K080 1.1.0 → 2.0.0 (G1) | Step A2 no longer starts K072 and K079 beside K071, which now runs them |
+| K013 3.0.1 → 3.1.0, `vocabularies.json`, `common.defs.schema.json` (G3) | New vocabulary `coverage_status`: ASSESSED, PARTIAL, NOT_ASSESSED, NOT_APPLICABLE |
+| K099 1.3.3 → 1.4.0 (G3) | T2 item 14, the coverage table |
+| `README.md`, `dist/adapters/` | Two README rows; adapters regenerated |
+| Deviations from the pack | Order: applied before `workflow-routing-p0` merges, because that branch's trial missed its threshold and its merge waits for the owner. The K084 row (G1) is therefore not applied |
+| Evidence basis (AI-INSTR-004) | `reported`: the KB was read and playbook closures computed; no trial ran, so the effect on agent behaviour is unproven |
+| Not done | K084 row; G5 trial. The installed global `AGENTS.md` is regenerated after the merge |
+| Status | Applied on branch `claude/nervous-bassi-a547ff`; not merged |

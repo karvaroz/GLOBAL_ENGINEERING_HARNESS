@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 14fabd5adff32be7 -->
+<!-- fingerprint: ea891b5b04352c92 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -21,7 +21,7 @@ Pick the playbook for the current stage and load it with its `depends_on` closur
 | ID | File | When to use |
 |---|---|---|
 | K070 | `kb/05-playbooks/project-discovery.md` | At the start of every engagement. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code. |
-| K071 | `kb/05-playbooks/engineering-audit.md` | When the user asks for a general audit or health check of an existing project. For deep security work, follow up with K072 or K073. For dead code, follow up with K074. |
+| K071 | `kb/05-playbooks/engineering-audit.md` | For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject instead. |
 | K072 | `kb/05-playbooks/security-audit-owasp-standards.md` | When the user needs a security posture assessment or an OWASP compliance matrix for an existing project. |
 | K073 | `kb/05-playbooks/security-testing-wstg.md` | When the user needs test-level security assurance, or a WSTG test matrix with an explicit coverage percentage. |
 | K074 | `kb/05-playbooks/dead-code-and-wiring-audit.md` | When the user suspects dead or unwired code, or when another audit reports candidates with no callers. |

@@ -6,12 +6,12 @@ domains: [GOV, AI, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K070, K010, K011, K012, K013, K015, K016, K017, K022, K045, K048, K053, K061, K062, K071, K072, K073, K079, K078, K110, K111]
 related: [K077, K100]
-sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20]
+sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -76,7 +76,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Allowed actions
 
 - Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)
-- Running K071, K072, K073, K078 and K079 as sub-assessments
+- Running K071 (with the sub-assessments it runs itself), K073 and K078 as sub-assessments
 
 ## Prohibited actions
 
@@ -96,7 +96,7 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | Stage | Name | Work |
 |---|---|---|
 | A | Discovery | K070 with the `framework` extension. Record the existing standards, tools and conventions. |
-| A2 | Assessment | Run the relevant assessments: K071 (engineering), K072/K073 (security), K079 (UX/UI and design system), K078 (existing architecture). The rules of K045 and the traceability model (K016) shape the testing baseline. |
+| A2 | Assessment | Run K071 at its default depth (it runs K072, K074 and, where there is an interface, K079 itself), K073 where test-level security assurance is needed, and K078 (existing architecture). The rules of K045 and the traceability model (K016) shape the testing baseline. |
 | B | Design | Map the KB to the project. For each standard (K030–K055), mark it MANDATORY, RECOMMENDED, OPTIONAL or NOT_APPLICABLE (K013 `applicability`). Select profiles (K062 if GitHub Actions; others as written). Select tools from K111 (the free default, D-15). Propose the output layout (D-08), respecting existing owners. |
 | C | Approval request | Present items **A–L** (below). Write K091 tasks for every stage D–H action, and request an approval scoped to those task IDs (K088). **This playbook ends here (D-20).** |
 | D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` and the `CLAUDE.md` adapter (D-06) with `kb/tools/gen_adapters.py`, which takes its rules from K010, K011, K053 and K054. Create the registers (K017). Record the standards-adoption decisions. |
@@ -267,7 +267,7 @@ At Stage C, present the A–L assessment with the task list. The implementation 
   ],
   "allowed_actions": [
     "Read-only tier actions (GOV-AUTH-001), including writing this playbook's declared outputs (D-21)",
-    "Running K071, K072, K073, K078 and K079 as sub-assessments"
+    "Running K071 (with the sub-assessments it runs itself), K073 and K078 as sub-assessments"
   ],
   "prohibited_actions": [
     "Forbidden-tier actions from GOV-AUTH-002",

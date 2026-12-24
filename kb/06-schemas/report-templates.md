@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.3
+version: 1.4.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -63,6 +63,7 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 11. Limitations, missing access and dependencies
 12. Files reviewed (D12 §8)
 13. Candidate log (T11)
+14. Coverage table (K071): one row per audit area, with the columns Area, Assessed by (playbook), `coverage_status` (K013), Examined, Not examined and why, Findings (number and IDs), What would complete it. Other audits mark this item NOT_APPLICABLE
 
 ## T3 — Implementation report (from D06 §14)
 

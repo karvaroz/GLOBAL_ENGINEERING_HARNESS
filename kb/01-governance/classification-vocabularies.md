@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.1
+version: 3.1.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -140,6 +140,19 @@ One value per candidate in a candidate log (K099 T11).
 | RULED_OUT | A named control prevents it on every path that can reach it | The control, its location (file and line, or the observed behaviour) and the path evidence |
 | OUT_OF_SCOPE | Not assessed: excluded by the assessment's declared scope, or outside the focus it declares (for K075, in neither `focus_areas` nor `exclusions`) (GOV-PRIN-014). Same meaning as `validation_status` OUT_OF_SCOPE (D-93). | The exclusion, or the declared focus the candidate falls outside |
 | HANDED_OFF | Left for another playbook to assess | The receiving playbook |
+
+## Coverage status (audit areas) — D-NEXT
+
+One value per row of an audit's coverage table (K099 T2 item 14). It says how much was examined, never how good the result is: an area can be ASSESSED and have many findings, and ASSESSED with no findings does not mean the area is sound (GOV-EVID-010).
+
+| Value | Meaning | What the row gives |
+|---|---|---|
+| ASSESSED | Everything in the area's scope was examined at the audit's depth | What was examined, and the evidence |
+| PARTIAL | Some of it was examined | What was not, why, and what would complete it |
+| NOT_ASSESSED | None of it was examined | Why, and the access, authorization or evidence needed |
+| NOT_APPLICABLE | The project has nothing in this area | The justification (GOV-EVID-008) |
+
+A control verdict of PARTIAL means the control is partly in place; a coverage status of PARTIAL means the review is incomplete. Each stays in its own field (GOV-EVID-012).
 
 ## Disposition meanings (D01 §4, verbatim)
 
