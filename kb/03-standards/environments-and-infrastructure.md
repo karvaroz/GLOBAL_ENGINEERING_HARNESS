@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K012, K036]
 related: [K026, K030, K032, K039, K048, K052, K078, K064, K046, K050, K055]
-sources: [C146, D11 §5, D11 §8, D10 §14, decision-log D-NEXT]
+sources: [C146, D11 §5, D11 §8, D10 §14, decision-log D-104]
 supersedes: []
 ---
 
@@ -39,7 +39,7 @@ Rules that apply here and are not repeated:
 
 ## Gaps
 
-The sources do not cover infrastructure as code or network design beyond the security architecture view. These are recorded as gaps and are not invented here. Capacity planning is covered by PERF-ENG-008 (the estimate) and INF-SCALE-001 (scaling limits) (D-NEXT).
+The sources do not cover infrastructure as code or network design beyond the security architecture view. These are recorded as gaps and are not invented here. Capacity planning is covered by PERF-ENG-008 (the estimate) and INF-SCALE-001 (scaling limits) (D-104).
 
 ## Rules
 
@@ -87,13 +87,13 @@ For each production data store, record a recovery time objective (how long resto
 Use more than one region only where a recovery, latency or data-location requirement cannot be met in one (ARC-DES-003).
 
 - **Concepts:** —
-- **Sources:** decision-log D-NEXT; discovery/scalability-pack.md
+- **Sources:** decision-log D-104; discovery/scalability-pack.md
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Each production data store has both targets or an open question, and a dated restore record with measured results.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Backup security (access, exposure, ability to restore) stays with SEC-BASE-004. Approved by the KB maintainer on 2026-12-24 (D-NEXT, "Approve all").
+- **Note:** Backup security (access, exposure, ability to restore) stays with SEC-BASE-004. Approved by the KB maintainer on 2026-12-24 (D-104, "Approve all").
 
 ### INF-SCALE-001 · MUST
 
@@ -108,10 +108,10 @@ Where the project has a load target (K046), record for each component that scale
 Set the maximum size so that no shared dependency exceeds its limit.
 
 - **Concepts:** —
-- **Sources:** decision-log D-NEXT; discovery/scalability-pack.md
+- **Sources:** decision-log D-104; discovery/scalability-pack.md
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Scaling record per component; for each shared dependency, maximum instances × use per instance is at or below its limit.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT, "Approve all").
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-104, "Approve all").

@@ -1847,7 +1847,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
 
-## D-NEXT — Scalability: capacity evidence, overload, recovery, scaling limits, and loading K055 and K047 (2026-12-24)
+## D-104 — Scalability: capacity evidence, overload, recovery, scaling limits, and loading K055 and K047 (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/scalability-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve all" (G1 to G9). Q1 all, Q2 (a) and Q3 SHOULD follow the recommendations, which the approver was told would apply unless they said otherwise. Approval expires "End of today" (2026-12-24 23:59 local), set by the approver when asked; it covers the KB edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this record was written (2026-12-24T09:35-05:00), because the message time was not available.
 
@@ -1866,4 +1866,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review fixes (G10 to G12) | Second approval in session: "Approve, end of today" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:40-05:00). G10: K049 added to K076's row, K046 and K049 to K082, K046 to K078 (1.0.0 → 1.1.0). G11: wording of PERF-ENG-008 (Verification), PERF-ENG-009, BE-ENG-006, QA-REL-001 and K083 step 2; K049 and K055 Purpose. G12: README counts, K071 version |
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 1b1af98: approve, no blocking findings. Non-blocking, fixed under G13: QA-REL-001's load-target gate does not accept production telemetry (GOV-AUTH-009), which PERF-ENG-009 does; K083 step 2 asks for behaviour above capacity for any load target, BE-ENG-006 only for throughput, concurrency or latency; the load-target rows of K082 and K083 do not load K055; K099 T6 does not mention behaviour above capacity |
 | Last fixes (G13) | Third approval in session: "Fix, then merge", which the approver was told approves exactly these four edits and expires at the end of the day (2026-12-24 23:59 local), and a merge to local `main` if the re-review passes; no push. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:42-05:00). QA-REL-001 also accepts production telemetry; K083 step 2 cites BE-ENG-006's own condition; K055 added to the load-target rows of K082 and K083; K099 T6 names behaviour above capacity |
+| Final re-review | Same reviewer, read-only, of 7a046a9 (G13): approve, no findings |
 | Not done | No check for capacity claims until PERF-ENG-009 has been piloted; no new K114 entries |
+| Merge | Branch already contained `main` and `origin/main` (D-103); decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Fix, then merge"): merged to local `main`. Not pushed |
