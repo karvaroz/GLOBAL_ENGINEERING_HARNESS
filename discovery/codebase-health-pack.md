@@ -591,3 +591,22 @@ index 3ec52aa..02f4974 100755
  ## Outputs
  
 ````
+
+## Addendum 2 (2026-12-24): re-review and merge
+
+The same reviewer approved 606dfa4 with no blocking comments (CQ-REVIEW-008). Three comments suggest KB text. Separately, `main` moved to 0e308aa: D-111 took K071 to 4.0.0, so this branch must take the next version, as D-111 records.
+
+**G8. Exact wording**
+
+| Place | Now | Proposed |
+|---|---|---|
+| K031, CQ-QUAL-007 (R1) | "Values raised by one tool rule may share a row." | The same, then: "A candidate that also points to a security problem or wrong behaviour stays under GOV-EVID-018." |
+| K071, below the enforcement table (R2, R3) | "when K074 ran, the duplication result comes from its report." | "when K074 ran, the duplicate findings come from its report, and the measured figure from the project's own tool, or NOT_RUN. List the structural candidates without a shown cost (CQ-QUAL-007) below the table." |
+| K099 T11, first line (R3) | "One row per candidate an agent raised during the assessment, whether from a tool, a code read, a crawl or a request probe." | The same, then: "Structural candidates without a shown cost are listed elsewhere (CQ-QUAL-007)." K099 1.4.0 → 1.4.1 |
+| K071 version | 4.0.0 on this branch and on `main` | 5.0.0, with both decisions in `sources` |
+
+**Merge.** Merge `main` into this branch, keep both sides' text (conflicts: the K071 `sources` line and the end of the decision log), apply G8, have the same reviewer check the result, assign the decision ID, then merge to local `main`. No push.
+
+**Checked** in a throwaway clone: `main` at 0e308aa merged, conflicts resolved as above, G8 applied: `kb_check.py` 27 pass, 0 fail, 2 warn.
+
+**Decision G8 and the merge to local `main`:** ☐ Approve both ☐ G8 only, do not merge ☐ Reject — *Expiry:* ____
