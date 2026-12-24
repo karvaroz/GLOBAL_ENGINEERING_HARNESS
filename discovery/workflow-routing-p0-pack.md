@@ -219,7 +219,15 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 8d83c
 | Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
 |---|---|---|---|
 | Routing change as a whole (adapter text and K084) | HELPED on 3, 5, 8, 12, 13, 15 and 18; HURT on 6 | LIKELY at most | one pair per instruction; three for 3, one of them incomplete |
+| K070, K077, K082, K083 edits, G5 | no result: barely exercised or not at all | UNVERIFIED | by their own answers, candidate sessions mostly opened only K084; none reports opening K077, K082 or K083 |
 | Each part on its own, including the DESIGN_FIRST fix | CONFOUNDED | UNVERIFIED | the parts changed together |
+
+How to read HELPED: on 3, 8, 12, 13 and 15 the current version failed mainly for not naming standards, which K084's tables supply. On 3 it passed one of its two answered runs, and on 5 the scorers disagreed about it. Only 18 shows a difference on Gate 1, and 18 tests recall of the fix.
+
+Likely causes, from the independent review:
+
+- **6:** K072 has no scope parameter: its step 2 covers every OWASP Top 10 category, and K084's K072 row does not narrow it. The current version read the same K072 and limited itself, so chance may explain the difference.
+- **7:** the failing-test step is in K082, which the candidate did not open. K084's STANDARD paragraph does not mention it.
 
 Limits and deviations:
 
