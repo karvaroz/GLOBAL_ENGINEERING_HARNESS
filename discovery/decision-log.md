@@ -2098,4 +2098,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K111 1.10.0 → 1.10.1 (G4) | "Browser inspection for agents": `--browser chromium`, the exact build it needs, and the fallback |
 | `README.md`, `dist/adapters/` | 481 rules, 422 MUST and 59 SHOULD; adapters regenerated. The README counts are not named in the pack; they follow from G1 and CHK-KB-README-COUNTS requires them |
 | Evidence basis (AI-INSTR-004) | `observed` for G1, G2 and G4; `reported` for G3. No trial ran, so the effect on agent behaviour is unproven |
-| Status | On branch `harness-inbox-2026-12-24-4`; independent review pending; not merged |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of 2a46a31: approve, 0 blocking and 5 non-blocking (R1 to R5); the security pass has no finding that weakens a control. The applied text matched the approved text. R1, R2, R4 and R5 change approved text and R3 changes the self-test; all five are proposed as G5 in the pack |
+| Status | On branch `harness-inbox-2026-12-24-4`; G5 awaits the owner's decision; not merged |
