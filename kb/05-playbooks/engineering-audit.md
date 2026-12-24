@@ -6,12 +6,12 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 3.0.1
+version: 4.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
 related: [K072, K073, K074, K079, K075]
-sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108]
+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -88,6 +88,9 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-PRIN-014 | respect exclusions |
 | GOV-EVID-011 | coverage with denominator |
 | GOV-EVID-018 | candidate outcomes |
+| CQ-QUAL-007 | structural findings need a cost |
+| ARC-DES-013 | module boundaries |
+| DOC-ENG-008 | setup documentation |
 | AI-ORCH-001 | assignment record |
 | AI-ORCH-002 | no concurrent shared writes |
 | AI-ORCH-007 | self-contained briefs |
@@ -139,7 +142,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 | Area | What to assess | Standards |
 |---|---|---|
-| A. Architecture and code quality | Consistency; separation of responsibilities; modularity; reusability; duplication; dead or unreachable code; functions with no identifiable callers (**candidates only**: K074); unused dependencies; missing error handling; tight coupling; excessive complexity; naming and conventions; type safety; dependency management and outdated packages; configuration management; technical debt. Do not recommend rewrites for stylistic reasons. | K030, K031 |
+| A. Architecture and code quality | Consistency; separation of responsibilities; modularity; reusability; duplication; dead or unreachable code; functions with no identifiable callers (**candidates only**: K074); unused dependencies; missing error handling; tight coupling; module boundaries and circular dependencies (ARC-DES-013); file and folder organization; excessive complexity; naming and conventions; type safety; dependency management and outdated packages; configuration management; technical debt. Judge structure by CQ-QUAL-007, and do not recommend rewrites for stylistic reasons. Fill the standards enforcement table below. | K030, K031 |
 | B. Security | Application, API, database, secrets and configuration, infrastructure and deployment; privacy; LLM and agent features | K032–K038, K040, K050, K054 Part B |
 | C. Database and data integrity | Schema, constraints, indexes, validation, consistency, access, migration safety and rollback, transactions and concurrency, backup and recovery, retention | K041, K034 |
 | D. Functionality and business logic (D12 only) | Actual workflows; incomplete or broken functionality; authorization at every operation; invalid state transitions; duplicate submissions and race conditions; calculations and critical rules; frontend/backend inconsistencies; disconnected features | K038 SEC-BIZ-001, K045 |
@@ -148,9 +151,22 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | G. Infrastructure and DevOps | Hosting, environment separation, deployment, CI/CD, secrets, access, monitoring, backup, dependency scanning, configuration consistency; release and rollback; incident response procedure | K048, K049, K037, K026, K027, K047 |
 | H. Frontend | Component structure; state handling; data fetching; client-side error handling; type safety across the API boundary | K042 |
 | I. UX and accessibility | User journeys; navigation; consistency; forms; loading, empty, error and success states; responsive behaviour; accessibility. When no running interface was reached (UX-UI-011), `coverage_status` is at most PARTIAL | K043, K044 |
-| J. Documentation | Setup instructions; architecture and API documentation; operating procedures; agreement between documentation and code | K051 |
+| J. Documentation | Setup instructions (DOC-ENG-008); architecture and API documentation; operating procedures; agreement between documentation and code | K051 |
 
    A standard that the Conditional context table lists is loaded only when its condition holds.
+
+   **Standards enforcement table (area A).** It shows what keeps the code from getting worse, not only its state today. Put it with the detailed results (K099 T2 item 4), one row per standard that applies: formatting, linting, type checking, static analysis, tests, dependency scanning, duplication and complexity, module boundaries, and each naming or structure convention the project has.
+
+| Column | Content |
+|---|---|
+| Documented | Where the standard is written down, or "no" |
+| Configured | The tool and its configuration file, and which folders it covers and leaves out |
+| Runs locally | The command, or "no" |
+| CI mode | none, report-only or blocking |
+| Latest result | The result of a run, with its evidence, or NOT_RUN |
+| Exceptions | Suppressions and exclusions, and whether each has a reason |
+
+   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. Do not recommend a second tool for a capability the project already covers.
 
 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
 5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
@@ -168,7 +184,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
    Order the tasks by dependency, following D-18. Keep immediate fixes separate from optional improvements.
 8. If a check cannot be performed, state the exact command, access or evidence needed.
-9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019).
+9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019). Compare the standards enforcement table with the previous audit's, and report each row that moved forward or back. Compare duplication, complexity and dependency-cycle figures only when the same tool, version and configuration produced both; otherwise record a new baseline.
 
 ## Outputs
 
@@ -189,6 +205,7 @@ Default locations apply only where the project has no owner artifact for that in
 - [ ] All in-scope areas A–J are assessed or justified as N/A
 - [ ] Every area A–J has a coverage row with its status, reason and number of findings
 - [ ] Every sub-assessment the depth calls for ran, or its row says why not
+- [ ] Area A has its standards enforcement table, or its coverage row says why not
 - [ ] Every finding has evidence, severity and confidence
 - [ ] No duplicate findings
 - [ ] Severity levels are reasonable
@@ -288,6 +305,9 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "GOV-PRIN-014",
     "GOV-EVID-011",
     "GOV-EVID-018",
+    "CQ-QUAL-007",
+    "ARC-DES-013",
+    "DOC-ENG-008",
     "AI-ORCH-001",
     "AI-ORCH-002",
     "AI-ORCH-007",
@@ -318,6 +338,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "All in-scope areas A–J are assessed or justified as N/A",
     "Every area A–J has a coverage row with its status, reason and number of findings",
     "Every sub-assessment the depth calls for ran, or its row says why not",
+    "Area A has its standards enforcement table, or its coverage row says why not",
     "Every finding has evidence, severity and confidence",
     "No duplicate findings",
     "Severity levels are reasonable",

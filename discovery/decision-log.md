@@ -1978,3 +1978,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Approval of the merge edits | In session, the owner chose "Approve both, merge" for the scope wording and the new row, both quoted in the question, until 23:59 on 2026-12-24; the question also gave that expiry for the merge exception. Asked when to regenerate the installed global `AGENTS.md`, the owner chose "Right after this merge", which the question said waives D-107's order (its G5 trial first). Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:26-05:00) |
 | Final review | Same reviewer (CQ-REVIEW-008) of a1b9e7d: approve, 5 non-blocking comments (X1 to X5), all addressed: the single-subject row, the owner's confirmation, the order against D-107, the expiry, and corrections to this record |
 | Status | Approved for merge through a pull request, at the owner's go-ahead ("Merge as exception", then "Approve both, merge") |
+
+## D-NEXT — Codebase health: judging structure, module boundaries, setup documentation, standards enforcement table (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/codebase-health-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve, end of today", in answer to "Do you approve KB edits G1 to G5, expiring at the end of today?" (G1 to G5); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:32-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K031 1.0.0 → 2.0.0 (G1) | CQ-QUAL-007 MUST: a structural finding names its maintenance cost; CQ-QUAL-003 names the two new checks |
+| K030 3.0.0 → 3.1.0 (G2) | ARC-DES-013 SHOULD: record the modules, their owner roles and allowed dependencies, without cycles |
+| K051 1.0.1 → 2.0.0 (G3) | DOC-ENG-008 MUST: setup documentation reachable from the README |
+| K071 3.0.1 → 4.0.0 (G4) | Standards enforcement table in area A; re-runs compare it with the previous audit |
+| K100 2.14.0 → 2.15.0, K111 1.9.0 → 1.10.0 (G5) | CHK-DUPLICATION, CHK-COMPLEXITY and CHK-DEP-BOUNDARIES, report-only and not implemented by the harness; dependency-cruiser, import-linter and Deptrac as researched candidates |
+| `README.md` | Rule counts: 478 rules, 418 MUST and 60 SHOULD |
+| Evidence basis (AI-INSTR-004) | `reported`: the KB was read; no trial ran, so the effect on audits is unproven |
+| Deviations from the pack | None: Appendix A applied as approved, on `main` at de646a6 |
+| Status | Applied on a branch; independent review pending. Not merged, not pushed |
