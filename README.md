@@ -587,7 +587,7 @@ python3 -I kb/tools/check_project.py --root /path/to/project --diff-base main
 Preview a recorded session without starting it:
 
 ```bash
-python3 -I kb/tools/run_session.py --worktree /path/to/worktree --identity implementer-1 --prompt-file /path/to/prompt.md --notes /path/to/notes --model sonnet --dry-run
+python3 -I kb/tools/run_session.py --worktree /path/to/worktree --identity implementer-1 --prompt-file /path/to/prompt.md --notes /path/to/notes --model sonnet --max-budget-usd 5 --dry-run
 ```
 
 `run_session.py` records the session ID, clock times, duration, cost, turns and permission denials. Keep `--notes` outside the repository, because reports may be confidential. Starting permission lists for each K082 role are in [`allowlists/`](kb/tools/allowlists/README.md).

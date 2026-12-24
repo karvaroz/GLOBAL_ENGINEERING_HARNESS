@@ -6,7 +6,7 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.4.0
+version: 1.4.1
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K012, K013]
@@ -115,7 +115,7 @@ A matrix that maps each original or source item to its validation result and to 
 
 ## T11 — Candidate log (GOV-EVID-018, D-89)
 
-One row per candidate an agent raised during the assessment, whether from a tool, a code read, a crawl or a request probe.
+One row per candidate an agent raised during the assessment, whether from a tool, a code read, a crawl or a request probe. Structural candidates without a shown cost are listed elsewhere (CQ-QUAL-007).
 
 | Column | Content |
 |---|---|

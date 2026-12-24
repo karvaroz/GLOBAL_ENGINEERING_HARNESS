@@ -133,7 +133,7 @@ Do not fix all static-analysis and lint findings automatically. Review them, the
 Report a structural problem (size, complexity, nesting, naming, duplication, abstraction, or where files and folders sit) as a finding only when the finding names the maintenance cost it causes in this project, with evidence: for example a defect it led to, a change that has to be repeated in several places, or a responsibility whose home cannot be found.
 
 - A size or complexity value above a limit is a candidate (GOV-EVID-009), never a finding on its own. Weigh the language, the framework and the purpose of the code.
-- A structural candidate with no such cost shown is not a defect candidate under GOV-EVID-018. The report still lists it, apart from the findings, with its location, its value and why no cost was shown. Values raised by one tool rule may share a row.
+- A structural candidate with no such cost shown is not a defect candidate under GOV-EVID-018. The report still lists it, apart from the findings, with its location, its value and why no cost was shown. Values raised by one tool rule may share a row. A candidate that also points to a security problem or wrong behaviour stays under GOV-EVID-018.
 - Recommend merging similar code only when the copies serve the same responsibility and are expected to change together. Otherwise record why they stay apart.
 - Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
 

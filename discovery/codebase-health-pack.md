@@ -609,4 +609,4 @@ The same reviewer approved 606dfa4 with no blocking comments (CQ-REVIEW-008). Th
 
 **Checked** in a throwaway clone: `main` at 0e308aa merged, conflicts resolved as above, G8 applied: `kb_check.py` 27 pass, 0 fail, 2 warn.
 
-**Decision G8 and the merge to local `main`:** ☐ Approve both ☐ G8 only, do not merge ☐ Reject — *Expiry:* ____
+**Decision G8 and the merge to local `main`:** ☑ Approve both ☐ G8 only, do not merge ☐ Reject — "Approve both, no push", 2026-12-24, in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?"; expires 23:59 local (D-NEXT)

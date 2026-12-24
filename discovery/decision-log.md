@@ -1979,6 +1979,38 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Final review | Same reviewer (CQ-REVIEW-008) of a1b9e7d: approve, 5 non-blocking comments (X1 to X5), all addressed: the single-subject row, the owner's confirmation, the order against D-107, the expiry, and corrections to this record |
 | Status | Approved for merge through a pull request, at the owner's go-ahead ("Merge as exception", then "Approve both, merge") |
 
+## D-110 — Routing follow-ups: session-start message, single-subject audits, when installed rules change (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/routing-followups-pack.md` · **Decision:** "Approve all, today", in answer to "Do you approve G1 to G3, until 23:59 today?" (G1 to G3); approval expires 2026-12-24 23:59 local. It covers the edits, not pushing or merging. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:31-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| Session-start message (G1) | Outside the repository: `~/.claude/engineering-harness-session.md`, steps 2 and 3 route with K084 first and state the route line. Applied 2026-12-24T10:34-05:00; backup in `~/.claude/backups/engineering-harness-session.md.2026-12-24`; compared with the pack: only steps 2 and 3 differ from the backup |
+| K084 1.0.0 → 1.0.1 (G2) | The ASSESS row for single-subject audits also names functionality or business logic (K071 area D) |
+| Correction to D-107 and D-109 (G3) | Both treat regenerating the installed global `AGENTS.md` as a separate step after the merge. A `SessionStart` hook in the owner's user settings regenerates it from the main checkout whenever a session starts, so it changes at the first session start after that checkout is updated, if the generator succeeds. An order such as 'trial first, then regenerate' therefore does not hold; a trial that must come first has to run before the merge. |
+| Evidence basis (AI-INSTR-004) | `reported`: the files read in session, and the hook's output reproduced and found identical to the installed `AGENTS.md`; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 8156996: approve, 3 non-blocking comments, all applied: the full path in the session-start message (Z1), when the installed rules change (Z2), when G1 was applied (Z3) |
+| Approval of the rewording and the merge | In session, the owner chose "Approve both" for Z1 and Z2, both quoted in the question, until 23:59 on 2026-12-24, and "Push and merge". Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:34-05:00) |
+| Status | Approved for merge through a pull request, at the owner's go-ahead ("Push and merge") |
+
+## D-111 — Harness inbox 2026-12-24 (2): K071 asks for a running app, run limits outside trial prompts (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-2-pack.md` (2 harness notes) · **Decision:** "Approve both, today" (G1 and G2); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:32-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K071 3.0.1 → 4.0.0 (G1) | Step 2 asks for a running instance with the plan, without waiting, and the coverage row of area I records the answer; K079's assignment names the instance or says none is authorized yet |
+| `run_session.py`, README (G2) | Option `--max-budget-usd`: passed to the CLI, recorded as `max_budget_usd`, not mentioned in the prompt |
+| harness-review skill (G2) | Trial steps 2 and 5: same budget for both runs, no limit in the prompt, a capped run is NOT_RUN |
+| Evidence basis (AI-INSTR-004) | `reported` for G1; `observed` for G2 (D-107 trial, one run). No trial ran, so the effect on agent behaviour is unproven |
+| Other pending packs | `comprehensive-audit-pack.md` (G9) and `codebase-health-pack.md` (G4) also edit K071; whichever merges later takes the next version and re-applies its text |
+| Cap test (G2) | One run on Haiku with a cap of $0.001 (Claude Code 2.1.334): the CLI stopped with `subtype` `error_max_budget_usd`; the runner recorded `is_error` true and exit code 1. Estimated spend was $0.0108, past the cap. The cause is in `<identity>.raw.json`, not in the session record. 0, -1, `nan` and text are refused; the added option does not appear in the prompt |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of abe330d: approve, no blocking findings, 4 non-blocking. The records on the other packs were out of date: corrected in the next row. Left as harness notes, because they change approved text or go beyond it: K071 does not say who captures the screens when an instance is named late; the trial procedure does not say that a capped run's cause is in `<identity>.raw.json`, and `run_session.py` has no self-test |
+| Correction (2026-12-24, after the review) | The pack (section 4) and the row "Other pending packs" were out of date when committed. `codebase-health-pack.md` is approved and committed (d77accd) and also takes K071 to 4.0.0, so the branch that merges second must renumber and re-apply its text. The second trial (G10 of `comprehensive-audit-pack.md`) was approved and has run (f005182); G9 is still undecided. That trial's prompt named no limit, and the D-107 run again gave its budget as a reason for a short audit. So the limit in the prompt does not explain that behaviour (one run), and G2 stands as trial hygiene, not as a fix for that behaviour |
+| Merge with `main` and re-review | `origin/main` at e0a1a5b (D-110) merged into the branch; only this log conflicted, both entries kept. Same reviewer, read-only (CQ-REVIEW-008), of 3e23f0c: approve, no blocking findings, 1 non-blocking (wording of the Correction row), applied |
+| Merge | Decision ID assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders, the regenerated adapters, that wording and these last rows |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed |
+
 ## D-NEXT — Codebase health: judging structure, module boundaries, setup documentation, standards enforcement table (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/codebase-health-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve, end of today", in answer to "Do you approve KB edits G1 to G5, expiring at the end of today?" (G1 to G5); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:32-05:00), because the message time was not available.
@@ -1988,12 +2020,14 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K031 1.0.0 → 2.0.0 (G1) | CQ-QUAL-007 MUST: a structural finding names its maintenance cost; CQ-QUAL-003 names the two new checks |
 | K030 3.0.0 → 3.1.0 (G2) | ARC-DES-013 SHOULD: record the modules, their owner roles and allowed dependencies, without cycles |
 | K051 1.0.1 → 2.0.0 (G3) | DOC-ENG-008 MUST: setup documentation reachable from the README |
-| K071 3.0.1 → 4.0.0 (G4) | Standards enforcement table in area A; re-runs compare it with the previous audit |
+| K071 4.0.0 → 5.0.0 (G4) | Standards enforcement table in area A; re-runs compare it with the previous audit |
 | K100 2.14.0 → 2.15.0, K111 1.9.0 → 1.10.0 (G5) | CHK-DUPLICATION, CHK-COMPLEXITY and CHK-DEP-BOUNDARIES, report-only and not implemented by the harness; dependency-cruiser, import-linter and Deptrac as researched candidates |
 | `README.md` | Rule counts: 478 rules, 418 MUST and 60 SHOULD |
 | Evidence basis (AI-INSTR-004) | `reported`: the KB was read; no trial ran, so the effect on audits is unproven |
-| Deviations from the pack | None: Appendix A applied as approved, on `main` at de646a6 |
+| Deviations from the pack | None: Appendix A applied as approved, on `main` at de646a6. K071 took 4.0.0 there and became 5.0.0 at the merge, because D-111 took 4.0.0 first (approved with G8) |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of d77accd, by a separate agent session (Claude Opus 5.6) without the author's conversation: request changes, 1 blocking (CQ-QUAL-007 leaves structural candidates without a permitted outcome under GOV-EVID-018) and 6 non-blocking. The applied text matched the approved text. Corrections proposed as G6 and G7 in the pack |
 | Review fixes (G6, G7) | Second approval in session: "Approve, end of today", in answer to "Do you approve corrections G6 and G7, expiring at the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:38-05:00), because the message time was not available. G6: K031 lists structural candidates without a shown cost apart from the findings; K071 table columns, rows and baseline; K030 concept and source. G7: K074 3.0.1 → 4.0.0, DUPLICATE only for copies that should be merged. Applied as approved |
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 606dfa4: approve, no blocking findings, 4 non-blocking. R4 (status row) applied; R1 to R3 change KB text and are proposed as G8 in the pack |
-| Status | Applied on a branch and approved in review; G8 and the merge await the approver. Not merged, not pushed |
+| Last fix and merge approval (G8) | Third approval in session: "Approve both, no push", in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:41-05:00), because the message time was not available. K031: a candidate that points to a security problem or wrong behaviour stays under GOV-EVID-018. K071: where the duplication figure and the list of candidates without a shown cost go. K099 1.4.0 → 1.4.1: pointer in T11 |
+| Merge with `main` | `main` at 0e308aa (D-110, D-111) merged into the branch. Conflicts: the `sources` line of K071 (both decisions kept) and the end of this log (both sides kept, this entry last) |
+| Status | Merged with `main` on the branch; review of the merged result pending. Not pushed |
