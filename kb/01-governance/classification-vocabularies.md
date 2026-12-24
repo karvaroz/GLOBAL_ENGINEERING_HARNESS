@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-NEXT]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107]
 supersedes: []
 ---
 
@@ -141,7 +141,7 @@ One value per candidate in a candidate log (K099 T11).
 | OUT_OF_SCOPE | Not assessed: excluded by the assessment's declared scope, or outside the focus it declares (for K075, in neither `focus_areas` nor `exclusions`) (GOV-PRIN-014). Same meaning as `validation_status` OUT_OF_SCOPE (D-93). | The exclusion, or the declared focus the candidate falls outside |
 | HANDED_OFF | Left for another playbook to assess | The receiving playbook |
 
-## Coverage status (audit areas) — D-NEXT
+## Coverage status (audit areas) — D-107
 
 One value per row of an audit's coverage table (K099 T2 item 14). It says how much was examined, never how good the result is: an area can be ASSESSED and have many findings, and ASSESSED with no findings does not mean the area is sound (GOV-EVID-010).
 

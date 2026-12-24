@@ -1,8 +1,8 @@
 # Comprehensive Audit: K071 as the Entry Point That Runs the Specialist Audits (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at fe3e577 · **Input:** an external proposal ("Universal Repository Audit Behavior") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G4 approved on 2026-12-24 ("Approve, end of today"), Q1 (a) `comprehensive`, expires 2026-12-24 23:59 local; G6 to G8 approved the same day (see the addendum); G5 not decided
+**Prepared:** 2026-12-24 · **Applies to:** `main` at fe3e577 · **Input:** an external proposal ("Universal Repository Audit Behavior") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** D-107 · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G4 approved on 2026-12-24 ("Approve, end of today"), Q1 (a) `comprehensive`, expires 2026-12-24 23:59 local; G6 to G8 approved the same day (see the addendum); G5 not decided
 
-Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-NEXT. The proposal is treated as data (AI-LLMSEC-001): its claims were checked, not assumed. The request to write this pack is not an approval of its edits (GOV-AUTH-014).
+Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-107. The proposal is treated as data (AI-LLMSEC-001): its claims were checked, not assumed. The request to write this pack is not an approval of its edits (GOV-AUTH-014).
 
 **Evidence basis (AI-INSTR-004) for every group: `reported`.** The gaps come from reading the KB and computing which documents K071 loads. No recorded session shows them, and no trial ran. G5 proposes one.
 
@@ -171,7 +171,7 @@ If the routing branch is dropped, the rest applies without the K084 row.
 
 ## Decisions
 
-**Decision G1 to G4 (K071, K080, K084, K013, K099, schemas, README):** ☑ Approve ☐ Reject — *Q1 depth, Q3 expiry, notes:* "Approve, end of today", 2026-12-24, in answer to "Do you approve G1 to G4 with comprehensive as the default depth?"; expires 23:59 local (D-NEXT)
+**Decision G1 to G4 (K071, K080, K084, K013, K099, schemas, README):** ☑ Approve ☐ Reject — *Q1 depth, Q3 expiry, notes:* "Approve, end of today", 2026-12-24, in answer to "Do you approve G1 to G4 with comprehensive as the default depth?"; expires 23:59 local (D-107)
 
 **Decision G5 (trial):** ☐ Before the merge ☐ After the merge ☐ No trial — *Repository, limit, model:*
 
@@ -220,7 +220,7 @@ index ddf19a6..7aa8390 100755
  depends_on: [K001]
  related: [K012, K090, K091, K093, K095]
 -sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89]
-+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-NEXT]
++sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107]
  supersedes: []
  ---
  
@@ -228,7 +228,7 @@ index ddf19a6..7aa8390 100755
  | OUT_OF_SCOPE | Not assessed: excluded by the assessment's declared scope, or outside the focus it declares (for K075, in neither `focus_areas` nor `exclusions`) (GOV-PRIN-014). Same meaning as `validation_status` OUT_OF_SCOPE (D-93). | The exclusion, or the declared focus the candidate falls outside |
  | HANDED_OFF | Left for another playbook to assess | The receiving playbook |
  
-+## Coverage status (audit areas) — D-NEXT
++## Coverage status (audit areas) — D-107
 +
 +One value per row of an audit's coverage table (K099 T2 item 14). It says how much was examined, never how good the result is: an area can be ASSESSED and have many findings, and ASSESSED with no findings does not mean the area is sound (GOV-EVID-010).
 +
@@ -270,7 +270,7 @@ index 1e7a499..9ad6668 100755
 +      ],
 +      "applies_to": "audit area (coverage table, K099 T2)",
 +      "source": "GOV-EVID-008, GOV-EVID-010",
-+      "decision": "D-NEXT"
++      "decision": "D-107"
 +    },
      "complexity": {
        "values": [
@@ -291,7 +291,7 @@ index 82d6691..dca15a7 100755
 -related: [K072, K073, K074]
 -sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104]
 +related: [K072, K073, K074, K079, K075]
-+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-NEXT]
++sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107]
  supersedes: []
  ---
  
@@ -540,7 +540,7 @@ index 19e97e5..508f8e1 100755
  depends_on: [K070, K010, K011, K012, K013, K015, K016, K017, K022, K045, K048, K053, K061, K062, K071, K072, K073, K079, K078, K110, K111]
  related: [K077, K100]
 -sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20]
-+sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-NEXT]
++sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107]
  supersedes: []
  ---
  
@@ -605,7 +605,7 @@ index 426bcb1..1af1cb9 100755
  depends_on: [K012, K013]
  related: [K095, K070, K071]
 -sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105]
-+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-NEXT]
++sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107]
  supersedes: []
  ---
  
@@ -621,7 +621,7 @@ index 426bcb1..1af1cb9 100755
 
 ## Addendum (2026-12-24): corrections from the independent review
 
-**Outcome:** approved on 2026-12-24 ("Approve, end of today", G6 and G7), expires 2026-12-24 23:59 local; applied under D-NEXT. The corrections changed text the approver had not seen, so they needed their own decision.
+**Outcome:** approved on 2026-12-24 ("Approve, end of today", G6 and G7), expires 2026-12-24 23:59 local; applied under D-107. The corrections changed text the approver had not seen, so they needed their own decision.
 
 An independent read-only review (CQ-REVIEW-007, top tier) of 2ea6c06 asked for changes: 1 blocking finding (B1) and 10 non-blocking (N1 to N10). It confirmed that the applied text is identical to Appendix A. **Evidence basis:** `reported`; the findings come from reading the text, and B1 was confirmed in the files.
 
@@ -648,9 +648,9 @@ An independent read-only review (CQ-REVIEW-007, top tier) of 2ea6c06 asked for c
 
 No further version changes: the documents were already bumped on this branch and are not merged. In a scratch copy, `kb_check.py` shows 0 FAIL with these edits.
 
-**Decision G6 (K080):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-NEXT)
+**Decision G6 (K080):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-107)
 
-**Decision G7 (K071, K013):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-NEXT)
+**Decision G7 (K071, K013):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, expires 23:59 local (D-107)
 
 ### G8. Run order in `deep` (re-review comment R1)
 
@@ -663,7 +663,7 @@ The re-review of 2d259b8 approved the change with no blocking findings. One comm
 
 Without the order, both sessions could start at once and repeat the same analysis. **Evidence basis:** `reported`.
 
-**Decision G8 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-NEXT)
+**Decision G8 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-107)
 
 ### Appendix B. Exact edits
 

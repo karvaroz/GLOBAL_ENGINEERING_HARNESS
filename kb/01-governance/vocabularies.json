@@ -127,7 +127,7 @@
       ],
       "applies_to": "audit area (coverage table, K099 T2)",
       "source": "GOV-EVID-008, GOV-EVID-010",
-      "decision": "D-NEXT"
+      "decision": "D-107"
     },
     "complexity": {
       "values": [
