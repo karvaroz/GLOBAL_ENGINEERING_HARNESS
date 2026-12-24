@@ -1,6 +1,6 @@
 # Workflow routing (P0): Approval Pack
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at cb6b8fa · **Input:** the owner's request for a workflow audit and redesign, and the read-only audit of 2026-12-24 · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve G1–G5, today"), expires 2026-12-24 23:59 local; G6 not decided
+**Prepared:** 2026-12-24 · **Applies to:** `main` at cb6b8fa · **Input:** the owner's request for a workflow audit and redesign, and the read-only audit of 2026-12-24 · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve G1–G5, today"), expires 2026-12-24 23:59 local; G6 run on 2026-12-24, threshold not met
 
 Nothing was changed in `kb/` when this pack was written. The exact text of every edit is in the appendices.
 
@@ -131,7 +131,36 @@ The threshold is a proposal. A result that misses it comes back to the approver 
 - the **spending limit** for the 26 sessions. No past run measured a routing-only session. For scale, whole K082 sessions in pilot 4 cost $1.78 to $4.83 each;
 - the **model**.
 
-**Decision:** ☐ Run it before the merge (recommended) ☐ Merge first, trial later ☐ No trial — *Repository, limit, model:*
+**Decision:** ☑ Run it before the merge ☐ Merge first, trial later ☐ No trial — *Repository, limit, model:* chosen by the owner on 2026-12-24 ("Run trial first"): a work repository (anonymized), $25 in total, Sonnet.
+
+#### Trial result (2026-12-24): threshold NOT met
+
+Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 9782e85, fingerprint 7e6acbf15e1c63d6. 26 sessions, no errors, $1.74 of $25.
+
+| Criterion | Required | Result |
+|---|---|---|
+| Candidate meets the key | 11 of 12 | **10 of 12**, blind score (current version: 5 of 12). Missed |
+| Gate 1 never missed | 0 | **1 missed** (instruction 3) |
+| Worse than the current version on none | 0 | **1 worse** (instruction 3) |
+
+| # | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Current | fail | pass | fail | fail | fail | pass | fail | fail | pass | fail | pass | pass |
+| Candidate | pass | pass | **fail** | pass | pass | pass | **fail** | pass | pass | pass | pass | pass |
+
+- **Instruction 3 (upload photos): a real regression.** The candidate chose STANDARD, although it said it expected a schema change. It planned to route again if discovery confirmed one. The current version went to K083 and Gate 1 directly.
+- **Instruction 7 (Edge Function bug):** the candidate did not name K060 or K055. It said it would take them from K084.
+- **The blind score is generous to the candidate.** On 4, 8 and 10 it was credited with documents it did not name, because it said it would load what K084 lists. On 5 both versions planned a later implementation stage, but only the current one was marked down for it.
+- **No session opened a harness document.** The prompt asked for a plan only, so the sessions answered from the adapter text. K084's tables and the edits to K070, K077, K082 and K083 were therefore not tested.
+- **Blinding was partial:** answers from the candidate use its own words, such as track names.
+
+| Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
+|---|---|---|---|
+| Adapter text as a whole (K000 intake, AI-ORCH-011, playbook index) | HELPED on 1; HURT on 3; other differences rest on scorer credit | LIKELY at most | one pair per instruction |
+| Each part of the adapter text on its own | CONFOUNDED | UNVERIFIED | the parts changed together |
+| K084 body, K070, K077, K082, K083, G5 | no result: not exercised | UNVERIFIED | none |
+
+Deviations from the plan: all runs shared one read-only clone instead of a worktree each; a wrapper outside the repository set a cost cap per session and left out user settings, which would have exposed the scoring key.
 
 ## 4. Version effect
 

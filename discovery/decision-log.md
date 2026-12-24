@@ -1849,7 +1849,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 
 ## D-NEXT — Workflow routing P0: K084, AI-ORCH-011, facets, requirements step, scoped discovery, request_ref (2026-12-24)
 
-**Decided by:** Karina Vargas Rios · **Input:** `discovery/workflow-routing-p0-pack.md` (owner's request for a workflow audit and redesign) · **Decision:** "Approve G1–G5, today" (G1 to G5; G6, the routing trial, not decided); approval expires 2026-12-24 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-24T09:39-05:00), the message time was not available.
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/workflow-routing-p0-pack.md` (owner's request for a workflow audit and redesign) · **Decision:** "Approve G1–G5, today" (G1 to G5); later the same day "Run trial first" (G6); approval expires 2026-12-24 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-24T09:39-05:00), the message time was not available.
 
 | Item | Done |
 |---|---|
@@ -1861,9 +1861,10 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K083 1.2.0 → 2.0.0, K077 1.0.1 → 1.0.2 | Step 0 writes missing requirements, approved at Gate 1; facet documents load; K077 uses those requirements (G3) |
 | K070 1.0.0 → 2.0.0 | `depth` parameter, report reuse, reuse findings (G4) |
 | K016 2.0.1 → 3.0.0, K014 1.0.0 → 1.0.1, `task.schema.json` | A DOCS or CHORE task may quote its request in `request_ref` instead of linking a requirement or finding; two fixtures (G5) |
-| Evidence basis (AI-INSTR-004) | `reported`: gaps found by reading the KB. No trial ran, so the effect on agent behaviour is unproven |
-| Not done | G6 (trial) awaits the owner's test repository, spending limit and model. The installed global `AGENTS.md` is regenerated after the merge |
+| Evidence basis (AI-INSTR-004) | `reported` for the gaps; `trial` for the adapter text: 26 sessions, $1.74. **Threshold not met**: blind score 10 of 12 (current version 5 of 12, 11 required), and one Gate 1 missed where the current version found it. K084's body and the playbook edits were not exercised. Result and limits in the pack, G6 |
+| Not done | The result goes back to the owner before any merge, as the pack requires. The installed global `AGENTS.md` is regenerated after the merge |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of afdfea7: request changes, 2 blocking, 6 non-blocking; all applied. K084: STANDARD records the finding or requirement and the task before the approval, and Outputs declares them (B1); in LIGHT the approver is named as reviewer and verifier, with the task fields, `dod` and a short T3 (B2); a facet counts only when the change affects its subject, and `stack` does not exclude LIGHT (N1); ASSESS rows for reviewing a change and for any other investigation (N2); the Proposed ADR declared (N3). K070: trigger follows K084 (N4); a report is updated in place, by section and revision (N5). `gen_adapters.py`: collaborators without the KB route from the track list (N6) |
 | Deviations from the pack | The review fixes above; the pack's appendices keep the text as approved. N1 **widens** the LIGHT condition: the approved text allowed only the `ui` facet, and it now also allows `stack` and judges a facet by the subject changed, so a word on the sign-in page qualifies. To be confirmed by the owner with the merge instruction |
 | Re-review | Same reviewer (CQ-REVIEW-008) of 9dbf585: approve, no blocking comments, 6 non-blocking, all applied: record for a refactor or removal (R1); `dod` completed after the approver answers (R2); `ai` facet covers agent instructions, skills and tool permissions, so they are never LIGHT (R3); this row's wording on N1 (R4); change review needs no K070 and declares its record (R5); K090 and K093 in `depends_on` (R6) |
+| Third review | Same reviewer of 9782e85: approve, no comments |
 | Status | Applied on branch `workflow-routing-p0`; not merged |
