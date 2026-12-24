@@ -900,7 +900,7 @@ The comparison said run B showed no evidence of its secret scan. The transcript 
 - **Reverting D-107 now.** One pair of runs is weak evidence, and the coverage table made the gaps visible.
 - **An automatic check for missing specialist reports.** It is worth building only if G9 works: a check reports the gap, it does not make the audit run.
 
-**Decision G9 (K071):** ☐ Approve ☐ Reject — *Expiry, notes:*
+**Decision G9 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Approve, end of today", 2026-12-24, after the second trial (Addendum 3); expires 23:59 local (D-107)
 
 **Decision G10 (second trial):** ☑ Approve ☐ Reject — *Limit, model:* "Run it, $34", Sonnet, 2026-12-24. Run 2026-12-24: result in Addendum 3
 
