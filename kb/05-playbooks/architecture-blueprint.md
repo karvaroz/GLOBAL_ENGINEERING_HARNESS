@@ -6,12 +6,12 @@ domains: [ARC, INF, INF-COST]
 scope: universal
 modes: [brownfield-audit, brownfield-feature]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K070, K030, K049, K052, K036, K048, K026, K017]
-related: [K039, K023]
-sources: [D11]
+related: [K039, K023, K046]
+sources: [D11, decision-log D-104]
 supersedes: []
 ---
 
@@ -37,6 +37,12 @@ When a project needs an architecture and cost baseline, before infrastructure de
 ## Required context
 
 Load these KB documents, plus their `depends_on` closure: K070, K030, K049, K052, K036, K048, K026, K017.
+
+## Conditional context
+
+| Condition | Documents or sections |
+|---|---|
+| The project has a load target (K046) (D-104) | K046 |
 
 ## Governing rules
 

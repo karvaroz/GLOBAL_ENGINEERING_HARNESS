@@ -1846,3 +1846,27 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 7b8a42c and 01a9b7d together: approve, no blocking comments. G1 and G3 match the pack; the G2 deviations are justified and minimal; PATCH correct for all three (step 6 points to an existing obligation). Non-blocking: K073 records candidates as RULED_OUT, so step 6 reaches the bar through K013's FALSE_POSITIVE row, indirect but accurate. The first commit carried 2 kb_check FAILs, fixed in the second before review |
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-104 — Scalability: capacity evidence, overload, recovery, scaling limits, and loading K055 and K047 (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/scalability-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve all" (G1 to G9). Q1 all, Q2 (a) and Q3 SHOULD follow the recommendations, which the approver was told would apply unless they said otherwise. Approval expires "End of today" (2026-12-24 23:59 local), set by the approver when asked; it covers the KB edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this record was written (2026-12-24T09:35-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K071 1.0.1 → 2.0.0 (MAJOR under G12), K076 1.0.0 → 1.1.0, K082 2.0.0 → 2.1.0, K083 (G1) | `## Conditional context` rows load K055 (backend) and K047 (observability), and K046, K049 and K052 where a load target or stored data makes them apply. K055 and K047 were in no playbook's `depends_on` closure. K071 areas E and G cite them |
+| K046 4.0.0 → 5.0.0 (G2, G3) | Load target defined; PERF-ENG-008 gains growth, bursts, database queries, component limits and the first bottleneck; new PERF-ENG-009 (evidence for a capacity claim) |
+| K083 1.2.0 → 2.0.0, K099 1.3.2 → 1.3.3 (G3) | Step 2 records missing load information as an outstanding question; completion criterion and T6 line for the capacity estimate; REQ-ENG-007 listed |
+| K055 2.0.0 → 3.0.0 (G4, G7) | New BE-ENG-006 (behaviour above capacity) and BE-ENG-007 (tenant fairness, SHOULD); BE-ENG-003 gains exponential backoff, jitter and a limit on multiplied retries |
+| K049 1.0.1 → 2.0.0 (G5, G6) | New INF-DR-001 (recovery targets, restore test; a human restores real data) and INF-SCALE-001 (scaling limits); the capacity-planning gap is closed |
+| K052 1.0.0 → 2.0.0 (G8) | INF-COST-003 gains average-load, peak-load and unit costs |
+| K045 4.0.0 → 5.0.0 (G9) | QA-REL-001 gains the load-target gate |
+| Deviations from the pack | INF-DR-001 states who restores real data in its statement, not only in the pack, because Q2 (a) is an obligation (D-82). INF-COST-003's Verification names the new figures. Trace Notes added to the amended rules |
+| Evidence basis (AI-INSTR-004) | `reported`: KB read and searched, playbook closures computed; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6: request changes, 1 blocking (K076, K078 and K082 did not load rules they apply) and 9 non-blocking. The applied text matched the approved groups |
+| Review fixes (G10 to G12) | Second approval in session: "Approve, end of today" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:40-05:00). G10: K049 added to K076's row, K046 and K049 to K082, K046 to K078 (1.0.0 → 1.1.0). G11: wording of PERF-ENG-008 (Verification), PERF-ENG-009, BE-ENG-006, QA-REL-001 and K083 step 2; K049 and K055 Purpose. G12: README counts, K071 version |
+| Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 1b1af98: approve, no blocking findings. Non-blocking, fixed under G13: QA-REL-001's load-target gate does not accept production telemetry (GOV-AUTH-009), which PERF-ENG-009 does; K083 step 2 asks for behaviour above capacity for any load target, BE-ENG-006 only for throughput, concurrency or latency; the load-target rows of K082 and K083 do not load K055; K099 T6 does not mention behaviour above capacity |
+| Last fixes (G13) | Third approval in session: "Fix, then merge", which the approver was told approves exactly these four edits and expires at the end of the day (2026-12-24 23:59 local), and a merge to local `main` if the re-review passes; no push. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T09:42-05:00). QA-REL-001 also accepts production telemetry; K083 step 2 cites BE-ENG-006's own condition; K055 added to the load-target rows of K082 and K083; K099 T6 names behaviour above capacity |
+| Final re-review | Same reviewer, read-only, of 7a046a9 (G13): approve, no findings |
+| Not done | No check for capacity claims until PERF-ENG-009 has been piloted; no new K114 entries |
+| Merge | Branch already contained `main` and `origin/main` (D-103); decision ID assigned at merge with `kb_check.py --assign-decision-id` |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Fix, then merge"): merged to local `main`. Not pushed |
