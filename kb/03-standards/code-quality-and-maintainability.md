@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K012, K013, K111]
 related: [K024, K030, K048, K062, K071, K074]
-sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-NEXT]
+sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-112]
 supersedes: []
 ---
 
@@ -138,13 +138,13 @@ Report a structural problem (size, complexity, nesting, naming, duplication, abs
 - Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
 
 - **Concepts:** C090, C095
-- **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-NEXT
+- **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-112
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps; structural candidates without a cost are listed with their reason.
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
 
 ### CQ-DEAD-001 · MUST
 

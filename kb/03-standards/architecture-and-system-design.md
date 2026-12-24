@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K012, K023]
 related: [K039, K046, K049, K052, K078, K031, K114]
-sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85, decision-log D-NEXT]
+sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85, decision-log D-112]
 supersedes: []
 ---
 
@@ -199,10 +199,10 @@ Record the project's intended modules. For each one, state its responsibility, w
 An existing project starts from the boundaries its code already follows. Each departure from the record is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). A project with a single module marks this NOT_APPLICABLE.
 
 - **Concepts:** C080
-- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
+- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-112
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The record exists; the actual imports between modules are compared with it, and every departure has one of the three outcomes.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-DEP-BOUNDARIES
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).

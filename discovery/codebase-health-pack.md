@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-24 · **Applies to:** `main` at de646a6 (D-109) · **Input:** an external proposal ("Codebase Organization, Consistency & Maintainability") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** the next free one, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve, end of today"), expires 2026-12-24 23:59 local
 
-Nothing in `kb/` had changed when this pack was prepared; the approved edits were applied afterwards under D-NEXT. The owner chose to extend existing documents rather than add a playbook, and asked for this pack. That request is not an approval of its edits (GOV-AUTH-014).
+Nothing in `kb/` had changed when this pack was prepared; the approved edits were applied afterwards under D-112. The owner chose to extend existing documents rather than add a playbook, and asked for this pack. That request is not an approval of its edits (GOV-AUTH-014).
 
 **Evidence basis (AI-INSTR-004) for every group: `reported`.** The gaps come from reading the KB. No recorded session shows them and no trial ran, so the effect on audits is unproven.
 
@@ -52,7 +52,7 @@ Appendix A holds the exact text. The main points:
 | K031 | 1.0.0 → 2.0.0 | New MUST (G1) |
 | K030 | 3.0.0 → 3.1.0 | New SHOULD (G2) |
 | K051 | 1.0.1 → 2.0.0 | New MUST (G3) |
-| K071 | 3.0.1 → 4.0.0 | Mandatory step widened (G4) |
+| K071 | 3.0.1 → 4.0.0 (5.0.0 after the merge, see Addendum 2) | Mandatory step widened (G4) |
 | K100 | 2.14.0 → 2.15.0 | New rows (G5) |
 | K111 | 1.9.0 → 1.10.0 | New rows (G5) |
 
@@ -94,7 +94,7 @@ Sessions read `kb/` from the main checkout, so the merge takes effect for new se
 
 ## Decisions
 
-**Decision G1 to G5 (K031, K030, K051, K071, K100, K111, README):** ☑ Approve all ☐ Approve except: ____ ☐ Reject — "Approve, end of today", 2026-12-24, in answer to "Do you approve KB edits G1 to G5, expiring at the end of today?" (D-NEXT)
+**Decision G1 to G5 (K031, K030, K051, K071, K100, K111, README):** ☑ Approve all ☐ Approve except: ____ ☐ Reject — "Approve, end of today", 2026-12-24, in answer to "Do you approve KB edits G1 to G5, expiring at the end of today?" (D-112)
 
 **Expiry of the approval (GOV-AUTH-014):** 2026-12-24 23:59 local
 
@@ -160,7 +160,7 @@ index 643d9c5..27e90d3 100644
  depends_on: [K010, K012, K023]
  related: [K039, K046, K049, K052, K078, K031, K114]
 -sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85]
-+sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85, decision-log D-NEXT]
++sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85, decision-log D-112]
  supersedes: []
  ---
  
@@ -176,13 +176,13 @@ index 643d9c5..27e90d3 100644
 +An existing project starts from the boundaries its code already follows. Each departure from the record is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). A project with a single module marks this NOT_APPLICABLE.
 +
 +- **Concepts:** C095
-+- **Sources:** D10§2; D06§5; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
++- **Sources:** D10§2; D06§5; ARC-DES-001; ARC-DES-002; decision-log D-112
 +- **Origin:** new
 +- **Status:** approved
 +- **Verification:** The record exists; the actual imports between modules are compared with it, and every departure has one of the three outcomes.
 +- **Enforceability:** E-TOOL
 +- **Checks:** CHK-DEP-BOUNDARIES
-+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
++- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
 diff --git a/kb/03-standards/code-quality-and-maintainability.md b/kb/03-standards/code-quality-and-maintainability.md
 index bce4b8a..0023d92 100644
 --- a/kb/03-standards/code-quality-and-maintainability.md
@@ -199,7 +199,7 @@ index bce4b8a..0023d92 100644
  depends_on: [K010, K012, K013, K111]
  related: [K024, K030, K048, K062, K071, K074]
 -sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised)]
-+sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-NEXT]
++sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-112]
  supersedes: []
  ---
  
@@ -225,13 +225,13 @@ index bce4b8a..0023d92 100644
 +- Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
 +
 +- **Concepts:** C090, C095
-+- **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-NEXT
++- **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-112
 +- **Origin:** new
 +- **Status:** approved
 +- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps.
 +- **Enforceability:** E-JUDG
 +- **Checks:** —
-+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
++- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
 +
  ### CQ-DEAD-001 · MUST
  
@@ -252,7 +252,7 @@ index 534e526..78abf4a 100644
  depends_on: [K013, K015, K017]
  related: [K001, K014, K023, K024, K026, K045, K098, K099]
 -sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64]
-+sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-NEXT]
++sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112]
  supersedes: []
  ---
  
@@ -274,13 +274,13 @@ index 534e526..78abf4a 100644
 +A change that alters a setup step updates this documentation in the same change (GOV-SSOT-003).
 +
 +- **Concepts:** —
-+- **Sources:** GOV-SSOT-003; CICD-PIPE-001; CICD-PIPE-009; decision-log D-NEXT
++- **Sources:** GOV-SSOT-003; CICD-PIPE-001; CICD-PIPE-009; decision-log D-112
 +- **Origin:** new
 +- **Status:** approved
 +- **Verification:** Follow the steps in a clean environment and record the result. Where that is not possible, compare each command, version and variable with the repository and mark the setup NOT_VERIFIED.
 +- **Enforceability:** E-JUDG
 +- **Checks:** —
-+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
++- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
 diff --git a/kb/05-playbooks/engineering-audit.md b/kb/05-playbooks/engineering-audit.md
 index c2dbd23..3ec52aa 100755
 --- a/kb/05-playbooks/engineering-audit.md
@@ -296,7 +296,7 @@ index c2dbd23..3ec52aa 100755
  depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
  related: [K072, K073, K074, K079, K075]
 -sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108]
-+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-NEXT]
++sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-112]
  supersedes: []
  ---
  
@@ -394,7 +394,7 @@ index d909636..4c08d93 100644
  depends_on: [K011, K012, K013, K015, K048]
  related: [K062, K111, K045, K025]
 -sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108]
-+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-NEXT]
++sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112]
  supersedes: []
  ---
  
@@ -402,9 +402,9 @@ index d909636..4c08d93 100644
  | CHK-DIFF-HYGIENE | GOV-PRIN-014, GOV-PRIN-003 | — (new, D-71) | Report-only, WARN only | `check_project.py --diff-base`: files whose mode changed, and text files that gained CRLF line endings, in the committed changes. CRLF that `core.autocrlf` converts on commit never reaches a blob and is not reported |
  | CHK-SRC-INVISIBLE | GOV-PRIN-011 | — (new, D-77) | Report-only, WARN only | `check_project.py`: tracked text files with raw bidirectional-control, zero-width or NUL characters; reports file, line and code point, never the line. Intended characters are written as escapes |
  | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
-+| CHK-DUPLICATION | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-NEXT) | Report-only, permanently | Not implemented by the harness: runs the project's own duplication tool (K111) where it has one. Results are candidates; CQ-QUAL-007 decides whether copies should be merged |
-+| CHK-COMPLEXITY | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-NEXT) | Report-only, permanently | Not implemented by the harness: runs the project's own complexity tool or lint rule (K111). A value over the limit is a candidate, never a finding on its own |
-+| CHK-DEP-BOUNDARIES | ARC-DES-013 | — (new, D-NEXT) | Report-only | Not implemented by the harness: runs the project's own boundary tool (K111) for dependency cycles and for imports the module record does not allow. Without a module record it reports cycles only. Blocking after two runs on real repositories with every result triaged |
++| CHK-DUPLICATION | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-112) | Report-only, permanently | Not implemented by the harness: runs the project's own duplication tool (K111) where it has one. Results are candidates; CQ-QUAL-007 decides whether copies should be merged |
++| CHK-COMPLEXITY | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-112) | Report-only, permanently | Not implemented by the harness: runs the project's own complexity tool or lint rule (K111). A value over the limit is a candidate, never a finding on its own |
++| CHK-DEP-BOUNDARIES | ARC-DES-013 | — (new, D-112) | Report-only | Not implemented by the harness: runs the project's own boundary tool (K111) for dependency cycles and for imports the module record does not allow. Without a module record it reports cycles only. Blocking after two runs on real repositories with every result triaged |
  | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
  | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |
  | CHK-SERVICE-KEY-CLIENT | SEC-SUPA-007, SEC-NEXT-003 | Deferred | Report-only | `check_supabase.py`: tracked files, public env-var names, client files, optional `--build-dir`. First run: 0 on 1,927 tracked files (no built output scanned). Needs a run with a real exposure, or a less mature repository (Q2) |
@@ -424,7 +424,7 @@ index 9ccdedb..fa9f935 100644
  depends_on: []
  related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
 -sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84]
-+sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84, decision-log D-NEXT]
++sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84, decision-log D-112]
  supersedes: []
  ---
  
@@ -432,9 +432,9 @@ index 9ccdedb..fa9f935 100644
  | Dead-code candidates (JavaScript, TypeScript) | CQ-DEAD-002 | Knip | JS/TS | Researched (D-65); report-only, never blocking (CHK-DEAD-CANDIDATES) | ISC, free (verified 2026-11-18, npm registry) | github.com/webpro-nl/knip |
  | SBOM generation | SEC-SUPPLY-007 | `npm sbom --sbom-format cyclonedx --omit dev` (npm built-in) | Node.js | Researched (D-65); run at release, kept with the release record | npm licence not verified | docs.npmjs.com |
  | Performance budgets in CI | QA-NFR-001 | Lighthouse CI (`@lhci/cli`) | Web | Researched (D-65); only when the requirements set targets | Apache-2.0, free (verified 2026-11-18, npm registry) | github.com/GoogleChrome/lighthouse-ci |
-+| Module boundaries and dependency cycles | ARC-DES-013 | dependency-cruiser | JS/TS | Researched (D-NEXT); report-only (CHK-DEP-BOUNDARIES) | MIT, free (verified 2026-12-24, npm registry, 18.9.1); activity not checked | github.com/sverweij/dependency-cruiser |
-+| Module boundaries and dependency cycles | ARC-DES-013 | import-linter | Python | Researched (D-NEXT); report-only (CHK-DEP-BOUNDARIES) | BSD-2-Clause, free (verified 2026-12-24, PyPI, 2.18); activity not checked | github.com/import-linter/import-linter |
-+| Module boundaries and dependency cycles | ARC-DES-013 | Deptrac | PHP 8.2 or newer | Researched (D-NEXT); report-only (CHK-DEP-BOUNDARIES) | MIT, free (verified 2026-12-24, Packagist, 4.7.3); activity not checked | github.com/deptrac/deptrac |
++| Module boundaries and dependency cycles | ARC-DES-013 | dependency-cruiser | JS/TS | Researched (D-112); report-only (CHK-DEP-BOUNDARIES) | MIT, free (verified 2026-12-24, npm registry, 18.9.1); activity not checked | github.com/sverweij/dependency-cruiser |
++| Module boundaries and dependency cycles | ARC-DES-013 | import-linter | Python | Researched (D-112); report-only (CHK-DEP-BOUNDARIES) | BSD-2-Clause, free (verified 2026-12-24, PyPI, 2.18); activity not checked | github.com/import-linter/import-linter |
++| Module boundaries and dependency cycles | ARC-DES-013 | Deptrac | PHP 8.2 or newer | Researched (D-112); report-only (CHK-DEP-BOUNDARIES) | MIT, free (verified 2026-12-24, Packagist, 4.7.3); activity not checked | github.com/deptrac/deptrac |
  | Complexity metrics | CQ-QUAL-003 | Lizard | Many languages; Python | Researched | MIT licence text, with exceptions for some parts documented in LICENSE.txt; free | github.com/terryyin/lizard (LICENSE.txt) |
  
  Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays report-only, K100). k6 is under AGPL-3.0, a strong copyleft licence; check it against the project's licence policy before adopting it (SEC-SUPPLY-004).
@@ -457,7 +457,7 @@ G6 is needed before a merge. G7 is recommended with it: without it, K074 can sti
 
 **Checked** in a throwaway clone of the branch: 27 pass, 0 fail, 2 warn, as before. No trial ran (`reported`).
 
-**Decision G6 and G7:** ☑ Approve both ☐ G6 only ☐ Reject — "Approve, end of today", 2026-12-24, in answer to "Do you approve corrections G6 and G7, expiring at the end of today?"; expires 23:59 local (D-NEXT)
+**Decision G6 and G7:** ☑ Approve both ☐ G6 only ☐ Reject — "Approve, end of today", 2026-12-24, in answer to "Do you approve corrections G6 and G7, expiring at the end of today?"; expires 23:59 local (D-112)
 
 ### Exact edits for G6 and G7
 
@@ -473,9 +473,9 @@ index 27e90d3..96ba3f0 100644
  An existing project starts from the boundaries its code already follows. Each departure from the record is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). A project with a single module marks this NOT_APPLICABLE.
  
 -- **Concepts:** C095
--- **Sources:** D10§2; D06§5; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
+-- **Sources:** D10§2; D06§5; ARC-DES-001; ARC-DES-002; decision-log D-112
 +- **Concepts:** C080
-+- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
++- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-112
  - **Origin:** new
  - **Status:** approved
  - **Verification:** The record exists; the actual imports between modules are compared with it, and every departure has one of the three outcomes.
@@ -496,7 +496,7 @@ index 0023d92..f80c56a 100644
  - Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
  
 @@ -140,9 +141,9 @@ Report a structural problem (size, complexity, nesting, naming, duplication, abs
- - **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-NEXT
+ - **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-112
  - **Origin:** new
  - **Status:** approved
 -- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps.
@@ -504,7 +504,7 @@ index 0023d92..f80c56a 100644
  - **Enforceability:** E-JUDG
 -- **Checks:** —
 +- **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
- - **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+ - **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
  
  ### CQ-DEAD-001 · MUST
 diff --git a/kb/05-playbooks/dead-code-and-wiring-audit.md b/kb/05-playbooks/dead-code-and-wiring-audit.md
@@ -523,7 +523,7 @@ index 7b3cb59..b2ed85f 100755
  depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
  related: [K071, K075]
 -sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99]
-+sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99, decision-log D-NEXT]
++sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99, decision-log D-112]
  supersedes: []
  ---
  
@@ -609,4 +609,4 @@ The same reviewer approved 606dfa4 with no blocking comments (CQ-REVIEW-008). Th
 
 **Checked** in a throwaway clone: `main` at 0e308aa merged, conflicts resolved as above, G8 applied: `kb_check.py` 27 pass, 0 fail, 2 warn.
 
-**Decision G8 and the merge to local `main`:** ☑ Approve both ☐ G8 only, do not merge ☐ Reject — "Approve both, no push", 2026-12-24, in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?"; expires 23:59 local (D-NEXT)
+**Decision G8 and the merge to local `main`:** ☑ Approve both ☐ G8 only, do not merge ☐ Reject — "Approve both, no push", 2026-12-24, in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?"; expires 23:59 local (D-112)

@@ -2011,7 +2011,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Decision ID assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders, the regenerated adapters, that wording and these last rows |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed |
 
-## D-NEXT — Codebase health: judging structure, module boundaries, setup documentation, standards enforcement table (2026-12-24)
+## D-112 — Codebase health: judging structure, module boundaries, setup documentation, standards enforcement table (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/codebase-health-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve, end of today", in answer to "Do you approve KB edits G1 to G5, expiring at the end of today?" (G1 to G5); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:32-05:00), because the message time was not available.
 
@@ -2030,4 +2030,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 606dfa4: approve, no blocking findings, 4 non-blocking. R4 (status row) applied; R1 to R3 change KB text and are proposed as G8 in the pack |
 | Last fix and merge approval (G8) | Third approval in session: "Approve both, no push", in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:41-05:00), because the message time was not available. K031: a candidate that points to a security problem or wrong behaviour stays under GOV-EVID-018. K071: where the duplication figure and the list of candidates without a shown cost go. K099 1.4.0 → 1.4.1: pointer in T11 |
 | Merge with `main` | `main` at 0e308aa (D-110, D-111) merged into the branch. Conflicts: the `sources` line of K071 (both decisions kept) and the end of this log (both sides kept, this entry last) |
-| Status | Merged with `main` on the branch; review of the merged result pending. Not pushed |
+| Final review | Same reviewer, read-only (CQ-REVIEW-008), of 5256871 (G8 and the merge of `main` at 0e308aa): approve, no blocking findings, 1 non-blocking (old K071 version in the pack), applied |
+| Merge | Decision ID assigned with `kb_check.py --assign-decision-id` after the final review, which changed only the placeholders, that pack row and these last rows |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Approve both, no push"): merged to local `main`. Not pushed |

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K013, K015, K017]
 related: [K001, K014, K023, K024, K026, K045, K098, K099]
-sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-NEXT]
+sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112]
 supersedes: []
 ---
 
@@ -177,10 +177,10 @@ Keep setup documentation, reachable from the repository's README, from which a d
 A change that alters a setup step updates this documentation in the same change (GOV-SSOT-003).
 
 - **Concepts:** —
-- **Sources:** GOV-SSOT-003; CICD-PIPE-001; CICD-PIPE-009; decision-log D-NEXT
+- **Sources:** GOV-SSOT-003; CICD-PIPE-001; CICD-PIPE-009; decision-log D-112
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Follow the steps in a clean environment and record the result. Where that is not possible, compare each command, version and variable with the repository and mark the setup NOT_VERIFIED.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).

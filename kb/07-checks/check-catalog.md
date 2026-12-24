@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-NEXT]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112]
 supersedes: []
 ---
 
@@ -130,9 +130,9 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-DIFF-HYGIENE | GOV-PRIN-014, GOV-PRIN-003 | — (new, D-71) | Report-only, WARN only | `check_project.py --diff-base`: files whose mode changed, and text files that gained CRLF line endings, in the committed changes. CRLF that `core.autocrlf` converts on commit never reaches a blob and is not reported |
 | CHK-SRC-INVISIBLE | GOV-PRIN-011 | — (new, D-77) | Report-only, WARN only | `check_project.py`: tracked text files with raw bidirectional-control, zero-width or NUL characters; reports file, line and code point, never the line. Intended characters are written as escapes |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) |
-| CHK-DUPLICATION | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-NEXT) | Report-only, permanently | Not implemented by the harness: runs the project's own duplication tool (K111) where it has one. Results are candidates; CQ-QUAL-007 decides whether copies should be merged |
-| CHK-COMPLEXITY | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-NEXT) | Report-only, permanently | Not implemented by the harness: runs the project's own complexity tool or lint rule (K111). A value over the limit is a candidate, never a finding on its own |
-| CHK-DEP-BOUNDARIES | ARC-DES-013 | — (new, D-NEXT) | Report-only | Not implemented by the harness: runs the project's own boundary tool (K111) for dependency cycles and for imports the module record does not allow. Without a module record it reports cycles only. Blocking after two runs on real repositories with every result triaged |
+| CHK-DUPLICATION | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-112) | Report-only, permanently | Not implemented by the harness: runs the project's own duplication tool (K111) where it has one. Results are candidates; CQ-QUAL-007 decides whether copies should be merged |
+| CHK-COMPLEXITY | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-112) | Report-only, permanently | Not implemented by the harness: runs the project's own complexity tool or lint rule (K111). A value over the limit is a candidate, never a finding on its own |
+| CHK-DEP-BOUNDARIES | ARC-DES-013 | — (new, D-112) | Report-only | Not implemented by the harness: runs the project's own boundary tool (K111) for dependency cycles and for imports the module record does not allow. Without a module record it reports cycles only. Blocking after two runs on real repositories with every result triaged |
 | CHK-RLS-ENABLED | SEC-SUPA-001 | Deferred | Report-only | `check_supabase.py`: replays the migrations (static). First run on a Supabase repository (pilot 3 worktree, 260 migrations): 0 tables in exposed schemas, correct by spot check (tables live in non-exposed schemas). Needs a repository with exposed tables before any move to blocking |
 | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently |
 | CHK-SERVICE-KEY-CLIENT | SEC-SUPA-007, SEC-NEXT-003 | Deferred | Report-only | `check_supabase.py`: tracked files, public env-var names, client files, optional `--build-dir`. First run: 0 on 1,927 tracked files (no built output scanned). Needs a run with a real exposure, or a less mature repository (Q2) |
