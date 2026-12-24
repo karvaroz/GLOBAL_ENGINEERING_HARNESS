@@ -6,12 +6,12 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 3.0.0
+version: 3.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
 related: [K072, K073, K074, K079, K075]
-sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107]
+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108]
 supersedes: []
 ---
 
@@ -149,6 +149,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | H. Frontend | Component structure; state handling; data fetching; client-side error handling; type safety across the API boundary | K042 |
 | I. UX and accessibility | User journeys; navigation; consistency; forms; loading, empty, error and success states; responsive behaviour; accessibility. When no running interface was reached (UX-UI-011), `coverage_status` is at most PARTIAL | K043, K044 |
 | J. Documentation | Setup instructions; architecture and API documentation; operating procedures; agreement between documentation and code | K051 |
+
+   A standard that the Conditional context table lists is loaded only when its condition holds.
 
 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
 5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.

@@ -6,12 +6,12 @@ domains: [OBS]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.0.2
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K012, K038, K111]
 related: [K026, K027, K046, K049, K054, K064]
-sources: [C220, C221, C222, C223, D06 §10, D10 §13, discovery/missing-coverage.md GAP-OBS]
+sources: [C220, C221, C222, C223, D06 §10, D10 §13, discovery/missing-coverage.md GAP-OBS, decision-log D-108]
 supersedes: []
 ---
 
@@ -43,7 +43,7 @@ The sources do not cover these. They are marked here, not invented:
 | Service-level indicators and objectives | Minimal rule OBS-MON-007 (origin new); no default targets |
 | Log schema | Minimal rule OBS-MON-008 (origin new) |
 | Alert design | Minimal rule OBS-MON-006 (origin new) |
-| Incident response (severity levels, roles, communication, post-incident review) | **Out of scope here.** Belongs to K027 (planned gap, GAP-IR). D10 §13's "Incident procedures" item waits for it. |
+| Incident response (severity levels, roles, communication, post-incident review) | **Out of scope here.** Belongs to K027. |
 
 ## Rules
 

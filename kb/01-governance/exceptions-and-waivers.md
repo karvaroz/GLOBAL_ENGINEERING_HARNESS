@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.0.1
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K010, K011, K013]
 related: [K048, K100]
-sources: [C062, C024, D05 §4, D05 §13]
+sources: [C062, C024, D05 §4, D05 §13, decision-log D-108]
 supersedes: []
 ---
 
@@ -109,7 +109,7 @@ An expired waiver no longer exempts anything. The affected check fails until the
 - **Status:** approved
 - **Verification:** Check runner compares expiry with run date.
 - **Enforceability:** E-DET
-- **Checks:** —
+- **Checks:** CHK-WAIVER-DUE
 
 ### GOV-EXC-004 · MUST
 
@@ -121,7 +121,7 @@ Review each waiver no later than its review date. List open waivers, with their 
 - **Status:** approved
 - **Verification:** Waiver register report.
 - **Enforceability:** E-STRUCT
-- **Checks:** —
+- **Checks:** CHK-WAIVER-DUE
 
 ### GOV-EXC-005 · MUST
 

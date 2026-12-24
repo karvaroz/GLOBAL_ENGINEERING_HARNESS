@@ -1,0 +1,26 @@
+{
+  "id": "DEP-H002",
+  "package": "actions/checkout",
+  "ecosystem": "github-actions",
+  "manifest": ".github/workflows/kb-check.yml",
+  "version": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+  "dependency_type": "development",
+  "need": "Fetches the repository in the KB check workflow (tag v7.0.1), so kb_check.py can run on pull requests and on main.",
+  "alternatives": [
+    "git clone in a run step: no third-party action, but the token handling and pull-request merge ref must be written by hand",
+    "A local pre-push hook instead of CI: free, but easy to skip"
+  ],
+  "licence": "MIT",
+  "maintenance": {
+    "last_release": "2026-07-20",
+    "maintainers": 60,
+    "note": "Release date of v7.0.1, the latest release. maintainers is the GitHub contributor count, not a verified maintainer count. Repository not archived. Checked 2026-12-24 through the GitHub API"
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-12-24",
+    "tool": "GitHub repository security advisories (API)",
+    "known": [],
+    "note": "0 published advisories. The action's own npm packages were not audited"
+  },
+  "recorded_at": "2026-12-24"
+}

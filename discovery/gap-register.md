@@ -7,7 +7,7 @@
 | Closed: the KB now covers it | 22 |
 | Closed by design (D-56) | 4 |
 | Partly open: covered, with explicitly marked open parts | 2 |
-| Open: no KB content yet | 1 |
+| Open: no KB content yet | 2 |
 
 ## Closed
 
@@ -22,7 +22,7 @@
 | GAP-IV Independent verification | K025 (AI-VERIFY-001), CQ-REVIEW-007 |
 | GAP-CICD CI/CD | K048, K062 |
 | GAP-REL Deployment and rollback | K026 |
-| GAP-IR Incident response | K027 (W7, pending approval) |
+| GAP-IR Incident response | K027 (W7, D-40) |
 | GAP-AISEC AI / LLM / agent security | K054 |
 | GAP-ORCH Agent orchestration | K053 |
 | GAP-DOD Definition of Done | K014 |

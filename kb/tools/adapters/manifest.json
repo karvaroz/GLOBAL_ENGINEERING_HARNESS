@@ -9,7 +9,8 @@
     {"title": "Agent conduct and orchestration", "doc": "K053"},
     {"title": "Agent security (harness)", "doc": "K054",
      "rule_ids": ["AI-LLMSEC-001", "AI-LLMSEC-002", "AI-LLMSEC-003", "AI-LLMSEC-004", "AI-LLMSEC-005",
-                  "AI-LLMSEC-006", "AI-LLMSEC-007", "AI-LLMSEC-008", "AI-LLMSEC-009", "AI-LLMSEC-010"]},
+                  "AI-LLMSEC-006", "AI-LLMSEC-007", "AI-LLMSEC-008", "AI-LLMSEC-009", "AI-LLMSEC-010",
+                  "AI-LLMSEC-014", "AI-LLMSEC-015"]},
     {"title": "Code review", "doc": "K024"},
     {"title": "Independent verification", "doc": "K025"}
   ]
