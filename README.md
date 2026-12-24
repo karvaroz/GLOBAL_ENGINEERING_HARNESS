@@ -6,7 +6,7 @@ The harness is not an application or a library you import. It is Markdown rules,
 
 > **This README is an overview, not a rulebook.** Rules live in [`kb/`](kb/) and are cited here by ID. If this file and the KB disagree, the KB wins.
 >
-> Counts and versions are a snapshot of 2026-12-24 (latest decision: D-105). [Refreshing the numbers](#refreshing-the-numbers) shows how to recompute them.
+> Counts and versions are a snapshot of 2026-12-24 (latest decision: D-106). [Refreshing the numbers](#refreshing-the-numbers) shows how to recompute them.
 
 ## Contents
 

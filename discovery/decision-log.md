@@ -1889,7 +1889,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Resolution review | Same reviewer, read-only, of 28d3f4f: approve, no blocking findings. Non-blocking: K082's backend row (D-104) may not load K055 for a task that changes per-tenant limits in a project without a load target (BE-ENG-007), left open; this entry's title named the K047 loading that D-104 now owns, corrected |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Resolve it"): merged to local `main`, then to `main` on GitHub through pull request 3 (20ff997) |
 
-## D-NEXT — K082 loads the backend standard for tenant-limit tasks (2026-12-24)
+## D-106 — K082 loads the backend standard for tenant-limit tasks (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/tenant-limit-loading-pack.md` (follow-up left open by the D-105 resolution review) · **Decision:** "Apply now, today" (G1 and G2, applied before the workflow-routing branch merges); approval expires 2026-12-24 23:59 local and covers the edits, a review and a pull request, not its merge. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T09:57-05:00), because the message time was not available.
 
@@ -1900,3 +1900,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `reported`: the rows of K071, K076, K082 and K083 read and compared; no trial ran |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 40cc0fc: approve, no blocking findings. Non-blocking, fixed: the pack overstated how much the `backend` facet of `workflow-routing-p0` covers |
 | Follow-up | `workflow-routing-p0` (read at 9782e85) edits the same K082 table. When it merges, keep this condition and the D-105 load-target row, or carry both into its facets (pack section 5) |
+| Merge | Branch already contained `main` on GitHub (D-105); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Assign and merge"): merged to `main` through pull request 4 |
