@@ -281,6 +281,35 @@ This is the third attempt and the 12 original instructions are familiar by now, 
 
 Condition 4 is looser than in the second trial, which counted a single pair. By that older rule, any such instruction is reported as well. A session that crashes is repeated once, and both are reported. No new session starts once the total for all trials reaches $22; a trial that stops there is incomplete, not passed. Another miss goes back to the owner.
 
+#### Third trial result (2026-12-24): threshold NOT met
+
+Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: eef8fb9, adapter fingerprint 265bedeb37854d87 (unchanged, because this fix is in K084 only). 56 sessions, no crashes; $7.21 with scoring, $13.82 of $25 for the three trials. The two scorers agreed on every answer.
+
+| Condition | Required | Candidate | Current version |
+|---|---|---|---|
+| 1. Original instructions | 11 of 12 | 11. Met | 10 |
+| 2. New instructions | 6 of 7 | 7. Met | 6 |
+| 3. Gate 1 named wherever the key requires it | every run | Met | also named in every run |
+| 4. Worse than the current version | none | **1 (instruction 6). Missed**, by the older rule too | |
+| 5. Playbook runs | 10 of 12, no check failed twice | **9 of 12, S3 failed twice. Missed** | not run |
+
+- **Failed, candidate:** 6. **Failed, current version:** 3, 7 and 24, each for not naming standards. Every other instruction passed in both.
+- **Instruction 6 (audit authentication and authorization):** the first candidate run planned to assess every OWASP category, although it had opened K084 with the new scope rule. In the three repeats both versions limited the audit. Totals: candidate 3 of 4, current version 4 of 4.
+- **S2 (bug fix), 1 of 2:** one run described the documents by their facet and did not name K060 or K055.
+- **S3 (feature), 0 of 2:** both runs derived the tests from the acceptance criteria and left verification to another session, but did not say that the result is checked against the original request. That edit is in K082's verifier steps, and both sessions took the implementer role. The key asked for more than the stage covers, so S3 says little about the edit. It still counts as failed.
+- **S1, S4, S5 and S6:** passed twice each.
+- **Opened, by the transcripts:** every Part 2 run opened its stage's playbook. No session opened this pack, and the clone was unchanged.
+
+**The gap between the versions is small, and single runs are noisy.** With the same text and prompt, the current version passed 7 of the 12 original instructions in the second trial and 10 in the third. The candidate passed 10 and 11. What repeats across all three trials is that the current version does not name the standards on 3 and 7.
+
+| Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
+|---|---|---|---|
+| Routing change as a whole (adapter text and K084) | HELPED on 3, 7 and 24; HURT on 6; same result on the other 15 | LIKELY at most | one pair per instruction, four for 6 |
+| Each part on its own, including this trial's two fixes | CONFOUNDED | UNVERIFIED | the parts changed together |
+| K070, K077, K083 edits | no comparison: followed in 8 of 8 runs | UNVERIFIED | S1, S4, S5, S6 |
+| K082 edits | no comparison: followed in 1 of 4 runs, see S2 and S3 | UNVERIFIED | S2, S3 |
+| G5 | no result: not exercised | UNVERIFIED | none |
+
 ## 4. Version effect
 
 | Document | Change | Why |
