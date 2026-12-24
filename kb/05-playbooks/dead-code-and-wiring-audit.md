@@ -6,12 +6,12 @@ domains: [CQ-DEAD]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 3.0.1
+version: 4.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
 related: [K071, K075]
-sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99]
+sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99, decision-log D-112]
 supersedes: []
 ---
 
@@ -58,6 +58,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-TRC-002 | finding disposition |
 | GOV-PRIN-003 | preserve functionality |
 | GOV-PRIN-008 | connect before rebuilding |
+| CQ-QUAL-007 | when copies count as duplicates |
 
 ## Allowed actions
 
@@ -144,6 +145,8 @@ Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not 
 
 For a dead-code candidate, the control that rules it out is the verified connection or the evidenced operational use. CONNECTED and MANUAL candidates are not raised as findings. The master table's `Confidence` column holds `disposition_confidence`; a finding's K090 confidence is recorded on the finding its row cites. A finding is CONFIRMED only when its `disposition_confidence` is HIGH. With MEDIUM or LOW, the finding's confidence is LIKELY, INCONCLUSIVE or UNVERIFIED, and the finding names what would raise the classification to HIGH (GOV-EVID-018, D-98). Every candidate in scope is investigated (completion criteria). A candidate that the user's `candidates` input or scope excludes gets a row whose `Classification` holds its `candidate_outcome` (OUT_OF_SCOPE or HANDED_OFF) instead of a `disposition`, and whose `Outcome reference` names the exclusion or the receiving playbook.
 
+**Duplicates (CQ-QUAL-007).** Use DUPLICATE only for copies that should be merged under that rule. The finding names the places that have to change together, which is the cost of keeping them. Copies that should stay apart are classified by their own callers and use, and the row says why they stay apart.
+
 ### E. Backlog and hand-off
 
 - Write tasks P0–P3 (K091). Every task created here fills `depends_on`, `acceptance_criteria`, `tests` and `risks` (D01 §5E). Removals use `type: REMOVAL` with a named `deletions` list; approval comes later, before implementation (GOV-AUTH-005).
@@ -227,7 +230,8 @@ Then list:
     "GOV-AUTH-005",
     "GOV-TRC-002",
     "GOV-PRIN-003",
-    "GOV-PRIN-008"
+    "GOV-PRIN-008",
+    "CQ-QUAL-007"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",

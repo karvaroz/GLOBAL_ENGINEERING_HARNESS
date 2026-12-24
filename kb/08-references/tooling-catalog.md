@@ -6,12 +6,12 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.9.0
+version: 1.10.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: []
 related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
-sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84]
+sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84, decision-log D-112]
 supersedes: []
 ---
 
@@ -151,6 +151,9 @@ The rules require these capabilities to be evaluated; the sources name no tool f
 | Dead-code candidates (JavaScript, TypeScript) | CQ-DEAD-002 | Knip | JS/TS | Researched (D-65); report-only, never blocking (CHK-DEAD-CANDIDATES) | ISC, free (verified 2026-11-18, npm registry) | github.com/webpro-nl/knip |
 | SBOM generation | SEC-SUPPLY-007 | `npm sbom --sbom-format cyclonedx --omit dev` (npm built-in) | Node.js | Researched (D-65); run at release, kept with the release record | npm licence not verified | docs.npmjs.com |
 | Performance budgets in CI | QA-NFR-001 | Lighthouse CI (`@lhci/cli`) | Web | Researched (D-65); only when the requirements set targets | Apache-2.0, free (verified 2026-11-18, npm registry) | github.com/GoogleChrome/lighthouse-ci |
+| Module boundaries and dependency cycles | ARC-DES-013 | dependency-cruiser | JS/TS | Researched (D-112); report-only (CHK-DEP-BOUNDARIES) | MIT, free (verified 2026-12-24, npm registry, 18.9.1); activity not checked | github.com/sverweij/dependency-cruiser |
+| Module boundaries and dependency cycles | ARC-DES-013 | import-linter | Python | Researched (D-112); report-only (CHK-DEP-BOUNDARIES) | BSD-2-Clause, free (verified 2026-12-24, PyPI, 2.18); activity not checked | github.com/import-linter/import-linter |
+| Module boundaries and dependency cycles | ARC-DES-013 | Deptrac | PHP 8.2 or newer | Researched (D-112); report-only (CHK-DEP-BOUNDARIES) | MIT, free (verified 2026-12-24, Packagist, 4.7.3); activity not checked | github.com/deptrac/deptrac |
 | Complexity metrics | CQ-QUAL-003 | Lizard | Many languages; Python | Researched | MIT licence text, with exceptions for some parts documented in LICENSE.txt; free | github.com/terryyin/lizard (LICENSE.txt) |
 
 Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays report-only, K100). k6 is under AGPL-3.0, a strong copyleft licence; check it against the project's licence policy before adopting it (SEC-SUPPLY-004).

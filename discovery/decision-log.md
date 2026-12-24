@@ -2017,3 +2017,30 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge with `main` and re-review | `origin/main` at e0a1a5b (D-110) merged into the branch; only this log conflicted, both entries kept. Same reviewer, read-only (CQ-REVIEW-008), of 3e23f0c: approve, no blocking findings, 1 non-blocking (wording of the Correction row), applied |
 | Merge | Decision ID assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders, the regenerated adapters, that wording and these last rows |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed |
+
+## D-112 — Codebase health: judging structure, module boundaries, setup documentation, standards enforcement table (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/codebase-health-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve, end of today", in answer to "Do you approve KB edits G1 to G5, expiring at the end of today?" (G1 to G5); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:32-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K031 1.0.0 → 2.0.0 (G1) | CQ-QUAL-007 MUST: a structural finding names its maintenance cost; CQ-QUAL-003 names the two new checks |
+| K030 3.0.0 → 3.1.0 (G2) | ARC-DES-013 SHOULD: record the modules, their owner roles and allowed dependencies, without cycles |
+| K051 1.0.1 → 2.0.0 (G3) | DOC-ENG-008 MUST: setup documentation reachable from the README |
+| K071 5.0.0 → 6.0.0 (G4) | Standards enforcement table in area A; re-runs compare it with the previous audit |
+| K100 2.14.0 → 2.15.0, K111 1.9.0 → 1.10.0 (G5) | CHK-DUPLICATION, CHK-COMPLEXITY and CHK-DEP-BOUNDARIES, report-only and not implemented by the harness; dependency-cruiser, import-linter and Deptrac as researched candidates |
+| `README.md` | Rule counts: 478 rules, 418 MUST and 60 SHOULD |
+| Evidence basis (AI-INSTR-004) | `reported`: the KB was read; no trial ran, so the effect on audits is unproven |
+| Deviations from the pack | None: Appendix A applied as approved, on `main` at de646a6. K071 took 4.0.0 there and 5.0.0 after D-111 (approved with G8), then 6.0.0 after D-107 G9 and G11 took 5.0.0 |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of d77accd, by a separate agent session (Claude Opus 5.6) without the author's conversation: request changes, 1 blocking (CQ-QUAL-007 leaves structural candidates without a permitted outcome under GOV-EVID-018) and 6 non-blocking. The applied text matched the approved text. Corrections proposed as G6 and G7 in the pack |
+| Review fixes (G6, G7) | Second approval in session: "Approve, end of today", in answer to "Do you approve corrections G6 and G7, expiring at the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:38-05:00), because the message time was not available. G6: K031 lists structural candidates without a shown cost apart from the findings; K071 table columns, rows and baseline; K030 concept and source. G7: K074 3.0.1 → 4.0.0, DUPLICATE only for copies that should be merged. Applied as approved |
+| Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 606dfa4: approve, no blocking findings, 4 non-blocking. R4 (status row) applied; R1 to R3 change KB text and are proposed as G8 in the pack |
+| Last fix and merge approval (G8) | Third approval in session: "Approve both, no push", in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:41-05:00), because the message time was not available. K031: a candidate that points to a security problem or wrong behaviour stays under GOV-EVID-018. K071: where the duplication figure and the list of candidates without a shown cost go. K099 1.4.0 → 1.4.1: pointer in T11 |
+| Merge with `main` | `main` at 0e308aa (D-110, D-111) merged into the branch. Conflicts: the `sources` line of K071 (both decisions kept) and the end of this log (both sides kept, this entry last) |
+| Final review | Same reviewer, read-only (CQ-REVIEW-008), of 5256871 (G8 and the merge of `main` at 0e308aa): approve, no blocking findings, 1 non-blocking (old K071 version in the pack), applied |
+| Decision ID | Assigned with `kb_check.py --assign-decision-id` after the final review, which changed only the placeholders, that pack row and these last rows |
+| Interrupted merge | Another session merged D-107 G9 and G11 (3e28167) between the check of `main` and the merge, so the merge conflicted in the main checkout. It was undone with `git merge --abort`; the checkout was clean before it and equal to `main` after it, and `kb_check.py` passed there |
+| Second merge with `main` | `main` at 3e28167 merged into the branch. K071 conflicts: step 9 keeps this decision's text and step 10 is D-107's; the sub-assessment criterion is D-107's and the enforcement-table criterion stays, in the body and the skill block |
+| Second merge review | Same reviewer, read-only (CQ-REVIEW-008), of dc0b0c5: approve, no blocking findings, 2 non-blocking: when the duplication row is completed (left as a harness note) and this entry's status (applied) |
+| Agreement to K071 6.0.0 | Fourth approval in session: "Merge, don't push", in answer to "Merge to local main with K071 as 6.0.0, without pushing, until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:45-05:00), because the message time was not available |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed by this session |

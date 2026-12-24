@@ -6,12 +6,12 @@ domains: [DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K013, K015, K017]
 related: [K001, K014, K023, K024, K026, K045, K098, K099]
-sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64]
+sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112]
 supersedes: []
 ---
 
@@ -163,3 +163,24 @@ When the harness creates a register under the default layout (DOC-ENG-001), it s
 - **Enforceability:** E-DET
 - **Checks:** CHK-SCHEMA-VALID
 - **Note:** Codifies the format both pilot sessions chose independently. Approved by Karina Vargas Rios on 2026-11-17 (D-39, W6 follow-ups pack). Amended by Karina Vargas Rios on 2026-11-17 (D-47, pilot 2 follow-up A2): JSON sidecars with `owner_ref` when the project owns the register. Amended by Karina Vargas Rios on 2026-11-18 (D-51): dependency records (K087) added to the schema list.
+
+### DOC-ENG-008 · MUST
+
+Keep setup documentation, reachable from the repository's README, from which a developer new to the project can get it running. It covers, where they exist:
+
+- the required tools and their versions, and how to install the dependencies;
+- each configuration variable: its name, its purpose, and an example value that is not a real secret;
+- how to create the local database, apply its migrations and load test data;
+- the commands that run, test, check and debug the project;
+- where the architecture, the conventions and the way to contribute are described.
+
+A change that alters a setup step updates this documentation in the same change (GOV-SSOT-003).
+
+- **Concepts:** —
+- **Sources:** GOV-SSOT-003; CICD-PIPE-001; CICD-PIPE-009; decision-log D-112
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Follow the steps in a clean environment and record the result. Where that is not possible, compare each command, version and variable with the repository and mark the setup NOT_VERIFIED.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).

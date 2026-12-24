@@ -6,12 +6,12 @@ domains: [CQ, CQ-DEAD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K010, K012, K013, K111]
 related: [K024, K030, K048, K062, K071, K074]
-sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised)]
+sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-112]
 supersedes: []
 ---
 
@@ -89,7 +89,7 @@ Identify dead code, unused dependencies, duplicated logic, overly complex functi
 - **Status:** approved
 - **Verification:** Audit report lists these findings, each with evidence.
 - **Enforceability:** E-TOOL
-- **Checks:** —
+- **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
 - **Note:** The free default toolchain has no duplication or complexity metrics (D-15 revised). Covering them is left to the stack profiles.
 
 ### CQ-QUAL-004 · MUST
@@ -127,6 +127,24 @@ Do not fix all static-analysis and lint findings automatically. Review them, the
 - **Verification:** Bulk auto-fix commits are absent, or each is justified and reviewed.
 - **Enforceability:** E-JUDG
 - **Checks:** —
+
+### CQ-QUAL-007 · MUST
+
+Report a structural problem (size, complexity, nesting, naming, duplication, abstraction, or where files and folders sit) as a finding only when the finding names the maintenance cost it causes in this project, with evidence: for example a defect it led to, a change that has to be repeated in several places, or a responsibility whose home cannot be found.
+
+- A size or complexity value above a limit is a candidate (GOV-EVID-009), never a finding on its own. Weigh the language, the framework and the purpose of the code.
+- A structural candidate with no such cost shown is not a defect candidate under GOV-EVID-018. The report still lists it, apart from the findings, with its location, its value and why no cost was shown. Values raised by one tool rule may share a row. A candidate that also points to a security problem or wrong behaviour stays under GOV-EVID-018.
+- Recommend merging similar code only when the copies serve the same responsibility and are expected to change together. Otherwise record why they stay apart.
+- Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
+
+- **Concepts:** C090, C095
+- **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-112
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps; structural candidates without a cost are listed with their reason.
+- **Enforceability:** E-JUDG
+- **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
 
 ### CQ-DEAD-001 · MUST
 
