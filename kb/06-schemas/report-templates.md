@@ -141,7 +141,7 @@ T6–T9 are the design-record templates of K083. They live in `docs/design/` (DO
 - Business rules (with the requirement each comes from)
 - Workflows and state transitions: each state, what moves it, who may move it
 - Edge cases and failure scenarios (REQ-AC-006)
-- Capacity estimate (PERF-ENG-008): inputs, derived figures, arithmetic, component limits, or NOT_APPLICABLE with a reason
+- Capacity estimate (PERF-ENG-008): inputs, derived figures, arithmetic, component limits, and behaviour above capacity where BE-ENG-006 applies, or NOT_APPLICABLE with a reason
 - Cross-check (ARC-DES-011): the five checks, each with its result and gaps
 - Open decisions for the owner
 - Limitations

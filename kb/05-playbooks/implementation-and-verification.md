@@ -46,7 +46,7 @@ Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013
 | Condition | Documents or sections |
 |---|---|
 | The task changes backend code, a background job or an external call (D-NEXT) | K055 |
-| The project has a load target (K046), or the task runs a load test, states a capacity or changes scaling (D-NEXT) | K046, K049 |
+| The project has a load target (K046), or the task runs a load test, states a capacity or changes scaling (D-NEXT) | K046, K049, K055 |
 | The task changes a user interface (D-74) | K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
 
 ## Governing rules

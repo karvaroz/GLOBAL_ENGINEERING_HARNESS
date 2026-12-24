@@ -291,3 +291,9 @@ No other version changes: the documents were already bumped on this branch and a
 **Decision G11 (wording; K045, K046, K049, K055, K083):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-NEXT)
 
 **Decision G12 (README counts, K071 version):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-NEXT)
+
+### G13. Re-review comments
+
+Four edits stated to the approver in session: QA-REL-001's load-target gate also accepts production telemetry (GOV-AUTH-009); K083 step 2 says "Where BE-ENG-006 applies"; the load-target rows of K082 and K083 also load K055; K099 T6 names behaviour above capacity.
+
+**Decision G13 (K045, K082, K083, K099):** ☑ Approve ☐ Reject — *Notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-NEXT)
