@@ -96,6 +96,14 @@
         "HANDED_OFF"
       ]
     },
+    "coverage_status": {
+      "enum": [
+        "ASSESSED",
+        "PARTIAL",
+        "NOT_ASSESSED",
+        "NOT_APPLICABLE"
+      ]
+    },
     "complexity": {
       "enum": [
         "LOW",
