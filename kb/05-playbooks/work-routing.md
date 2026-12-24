@@ -122,6 +122,7 @@ Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it 
 | Architecture, provider or cost overview | K078 |
 | A confusing or inconsistent interface | K079 |
 | Slow or heavy behaviour | K071 area E only, with the `performance` facet. Measure before proposing a change |
+| An audit of one subject with no row here (code quality, data, tests, delivery, frontend, documentation) | K071, limited with `focus_areas` |
 | A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007). K070 is not needed |
 | Technical research or a choice between options | K070 (`targeted`), then an ADR with status Proposed (K023, K098) |
 | Any other investigation | K070 (`targeted`); record what it shows as findings (K090) |

@@ -320,7 +320,7 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: eef8f
 |---|---|---|
 | K084 | new, 1.0.0 | G1 |
 | K053 | 2.1.0 → 3.0.0 | MAJOR: a new MUST |
-| K000 | 1.0.5 → 2.0.0 | MAJOR: the loading steps change. The artifact count is also corrected, from 80 to 84 |
+| K000 | 1.0.5 (1.0.6 on `main` at the merge) → 2.0.0 | MAJOR: the loading steps change. The artifact count, corrected here from 80 to 84, was dropped at the merge, as D-108 did |
 | K082 | 2.0.0 (2.3.0 on `main` at the merge) → 3.0.0 | MAJOR: widened steps (D-88) |
 | K083 | 1.2.0 (2.0.0 on `main` at the merge) → 3.0.0 | MAJOR: an added step |
 | K070 | 1.0.0 → 2.0.0 | MAJOR: added steps |
