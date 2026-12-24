@@ -1993,4 +1993,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | `README.md` | Rule counts: 478 rules, 418 MUST and 60 SHOULD |
 | Evidence basis (AI-INSTR-004) | `reported`: the KB was read; no trial ran, so the effect on audits is unproven |
 | Deviations from the pack | None: Appendix A applied as approved, on `main` at de646a6 |
-| Status | Applied on a branch; independent review pending. Not merged, not pushed |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of d77accd, by a separate agent session (Claude Opus 5.6) without the author's conversation: request changes, 1 blocking (CQ-QUAL-007 leaves structural candidates without a permitted outcome under GOV-EVID-018) and 6 non-blocking. The applied text matched the approved text. Corrections proposed as G6 and G7 in the pack |
+| Status | Applied on a branch; G6 and G7 await the approver. Not merged, not pushed |

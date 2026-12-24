@@ -16,7 +16,7 @@ Nothing in `kb/` had changed when this pack was prepared; the approved edits wer
 | G4 | Audits do not ask what stops the code from getting worse | K071: a standards enforcement table, and a comparison on re-runs | Mandatory step | Approve |
 | G5 | Duplication, complexity and cycles have no check; cycles have no tool | K100: three report-only checks. K111: three tools | None: reference and catalog | Approve |
 
-**Dependencies:** G4 cites the rules of G1, G2 and G3. G5 names ARC-DES-013 (G2) and CQ-QUAL-007 (G1), and those rules name its checks. Approve all five together, or say which to drop and the text will be reworked before it is applied.
+**Dependencies:** G4 cites the rules of G1, G2 and G3. G5 names ARC-DES-013 (G2) and CQ-QUAL-007 (G1), and the K031 and K030 rules name its checks (CQ-QUAL-003 and ARC-DES-013). Approve all five together, or say which to drop and the text will be reworked before it is applied.
 
 ## 2. Validation of the proposal
 
@@ -39,7 +39,7 @@ Nothing in `kb/` had changed when this pack was prepared; the approved edits wer
 
 Appendix A holds the exact text. The main points:
 
-- **G1, CQ-QUAL-007.** A structural finding must name the maintenance cost it causes. A number over a limit is only a candidate. Copies are merged only if they share a responsibility and change together. K074, which owns duplicated code in a full audit, already loads K031, so the rule reaches it too.
+- **G1, CQ-QUAL-007.** A structural finding must name the maintenance cost it causes. A number over a limit is only a candidate. Copies are merged only if they share a responsibility and change together. K074, which owns duplicated code in a full audit, already loads K031, but its own text does not apply the rule yet (review, N3; G7).
 - **G2, ARC-DES-013.** The project records its modules, their owner roles and their allowed dependencies. Existing projects start from the boundaries the code already has. It is a SHOULD so that small projects are not forced into the record.
 - **G3, DOC-ENG-008.** The README leads to working setup instructions. They are verified by following them; otherwise the setup is marked NOT_VERIFIED.
 - **G4, K071.** Area A gets one row per standard: documented, configured, run locally, CI mode, latest result, exceptions. Re-runs report which rows moved. Figures are compared only when the same tool, version and configuration produced them.
@@ -74,13 +74,13 @@ Tool licences and versions were read from the npm, PyPI and Packagist registries
 ## 6. Risks
 
 - **More work per audit.** Area A gains a table with evidence in each row. No agent session is added.
-- **Fewer structural findings.** CQ-QUAL-007 can hide a real problem whose cost is hard to show. Such a case stays in the candidate log (K099 T11) with its outcome, so it is not lost.
+- **Fewer structural findings.** CQ-QUAL-007 can hide a real problem whose cost is hard to show. Correction (review, B1): the approved text gives such a case no permitted outcome in the candidate log. G6 fixes this.
 - **DOC-ENG-008 applies to every project.** Existing projects without setup instructions will get a finding at their next audit.
 - **Other sessions.** `main` moved from b5bd7b0 to de646a6 while this pack was written, and only the README counts had to be redone. If it moves again before the edits are applied, recompute those counts and rerun the checks.
 
 ## 7. Not proposed
 
-- **A separate codebase-health playbook:** it would add an agent session to every full audit and overlap with K074. K071 with `focus_areas` set to A already runs this subject alone.
+- **A separate codebase-health playbook:** it would add an agent session to every full audit and overlap with K074. K071 with `focus_areas` set to A and J already runs this subject alone.
 - **Python, SQL and non-Next.js React profiles:** each needs its own research and approval, best done when a project needs it.
 - **Harness code for the new checks:** the tools already exist, and there is no result yet to show that a wrapper is needed.
 
@@ -438,4 +438,156 @@ index 9ccdedb..fa9f935 100644
  | Complexity metrics | CQ-QUAL-003 | Lizard | Many languages; Python | Researched | MIT licence text, with exceptions for some parts documented in LICENSE.txt; free | github.com/terryyin/lizard (LICENSE.txt) |
  
  Automated accessibility tools cover only part of WCAG 2.2 (CHK-A11Y-AUTO stays report-only, K100). k6 is under AGPL-3.0, a strong copyleft licence; check it against the project's licence policy before adopting it (SEC-SUPPLY-004).
+````
+
+## Addendum (2026-12-24): corrections from the independent review
+
+The review of d77accd asked for changes: 1 blocking, 6 non-blocking. It confirmed that the applied text equals Appendix A. The pack's own wording errors (N5, N6, sections 1, 3, 6 and 7) are corrected above. The rest changes KB text and **needs a new approval**.
+
+| Group | Change | Why |
+|---|---|---|
+| G6 | K031: a structural candidate with no shown cost is not a defect candidate under GOV-EVID-018; it is listed apart from the findings with its reason. The rule names its two checks | B1: the rule forbade a finding, and the candidate log has no other outcome that fits. N5 |
+| G6 | K071: tool version and measured figure in the table; duplication and complexity in separate rows; who supplies the duplication result; first audit is the baseline | N1, N2 |
+| G6 | K030: concept C080 instead of C095; D06 §5 dropped from the sources | N4 |
+| G7 | K074 3.0.1 → 4.0.0: DUPLICATE only for copies that should be merged; the finding names the places that must change together | N3 |
+
+**Effect to weigh in G6:** it narrows what the candidate log must hold. Structural values are still reported, in a separate list, so nothing is dropped silently.
+
+G6 is needed before a merge. G7 is recommended with it: without it, K074 can still report copies as findings that CQ-QUAL-007 says to leave apart. K031 and K071 keep the versions of section 4, which are not merged yet.
+
+**Checked** in a throwaway clone of the branch: 27 pass, 0 fail, 2 warn, as before. No trial ran (`reported`).
+
+**Decision G6 and G7:** ☐ Approve both ☐ G6 only ☐ Reject — *Expiry:* ____
+
+### Exact edits for G6 and G7
+
+Against d77accd.
+
+````diff
+diff --git a/kb/03-standards/architecture-and-system-design.md b/kb/03-standards/architecture-and-system-design.md
+index 27e90d3..96ba3f0 100644
+--- a/kb/03-standards/architecture-and-system-design.md
++++ b/kb/03-standards/architecture-and-system-design.md
+@@ -198,8 +198,8 @@ Record the project's intended modules. For each one, state its responsibility, w
+ 
+ An existing project starts from the boundaries its code already follows. Each departure from the record is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). A project with a single module marks this NOT_APPLICABLE.
+ 
+-- **Concepts:** C095
+-- **Sources:** D10§2; D06§5; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
++- **Concepts:** C080
++- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-NEXT
+ - **Origin:** new
+ - **Status:** approved
+ - **Verification:** The record exists; the actual imports between modules are compared with it, and every departure has one of the three outcomes.
+diff --git a/kb/03-standards/code-quality-and-maintainability.md b/kb/03-standards/code-quality-and-maintainability.md
+index 0023d92..f80c56a 100644
+--- a/kb/03-standards/code-quality-and-maintainability.md
++++ b/kb/03-standards/code-quality-and-maintainability.md
+@@ -130,9 +130,10 @@ Do not fix all static-analysis and lint findings automatically. Review them, the
+ 
+ ### CQ-QUAL-007 · MUST
+ 
+-Report a structural problem (size, complexity, nesting, naming, duplication, abstraction, or where files and folders sit) as a finding only when the finding names the maintenance cost it causes in this project, with evidence: for example a defect it led to, a change that had to be repeated in several places, or a responsibility whose home cannot be found.
++Report a structural problem (size, complexity, nesting, naming, duplication, abstraction, or where files and folders sit) as a finding only when the finding names the maintenance cost it causes in this project, with evidence: for example a defect it led to, a change that has to be repeated in several places, or a responsibility whose home cannot be found.
+ 
+ - A size or complexity value above a limit is a candidate (GOV-EVID-009), never a finding on its own. Weigh the language, the framework and the purpose of the code.
++- A structural candidate with no such cost shown is not a defect candidate under GOV-EVID-018. The report still lists it, apart from the findings, with its location, its value and why no cost was shown. Values raised by one tool rule may share a row.
+ - Recommend merging similar code only when the copies serve the same responsibility and are expected to change together. Otherwise record why they stay apart.
+ - Recommend moving, splitting or renaming files or folders only when the finding shows what the current layout costs. The recommendation gives the before and after trees, the existing conventions it keeps, and steps that can each be made and verified alone.
+ 
+@@ -140,9 +141,9 @@ Report a structural problem (size, complexity, nesting, naming, duplication, abs
+ - **Sources:** D10§3; D03§4; D12§3A; GOV-PRIN-016; GOV-PRIN-018; decision-log D-NEXT
+ - **Origin:** new
+ - **Status:** approved
+-- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps.
++- **Verification:** Each structural finding states its maintenance cost with evidence; each merge recommendation states the shared responsibility; each layout recommendation has both trees and its steps; structural candidates without a cost are listed with their reason.
+ - **Enforceability:** E-JUDG
+-- **Checks:** —
++- **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
+ - **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+ 
+ ### CQ-DEAD-001 · MUST
+diff --git a/kb/05-playbooks/dead-code-and-wiring-audit.md b/kb/05-playbooks/dead-code-and-wiring-audit.md
+index 7b3cb59..b2ed85f 100755
+--- a/kb/05-playbooks/dead-code-and-wiring-audit.md
++++ b/kb/05-playbooks/dead-code-and-wiring-audit.md
+@@ -6,12 +6,12 @@ domains: [CQ-DEAD]
+ scope: universal
+ modes: [brownfield-audit]
+ status: approved
+-version: 3.0.1
++version: 4.0.0
+ owner: kb-maintainer
+-last_reviewed: 2026-12-22
++last_reviewed: 2026-12-24
+ depends_on: [K070, K031, K012, K013, K011, K090, K091, K099]
+ related: [K071, K075]
+-sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99]
++sources: [D01, D04 §3, decision-log D-11 D-13, decision-log D-91 D-98 D-99, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -58,6 +58,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ | GOV-TRC-002 | finding disposition |
+ | GOV-PRIN-003 | preserve functionality |
+ | GOV-PRIN-008 | connect before rebuilding |
++| CQ-QUAL-007 | when copies count as duplicates |
+ 
+ ## Allowed actions
+ 
+@@ -144,6 +145,8 @@ Assign a `disposition` and a `disposition_confidence` (K013, D01 §4). **Do not
+ 
+ For a dead-code candidate, the control that rules it out is the verified connection or the evidenced operational use. CONNECTED and MANUAL candidates are not raised as findings. The master table's `Confidence` column holds `disposition_confidence`; a finding's K090 confidence is recorded on the finding its row cites. A finding is CONFIRMED only when its `disposition_confidence` is HIGH. With MEDIUM or LOW, the finding's confidence is LIKELY, INCONCLUSIVE or UNVERIFIED, and the finding names what would raise the classification to HIGH (GOV-EVID-018, D-98). Every candidate in scope is investigated (completion criteria). A candidate that the user's `candidates` input or scope excludes gets a row whose `Classification` holds its `candidate_outcome` (OUT_OF_SCOPE or HANDED_OFF) instead of a `disposition`, and whose `Outcome reference` names the exclusion or the receiving playbook.
+ 
++**Duplicates (CQ-QUAL-007).** Use DUPLICATE only for copies that should be merged under that rule. The finding names the places that have to change together, which is the cost of keeping them. Copies that should stay apart are classified by their own callers and use, and the row says why they stay apart.
++
+ ### E. Backlog and hand-off
+ 
+ - Write tasks P0–P3 (K091). Every task created here fills `depends_on`, `acceptance_criteria`, `tests` and `risks` (D01 §5E). Removals use `type: REMOVAL` with a named `deletions` list; approval comes later, before implementation (GOV-AUTH-005).
+@@ -227,7 +230,8 @@ Then list:
+     "GOV-AUTH-005",
+     "GOV-TRC-002",
+     "GOV-PRIN-003",
+-    "GOV-PRIN-008"
++    "GOV-PRIN-008",
++    "CQ-QUAL-007"
+   ],
+   "allowed_actions": [
+     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",
+diff --git a/kb/05-playbooks/engineering-audit.md b/kb/05-playbooks/engineering-audit.md
+index 3ec52aa..02f4974 100755
+--- a/kb/05-playbooks/engineering-audit.md
++++ b/kb/05-playbooks/engineering-audit.md
+@@ -155,18 +155,18 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 
+    A standard that the Conditional context table lists is loaded only when its condition holds.
+ 
+-   **Standards enforcement table (area A).** It shows what keeps the code from getting worse, not only its state today. Put it with the detailed results (K099 T2 item 4), one row per standard that applies: formatting, linting, type checking, static analysis, tests, dependency scanning, duplication and complexity, module boundaries, and each naming or structure convention the project has.
++   **Standards enforcement table (area A).** It shows what keeps the code from getting worse, not only its state today. Put it with the detailed results (K099 T2 item 4), one row per standard that applies: formatting, linting, type checking, static analysis, tests, dependency scanning, duplication, complexity, module boundaries, and each naming or structure convention the project has.
+ 
+ | Column | Content |
+ |---|---|
+ | Documented | Where the standard is written down, or "no" |
+-| Configured | The tool and its configuration file, and which folders it covers and leaves out |
++| Configured | The tool, its version and its configuration file, and which folders it covers and leaves out |
+ | Runs locally | The command, or "no" |
+ | CI mode | none, report-only or blocking |
+-| Latest result | The result of a run, with its evidence, or NOT_RUN |
++| Latest result | The result of a run, with any figure it measured and its evidence, or NOT_RUN |
+ | Exceptions | Suppressions and exclusions, and whether each has a reason |
+ 
+-   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. Do not recommend a second tool for a capability the project already covers.
++   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. This playbook fills the table; when K074 ran, the duplication result comes from its report. Do not recommend a second tool for a capability the project already covers.
+ 
+ 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
+ 5. **Consolidate.** Read every sub-assessment report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
+@@ -184,7 +184,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 
+    Order the tasks by dependency, following D-18. Keep immediate fixes separate from optional improvements.
+ 8. If a check cannot be performed, state the exact command, access or evidence needed.
+-9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019). Compare the standards enforcement table with the previous audit's, and report each row that moved forward or back. Compare duplication, complexity and dependency-cycle figures only when the same tool, version and configuration produced both; otherwise record a new baseline.
++9. **Re-runs.** Update existing register entries in place and preserve historical findings (GOV-PRIN-019). Compare the standards enforcement table with the previous audit's, and report each row that moved forward or back; when that audit has no table, this one is the baseline. Compare duplication, complexity and dependency-cycle figures only when the same tool, version and configuration produced both; otherwise record a new baseline.
+ 
+ ## Outputs
+ 
 ````
