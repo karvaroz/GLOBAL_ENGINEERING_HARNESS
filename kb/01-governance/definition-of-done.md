@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-107]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109]
 supersedes: []
 ---
 

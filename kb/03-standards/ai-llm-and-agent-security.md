@@ -6,12 +6,12 @@ domains: [AI, AI-LLMSEC, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.0.1
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K011, K012, K032, K110]
 related: [K053, K037, K039, K024, K062]
-sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17, decision-log D-82]
+sources: [C261, C262, C014, discovery/missing-coverage.md GAP-AISEC, discovery/outdated-content.md OUT-17, decision-log D-82, decision-log D-108]
 supersedes: []
 ---
 
@@ -188,6 +188,19 @@ The secret-file deny of AI-LLMSEC-003 also covers indirect reads. Repository-wid
 - **Checks:** —
 - **Note:** Approved by Karina Vargas Rios on 2026-12-10 (D-71, harness inbox 2026-12-10 pack, G9; harness notes of 2026-11-30 and 2026-12-04). Part A rule numbered after Part B.
 
+### AI-LLMSEC-015 · MUST
+
+An MCP server or tool that the harness adopts and that reads or writes files is configured with explicit allowed roots, and refuses paths outside them. One that cannot be restricted this way is not adopted, or runs only in an isolated environment. This applies AI-LLMSEC-002 (least privilege) to file access and is checked in the AI-LLMSEC-005 adoption review.
+
+- **Concepts:** —
+- **Sources:** discovery/inbox-2026-12-22-4-pack.md; decision-log D-82
+- **Origin:** new
+- **Status:** approved
+- **Verification:** Adoption record shows the configured roots and a refused out-of-root path.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-82, "Approve as recommended"), G6.
+
 ### Part B — LLM and agent features in target applications
 
 ### AI-LLMSEC-011 · MUST
@@ -228,16 +241,3 @@ Content retrieved for a user (retrieval-augmented generation, vector search) res
 - **Enforceability:** E-DET
 - **Checks:** —
 - **Note:** LLM09:2026, LLM02:2026. Approved by Karina Vargas Rios on 2026-11-17 (D-34, W2b approval pack).
-
-### AI-LLMSEC-015 · MUST
-
-An MCP server or tool that the harness adopts and that reads or writes files is configured with explicit allowed roots, and refuses paths outside them. One that cannot be restricted this way is not adopted, or runs only in an isolated environment. This applies AI-LLMSEC-002 (least privilege) to file access and is checked in the AI-LLMSEC-005 adoption review.
-
-- **Concepts:** —
-- **Sources:** discovery/inbox-2026-12-22-4-pack.md; decision-log D-82
-- **Origin:** new
-- **Status:** approved
-- **Verification:** Adoption record shows the configured roots and a refused out-of-root path.
-- **Enforceability:** E-STRUCT
-- **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-82, "Approve as recommended"), G6.

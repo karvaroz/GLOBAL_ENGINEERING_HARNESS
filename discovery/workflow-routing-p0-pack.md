@@ -1,6 +1,6 @@
 # Workflow routing (P0): Approval Pack
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at cb6b8fa · **Input:** the owner's request for a workflow audit and redesign, and the read-only audit of 2026-12-24 · **Decision ID if approved:** D-107 · **Approver:** the KB maintainer · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve G1–G5, today"), expires 2026-12-24 23:59 local; G6 run on 2026-12-24, threshold not met
+**Prepared:** 2026-12-24 · **Applies to:** `main` at cb6b8fa · **Input:** the owner's request for a workflow audit and redesign, and the read-only audit of 2026-12-24 · **Decision ID if approved:** D-109 · **Approver:** the KB maintainer · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve G1–G5, today"), expires 2026-12-24 23:59 local; G6 run on 2026-12-24, threshold not met
 
 Nothing was changed in `kb/` when this pack was written. The exact text of every edit is in the appendices.
 
@@ -52,7 +52,7 @@ The KB tells an agent to load "the playbook for the current stage and mode" (K00
 
 **No gate is removed.** LIGHT keeps the approval record, and a person who is not the author reviews the diff. This respects D-77 (G4b), which declined a lighter single-developer mode.
 
-**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-107).
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-109).
 
 ### G2. K082 loads the standards for what the task touches
 
@@ -62,7 +62,7 @@ The KB tells an agent to load "the playbook for the current stage and mode" (K00
 
 **Cost:** more context per task. K041 and K034 with the Supabase profile, for example, add about 10,000 tokens.
 
-**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-107).
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-109).
 
 ### G3. K083 starts with the requirements
 
@@ -73,7 +73,7 @@ The KB tells an agent to load "the playbook for the current stage and mode" (K00
 
 **Effect to accept:** design work can now start before the requirements are approved. A rejected requirement may cost some design rework. To limit it, step 0 asks at once about any open question that would change the design.
 
-**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-107).
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-109).
 
 ### G4. K070 gets a scoped depth and reuses earlier work
 
@@ -81,7 +81,7 @@ The KB tells an agent to load "the playbook for the current stage and mode" (K00
 - An earlier report for the same revision is reused, with its facts re-verified. Today only K075 does this.
 - Each planned addition gets a reuse finding: what already exists, or the search that found nothing. This gives GOV-PRIN-008 evidence.
 
-**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-107).
+**Decision:** ☑ Approve ☐ Approve with changes ☐ Reject — *Notes:* Approved 2026-12-24 (D-109).
 
 ### G5. Optional: a small task may cite the request itself
 
@@ -91,7 +91,7 @@ GOV-TRC-003 requires every task to link to a requirement or a finding, so correc
 - **Without it:** LIGHT still works, with one extra record per change.
 - **Recommended:** approve. It relaxes a traceability record, not an approval or a review.
 
-**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved 2026-12-24 (D-107).
+**Decision:** ☑ Approve ☐ Reject — *Notes:* Approved 2026-12-24 (D-109).
 
 ### G6. Routing trial before the merge
 
@@ -407,7 +407,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K013, K014, K088, K091]
 related: [K000, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-107]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109]
 supersedes: []
 ---
 
@@ -743,11 +743,11 @@ index 36fb8f3..7ac182c 100755
  depends_on: []
  related: [K001, K010, K013]
 -sources: [discovery/knowledge-architecture.md]
-+sources: [discovery/knowledge-architecture.md, decision-log D-107]
++sources: [discovery/knowledge-architecture.md, decision-log D-109]
  supersedes: []
 @@ -43,5 +43,6 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
  | Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | **Done 2026-11-18 (D-53, D-55): all 66 documents approved and the 11 schemas reviewed. KB release 1.0.0.** |
-+| Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-107) |
++| Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-109) |
  | Learning loop | harness_note.py, harness-review skill | Approved and built 2026-11-19 (D-68) |
  
 -`00-meta/catalog.json` lists all 80 canonical artifacts with their path, layer and status (`written`, `planned`, `planned-gap`, `deferred`); all 80 are `written`.
@@ -801,7 +801,7 @@ index d93f7b3..e74ffde 100644
  depends_on: [K010, K011, K012, K014, K022]
  related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113, K013, K082, K100]
 -sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82]
-+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82, decision-log D-107]
++sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82, decision-log D-109]
  supersedes: []
 @@ -332,2 +332,14 @@ A run is not finished until it has written a cleanup report (K099 T10) that list
  
@@ -810,7 +810,7 @@ index d93f7b3..e74ffde 100644
 +An agent routes every request before its first action, using K084: it chooses one track and the facets that apply, and states them in one line with the playbooks it will load and the approval ID, or "read-only". The user does not have to name a playbook. When the user names one, the agent uses it and says so if the route points elsewhere. The agent follows the track's stages in order, and skips one only where K084 allows it, recording the reason. When the work reveals a facet, a file or a requirement that the route did not cover, the agent stops changing files and routes again. A question that produces and changes nothing is answered without a route line.
 +
 +- **Concepts:** —
-+- **Sources:** discovery/workflow-routing-p0-pack.md; discovery/knowledge-architecture.md §6; decision-log D-107
++- **Sources:** discovery/workflow-routing-p0-pack.md; discovery/knowledge-architecture.md §6; decision-log D-109
 +- **Origin:** new
 +- **Status:** approved
 +- **Verification:** The session's first reply on the request carries the route line, and the stages it names have outputs or a recorded reason for the skip.
@@ -847,7 +847,7 @@ index 7684bc4..eb4e715 100644
 -related: [K061, K099, K100, K081, K043, K044, K079]
 -sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80]
 +related: [K061, K099, K100, K081, K043, K044, K079, K084]
-+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-107]
++sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-109]
  supersedes: []
 @@ -25,3 +25,3 @@ Carry approved tasks through implementation, review, independent verification an
  
@@ -904,7 +904,7 @@ index a46d107..fa97493 100755
 -related: [K076, K080]
 -sources: [D02]
 +related: [K076, K080, K083, K084]
-+sources: [D02, decision-log D-107]
++sources: [D02, decision-log D-109]
  supersedes: []
 @@ -97,3 +97,3 @@ This playbook applies the rules below. Their text lives only in the referenced s
  1. **Understand the project.** Run K070 with the `planning` extension, then answer the project-understanding questions (PLAN-001).
@@ -927,7 +927,7 @@ index 9eca602..38aa8bb 100644
 +last_reviewed: 2026-12-24
 +depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K093, K099]
 +related: [K077, K078, K080, K082, K084, K088, K114]
-+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-107]
++sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-109]
  supersedes: []
 @@ -25,3 +25,3 @@ Design a system, module or major feature before it is implemented: the domain mo
  
@@ -1022,7 +1022,7 @@ index d53b535..337092c 100755
 -related: [K071, K072, K073, K074, K075, K076, K077, K078, K079, K080]
 -sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01]
 +related: [K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K084]
-+sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-107]
++sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-109]
  supersedes: []
 @@ -34,2 +34,3 @@ At the start of every engagement. In greenfield mode, it inventories the require
  | `repo_path` | yes | Repository or project root |
@@ -1097,7 +1097,7 @@ index ecfa19f..94e4989 100644
  depends_on: [K011, K012, K013, K016]
  related: [K024, K025, K045, K015, K017]
 -sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD]
-+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-107]
++sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109]
  supersedes: []
 @@ -36,3 +36,3 @@ Most checklist items are not new obligations. They point to the rule that alread
  | U1 | Acceptance criteria are met, each with evidence | GOV-EVID-013, GOV-EVID-016 |
@@ -1118,7 +1118,7 @@ index 9ff9122..b7518ee 100755
  depends_on: [K013]
  related: [K020, K022, K045, K094]
 -sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87]
-+sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-107]
++sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-109]
  supersedes: []
 @@ -107,3 +107,3 @@ Every finding with confidence CONFIRMED or LIKELY is linked to a task (ADDRESSES
  

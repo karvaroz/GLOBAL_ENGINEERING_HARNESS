@@ -109,7 +109,7 @@ There are three levels of control, and only the last two are automated:
 | Detection | Check scripts run over records and repositories | Reliable for what they cover, and only when they are run |
 | Blocking | `--strict` on output checks, or a failing `kb_check.py` | Stops a pipeline, if you wire it into one |
 
-This repository contains no CI workflow of its own. The checks run when a person, an agent or a target project's pipeline runs them.
+In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. It reports but cannot block a merge, because the repository's GitHub plan has no branch protection. The other checks run when a person, an agent or a target project's pipeline runs them.
 
 ## 3. Quick start
 
@@ -141,7 +141,7 @@ On Windows the interpreter is `.venv/Scripts/python`. A virtual environment made
 A healthy result has `0 fail` and exit code 0. On the snapshot date the summary was:
 
 ```text
-Summary: 27 pass, 0 fail, 1 warn, 0 info, 0 n/a
+Summary: 28 pass, 0 fail, 1 warn, 0 info, 0 n/a
 ```
 
 The one warning is expected: seven entries in the distributed design reference are still marked `needs-review`.
@@ -161,7 +161,7 @@ This writes to the target project. Existing files are kept: the generated block 
 | You want | Ask for |
 |---|---|
 | To adopt the harness properly in a project | K080, framework bootstrap |
-| A health check of an existing codebase | K071, engineering audit |
+| A full audit of an existing codebase | "Audit this repository" (K071 plans and runs the specialist audits) |
 | A design before building something new | K083, system design |
 | Approved tasks implemented | K082, with the approval ID |
 
@@ -277,9 +277,9 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 | Class | Meaning | Rules |
 |---|---|---:|
 | `E-DET` | A machine can decide pass or fail | 88 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 193 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 197 |
 | `E-TOOL` | A tool finds candidates and a person or agent judges them | 45 |
-| `E-JUDG` | Needs expert judgment | 144 |
+| `E-JUDG` | Needs expert judgment | 145 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -391,7 +391,7 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
 |---|---|---|---|
 | [K084](kb/05-playbooks/work-routing.md) | Work routing | Choose the track, facets and playbooks for any request; carry out small changes | Route line |
 | [K070](kb/05-playbooks/project-discovery.md) | Project discovery | Build an evidence-based inventory; other playbooks reuse it | Discovery report |
-| [K071](kb/05-playbooks/engineering-audit.md) | Engineering audit | Check the general health of a codebase | Audit, findings, remediation tasks |
+| [K071](kb/05-playbooks/engineering-audit.md) | Engineering audit | Audit a whole codebase; runs K072, K073, K074 and K079 as its depth requires | One audit report, coverage table, findings, remediation tasks |
 | [K072](kb/05-playbooks/security-audit-owasp-standards.md) | Security audit, OWASP | Assess security posture against standards | Compliance matrix, controls inventory |
 | [K073](kb/05-playbooks/security-testing-wstg.md) | Security testing, WSTG | Test security case by case | Test matrix with explicit coverage |
 | [K074](kb/05-playbooks/dead-code-and-wiring-audit.md) | Dead code and wiring | Learn why code is unused before deciding its fate | Investigation report |
@@ -863,7 +863,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 
 ## Refreshing the numbers
 
-`kb_check.py` prints the totals for artifacts, rules, fixtures and concepts. For rules by strength:
+CHK-KB-README-COUNTS fails when the artifact, rule, layer or enforceability counts above differ from the KB, and names each one. `kb_check.py` also prints the totals for fixtures and concepts. For rules by strength:
 
 ```bash
 grep -rhoE '^### [A-Z0-9-]+-[0-9]{3} · (MUST|SHOULD|MAY)' kb --include='*.md' | awk '{print $NF}' | sort | uniq -c

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-107]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109]
 supersedes: []
 ---
 
@@ -109,11 +109,11 @@ A project adopting the harness starts with K080. K077 is skipped when the work i
 
 ### ASSESS: which playbook
 
-Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it says to cover every category or area, cover those that concern the subject. List the others as OUT_OF_SCOPE (K013), which means not assessed, never as NOT_APPLICABLE, and state the scope beside any coverage figure. This satisfies a completion criterion that asks for every category. Report a serious problem noticed outside the subject, without pursuing it. Cover everything only when the user asks for the whole.
+Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it says to cover every category or area, cover those that concern the subject. List the others as not assessed, never as NOT_APPLICABLE: OUT_OF_SCOPE, or NOT_ASSESSED in a coverage table (K013), and state the scope beside any coverage figure. This satisfies a completion criterion that asks for every category. Report a serious problem noticed outside the subject, without pursuing it. Cover everything only when the user asks for the whole.
 
 | Request | Playbook |
 |---|---|
-| General health of a codebase | K071 |
+| An audit or review of a codebase that names no single subject, whatever words the user uses and even when an installed skill offers one | K071, which runs the specialist audits itself |
 | Security posture, or whether controls exist and work | K072 |
 | Security tested case by case, with coverage | K073 |
 | Code that looks dead or unwired | K074 |

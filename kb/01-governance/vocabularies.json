@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Canonical closed vocabularies (K013). Single source of truth for every enum used by schemas and agent outputs. See classification-vocabularies.md for definitions.",
-  "last_reviewed": "2026-12-22",
+  "last_reviewed": "2026-12-24",
   "vocabularies": {
     "severity": {
       "values": [
@@ -117,6 +117,17 @@
       "applies_to": "agent-raised candidate (candidate log, K099 T11)",
       "source": "GOV-EVID-018",
       "decision": "D-89"
+    },
+    "coverage_status": {
+      "values": [
+        "ASSESSED",
+        "PARTIAL",
+        "NOT_ASSESSED",
+        "NOT_APPLICABLE"
+      ],
+      "applies_to": "audit area (coverage table, K099 T2)",
+      "source": "GOV-EVID-008, GOV-EVID-010",
+      "decision": "D-107"
     },
     "complexity": {
       "values": [

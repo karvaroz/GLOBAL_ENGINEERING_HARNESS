@@ -1903,7 +1903,54 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` on GitHub (D-105); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Assign and merge"): merged to `main` through pull request 4 |
 
-## D-107 — Workflow routing P0: K084, AI-ORCH-011, facets, requirements step, scoped discovery, request_ref (2026-12-24)
+## D-107 — Comprehensive audit: K071 runs the specialist audits, with audit depth and a coverage table (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/comprehensive-audit-pack.md` (an external proposal pasted by the owner in session, audited read-only) · **Decision:** "Approve, end of today", in answer to "Do you approve G1 to G4 with comprehensive as the default depth?" (G1 to G4, Q1 (a)); G5, the trial, not decided. Approval expires 2026-12-24 23:59 local, set by the approver; it covers the KB edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this record was written (2026-12-24T09:57-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K071 2.0.0 → 3.0.0 (G1, G2, G4) | Entry point for any general audit; `audit_depth` (`quick`, `comprehensive` by default, `deep`); runs K072, K073, K074 and K079 by depth; areas H (frontend), I (UX and accessibility) and J (documentation); one consolidation step and one remediation plan |
+| K080 1.1.0 → 2.0.0 (G1) | Step A2 no longer starts K072 and K079 beside K071, which now runs them |
+| K013 3.0.1 → 3.1.0, `vocabularies.json`, `common.defs.schema.json` (G3) | New vocabulary `coverage_status`: ASSESSED, PARTIAL, NOT_ASSESSED, NOT_APPLICABLE |
+| K099 1.3.3 → 1.4.0 (G3) | T2 item 14, the coverage table |
+| `README.md`, `dist/adapters/` | Two README rows; adapters regenerated |
+| Deviations from the pack | Order: applied before `workflow-routing-p0` merges, because that branch's trial missed its threshold and its merge waits for the owner. The K084 row (G1) is therefore not applied |
+| Evidence basis (AI-INSTR-004) | `reported`: the KB was read and playbook closures computed; no trial ran, so the effect on agent behaviour is unproven |
+| Not done | K084 row; G5 trial. The installed global `AGENTS.md` is regenerated after the merge |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 2ea6c06, by a separate agent session (Claude Opus 5.6) started without the author's conversation: request changes, 1 blocking (K080 A2 ran a brownfield-only audit in greenfield mode) and 10 non-blocking. The applied text matched the approved text. Corrections proposed as G6 and G7 in the pack |
+| Review fixes (G6, G7) | Second approval in session: "Approve, end of today", in answer to "Do you approve corrections G6 and G7?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:02-05:00). G6: K080 A2 audits existing applications only and uses K071 `deep` instead of a separate K073. G7: limits in the assignment record, exclusions, single subjects, K072 and K073 split, draft IDs (K071); PARTIAL when depth left parts out (K013) |
+| Re-review | Same reviewer session, read-only (CQ-REVIEW-008), of 2d259b8: approve, no blocking findings, 3 non-blocking. R2 (pack still described the replaced K080 text) and R3 (reviewer not identified) fixed in the records; R1 (K073 must run after K072) changed KB text and was proposed as G8 |
+| Last fix (G8) | Third approval in session: "Fix, then merge", which the approver was told approves G8 until 2026-12-24 23:59 local, keeping both decision-log entries, and the merge to local `main` after the reviewer checks the sentence; no push. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:05-05:00). The trial (G5) is to run after the merge and before the installed global `AGENTS.md` is regenerated |
+| Final re-review | Same reviewer session, read-only, of cf6978d (G8 and the merge of `main` at 440e8ab): approve, no findings |
+| Merge | Branch already contained `main` and `origin/main` (D-106); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the regenerated adapters and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Fix, then merge"): merged to local `main`. Not pushed |
+
+## D-108 — Harness inbox 2026-12-24: stale text, CI, waiver and ID checks, agent-security rules (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-pack.md` (19 harness notes) · **Decision:** "Approve all, today" (G1 to G8); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:04-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K000 1.0.5 → 1.0.6, K032 2.0.0 → 2.0.1, K045 5.0.0 → 5.0.1, K047 1.0.1 → 1.0.2, K071 3.0.0 → 3.0.1, gap register, README (G1) | Stale text corrected; K071 states that a conditional standard is loaded only when its condition holds |
+| `kb_check.py`, harness-review skill (G2) | `--assign-decision-id` also reads the decision logs of local `main` and `origin/main` as last fetched, and refuses an ID taken on either or not one above the highest; the merge step fetches first and stops on any failure |
+| K054 2.0.0 → 2.0.1, adapter manifest (G3) | AI-LLMSEC-015 moved to Part A, text unchanged; AI-LLMSEC-014 and AI-LLMSEC-015 added to the generated `AGENTS.md` |
+| `.github/workflows/kb-check.yml`, DEP-H002 (G4) | `kb_check.py` on pull requests and pushes to `main`: read-only token, one action pinned to a commit. Python comes from the runner, so no second action is needed |
+| K080 2.0.0 → 3.0.0 (G5) | Stage E runs `check_outputs.py` in a target's CI and records where each check runs, its mode and how it can be bypassed; stage G blocks through `--strict` |
+| `check_outputs.py`, K100 2.13.0 → 2.14.0, K015 1.0.0 → 1.0.1 (G6) | CHK-WAIVER-DUE, report-only |
+| `kb_check.py`, K100 (G7) | CHK-KB-REACHABLE: K080 is no route, wider self-test. CHK-KB-README-COUNTS, blocking |
+| K079 1.4.0 → 1.4.1 (G8) | Step 2 says not to install dependencies to start an app |
+| Deviations from the pack | Order: applied before `workflow-routing-p0` and `claude/nervous-bassi-a547ff` merged, because the approval ends today. DEP-H002 is not named in the pack; GOV-PRIN-005 requires it |
+| Open (G5) | How a target's CI gets the scripts from a private repository. The pack recommends a copy at the pinned commit; it must hold `kb/tools/`, `06-schemas/` and `08-references/` in the same layout, because `check_outputs.py` reads them; K080 only says "from a pinned KB commit" |
+| Covered by other decisions | The notes the pack marked "covered once merged" are covered: D-106 (tenant limits) and D-107 (K071 coverage; a skill that claims general audits) |
+| Evidence basis (AI-INSTR-004) | `reported`, except G2: `observed` (D-105, row Collision). No trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of ddb2cec: approve, no blocking findings. Non-blocking, fixed: the self-test did not cover reading the logs of `main` from git (G2); the wording on what a target must copy (G5); the list of files that will conflict. Left as designed: on a pull request an unassigned decision ID only warns, and fails once on `main`, so the merging session assigns it (harness-review skill, step 10) |
+| Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 3649011: approve, no findings |
+| Reconciliation | `main` at 3b14f3c (D-107) merged into the branch on 2026-12-24, at the owner's request ("reconcile the inbox branch"). Conflicts: K071 and K080 take the D-107 text with G1 and G5 re-applied; both decision-log entries kept; `dist/adapters` regenerated. `workflow-routing-p0` is not merged and still changes; whichever of the two branches merges second must reconcile K000, the README, this log and the adapters. Its K082 and K083 already conflict with `main` in either order |
+| Reconciliation review | Same reviewer, read-only (CQ-REVIEW-008), of dd27d2a: approve, no blocking findings. Non-blocking: the Reconciliation row was imprecise about K082 and K083, fixed; K071 does not say that its plan names a missing running interface, so a delegated K079 may never reach the owner, left as a harness note |
+| Merge | Branch already contained `main` (D-107) and `origin/main`; decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the regenerated adapters and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed |
+
+## D-109 — Workflow routing P0: K084, AI-ORCH-011, facets, requirements step, scoped discovery, request_ref (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/workflow-routing-p0-pack.md` (owner's request for a workflow audit and redesign) · **Decision:** "Approve G1–G5, today" (G1 to G5); later the same day "Run trial first" (G6); approval expires 2026-12-24 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-24T09:39-05:00), the message time was not available.
 
@@ -1911,7 +1958,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 |---|---|
 | K084 Work Routing 1.0.0 (new) | Tracks, facets, ASSESS table and the LIGHT procedure (G1); registered in `catalog.json` |
 | K053 2.1.0 → 3.0.0 | AI-ORCH-011 MUST: route every request before acting (G1) |
-| K000 1.0.5 → 2.0.0 | "How agents load context" holds the intake steps; artifact count 80 → 84; status row (G1) |
+| K000 1.0.6 → 2.0.0 | "How agents load context" holds the intake steps; artifact count dropped, as D-108 did; status row (G1) |
 | `gen_adapters.py`, `dist/adapters/`, root `README.md` | Sentence above the playbook index names K084; adapters regenerated; README counts, playbook table and typical paths (G1) |
 | K082 2.3.0 → 3.0.0 | Facet documents and the matching profile load for both roles; feature tests come from the acceptance criteria; the result is checked against the original request (G2) |
 | K083 2.0.0 → 3.0.0, K077 1.0.1 → 1.0.2 | Step 0 writes missing requirements, approved at Gate 1; facet documents load; K077 uses those requirements (G3) |
@@ -1926,5 +1973,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Same reviewer (CQ-REVIEW-008) of 9dbf585: approve, no blocking comments, 6 non-blocking, all applied: record for a refactor or removal (R1); `dod` completed after the approver answers (R2); `ai` facet covers agent instructions, skills and tool permissions, so they are never LIGHT (R3); this row's wording on N1 (R4); change review needs no K070 and declares its record (R5); K090 and K093 in `depends_on` (R6) |
 | Third review | Same reviewer of 9782e85: approve, no comments |
 | Exception | The owner decided "Merge as exception" (2026-12-24) after three trials that missed the threshold. The approver was told that this accepts the missed threshold, N1, and the K084 and K000 wording added since the approval (DESIGN_FIRST when probably needed, assessment scope, failing test), and that an independent review, a pull request, the merge and the update of the installed global rules follow. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:21-05:00), the message time was not available; the approval expires 2026-12-24 23:59 local |
-| Merge with `main` | D-104, D-105 and D-106 landed after this branch started. `origin/main` at aeafc53 merged into the branch; in K082 and K083 every row, step and criterion of both sides is kept, including D-106's tenant-limit condition and D-105's load-target row, as D-106 asked. K083 becomes 3.0.0, because both sides had used 2.0.0. The trials ran before this merge, so the combined text was not tested |
+| Merge with `main` | D-104, D-105 and D-106 landed after this branch started. `origin/main` at aeafc53 merged into the branch; in K082 and K083 every row, step and criterion of both sides is kept, including D-106's tenant-limit condition and D-105's load-target row, as D-106 asked. K083 becomes 3.0.0, because both sides had used 2.0.0. Then `origin/main` at b5bd7b0 (D-107, D-108) merged as well: this entry, first assigned D-107, is renumbered D-109 (GOV-TRC-007); `dist/adapters` regenerated. The trials ran before both merges, so the combined text was not tested |
+| K084 changes at the merge | The ASSESS row for K071 takes the text D-107 approved for it (G1 of `discovery/comprehensive-audit-pack.md`, approved until 2026-12-24 23:59 local). The scope rule also names NOT_ASSESSED, the status K071's coverage table uses since D-107; without it K084 and K071 disagreed. The owner is told of both |
 | Status | Merged to `main` through a pull request at the owner's go-ahead ("Merge as exception") |

@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: cb7909d4687ed6af -->
+<!-- fingerprint: 6d2a2cac161a32fd -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -33,7 +33,7 @@ Start with K084: it chooses the playbooks for the request and their order. Load 
 | ID | File | When to use |
 |---|---|---|
 | K070 | `kb/05-playbooks/project-discovery.md` | When the K084 route names it, or when another playbook runs it as its first step. In greenfield mode, it inventories the requirements, constraints and any existing assets instead of code. |
-| K071 | `kb/05-playbooks/engineering-audit.md` | When the user asks for a general audit or health check of an existing project. For deep security work, follow up with K072 or K073. For dead code, follow up with K074. |
+| K071 | `kb/05-playbooks/engineering-audit.md` | For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject if there is one; otherwise use this one, limited with `focus_areas`. |
 | K072 | `kb/05-playbooks/security-audit-owasp-standards.md` | When the user needs a security posture assessment or an OWASP compliance matrix for an existing project. |
 | K073 | `kb/05-playbooks/security-testing-wstg.md` | When the user needs test-level security assurance, or a WSTG test matrix with an explicit coverage percentage. |
 | K074 | `kb/05-playbooks/dead-code-and-wiring-audit.md` | When the user suspects dead or unwired code, or when another audit reports candidates with no callers. |
@@ -403,6 +403,14 @@ Bound every agent run: limits on iterations and retries, a token or cost budget,
 #### AI-LLMSEC-010 · MUST
 
 An approval request states the exact actions to be approved: the files, commands, endpoints and data affected. It never describes an action in terms that understate its effect or risk.
+
+#### AI-LLMSEC-014 · MUST
+
+The secret-file deny of AI-LLMSEC-003 also covers indirect reads. Repository-wide searches exclude secret files (for example a pathspec exclusion for `.env*`). Agents do not read, search or capture pages that display secret values, such as a provider console showing a key; a human copies such a value into the secret store. A secret that still reached the context is reported and rotated (GOV-PRIN-017).
+
+#### AI-LLMSEC-015 · MUST
+
+An MCP server or tool that the harness adopts and that reads or writes files is configured with explicit allowed roots, and refuses paths outside them. One that cannot be restricted this way is not adopted, or runs only in an isolated environment. This applies AI-LLMSEC-002 (least privilege) to file access and is checked in the AI-LLMSEC-005 adoption review.
 
 ### Code review (K024, `kb/02-lifecycle/code-review.md`)
 
