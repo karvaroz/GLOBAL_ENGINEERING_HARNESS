@@ -1978,3 +1978,16 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Approval of the merge edits | In session, the owner chose "Approve both, merge" for the scope wording and the new row, both quoted in the question, until 23:59 on 2026-12-24; the question also gave that expiry for the merge exception. Asked when to regenerate the installed global `AGENTS.md`, the owner chose "Right after this merge", which the question said waives D-107's order (its G5 trial first). Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:26-05:00) |
 | Final review | Same reviewer (CQ-REVIEW-008) of a1b9e7d: approve, 5 non-blocking comments (X1 to X5), all addressed: the single-subject row, the owner's confirmation, the order against D-107, the expiry, and corrections to this record |
 | Status | Approved for merge through a pull request, at the owner's go-ahead ("Merge as exception", then "Approve both, merge") |
+
+## D-NEXT — Harness inbox 2026-12-24 (2): K071 asks for a running app, run limits outside trial prompts (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-2-pack.md` (2 harness notes) · **Decision:** "Approve both, today" (G1 and G2); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:32-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K071 3.0.1 → 4.0.0 (G1) | Step 2 asks for a running instance with the plan, without waiting, and the coverage row of area I records the answer; K079's assignment names the instance or says none is authorized yet |
+| `run_session.py`, README (G2) | Option `--max-budget-usd`: passed to the CLI, recorded as `max_budget_usd`, not mentioned in the prompt |
+| harness-review skill (G2) | Trial steps 2 and 5: same budget for both runs, no limit in the prompt, a capped run is NOT_RUN |
+| Evidence basis (AI-INSTR-004) | `reported` for G1; `observed` for G2 (D-107 trial, one run). No trial ran, so the effect on agent behaviour is unproven |
+| Other pending packs | `comprehensive-audit-pack.md` (G9) and `codebase-health-pack.md` (G4) also edit K071; whichever merges later takes the next version and re-applies its text |
+| Cap test (G2) | One run on Haiku with a cap of $0.001 (Claude Code 2.1.334): the CLI stopped with `subtype` `error_max_budget_usd`; the runner recorded `is_error` true and exit code 1. Estimated spend was $0.0108, past the cap. The cause is in `<identity>.raw.json`, not in the session record. 0, -1, `nan` and text are refused; the added option does not appear in the prompt |

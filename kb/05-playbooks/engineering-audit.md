@@ -6,12 +6,12 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 3.0.1
+version: 4.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
 related: [K072, K073, K074, K079, K075]
-sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108]
+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -110,7 +110,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Discover once.** Run **K070** with the `audit` extension, plus `security` in every depth except `quick`, and `ux` where there is an interface. Every sub-assessment reuses this one report and re-verifies only the facts it relies on. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
-2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004).
+2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). If not, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
 
 | Depth | What runs | Use it for |
 |---|---|---|
@@ -131,6 +131,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
    **Delegation.** Where the platform supports subagents, each sub-assessment runs in its own session under an assignment record (AI-ORCH-001). Besides that rule's fields, the record states what replaces the sub-assessment's own text:
    - use the named discovery report; do not run K070 again;
    - cover only its part of the table above, within the audit's `focus_areas`, `exclusions` and `authorized_environments`;
+   - for K079, name the running instance to use, or say that none is authorized yet; the sub-assessment does not ask the owner itself;
    - write its own report, with its findings as drafts in it;
    - write nothing to the findings and tasks registers, and no remediation plan.
 
