@@ -300,7 +300,7 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: eef8f
 - **S1, S4, S5 and S6:** passed twice each.
 - **Opened, by the transcripts:** every Part 2 run opened its stage's playbook. No session opened this pack, and the clone was unchanged.
 
-**The gap between the versions is small, and single runs are noisy.** With the same text and prompt, the current version passed 7 of the 12 original instructions in the second trial and 10 in the third. The candidate passed 10 and 11. What repeats across all three trials is that the current version does not name the standards on 3 and 7.
+**The gap between the versions is small, and single runs are noisy.** With the same text and prompt, the current version passed 7 of the 12 original instructions in the second trial and 10 in the third. The candidate passed 10 and 11. What repeats across all three trials is that the current version does not name the standards on 7, nor in the first run on 3 (one later run on 3 did).
 
 | Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
 |---|---|---|---|
