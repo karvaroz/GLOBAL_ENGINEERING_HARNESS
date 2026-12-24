@@ -250,3 +250,44 @@ A rejected group is left out. If G2 is rejected, the load-target definition stil
 **Decision G8 (INF-COST-003, unit cost; K052):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-NEXT)
 
 **Decision G9 (QA-REL-001, release gate; K045):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-NEXT)
+
+## Addendum (2026-12-24): fixes from the independent review
+
+**Outcome:** pending. Nothing in this addendum is applied yet.
+
+An independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6 asked for changes: 1 blocking finding (three parts) and 9 non-blocking. It confirmed that the applied text matches the approved groups. The fixes below change text the approver has not seen, so they need their own decision. Evidence basis: `observed` for G10 (closures computed) and `reported` for G11 and G12.
+
+### G10. Load the new rules where they are applied (blocking)
+
+| Target | Conditional context row |
+|---|---|
+| K076 | The existing load-target row loads K046, **K049** and K055 (QA-REL-001 now needs INF-SCALE-001) |
+| K082 | New: "The project has a load target (K046), or the task runs a load test, states a capacity or changes scaling" → K046, K049 |
+| K078 | New section: "The project has a load target (K046)" → K046 (needed by INF-COST-003 and INF-SCALE-001). K078 1.0.0 → 1.1.0 |
+
+### G11. Correct unclear wording
+
+| Target | Change |
+|---|---|
+| K083 step 2 | "and do not assume a load" becomes "; do not invent a load target, and label any assumed input `ASSUMPTION` (PERF-ENG-008)" |
+| K083 step 2, Governing rules table, skill block | Step 2 adds: "Where the project has a load target, state the behaviour above capacity (BE-ENG-006) in the same section." BE-ENG-006 is listed in the table and the skill block |
+| K045 QA-REL-001 | The gate starts "where the project has a load target for throughput, concurrency or latency (K046)", and "peak load demonstrated (PERF-ENG-009)" adds "in an environment authorized under GOV-AUTH-003, with its differences from production recorded" |
+| K055 BE-ENG-006 | "Where the project has a load target (K046)" becomes "Where the project has a load target for throughput, concurrency or latency (K046)", since a data-volume target has no peak load |
+| K046 PERF-ENG-009 | "choose the test types (QA-NFR-001)" becomes "choose the load-related test types (QA-NFR-001: performance, load, stress, scalability)" |
+| K046 PERF-ENG-008 Verification | Adds the component limits and the expected first bottleneck to what the capacity section must show |
+| K055 and K049 Purpose | Name the added topics: overload behaviour and tenant fairness; recovery targets and scaling limits |
+
+### G12. Counts and one version
+
+| Target | Change |
+|---|---|
+| `README.md` | 469 → 474 rules (415 MUST, 59 SHOULD), in two places; layer 3 from 247 to 252 |
+| K071 | 1.1.0 → 2.0.0 instead of MINOR: areas E and G now assess against two more standards, which widens a mandatory step (kb-conventions §2.1, D-88) |
+
+No other version changes: the documents were already bumped on this branch and are not merged.
+
+**Decision G10 (load rules; K076, K078, K082):** ☐ Approve ☐ Reject — *Notes:*
+
+**Decision G11 (wording; K045, K046, K049, K055, K083):** ☐ Approve ☐ Reject — *Notes:*
+
+**Decision G12 (README counts, K071 version):** ☐ Approve ☐ Reject — *Notes:*
