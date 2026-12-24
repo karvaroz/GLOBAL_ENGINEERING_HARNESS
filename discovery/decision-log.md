@@ -1922,4 +1922,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Covered only by unmerged branches | Two notes (K071 coverage, a skill that claims general audits, both on `claude/nervous-bassi-a547ff`). Reopen them if that branch is abandoned. The tenant-limit note is covered by D-106 |
 | Evidence basis (AI-INSTR-004) | `reported`, except G2: `observed` (D-105, row Collision). No trial ran |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of ddb2cec: approve, no blocking findings. Non-blocking, fixed: the self-test did not cover reading the logs of `main` from git (G2); the wording on what a target must copy (G5); the list of files that will conflict. Left as designed: on a pull request an unassigned decision ID only warns, and fails once on `main`, so the merging session assigns it (harness-review skill, step 10) |
+| Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 3649011: approve, no findings. The merge with the two other branches needs another review |
 | Status | Applied on branch `harness-inbox-2026-12-24`; not merged, not pushed |
