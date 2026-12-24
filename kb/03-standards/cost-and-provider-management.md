@@ -6,12 +6,12 @@ domains: [INF, INF-COST]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-24
 depends_on: [K010, K012]
-related: [K030, K049, K078, K111]
-sources: [C250, C251, C252, C253, D11 §6, D11 §7, D10 §17]
+related: [K030, K049, K078, K111, K046]
+sources: [C250, C251, C252, C253, D11 §6, D11 §7, D10 §17, decision-log D-105]
 supersedes: []
 ---
 
@@ -62,16 +62,16 @@ Take every price from the provider's official website. For each provider record:
 
 ### INF-COST-003 · MUST
 
-When a cost analysis is produced, calculate in USD: the minimum viable infrastructure cost; the recommended production infrastructure cost; the expected monthly and annual operating cost; and the potential cost at increased usage or scale.
+When a cost analysis is produced, calculate in USD: the minimum viable infrastructure cost; the recommended production infrastructure cost; the expected monthly and annual operating cost; and the potential cost at increased usage or scale. Where the project has a load target (K046), also give the cost at average and at peak load, and the cost per unit that matters to the business (for example per active user, request, transaction or tenant), using the volumes of the capacity estimate (PERF-ENG-008). Name the cost that grows fastest with load.
 
 - **Concepts:** C252
 - **Sources:** D11§7
 - **Origin:** source
 - **Status:** approved
-- **Verification:** Cost analysis contains the five figures, each traceable to INF-COST-002 entries.
+- **Verification:** Cost analysis contains the five figures, each traceable to INF-COST-002 entries; with a load target, also the average-load, peak-load and unit costs.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** D11 states these as imperatives, so D-30 grades them MUST; the concept register lists C252 as recommended.
+- **Note:** D11 states these as imperatives, so D-30 grades them MUST; the concept register lists C252 as recommended. Load and unit costs added on 2026-12-24 (D-105, "Approve all").
 
 ### INF-COST-004 · MUST
 
