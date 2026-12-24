@@ -602,7 +602,7 @@ python3 -I kb/tools/run_cleanup.py reconcile --manifest /path/to/notes/RUN.manif
 
 `kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
 
-`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py` and `run_cleanup.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all five.
+`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py` and `run_session.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all six.
 
 ### Build scripts
 

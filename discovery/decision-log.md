@@ -2044,3 +2044,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Second merge review | Same reviewer, read-only (CQ-REVIEW-008), of dc0b0c5: approve, no blocking findings, 2 non-blocking: when the duplication row is completed (left as a harness note) and this entry's status (applied) |
 | Agreement to K071 6.0.0 | Fourth approval in session: "Merge, don't push", in answer to "Merge to local main with K071 as 6.0.0, without pushing, until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:45-05:00), because the message time was not available |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed by this session |
+
+## D-NEXT — Harness inbox 2026-12-24 (3): why a run stopped, late screens, the duplication row (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-3-pack.md` (3 harness notes) · **Decision:** "Approve all, today", in answer to "Approve G1, G2 and G3 until the end of today?"; approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:51-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| `run_session.py`, `kb_check.py`, README (G1) | The session record holds `result_subtype`; new `--self-test`, run by CHK-KB-PROJECT-CHECKS |
+| harness-review skill (G1) | Trial step 5 names the field that shows a run stopped by its cap |
+| K100 2.15.0 → 2.15.1 (G1) | The CHK-KB-PROJECT-CHECKS row names all five scripts |
+| K071 6.0.0 → 7.0.0 (G2, G3) | Step 2: K079 captures late screens and checks its findings again. Steps 3 and 5: the duplication row is completed in step 5 |
+| Evidence basis (AI-INSTR-004) | `observed` for G1 (cap test of D-111), except the `kb_check.py` wiring (`reported`); `reported` for G2 and G3. No trial ran, so the effect on agent behaviour is unproven |
