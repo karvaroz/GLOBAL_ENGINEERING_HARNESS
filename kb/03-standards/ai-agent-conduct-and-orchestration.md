@@ -6,12 +6,12 @@ domains: [AI, AI-CONDUCT, AI-ORCH, AI-SKILL, AI-INSTR, AI-SPEND]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.1.0
+version: 3.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K014, K022]
 related: [K054, K096, K025, K024, K077, K081, K099, K000, K052, K113, K013, K082, K100]
-sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82]
+sources: [C056, C060, C260, C261, C262, C263, C264, D02 §6, D05 §10, D06 §4, D06 §12, D06 §14, D10 §10, D10 §15, decision-log D-06, decision-log D-07, discovery/missing-coverage.md GAP-ORCH, decision-log D-76, decision-log D-77, decision-log D-79, decision-log D-80, decision-log D-82, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -329,6 +329,19 @@ A run is not finished until it has written a cleanup report (K099 T10) that list
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-RUN-CLEANUP
 - **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-80, run cleanup approval pack). `kb/tools/run_cleanup.py reconcile --report` writes T10 from the manifest.
+
+### AI-ORCH-011 · MUST
+
+An agent routes every request before its first action, using K084: it chooses one track and the facets that apply, and states them in one line with the playbooks it will load and the approval ID, or "read-only". The user does not have to name a playbook. When the user names one, the agent uses it and says so if the route points elsewhere. The agent follows the track's stages in order, and skips one only where K084 allows it, recording the reason. When the work reveals a facet, a file or a requirement that the route did not cover, the agent stops changing files and routes again. A question that produces and changes nothing is answered without a route line.
+
+- **Concepts:** —
+- **Sources:** discovery/workflow-routing-p0-pack.md; discovery/knowledge-architecture.md §6; decision-log D-NEXT
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The session's first reply on the request carries the route line, and the stages it names have outputs or a recorded reason for the skip.
+- **Enforceability:** E-JUDG
+- **Checks:** —
+- **Note:** Approved by Karina Vargas Rios on 2026-12-24 (D-NEXT, "Approve G1–G5, today"), G1.
 
 ## Agent spend
 

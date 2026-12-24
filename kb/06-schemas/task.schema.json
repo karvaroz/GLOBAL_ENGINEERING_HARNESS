@@ -93,6 +93,11 @@
         "pattern": "^FND-[A-Za-z0-9-]+$"
       }
     },
+    "request_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The request this task carries out, quoted or as path#anchor. Enough on its own only for DOCS and CHORE tasks (GOV-TRC-003)"
+    },
     "milestone_id": {
       "type": "string"
     },
@@ -627,6 +632,20 @@
           },
           "required": [
             "finding_ids"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "DOCS",
+                "CHORE"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "request_ref"
           ]
         }
       ]

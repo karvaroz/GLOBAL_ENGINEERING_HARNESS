@@ -1846,3 +1846,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only review (CQ-REVIEW-007, top tier) of 7b8a42c and 01a9b7d together: approve, no blocking comments. G1 and G3 match the pack; the G2 deviations are justified and minimal; PATCH correct for all three (step 6 points to an existing obligation). Non-blocking: K073 records candidates as RULED_OUT, so step 6 reaches the bar through K013's FALSE_POSITIVE row, indirect but accurate. The first commit carried 2 kb_check FAILs, fixed in the second before review |
 | Merge | Branch already contained `main` (D-102); K013, K073 and K075 unchanged on `main`; decision ID assigned at merge with `kb_check.py --assign-decision-id` |
 | Status | Done 2026-12-22 at the owner's go-ahead ("Merge it"): merged to `main`. Not pushed |
+
+## D-NEXT — Workflow routing P0: K084, AI-ORCH-011, facets, requirements step, scoped discovery, request_ref (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/workflow-routing-p0-pack.md` (owner's request for a workflow audit and redesign) · **Decision:** "Approve G1–G5, today" (G1 to G5; G6, the routing trial, not decided); approval expires 2026-12-24 23:59 local, set by the approver. Transcribed in session under GOV-AUTH-014; granted_at is the system clock (2026-12-24T09:39-05:00), the message time was not available.
+
+| Item | Done |
+|---|---|
+| K084 Work Routing 1.0.0 (new) | Tracks, facets, ASSESS table and the LIGHT procedure (G1); registered in `catalog.json` |
+| K053 2.1.0 → 3.0.0 | AI-ORCH-011 MUST: route every request before acting (G1) |
+| K000 1.0.5 → 2.0.0 | "How agents load context" holds the intake steps; artifact count 80 → 84; status row (G1) |
+| `gen_adapters.py`, `dist/adapters/`, root `README.md` | Sentence above the playbook index names K084; adapters regenerated; README counts, playbook table and typical paths (G1) |
+| K082 2.0.0 → 3.0.0 | Facet documents and the matching profile load for both roles; feature tests come from the acceptance criteria; the result is checked against the original request (G2) |
+| K083 1.2.0 → 2.0.0, K077 1.0.1 → 1.0.2 | Step 0 writes missing requirements, approved at Gate 1; facet documents load; K077 uses those requirements (G3) |
+| K070 1.0.0 → 2.0.0 | `depth` parameter, report reuse, reuse findings (G4) |
+| K016 2.0.1 → 3.0.0, K014 1.0.0 → 1.0.1, `task.schema.json` | A DOCS or CHORE task may quote its request in `request_ref` instead of linking a requirement or finding; two fixtures (G5) |
+| Evidence basis (AI-INSTR-004) | `reported`: gaps found by reading the KB. No trial ran, so the effect on agent behaviour is unproven |
+| Not done | G6 (trial) awaits the owner's test repository, spending limit and model. The installed global `AGENTS.md` is regenerated after the merge |
+| Status | Applied on branch `workflow-routing-p0`; not merged |

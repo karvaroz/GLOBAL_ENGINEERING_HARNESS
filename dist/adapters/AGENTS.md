@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 14fabd5adff32be7 -->
+<!-- fingerprint: eb25edac1860f8ee -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -11,12 +11,24 @@ Collaborators and tools without access to the KB: the KB-only duties (loading K0
 ## How to load context
 
 1. Always load K010 (principles), K011 (authority), K012 (evidence) and K013 (vocabularies).
-2. Load the playbook for the current stage and mode, then the transitive `depends_on` closure of that playbook, plus the assignment record (AI-ORCH-005).
-3. Validate every output against the schemas in `06-schemas/`.
+2. **Route the request yourself** with K084 (AI-ORCH-011). The user does not need to name a playbook. Choose one track:
+   - INCIDENT: production is failing now.
+   - ANSWER: a question; nothing is produced or changed.
+   - ASSESS: an audit, investigation or research, or a goal too vague to build.
+   - DESIGN_FIRST: GOV-AUTH-012 requires a design approval.
+   - LIGHT: a text or chore edit that can be stated exactly now, changes no behaviour and is easy to undo.
+   - STANDARD: any other change.
+
+   Take the first that fits. When unsure, take the one with more process.
+3. Load the track's playbooks for the current stage and mode with their transitive `depends_on` closure, the documents K084 lists for each facet the work touches, and the assignment record (AI-ORCH-005).
+4. Look for what already exists before designing or writing anything new, and record what you reuse (GOV-PRIN-008).
+5. Move through read-only stages without asking. Stop at the human gates, and change files only under an approval that names the task (GOV-AUTH-004).
+6. Finish with proof: check the result against the original request, and report what was not verified. Implemented is not done (GOV-VOC-005).
+7. Validate every output against the schemas in `06-schemas/`.
 
 ## Playbooks
 
-Pick the playbook for the current stage and load it with its `depends_on` closure.
+Start with K084: it chooses the playbooks for the request and their order. Load each one with its `depends_on` closure when its stage starts.
 
 | ID | File | When to use |
 |---|---|---|
@@ -31,8 +43,9 @@ Pick the playbook for the current stage and load it with its `depends_on` closur
 | K078 | `kb/05-playbooks/architecture-blueprint.md` | When a project needs an architecture and cost baseline, before infrastructure decisions, or when onboarding stakeholders. |
 | K079 | `kb/05-playbooks/ux-audit.md` | When interfaces work but are confusing, inconsistent or inefficient, or before a design-system effort; or when the user asks to compare the interface with other products, to adapt another site's design approach, or which components to use. |
 | K080 | `kb/05-playbooks/framework-bootstrap.md` | When adopting the harness in a project for the first time, or when re-baselining. For existing applications, refactor progressively; for new applications, establish standards before implementation (D10 §16). Greenfield mode is runnable since 2026-11-17, when the greenfield gap documents (K020, K021, K023, K039, K040) were approved (D-12, D-34, D-36). |
-| K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one. |
-| K083 | `kb/05-playbooks/system-design.md` | After K070 discovery and once the requirements (K020, K021) are approved, before K077 planning, whenever GOV-AUTH-012 requires a design approval. Smaller changes do not need this playbook (GOV-AUTH-012). |
+| K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one. A LIGHT task follows the short procedure in K084 instead. |
+| K083 | `kb/05-playbooks/system-design.md` | After K070 discovery, before K077 planning, whenever GOV-AUTH-012 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook (GOV-AUTH-012). |
+| K084 | `kb/05-playbooks/work-routing.md` | First, for every request, before any other playbook. Again whenever the work reveals something the route did not cover. It also holds the short procedure for small changes (LIGHT). |
 
 ## Rules
 
@@ -324,6 +337,10 @@ Removal uses the non-forcing form of each command (`git worktree remove` without
 #### AI-ORCH-010 · MUST
 
 A run is not finished until it has written a cleanup report (K099 T10) that lists, per resource type, what it created, removed and kept, with the reason for each kept item, every resource it could not identify or remove, and the manual steps left for a human. After removals the run confirms with `git worktree list` that no worktree it removed is still listed. It never runs `git worktree prune`, which is repository-wide and also drops the records of worktrees the run does not own. A run that ends without the report is reported as unfinished (GOV-DOD-003).
+
+#### AI-ORCH-011 · MUST
+
+An agent routes every request before its first action, using K084: it chooses one track and the facets that apply, and states them in one line with the playbooks it will load and the approval ID, or "read-only". The user does not have to name a playbook. When the user names one, the agent uses it and says so if the route points elsewhere. The agent follows the track's stages in order, and skips one only where K084 allows it, recording the reason. When the work reveals a facet, a file or a requirement that the route did not cover, the agent stops changing files and routes again. A question that produces and changes nothing is answered without a route line.
 
 #### AI-SPEND-001 · MUST
 

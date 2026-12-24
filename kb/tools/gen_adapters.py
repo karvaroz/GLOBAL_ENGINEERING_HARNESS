@@ -100,7 +100,7 @@ def build(kb_ref, kb_path='kb'):
         '',
     ]
     if man.get('include_playbook_index'):
-        parts += ['## Playbooks', '', 'Pick the playbook for the current stage and load it with its `depends_on` closure.', '',
+        parts += ['## Playbooks', '', 'Start with K084: it chooses the playbooks for the request and their order. Load each one with its `depends_on` closure when its stage starts.', '',
                   '| ID | File | When to use |', '|---|---|---|'] + playbook_index(docs, kb_path) + ['']
     parts += ['## Rules', '', 'MUST, SHOULD and MAY follow RFC 2119. Only approved KB rules are included.', '']
     for sec in man['sections']:

@@ -526,6 +526,14 @@
       "status": "written"
     },
     {
+      "id": "K084",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/work-routing.md",
+      "title": "Work routing",
+      "status": "written"
+    },
+    {
       "id": "K087",
       "layer": "schema",
       "layer_order": 6,

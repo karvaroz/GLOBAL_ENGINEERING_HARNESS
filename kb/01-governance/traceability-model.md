@@ -6,12 +6,12 @@ domains: [GOV, REQ, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.1
+version: 3.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 depends_on: [K013]
 related: [K020, K022, K045, K094]
-sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87]
+sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -105,7 +105,7 @@ Every finding with confidence CONFIRMED or LIKELY is linked to a task (ADDRESSES
 
 ### GOV-TRC-003 · MUST
 
-Every task is linked to at least one requirement (SATISFIES) or finding (ADDRESSES), and to the milestone it belongs to (PART_OF) when milestones exist.
+Every task is linked to at least one requirement (SATISFIES) or finding (ADDRESSES), and to the milestone it belongs to (PART_OF) when milestones exist. A DOCS or CHORE task may instead quote the request it carries out in `request_ref`.
 
 - **Concepts:** C058, C265
 - **Sources:** D04§8; D05§9; D06§7; D07§2; D10§11; D02§10; D02§5; D04§7
