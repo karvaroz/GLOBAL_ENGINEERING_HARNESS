@@ -1085,7 +1085,7 @@ An independent read-only session reviewed 81ed781 (CQ-REVIEW-007): **request cha
 
 **Another branch edits K071.** `codebase-health-pack.md` (its G4) is approved and not merged. Whichever branch merges second takes the next version and re-applies its text (D-111).
 
-**Decision G11 (K071):** ☐ Approve ☐ Reject — *Expiry, notes:*
+**Decision G11 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-107)
 
 ### Appendix D. Exact edits (G11), on top of G9 and D-111
 

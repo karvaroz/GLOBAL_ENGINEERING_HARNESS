@@ -90,6 +90,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-EVID-018 | candidate outcomes |
 | AI-ORCH-001 | assignment record |
 | AI-ORCH-002 | no concurrent shared writes |
+| AI-ORCH-004 | escalate what is blocked |
 | AI-ORCH-006 | changed approach on retry |
 | AI-ORCH-007 | self-contained briefs |
 | AI-SPEND-002 | explicit model tier |
@@ -140,10 +141,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
    Only the session running this playbook writes to those registers (steps 5 and 7), so no two sessions change the same record (AI-ORCH-002). Without subagents, write each assignment as a self-contained brief (AI-ORCH-007). If one session then works through the briefs in turn, the same limits apply until step 5.
 
-   **Start them first.** When discovery is done, start every sub-assessment the depth calls for before assessing any area yourself. Only the user's request sets the depth: do not lower it during the audit. Leave a sub-assessment out only for one of these reasons, written in the coverage row of its area:
+   **Start them first.** When discovery is done, start every sub-assessment the depth calls for before assessing any area yourself. In `deep`, K073 is the exception: start it as soon as K072 has reported, and do not hold your own areas for it. The user's request, or the playbook that called this one, sets the depth: do not lower it during the audit. Leave a sub-assessment out only for one of these reasons, written in the coverage row of its area:
    - its whole part is excluded, outside `focus_areas`, or absent from the project;
-   - it was started and failed again after a retry with a changed approach (AI-ORCH-006): quote the error;
-   - a run limit was reached (AI-LLMSEC-009): give the limit and the amount used at that point;
+   - it was started and failed again after a retry with a changed approach (AI-ORCH-006): quote the error, and escalate it in the final message (AI-ORCH-004);
+   - a run limit was reached (AI-LLMSEC-009): give the limit and the amount used at that point, and escalate it in the final message (AI-ORCH-004);
    - the platform has no subagents and its brief waits for a separate session: name the brief.
 
    The expected cost or length of the work is not a reason.
@@ -303,6 +304,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "GOV-EVID-018",
     "AI-ORCH-001",
     "AI-ORCH-002",
+    "AI-ORCH-004",
     "AI-ORCH-006",
     "AI-ORCH-007",
     "AI-SPEND-002",
@@ -324,10 +326,12 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
   "execution_steps": [
     "Discovery",
     "Coverage plan",
-    "Assess A–J and run sub-assessments",
+    "Start the sub-assessments",
+    "Assess the remaining areas",
     "Consolidate",
     "Automation recommendations",
     "Remediation tasks",
+    "Check the completion criteria",
     "Report"
   ],
   "validation_requirements": [
