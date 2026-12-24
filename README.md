@@ -109,7 +109,7 @@ There are three levels of control, and only the last two are automated:
 | Detection | Check scripts run over records and repositories | Reliable for what they cover, and only when they are run |
 | Blocking | `--strict` on output checks, or a failing `kb_check.py` | Stops a pipeline, if you wire it into one |
 
-This repository contains no CI workflow of its own. The checks run when a person, an agent or a target project's pipeline runs them.
+In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. It reports but cannot block a merge, because the repository's GitHub plan has no branch protection. The other checks run when a person, an agent or a target project's pipeline runs them.
 
 ## 3. Quick start
 
@@ -141,7 +141,7 @@ On Windows the interpreter is `.venv/Scripts/python`. A virtual environment made
 A healthy result has `0 fail` and exit code 0. On the snapshot date the summary was:
 
 ```text
-Summary: 27 pass, 0 fail, 1 warn, 0 info, 0 n/a
+Summary: 28 pass, 0 fail, 1 warn, 0 info, 0 n/a
 ```
 
 The one warning is expected: seven entries in the distributed design reference are still marked `needs-review`.
@@ -277,9 +277,9 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 | Class | Meaning | Rules |
 |---|---|---:|
 | `E-DET` | A machine can decide pass or fail | 88 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 193 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 197 |
 | `E-TOOL` | A tool finds candidates and a person or agent judges them | 45 |
-| `E-JUDG` | Needs expert judgment | 143 |
+| `E-JUDG` | Needs expert judgment | 144 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -860,7 +860,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 
 ## Refreshing the numbers
 
-`kb_check.py` prints the totals for artifacts, rules, fixtures and concepts. For rules by strength:
+CHK-KB-README-COUNTS fails when the artifact, rule, layer or enforceability counts above differ from the KB, and names each one. `kb_check.py` also prints the totals for fixtures and concepts. For rules by strength:
 
 ```bash
 grep -rhoE '^### [A-Z0-9-]+-[0-9]{3} · (MUST|SHOULD|MAY)' kb --include='*.md' | awk '{print $NF}' | sort | uniq -c

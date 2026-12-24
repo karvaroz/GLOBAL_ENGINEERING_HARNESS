@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.13.0
+version: 2.14.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K011, K012, K013, K015, K048]
 related: [K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -54,7 +54,8 @@ Three groups:
 | CHK-KB-ADAPTERS | `dist/adapters` matches a fresh generation | Blocking | Blocking | — |
 | CHK-KB-ARCHIVE-HASHES | Archived source prompts match their SHA-256 in `source-map.yaml` (W8) | — (new) | Blocking | — |
 | CHK-KB-RETENTION | Sampled unique source content is still present in `kb/` (W8) | Manual script | Blocking | — |
-| CHK-KB-REACHABLE | Every approved lifecycle document and standard (layers 2 and 3) is loaded by at least one playbook, through its `depends_on` closure or a Conditional context row; profiles are excluded (GOV-PROF-001); a self-test plants an unreachable standard | — (new) | Blocking | — |
+| CHK-KB-REACHABLE | Every approved lifecycle document and standard (layers 2 and 3) is loaded by at least one playbook, through its `depends_on` closure or a Conditional context row; profiles are excluded (GOV-PROF-001); K080 is no route, since it loads almost every standard to adopt it (D-NEXT); a self-test plants a standard that nothing loads, one named only in the Condition column and one loaded only by K080 | — (new) | Blocking | — |
+| CHK-KB-README-COUNTS | The root README's artifact, rule, MUST and SHOULD, per-layer and enforceability counts equal the KB's; a missing count fails too; a self-test plants a wrong and a missing one | — (new, D-NEXT) | Blocking | — |
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
 | CHK-KB-ASVS-IDS | Every ASVS 5.0.0 ID in K110's mapping exists in the data file with the right level and cites real rules; the data file and CSV hashes match K110 (D-60) | — (new) | Blocking | — |
 | CHK-KB-DOC-STATUS | Every `approved` document meets the D-53 criteria: rules and `depends_on` approved (schemas count when a review decision names them: K087–K097 in D-55), version ≥ 1.0.0, owner set | — (new, D-55) | Blocking | — |
@@ -85,6 +86,7 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-SECREQ-COVERAGE | SEC-TM-011 | — (new, D-60) | Report-only, permanently | Every requirement at or below the level in the chapters in scope has a disposition (K095 rows with rule_id SEC-TM-011): an inventory, never a gate |
 | CHK-ID-UNIQUE | GOV-TRC-007 | — (new, D-71) | Report-only | `check_outputs.py`: duplicate record IDs within a register, duplicate version prefixes among files in a `migrations` folder (an `.up`/`.down` pair counts once), duplicate ADR numbers among `.md` files in one folder. One tree only; comparison with other open pull requests stays a merge-procedure step |
 | CHK-FINDING-TOP10-CWE | SEC-BASE-006 | — (new, D-84) | Report-only | `check_outputs.py`: a finding whose `security.cwe` lists a CWE in K110's Top 10:2025 data file (`top10-2025-cwe.json`) also lists that CWE's category in `security.owasp_top10_2025`. CWEs not in the file are ignored. Blocking candidate after a pilot |
+| CHK-WAIVER-DUE | GOV-EXC-003, GOV-EXC-004 | — (new, D-NEXT) | Report-only | `check_outputs.py`: WARN for each waiver in the register past its `expires_at` or `review_at`. An expired waiver that a suppression or licence still relies on fails in `check_project.py` |
 | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
 | CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
 | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records |

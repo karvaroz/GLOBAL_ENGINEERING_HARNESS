@@ -1902,3 +1902,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Follow-up | `workflow-routing-p0` (read at 9782e85) edits the same K082 table. When it merges, keep this condition and the D-105 load-target row, or carry both into its facets (pack section 5) |
 | Merge | Branch already contained `main` on GitHub (D-105); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the README snapshot line and this entry |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Assign and merge"): merged to `main` through pull request 4 |
+
+## D-NEXT — Harness inbox 2026-12-24: stale text, CI, waiver and ID checks, agent-security rules (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-pack.md` (19 harness notes) · **Decision:** "Approve all, today" (G1 to G8); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:04-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K000 1.0.5 → 1.0.6, K032 2.0.0 → 2.0.1, K045 5.0.0 → 5.0.1, K047 1.0.1 → 1.0.2, K071 2.0.0 → 2.0.1, gap register, README (G1) | Stale text corrected; K071 states that a conditional standard is loaded only when its condition holds |
+| `kb_check.py`, harness-review skill (G2) | `--assign-decision-id` also reads the decision logs of local `main` and `origin/main` as last fetched, and refuses an ID taken on either or not one above the highest; the merge step fetches first and stops on any failure |
+| K054 2.0.0 → 2.0.1, adapter manifest (G3) | AI-LLMSEC-015 moved to Part A, text unchanged; AI-LLMSEC-014 and AI-LLMSEC-015 added to the generated `AGENTS.md` |
+| `.github/workflows/kb-check.yml`, DEP-H002 (G4) | `kb_check.py` on pull requests and pushes to `main`: read-only token, one action pinned to a commit. Python comes from the runner, so no second action is needed |
+| K080 1.1.0 → 2.0.0 (G5) | Stage E runs `check_outputs.py` in a target's CI and records where each check runs, its mode and how it can be bypassed; stage G blocks through `--strict` |
+| `check_outputs.py`, K100 2.13.0 → 2.14.0, K015 1.0.0 → 1.0.1 (G6) | CHK-WAIVER-DUE, report-only |
+| `kb_check.py`, K100 (G7) | CHK-KB-REACHABLE: K080 is no route, wider self-test. CHK-KB-README-COUNTS, blocking |
+| K079 1.4.0 → 1.4.1 (G8) | Step 2 says not to install dependencies to start an app |
+| Deviations from the pack | Order: applied before `workflow-routing-p0` and `claude/nervous-bassi-a547ff` merged, because the approval ends today. This branch waits for both before its own merge, then takes their text for K000, K071, K080 and the README and re-applies these edits. K080 must then be bumped again. DEP-H002 is not named in the pack; GOV-PRIN-005 requires it |
+| Open (G5) | How a target's CI gets the scripts from a private repository. The pack recommends a copy at the pinned commit; K080 only says "from a pinned KB commit" |
+| Covered only by unmerged branches | Two notes (K071 coverage, a skill that claims general audits, both on `claude/nervous-bassi-a547ff`). Reopen them if that branch is abandoned. The tenant-limit note is covered by D-106 |
+| Evidence basis (AI-INSTR-004) | `reported`, except G2: `observed` (D-105, row Collision). No trial ran |
+| Status | Applied on branch `harness-inbox-2026-12-24`; not merged, not pushed |

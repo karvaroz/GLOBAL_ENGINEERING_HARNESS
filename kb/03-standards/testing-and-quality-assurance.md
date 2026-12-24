@@ -6,12 +6,12 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 5.0.0
+version: 5.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K012, K013, K016, K021]
 related: [K034, K035, K039, K040, K041, K026, K092, K093, K076, K046, K049, K055]
-sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16, decision-log D-105]
+sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16, decision-log D-105, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -40,8 +40,6 @@ The corpus does not cover:
 Flaky tests are covered by QA-STRAT-010 (D-58).
 
 These are not invented here.
-
-K021 (acceptance criteria) is a dependency but has not been written yet (W4).
 
 ## Rules
 

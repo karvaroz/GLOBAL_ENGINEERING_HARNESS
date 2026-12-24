@@ -226,10 +226,11 @@ def conditional_context_problems(did, body, known):
 def unreachable_standards(entries, bodies):
     """Approved lifecycle documents and standards (layers 2 and 3) that no playbook loads, through its
     depends_on closure or a Conditional context row. entries: {id: (path, status, scope, depends_on)}.
-    Technology profiles are selected from the detected stack (GOV-PROF-001), so they are not checked."""
+    Technology profiles are selected from the detected stack (GOV-PROF-001), so they are not checked. K080 is no
+    route: it loads almost every standard in order to adopt it."""
     seen = set()
     for did, (path, _, scope, deps) in entries.items():
-        if not path.startswith('05-playbooks/') or scope == 'template':
+        if not path.startswith('05-playbooks/') or scope == 'template' or did == 'K080':
             continue
         todo = list(deps)
         while todo:
@@ -244,6 +245,18 @@ def unreachable_standards(entries, bodies):
                 seen |= set(re.findall(r'\bK[0-9]{3}\b', ' '.join(cells[1:])))
     return sorted(k for k, (path, status, _, _) in entries.items()
                   if path.startswith(('02-lifecycle/', '03-standards/')) and status == 'approved' and k not in seen)
+
+
+def readme_count_errors(text, counts):
+    """Counts in the root README that differ from the KB. counts: {label: (regex with one group per number, expected)}.
+    A count that is missing from the README is an error too, so a rewording cannot switch the check off."""
+    errs = []
+    for label, (rx, want) in counts.items():
+        m = re.search(rx, text, re.M)
+        got = tuple(int(x) for x in m.groups()) if m else None
+        if got != want:
+            errs.append(f"{label}: README says {', '.join(map(str, got)) if got else 'nothing'}, the KB has {', '.join(map(str, want))}")
+    return errs
 
 
 def split_list(v):
@@ -303,6 +316,15 @@ def _placeholder_tree_selftest():
         hits = placeholder_files(root)
         if hits != [(os.path.join('kb', 'tools', 'x.py'), 1)]:
             return f'tool code scan gave {hits}'
+        # An ID that a copy of main already uses, or that skips past or falls short of the highest one there, is refused.
+        for new, logs, want in (('D-2', {'origin/main': '## D-2 y\n'}, 'already taken on origin/main'),
+                                ('D-2', {'main': '## D-1 x\n', 'origin/main': '## D-3 y\n'}, 'not the next free ID')):
+            try:
+                assign_decision_id(root, new, logs)
+                return f'{new} was assigned although main holds {logs}'
+            except ValueError as x:
+                if want not in str(x):
+                    return f'wrong refusal for {new}: {x}'
         if assign_decision_id(root, 'D-2') != [os.path.join('kb', 'tools', 'x.py')]:
             return 'assignment did not rewrite the tool file'
         if open(os.path.join(root, 'kb', 'tools', 'x.py'), encoding='utf-8').read() != '# cites D-2\n':
@@ -325,19 +347,41 @@ def _placeholder_tree_selftest():
     return ''
 
 
-def assign_decision_id(root, new_id):
-    """Replace every unassigned placeholder with new_id (for example D-83); return the files changed."""
+def main_decision_logs(root):
+    """({ref: decision log text}, [refs that could not be read]) for local main and main on GitHub, as last fetched."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    logs, missing = {}, []
+    for ref in ('refs/heads/main', 'refs/remotes/origin/main'):
+        try:
+            p = subprocess.run(['git', '-C', root, 'show', f'{ref}:discovery/decision-log.md'], capture_output=True,
+                               encoding='utf-8', env=env)
+            ok = p.returncode == 0
+        except OSError:
+            ok = False
+        if ok:
+            logs[ref] = p.stdout
+        else:
+            missing.append(ref)
+    return logs, missing
+
+
+def assign_decision_id(root, new_id, main_logs=None):
+    """Replace every unassigned placeholder with new_id (for example D-83); return the files changed.
+    main_logs: {ref: decision log text} of the copies of main, whose IDs are taken too (GOV-TRC-007)."""
     if not re.fullmatch(r'D-\d+', new_id):
         raise ValueError(f'{new_id!r} is not a decision ID like D-83')
     log = open(os.path.join(root, 'discovery', 'decision-log.md'), encoding='utf-8').read()
     if re.search(r'^## ' + re.escape(new_id) + r' ', log, re.M):
         raise ValueError(f'{new_id} is already in the decision log')
+    for ref, text in (main_logs or {}).items():
+        if re.search(r'^## ' + re.escape(new_id) + r' ', text, re.M):
+            raise ValueError(f'{new_id} is already taken on {ref}')
     hits = placeholder_files(root)
     if not hits:
         raise ValueError('no unassigned decision placeholder to replace')
-    nums = [int(n) for n in re.findall(r'^## D-(\d+) ', log, re.M)]
+    nums = [int(n) for text in (log, *(main_logs or {}).values()) for n in re.findall(r'^## D-(\d+) ', text, re.M)]
     if nums and int(new_id[2:]) != max(nums) + 1:
-        raise ValueError(f'{new_id} is not the next free ID: the log ends at D-{max(nums)}')
+        raise ValueError(f'{new_id} is not the next free ID: the highest in this tree and on main is D-{max(nums)}')
     # Read every file before writing any, so the assignment rewrites all of them or none (inbox 2026-12-22 eleventh pack, G1).
     texts, unreadable = {}, []
     for rel, _ in hits:
@@ -363,7 +407,10 @@ def main():
     if a.assign_decision_id:
         _root = os.path.dirname(os.path.dirname(here))
         try:
-            _done = assign_decision_id(_root, a.assign_decision_id)
+            _logs, _missing = main_decision_logs(_root)
+            for _ref in _missing:
+                print(f'kb_check.py: no decision log readable at {_ref}; IDs taken there are not checked', file=sys.stderr)
+            _done = assign_decision_id(_root, a.assign_decision_id, _logs)
         except ValueError as x:
             print(f'kb_check.py: {x}', file=sys.stderr)
             return 2
@@ -952,12 +999,14 @@ def main():
             perr.append('self-test: planted unknown K-ID in a Conditional context table not caught, or a valid one rejected')
         _e = {'K1': ('05-playbooks/a.md', 'approved', 'universal', ['K200']), 'K200': ('03-standards/b.md', 'approved', 'universal', ['K201']),
               'K201': ('02-lifecycle/c.md', 'approved', 'universal', []), 'K202': ('03-standards/d.md', 'approved', 'universal', []),
-              'K203': ('03-standards/e.md', 'approved', 'universal', []), 'K204': ('03-standards/f.md', 'draft', 'universal', [])}
-        _b = {'05-playbooks/a.md': '## Conditional context\n\n| Condition | Documents or sections |\n|---|---|\n| x | K202 |\n'}
+              'K203': ('03-standards/e.md', 'approved', 'universal', []), 'K204': ('03-standards/f.md', 'draft', 'universal', []),
+              'K205': ('03-standards/g.md', 'approved', 'universal', []), 'K206': ('03-standards/h.md', 'approved', 'universal', []),
+              'K080': ('05-playbooks/k080.md', 'approved', 'universal', ['K206'])}
+        _b = {'05-playbooks/a.md': '## Conditional context\n\n| Condition | Documents or sections |\n|---|---|\n| x, as in K205 | K202 |\n'}
         reach = unreachable_standards({k: (d['path'], doc_fm.get(k, {}).get('status'), doc_fm.get(k, {}).get('scope'), doc_fm.get(k, {}).get('depends_on', []))
                                        for k, d in docs.items()}, bodies)
-        if unreachable_standards(_e, _b) != ['K203']:
-            rep.add('CHK-KB-REACHABLE', 'FAIL', 'self-test: a planted unreachable standard was not the only one reported')
+        if unreachable_standards(_e, _b) != ['K203', 'K205', 'K206']:
+            rep.add('CHK-KB-REACHABLE', 'FAIL', 'self-test: the planted unreachable standards (none, Condition column only, K080 only) were not exactly the ones reported')
         else:
             rep.add('CHK-KB-REACHABLE', 'FAIL' if reach else 'PASS', f"no playbook loads {', '.join(reach)}" if reach else 'every approved lifecycle document and standard is loaded by a playbook')
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")
@@ -1015,6 +1064,27 @@ def main():
                     _bad.append(f"{_id}: hash differs from source-map.yaml")
             rep.add('CHK-KB-ARCHIVE-HASHES', 'FAIL' if _bad else 'PASS',
                     '; '.join(_bad) or f"{len(_ents)} archived sources match their SHA-256 in source-map.yaml")
+
+    # --- README counts match the KB (inbox 2026-12-24 pack, G7) ---
+    _rm = os.path.join(os.path.dirname(os.path.abspath(kb)), 'README.md')
+    if not os.path.exists(_rm):
+        rep.add('CHK-KB-README-COUNTS', 'N/A', 'no README.md beside the KB folder', blocking=False)
+    else:
+        _lv = lambda s: sum(r['level'] == s for r in rules)
+        _counts = {'artifacts': (r'^The KB has (\d+) catalogued artifacts', (len(docs),)),
+                   'rules, MUST, SHOULD': (r'\*\*(\d+) approved rules: (\d+) MUST and (\d+) SHOULD\*\*', (len(rules), _lv('MUST'), _lv('SHOULD'))),
+                   'rules in Limitations': (r'Of the (\d+), fewer than', (len(rules),))}
+        for _f in sorted({d['path'].split('/')[0] for d in docs.values()}):
+            _counts[_f] = (r'^\| [^|]* \| `' + re.escape(_f) + r'` \| (\d+) \| (\d+) \|',
+                           (sum(d['path'].startswith(_f + '/') for d in docs.values()), sum(r['doc'].startswith(_f + '/') for r in rules)))
+        for _e in sorted(V['enforceability']):
+            _counts[_e] = (r'^\| `' + re.escape(_e) + r'` \|.*\| (\d+) \|$', (sum(r['fields'].get('Enforceability') == _e for r in rules),))
+        _t = {'a': (r'(\d+) rules', (5,))}
+        if [len(readme_count_errors(x, _t)) for x in ('5 rules', '4 rules', 'none')] != [0, 1, 1]:
+            rep.add('CHK-KB-README-COUNTS', 'FAIL', 'self-test: a wrong or missing count was not caught, or a right one rejected')
+        else:
+            _errs = readme_count_errors(open(_rm, encoding='utf-8').read(), _counts)
+            rep.add('CHK-KB-README-COUNTS', 'FAIL' if _errs else 'PASS', '; '.join(_errs) or f'{len(_counts)} README counts match the KB')
 
     # --- Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4): assigned at merge ---
     _probe = [len(PLACEHOLDER.findall(t)) for t in ('decision-log D-NEXT]', 'use `D-NEXT` here', 'D-NEXTX', '(D-NEXT, G1)')]

@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 14fabd5adff32be7 -->
+<!-- fingerprint: 79039e77099a14a9 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -386,6 +386,14 @@ Bound every agent run: limits on iterations and retries, a token or cost budget,
 #### AI-LLMSEC-010 · MUST
 
 An approval request states the exact actions to be approved: the files, commands, endpoints and data affected. It never describes an action in terms that understate its effect or risk.
+
+#### AI-LLMSEC-014 · MUST
+
+The secret-file deny of AI-LLMSEC-003 also covers indirect reads. Repository-wide searches exclude secret files (for example a pathspec exclusion for `.env*`). Agents do not read, search or capture pages that display secret values, such as a provider console showing a key; a human copies such a value into the secret store. A secret that still reached the context is reported and rotated (GOV-PRIN-017).
+
+#### AI-LLMSEC-015 · MUST
+
+An MCP server or tool that the harness adopts and that reads or writes files is configured with explicit allowed roots, and refuses paths outside them. One that cannot be restricted this way is not adopted, or runs only in an isolated environment. This applies AI-LLMSEC-002 (least privilege) to file access and is checked in the AI-LLMSEC-005 adoption review.
 
 ### Code review (K024, `kb/02-lifecycle/code-review.md`)
 
