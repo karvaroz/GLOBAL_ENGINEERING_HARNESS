@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K012]
 related: [K030, K041, K042, K045, K047, K055, K083, K111, K114, K049, K052]
-sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16, decision-log D-85, decision-log D-104]
+sources: [C210, C211, C212, C213, D03 §5, D05 §8, D06 §9, D10 §7, D10 §16, decision-log D-85, decision-log D-105]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ This standard covers how performance is measured, where bottlenecks are looked f
 
 Its core is "measure before optimizing": no optimization without a baseline, and no metric that was not measured.
 
-**Load target (D-104).** An approved requirement that sets a number for throughput, concurrency, data volume, or latency under a stated load. Rules that depend on a load target are NOT_APPLICABLE to a project without one (GOV-PRIN-007).
+**Load target (D-105).** An approved requirement that sets a number for throughput, concurrency, data volume, or latency under a stated load. Rules that depend on a load target are NOT_APPLICABLE to a project without one (GOV-PRIN-007).
 
 Rules that apply here without being repeated:
 
@@ -166,7 +166,7 @@ Label every derived figure `ESTIMATE`. An estimate whose inputs all trace to app
 - **Verification:** The design record has a capacity section with traced inputs, labelled outputs, the arithmetic, the component limits and the component expected to run out first; an ADR that cites it as evidence for new infrastructure cites only requirement-traced figures.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended"). Growth, bursts, database queries, component limits and the first bottleneck added on 2026-12-24 (D-104, "Approve all").
+- **Note:** Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended"). Growth, bursts, database queries, component limits and the first bottleneck added on 2026-12-24 (D-105, "Approve all").
 
 ### PERF-ENG-009 · MUST
 
@@ -182,10 +182,10 @@ State that a system supports a given load only with a load-test record, or produ
 Report capacity as that highest sustained load, in that environment. Do not extrapolate it to a larger load or a different environment; a figure obtained that way is an `ESTIMATE` (PERF-ENG-008). Where a project has a load target, choose the load-related test types (QA-NFR-001: performance, load, stress, scalability) from its targets and risks, and give a reason for each type left out.
 
 - **Concepts:** —
-- **Sources:** decision-log D-104; discovery/scalability-pack.md
+- **Sources:** decision-log D-105; discovery/scalability-pack.md
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Each capacity claim cites a record with the six items; the claimed load does not exceed the sustained load in it.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Load tests need the environment-specific authorization of GOV-AUTH-003; this rule does not grant it. Approved by the KB maintainer on 2026-12-24 (D-104, "Approve all").
+- **Note:** Load tests need the environment-specific authorization of GOV-AUTH-003; this rule does not grant it. Approved by the KB maintainer on 2026-12-24 (D-105, "Approve all").

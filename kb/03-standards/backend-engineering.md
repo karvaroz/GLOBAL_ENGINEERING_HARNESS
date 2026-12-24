@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K038, K040]
 related: [K030, K041, K046, K047, K114, K034, K049]
-sources: [D05 §4, D05 §8, D03 §5, D12 §3D, D12 §3E, discovery/missing-coverage.md GAP-BE, decision-log D-85, decision-log D-104]
+sources: [D05 §4, D05 §8, D03 §5, D12 §3D, D12 §3E, discovery/missing-coverage.md GAP-BE, decision-log D-85, decision-log D-105]
 supersedes: []
 ---
 
@@ -19,7 +19,7 @@ supersedes: []
 
 ## Purpose
 
-D05 §4 names backend engineering, caching and data consistency, queues and asynchronous processing, and error handling and reliability as standards a project must have. The corpus only lists them as things to evaluate (D05 §8, D03 §5, D12 §3D–E); it has no positive rules for them (GAP-BE). This standard keeps that assessment and adds four lean rules for the four items the gap names: error-handling strategy, timeouts and retries, job idempotency, and cache invalidation. BE-ENG-006 and BE-ENG-007 add overload behaviour and fairness between tenants (D-104).
+D05 §4 names backend engineering, caching and data consistency, queues and asynchronous processing, and error handling and reliability as standards a project must have. The corpus only lists them as things to evaluate (D05 §8, D03 §5, D12 §3D–E); it has no positive rules for them (GAP-BE). This standard keeps that assessment and adds four lean rules for the four items the gap names: error-handling strategy, timeouts and retries, job idempotency, and cache invalidation. BE-ENG-006 and BE-ENG-007 add overload behaviour and fairness between tenants (D-105).
 
 Rules that apply here and are not repeated:
 
@@ -85,7 +85,7 @@ Give every call to an external dependency (another service, a third-party API, a
 - **Verification:** Code review (K024); tests of timeout and retry behaviour (QA-API-001).
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** D03 §5 inspects "timeout handling" and "retry strategies"; the positive rule is new (GAP-BE). Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack). Exponential backoff, jitter and the limit on multiplied retries added on 2026-12-24 (D-104, "Approve all").
+- **Note:** D03 §5 inspects "timeout handling" and "retry strategies"; the positive rule is new (GAP-BE). Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack). Exponential backoff, jitter and the limit on multiplied retries added on 2026-12-24 (D-105, "Approve all").
 
 ### BE-ENG-004 · MUST
 
@@ -125,26 +125,26 @@ Where the project has a load target for throughput, concurrency or latency (K046
 Test this behaviour above the peak load target, in an environment authorized under GOV-AUTH-003.
 
 - **Concepts:** —
-- **Sources:** decision-log D-104; discovery/scalability-pack.md
+- **Sources:** decision-log D-105; discovery/scalability-pack.md
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The design record has the four items; a test record shows the protected operations still working above peak load, and recovery afterwards.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-104, "Approve all").
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-105, "Approve all").
 
 ### BE-ENG-007 · SHOULD
 
 Where several customer organizations share the same resources, limit what one tenant can consume of each shared resource that can run out, and measure use per tenant, so that one tenant's load does not degrade the others. Record how a tenant that outgrows the shared limits is handled. A single-tenant project marks this NOT_APPLICABLE.
 
 - **Concepts:** —
-- **Sources:** decision-log D-104; discovery/scalability-pack.md
+- **Sources:** decision-log D-105; discovery/scalability-pack.md
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Limits and per-tenant measurements exist for each shared resource named in the design; a test shows a second tenant's operations still meet their targets while one tenant is at its limit.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Data isolation between tenants is assessed under SEC-AUTHZ (K034). Approved by the KB maintainer on 2026-12-24 (D-104, "Approve all").
+- **Note:** Data isolation between tenants is assessed under SEC-AUTHZ (K034). Approved by the KB maintainer on 2026-12-24 (D-105, "Approve all").
 
 ### BE-MONEY-001 · MUST
 

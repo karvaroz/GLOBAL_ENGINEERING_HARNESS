@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K099]
 related: [K077, K078, K080, K082, K088, K114, K049, K052, K055]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-105]
 supersedes: []
 ---
 
@@ -44,8 +44,8 @@ Load these KB documents, plus their `depends_on` closure: K070, K010, K011, K012
 | Condition | Documents or sections |
 |---|---|
 | The design makes a partitioning, replication, ID, delivery-semantics, feed or multi-store consistency decision (D-85) | K114 (draft; cite an entry's status with it) |
-| The design has a backend, background jobs or external integrations (D-104) | K055 |
-| The requirements set a load target (K046), or the design stores data (D-104) | K049, K052, K055 |
+| The design has a backend, background jobs or external integrations (D-105) | K055 |
+| The requirements set a load target (K046), or the design stores data (D-105) | K049, K052, K055 |
 
 ## Governing rules
 

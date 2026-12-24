@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K012]
 related: [K030, K049, K078, K111, K046]
-sources: [C250, C251, C252, C253, D11 §6, D11 §7, D10 §17, decision-log D-104]
+sources: [C250, C251, C252, C253, D11 §6, D11 §7, D10 §17, decision-log D-105]
 supersedes: []
 ---
 
@@ -71,7 +71,7 @@ When a cost analysis is produced, calculate in USD: the minimum viable infrastru
 - **Verification:** Cost analysis contains the five figures, each traceable to INF-COST-002 entries; with a load target, also the average-load, peak-load and unit costs.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** D11 states these as imperatives, so D-30 grades them MUST; the concept register lists C252 as recommended. Load and unit costs added on 2026-12-24 (D-104, "Approve all").
+- **Note:** D11 states these as imperatives, so D-30 grades them MUST; the concept register lists C252 as recommended. Load and unit costs added on 2026-12-24 (D-105, "Approve all").
 
 ### INF-COST-004 · MUST
 

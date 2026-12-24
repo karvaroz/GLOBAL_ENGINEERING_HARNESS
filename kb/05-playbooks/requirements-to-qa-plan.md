@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K020, K045, K016, K032, K034, K092, K093, K094]
 related: [K077, K072, K046, K055, K049]
-sources: [D07, decision-log D-104]
+sources: [D07, decision-log D-105]
 supersedes: []
 ---
 
@@ -42,7 +42,7 @@ Load these KB documents, plus their `depends_on` closure: K070, K020, K045, K016
 
 | Condition | Documents or sections |
 |---|---|
-| A requirement sets a load target (K046) (D-104) | K046, K049, K055 |
+| A requirement sets a load target (K046) (D-105) | K046, K049, K055 |
 
 ## Governing rules
 
