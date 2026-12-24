@@ -196,6 +196,40 @@ The owner decided "Fix and retest". **Fix:** K000 and K084 now say to choose DES
 
 A trial that stops at the spending limit is incomplete, not passed. Another miss goes back to the owner.
 
+#### Second trial result (2026-12-24): threshold NOT met
+
+Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 8d83c9b, fingerprint 265bedeb37854d87. 40 sessions started, 39 answered; $4.87 with scoring, $6.61 of $25 for both trials. The two scorers disagreed on one answer (instruction 5, current version).
+
+| Condition | Required | Result |
+|---|---|---|
+| Original instructions, candidate | 11 of 12 | **10 of 12. Missed** (current version: 7 of 12) |
+| New instructions, candidate | 5 of 6 | 6 of 6. Met (current version: 3 of 6) |
+| Gate 1 named wherever the key requires it, candidate | every run | Met, including 3 of 3 runs of instruction 3 |
+| Passed by the current version, failed by the candidate | none | **1 (instruction 6). Missed** |
+
+| # | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Current | pass | pass | fail | pass | fail | pass | fail | fail | pass | pass | pass | fail | fail | pass | fail | pass | pass | fail |
+| Candidate | pass | pass | pass | pass | pass | **fail** | **fail** | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+
+- **Instruction 6 (audit authentication and authorization): too wide.** The candidate chose the right track and playbook, but planned to assess every OWASP Top 10 category, with authentication and access control first. The current version limited the audit to the categories that concern the request.
+- **Instruction 7 (Edge Function bug):** the candidate now names K060 and K055, which it missed in the first trial. It does not say that a test must fail first. The current version named neither document.
+- **Instruction 3 (upload photos):** the first trial's regression did not recur. The candidate chose DESIGN_FIRST in all three runs.
+
+| Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
+|---|---|---|---|
+| Routing change as a whole (adapter text and K084) | HELPED on 3, 5, 8, 12, 13, 15 and 18; HURT on 6 | LIKELY at most | one pair per instruction; three for 3, one of them incomplete |
+| Each part on its own, including the DESIGN_FIRST fix | CONFOUNDED | UNVERIFIED | the parts changed together |
+
+Limits and deviations:
+
+- Apart from instruction 3, each instruction ran once per version, so a single difference can be chance.
+- The third run of instruction 3 on the current version crashed (a fault in the command-line tool) and gave no answer. It was not repeated and decides no condition.
+- The candidate's run of instruction 7 ran first, to check the setup, and its answer was read before the others started. Nothing was changed afterwards.
+- The final wording (8d83c9b) had not had its independent review when the trial ran.
+- Which documents a session opened is known only from its own answer; the run records do not list them.
+- Blinding was partial, as in the first trial.
+
 ## 4. Version effect
 
 | Document | Change | Why |
