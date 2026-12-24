@@ -53,6 +53,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | AI-ORCH-011 | route before acting |
 | GOV-PRIN-001 | inspect first |
 | GOV-PRIN-008 | reuse existing |
+| GOV-PRIN-014 | respect the scope |
 | GOV-PRIN-015 | ask only what's needed |
 | GOV-AUTH-001 | read-only tier |
 | GOV-AUTH-004 | approval before implementation |
@@ -60,6 +61,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-AUTH-011 | author is not the reviewer |
 | GOV-AUTH-012 | design approval (Gate 1) |
 | AI-VERIFY-001 | independent verification |
+| QA-STRAT-007 | regression test for a defect |
 | GOV-DOD-002 | Definition of Done in the task |
 | AI-CONDUCT-003 | implementation report |
 | GOV-AUTH-014 | approvals given in a session |
@@ -82,7 +84,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Restate** the outcome the user wants in one sentence. Inspect the project before asking. Ask only when two readings lead to different tracks.
-2. **Choose the track**: the first row of the Tracks table that fits, read from top to bottom. When unsure between two, take the one with more process. Do not choose STANDARD with a plan to upgrade it later: if you expect a design trigger, choose DESIGN_FIRST now, and step down only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
+2. **Choose the track**: the first row of the Tracks table that fits, read from top to bottom. When unsure between two, take the one with more process. Do not choose STANDARD with a plan to upgrade it later: if you expect a design trigger, choose DESIGN_FIRST now, and step down only when discovery shows that none is needed. A fix that restores intended behaviour without needing a design trigger is STANDARD.
 3. **Name the facets.** Use what inspection shows, not only the words of the request.
 4. **State the route** in one line: track, facets, playbooks, and the approval ID or "read-only". An ANSWER needs no route line.
 5. **Follow the track's stages in order**, without asking for permission between read-only stages. Stop for a human only at the gates in the Tracks table.
@@ -103,9 +105,11 @@ A request with several outcomes gets one route per outcome when they can land se
 
 A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091).
 
-**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021) and `depends_on`, linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014.
+**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021) and `depends_on`, linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
 
 ### ASSESS: which playbook
+
+Limit the playbook to the subject the user asked about, and list the rest as out of scope (GOV-PRIN-014). Where a playbook says to cover every category or area, cover those that concern the subject, and mark the others not applicable with that reason. Cover everything only when the user asks for the whole.
 
 | Request | Playbook |
 |---|---|
@@ -220,6 +224,8 @@ The last playbook of the track produces the report. For LIGHT it is a K099 T3 re
     "AI-ORCH-011",
     "GOV-PRIN-001",
     "GOV-PRIN-008",
+    "GOV-PRIN-014",
+    "QA-STRAT-007",
     "GOV-PRIN-015",
     "GOV-AUTH-001",
     "GOV-AUTH-004",

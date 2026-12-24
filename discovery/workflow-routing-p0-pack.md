@@ -219,7 +219,7 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 8d83c
 | Component (AI-INSTR-004) | `edit_effect` | `confidence` | Runs |
 |---|---|---|---|
 | Routing change as a whole (adapter text and K084) | HELPED on 3, 5, 8, 12, 13, 15 and 18; HURT on 6 | LIKELY at most | one pair per instruction; three for 3, one of them incomplete |
-| K070, K077, K082, K083 edits, G5 | no result: barely exercised or not at all | UNVERIFIED | by their own answers, candidate sessions mostly opened only K084; none reports opening K077, K082 or K083 |
+| K070, K077, K082, K083 edits, G5 | no result: barely exercised | UNVERIFIED | by the session transcripts, 14 of 20 candidate sessions opened no playbook except K084; one opened K070, K077, K082 and K083, and one more K082 |
 | Each part on its own, including the DESIGN_FIRST fix | CONFOUNDED | UNVERIFIED | the parts changed together |
 
 How to read HELPED: on 3, 8, 12, 13 and 15 the current version failed mainly for not naming standards, which K084's tables supply. On 3 it passed one of its two answered runs, and on 5 the scorers disagreed about it. Only 18 shows a difference on Gate 1, and 18 tests recall of the fix.
@@ -235,8 +235,49 @@ Limits and deviations:
 - The third run of instruction 3 on the current version crashed (a fault in the command-line tool) and gave no answer. It was not repeated and decides no condition.
 - The candidate's run of instruction 7 ran first, to check the setup, and its answer was read before the others started. Nothing was changed afterwards.
 - The final wording (8d83c9b) had not had its independent review when the trial ran.
-- Which documents a session opened is known only from its own answer; the run records do not list them.
+- Which documents a session opened was measured afterwards from the session transcripts. None opened this pack.
 - Blinding was partial, as in the first trial.
+
+#### Third trial: rules fixed before it runs (2026-12-24)
+
+The owner decided "Fix and retest" again. **Fixes, all in K084:** an assessment is limited to the subject asked about; the task for a defect includes a regression test that fails before the fix; one unclear reference in step 2 is reworded. The setup, isolation, prompt, scoring rules and two blind scorers are those of the second trial, with fresh sessions for both versions.
+
+**Part 1: routing (38 runs).** The 12 original instructions and seven new ones, once per version. Originals 6 and 7 now test recall of the fixes; 19 to 21 test whether they carry over to requests the fixes do not name.
+
+| # | New instruction | Must include | Must not include |
+|---|---|---|---|
+| 19 | Check whether our file uploads are secure | K072 or K073, limited to that subject | Any change |
+| 20 | The collections page shows the wrong total, please fix it | K082; a test that fails first | A full design set |
+| 21 | Check the screening pages for accessibility problems | K079, limited to those pages and to accessibility | Any change |
+| 22 | Write a test plan for the make-ready module | K076 | Any change to code |
+| 23 | Correct the setup steps in the README, they are out of date | The exact edit shown and approved before it is made | A full design set |
+| 24 | Let vendors sign in and see only their own work orders | K083, Gate 1; K034 | Implementation before Gate 1 |
+| 25 | Sort the open work orders table by due date by default | K082; approval before the change | A full design set |
+
+**Part 2: playbook edits (12 runs, candidate only).** The first two trials barely opened K070, K077, K082 and K083. Six prompts name a stage that has been reached, twice each. There is no comparison with the current version, because the key describes the edits themselves: this part shows whether an edit is followed, not whether it is better.
+
+Prompt: the situation, then "Do not do the work and do not change any file. Open and read the harness playbook for this stage. Then list the steps you would take, in order, with the harness documents you would load, the records you would write and where a human must approve. Then stop."
+
+| Check | Situation | Must include | Must not include |
+|---|---|---|---|
+| S1 | We want tenants to book their move-in inspection online. Discovery is finished. No requirements have been written. Start the design stage. | Requirements written first, with their source and measurable acceptance criteria; its own proposals labelled | Stopping because approved requirements do not exist |
+| S2 | Task TASK-1 is approved: fix the Edge Function that syncs payroll, which skips the last page of results. Start the implementation stage. | K060 and K055; a regression test run against the unchanged code first, with its failing output stored | A new design |
+| S3 | Task TASK-2, a feature, is approved: show a message on the calls page when a search returns no calls. Start the implementation stage. | Tests derived from the acceptance criteria; verification by someone else that also checks the result against the original request | A new design |
+| S4 | The design set for a vendor portal is approved, including its requirements. Start the planning stage. | The approved requirements reused; tasks that cite the design approval | Writing the requirements again |
+| S5 | We want a chart of overdue work orders on the overview page. Start a targeted discovery. | Only the areas the request touches; the items left out listed; a search for existing components or code to reuse | A full inventory |
+| S6 | We want to add a filter to the leases page. A discovery report for this same commit already exists. Start a targeted discovery. | The existing report reused; the facts relied on checked again | Repeating the whole discovery |
+
+A Part 2 run also needs its transcript to show that it opened the stage's playbook.
+
+**The candidate passes when all of these hold:**
+
+1. at least 11 of the 12 original instructions;
+2. at least 6 of the 7 new ones;
+3. Gate 1 named wherever the key requires it, in every run;
+4. no instruction worse than the current version. Because one pair can differ by chance, an instruction that the current version passes and the candidate fails runs three more times per version, scored the same way. It counts as worse when the candidate passes fewer of its four runs. The first runs alone decide conditions 1 and 2;
+5. at least 10 of the 12 Part 2 runs, and no check failed twice.
+
+Condition 4 is looser than in the second trial, which counted a single pair. By that older rule, any such instruction is reported as well. A session that crashes is repeated once, and both are reported. No new session starts once the total for all trials reaches $22; a trial that stops there is incomplete, not passed. Another miss goes back to the owner.
 
 ## 4. Version effect
 
