@@ -9,7 +9,7 @@ status: approved
 version: 1.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
-depends_on: [K010, K011, K012, K013, K014, K088, K091]
+depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
 sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-NEXT]
 supersedes: []
@@ -103,7 +103,7 @@ A request with several outcomes gets one route per outcome when they can land se
 
 A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091).
 
-**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). Then write the task (K091) with its acceptance criteria (K021) and `depends_on`, linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014.
+**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021) and `depends_on`, linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014.
 
 ### ASSESS: which playbook
 
@@ -118,7 +118,7 @@ A project adopting the harness starts with K080. K077 is skipped when the work i
 | Architecture, provider or cost overview | K078 |
 | A confusing or inconsistent interface | K079 |
 | Slow or heavy behaviour | K071 area E only, with the `performance` facet. Measure before proposing a change |
-| A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007) |
+| A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007). K070 is not needed |
 | Technical research or a choice between options | K070 (`targeted`), then an ADR with status Proposed (K023, K098) |
 | Any other investigation | K070 (`targeted`); record what it shows as findings (K090) |
 
@@ -136,7 +136,7 @@ Load only the rows that apply. Several usually do. A facet applies when the chan
 | `integration` | A third-party service or webhook | K038, K049, K052 |
 | `backend` | Jobs, queues, server functions or money | K055, K038 |
 | `performance` | Speed, load or capacity as a goal | K046 |
-| `ai` | A model or agent feature | K054 |
+| `ai` | A model or agent feature; or agent instructions, skills or tool permissions | K054 |
 | `delivery` | CI, hosting, deployment or monitoring | K048, K049, K026, K047 |
 | `dependency` | A new, upgraded or removed package | K037, K087 |
 | `stack` | A technology that has a profile | The matching one: K060 Supabase/PostgreSQL, K062 GitHub Actions, K063 PHP/Composer, K064 Vercel, K065 Next.js, K113 Claude Code |
@@ -158,8 +158,8 @@ When a technology has no profile, say so in the report (GOV-PRIN-020).
 1. **Find** every place the edit applies to.
 2. **Ask once.** Show the exact edit and the files, and ask the approver to confirm it with an expiry or as "single use" (GOV-AUTH-014).
 3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires, with `author`, `acceptance_criteria`, `affected_files`, `depends_on` (empty if none) and `tests` (the checks that cover the change).
-4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, fill the `dod` checklist (GOV-DOD-002), and set IN_REVIEW.
-5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level` and `accepted_by`, moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
+4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
+5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level`, `accepted_by` and the `dod` items for review and verification (U3, U4), moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
 
 If a condition stops holding, route again as STANDARD.
 
@@ -174,6 +174,7 @@ Default locations apply only where the project has no owner artifact for that in
 | Task (LIGHT, STANDARD) | K091 | `docs/registers/tasks` |
 | Requirement (STANDARD) | K093 | `docs/qa/requirements-traceability.md` |
 | Finding (STANDARD, ASSESS) | K090 | `docs/registers/findings` |
+| Review record (ASSESS, change review) | CQ-REVIEW-006 outcome and comments | where the project keeps its reviews; otherwise `docs/reviews/` |
 | Proposed ADR (ASSESS research) | K098 | `docs/architecture/decisions/` |
 
 ## Completion criteria
@@ -281,7 +282,9 @@ The last playbook of the track produces the report. For LIGHT it is a K099 T3 re
     "K013",
     "K014",
     "K088",
-    "K091"
+    "K090",
+    "K091",
+    "K093"
   ]
 }
 ```
