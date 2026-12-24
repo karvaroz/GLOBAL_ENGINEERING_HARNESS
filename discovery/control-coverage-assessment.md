@@ -22,7 +22,7 @@ Measured from each playbook's `depends_on` closure and a search of its text:
 | K027 Incident response | none; not mentioned in any playbook | OBS-IR-001 to -006 are never reached |
 | K047 Observability | none; not mentioned in any playbook | OBS-MON-001 to -008 are never reached |
 | K055 Backend engineering | none; K080 only maps it for adoption | Timeouts, retries, idempotent jobs and money rules are never reached |
-| K054 AI security | none; K080 uses it only to generate adapters | Part A reaches agents through `AGENTS.md`. Part B (AI-LLMSEC-011 to -013, AI features in target applications) reaches nobody |
+| K054 AI security | none; K080 uses it only to generate adapters | Part A reaches agents through `AGENTS.md`, except AI-LLMSEC-014, which only K079 cites. Part B (AI-LLMSEC-011 to -013, AI features in target applications) reaches nobody |
 
 Also: K026 (release) is loaded only by K078 and K080, not by K082. K050 (privacy) and K040 (API) are dependencies of K083 only.
 
@@ -50,6 +50,7 @@ Technology profiles are also outside the closures, but by design: playbooks sele
 
 - `gap-register.md` counts 1 open gap but lists 2 (GAP-I18N, GAP-OPSREVIEW).
 - K045 says K021 "has not been written yet"; it exists and is approved.
+- K047 still calls K027 a planned gap; it is approved.
 - SEC-BASE-016 says threat modelling "will live in K039 (gap)"; K039 is approved.
 
 ## 3. Coverage by domain
