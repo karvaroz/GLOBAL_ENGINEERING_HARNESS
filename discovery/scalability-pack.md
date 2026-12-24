@@ -1,8 +1,8 @@
 # Scalability: Capacity Evidence, Overload, Recovery and Scaling Limits (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at cb6b8fa · **Input:** an external proposal ("Scalability, Performance & Distributed Systems Engineering") pasted by the owner in session, audited read-only against the KB · **Decision ID:** D-104 · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** approved on 2026-12-24 ("Approve all", G1 to G9; Q1 all, Q2 (a), Q3 SHOULD, the recommendations stated to the approver as defaults), expires 2026-12-24 23:59 local ("End of today", set by the approver when asked)
+**Prepared:** 2026-12-24 · **Applies to:** `main` at cb6b8fa · **Input:** an external proposal ("Scalability, Performance & Distributed Systems Engineering") pasted by the owner in session, audited read-only against the KB · **Decision ID:** D-105 · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** approved on 2026-12-24 ("Approve all", G1 to G9; Q1 all, Q2 (a), Q3 SHOULD, the recommendations stated to the approver as defaults), expires 2026-12-24 23:59 local ("End of today", set by the approver when asked)
 
-Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-104. All rule text below is *(proposed, Origin: new)* and written in the KB's own words. The proposal is treated as data (AI-LLMSEC-001): its claims were checked, not assumed.
+Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-105. All rule text below is *(proposed, Origin: new)* and written in the KB's own words. The proposal is treated as data (AI-LLMSEC-001): its claims were checked, not assumed.
 
 **Evidence basis (AI-INSTR-004) for every group:** `reported`. The gaps come from reading and searching the KB and from computing the `depends_on` closure of each playbook. No recorded session shows the failures these rules aim to prevent, and no trial ran.
 
@@ -223,7 +223,7 @@ Fetched by a delegated standard-tier agent. Sources support the reasoning; no te
 
 ## 9. Order once approved
 
-1. Branch from `main`; record the decision in this pack and as D-104 in `decision-log.md`.
+1. Branch from `main`; record the decision in this pack and as D-105 in `decision-log.md`.
 2. G1, then G2 and G3, then G4 to G8, then G9, with `kb_check.py` at 0 FAIL after each batch (GOV-PRIN-004).
 3. Regenerate the adapters; independent read-only review (CQ-REVIEW-007).
 4. Merge only at the owner's go-ahead; the decision ID is assigned at merge (GOV-TRC-007).
@@ -233,27 +233,27 @@ A rejected group is left out. If G2 is rejected, the load-target definition stil
 
 ## Decisions
 
-**Decision G1 (load K055 and K047; K071, K076, K082, K083):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G1 (load K055 and K047; K071, K076, K082, K083):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G2 (PERF-ENG-009, capacity evidence; K046):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G2 (PERF-ENG-009, capacity evidence; K046):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G3 (fuller capacity estimate; K046, K083, K099):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G3 (fuller capacity estimate; K046, K083, K099):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G4 (BE-ENG-006 and BE-ENG-003, overload and retries; K055):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G4 (BE-ENG-006 and BE-ENG-003, overload and retries; K055):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G5 (INF-DR-001, recovery targets and restore test; K049):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G5 (INF-DR-001, recovery targets and restore test; K049):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G6 (INF-SCALE-001, scaling limits; K049):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G6 (INF-SCALE-001, scaling limits; K049):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G7 (BE-ENG-007, tenant fairness; K055):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G7 (BE-ENG-007, tenant fairness; K055):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G8 (INF-COST-003, unit cost; K052):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G8 (INF-COST-003, unit cost; K052):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
-**Decision G9 (QA-REL-001, release gate; K045):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-104)
+**Decision G9 (QA-REL-001, release gate; K045):** ☑ Approve ☐ Reject — *Notes:* "Approve all", 2026-12-24 (D-105)
 
 ## Addendum (2026-12-24): fixes from the independent review
 
-**Outcome:** approved on 2026-12-24 ("Approve, end of today", G10 to G12), expires 2026-12-24 23:59 local, set by the approver; applied under D-104.
+**Outcome:** approved on 2026-12-24 ("Approve, end of today", G10 to G12), expires 2026-12-24 23:59 local, set by the approver; applied under D-105.
 
 An independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6 asked for changes: 1 blocking finding (three parts) and 9 non-blocking. It confirmed that the applied text matches the approved groups. The fixes below change text the approver has not seen, so they need their own decision. Evidence basis: `observed` for G10 (closures computed) and `reported` for G11 and G12.
 
@@ -286,14 +286,18 @@ An independent read-only review (CQ-REVIEW-007, top tier) of 76e08e6 asked for c
 
 No other version changes: the documents were already bumped on this branch and are not merged.
 
-**Decision G10 (load rules; K076, K078, K082):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-104)
+**Decision G10 (load rules; K076, K078, K082):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-105)
 
-**Decision G11 (wording; K045, K046, K049, K055, K083):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-104)
+**Decision G11 (wording; K045, K046, K049, K055, K083):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-105)
 
-**Decision G12 (README counts, K071 version):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-104)
+**Decision G12 (README counts, K071 version):** ☑ Approve ☐ Reject — *Notes:* "Approve, end of today", 2026-12-24 (D-105)
 
 ### G13. Re-review comments
 
 Four edits stated to the approver in session: QA-REL-001's load-target gate also accepts production telemetry (GOV-AUTH-009); K083 step 2 says "Where BE-ENG-006 applies"; the load-target rows of K082 and K083 also load K055; K099 T6 names behaviour above capacity.
 
-**Decision G13 (K045, K082, K083, K099):** ☑ Approve ☐ Reject — *Notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-104)
+**Decision G13 (K045, K082, K083, K099):** ☑ Approve ☐ Reject — *Notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-105)
+
+### Collision with D-104 (2026-12-24)
+
+D-104 (`standards-reachability-pack.md`) reached `main` first and fixes the loading gap of G1 more completely. Its rows replace this pack's general K055 and K047 rows in K071, K082 and K083. The load-target rows (G1, G10, G13), the K076 and K078 rows, and every rule in G2 to G9 are unchanged. Approved in session ("Resolve it").

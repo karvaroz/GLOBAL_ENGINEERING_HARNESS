@@ -10,7 +10,7 @@ version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
-related: [K072, K073, K074, K047, K055]
+related: [K072, K073, K074]
 sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104]
 supersedes: []
 ---
@@ -43,8 +43,11 @@ Load these KB documents, plus their `depends_on` closure: K070, K012, K013, K030
 
 | Condition | Documents or sections |
 |---|---|
-| The project has a backend, background jobs or external integrations (D-104) | K055 |
-| The project runs in a deployed environment (D-104) | K047 |
+| The project has a backend service, background jobs or calls to external services | K055 |
+| The project exposes or consumes APIs | K040 |
+| The project holds personal or other sensitive data | K050 |
+| The project runs in production, or a release is planned | K026, K027, K047 |
+| The project has an LLM or agent feature | K054 Part B |
 
 ## Governing rules
 
@@ -98,12 +101,12 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | Area | What to assess | Standards |
 |---|---|---|
 | A. Architecture and code quality | Consistency; separation of responsibilities; modularity; reusability; duplication; dead or unreachable code; functions with no identifiable callers (**candidates only**: K074); unused dependencies; missing error handling; tight coupling; excessive complexity; naming and conventions; type safety; dependency management and outdated packages; configuration management; technical debt; missing documentation. Do not recommend rewrites for stylistic reasons. | K030, K031 |
-| B. Security | Application, API, database, secrets and configuration, infrastructure and deployment | K032–K038 |
+| B. Security | Application, API, database, secrets and configuration, infrastructure and deployment; privacy; LLM and agent features | K032–K038, K040, K050, K054 Part B |
 | C. Database and data integrity | Schema, constraints, indexes, validation, consistency, access, migration safety and rollback, transactions and concurrency, backup and recovery, retention | K041, K034 |
 | D. Functionality and business logic (D12 only) | Actual workflows; incomplete or broken functionality; authorization at every operation; invalid state transitions; duplicate submissions and race conditions; calculations and critical rules; frontend/backend inconsistencies; disconnected features | K038 SEC-BIZ-001, K045 |
 | E. Performance and reliability | Query efficiency, N+1, missing indexes, pagination, caching, API response times, unnecessary network requests, large frontend bundles, images, memory and CPU, background processing and queue requirements, concurrency and race conditions, timeouts, retries, failure recovery, scalability bottlenecks. Identify measurable improvements; if measurements are unavailable, recommend how to obtain them. | K046, K055 |
 | F. Testing and QA | Existing coverage; missing scenarios; code that exists but was never tested or executed; critical workflows without automated verification; CI validation. Recommend tests based on the actual architecture. | K045 |
-| G. Infrastructure and DevOps | Hosting, environment separation, deployment, CI/CD, secrets, access, monitoring, backup, dependency scanning, configuration consistency | K048, K049, K037, K047 |
+| G. Infrastructure and DevOps | Hosting, environment separation, deployment, CI/CD, secrets, access, monitoring, backup, dependency scanning, configuration consistency; release and rollback; incident response procedure | K048, K049, K037, K026, K027, K047 |
 
 3. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
 4. **Automation recommendations** (D03 §7). Recommend a setup for local development, the IDE, terminal commands, Git pre-commit checks, CI (K062), dependency and security scanning, test execution and build validation. Disclose costs (GOV-PRIN-021) and install nothing.
