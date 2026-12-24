@@ -312,11 +312,11 @@
         "SMALL",
         "SUBSTANTIAL"
       ],
-      "description": "NONE: no effect on a user interface, or static text only. SUBSTANTIAL: substantial interface work as UX-UI-010 defines it. SMALL: any other interface change (D-NEXT)"
+      "description": "NONE: no effect on a user interface, or static text only. SUBSTANTIAL: substantial interface work as UX-UI-010 defines it. SMALL: any other interface change (D-114)"
     },
     "ui_round": {
       "type": "object",
-      "description": "The verifier's latest design round (UX-UI-013, K079 Roles; D-NEXT)",
+      "description": "The verifier's latest design round (UX-UI-013, K079 Roles; D-114)",
       "additionalProperties": false,
       "required": [
         "outcome",

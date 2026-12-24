@@ -2062,7 +2062,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Third approval in session: "Merge and push", in answer to "Merge harness-inbox-2026-12-24-3 into local main as D-113 today?", transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:56-05:00), because the message time was not available. Decision ID assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders and these last rows |
 | Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Merge and push") |
 
-## D-NEXT — UX design quality: design before code, research and mock-ups, verification against the approved design (2026-12-24)
+## D-114 — UX design quality: design before code, research and mock-ups, verification against the approved design (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/ux-design-quality-pack.md` (the owner's request of 2026-12-24, audited read-only) · **Decision:** "Approve all, today", in answer to "Which groups of the UX design pack do you approve, and until when?" (G1 to G5); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T11:37-05:00), because the message time was not available.
 
@@ -2078,7 +2078,10 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | K091 schema, `check_outputs.py`, K100 2.15.1 → 2.16.0 (G5) | `interface_change`, `ui_round`; CHK-UI-DESIGN-RECORD and CHK-UI-ROUND, report-only |
 | K000 2.0.0 → 3.0.0, `README.md`, `dist/adapters/` | Routing text; 480 rules, 421 MUST and 59 SHOULD; adapters regenerated |
 | Evidence basis (AI-INSTR-004) | Problem: `observed` for hierarchy, density, missing alternatives and scores for unseen items, otherwise `reported`. No trial ran, so the effect on interfaces is unproven |
-| Deviations from the pack | None: the five patches applied to `main` at 59dca53, with the approval date filled in |
+| Deviations from the pack | None: the five patches applied to `main` at 59dca53, with the approval date filled in; then G6 as approved |
 | Review before approval | Independent read-only review of the pack, three rounds: 7 blocking findings, then 1, then approve |
 | Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of 675108f, by a session that wrote none of it and had not seen its author's conversation: request changes, 2 blocking (two claims in K112 that their sources do not support or that leave out a warning) and 8 non-blocking; the security pass has no blocking finding. The applied text matched the approved text. All 10 change approved text and are proposed as G6 in the pack, which the same reviewer checked before the decision |
-| Status | Applied on a branch; not merged, not pushed |
+| Review fixes (G6) and merge approval | Second approval in session: "Approve, merge, push", in answer to "Approve G6 and then merge the UX change into local main and push, until the end of today?" (expires 2026-12-24 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T11:54-05:00), because the message time was not available. G6: K112 corrections, K083 captures when `file://` is refused, K084 place of the text mock-up, `check_outputs.py` and K100 robustness. No version change, because G1 to G5 were not merged |
+| Review of G6 | Same reviewer, read-only (CQ-REVIEW-008), of `g6.patch` before it was applied: approve, 3 non-blocking remarks included, then approve on the final patch. One note left open: a capture stored under a `registers/` folder is not accepted as evidence |
+| Decision ID | Assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders and these last rows |
+| Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Approve, merge, push") |

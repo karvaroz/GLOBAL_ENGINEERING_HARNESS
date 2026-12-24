@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: []
 related: [K043, K044, K079, K083]
-sources: [decision-log D-75, discovery/ux-reference-library-pack.md, decision-log D-NEXT]
+sources: [decision-log D-75, discovery/ux-reference-library-pack.md, decision-log D-114]
 supersedes: []
 ---
 
@@ -316,9 +316,9 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
 - **Sources:**
   - https://cloudscape.design/foundation/visual-foundation/content-density/: comfortable as the default; compact is an additional level for data-intensive views and can hinder readability
 - **What it is:** A comfortable default, with a compact mode that users can choose for data-heavy work.
-- **Why it works:** Experts see more rows; everyone else keeps readable text and targets.
-- **When to use:** Tables that people work in for long sessions.
-- **When not to use:** Occasional users and touch screens *(guidance)*.
+- **Why it works:** Experts see more rows; everyone else keeps readable text and targets. *(guidance)*
+- **When to use:** Data-intensive views, such as dashboards and resource lists.
+- **When not to use:** A single page or component on its own, unless the component offers a density setting: Cloudscape applies the mode to the whole application. Occasional users and touch screens *(guidance)*.
 - **Responsive behaviour:** Not stated in the sources.
 - **Accessibility:** Targets stay at least 24 by 24 CSS px (WCAG 2.5.8, K044). *(guidance)*
 - **Implementation notes:** Change row height and padding, not the text size. *(guidance)*
@@ -399,7 +399,7 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
 - **What it is:** Name first, then columns by importance, numbers right-aligned, search and filters above the table with their state visible.
 - **Why it works:** Users find a record by its name and compare values down a column.
 - **When to use:** Lists where users find, compare or act on many records.
-- **When not to use:** Simple text items without attributes to compare: PatternFly suggests a list.
+- **When not to use:** Content that does not fit into columns, or needs more formatting than a table allows: PatternFly suggests a data list.
 - **Responsive behaviour:** PatternFly stacks rows into attribute and value pairs.
 - **Accessibility:** Real table markup with header cells (WCAG 1.3.1, K044). *(guidance)*
 - **Implementation notes:** Offer saved views only for filters that a team repeats. *(guidance)*
@@ -426,13 +426,14 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
 ### forms/explicit-save
 
 - **Pattern:** One clear way to save
-- **Source products:** GitHub Primer; Nielsen Norman Group
+- **Source products:** GitHub Primer; Nielsen Norman Group; IBM Carbon
 - **Evidence type:** `published-primary`
 - **Status:** `verified`
 - **Last reviewed:** 2026-12-24
 - **Sources:**
   - https://primer.style/product/ui-patterns/saving/: choose one saving pattern per form and never mix them; one save button per page
   - https://www.nngroup.com/articles/web-form-design/: fields in a single column; short related fields may share a row
+  - https://github.com/carbon-design-system/carbon-website/blob/5e9cd1da43c32d3d3b991dc947b427f674da61a8/src/pages/patterns/forms-pattern/index.mdx: disable the main button of a short form until it is complete, but not that of a longer form
 - **What it is:** Settings and long forms use one column, grouped by topic, with one save action.
 - **Why it works:** Users always know whether their changes are kept.
 - **When to use:** Settings, record editing and long forms.
@@ -584,8 +585,8 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
   - https://shopify.dev/docs/api/app-home/patterns/templates/details: primary column for what defines the resource; secondary column for status, metadata and summaries
   - https://knowledge.hubspot.com/records/work-with-records: a record has a left sidebar, a middle column and a right sidebar
 - **What it is:** A header with the name, status and main action; a wide column for the content or the history; a narrow one for facts and related records.
-- **Why it works:** Users confirm they are on the right record, see its state and act, without reading everything.
-- **When to use:** Customers, orders, tickets, cases and properties.
+- **Why it works:** Users confirm they are on the right record, see its state and act, without reading everything. *(guidance)*
+- **When to use:** Customers, orders, tickets, cases and properties. *(guidance)*
 - **When not to use:** Records with a handful of fields: one column is enough *(guidance)*.
 - **Responsive behaviour:** Not stated in the sources. On phones, put the header and status first, then the main column. *(guidance)*
 - **Accessibility:** One heading for the record name, then section headings (K044). *(guidance)*
@@ -603,7 +604,7 @@ Not chosen: Tailwind Plus and Vercel templates (pages could not be read), Kirani
   - https://linear.app/docs/board-layout: nearly all views can be shown as a board or a list; boards group by status by default
 - **What it is:** The same filtered set of work shown as columns by status or as a list.
 - **Why it works:** A board shows where work piles up; a list shows more facts per item. *(guidance)*
-- **When to use:** Work that moves through a few statuses.
+- **When to use:** Work that moves through a few statuses. *(guidance)*
 - **When not to use:** Many statuses, many attributes or long queues: start with the list *(guidance)*.
 - **Responsive behaviour:** Not stated in the sources.
 - **Accessibility:** Moving a card needs an alternative to dragging (WCAG 2.5.7, K044). *(guidance)*

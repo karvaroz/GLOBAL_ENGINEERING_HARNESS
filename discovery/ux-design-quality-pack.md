@@ -1,8 +1,8 @@
 # UX Design Quality: Design Before Code, and a Verifier Who Can Say No (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at 59dca53 (D-113) · **Input:** the owner's request of 2026-12-24 ("The interfaces I create with agents are ugly and don't give a good user experience") · **Decision ID if approved:** D-NEXT, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve all, today"), expires 2026-12-24 23:59 local
+**Prepared:** 2026-12-24 · **Applies to:** `main` at 59dca53 (D-113) · **Input:** the owner's request of 2026-12-24 ("The interfaces I create with agents are ugly and don't give a good user experience") · **Decision ID if approved:** D-114, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G5 approved on 2026-12-24 ("Approve all, today"), expires 2026-12-24 23:59 local
 
-Nothing in `kb/`, `dist/` or the root `README.md` had changed when this pack was prepared; the approved edits were applied afterwards under D-NEXT. The request for this pack is not an approval of its edits (GOV-AUTH-014). The exact edits are five patches in `discovery/ux-design-quality-edits/`; section 5 explains them and quotes the new rules.
+Nothing in `kb/`, `dist/` or the root `README.md` had changed when this pack was prepared; the approved edits were applied afterwards under D-114. The request for this pack is not an approval of its edits (GOV-AUTH-014). The exact edits are five patches in `discovery/ux-design-quality-edits/`; section 5 explains them and quotes the new rules.
 
 ## 1. Executive summary
 
@@ -423,21 +423,21 @@ After the edits are applied:
 
 An approval needs an expiry, or the words "single use" (GOV-AUTH-014). For example: "Approve all, today".
 
-**Decision G1 (design before code: UX-UI-010 as a MUST, routing, interface path):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G1 (design before code: UX-UI-010 as a MUST, routing, interface path):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-114)
 
-**Decision G2 (research, directions and mock-ups: UX-UI-015; needs G1):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G2 (research, directions and mock-ups: UX-UI-015; needs G1):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-114)
 
-**Decision G3 (build and verify against the design: UX-UI-013, UX-UI-016, rubric; needs G1 and G2):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G3 (build and verify against the design: UX-UI-013, UX-UI-016, rubric; needs G1 and G2):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-114)
 
-**Decision G4 (pattern library and starting templates):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G4 (pattern library and starting templates):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-114)
 
-**Decision G5 (task fields and two report-only checks; needs G1 to G3):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G5 (task fields and two report-only checks; needs G1 to G3):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-114)
 
 **Expiry of the approval:** 2026-12-24 23:59 local
 
 ## Addendum: G6, corrections after the review of the applied change
 
-**Prepared:** 2026-12-24, after the review of 675108f (request changes: 2 blocking, 8 non-blocking). **Outcome:** open. Exact text: `ux-design-quality-edits/g6.patch`, which applies on top of G1 to G5. **Evidence basis (AI-INSTR-004):** `reported` (independent review); both blocking claims were checked again at their sources.
+**Prepared:** 2026-12-24, after the review of 675108f (request changes: 2 blocking, 8 non-blocking). **Outcome:** approved on 2026-12-24 ("Approve, merge, push"), expires 2026-12-24 23:59 local. Exact text: `ux-design-quality-edits/g6.patch`, which applies on top of G1 to G5. **Evidence basis (AI-INSTR-004):** `reported` (independent review); both blocking claims were checked again at their sources.
 
 | # | Target | Change |
 |---|---|---|
@@ -453,4 +453,4 @@ An approval needs an expiry, or the words "single use" (GOV-AUTH-014). For examp
 
 **Version effect:** none. The documents keep the versions of G1 to G5, which are not merged. **Checks:** in a scratch copy with G6 applied, `kb_check.py` shows 27 pass, 0 fail, 2 warn, and the self-test passes with 40 interface cases. The same reviewer checked this correction and approved it; its three small remarks are included.
 
-**Decision G6 (corrections after the review):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G6 (corrections after the review):** ☑ Approve ☐ Reject — *Notes:* "Approve, merge, push", 2026-12-24 (D-114)

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K093, K099]
 related: [K077, K078, K080, K082, K084, K088, K114, K049, K052, K055]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-NEXT]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114]
 supersedes: []
 ---
 
@@ -123,7 +123,7 @@ Work through the steps in this order: each step uses the ones before it (D-64). 
 
 1. **Users and their work.** Answer the users and journey items of UX-UI-010 from the requirements, the project and the owner. Ask the owner only what would change the design (GOV-PRIN-015); label the rest `ASSUMPTION`.
 2. **Research** (UX-UI-015). Follow the method and the limits of K079 step 5: K112 first, then the live web for the gaps. Pick references by the user's task, not by looks.
-3. **Directions** (UX-UI-015). Start from the project's own components, or from a template that fits the stack and that part 2 recorded. Write each mock-up as a self-contained HTML file with the project's token values, realistic synthetic content and no external requests, and capture it with a browser tool (K111) at the supported sizes. Look at the captures, and correct a mock-up that fails the K079 design criteria before showing it. A mock-up is a design record: the application never imports it.
+3. **Directions** (UX-UI-015). Start from the project's own components, or from a template that fits the stack and that part 2 recorded. Write each mock-up as a self-contained HTML file with the project's token values, realistic synthetic content and no external requests, and capture it with a browser tool (K111) at the supported sizes. If the tool refuses `file://` pages, serve only the mock-ups folder on 127.0.0.1 for the capture, record that process in the manifest (AI-ORCH-008) and stop it afterwards; do not switch off the tool's file restrictions. Look at the captures, and correct a mock-up that fails the K079 design criteria before showing it. A mock-up is a design record: the application never imports it.
 4. **Specification** (UX-UI-010, K099 T9) for the recommended direction. Where the project has no design system, list the token values the direction needs; the first implementation task creates the token source from them (UX-DS-003).
 
 In step 8, show the captures and ask the approver to choose a direction. If they choose another one, rewrite the specification for it before the approval is recorded.

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-NEXT]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114]
 supersedes: []
 ---
 
@@ -108,7 +108,7 @@ A project adopting the harness starts with K080. K077 is skipped when the work i
 
 **Interface work.** UX-UI-010 defines substantial interface work, which is DESIGN_FIRST even when no data, contract or permission changes; K083 then follows its interface path. When the interface already exists, K079 runs before K083, limited to the screens in question, unless a current audit covers them. K083 takes over what K079 found instead of repeating it, and K079 then asks for no implementation approval: that request comes from K083. Every other interface change is STANDARD, or LIGHT for static text.
 
-**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021), `depends_on` and, where the `ui` facet applies, `interface_change` (NONE for static text), linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
+**STANDARD: the record before the approval.** Unless one already exists, record a defect as a finding (K090), and new or changed behaviour as a requirement with its source (K093, REQ-ENG-005). For a refactor or removal, record a finding that states the reason. Then write the task (K091) with its acceptance criteria (K021), `depends_on` and, where the `ui` facet applies, `interface_change` (NONE for static text; when SMALL, `proposed_solution` holds the text mock-up of UX-UI-010), linked as GOV-TRC-003 requires, and ask for the approval of both. The approval is recorded under GOV-AUTH-014. For a defect, `tests` names the regression test and says that it is run first, against the unfixed code, to see it fail (QA-STRAT-007; K082 Red step).
 
 ### ASSESS: which playbook
 

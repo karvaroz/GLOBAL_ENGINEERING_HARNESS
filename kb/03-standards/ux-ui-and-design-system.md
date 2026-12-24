@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K010, K012, K013]
 related: [K042, K044, K079, K090, K091, K046, K111]
-sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC, decision-log D-72, decision-log D-73, decision-log D-74, decision-log D-NEXT]
+sources: [C180, C182, C183, C184, C185, C186, C187, D13 §1-§12, D10 §8, discovery/missing-coverage.md GAP-UXSPEC, decision-log D-72, decision-log D-73, decision-log D-74, decision-log D-114]
 supersedes: []
 ---
 
@@ -190,13 +190,13 @@ The specification states:
 Facts about users that neither the project nor the owner can supply are labelled as assumptions (GOV-EVID-002). For any other interface change, a text mock-up in the task is enough, or the exact edit when only static text changes. Tasks approved before 2026-12-24 keep their approval: this rule applies to approvals granted from that date.
 
 - **Concepts:** —
-- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P6; decision-log D-64; owner's request 2026-12-24 (UX design quality); decision-log D-NEXT
+- **Sources:** owner's proposal "Global Software Engineering Lifecycle" (2026-11-18); discovery/design-first-lifecycle-pack.md P6; decision-log D-64; owner's request 2026-12-24 (UX design quality); decision-log D-114
 - **Origin:** decision
 - **Status:** approved
 - **Verification:** For each task of substantial interface work, the cited approval has a `DESIGN-` scope entry and the interface specification covers each listed item. Other interface tasks have a text mock-up or the exact edit.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-APPROVAL-REF, CHK-UI-DESIGN-RECORD
-- **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). First approved on 2026-11-18 as a SHOULD (D-64). Raised to MUST, with the definition of substantial interface work, the users' work, the visual direction and the structure added: approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** Default location `docs/design/interface-spec.md` (DOC-ENG-001, K083 step 6). First approved on 2026-11-18 as a SHOULD (D-64). Raised to MUST, with the definition of substantial interface work, the users' work, the visual direction and the structure added: approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-UI-011 · MUST
 
@@ -241,7 +241,7 @@ The verifier of a UI change (AI-VERIFY-001) scores it against the project's desi
 - **Verification:** The verification record lists each criterion, its score, threshold and evidence, and the round outcome.
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-UI-ROUND
-- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed"). Comparison with the approved design, and NOT_RUN for what was not seen, added: approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** A default rubric for projects without their own is in K079. Approved by Karina Vargas Rios on 2026-12-18 (D-73, "Approve D-73 as proposed"). Comparison with the approved design, and NOT_RUN for what was not seen, added: approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-UI-014 · MUST
 
@@ -267,13 +267,13 @@ Substantial interface work (UX-UI-010) rests on reference research and on a choi
 When fewer than 2 references can be reached, record the limitation (GOV-PRIN-020); never fill the gap from memory.
 
 - **Concepts:** —
-- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-NEXT
+- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-114
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The specification has a References section with 2 to 4 records or the recorded limitation, the directions with the recommendation, and links to the mock-ups.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-UI-DESIGN-RECORD
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-UI-016 · MUST
 
@@ -286,13 +286,13 @@ Build an interface change from its approved specification or task mock-up, with 
 A screen that could not be rendered is recorded as NOT_RUN with the reason. This check never replaces the independent verification (AI-VERIFY-001). An edit to static text only needs no rendering.
 
 - **Concepts:** —
-- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-NEXT
+- **Sources:** owner's request 2026-12-24 (UX design quality); discovery/ux-design-quality-pack.md; decision-log D-114
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The implementation report links the author's captures per size and state, or records NOT_RUN, and lists the deviations or "none".
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-NEXT).
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-114).
 
 ### UX-DS-001 · MUST
 
