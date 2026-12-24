@@ -52,7 +52,7 @@ Appendix A holds the exact text. The main points:
 | K031 | 1.0.0 → 2.0.0 | New MUST (G1) |
 | K030 | 3.0.0 → 3.1.0 | New SHOULD (G2) |
 | K051 | 1.0.1 → 2.0.0 | New MUST (G3) |
-| K071 | 3.0.1 → 4.0.0 (5.0.0 after the merge, see Addendum 2) | Mandatory step widened (G4) |
+| K071 | 3.0.1 → 4.0.0 (6.0.0 after the merges with `main`, see Addendum 2) | Mandatory step widened (G4) |
 | K100 | 2.14.0 → 2.15.0 | New rows (G5) |
 | K111 | 1.9.0 → 1.10.0 | New rows (G5) |
 
@@ -608,5 +608,7 @@ The same reviewer approved 606dfa4 with no blocking comments (CQ-REVIEW-008). Th
 **Merge.** Merge `main` into this branch, keep both sides' text (conflicts: the K071 `sources` line and the end of the decision log), apply G8, have the same reviewer check the result, assign the decision ID, then merge to local `main`. No push.
 
 **Checked** in a throwaway clone: `main` at 0e308aa merged, conflicts resolved as above, G8 applied: `kb_check.py` 27 pass, 0 fail, 2 warn.
+
+**Later change (2026-12-24).** D-107 (G9, G11) took K071 to 5.0.0 on `main` before this branch merged. K071 therefore becomes 6.0.0 here, which needs the approver's agreement.
 
 **Decision G8 and the merge to local `main`:** ☑ Approve both ☐ G8 only, do not merge ☐ Reject — "Approve both, no push", 2026-12-24, in answer to "Approve G8 and the merge to local main, without pushing, until the end of today?"; expires 23:59 local (D-112)
