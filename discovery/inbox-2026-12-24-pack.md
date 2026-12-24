@@ -1,8 +1,8 @@
 # Harness Inbox 2026-12-24: Stale Text, CI, Waiver and ID Checks, Agent-Security Rules (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Input:** 19 harness notes from the inbox (2026-12-22 to 2026-12-24) · **Decision ID:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G8 approved on 2026-12-24 ("Approve all, today"), expires 2026-12-24 23:59 local; applied under D-NEXT
+**Prepared:** 2026-12-24 · **Input:** 19 harness notes from the inbox (2026-12-22 to 2026-12-24) · **Decision ID:** D-108 · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G8 approved on 2026-12-24 ("Approve all, today"), expires 2026-12-24 23:59 local; applied under D-108
 
-Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-NEXT. Every fact was checked on 2026-12-24 against `main` at fe3e577 (same content as `main` on GitHub at 20ff997). No other pack holds claimed notes.
+Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-108. Every fact was checked on 2026-12-24 against `main` at fe3e577 (same content as `main` on GitHub at 20ff997). No other pack holds claimed notes.
 
 Three unmerged branches touch the same documents. They were read, not changed:
 
@@ -144,18 +144,18 @@ An installation can run third-party scripts and uses the network, so the answer 
 
 An approval needs an expiry, or the words "single use" (GOV-AUTH-014).
 
-**Decision G1 (stale text):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G1 (stale text):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G2 (decision IDs against both copies of `main`):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G2 (decision IDs against both copies of `main`):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G3 (AI-LLMSEC-014 and -015 in agent instructions):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G3 (AI-LLMSEC-014 and -015 in agent instructions):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G4 (CI for the harness repository):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G4 (CI for the harness repository):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G5 (output checks in target CI, K080):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G5 (output checks in target CI, K080):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G6 (CHK-WAIVER-DUE):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G6 (CHK-WAIVER-DUE):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G7 (CHK-KB-REACHABLE and CHK-KB-README-COUNTS):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G7 (CHK-KB-REACHABLE and CHK-KB-README-COUNTS):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)
 
-**Decision G8 (UX audit without a running app, K079):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-NEXT)
+**Decision G8 (UX audit without a running app, K079):** ☑ Approve ☐ Reject — *Notes:* "Approve all, today", 2026-12-24 (D-108)

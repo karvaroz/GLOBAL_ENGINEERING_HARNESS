@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K012, K038, K111]
 related: [K026, K027, K046, K049, K054, K064]
-sources: [C220, C221, C222, C223, D06 §10, D10 §13, discovery/missing-coverage.md GAP-OBS, decision-log D-NEXT]
+sources: [C220, C221, C222, C223, D06 §10, D10 §13, discovery/missing-coverage.md GAP-OBS, decision-log D-108]
 supersedes: []
 ---
 

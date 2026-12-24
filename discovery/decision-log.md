@@ -1925,7 +1925,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge | Branch already contained `main` and `origin/main` (D-106); decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the regenerated adapters and this entry |
 | Status | Done 2026-12-24 at the owner's go-ahead ("Fix, then merge"): merged to local `main`. Not pushed |
 
-## D-NEXT — Harness inbox 2026-12-24: stale text, CI, waiver and ID checks, agent-security rules (2026-12-24)
+## D-108 — Harness inbox 2026-12-24: stale text, CI, waiver and ID checks, agent-security rules (2026-12-24)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/inbox-2026-12-24-pack.md` (19 harness notes) · **Decision:** "Approve all, today" (G1 to G8); approval expires 2026-12-24 23:59 local, set by the approver. It covers the edits on a branch, not merging or pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:04-05:00), because the message time was not available.
 
@@ -1947,4 +1947,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 3649011: approve, no findings |
 | Reconciliation | `main` at 3b14f3c (D-107) merged into the branch on 2026-12-24, at the owner's request ("reconcile the inbox branch"). Conflicts: K071 and K080 take the D-107 text with G1 and G5 re-applied; both decision-log entries kept; `dist/adapters` regenerated. `workflow-routing-p0` is not merged and still changes; whichever of the two branches merges second must reconcile K000, the README, this log and the adapters. Its K082 and K083 already conflict with `main` in either order |
 | Reconciliation review | Same reviewer, read-only (CQ-REVIEW-008), of dd27d2a: approve, no blocking findings. Non-blocking: the Reconciliation row was imprecise about K082 and K083, fixed; K071 does not say that its plan names a missing running interface, so a delegated K079 may never reach the owner, left as a harness note |
-| Status | Applied on branch `harness-inbox-2026-12-24`; not merged, not pushed |
+| Merge | Branch already contained `main` (D-107) and `origin/main`; decision ID assigned with `kb_check.py --assign-decision-id` after the review, which changed only the placeholders, the regenerated adapters and this entry |
+| Status | Done 2026-12-24 at the owner's go-ahead ("Merge, don't push"): merged to local `main`. Not pushed |
