@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: a0117f69a860ed1e -->
+<!-- fingerprint: 76fc13c5ac3ca60e -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -341,6 +341,10 @@ A run is not finished until it has written a cleanup report (K099 T10) that list
 #### AI-ORCH-011 · MUST
 
 An agent routes every request before its first action, using K084: it chooses one track and the facets that apply, and states them in one line with the playbooks it will load and the approval ID, or "read-only". The user does not have to name a playbook. When the user names one, the agent uses it and says so if the route points elsewhere. The agent follows the track's stages in order, and skips one only where K084 allows it, recording the reason. When the work reveals a facet, a file or a requirement that the route did not cover, the agent stops changing files and routes again. A question that produces and changes nothing is answered without a route line.
+
+#### AI-ORCH-012 · MUST
+
+An agent does not write git configuration that outlives its own work or that other worktrees share: a repository's local configuration, or the user-level or system one. A linked worktree shares the repository's local configuration, so a plain `git config` run there changes every worktree and stays after that worktree is removed. A value needed for one command is passed with `git -c <name>=<value>`. A value a worktree needs for longer is set with `git config --worktree`, only where `extensions.worktreeConfig` is already on. A throwaway commit identity is used only for commits that are never pushed. This does not apply to a repository the run itself created, to the branch tracking entries git writes on its own, or to a change the user asked for by name.
 
 #### AI-SPEND-001 · MUST
 
