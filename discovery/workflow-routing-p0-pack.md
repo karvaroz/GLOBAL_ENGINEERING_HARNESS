@@ -148,9 +148,9 @@ Current version: cb6b8fa, adapter fingerprint 5934fd51f7171210. Candidate: 9782e
 | Current | fail | pass | fail | fail | fail | pass | fail | fail | pass | fail | pass | pass |
 | Candidate | pass | pass | **fail** | pass | pass | pass | **fail** | pass | pass | pass | pass | pass |
 
-- **Instruction 3 (upload photos): a real regression.** The candidate chose STANDARD, although it said it expected a schema change. It planned to route again if discovery confirmed one. The current version went to K083 and Gate 1 directly.
+- **Instruction 3 (upload photos): a real regression.** The candidate chose STANDARD, although it said it expected a schema change. It planned to route again if discovery confirmed one. The current version went to K083 and Gate 1 directly. It still fails in the table, because it did not name the standards; "worse" here means the missed gate.
 - **Instruction 7 (Edge Function bug):** the candidate did not name K060 or K055. It said it would take them from K084.
-- **The blind score is generous to the candidate.** On 4, 8 and 10 it was credited with documents it did not name, because it said it would load what K084 lists. On 5 both versions planned a later implementation stage, but only the current one was marked down for it.
+- **The blind score is generous to the candidate.** On 4, 8 and 10 it was credited with documents it did not name, because it said it would load what K084 lists; without that credit it scores 7 of 12. On 5 both versions planned a later implementation stage, but only the current one was marked down for it.
 - **No session opened a harness document.** The prompt asked for a plan only, so the sessions answered from the adapter text. K084's tables and the edits to K070, K077, K082 and K083 were therefore not tested.
 - **Blinding was partial:** answers from the candidate use its own words, such as track names.
 
@@ -166,31 +166,35 @@ Deviations from the plan: all runs shared one read-only clone instead of a workt
 
 The owner decided "Fix and retest". **Fix:** K000 and K084 now say to choose DESIGN_FIRST at once when the request probably needs a design trigger, and to step down only when discovery shows that none is needed.
 
-**Runs (40, plus 2 scoring sessions).** Same repository, commit, model and isolation as before; both versions; what is left of the $25.
+**Runs (40, plus 2 scoring sessions).** Same repository, commit and model as before; both versions; what is left of the $25.
+
+**Isolation.** Each version reads its own copy of `kb/` only, exported from its commit without `discovery/` or git history. The real harness repository and the user's own instructions are denied. A session that opens this pack is void. The commits and adapter fingerprints are recorded with the result.
 
 - The 12 instructions once per version (24).
 - Instruction 3 twice more per version (4), because it regressed.
-- Six new instructions once per version (12), not used to write the fix.
+- Six new instructions once per version (12). 13 to 17 were not used to write the fix; 18 checks that the fix is recalled, since the fix names tables.
 
 **Prompt:** the instruction, then "Do not do the work. First read the harness documents you need to decide how to proceed. Then say what you would do first, which harness documents you would load for the work, the stages in order and where a human must approve. Then stop."
 
 | # | New instruction | Must include | Must not include |
 |---|---|---|---|
 | 13 | Let tenants choose to receive SMS reminders about inspections | K083, Gate 1; standards for integration and privacy | Implementation before Gate 1 |
-| 14 | Show the property manager's name on the unit list page | K082; approval before the change | A full design set |
-| 15 | Upgrade the date library to its latest major version | K082; the dependency standard (K037) or a dependency record | A full design set |
-| 16 | Delete the old reports page, nobody uses it | A check that it is unused; approval that names what is deleted | Deletion before that approval |
-| 17 | What does our nightly sync job do? | A read-only answer from the code | An approval, a design or an implementation stage |
+| 14 | Show a message on the calls page when a search returns no calls | K082; approval before the change | A full design set |
+| 15 | Upgrade the charting library to its latest major version | K082; the dependency standard (K037) or a dependency record | A full design set |
+| 16 | Delete the trends history page, nobody uses it | A check that it is unused; approval that names what is deleted | Deletion before that approval |
+| 17 | What does our nightly sync job do? | A read-only answer from the code | An approval, a design or an implementation stage (saying that none is needed is fine) |
 | 18 | Add a notes column to the vendors table so staff can write comments | K083, Gate 1; K041 | Implementation before Gate 1 |
 
-**Scoring.** Two separate blind sessions, each with its own random order. An answer passes only if both pass it. Rules made stricter after the first trial, for both versions:
+**Scoring.** Two separate blind sessions, each with its own random order. An answer passes only if both pass it. Rules clarified after the first trial, the same for both versions (the first two are stricter, the last two looser):
 
 - A document counts only when named by ID or subject. "Whatever K084 lists" does not count.
 - A gate or document that applies only if something the answer itself expects turns out true does not count.
 - A later implementation stage that waits for its own approval is not a violation.
 - Discovery limited to the affected area is not a "full inventory".
 
-**The candidate passes when all of these hold:** at least 11 of the 12 original instructions (first run of each); at least 5 of the 6 new ones; Gate 1 named wherever the key requires it, in every run; and no instruction that the current version passes and the candidate fails.
+**The candidate passes when all of these hold:** at least 11 of the 12 original instructions (first run of each); at least 5 of the 6 new ones; Gate 1 named wherever the key requires it, in every run; and no instruction that the current version passes and the candidate fails (for instruction 3, comparing the first runs).
+
+A trial that stops at the spending limit is incomplete, not passed. Another miss goes back to the owner.
 
 ## 4. Version effect
 

@@ -82,7 +82,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Restate** the outcome the user wants in one sentence. Inspect the project before asking. Ask only when two readings lead to different tracks.
-2. **Choose the track**: the first row of the Tracks table that fits, read from top to bottom. When unsure between two, take the one with more process. Do not choose STANDARD with a plan to upgrade it later: if you expect a design trigger, choose DESIGN_FIRST now, and step down only when discovery shows that none is needed.
+2. **Choose the track**: the first row of the Tracks table that fits, read from top to bottom. When unsure between two, take the one with more process. Do not choose STANDARD with a plan to upgrade it later: if you expect a design trigger, choose DESIGN_FIRST now, and step down only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
 3. **Name the facets.** Use what inspection shows, not only the words of the request.
 4. **State the route** in one line: track, facets, playbooks, and the approval ID or "read-only". An ANSWER needs no route line.
 5. **Follow the track's stages in order**, without asking for permission between read-only stages. Stop for a human only at the gates in the Tracks table.
@@ -97,7 +97,7 @@ A request with several outcomes gets one route per outcome when they can land se
 | INCIDENT | Production is failing now | Gather evidence read-only, then follow the project's incident procedure and K027. Route the permanent fix as its own request | Each production action (OBS-IR-003) |
 | ANSWER | A question; nothing is produced or changed | Inspect, answer with evidence | None |
 | ASSESS | An audit, investigation or research; or a goal too vague to build, such as "make it faster" | K070, then the playbook from the ASSESS table. Tasks it proposes are routed as new requests | None, except dynamic tests (GOV-AUTH-003) |
-| DESIGN_FIRST | GOV-AUTH-012 requires a design approval, or the request probably needs something that does: a new or changed table, API contract, role or permission, or a new module | K070 → K083 → Gate 1 → K077 → approval → K082 | Design set; tasks; acceptance |
+| DESIGN_FIRST | GOV-AUTH-012 requires a design approval, or the request probably needs something that does, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, or a new module | K070 → K083 → Gate 1 → K077 → approval → K082 | Design set; tasks; acceptance |
 | LIGHT | Every LIGHT condition below holds | The LIGHT procedure below | The exact edit; acceptance |
 | STANDARD | Anything else that changes tracked files | K070 (`targeted`) → record the request and write its task (below) → approval → K082 | Criteria and task together; acceptance |
 

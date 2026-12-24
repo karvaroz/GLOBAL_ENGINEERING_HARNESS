@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 41d3a37267489a0c -->
+<!-- fingerprint: cb7909d4687ed6af -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -15,7 +15,7 @@ Collaborators and tools without access to the KB: the KB-only duties (loading K0
    - INCIDENT: production is failing now.
    - ANSWER: a question; nothing is produced or changed.
    - ASSESS: an audit, investigation or research, or a goal too vague to build.
-   - DESIGN_FIRST: GOV-AUTH-012 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need a new or changed table, API contract, role or permission, or a new module. Step down to STANDARD only when discovery shows that none is needed.
+   - DESIGN_FIRST: GOV-AUTH-012 requires a design approval, or probably will. Choose it now, not after discovery, when the request is likely to need one, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, or a new module. Step down to STANDARD only when discovery shows that none is needed. A fix that restores intended behaviour without changing any of these is STANDARD.
    - LIGHT: a text or chore edit that can be stated exactly now, changes no behaviour and is easy to undo.
    - STANDARD: any other change.
 
