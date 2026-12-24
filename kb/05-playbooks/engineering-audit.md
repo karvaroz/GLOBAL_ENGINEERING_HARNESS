@@ -120,7 +120,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
    **Limits first.** Do not run a sub-assessment whose whole part is excluded or outside `focus_areas`. Such an area gets the status NOT_ASSESSED with that reason, never NOT_APPLICABLE.
 
-   **Who assesses what.** An area is assessed once. A sub-assessment that runs replaces this playbook's own pass over its part. In `deep`, K072 owns the standards mapping and the controls, and K073 the WSTG matrix and the test cases; K073 starts from K072's traces instead of repeating them:
+   **Who assesses what.** An area is assessed once. A sub-assessment that runs replaces this playbook's own pass over its part. In `deep`, K072 owns the standards mapping and the controls, and K073 the WSTG matrix and the test cases; K073 runs after K072 and starts from its traces instead of repeating them:
 
 | Sub-assessment | Takes over | Stays with this playbook |
 |---|---|---|

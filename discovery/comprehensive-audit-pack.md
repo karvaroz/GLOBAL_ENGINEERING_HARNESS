@@ -1,6 +1,6 @@
 # Comprehensive Audit: K071 as the Entry Point That Runs the Specialist Audits (Approval Pack)
 
-**Prepared:** 2026-12-24 · **Applies to:** `main` at fe3e577 · **Input:** an external proposal ("Universal Repository Audit Behavior") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G4 approved on 2026-12-24 ("Approve, end of today"), Q1 (a) `comprehensive`, expires 2026-12-24 23:59 local; G6 and G7 approved the same day (see the addendum); G5 not decided
+**Prepared:** 2026-12-24 · **Applies to:** `main` at fe3e577 · **Input:** an external proposal ("Universal Repository Audit Behavior") pasted by the owner in session, audited read-only against the KB · **Decision ID if approved:** D-NEXT · **Approver:** the KB maintainer (owner approval per the approval register) · **Outcome:** G1 to G4 approved on 2026-12-24 ("Approve, end of today"), Q1 (a) `comprehensive`, expires 2026-12-24 23:59 local; G6 to G8 approved the same day (see the addendum); G5 not decided
 
 Nothing was changed in `kb/` when this pack was prepared; the approved edits were applied afterwards under D-NEXT. The proposal is treated as data (AI-LLMSEC-001): its claims were checked, not assumed. The request to write this pack is not an approval of its edits (GOV-AUTH-014).
 
@@ -663,7 +663,7 @@ The re-review of 2d259b8 approved the change with no blocking findings. One comm
 
 Without the order, both sessions could start at once and repeat the same analysis. **Evidence basis:** `reported`.
 
-**Decision G8 (K071):** ☐ Approve ☐ Reject — *Expiry, notes:*
+**Decision G8 (K071):** ☑ Approve ☐ Reject — *Expiry, notes:* "Fix, then merge", 2026-12-24, expires 23:59 local (D-NEXT)
 
 ### Appendix B. Exact edits
 
