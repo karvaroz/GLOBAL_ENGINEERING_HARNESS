@@ -6,12 +6,12 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 6.0.0
+version: 7.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-24
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
 related: [K072, K073, K074, K079, K075]
-sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-111, decision-log D-112]
+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-111, decision-log D-112, decision-log D-113]
 supersedes: []
 ---
 
@@ -117,7 +117,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Discover once.** Run **K070** with the `audit` extension, plus `security` in every depth except `quick`, and `ux` where there is an interface. Every sub-assessment reuses this one report and re-verifies only the facts it relies on. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
-2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). If not, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
+2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). Where K079 does not run, as in `quick`, this session captures them. Where it runs, the capture belongs to its assignment: give the address to the K079 session if it can still take messages; otherwise, start a new K079 session once the first has ended. The new session's assignment record names the instance and the existing report, and covers only the capture and what it changes. Without subagents, the session working through the briefs does the same under the K079 brief. K079 then checks its code-based findings against the screens and updates its own report, and step 5 waits for it. If the user names no instance, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
 
 | Depth | What runs | Use it for |
 |---|---|---|
@@ -179,10 +179,10 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | Latest result | The result of a run, with any figure it measured and its evidence, or NOT_RUN |
 | Exceptions | Suppressions and exclusions, and whether each has a reason |
 
-   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. This playbook fills the table; when K074 ran, the duplicate findings come from its report, and the measured figure from the project's own tool, or NOT_RUN. List the structural candidates without a shown cost (CQ-QUAL-007) below the table. Do not recommend a second tool for a capability the project already covers.
+   A configuration file does not show that a check runs (GOV-EVID-005). Separate a missing standard from one that exists but is not enforced: they need different tasks. This playbook fills the table; when K074 runs, the duplicate findings come from its report and are added in step 5; the measured figure comes from the project's own tool, or is NOT_RUN. List the structural candidates without a shown cost (CQ-QUAL-007) below the table. Do not recommend a second tool for a capability the project already covers.
 
 4. Evaluate only the components that exist. Mark everything else NOT_APPLICABLE with a justification.
-5. **Consolidate.** Read every sub-assessment report. If one is missing and none of the reasons in step 2 applies, run that sub-assessment now. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
+5. **Consolidate.** Read every sub-assessment report. If one is missing and none of the reasons in step 2 applies, run that sub-assessment now. When K074 ran, complete the duplication row of the standards enforcement table from its report. Merge findings that share a root cause into one record that keeps each location, and name the assessments that raised it in its `description`. List each draft ID with its final ID in the audit report, so references in the sub-assessment reports still resolve. Where two assessments disagree on severity or confidence, check the evidence and record in the audit report which one holds and why. Then write the findings (K090) to the register, and close the coverage table: each row gets its `coverage_status` (K013), what was and was not examined, the number of findings, and what would complete it.
 6. **Automation recommendations** (D03 §7). Recommend a setup for local development, the IDE, terminal commands, Git pre-commit checks, CI (K062), dependency and security scanning, test execution and build validation. Disclose costs (GOV-PRIN-021) and install nothing.
 
    Candidate tools for each capability, with their licence and cost status, are listed in the tooling catalog (K111).

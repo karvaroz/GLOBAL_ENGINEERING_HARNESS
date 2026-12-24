@@ -10,6 +10,7 @@ Usage:
       --notes DIR [--add-dir KB_DIR] [--allow TOOL ...] [--permission-mode default] [--settings JSON] [--model MODEL]
       [--scratch-dir DIR] [--offline-note TEXT] [--target-branch BRANCH] [--instructions FILE]
       [--max-budget-usd AMOUNT] [--dry-run]
+  python3 -I kb/tools/run_session.py --self-test
 
 Allowlist templates for K082 roles: kb/tools/allowlists/ (pass each line with --allow).
 
@@ -23,7 +24,7 @@ Writes to --notes (keep it outside the repository; results may be confidential):
 The session's prompt should name its identity; the runner adds a line asking the session to take times
 from the clock (AI-LLMSEC-008 note, D-49).
 """
-import argparse, datetime, importlib.util, json, math, os, re, subprocess, sys
+import argparse, contextlib, datetime, importlib.util, io, json, math, os, re, subprocess, sys, tempfile
 
 CLOCK_LINE = ('Take every time you record from the clock (run `date -u +%FT%TZ`); never write an estimated time. '
               'The harness records this session\'s identity and start and end times itself.')
@@ -81,7 +82,67 @@ def transcript_report(worktree, session_id, min_len=1500):
     return best
 
 
-def main():
+def result_fields(out):
+    """Session record fields taken from the CLI's JSON result; result_subtype names why a run stopped."""
+    denials = out.get('permission_denials') or []
+    return {
+        'session_id': out.get('session_id'),
+        'is_error': out.get('is_error'),
+        'result_subtype': out.get('subtype'),
+        'num_turns': out.get('num_turns'),
+        'duration_ms': out.get('duration_ms'),
+        'total_cost_usd': out.get('total_cost_usd'),
+        'permission_denials': len(denials),
+        'denied_tools': sorted({d.get('tool_name', '?') for d in denials}),
+    }
+
+
+def self_test():
+    """Problems found, or []. Uses --dry-run, so the CLI never starts."""
+    probs = []
+    with tempfile.TemporaryDirectory() as t:
+        prompt_file = os.path.join(t, 'prompt.md')
+        with open(prompt_file, 'w', encoding='utf-8') as f:
+            f.write('Do the task.')
+
+        def dry_run(amount):
+            """The command for this budget (None: no budget option), or None when the budget is refused."""
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                    main(['--worktree', t, '--identity', 'self-test', '--prompt-file', prompt_file, '--notes', t,
+                          '--dry-run'] + ([f'--max-budget-usd={amount}'] if amount else []))
+            except SystemExit:
+                return None
+            return json.loads(out.getvalue())['cmd']
+
+        def prompt(cmd):
+            return re.sub(r'\d{14}', '', cmd[cmd.index('-p') + 1])  # the run ID holds the time
+
+        for bad in ('0', '-1', 'nan', 'inf', 'five'):
+            if dry_run(bad) is not None:
+                probs.append(f'budget {bad} accepted')
+        cmd = dry_run('5')
+        if cmd is None:
+            probs.append('budget 5 refused')
+        elif '--max-budget-usd' not in cmd or cmd[cmd.index('--max-budget-usd') + 1] != '5.0':
+            probs.append('budget 5 does not reach the command')
+        elif prompt(cmd) != prompt(dry_run(None)):
+            probs.append('the budget changes the prompt')
+    capped = result_fields({'is_error': True, 'subtype': 'error_max_budget_usd'})
+    if capped.get('result_subtype') != 'error_max_budget_usd':
+        probs.append('a run stopped by its budget does not record its result_subtype')
+    if result_fields({}).get('result_subtype') is not None:
+        probs.append('a run without a JSON result records a result_subtype')
+    return probs
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv == ['--self-test']:
+        probs = self_test()
+        print('\n'.join(probs) if probs else 'self-test: every planted problem caught')
+        return 1 if probs else 0
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--worktree', required=True)
     ap.add_argument('--identity', required=True, help='identity label the session records, e.g. pilot4-session-1')
@@ -102,7 +163,7 @@ def main():
     ap.add_argument('--max-budget-usd', type=budget, help='stop the run once its estimated spend reaches this amount (AI-CLAUDE-003); '
                     'recorded in the session record and not mentioned in the prompt. Spend can go past it')
     ap.add_argument('--dry-run', action='store_true')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     run_id = (re.sub(r'[^a-z0-9_-]+', '-', a.identity.lower()).strip('-_') or 'run') + '-' + datetime.datetime.now(
         datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
@@ -175,16 +236,7 @@ def main():
     except json.JSONDecodeError:
         out = {}
         rec['error'] = (p.stderr or p.stdout)[-2000:]
-    denials = out.get('permission_denials') or []
-    rec.update({
-        'session_id': out.get('session_id'),
-        'is_error': out.get('is_error'),
-        'num_turns': out.get('num_turns'),
-        'duration_ms': out.get('duration_ms'),
-        'total_cost_usd': out.get('total_cost_usd'),
-        'permission_denials': len(denials),
-        'denied_tools': sorted({d.get('tool_name', '?') for d in denials}),
-    })
+    rec.update(result_fields(out))
     result = str(out.get('result') or '')
     report = result
     if rec['session_id']:
