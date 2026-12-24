@@ -1978,3 +1978,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Approval of the merge edits | In session, the owner chose "Approve both, merge" for the scope wording and the new row, both quoted in the question, until 23:59 on 2026-12-24; the question also gave that expiry for the merge exception. Asked when to regenerate the installed global `AGENTS.md`, the owner chose "Right after this merge", which the question said waives D-107's order (its G5 trial first). Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:26-05:00) |
 | Final review | Same reviewer (CQ-REVIEW-008) of a1b9e7d: approve, 5 non-blocking comments (X1 to X5), all addressed: the single-subject row, the owner's confirmation, the order against D-107, the expiry, and corrections to this record |
 | Status | Approved for merge through a pull request, at the owner's go-ahead ("Merge as exception", then "Approve both, merge") |
+
+## D-110 — Routing follow-ups: session-start message, single-subject audits, when installed rules change (2026-12-24)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/routing-followups-pack.md` · **Decision:** "Approve all, today", in answer to "Do you approve G1 to G3, until 23:59 today?" (G1 to G3); approval expires 2026-12-24 23:59 local. It covers the edits, not pushing or merging. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-24T10:31-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| Session-start message (G1) | Outside the repository: `~/.claude/engineering-harness-session.md`, steps 2 and 3 route with K084 first and state the route line. Applied 2026-12-24T10:34-05:00; backup in `~/.claude/backups/engineering-harness-session.md.2026-12-24`; compared with the pack: only steps 2 and 3 differ from the backup |
+| K084 1.0.0 → 1.0.1 (G2) | The ASSESS row for single-subject audits also names functionality or business logic (K071 area D) |
+| Correction to D-107 and D-109 (G3) | Both treat regenerating the installed global `AGENTS.md` as a separate step after the merge. A `SessionStart` hook in the owner's user settings regenerates it from the main checkout whenever a session starts, so it changes at the first session start after that checkout is updated, if the generator succeeds. An order such as 'trial first, then regenerate' therefore does not hold; a trial that must come first has to run before the merge. |
+| Evidence basis (AI-INSTR-004) | `reported`: the files read in session, and the hook's output reproduced and found identical to the installed `AGENTS.md`; no trial ran |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier) of 8156996: approve, 3 non-blocking comments, all applied: the full path in the session-start message (Z1), when the installed rules change (Z2), when G1 was applied (Z3) |
+| Approval of the rewording and the merge | In session, the owner chose "Approve both" for Z1 and Z2, both quoted in the question, until 23:59 on 2026-12-24, and "Push and merge". Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-24T10:34-05:00) |
+| Status | Approved for merge through a pull request, at the owner's go-ahead ("Push and merge") |
