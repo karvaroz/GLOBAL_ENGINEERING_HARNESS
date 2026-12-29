@@ -200,7 +200,7 @@ class Project:
             try:
                 with subprocess.Popen(['git', '-C', self.root, '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null',
                                        '-c', 'core.commitGraph=false', '-c', 'advice.graftFileDeprecated=false',
-                                       '-c', 'core.warnAmbiguousRefs=true', '-c', 'core.ignoreCase=false', *args],
+                                       '-c', 'core.ignoreCase=false', *args],
                                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, env=self.env) as proc:
                     try:
                         out = proc.stdout.read(-1 if limit is None else limit)
@@ -317,19 +317,33 @@ class Project:
 
     # what changed
 
-    def read_change(self, base, new):
-        commit, warning = (None, '') if base.startswith('-') else self.git_run('rev-parse', '--verify', base + '^{commit}')
+    def find(self, base):
+        """(full name, commit) of --base. git's own lookup also takes a tag, or a file in .git, that has the name of a
+        branch. Here a short name is only a branch, HEAD or a commit ID, and anything else needs its full name."""
+        name, steps = re.fullmatch(r'(.*?)((?:[~^]\d*)*)', base, re.S).groups()
+        found = {}
+        if name in ('HEAD', '@'):
+            found['HEAD'] = self.git('rev-parse', '--verify', 'HEAD')
+        else:
+            for full in [name] if name.startswith('refs/') else ['refs/heads/' + name, 'refs/remotes/' + name]:
+                sha = self.git('show-ref', '--verify', '--hash', full)
+                if sha:
+                    found[full] = sha
+            if re.fullmatch('[0-9a-fA-F]{4,64}', name):
+                for sha in (self.git('rev-parse', '--disambiguate=' + name) or '').split():
+                    if self.git('cat-file', '-t', sha) == 'commit\n':
+                        found[sha] = sha
+        if len(found) > 1:
+            raise CannotFinish('the --base name has more than one meaning; ' + FULL_NAME)
+        full, sha = found.popitem() if found else ('', None)
+        commit = sha and self.git('rev-parse', '--verify', '--quiet', sha.strip() + steps + '^{commit}')
         if not commit:
-            raise CannotFinish('the --base commit is unknown')
-        if warning.strip():  # for example a tag with the name of the branch, which git would use instead
-            raise CannotFinish('git can read the --base name in more than one way; ' + FULL_NAME)
-        commit, name = commit.decode(), re.split('[~^:@]', base)[0]
-        self.base_name = (self.git('rev-parse', '--symbolic-full-name', name) or '').strip() if name else ''  # empty for a commit ID
-        # a clone can have a tag called main and no branch main, and git then uses the tag without a warning
-        if self.base_name not in ('', 'HEAD') and \
-                not self.base_name.startswith(('refs/heads/', 'refs/remotes/')) and not name.startswith('refs/'):
-            raise CannotFinish('the --base name is not a branch or a commit ID; ' + FULL_NAME)
-        start = self.git('merge-base', commit.strip(), 'HEAD')
+            raise CannotFinish('the --base commit is unknown; ' + FULL_NAME)
+        return full + steps, commit.strip()
+
+    def read_change(self, base, new):
+        self.base_name, commit = self.find(base)
+        start = self.git('merge-base', commit, 'HEAD')
         if not start:
             raise CannotFinish('--base and HEAD have no commit in common')
         self.base = start.strip()
@@ -937,32 +951,32 @@ def self_test():
         os.remove(graph)
         write(r, {'.git/objects/info/commit-graph': bytes(data)})
         check('a commit graph hides committed work', 'data' in raised(go(r, main.decode(), name='commit graph')))
-        # a name that git can read in two ways: a tag called like the base branch hides all committed work
-        r = repo('two-names', app, {'supabase/migrations/1.sql': 'select 1;\n'})
-        run_git(r, 'branch', 'start', 'HEAD~1')
-        check('base branch: data not raised', 'data' in raised(go(r, 'start', name='base branch')))
-        run_git(r, 'tag', 'start', 'HEAD')
-        run_git(r, 'config', 'core.warnAmbiguousRefs', 'false')
-        check('a tag named like the base branch gives a report', go(r, 'start', code=2, name='ambiguous name') == '')
-        check('full branch name: data not raised', 'data' in raised(go(r, 'refs/heads/start', name='full branch name')))
-        short = output(r, 'rev-parse', '--short', 'HEAD~1').decode()
-        go(r, short, name='short commit ID')
-        run_git(r, 'branch', short, 'HEAD')
-        go(r, short, code=2, name='branch named like a short commit ID')
-        source, tip = r, output(r, 'rev-parse', 'HEAD').decode()
+        # names of the base: a tag, or a file in .git, never stands in for a branch
+        source = repo('names', app, {'supabase/migrations/1.sql': 'select 1;\n'})
+        tip, old = (output(source, 'rev-parse', x).decode() for x in ('HEAD', 'HEAD~1'))
+        run_git(source, 'branch', 'start', old)
+        run_git(source, 'branch', 'a@b', old)
+        for tag in ('start', 'refs/heads/start', 'refs/remotes/origin/start', 'heads/start', 'origin/start', 'pkg@1.0', old[:8]):
+            run_git(source, 'tag', tag, tip)
         run_git(source, 'checkout', '-qb', 'work')
-        for name, options in (('clone', ()), ('clone of one branch', ('--single-branch',))):  # no local branch `start`, only the tag
-            r = os.path.join(t, name)
-            run_git(source, 'clone', '-q', '-b', 'work', *options, 'file://' + source, r)
-            for base in ('start', 'start~0', 'tags/start'):
-                go(r, base, code=2, name=f'{name}, {base}')
-            check(f'{name}: the full tag name is not shown', 'refs/tags/start' in go(r, 'refs/tags/start', name=name + ', full tag name'))
-            go(r, tip, name=name + ', commit ID')
-        r = os.path.join(t, 'clone')
-        check('branch of the origin: data not raised', 'data' in raised(go(r, 'origin/start', name='branch of the origin')))
-        run_git(r, 'tag', '-d', 'start')
-        write(r, {'.git/start': tip + '\n'})
-        go(r, 'start', code=2, name='file in .git with the name of the branch')
+        local = [source]
+        for name, options in (('clone', ()), ('single', ('--single-branch',))):  # these have no local branch `start`
+            local.append(os.path.join(t, name))
+            run_git(source, 'clone', '-q', '-b', 'work', *options, 'file://' + source, local[-1])
+        for r in local:
+            where = os.path.basename(r)
+            write(r, {'.git/filed': tip + '\n'})
+            for base in ('start', 'start~0', 'a@b', 'refs/heads/start', 'refs/remotes/origin/start', 'origin/start', old, old[:12], old + '~0', tip + '~1', 'HEAD~1', '@~1'):
+                here, there = base in ('start', 'start~0', 'a@b', 'refs/heads/start'), 'origin' in base
+                known = {'names': not there, 'clone': not here, 'single': not here and not there}[where]
+                text = go(r, base, code=0 if known else 2, name=f'{where}, {base}')
+                check(f'{where}, {base}: another commit was used', not known or 'data' in raised(text))
+            for base in ('tags/start', 'heads/start', 'pkg@1.0', 'filed', '.git/filed', 'refs/heads/../tags/start', 'start:', ':/two', '^start', 'start..work', ' ', '~1', '@{0}'):
+                go(r, base, code=2, name=f'{where}, {base}')
+            check(f'{where}: a full tag name is not shown', '`refs/tags/start`' in go(r, 'refs/tags/start', name=where + ', tag'))
+        r = local[1]
+        run_git(r, 'branch', tip[:9], tip)
+        go(r, tip[:9], code=2, name='branch named like a commit ID')
         # a stored version whose content was replaced by hand
         r = repo('forged', app, {'notes.txt': 'other\n'})
         sha = output(r, 'rev-parse', 'HEAD~1:notes.txt').decode()

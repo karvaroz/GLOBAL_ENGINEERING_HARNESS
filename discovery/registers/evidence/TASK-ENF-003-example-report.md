@@ -42,10 +42,10 @@ A trigger decides which rules apply.
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
-| `removal` | `kb/tools/check_supabase.py`:504, `kb/tools/rule_report.py`:631 |
-| `new-infrastructure` | `kb/03-standards/environments-and-infrastructure.md`, `kb/policy/trigger-patterns.json`:297, `kb/tools/rule_report.py`:631 |
+| `removal` | `kb/tools/check_supabase.py`:504, `kb/tools/rule_report.py`:645 |
+| `new-infrastructure` | `kb/03-standards/environments-and-infrastructure.md`, `kb/policy/trigger-patterns.json`:297, `kb/tools/rule_report.py`:645 |
 | `significant-decision` | `discovery/decision-log.md`, `docs/architecture/decisions/ADR-001-enforce-at-the-exits.md`, `docs/architecture/decisions/ADR-002-gateway-placement.md` and 5 more |
-| `file-upload` | `kb/policy/trigger-patterns.json`:423, `kb/tools/rule_report.py`:629 |
+| `file-upload` | `kb/policy/trigger-patterns.json`:423, `kb/tools/rule_report.py`:643 |
 | `money` | `discovery/consolidation-plan.md`, `discovery/pilot-2-plan.md`, `discovery/pilot-3-plan.md` and 20 more |
 | `exception` | `.gitleaksignore`, `discovery/registers/waivers/WVR-001.json`, `discovery/registers/waivers/WVR-002.json` and 13 more |
 | `dynamic-test` | `kb/policy/trigger-patterns.json`:484 |
