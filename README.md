@@ -770,7 +770,7 @@ The [K110](kb/08-references/external-standards-map.md) compliance catalog also l
 4. **Regenerate** the adapters into `dist/adapters`.
 5. **Check.** `kb_check.py` must show 0 failures.
 6. **Review.** Someone other than the author reviews it.
-7. **Merge.** Update from `origin/main`, take the next free number, assign it on the branch, push, and merge the pull request when the check passes:
+7. **Merge.** Update from `origin/main`, take the next free number, assign it on the branch, push, and merge the pull request when every check has passed and the review is recorded:
 
 ```bash
 python3 -I kb/tools/kb_check.py --assign-decision-id D-NN
