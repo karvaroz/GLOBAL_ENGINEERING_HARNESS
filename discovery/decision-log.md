@@ -2254,3 +2254,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Start | Tasks approved after this change is merged. Earlier tasks finish under the old text |
 | Limits | These are written rules: no program blocks on them yet, and nothing checks at release the proofs that are due then. No agent has used the wording, and no condition was tried on a real app. Agents that see only `AGENTS.md` do not see the two new rules |
 | Evidence basis (AI-INSTR-004) | As in section 7 of the pack: `observed` for the wording and the missing proofs, `reported` for the harm. No trial ran |
+
+## D-NEXT — Report of the mandatory rules that apply to a project (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `TASK-ENF-003`, `docs/design/rule-enforcement.md` section 9, step B · **Decision:** "Update and build report", with the line "Update your main folder, then build TASK-ENF-003 until 31 Jan 2027; ask before merging", recorded as APR-ENF-007 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Technology without a profile (K084 step 4) | **Python, in this repository: continue with the general rules only.** Answered by the approver on 2026-12-29, before the work started. It holds until the approver changes it. Reports on this repository say "partly enforced" |
+| Command | `kb/tools/rule_report.py`: lists the mandatory rules that apply to a project or a change, with the state of each linked check. It names technologies without a profile, triggers not raised and paths no pattern explains. It changes nothing and blocks nothing |
+| Patterns | `kb/policy/trigger-patterns.json`, one entry for each trigger. An independent reviewer read the first version before the command was finished: request changes, 9 blocking and 8 non-blocking comments. The main one: a file explained only by its type was never shown for checking |
+| Fault found by the self-test | `git diff` rewrote the index of the inspected project. The command now gives git a temporary copy |
+| Checks | CHK-RULE-REPORT added as report-only. Its self-test runs in CHK-KB-PROJECT-CHECKS, which blocks |
+| Versions | K100 2.21.0 (MINOR) |
+| Limits | Patterns are judgement and can miss a trigger. They are wide: on two real projects, a change of 46 and one of 59 files matched about 320 to 330 of the 441 rules. The command reads no results. Nothing makes an agent run it yet. A whole project of 2,000 files takes about half a minute |
+| Open | From when each task lists all mandatory rules, and not only the assessment rules (K100, "Rules that get a `rule_result` today"). The owner decides |

@@ -6,7 +6,7 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.20.0
+version: 2.21.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K015, K048]
@@ -61,7 +61,7 @@ Three groups:
 | CHK-KB-PLAYBOOK-TABLES | Rule rows only in a playbook's Governing rules table; every table has a separator row; the table matches the skill's `applicable_standards` (D-44) | — (new) | Blocking | — |
 | CHK-KB-ASVS-IDS | Every ASVS 5.0.0 ID in K110's mapping exists in the data file with the right level and cites real rules; the data file and CSV hashes match K110 (D-60) | — (new) | Blocking | — |
 | CHK-KB-DOC-STATUS | Every `approved` document meets the D-53 criteria: rules and `depends_on` approved (schemas count when a review decision names them: K087–K097 in D-55), version ≥ 1.0.0, owner set | — (new, D-55) | Blocking | — |
-| CHK-KB-PROJECT-CHECKS | `check_supabase.py`, `check_project.py`, `harness_note.py`, `run_cleanup.py` and `run_session.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
+| CHK-KB-PROJECT-CHECKS | `check_supabase.py`, `check_project.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py` and `rule_report.py` self-tests catch every planted problem (D-50) | — (new) | Blocking | — |
 | CHK-KB-DPREF | K114 entries have every K114 field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; reuses the CHK-KB-UXREF logic with K114's field list, plus a self-test (D-85) | — (new, D-85) | Report-only (WARN; FAIL only when the self-test fails) | — |
 | CHK-KB-UXREF | K112 entries have every field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; a self-test plants bad entries and checks each is caught (D-75) | — (new, D-75) | Report-only (WARN; FAIL only when the self-test fails) | — |
 | CHK-KB-DECISION-PLACEHOLDER | A decision ID written as the placeholder `D-NEXT` (outside backticks) in `kb/` (including the harness tools' Python code, except the checker itself, whose pattern and self-test hold it on purpose), `discovery/`, `dist/` or skills: WARN on a branch, FAIL on `main`, so a decision gets its ID at merge and never reaches `main` without one (GOV-TRC-007; D-87). A self-test checks the scan, that a placeholder in tool code is found and assigned, and that the checker never reports its own file (D-92). The FAIL fires only when the checked-out branch is `main` or `master`; on a detached HEAD (for example a CI merge ref) it is a WARN | — (new, D-87) | WARN on a branch; **Blocking** on `main` | — |
@@ -138,6 +138,7 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-DESIGN-TOKENS | UX-DS-003 | — (new, D-73) | Report-only | `design.md lint` (`@google/design.md`, K111) on the project's DESIGN.md where it exists; exit 1 is a finding. Not applicable where the project keeps tokens in another source (D-73) | — |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns (including LLM provider API keys, D-69) FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording. Pilot 4: 4 matches in stage-B run files, all TP by user triage (OS username in home-directory paths) | — |
 | CHK-DIFF-HYGIENE | GOV-PRIN-014, GOV-PRIN-003 | — (new, D-71) | Report-only, WARN only | `check_project.py --diff-base`: files whose mode changed, and text files that gained CRLF line endings, in the committed changes. CRLF that `core.autocrlf` converts on commit never reaches a blob and is not reported | — |
+| CHK-RULE-REPORT | — | — (new, D-NEXT) | Report-only | `rule_report.py [--base]`: lists the mandatory rules that apply to a project or a change, from `kb/policy/`, with the state of each linked check; the technologies without a profile; the triggers not raised; and the paths no pattern explains. It reads no results and proves no rule, so no rule names it. Its patterns come from judgement and can miss a trigger | — |
 | CHK-SRC-INVISIBLE | GOV-PRIN-011 | — (new, D-77) | Report-only, WARN only | `check_project.py`: tracked text files with raw bidirectional-control, zero-width or NUL characters; reports file, line and code point, never the line. Intended characters are written as escapes | — |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) | — |
 | CHK-DUPLICATION | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-112) | Report-only, permanently | Not implemented by the harness: runs the project's own duplication tool (K111) where it has one. Results are candidates; CQ-QUAL-007 decides whether copies should be merged | Not built |

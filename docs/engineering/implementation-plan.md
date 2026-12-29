@@ -51,7 +51,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 
 # Implementation Plan: Every Rule Has a Proof
 
-**Design approved** on 2026-12-29 for `DESIGN-ENF-001`, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). It covers the [design](../design/rule-enforcement.md) revision 3 and decisions E1 to E4. Tasks 1 and 2 were approved for building on 2026-12-29, until 2027-01-31 ([APR-ENF-002](../../discovery/registers/approvals/APR-ENF-002.json)). Task 3 still needs an approval that names it. The current state is in the task records.
+**Design approved** on 2026-12-29 for `DESIGN-ENF-001`, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). It covers the [design](../design/rule-enforcement.md) revision 3 and decisions E1 to E4. Tasks 1 and 2 were approved for building on 2026-12-29, until 2027-01-31 ([APR-ENF-002](../../discovery/registers/approvals/APR-ENF-002.json)). Task 3 was approved for building on the same day, until the same date ([APR-ENF-007](../../discovery/registers/approvals/APR-ENF-007.json)). The current state is in the task records.
 
 | Order | Task | What changes | Effort |
 |---|---|---|---|
@@ -60,7 +60,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 | 2 | [TASK-ENF-003](../../discovery/registers/tasks/TASK-ENF-003.json) Report per project (step B) | One read-only command | M |
 | after TASK-ENF-002 | [TASK-ENF-004](../../discovery/registers/tasks/TASK-ENF-004.json) Apply the approved wording for E1 to E3 (approved until 2027-01-31, [APR-ENF-005](../../discovery/registers/approvals/APR-ENF-005.json)) | Two rules, K058, K084 step, K100, rule map | M |
 
-TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so they run one after the other, in that order. TASK-ENF-002 shares no file with them. Each is one pull request. No dates are set.
+TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so they run one after the other, in that order. TASK-ENF-002 comes before TASK-ENF-004, which edits its proposal. Each is one pull request. No dates are set.
 
 **Done when** all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it. After task 3 the owner can see what is missing in a project. Nothing blocks an app yet: that starts with steps C to F of the design.
 

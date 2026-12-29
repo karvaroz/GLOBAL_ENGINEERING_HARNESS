@@ -162,7 +162,7 @@
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",
       "status": "MET",
-      "note": "kb_check.py with its self-tests covers the map, versions, counts and adapters. The exact application of the edits was compared by script, twice, by author and reviewer"
+      "note": "kb_check.py with its self-tests covers the map, front matter, counts and adapters. The exact application of the edits was compared by script, twice, by author and reviewer; the reviewer also compared the versions"
     }
   ]
 }

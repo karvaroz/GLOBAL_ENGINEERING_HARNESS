@@ -2,12 +2,14 @@
   "about": "Which files raise which trigger of rule-triggers.csv, for kb/tools/rule_report.py. A missing pattern hides rules: when in doubt, a pattern is too wide rather than too narrow. Patterns are Python regular expressions, matched without regard to case.",
   "fields": {
     "paths": "searched in the path from the top of the repository, and again with its camelCase words split by a hyphen",
-    "content": "searched line by line in changed files; text documents are skipped (text_types)",
+    "content": "searched in the text of changed files; ^ is the start of a line. Text documents and lock files are skipped (text_types, lock_files)",
     "packages": "searched in package names of the manifests",
     "scope: project": "looks at every file of the project, not only the changed ones",
     "always, change": "raised by the run or by the kind of change, not by a pattern",
     "declared_only": "files cannot show it; the value says why",
-    "covered_by": "not listed when that trigger is raised"
+    "covered_by": "when that trigger is raised, its profile covers the technology, and the report asks to confirm it",
+    "weak": "says little more than the file type. Code that only weak triggers explain is listed for a person to check",
+    "reads_text": "searches the content of text documents too"
   },
   "triggers": {
     "every-run": {
@@ -18,7 +20,7 @@
     },
     "assessment": {
       "paths": [
-        "(^|[/._-])(audits?|findings?|assessments?)([/._-]|$)"
+        "(^|[^a-z0-9])(audits?|findings?|assessments?)([^a-z0-9]|$)"
       ]
     },
     "ui": {
@@ -35,11 +37,12 @@
         "extends State(less|ful)Widget",
         "\\buseState\\(",
         "\\b(tkinter|PyQt\\d|PySide\\d)\\b"
-      ]
+      ],
+      "weak": true
     },
     "api": {
       "paths": [
-        "(^|[/._-])(api|graphql|trpc|rpc|controllers?|routes?|routers?|handlers?|endpoints?|webhooks?|openapi|swagger)([/._-]|$)",
+        "(^|[^a-z0-9])(api|graphql|trpc|rpc|controllers?|routes?|routers?|handlers?|endpoints?|webhooks?|openapi|swagger)([^a-z0-9]|$)",
         "\\.(proto|graphql|gql|wsdl)$",
         "(^|/)(urls|views)\\.py$",
         "(^|/)supabase/functions/",
@@ -59,21 +62,28 @@
         "\\bcreateServer\\(",
         "\\b(exports\\.handler|lambda_handler)\\b",
         "\\$_(GET|POST|REQUEST|SERVER)\\b",
-        "\\bcreate\\s+(or\\s+replace\\s+)?function\\b"
+        "\\bcreate\\s+(or\\s+replace\\s+)?function\\b",
+        "(app|router|routes|bp|blueprint|server|api)\\.(get|post|put|patch|delete|all|route|handle|any)\\(\\s*[\"\\'`]",
+        "\\b(mux|r|e|g)\\.(get|post|put|patch|delete|handle|any)\\(\\s*[\"\\'`]/",
+        "\\bMap(Get|Post|Put|Patch|Delete)\\(",
+        "\\[(Http(Get|Post|Put|Patch|Delete)|ApiController|Route)\\b",
+        "@RestController\\b",
+        "\\bhttp\\.ResponseWriter\\b",
+        "\\breq(uest)?\\.(body|query|params|json\\(|form|args|input\\()",
+        "\\(\\s*req\\w*\\s*,\\s*res\\w*\\b"
       ]
     },
     "data": {
       "paths": [
         "\\.(sql|prisma|dbml|sqlite3?|db)$",
-        "(^|[/._-])(migrations?|migrate|schemas?|models?|entit(y|ies)|seeds?|seeders?|databases?|db|repositor(y|ies))([/._-]|$)",
-        "(^|/)supabase/"
+        "(^|[^a-z0-9])(migrations?|migrate|schemas?|models?|entit(y|ies)|seeds?|seeders?|databases?|db|repositor(y|ies))([^a-z0-9]|$)",
+        "(^|/)supabase/",
+        "(dbconn)"
       ],
       "content": [
         "\\b(create|alter|drop|truncate)\\s+(table|policy|view|index|type|trigger|materialized)\\b",
         "\\binsert\\s+into\\b",
         "\\bdelete\\s+from\\b",
-        "\\bselect\\b.{1,200}\\bfrom\\b",
-        "\\bupdate\\s+\\w+\\s+set\\b",
         "\\b(createTable|addColumn|dropColumn|dropTable|renameColumn)\\b",
         "\\bSchema::(create|table|drop)",
         "\\bmodels\\.Model\\b",
@@ -82,17 +92,27 @@
         "\\b(pgTable|mysqlTable|sqliteTable)\\(",
         "\\.rpc\\(",
         "\\.from\\([\"\\'`]",
-        "\\bprisma\\.\\w+\\."
+        "\\bprisma\\.\\w+\\.",
+        "\\bselect\\s[^;]{1,500}?\\sfrom\\s",
+        "\\bupdate\\s+[\\w.\"`\\[\\]]{1,100}(\\s+(as\\s+)?\\w{1,60})?\\s+set\\b",
+        "\\.(insert|delete|update|select)\\(\\w*\\)",
+        "\\.(insertOne|insertMany|updateOne|updateMany|deleteOne|deleteMany|findOne|findMany|findAll|findUnique|findByPk|bulkCreate)\\(",
+        "\\.objects\\.\\w+",
+        "\\bsession\\.(query|add|execute|scalars|delete|merge)\\(",
+        "\\b(mysqli|PDO|sqlx|gorm|sqflite|CoreData)\\b|\\bDB::|@(Dao|Query|Insert)\\b",
+        "(db|tx|pool|conn)\\w{0,40}\\.(Query|QueryRow|Exec|Create|Save|Find|Where)\\w{0,40}\\(",
+        "::(where|find|findOrFail|create|all|query)\\("
       ],
       "packages": [
-        "^(pg|postgres|mysql2?|sqlite3|better-sqlite3|mongodb|mongoose|typeorm|sequelize|knex|drizzle-orm|prisma|sqlalchemy|alembic|psycopg\\w*|django|pymongo)$",
+        "^(pg|postgres|mysql2?|sqlite3|better-sqlite3|mongodb|mongoose|typeorm|sequelize|knex|drizzle-orm|prisma|sqlalchemy|alembic|psycopg[\\w-]*|django|pymongo|asyncpg|mariadb|pymysql|mysqlclient|motor|mssql|pyodbc)$",
         "^@prisma/",
         "^doctrine/"
       ]
     },
     "auth": {
       "paths": [
-        "(^|[/._-])(auth\\w*|login|logout|sign-?in|sign-?up|sign-?out|register|registration|sessions?|passwords?|credentials?|permissions?|roles?|polic(y|ies)|rls|rbac|acl|middleware|proxy|oauth\\w*|sso|saml|oidc|jwt|tokens?|guards?|mfa|otp|2fa|invit(e|es|ation|ations)|admin)([/._-]|$)"
+        "(^|[^a-z0-9])(auth\\w*|login|logout|sign-?in|sign-?up|sign-?out|register|registration|sessions?|passwords?|credentials?|permissions?|roles?|polic(y|ies)|rls|rbac|acl|middleware|proxy|oauth\\w*|sso|saml|oidc|jwt|tokens?|guards?|mfa|otp|2fa|invit(e|es|ation|ations)|admin)([^a-z0-9]|$)",
+        "(password|login|nextauth|current-?user)"
       ],
       "content": [
         "\\b(create|alter|drop)\\s+policy\\b",
@@ -110,7 +130,24 @@
         "\\bauthoriz(e|ation)\\b",
         "\\b(hasRole|isAdmin|is_admin|has_permission|login_required|service_role|csrf\\w*)\\b",
         "\\$_SESSION\\b",
-        "\\bapi[_-]?key\\b"
+        "\\bapi[_-]?key\\b",
+        "password|passwd|contrase[nñ]a",
+        "\\bbearer\\b",
+        "(access|refresh|id|auth|session|verify)_?tokens?",
+        "(current|require|get)_?user",
+        "authenticat|authoriz",
+        "[._]user\\.(role|is_)",
+        "\\brole\\s*[=!]==?",
+        "verify_jwt",
+        "(?-i:\\bcan[A-Z])\\w*\\(",
+        "(api|secret|private|service_role)_?key",
+        "document\\.cookie",
+        "\\b(Auth|Gate)::",
+        "\\bauth\\(\\)",
+        "session\\??\\.user",
+        "SecItem(Add|CopyMatching)",
+        "UseGuards",
+        "is_(staff|superuser)"
       ],
       "packages": [
         "^(next-auth|passport.*|jsonwebtoken|jose|bcrypt.*|argon2|iron-session|express-session|lucia|better-auth|firebase.*|pyjwt|authlib|passlib)$",
@@ -120,23 +157,28 @@
     },
     "personal-data": {
       "paths": [
-        "(^|[/._-])(users?|profiles?|customers?|clients?|patients?|employees?|contacts?|accounts?|members?|people|personas?|personal-?data|privacy|data-?inventory|gdpr|consents?|newsletter|leads?|usuarios?|clientes?|empleados?)([/._-]|$)"
+        "(^|[^a-z0-9])(users?|profiles?|customers?|clients?|patients?|employees?|contacts?|accounts?|members?|people|personas?|personal-?data|privacy|data-?inventory|gdpr|consents?|newsletter|leads?|usuarios?|clientes?|empleados?)([^a-z0-9]|$)",
+        "(profile|cliente|customer|usuario)"
       ],
       "content": [
-        "(?<![a-z])(e-?mail|phone|telephone|mobile_?number|first_?name|last_?name|full_?name|sur_?name|birth_?(date|day)|date_?of_?birth|passport_?(no|number)|national_?id|tax_?id|ssn|address_?line\\w*|postal_?code|ip_?address|geo_?location|gender|correo|telefono|cedula|apellidos?)(?![a-z])"
+        "(?:(?<![a-z])|(?-i:(?<=[a-z0-9])(?=[A-Z])))(e-?mail|phone|telephone|mobile_?number|first_?name|last_?name|full_?name|sur_?name|birth_?(date|day)|date_?of_?birth|passport_?(no|number)|national_?id|tax_?id|ssn|address_?line\\w*|postal_?code|ip_?address|geo_?location|gender|correo|telefono|cedula|apellidos?|address|nombre|direccion|celular)(?:s?(?![a-z])|(?-i:s?(?=[A-Z])))",
+        "\\b(CLLocationManager|FusedLocationProvider\\w*|READ_CONTACTS)\\b",
+        "\\bandroid\\.permission\\.",
+        "\\bNS\\w{1,40}UsageDescription\\b"
       ]
     },
     "legal": {
       "paths": [
-        "(^|[/._-])(terms|tos|privacy|cookies?|legal|refunds?|cancellation|imprint|disclaimer|consents?|dpa|gdpr|licen[cs]es?|eula|terminos|politicas?|privacidad|aviso)([/._-]|$)"
+        "(^|[^a-z0-9])(terms|tos|privacy|cookies?|legal|refunds?|cancellation|imprint|disclaimer|consents?|dpa|gdpr|licen[cs]es?|eula|terminos|condiciones|politicas?|privacidad|aviso)([^a-z0-9]|$)"
       ],
       "content": [
         "\\b(terms of (service|use)|privacy (policy|notice)|cookie (policy|banner|consent)|refund policy|right of withdrawal|t[eé]rminos y condiciones|pol[ií]tica de privacidad)\\b"
-      ]
+      ],
+      "reads_text": true
     },
     "integration": {
       "paths": [
-        "(^|[/._-])(webhooks?|integrations?|connectors?|providers?|adapters?|clients?|gateways?|sdk)([/._-]|$)"
+        "(^|[^a-z0-9])(webhooks?|integrations?|connectors?|providers?|adapters?|clients?|gateways?|sdk)([^a-z0-9]|$)"
       ],
       "content": [
         "\\b(fetch|axios|ky|got)\\(",
@@ -152,7 +194,9 @@
         "\\bnew (WebSocket|EventSource)\\(",
         "\\bwebhooks?\\b",
         "\\bsmtp\\w*\\b",
-        "[\"\\'`]https?://(?!(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\]|www\\.w3\\.org|json-schema\\.org|schema\\.org)\\b)"
+        "[\"\\'`]https?://(?!(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\]|www\\.w3\\.org|json-schema\\.org|schema\\.org)\\b)",
+        "(from|require\\(|import)\\s*\\(?[\"\\'](axios|got|ky|twilio|resend|nodemailer|stripe|@(aws-sdk|sendgrid|slack|google-cloud|azure|octokit|hubspot|sentry|stripe)/)",
+        "\\b(boto3|XMLHttpRequest|URLSession|OkHttpClient|Retrofit|Alamofire|PHPMailer)\\b|\\$\\.(ajax|get|post)\\(|\\bHttp::|\\bmail\\(|\\bSentry\\."
       ],
       "packages": [
         "^(axios|got|ky|node-fetch|undici|requests|httpx|aiohttp|urllib3|twilio|resend|nodemailer|stripe|boto3|guzzlehttp/guzzle|googleapis)$",
@@ -163,7 +207,7 @@
     "backend": {
       "paths": [
         "\\.(php|py|go|rb|java|kt|kts|cs|fs|vb|rs|ex|exs|scala|clj|pl|sql|c|cc|cpp|h|hpp|sh|bash|ps1)$",
-        "(^|[/._-])(server|backend|api|services?|jobs?|workers?|queues?|cron|functions|lambdas?|controllers?|middleware|proxy|commands?|actions?|webhooks?|instrumentation)([/._-]|$)",
+        "(^|[^a-z0-9])(server|backend|api|services?|jobs?|workers?|queues?|cron|functions|lambdas?|controllers?|middleware|proxy|commands?|actions?|webhooks?|instrumentation)([^a-z0-9]|$)",
         "(^|/)(app|main|index)\\.(js|ts|mjs|cjs|mts|cts)$",
         "(^|/)supabase/"
       ],
@@ -174,11 +218,12 @@
         "\\bDeno\\.\\w+",
         "[\"\\'](node:)?(fs|child_process|http|https|net|crypto|os|path)(/promises)?[\"\\']",
         "^#!"
-      ]
+      ],
+      "weak": true
     },
     "performance": {
       "paths": [
-        "(^|[/._-])(performance|perf|benchmarks?|k6|load-?tests?|lighthouse\\w*|lhci|lighthouserc|slo|slos)([/._-]|$)"
+        "(^|[^a-z0-9])(performance|perf|benchmarks?|k6|load-?tests?|lighthouse\\w*|lhci|lighthouserc|slo|slos)([^a-z0-9]|$)"
       ],
       "packages": [
         "^(@lhci/cli|lighthouse|autocannon|artillery|locust)$"
@@ -192,13 +237,16 @@
         "(^|/)\\.github/(prompts|instructions|agents)/",
         "(^|/)\\.mcp\\.json$",
         "(^|/)SKILL\\.md$",
-        "(^|[/._-])(prompts?|agents?|llm|llms|embeddings?|rag|mcp|chatbot)([/._-]|$)"
+        "(^|[^a-z0-9])(prompts?|agents?|llm|llms|embeddings?|rag|mcp|chatbot)([^a-z0-9]|$)"
       ],
       "content": [
         "\\b(anthropic|openai|langchain|llama_?index|ollama|mistralai|cohere|huggingface|bedrock-runtime|generativeai|genai)\\b",
         "\\b(generateText|streamText|generateObject|streamObject)\\(",
         "\\b(system_?prompt|max_tokens|chat\\.completions|embeddings?\\.create)\\b",
-        "\\b(claude|gpt|gemini)-\\d"
+        "\\b(claude|gpt|gemini)-\\d",
+        "anthropic|open_?ai|langchain|llama_?index|mistral|vertexai|deepseek|openrouter|groq|bedrock",
+        "\\b(claude|gpt|gemini)-[a-z0-9]",
+        "\\b(useChat|useCompletion|useObject|embedMany|embed)\\(|max_?(output_?)?tokens"
       ],
       "packages": [
         "^(ai|openai|anthropic|langchain.*|llamaindex|llama-index.*|ollama|transformers|cohere.*|mistralai|google-generativeai|google-genai|litellm|groq-sdk|mcp|fastmcp)$",
@@ -215,7 +263,16 @@
         "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
         "(^|/)(\\.dockerignore|vercel\\.(json|ts)|\\.vercelignore|netlify\\.toml|fly\\.toml|render\\.ya?ml|railway\\.(json|toml)|Procfile|app\\.ya?ml|wrangler\\.(toml|jsonc?)|firebase\\.json|amplify\\.ya?ml|serverless\\.(ya?ml|ts)|cdk\\.json|Pulumi[^/]*\\.ya?ml|nginx[^/]*\\.conf|\\.htaccess|web\\.config|ecosystem\\.config\\.[cm]?js)$",
         "\\.(tf|tfvars|bicep)$",
-        "(^|[/._-])(deploy|deployment|deployments|deploys|infra|infrastructure|terraform|k8s|kubernetes|helm|charts?|ansible|hosting|cicd|ci)([/._-]|$)"
+        "(^|[^a-z0-9])(deploy|deployment|deployments|deploys|infra|infrastructure|terraform|k8s|kubernetes|helm|charts?|ansible|hosting|cicd|ci)([^a-z0-9]|$)",
+        "(^|/)(template\\.ya?ml|samconfig\\.toml|Caddyfile|heroku\\.yml|crontab|playbook[^/]*\\.ya?ml)$",
+        "\\.(tf\\.json|tofu|hcl)$",
+        "(^|/)(Makefile|Fastfile|eas\\.json|prometheus[^/]*\\.ya?ml|instrumentation\\.[jt]s|sentry\\.[^/]*\\.[jt]s)$",
+        "(^|/)[^/]*\\.conf$"
+      ],
+      "content": [
+        "AWSTemplateFormatVersion|\\bType:\\s*[\"\\']?AWS::",
+        "^\\s*apiVersion:\\s*\\S+",
+        "\\baws-cdk-lib\\b"
       ]
     },
     "dependency": {
@@ -224,8 +281,9 @@
         "(^|/)\\.github/dependabot\\.ya?ml$"
       ],
       "content": [
-        "<script[^>]+src=[\"\\']?(https?:)?//"
-      ]
+        "<script\\b[^<>]{1,500}\\bsrc=[\"\\']?(https?:)?//"
+      ],
+      "weak": true
     },
     "stack:nextjs": {
       "paths": [
@@ -266,7 +324,7 @@
         "^vercel$"
       ],
       "content": [
-        "\\b(VERCEL_(ENV|URL|TOKEN|PROJECT_ID|ORG_ID)|vercel (deploy|pull|build|--prod))\\b"
+        "\\bVERCEL_[A-Z_]+\\b|\\bvercel\\.app\\b|\\bvercel (deploy|pull|build|--prod)\\b"
       ],
       "scope": "project"
     },
@@ -296,10 +354,13 @@
       "declared_only": "Task type REFACTOR"
     },
     "removal": {
-      "change": "deleted file"
+      "change": "files or lines removed",
+      "content": [
+        "\\bdrop\\s+(table|column|policy|function|view|materialized|index|type|trigger|schema|role)\\b"
+      ]
     },
     "new-system-or-module": {
-      "change": "file in a new top-level folder"
+      "change": "file in a new module folder"
     },
     "new-infrastructure": {
       "paths": [
@@ -307,10 +368,17 @@
         "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
         "\\.(tf|bicep)$",
         "(^|/)(serverless\\.(ya?ml|ts)|cdk\\.json|Pulumi[^/]*\\.ya?ml|nginx[^/]*\\.conf|wrangler\\.(toml|jsonc?)|fly\\.toml|render\\.ya?ml)$",
-        "(^|[/._-])(infra|infrastructure|terraform|k8s|kubernetes|helm|charts?|queues?|cache|caching|cdn|redis)([/._-]|$)"
+        "(^|[^a-z0-9])(infra|infrastructure|terraform|k8s|kubernetes|helm|charts?|queues?|cache|caching|cdn|redis)([^a-z0-9]|$)",
+        "(^|/)(template\\.ya?ml|samconfig\\.toml|Caddyfile|heroku\\.yml|crontab|playbook[^/]*\\.ya?ml)$",
+        "\\.(tf\\.json|tofu|hcl)$"
       ],
       "content": [
-        "\\b(new Redis|createQueue|new Queue|new Worker|kafka|rabbitmq|amqp|sqs|pubsub|cloudfront|elasticache|memcached?|pgmq|pg_cron|cron\\.schedule)\\b"
+        "\\b(new Redis|createQueue|new Queue|new Worker|kafka|rabbitmq|amqp|sqs|pubsub|cloudfront|elasticache|memcached?|pgmq|pg_cron|cron\\.schedule)\\b",
+        "AWSTemplateFormatVersion|\\bType:\\s*[\"\\']?AWS::",
+        "^\\s*apiVersion:\\s*\\S+",
+        "\\baws-cdk-lib\\b",
+        "\"crons\"",
+        "@shared_task\\b"
       ],
       "packages": [
         "^(redis|ioredis|bull|bullmq|amqplib|kafkajs|celery|rq|memcached|predis/predis)$",
@@ -319,7 +387,7 @@
     },
     "significant-decision": {
       "paths": [
-        "(^|[/._-])(adrs?|decisions?|decision-log|rfcs?)([/._-]|$)"
+        "(^|[^a-z0-9])(adrs?|decisions?|decision-log|rfcs?)([^a-z0-9]|$)"
       ]
     },
     "substantial-ui": {
@@ -327,7 +395,8 @@
     },
     "file-upload": {
       "paths": [
-        "(^|[/._-])(uploads?|uploader|attachments?|dropzone|imports?|storage|buckets?)([/._-]|$)"
+        "(^|[^a-z0-9])(uploads?|uploader|attachments?|dropzone|imports?|storage|buckets?)([^a-z0-9]|$)",
+        "(upload)"
       ],
       "content": [
         "multipart/form-data",
@@ -337,9 +406,12 @@
         "\\b(move_uploaded_file|multer|busboy|formidable|UploadFile|MultipartFile|IFormFile|dropzone|uploadthing|createSignedUploadUrl|createPresignedPost|getSignedUrl|putObject|PutObjectCommand)\\b",
         "\\bstorage\\s*\\.\\s*(from|objects|buckets)\\b",
         "\\brequest\\.(files|FILES)\\b",
-        "\\bupload\\w*\\(",
         "\\binput\\w*\\.files\\b",
-        "\\.files\\[\\d"
+        "\\.files\\[\\d",
+        "\\b(FormFile|ParseMultipartForm|UploadedFile|FileField|ImageField|has_(one|many)_attached|FileReader|readAsDataURL|ImagePicker|FilePicker|PhotosPicker|PHPicker\\w*|UIImagePicker\\w*|DocumentPicker|launchImageLibrary\\w*)\\b",
+        "[>.](file|hasFile|allFiles)\\([\"\\']",
+        "put_?object|presigned_?(post|url)|upload_?file(obj)?",
+        "upload\\w{0,40}\\("
       ],
       "packages": [
         "^(multer|busboy|formidable|uploadthing|react-dropzone|python-multipart|express-fileupload|tus-js-client)$",
@@ -348,11 +420,13 @@
     },
     "money": {
       "paths": [
-        "(^|[/._-])(billing|payments?|pay|checkout|invoices?|invoicing|subscriptions?|pricing|prices?|plans?|orders?|cart|refunds?|wallets?|payouts?|credits?|coupons?|discounts?|tax|taxes|ledger|transactions?|pagos?|facturas?)([/._-]|$)"
+        "(^|[^a-z0-9])(billing|payments?|pay|checkout|invoices?|invoicing|subscriptions?|pricing|prices?|plans?|orders?|cart|refunds?|wallets?|payouts?|credits?|coupons?|discounts?|tax|taxes|ledger|transactions?|pagos?|facturas?)([^a-z0-9]|$)",
+        "(payment|invoice|checkout|billing)"
       ],
       "content": [
-        "(?<![a-z])(amount|unit_?amount|amount_?cents|price|price_?cents|currency|sub_?total|total_?amount|balance|payment_?intent|invoice|refund|payout|tax_?rate|precio|importe)(?![a-z])",
-        "\\b(stripe|paypal|paddle|lemonsqueezy|mercadopago|adyen|braintree|wompi|epayco|payu)\\b"
+        "(?:(?<![a-z])|(?-i:(?<=[a-z0-9])(?=[A-Z])))(amount|unit_?amount|amount_?cents|price|price_?cents|currency|sub_?total|total_?amount|balance|payment_?intent|invoice|refund|payout|tax_?rate|precio|importe|total|fee|cents|payment|valor|saldo|pago|cobro|factura)(?:s?(?![a-z])|(?-i:s?(?=[A-Z])))",
+        "\\b(stripe|paypal|paddle|lemonsqueezy|mercadopago|adyen|braintree|wompi|epayco|payu)\\b",
+        "\\b(StoreKit|BillingClient|InAppPurchase|SKProduct)\\b"
       ],
       "packages": [
         "^(stripe|braintree|square|mercadopago|razorpay|paypal.*|dinero\\.js|money|stripe/stripe-php)$",
@@ -364,7 +438,7 @@
     },
     "exception": {
       "paths": [
-        "(^|[/._-])(waivers?|exceptions?|allowlists?|baselines?|suppressions?)([/._-]|$)",
+        "(^|[^a-z0-9])(waivers?|exceptions?|allowlists?|baselines?|suppressions?)([^a-z0-9]|$)",
         "(^|/)(\\.gitleaksignore|\\.trivyignore|\\.snyk|\\.semgrepignore)$"
       ],
       "content": [
@@ -377,7 +451,7 @@
     "dynamic-test": {
       "paths": [
         "(^|/)(playwright|cypress|wdio|nightwatch|k6|artillery)[^/]*\\.(config\\.)?[cm]?[jt]s$",
-        "(^|[/._-])(e2e|end-to-end|cypress|playwright|dast|zap|smoke|integration-?tests?|load-?tests?)([/._-]|$)"
+        "(^|[^a-z0-9])(e2e|end-to-end|cypress|playwright|dast|zap|smoke|integration-?tests?|load-?tests?)([^a-z0-9]|$)"
       ],
       "content": [
         "\\b(page\\.goto|cy\\.visit|supertest|TestClient|webdriver)\\b",
@@ -394,7 +468,7 @@
     },
     "planning": {
       "paths": [
-        "(^|[/._-])(plans?|planning|roadmap|backlog|implementation-plan)([/._-]|$)",
+        "(^|[^a-z0-9])(plans?|planning|roadmap|backlog|implementation-plan)([^a-z0-9]|$)",
         "(^|/)registers/tasks/"
       ]
     },
@@ -404,12 +478,12 @@
     "release": {
       "paths": [
         "(^|/)(CHANGELOG|RELEASES?|HISTORY)[^/]*$",
-        "(^|[/._-])(releases?|release-notes|releasing)([/._-]|$)"
+        "(^|[^a-z0-9])(releases?|release-notes|releasing)([^a-z0-9]|$)"
       ]
     },
     "milestone": {
       "paths": [
-        "(^|[/._-])(milestones?)([/._-]|$)"
+        "(^|[^a-z0-9])(milestones?)([^a-z0-9]|$)"
       ]
     },
     "ci-outage": {
@@ -417,7 +491,7 @@
     },
     "incident": {
       "paths": [
-        "(^|[/._-])(incidents?|post-?mortems?|runbooks?|outages?)([/._-]|$)"
+        "(^|[^a-z0-9])(incidents?|post-?mortems?|runbooks?|outages?)([^a-z0-9]|$)"
       ]
     },
     "dead-code": {
@@ -425,12 +499,12 @@
     },
     "cost-analysis": {
       "paths": [
-        "(^|[/._-])(costs?|cost-analysis|budgets?)([/._-]|$)"
+        "(^|[^a-z0-9])(costs?|cost-analysis|budgets?)([^a-z0-9]|$)"
       ]
     },
     "standards-assessment": {
       "paths": [
-        "(^|[/._-])(compliance|standards-?assessment|statement-of-applicability)([/._-]|$)"
+        "(^|[^a-z0-9])(compliance|standards-?assessment|statement-of-applicability)([^a-z0-9]|$)"
       ]
     },
     "harness": {
@@ -631,7 +705,7 @@
     {
       "name": "Terraform",
       "paths": [
-        "\\.(tf)$"
+        "\\.(tf|tf\\.json|tofu)$"
       ]
     },
     {
@@ -805,9 +879,9 @@
       ]
     },
     {
-      "name": "PostgreSQL outside Supabase",
+      "name": "PostgreSQL outside Supabase (K060 applies in part: declare stack:supabase)",
       "packages": [
-        "^(pg|postgres|psycopg\\w*|asyncpg)$"
+        "^(pg|postgres|psycopg[\\w-]*|asyncpg)$"
       ],
       "covered_by": "stack:supabase"
     },
@@ -881,8 +955,11 @@
     {
       "name": "Kubernetes or Helm",
       "paths": [
-        "(^|[/._-])(k8s|kubernetes|helm)([/._-]|$)",
+        "(^|[^a-z0-9])(k8s|kubernetes|helm)([^a-z0-9]|$)",
         "(^|/)Chart\\.yaml$"
+      ],
+      "content": [
+        "^\\s*apiVersion:\\s*\\S+\\s*\\n\\s*kind:|^\\s*kind:\\s*\\S+\\s*\\n\\s*apiVersion:"
       ]
     },
     {
@@ -918,7 +995,11 @@
     {
       "name": "AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild)",
       "paths": [
-        "(^|/)(cdk\\.json|samconfig\\.toml|serverless\\.(ya?ml|ts)|amplify\\.ya?ml|buildspec[^/]*\\.ya?ml|appspec\\.ya?ml)$"
+        "(^|/)(cdk\\.json|samconfig\\.toml|serverless\\.(ya?ml|ts)|amplify\\.ya?ml|buildspec[^/]*\\.ya?ml|appspec\\.ya?ml)$",
+        "(^|/)(template\\.ya?ml$|cloudformation/)"
+      ],
+      "content": [
+        "AWSTemplateFormatVersion"
       ]
     },
     {
@@ -974,6 +1055,145 @@
       "paths": [
         "\\.(pbix|pbip|tmdl|dax)$"
       ]
+    },
+    {
+      "name": "Travis, Drone, Buildkite or Cloud Build",
+      "paths": [
+        "(^|/)(\\.travis\\.yml|\\.drone\\.yml|cloudbuild[^/]*\\.ya?ml)$",
+        "(^|/)\\.buildkite/"
+      ]
+    },
+    {
+      "name": "Railway, Heroku or App Engine",
+      "paths": [
+        "(^|/)(railway\\.(json|toml)|app\\.ya?ml|heroku\\.yml|Procfile)$"
+      ]
+    },
+    {
+      "name": "Pulumi",
+      "paths": [
+        "(^|/)Pulumi[^/]*\\.ya?ml$"
+      ]
+    },
+    {
+      "name": "Ansible",
+      "paths": [
+        "(^|/)(ansible/|playbook[^/]*\\.ya?ml$)"
+      ]
+    },
+    {
+      "name": "WordPress",
+      "paths": [
+        "(^|/)wp-(content/|config\\.php)"
+      ]
+    },
+    {
+      "name": "SQL Server",
+      "packages": [
+        "^(mssql|pyodbc|tedious)$"
+      ]
+    },
+    {
+      "name": "Oracle Database",
+      "packages": [
+        "^(oracledb|cx-oracle)$"
+      ]
+    },
+    {
+      "name": "Neon, PlanetScale or Turso",
+      "packages": [
+        "^(@neondatabase/|@planetscale/database$|@libsql/client$)"
+      ]
+    },
+    {
+      "name": "Convex or Appwrite",
+      "packages": [
+        "^(convex|appwrite|node-appwrite)$"
+      ]
+    },
+    {
+      "name": "Cassandra",
+      "packages": [
+        "^cassandra-driver$"
+      ]
+    },
+    {
+      "name": "Elasticsearch or OpenSearch",
+      "packages": [
+        "^(@elastic/|@opensearch-project/|elasticsearch$)"
+      ]
+    },
+    {
+      "name": "Queues (Kafka, RabbitMQ, BullMQ, Celery)",
+      "packages": [
+        "^(kafkajs|amqplib|pika|bull|bullmq|celery)$"
+      ]
+    },
+    {
+      "name": "Memcached",
+      "packages": [
+        "^(memcached|memjs|pymemcache)$"
+      ]
+    },
+    {
+      "name": "Cloudinary or MinIO",
+      "packages": [
+        "^(cloudinary|minio)$"
+      ]
+    },
+    {
+      "name": "Sign-in provider (WorkOS, Okta, Keycloak, Kinde, Stytch)",
+      "packages": [
+        "^(@workos-inc/|@okta/|@kinde-oss/|keycloak-js$|stytch$)"
+      ]
+    },
+    {
+      "name": "Lucia or django-allauth",
+      "packages": [
+        "^(lucia|django-allauth)$"
+      ]
+    },
+    {
+      "name": "Gatsby",
+      "packages": [
+        "^gatsby$"
+      ]
+    },
+    {
+      "name": "Preact",
+      "packages": [
+        "^preact$"
+      ]
+    },
+    {
+      "name": "Capacitor or Ionic",
+      "packages": [
+        "^(@capacitor/core$|@ionic/)"
+      ]
+    },
+    {
+      "name": "hapi",
+      "packages": [
+        "^@hapi/hapi$"
+      ]
+    },
+    {
+      "name": "Streamlit",
+      "packages": [
+        "^streamlit$"
+      ]
+    },
+    {
+      "name": "Starlette",
+      "packages": [
+        "^starlette$"
+      ]
+    },
+    {
+      "name": "CodeIgniter, Slim, CakePHP or Yii",
+      "packages": [
+        "^(codeigniter4/|slim/slim$|cakephp/cakephp$|yiisoft/)"
+      ]
     }
   ],
   "text_types": [
@@ -989,6 +1209,14 @@
     "svg",
     "map",
     "pdf"
+  ],
+  "lock_files": [
+    "package-lock.json",
+    "npm-shrinkwrap.json",
+    "pnpm-lock.yaml",
+    "packages.lock.json",
+    "bun.lock",
+    "Package.resolved"
   ],
   "plain_types": [
     "md",
