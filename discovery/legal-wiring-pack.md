@@ -117,3 +117,19 @@ Apply the approved groups on this branch, run `kb_check.py` and the self-tests, 
 **Decision G2 (discovery step):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
 
 **Decision G3 (register layout and check):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
+
+## Addendum: G4, three improvements after the independent review
+
+**Prepared:** 2026-12-29, after the review of b91453a. **Outcome:** pending. Nothing below is applied, and none of it holds up G1 to G3. The code fixes from the same review are within G3 and are listed in the decision log.
+
+| # | Target | Change | Why |
+|---|---|---|---|
+| N4 | CHK-LEGAL-REGISTER | WARN when the register has no "Facts" section, or an entry with status APPLIES has an empty Control or Evidence cell. The PASS message becomes "every decided entry says who and when, and no review is overdue; this says nothing about legal compliance" | "Complete and current" says more than the check verifies, and LEGAL-OBL-001 requires the facts, the control and the evidence |
+| N7 | K070 step 5 | Add: "Read K056 when a register exists or a legal gap is found." | The step refers to LEGAL-OBL-003, whose table is only in K056 |
+| N8 | K099 T1, item 16 | Add the state of the obligations register | K070 now requires it to be reported, and the report template has no place for it |
+
+**Files:** `kb/tools/check_outputs.py`, `kb/07-checks/check-catalog.md`, `kb/05-playbooks/project-discovery.md`, `kb/06-schemas/report-templates.md`, the decision log and this pack.
+
+**Evidence basis (AI-INSTR-004):** `reported` (independent review). No trial ran.
+
+**Decision G4 (N4, N7 and N8):** ☐ Approve ☐ Reject — *Notes:*
