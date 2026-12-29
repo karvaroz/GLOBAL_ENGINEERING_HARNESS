@@ -2103,3 +2103,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 2a46a31..d14aeee: approve, no findings |
 | Decision ID | Assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders and these last rows |
 | Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Approve, merge, push") |
+
+## D-NEXT — Legal, privacy and regulatory compliance (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/legal-compliance-pack.md` · **Decision:** "Approve G1 to G5. Apply all five on this branch and get an independent review; no merge or push", in answer to "Which groups do you approve, valid until the end of today?"; approval expires 2026-12-29 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T10:22-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| Reopens D-56 for GAP-PRIV | Consent, data-subject requests and transfers are now covered as system capabilities; impact assessments stay closed by design |
+| K050 1.0.0 → 2.0.0 (G1) | PRIV-DATA-007 to -009 MUST, PRIV-DATA-010 SHOULD |
+| K027 1.0.0 → 2.0.0 (G1) | OBS-IR-004: detection time and reporting deadline |
+| K056 1.0.0, new (G2) | LEGAL-OBL-001 to -003, LEGAL-DOC-001, LEGAL-IP-001, LEGAL-SALE-001, LEGAL-MKT-001 MUST; LEGAL-DOC-002 SHOULD |
+| Domain code `LEGAL` (G2) | `vocabularies.json`, `common.defs.schema.json`, K013 3.1.0 → 3.2.0 |
+| K017 1.0.1 → 1.1.0, K051 2.1.0 → 2.2.0 (G2) | Home of the obligations register |
+| K115 1.0.0, new (G3) | Colombia reference: dated facts and four points not established |
+| K071 8.0.0 → 9.0.0, K084 3.0.0 → 4.0.0, K070 2.0.0 → 2.1.0 (G4) | Area K, `legal` facet and ASSESS row, discovery item 16 |
+| K045 5.0.1 → 6.0.0 (G5) | Legal condition in QA-REL-001 |
+| K000 3.0.0 → 3.1.0, `README.md`, gap register | 493 rules, 432 MUST and 61 SHOULD. `dist/adapters/` checked: a fresh generation is identical, so it did not change |
+| `kb/tools/kb_check.py` | Amendment: the file was missing from the pack. "Yes, add LEGAL (Recommended)", in answer to a question naming lines 18 and 19, valid until the end of 2026-12-29; transcribed at 2026-12-29T10:24-05:00 (system clock). `LEGAL` added to the domain and rule-reference patterns |
+| Evidence basis (AI-INSTR-004) | `reported`. No trial ran, so the effect is unproven |
+| Status | Applied on a branch. Not merged or pushed; that needs its own approval |

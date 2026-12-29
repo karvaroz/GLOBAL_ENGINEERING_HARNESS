@@ -6,12 +6,12 @@ domains: [GOV, ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K099]
 related: [K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K084]
-sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-109]
+sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-109, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -92,7 +92,7 @@ Record each item with an evidence reference, or mark it **UNKNOWN**:
 13. Existing tests and test coverage.
 14. Existing documentation and engineering conventions.
 15. Logging, monitoring and error handling.
-16. Data protection and privacy: what personal or sensitive data is processed and where it is stored.
+16. Data protection and privacy: what personal or sensitive data is processed and where it is stored; the countries where the product is offered and the third parties that receive personal data, as far as the repository shows them.
 
 Also record where the documentation and the implementation disagree.
 

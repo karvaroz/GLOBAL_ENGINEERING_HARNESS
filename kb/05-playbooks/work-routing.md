@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 4.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
-related: [K000, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114]
+related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -124,6 +124,7 @@ Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it 
 | A test plan from existing requirements | K076 |
 | Architecture, provider or cost overview | K078 |
 | A confusing, inconsistent or unattractive interface | K079. If the user wants it changed and not only reviewed, state both routes: ASSESS now, then DESIGN_FIRST or STANDARD for the proposals they pick |
+| Legal, privacy or compliance review | K071, limited with `focus_areas` to area K |
 | Slow or heavy behaviour | K071 area E only, with the `performance` facet. Measure before proposing a change |
 | An audit of one subject with no row here (code quality, data, functionality or business logic, tests, delivery, frontend, documentation) | K071, limited with `focus_areas` |
 | A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007). K070 is not needed |
@@ -141,6 +142,7 @@ Load only the rows that apply. Several usually do. A facet applies when the chan
 | `data` | Tables, migrations, queries or access policies | K041, K034 |
 | `auth` | Sign-in, sessions, roles or permissions | K032, K033, K034 |
 | `personal-data` | Personal or sensitive data, including uploaded files | K050, K036 |
+| `legal` | Published legal texts, consent, sales or subscriptions, promotional messages, trackers, ownership of code or assets, or a new country | K056, K050; also K115 for Colombia |
 | `integration` | A third-party service or webhook | K038, K049, K052 |
 | `backend` | Jobs, queues, server functions or money | K055, K038 |
 | `performance` | Speed, load or capacity as a goal | K046 |

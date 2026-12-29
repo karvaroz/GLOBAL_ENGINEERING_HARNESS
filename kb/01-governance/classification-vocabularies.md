@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.1.0
+version: 3.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -102,6 +102,10 @@ How many runs support a value is expressed through `confidence`: one pair of run
 
 - **complexity:** LOW, MEDIUM, HIGH. Measures risk and difficulty.
 - **effort:** S, M, L, XL. Measures size. No time units.
+
+## Domain codes
+
+`vocabularies.json` lists the domain codes. `PRIV` covers personal data; `LEGAL` (D-NEXT) covers obligations, published legal texts, ownership, sales terms and promotional messages (K056).
 
 ## Domain enumerations (kept verbatim from their sources)
 

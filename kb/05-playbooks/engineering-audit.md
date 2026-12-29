@@ -6,12 +6,12 @@ domains: [GOV, SEC, CQ, QA, PERF]
 scope: universal
 modes: [brownfield-audit]
 status: approved
-version: 8.0.0
+version: 9.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K070, K012, K013, K030, K031, K032, K033, K034, K035, K036, K037, K038, K041, K045, K046, K048, K049, K062, K090, K091, K095, K099, K022, K110]
-related: [K072, K073, K074, K079, K075]
-sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-111, decision-log D-112, decision-log D-113, decision-log D-115]
+related: [K056, K115, K072, K073, K074, K079, K075]
+sources: [D03, D12, duplicate-analysis DUP-02, decision-log D-104, decision-log D-107, decision-log D-108, decision-log D-111, decision-log D-112, decision-log D-113, decision-log D-115, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -19,7 +19,7 @@ supersedes: []
 
 ## Purpose
 
-Run an independent, read-only engineering assessment of an existing project across every domain it has: architecture and code quality, security, data integrity, functionality, performance, testing, DevOps, frontend, UX and accessibility, and documentation. It is the entry point for general audits: it runs the specialist audits as sub-assessments and ends in one report, one set of findings, a coverage table and one prioritized remediation plan. It applies to any stack, including projects built with AI assistance ('vibe coding', D03).
+Run an independent, read-only engineering assessment of an existing project across every domain it has: architecture and code quality, security, data integrity, functionality, performance, testing, DevOps, frontend, UX and accessibility, documentation, and legal and compliance. It is the entry point for general audits: it runs the specialist audits as sub-assessments and ends in one report, one set of findings, a coverage table and one prioritized remediation plan. It applies to any stack, including projects built with AI assistance ('vibe coding', D03).
 
 ## When to use
 
@@ -34,7 +34,7 @@ For any general audit, health check, or full or comprehensive review of an exist
 | `repo_path` | yes | Project root |
 | `audit_depth` | no | `quick`, `comprehensive` (default) or `deep` (step 2) |
 | `authorized_environments` | no | Environments where dynamic tests are permitted (GOV-AUTH-003) |
-| `focus_areas` | no | Subset of areas A–J |
+| `focus_areas` | no | Subset of areas A–K |
 | `exclusions` | no | Areas not to investigate (GOV-PRIN-014) |
 
 ## Required context
@@ -52,6 +52,8 @@ Load these KB documents, plus their `depends_on` closure: K070, K012, K013, K030
 | The project has an LLM or agent feature | K054 Part B |
 | The project has a user interface | K042, K043, K044 |
 | Area J is in scope | K051 |
+| Area K is in scope | K056, K050 |
+| Area K is in scope, and Colombia is among the recorded or proposed jurisdictions | K115 |
 | `audit_depth` is `comprehensive` or `deep` | K053; each sub-assessment playbook of step 2, with its closure, in the session that runs it |
 
 ## Governing rules
@@ -100,6 +102,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | AI-SPEND-004 | concurrency limit |
 | AI-LLMSEC-009 | run limits |
 | GOV-DOD-003 | unfinished work is reported as such |
+| LEGAL-OBL-002 | no claim of legal compliance |
+| LEGAL-DOC-001 | legal texts against the system |
 
 ## Allowed actions
 
@@ -117,7 +121,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ## Procedure
 
 1. **Discover once.** Run **K070** with the `audit` extension, plus `security` in every depth except `quick`, and `ux` where there is an interface. Every sub-assessment reuses this one report and re-verifies only the facts it relies on. Load the technology profiles (K061) that match the discovered stack, and apply their rules with the standards (GOV-PROF-001).
-2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–J, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). Where K079 does not run, as in `quick`, or has failed for good or reached a run limit (see the reasons below), this session captures them within its own run limits (AI-LLMSEC-009). In the second case, the coverage row of area I keeps the reason K079 stopped and is at most PARTIAL. Where it runs, the capture belongs to its assignment: give the address to the K079 session if it can still take messages; otherwise, start a new K079 session once the first has ended. The new session's assignment record names the instance and the existing report, and covers only the capture and what it changes. Without subagents, the session working through the briefs does the same under the K079 brief. K079 then checks its code-based findings against the screens and updates its own report, and step 5 waits for it. If the user names no instance, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
+2. **Plan the coverage.** Take `audit_depth` from the request; when it is not stated, use `comprehensive` and do not ask. Write the coverage table (K099 T2 item 14) with one row per area A–K, and one more for each technology-specific domain discovery found. Tell the user the plan in a few lines: the sub-assessments, the model tier of each, and what will not be verified. When area I is in scope, the project has an interface and `authorized_environments` names no running instance of it, ask for one in the same message: a local or staging address the user authorizes (GOV-AUTH-003). Say that without it area I is at most PARTIAL. Continue without waiting, unless the plan would exceed the owner's concurrency limit (AI-SPEND-004). If the user names an instance before step 5, the screens are captured then (K079 step 2). Where K079 does not run, as in `quick`, or has failed for good or reached a run limit (see the reasons below), this session captures them within its own run limits (AI-LLMSEC-009). In the second case, the coverage row of area I keeps the reason K079 stopped and is at most PARTIAL. Where it runs, the capture belongs to its assignment: give the address to the K079 session if it can still take messages; otherwise, start a new K079 session once the first has ended. The new session's assignment record names the instance and the existing report, and covers only the capture and what it changes. Without subagents, the session working through the briefs does the same under the K079 brief. K079 then checks its code-based findings against the screens and updates its own report, and step 5 waits for it. If the user names no instance, the coverage row of area I says that it was asked for and not provided, or that nobody could be asked (an unattended run).
 
 | Depth | What runs | Use it for |
 |---|---|---|
@@ -131,7 +135,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 | Sub-assessment | Takes over | Stays with this playbook |
 |---|---|---|
-| K072 (with K073 in `deep`) | Area B | API contracts (K040) |
+| K072 (with K073 in `deep`) | Area B | API contracts (K040); area K |
 | K074 | Dead, unreachable, unwired and duplicated code in area A; disconnected features in area D | The rest of areas A and D |
 | K079 | Area I | Area H |
 
@@ -156,7 +160,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | Area | What to assess | Standards |
 |---|---|---|
 | A. Architecture and code quality | Consistency; separation of responsibilities; modularity; reusability; duplication; dead or unreachable code; functions with no identifiable callers (**candidates only**: K074); unused dependencies; missing error handling; tight coupling; module boundaries and circular dependencies (ARC-DES-013); file and folder organization; excessive complexity; naming and conventions; type safety; dependency management and outdated packages; configuration management; technical debt. Judge structure by CQ-QUAL-007, and do not recommend rewrites for stylistic reasons. Fill the standards enforcement table below. | K030, K031 |
-| B. Security | Application, API, database, secrets and configuration, infrastructure and deployment; privacy; LLM and agent features | K032–K038, K040, K050, K054 Part B |
+| B. Security | Application, API, database, secrets and configuration, infrastructure and deployment; access to personal data and its exposure (its lawful use is area K); LLM and agent features | K032–K038, K040, K050, K054 Part B |
 | C. Database and data integrity | Schema, constraints, indexes, validation, consistency, access, migration safety and rollback, transactions and concurrency, backup and recovery, retention | K041, K034 |
 | D. Functionality and business logic (D12 only) | Actual workflows; incomplete or broken functionality; authorization at every operation; invalid state transitions; duplicate submissions and race conditions; calculations and critical rules; frontend/backend inconsistencies; disconnected features | K038 SEC-BIZ-001, K045 |
 | E. Performance and reliability | Query efficiency, N+1, missing indexes, pagination, caching, API response times, unnecessary network requests, large frontend bundles, images, memory and CPU, background processing and queue requirements, concurrency and race conditions, timeouts, retries, failure recovery, scalability bottlenecks. Identify measurable improvements; if measurements are unavailable, recommend how to obtain them. | K046, K055 |
@@ -165,6 +169,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | H. Frontend | Component structure; state handling; data fetching; client-side error handling; type safety across the API boundary | K042 |
 | I. UX and accessibility | User journeys; navigation; consistency; forms; loading, empty, error and success states; responsive behaviour; accessibility. When no running interface was reached (UX-UI-011), `coverage_status` is at most PARTIAL | K043, K044 |
 | J. Documentation | Setup instructions (DOC-ENG-008); architecture and API documentation; operating procedures; agreement between documentation and code | K051 |
+| K. Legal and compliance | Obligations register; published legal texts against the system; consent; data-subject requests; third parties that receive personal data; trackers; ownership of code and assets; sales and subscriptions; promotional messages. End the area with the questions for counsel (LEGAL-OBL-002). Parts the project does not have are NOT_APPLICABLE with a reason | K056, K050, K115 for Colombia |
 
    A standard that the Conditional context table lists is loaded only when its condition holds.
 
@@ -216,10 +221,11 @@ Default locations apply only where the project has no owner artifact for that in
 
 ## Completion criteria
 
-- [ ] All in-scope areas A–J are assessed or justified as N/A
-- [ ] Every area A–J has a coverage row with its status, reason and number of findings
+- [ ] All in-scope areas A–K are assessed or justified as N/A
+- [ ] Every area A–K has a coverage row with its status, reason and number of findings
 - [ ] Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2
 - [ ] Area A has its standards enforcement table, or its coverage row says why not
+- [ ] Area K lists the questions for counsel, or says that there are none
 - [ ] Every finding has evidence, severity and confidence
 - [ ] No duplicate findings
 - [ ] Severity levels are reasonable
@@ -240,6 +246,7 @@ Use **T2** with a **T4** executive summary. Add:
 - testing gaps;
 - immediate actions;
 - items needing access;
+- the questions for counsel from area K;
 - estimated remediation complexity.
 
 Closing principle (D12, verbatim): *Understand before changing. Evidence over assumptions.*
@@ -250,7 +257,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
 {
   "id": "SK-engineering-audit",
   "name": "Engineering Audit",
-  "purpose": "Run an independent, read-only engineering assessment of an existing project across every domain it has: architecture and code quality, security, data integrity, functionality, performance, testing, DevOps, frontend, UX and accessibility, and documentation. It is the entry point for general audits: it runs the specialist audits as sub-assessments and ends in one report, one set of findings, a coverage table and one prioritized remediation plan. It applies to any stack, including projects built with AI assistance ('vibe coding', D03).",
+  "purpose": "Run an independent, read-only engineering assessment of an existing project across every domain it has: architecture and code quality, security, data integrity, functionality, performance, testing, DevOps, frontend, UX and accessibility, documentation, and legal and compliance. It is the entry point for general audits: it runs the specialist audits as sub-assessments and ends in one report, one set of findings, a coverage table and one prioritized remediation plan. It applies to any stack, including projects built with AI assistance ('vibe coding', D03).",
   "when_to_use": "For any general audit, health check, or full or comprehensive review of an existing project, whatever words the user uses and even when an installed skill offers one. The user names no domains: the playbook covers all of them and runs K072, K073, K074 and K079 itself where they apply. When the request names a single subject, use the playbook for that subject if there is one; otherwise use this one, limited with `focus_areas`.",
   "modes": [
     "brownfield-audit"
@@ -283,7 +290,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
   ],
   "inspection_procedure": [
     "K070 with the audit, security and ux extensions, once",
-    "Areas A–J",
+    "Areas A–K",
     "Sub-assessments K072, K073, K074 and K079, by audit depth"
   ],
   "required_evidence": [
@@ -330,7 +337,9 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "AI-SPEND-002",
     "AI-SPEND-004",
     "AI-LLMSEC-009",
-    "GOV-DOD-003"
+    "GOV-DOD-003",
+    "LEGAL-OBL-002",
+    "LEGAL-DOC-001"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",
@@ -355,10 +364,11 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "Report"
   ],
   "validation_requirements": [
-    "All in-scope areas A–J are assessed or justified as N/A",
-    "Every area A–J has a coverage row with its status, reason and number of findings",
+    "All in-scope areas A–K are assessed or justified as N/A",
+    "Every area A–K has a coverage row with its status, reason and number of findings",
     "Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2",
     "Area A has its standards enforcement table, or its coverage row says why not",
+    "Area K lists the questions for counsel, or says that there are none",
     "Every finding has evidence, severity and confidence",
     "No duplicate findings",
     "Severity levels are reasonable",
@@ -391,7 +401,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     },
     {
       "name": "focus_areas",
-      "description": "Subset of areas A–J",
+      "description": "Subset of areas A–K",
       "required": false
     },
     {

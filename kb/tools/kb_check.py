@@ -15,8 +15,8 @@ RULE_FIELDS = ['Concepts', 'Sources', 'Origin', 'Status', 'Verification', 'Enfor
 FM_REQUIRED = ['id', 'title', 'layer', 'domains', 'scope', 'modes', 'status', 'version', 'owner',
                'last_reviewed', 'depends_on', 'related', 'sources', 'supersedes']
 FM_LISTS = {'domains', 'modes', 'depends_on', 'related', 'sources', 'supersedes'}
-DOMAIN_RE = re.compile(r'^(GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|PLAN|CQ)(-[A-Z0-9]+)*$')
-RULE_REF = re.compile(r'\b((?:GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|PLAN|CQ)(?:-[A-Z0-9]+)*-[0-9]{3})\b')
+DOMAIN_RE = re.compile(r'^(GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|LEGAL|PLAN|CQ)(-[A-Z0-9]+)*$')
+RULE_REF = re.compile(r'\b((?:GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|LEGAL|PLAN|CQ)(?:-[A-Z0-9]+)*-[0-9]{3})\b')
 
 
 class Report:

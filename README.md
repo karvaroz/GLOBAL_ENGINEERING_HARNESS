@@ -207,19 +207,19 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 84 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **481 approved rules: 422 MUST and 59 SHOULD**.
+The KB has 86 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **493 approved rules: 432 MUST and 61 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
 | 1 Governance | `01-governance` | 8 | 84 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
-| 3 Standards | `03-standards` | 26 | 259 | Rules by engineering domain |
+| 3 Standards | `03-standards` | 27 | 271 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 7 | 76 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 15 | 0 | Procedures that cite rules |
 | 6 Schemas | `06-schemas` | 13 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
-| 8 References | `08-references` | 4 | 0 | External standards, tools, patterns |
+| 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
 
 ### Design constraints
 
@@ -243,6 +243,7 @@ That dependency set varies a lot. Discovery (K070) pulls in 6 documents, impleme
 | Code quality and review | [K031](kb/03-standards/code-quality-and-maintainability.md), [K024](kb/02-lifecycle/code-review.md), [K025](kb/02-lifecycle/independent-verification.md) |
 | Security | [K032](kb/03-standards/security/security-baseline.md) baseline, [K033](kb/03-standards/security/authentication-and-sessions.md) authentication, [K034](kb/03-standards/security/authorization-and-access-control.md) authorization, [K035](kb/03-standards/security/input-handling-and-injection.md) input, [K036](kb/03-standards/security/secrets-cryptography-and-environments.md) secrets, [K037](kb/03-standards/security/supply-chain-security.md) supply chain, [K038](kb/03-standards/security/logging-errors-and-abuse-resistance.md) logging, [K039](kb/03-standards/security/threat-modeling.md) threat modeling |
 | Backend, API and data | [K055](kb/03-standards/backend-engineering.md), [K040](kb/03-standards/api-engineering.md), [K041](kb/03-standards/database-engineering.md), [K050](kb/03-standards/privacy-and-data-protection.md) privacy |
+| Legal and compliance | [K056](kb/03-standards/legal-and-regulatory-compliance.md), [K050](kb/03-standards/privacy-and-data-protection.md) privacy |
 | Frontend and UX | [K042](kb/03-standards/frontend-engineering.md), [K043](kb/03-standards/ux-ui-and-design-system.md), [K044](kb/03-standards/accessibility.md) |
 | Testing | [K045](kb/03-standards/testing-and-quality-assurance.md) |
 | Delivery and operations | [K048](kb/03-standards/ci-cd-and-automation.md) CI/CD, [K026](kb/02-lifecycle/release-deployment-and-rollback.md) release, [K027](kb/02-lifecycle/incident-response.md) incidents, [K046](kb/03-standards/performance-and-scalability.md) performance, [K047](kb/03-standards/observability-and-monitoring.md) observability, [K049](kb/03-standards/environments-and-infrastructure.md) environments, [K052](kb/03-standards/cost-and-provider-management.md) cost |
@@ -277,9 +278,9 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 | Class | Meaning | Rules |
 |---|---|---:|
 | `E-DET` | A machine can decide pass or fail | 88 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 199 |
-| `E-TOOL` | A tool finds candidates and a person or agent judges them | 46 |
-| `E-JUDG` | Needs expert judgment | 148 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 204 |
+| `E-TOOL` | A tool finds candidates and a person or agent judges them | 47 |
+| `E-JUDG` | Needs expert judgment | 154 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -751,6 +752,7 @@ A profile adds rules for one technology and may only make the general rules stri
 - [K111](kb/08-references/tooling-catalog.md): vetted tools and their status, free tools first.
 - [K112](kb/08-references/ui-pattern-library.md): 27 researched interface patterns and a table of starting templates.
 - [K114](kb/08-references/distributed-design-patterns.md): distributed design patterns. This is the KB's only `draft` document.
+- [K115](kb/08-references/legal-reference-colombia.md): facts from Colombian law to start an obligations register from. Not legal advice.
 
 ## 17. Changing the harness
 
@@ -818,7 +820,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 481, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 493, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.
