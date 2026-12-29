@@ -55,7 +55,7 @@
     "A pull request can change the checker that runs on it"
   ],
   "regression_risk": "Low: one report-only check and one workflow step. The required job must still finish when the check fails to run",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-001",
   "approval_id": "APR-ENF-011",
   "owner": "implementing agent",
@@ -64,5 +64,25 @@
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
   "interface_change": "NONE",
-  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-006-rule-report.md, made at a08ae3e",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-006-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "37 faults planted in copies of the check, 2026-12-29",
+      "environment": "local",
+      "description": "37 caught"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 17, kb-check on a48ae6f",
+      "environment": "test",
+      "description": "Before the report was attached, GitHub showed the warning \"no report of applicable rules in its evidence\", and the required job passed"
+    }
+  ]
 }
