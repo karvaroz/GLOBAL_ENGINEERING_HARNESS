@@ -1,12 +1,12 @@
 # TASK-ENF-003: results of the marked rules (GOV-DOD-007, GOV-DOD-008)
 
-**Commit:** the head of pull request 15. The review entry in the task record names the exact commit that was checked. The results below are the author's proposal, and a reviewer who is not the author confirms or rejects each one there.
+**Commit:** the head of pull request 15. The results are the author's proposal. An independent reviewer confirmed every row, including the left-out rules, at `0b9cab12250ddfb2583913d75e734b44c8e3220f` (sixth review of 2026-12-29).
 
 The change is one command-line program, `kb/tools/rule_report.py`, and its pattern file. It has no users, sign-in, database, network access or screen. "Self-test" means `python3 -I kb/tools/rule_report.py --self-test`, which `kb-check` runs on every commit.
 
 ## Result must pass
 
-| Rule | Proposed result | Evidence |
+| Rule | Result | Evidence |
 |---|---|---|
 | SEC-INPUT-001 | PASSED | Inputs: the arguments; file names and contents; package manifests; the project's git settings, attributes, hooks, index flags and stored objects; `GIT_` variables; the policy files. Self-test cases refuse or neutralise each: missing folder, subfolder, bare repository, unknown, empty, option-like or ambiguous commit name, unknown trigger, broken manifest, wrong policy file, hostile settings, hidden edits, a hook's `GIT_DIR`, and git data made by hand (false parents in a grafts file or a commit graph, paths outside the project, a stored version whose content does not match its ID). Output is Markdown: `show()` replaces control characters and backticks in file names |
 | SEC-INPUT-002 | PASSED | Commands: git runs with an argument list and no shell, only to list files and read stored versions. The self-test plants a filter, hook, file monitor, diff program and fetch program, and none starts. Paths: links are not followed, also when a parent folder is the link. An index or tree with an absolute path or a `..` part ends in exit code 2 (self-test for each). Parsers: JSON and TOML of the standard library. Static analysis: semgrep 1.140.0 with its Python and security rules gives 3 findings, all false positives in the self-test: two owner-only permissions on its own temporary folder and hook, and one SHA-1 that git's index format requires |
@@ -29,7 +29,7 @@ The change is one command-line program, `kb/tools/rule_report.py`, and its patte
 | SEC-INPUT-003, SEC-BASE-005 | Raised by `backend`. It makes no request (self-test: a missing object is not fetched) and has no cache |
 | PLAN-007 | `planning` is raised by paths. The change corrects two sentences of a plan and makes no new plan |
 | SEC-TM-003 | `significant-decision` is raised by the decision log. The change adds no trust boundary, and the design it follows was approved in APR-ENF-001 |
-| All other marked rules | For this change the command also raises `ui`, `api`, `data`, `auth`, `personal-data`, `legal`, `integration`, `ai`, `file-upload`, `money`, `delivery`, `new-infrastructure`, `exception` and `dynamic-test`. Only the pattern file, the self-test and the texts about them contain the words it looks for. The change adds nothing of these kinds. For `auth` and `legal`, the owner is asked to confirm this reading with the merge |
+| All other marked rules: UX-A11Y-001, AI-LLMSEC-011, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, LEGAL-SALE-001, OBS-MON-001, OBS-MON-002, PRIV-DATA-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-006, SEC-INPUT-004, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-ENV-002, SEC-CRYPTO-001, SEC-BASE-002, SEC-BASE-003, SEC-BASE-004, SEC-BASE-011, SEC-BASE-013, SEC-BASE-014, SEC-BASE-015, SEC-BASE-016, SEC-SUPPLY-003, UX-UI-002, UX-UI-003, UX-UI-004 | For this change the command also raises `ui`, `api`, `data`, `auth`, `personal-data`, `legal`, `integration`, `ai`, `file-upload`, `money`, `delivery`, `new-infrastructure`, `exception` and `dynamic-test`. Only the pattern file, the self-test and the texts about them contain the words it looks for. The change adds nothing of these kinds. For `auth` and `legal`, the owner is asked to confirm this reading with the merge |
 
 ## Not passed, or due later
 
