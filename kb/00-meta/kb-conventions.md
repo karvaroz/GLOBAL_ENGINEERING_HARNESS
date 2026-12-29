@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.2
+version: 1.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-29
 depends_on: []
 related: [K097, K013]
-sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82]
+sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82, decision-log D-122]
 supersedes: []
 ---
 
@@ -99,6 +99,10 @@ A Note explains, traces or dates a rule; it never adds an obligation. A review t
 - `decision`: from `discovery/decision-log.md`.
 - `new`: neither of the above. It must be approved by a named human before its status becomes `approved`.
 
+### 3.1 Tables that complete a rule
+
+A rule may refer to a table that says exactly what it asks for, in its own document or in another one. The table binds only through that rule. Changing what it asks for changes the obligation: it needs the same approval as a rule change, and a MAJOR version of the document that holds the table.
+
 ## 4. Normative language
 
 `MUST`, `SHOULD` and `MAY` follow RFC 2119.
@@ -113,7 +117,7 @@ A Note explains, traces or dates a rule; it never adds an obligation. A review t
 
 **Further rules:**
 - A source grade is never changed silently. Upgrading or downgrading it needs a recorded decision (consolidation rule 4).
-- **Requirement vs assessment (D-25):** a rule is a requirement only where a source states it as a property or principle. Items that appear only in "Consider / Evaluate / Inspect" lists are written as "Assess …" or "Verify …" rules.
+- **Requirement vs assessment (D-25):** a rule is a requirement only where a source states it as a property or principle. Items that appear only in "Consider / Evaluate / Inspect" lists are written as "Assess …" or "Verify …" rules. When an application is built or changed, GOV-DOD-007 says for which of them the result must also pass.
 - `INFO` labels non-normative example content. It is never a rule level.
 
 ## 5. One rule, one home

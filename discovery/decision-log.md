@@ -2237,3 +2237,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Accepted by the approver | Criterion 3 of the task is met for the map only: trigger definitions stay as short prose. Merging pull request 12 is approved in APR-ENF-003 |
 | Limits | Trigger definitions are short prose: the check finds rule text copied into them, but not any other text. It is not a secret scanner. It shows that every rule has a classification, not that the classification is right, and it enforces no rule in any project |
 | Evidence basis (AI-INSTR-004) | `observed` for the gap (rules could be added without a proof). No trial ran |
+
+## D-122 — Results must pass, missing proofs are shown, unknown technology needs a choice (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/rule-enforcement-pack.md` (G1 to G4), `TASK-ENF-004` · **Decision:** "Accept all eight", with the line "Approve G1 to G4 with my recommendations until 31 Jan 2027. I apply them; ask before merging", recorded as APR-ENF-005 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| G1 | GOV-DOD-007: when an application is built or changed, 41 "assess" rules must pass, and 22 analyses must be complete. New K058 holds the pass conditions |
+| G2 | GOV-DOD-008, and the K013 values `rule_result` and `area_state`: a rule without a proof is listed by ID and never counted as passed. Every area starts as REPORTING |
+| G3 | K084 step 4: work stops for the owner's choice when a technology has no profile |
+| G4 | Three wrong check names corrected; two checks added to K100 as not built. An unknown check name in the rule map now always fails |
+| Answers to the eight questions | As recommended: (1) what the change touches or can affect, the whole app when new; (2) SEC-BASE-011 and SEC-BASE-016 move to the analysis group; (3) all mandatory rules are listed once TASK-ENF-003 is in use; (4) one answer per technology and project; (5) tasks already approved are exempt; (6) one area state for all projects; (7) the technologies listed in K084; (8) scripts, jobs, workflows and configuration count as applications |
+| Versions | K014 2.0.0, K082 6.0.0, K084 6.0.0 (MAJOR); K001 1.2.0, K013 3.4.0, K100 2.20.0 (MINOR); K011 3.0.1, K032 2.0.2, K045 6.0.1, K099 1.7.2 (PATCH); K058 1.0.0 (new) |
+| Added after the review | One sentence in K014 on when its rules were approved, outside the pack; approved with the merge of pull request 14 in APR-ENF-006 |
+| Start | Tasks approved after this change is merged. Earlier tasks finish under the old text |
+| Limits | These are written rules: no program blocks on them yet, and nothing checks at release the proofs that are due then. No agent has used the wording, and no condition was tried on a real app. Agents that see only `AGENTS.md` do not see the two new rules |
+| Evidence basis (AI-INSTR-004) | As in section 7 of the pack: `observed` for the wording and the missing proofs, `reported` for the harm. No trial ran |

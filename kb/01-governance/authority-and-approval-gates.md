@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 3.0.1
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-29
 depends_on: [K010, K013]
 related: [K012, K015, K024, K025, K053]
-sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64, decision-log D-77, decision-log D-82]
+sources: [C010–C013, C025, decision-log D-10 D-11 D-19 D-03c D-64, decision-log D-77, decision-log D-82, decision-log D-122]
 supersedes: []
 ---
 
@@ -179,7 +179,7 @@ VERIFIED_PRODUCTION evidence may come only from read-only telemetry or health ch
 - **Status:** approved
 - **Verification:** Evidence references of kind telemetry or human_attestation.
 - **Enforceability:** E-DET
-- **Checks:** CHK-PROD-EVIDENCE-SOURCE
+- **Checks:** CHK-SCHEMA-VALID
 
 ### GOV-AUTH-010 · MUST
 
@@ -211,7 +211,7 @@ Every code change passes the IN_REVIEW status, with a reviewer who is not its au
 - **Status:** approved
 - **Verification:** Reviewer identity differs from author identity.
 - **Enforceability:** E-DET
-- **Checks:** CHK-REVIEWER-NOT-AUTHOR
+- **Checks:** CHK-VERIFIER-INDEPENDENT
 
 ### GOV-AUTH-012 · MUST
 

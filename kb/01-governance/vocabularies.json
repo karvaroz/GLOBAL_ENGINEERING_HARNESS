@@ -97,6 +97,29 @@
       "applies_to": "test case run",
       "decision": "D-03a"
     },
+    "rule_result": {
+      "values": [
+        "PASSED",
+        "FAILED",
+        "BLOCKED",
+        "INCONCLUSIVE",
+        "NOT_RUN",
+        "NOT_APPLICABLE",
+        "PROOF_NOT_AVAILABLE"
+      ],
+      "applies_to": "one rule for one task",
+      "source": "GOV-DOD-008",
+      "decision": "D-120"
+    },
+    "area_state": {
+      "values": [
+        "REPORTING",
+        "ENFORCED"
+      ],
+      "applies_to": "area of the rule map (K100)",
+      "source": "GOV-DOD-008",
+      "decision": "D-120"
+    },
     "edit_effect": {
       "values": [
         "HELPED",

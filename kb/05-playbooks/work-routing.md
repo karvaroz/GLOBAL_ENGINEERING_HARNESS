@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 5.0.0
+version: 6.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122]
 supersedes: []
 ---
 
@@ -43,6 +43,7 @@ Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013
 |---|---|
 | The route names a playbook | That playbook, with its closure |
 | The route names a facet | The documents the Facets table lists for it, without their closures |
+| LIGHT, and the edit changes an application | K058, and the section "Area states" of K100 |
 
 ## Governing rules
 
@@ -64,9 +65,12 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | AI-VERIFY-001 | independent verification |
 | QA-STRAT-007 | regression test for a defect |
 | GOV-DOD-002 | Definition of Done in the task |
+| GOV-DOD-008 | "partly enforced" and missing proofs |
+| GOV-PRIN-020 | report limitations |
 | AI-CONDUCT-003 | implementation report |
 | GOV-AUTH-014 | approvals given in a session |
 | GOV-TRC-003 | task traceability |
+| GOV-DOD-007 | results that must pass when an application changes |
 | GOV-VOC-005 | work status lifecycle |
 | OBS-IR-003 | incidents keep the approval gates |
 
@@ -87,9 +91,14 @@ This playbook applies the rules below. Their text lives only in the referenced s
 1. **Restate** the outcome the user wants in one sentence. Inspect the project before asking. Ask only when two readings lead to different tracks.
 2. **Choose the track**: the first row of the Tracks table that fits, read from top to bottom. When unsure between two, take the one with more process. Do not choose STANDARD with a plan to upgrade it later: if you expect a design trigger, choose DESIGN_FIRST now, and step down only when discovery shows that none is needed. A fix that restores intended behaviour without needing a design trigger is STANDARD.
 3. **Name the facets.** Use what inspection shows, not only the words of the request.
-4. **State the route** in one line: track, facets, playbooks, and the approval ID or "read-only". An ANSWER needs no route line.
-5. **Follow the track's stages in order**, without asking for permission between read-only stages. Stop for a human only at the gates in the Tracks table.
-6. **Route again** when a new facet, file or requirement appears. Stop changing files until the new route has its approvals.
+4. **Check the profiles.** Compare the technologies of the work with the `stack` row of the Facets table, as soon as inspection shows them. When one has no profile, stop before any design, plan or file change, and ask the owner to choose:
+   - write the profile first, as a separate request; or
+   - continue with the general rules only. The status is then "partly enforced" (GOV-DOD-008).
+
+   "Technologies without a profile" below says what counts and when an earlier answer is reused.
+5. **State the route** in one line: track, facets, playbooks, and the approval ID or "read-only". An ANSWER needs no route line.
+6. **Follow the track's stages in order**, without asking for permission between read-only stages. Stop for a human only at step 4 and at the gates in the Tracks table.
+7. **Route again** when a new facet, file, technology or requirement appears. Stop changing files until the new route has its approvals.
 
 A request with several outcomes gets one route per outcome when they can land separately, and otherwise the route with the most process.
 
@@ -152,7 +161,28 @@ Load only the rows that apply. Several usually do. A facet applies when the chan
 | `dependency` | A new, upgraded or removed package | K037, K087 |
 | `stack` | A technology that has a profile | The matching one: K060 Supabase/PostgreSQL, K062 GitHub Actions, K063 PHP/Composer, K064 Vercel, K065 Next.js, K113 Claude Code |
 
-When a technology has no profile, say so in the report (GOV-PRIN-020).
+### Technologies without a profile
+
+Used by step 4 of the procedure. A technology counts when the work adds it, or writes code or configuration for it, **and** it is one of these:
+
+- a language that the application's own code is written in;
+- a framework or platform that the application is built on or runs on, including mobile and desktop platforms;
+- a database, or a service for files, queues or caching;
+- a sign-in provider;
+- a hosting, cloud, container or CI platform.
+
+These do not count:
+
+- a library, package or command-line tool used inside a technology. The `dependency` facet covers it;
+- an outside service that the application only calls. The `integration` facet covers it;
+- a file format or markup language, such as JSON, Markdown or CSS;
+- a language that an existing profile already covers, such as TypeScript in a Next.js project.
+
+When it is unclear whether something counts, it counts.
+
+**The answer.** Record it in the project's decision index (see Outputs), with the technology, the choice and the date. It holds for that technology in that project until the owner changes it. Do not ask again for each task. Until the profile exists, every report names the technology and says "partly enforced".
+
+**Tracks.** DESIGN_FIRST and STANDARD stop as step 4 says. LIGHT puts the question in its one approval request. INCIDENT, ASSESS and ANSWER do not stop, because they build nothing: name the technology in the report or the answer (GOV-PRIN-020).
 
 ### LIGHT
 
@@ -169,10 +199,12 @@ When a technology has no profile, say so in the report (GOV-PRIN-020).
 1. **Find** every place the edit applies to.
 2. **Ask once.** Show the exact edit and the files, and ask the approver to confirm it with an expiry or as "single use" (GOV-AUTH-014).
 3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires, with `author`, `acceptance_criteria`, `affected_files`, `depends_on` (empty if none), `tests` (the checks that cover the change) and, where the `ui` facet applies, `interface_change` NONE.
-4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
+4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, list the results of the marked rules (GOV-DOD-007), fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
 5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level`, `accepted_by` and the `dod` items for review and verification (U3, U4), moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
 
-If a condition stops holding, route again as STANDARD.
+**Marked rules in LIGHT.** They apply when the edit changes an application. Automatic proofs run as usual. The approver's answer to the diff also answers the marked rules that need a review, and confirms the list of rules left out. A marked rule that only a test can show is NOT_APPLICABLE, because behaviour does not change.
+
+If a condition stops holding, or an edit can affect what such a test would show, route again as STANDARD.
 
 ## Outputs
 
@@ -181,6 +213,7 @@ Default locations apply only where the project has no owner artifact for that in
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Route line | One line | the agent's first reply |
+| Owner's answer about a technology without a profile | Technology, choice and date | the project's decision index, by default in `docs/registers/` |
 | Approval (LIGHT, STANDARD) | K088 | the project's approval register |
 | Task (LIGHT, STANDARD) | K091 | `docs/registers/tasks` |
 | Requirement (STANDARD) | K093 | `docs/qa/requirements-traceability.md` |
@@ -191,6 +224,7 @@ Default locations apply only where the project has no owner artifact for that in
 ## Completion criteria
 
 - [ ] One track is chosen, and every facet named has evidence
+- [ ] Before design or building, each technology without a profile has the owner's recorded answer
 - [ ] The route line is stated, except for ANSWER
 - [ ] Every stage of the track ran, or its skip is recorded with the reason
 - [ ] The result was checked against the user's request, not only against the task
@@ -242,9 +276,12 @@ The last playbook of the track produces the report. For LIGHT it is a K099 T3 re
     "UX-UI-010",
     "AI-VERIFY-001",
     "GOV-DOD-002",
+    "GOV-DOD-008",
+    "GOV-PRIN-020",
     "AI-CONDUCT-003",
     "GOV-AUTH-014",
     "GOV-TRC-003",
+    "GOV-DOD-007",
     "GOV-VOC-005",
     "OBS-IR-003"
   ],
@@ -262,12 +299,14 @@ The last playbook of the track produces the report. For LIGHT it is a K099 T3 re
     "Restate the outcome",
     "Choose the track",
     "Name the facets",
+    "Check the profiles",
     "State the route",
     "Follow the stages in order",
     "Route again on change"
   ],
   "validation_requirements": [
     "One track is chosen, and every facet named has evidence",
+    "Before design or building, each technology without a profile has the owner's recorded answer",
     "The route line is stated, except for ANSWER",
     "Every stage of the track ran, or its skip is recorded with the reason",
     "The result was checked against the user's request, not only against the task"

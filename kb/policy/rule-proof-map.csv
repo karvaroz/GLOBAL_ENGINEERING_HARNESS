@@ -1,15 +1,15 @@
 rule_id,kb_doc,standard,applies_when,proof,also_needs,blocks,state_today,existing_checks,work_needed,assess_rule_when_building
-GOV-AUTH-001,K011,authority-and-approval-gates,read-only-stage,gateway control,automatic check,during the run,check not in catalog,CHK-READONLY-NO-WRITES,build into the gateway,
-GOV-AUTH-002,K011,authority-and-approval-gates,read-only-stage,gateway control,,during the run,check not in catalog,CHK-READONLY-NO-WRITES,build into the gateway,
+GOV-AUTH-001,K011,authority-and-approval-gates,read-only-stage,gateway control,automatic check,during the run,"listed, not built",CHK-READONLY-NO-WRITES,build into the gateway,
+GOV-AUTH-002,K011,authority-and-approval-gates,read-only-stage,gateway control,,during the run,"listed, not built",CHK-READONLY-NO-WRITES,build into the gateway,
 GOV-AUTH-003,K011,authority-and-approval-gates,dynamic-test,gateway control,validated record,during the run,no check,,build into the gateway,
 GOV-AUTH-004,K011,authority-and-approval-gates,every-change,gateway control,validated record,before work starts,can block,CHK-APPROVAL-REF,build into the gateway,
-GOV-AUTH-005,K011,authority-and-approval-gates,removal,automatic check,owner approval,before done,check not in catalog,CHK-DELETION-NAMED-APPROVAL,build the check,
+GOV-AUTH-005,K011,authority-and-approval-gates,removal,automatic check,owner approval,before done,"listed, not built",CHK-DELETION-NAMED-APPROVAL,build the check,
 GOV-AUTH-006,K011,authority-and-approval-gates,release or delivery,gateway control,owner approval,before release,reports only,CHK-NO-PROD-AUTODEPLOY,build into the gateway,
 GOV-AUTH-007,K011,authority-and-approval-gates,every-run,gateway control,owner approval,during the run,can block,CHK-APPROVAL-REF,build into the gateway,
 GOV-AUTH-008,K011,authority-and-approval-gates,data or api or auth or new-behaviour or money,automatic check,owner approval,before done,no check,,build the check,
-GOV-AUTH-009,K011,authority-and-approval-gates,release,validated record,,before done,check not in catalog,CHK-PROD-EVIDENCE-SOURCE,define required fields and validate,
+GOV-AUTH-009,K011,authority-and-approval-gates,release,validated record,,before done,can block,CHK-SCHEMA-VALID,define required fields and validate,
 GOV-AUTH-010,K011,authority-and-approval-gates,every-run,gateway control,validated record,before work starts,no check,,build into the gateway,
-GOV-AUTH-011,K011,authority-and-approval-gates,every-change,gateway control,independent review,before done,can block,CHK-REVIEWER-NOT-AUTHOR CHK-VERIFIER-INDEPENDENT,build into the gateway,
+GOV-AUTH-011,K011,authority-and-approval-gates,every-change,gateway control,independent review,before done,can block,CHK-VERIFIER-INDEPENDENT,build into the gateway,
 GOV-AUTH-012,K011,authority-and-approval-gates,new-system-or-module or data or api or auth or significant-decision,owner approval,validated record,before design approval,can block,CHK-APPROVAL-REF,add an owner gate,
 GOV-AUTH-013,K011,authority-and-approval-gates,every-change,validated record,,before work starts,can block,CHK-APPROVAL-REF,run it at the gate,
 GOV-AUTH-014,K011,authority-and-approval-gates,every-change,owner approval,gateway control,before work starts,no check,,add an owner gate,
@@ -23,6 +23,8 @@ GOV-DOD-002,K014,definition-of-done,every-change,validated record,,before done,n
 GOV-DOD-003,K014,definition-of-done,every-change,gateway control,,before done,no check,,build into the gateway,
 GOV-DOD-004,K014,definition-of-done,bug-fix or refactor,independent review,,before done,no check,,add to the reviewer checklist,
 GOV-DOD-006,K014,definition-of-done,milestone,validated record,owner approval,before release,no check,,define required fields and validate,
+GOV-DOD-007,K014,definition-of-done,every-change,independent review,executed test + owner approval,before done,no check,,add to the reviewer checklist,
+GOV-DOD-008,K014,definition-of-done,every-change,validated record,independent review,before done,no check,,define required fields and validate,
 GOV-EVID-001,K012,evidence-and-verification-model,every-run,validated record,independent review,before done,can block,CHK-EVIDENCE-REQUIRED CHK-SCHEMA-VALID,run it at the gate,
 GOV-EVID-002,K012,evidence-and-verification-model,every-run,validated record,independent review,before done,no check,,define required fields and validate,
 GOV-EVID-003,K012,evidence-and-verification-model,every-change,executed test,validated record,before done,can block,CHK-EVIDENCE-REQUIRED,define the test; verifier runs it,
@@ -302,12 +304,12 @@ SEC-BASE-007,K032,security-baseline,assessment,validated record,,before a report
 SEC-BASE-008,K032,security-baseline,assessment,validated record,,before a report is accepted,no check,,define required fields and validate,
 SEC-BASE-009,K032,security-baseline,assessment,validated record,independent review,before a report is accepted,no check,,define required fields and validate,
 SEC-BASE-010,K032,security-baseline,assessment,validated record,independent review,before a report is accepted,reports only,CHK-SAST-NEW,"triage results, then make it block",
-SEC-BASE-011,K032,security-baseline,assessment or auth or api or data or money,independent review,validated record,before done,no check,,add to the reviewer checklist,result must pass
+SEC-BASE-011,K032,security-baseline,assessment or auth or api or data or money,independent review,validated record,before done,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 SEC-BASE-012,K032,security-baseline,assessment,validated record,independent review,before a report is accepted,no check,,define required fields and validate,
 SEC-BASE-013,K032,security-baseline,delivery,independent review,,before done,no check,,add to the reviewer checklist,result must pass
 SEC-BASE-014,K032,security-baseline,api,executed test,independent review,before done,no check,,define the test; verifier runs it,result must pass
 SEC-BASE-015,K032,security-baseline,delivery,executed test,,before release,no check,,define the test; verifier runs it,result must pass
-SEC-BASE-016,K032,security-baseline,new-system-or-module or auth or api or integration or money,independent review,,before design approval,no check,,add to the reviewer checklist,result must pass
+SEC-BASE-016,K032,security-baseline,new-system-or-module or auth or api or integration or money,independent review,,before design approval,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 SEC-SUPPLY-001,K037,supply-chain-security,dependency or new-system-or-module or release,automatic check,independent review,before done,reports only,CHK-DEPS-VULN CHK-LOCKFILE,"triage results, then make it block",result must pass
 SEC-SUPPLY-002,K037,supply-chain-security,dependency or new-system-or-module or release,automatic check,,before done,reports only,CHK-DEPS-VULN,"triage results, then make it block",
 SEC-SUPPLY-003,K037,supply-chain-security,delivery,independent review,automatic check,before done,no check,,add to the reviewer checklist,result must pass
@@ -336,7 +338,7 @@ QA-STRAT-003,K045,testing-and-quality-assurance,every-change,executed test,valid
 QA-STRAT-004,K045,testing-and-quality-assurance,every-change,independent review,automatic check,before done,"reports only, permanently",CHK-COVERAGE-REPORT,add to the reviewer checklist,
 QA-STRAT-005,K045,testing-and-quality-assurance,every-change,independent review,,before done,no check,,add to the reviewer checklist,
 QA-STRAT-006,K045,testing-and-quality-assurance,every-change,gateway control,automatic check,during the run,no check,,build into the gateway,
-QA-STRAT-007,K045,testing-and-quality-assurance,bug-fix,executed test,gateway control,before done,can block,CHK-FIX-HAS-REGRESSION-TEST CHK-SCHEMA-VALID,define the test; verifier runs it,
+QA-STRAT-007,K045,testing-and-quality-assurance,bug-fix,executed test,gateway control,before done,can block,CHK-RTM-COMPLETE CHK-SCHEMA-VALID,define the test; verifier runs it,
 QA-STRAT-009,K045,testing-and-quality-assurance,every-change,validated record,,before done,can block,CHK-VOCAB-VALID,run it at the gate,
 QA-STRAT-010,K045,testing-and-quality-assurance,every-change,automatic check,validated record,before done,reports only,CHK-SUPPRESSION-WAIVER,"triage results, then make it block",
 QA-STRAT-011,K045,testing-and-quality-assurance,dynamic-test,gateway control,independent review,during the run,no check,,build into the gateway,
