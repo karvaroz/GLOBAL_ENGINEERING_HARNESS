@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.1
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-29
 depends_on: [K010]
 related: [K051]
-sources: [C021, decision-log D-08 D-09]
+sources: [C021, decision-log D-08 D-09, decision-log D-116]
 supersedes: []
 ---
 
@@ -35,6 +35,7 @@ This document resolves CF-09. The sources make four competing SSOT claims: D05 �
 | Defects and gaps (QA) | `docs/registers/defects-and-gaps.md` | D07 §11 |
 | Feature inventory, release history, deployment records | `docs/registers/features.md`, `docs/registers/releases.md` | D10 §11 |
 | Approvals | Harness approval objects (K011), or the project's own approval register (GOV-AUTH-013) | — |
+| Legal obligations and who determined them | `docs/registers/legal-obligations.md` (LEGAL-OBL-001) | — |
 | Project discovery facts | `docs/engineering/` discovery report | D06 §3, D05 §3 |
 | Security audit outputs | `docs/security/` | D08 §6, D09 §8 |
 

@@ -6,12 +6,12 @@ domains: [OBS, OBS-IR, SEC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K026]
-related: [K047, K050, K036, K038, K091]
-sources: [C224, D10 §13, D11 §8, discovery/missing-coverage.md GAP-IR]
+related: [K056, K047, K050, K036, K038, K091]
+sources: [C224, D10 §13, D11 §8, discovery/missing-coverage.md GAP-IR, decision-log D-116]
 supersedes: []
 ---
 
@@ -76,7 +76,7 @@ An incident does not suspend the approval gates. An agent proposes containment a
 
 ### OBS-IR-004 · MUST
 
-When an incident exposes a secret, rotate it and record the rotation. When it may affect personal data, record which categories and records may be affected (PRIV-DATA-002) and inform the project's owners, who decide on any notification obligations (PRIV-DATA-006).
+When an incident exposes a secret, rotate it and record the rotation. When it may affect personal data, record which categories and records may be affected (PRIV-DATA-002) and inform the project's owners, who decide on any notification obligations (PRIV-DATA-006). Record when the incident was detected and when the responsible person or area learned of it. Take each reporting deadline from the obligations register, or, where it has none, ask the owners at once, and put the deadline in the incident record.
 
 - **Concepts:** C014
 - **Sources:** missing-coverage.md GAP-IR; missing-coverage.md GAP-PRIV
@@ -85,7 +85,7 @@ When an incident exposes a secret, rotate it and record the rotation. When it ma
 - **Verification:** Incident record shows rotation and the owners' notification decision.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-40, W7 batch 1 approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-40, W7 batch 1 approval pack). Detection time and deadline added on 2026-12-29 (D-116).
 
 ### OBS-IR-005 · MUST
 

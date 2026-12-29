@@ -2103,3 +2103,31 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review | Same reviewer, read-only (CQ-REVIEW-008), of 2a46a31..d14aeee: approve, no findings |
 | Decision ID | Assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders and these last rows |
 | Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Approve, merge, push") |
+
+## D-116 — Legal, privacy and regulatory compliance (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/legal-compliance-pack.md` · **Decision:** "Approve G1 to G5. Apply all five on this branch and get an independent review; no merge or push", in answer to "Which groups do you approve, valid until the end of today?"; approval expires 2026-12-29 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T10:22-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| Reopens D-56 for GAP-PRIV | Consent, data-subject requests and transfers are now covered as system capabilities; impact assessments stay closed by design |
+| K050 1.0.0 → 2.0.0 (G1) | PRIV-DATA-007 to -009 MUST, PRIV-DATA-010 SHOULD |
+| K027 1.0.0 → 2.0.0 (G1) | OBS-IR-004: detection time and reporting deadline |
+| K056 1.0.0, new (G2) | LEGAL-OBL-001 to -003, LEGAL-DOC-001, LEGAL-IP-001, LEGAL-SALE-001, LEGAL-MKT-001 MUST; LEGAL-DOC-002 SHOULD |
+| Domain code `LEGAL` (G2) | `vocabularies.json`, `common.defs.schema.json`, K013 3.1.0 → 3.2.0 |
+| K017 1.0.1 → 1.1.0, K051 2.1.0 → 2.2.0 (G2) | Home of the obligations register |
+| K115 1.0.0, new (G3) | Colombia reference: dated facts and four points not established |
+| K071 8.0.0 → 9.0.0, K084 3.0.0 → 4.0.0, K070 2.0.0 → 3.0.0 (G4, version corrected by G6) | Area K, `legal` facet and ASSESS row, discovery item 16 |
+| K045 5.0.1 → 6.0.0 (G5) | Legal condition in QA-REL-001 |
+| K000 3.0.0 → 3.1.0, `README.md`, gap register | 493 rules, 432 MUST and 61 SHOULD. `dist/adapters/` checked: a fresh generation is identical, so it did not change |
+| `kb/tools/kb_check.py` | Amendment: the file was missing from the pack. "Yes, add LEGAL (Recommended)", in answer to a question naming lines 18 and 19, valid until the end of 2026-12-29; transcribed at 2026-12-29T10:24-05:00 (system clock). `LEGAL` added to the domain and rule-reference patterns |
+| Evidence basis (AI-INSTR-004) | `reported`. No trial ran, so the effect is unproven |
+| Deviations from the pack | Text the pack did not quote, added when it was applied: K056 Purpose, related-rules table and "Not covered"; the K013 domain-code section; the K050 Purpose and Gaps edits; the Verification and Enforceability lines of the 12 rules; the K071 governing-rule rows and completion criterion. Only the K071 criterion adds an obligation (B2) |
+| Review | Independent read-only review (CQ-REVIEW-007, top tier), general and security passes, of 3db8898: request changes, 5 blocking (B1 to B5) and 10 non-blocking (N1 to N10). The 12 rules and the K115 table match the approved text; `kb_check.py` 27 pass, 0 fail, 2 warn. The security pass found no control removed, and two points that weaken protection in practice (B5, N2). N1 is the row above; the rest are proposed as G6 in the pack |
+| Not verified | Andean Decision 351 was not re-read by the reviewer (the address tried returned 404); Law 23 of 1982 was read only through Law 1450 |
+| Review fixes (G6) | Second approval in session: "Approve G6. Apply all 14 fixes here and have the same reviewer recheck; no merge or push", in answer to "What should I do with the G6 corrections, valid until the end of today?" (expires 2026-12-29 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T10:32-05:00), because the message time was not available. B1 to B5 and N2 to N10 applied as approved. Only K070 changes version, because G1 to G5 were not merged |
+| Re-review of G6 | Same reviewer, read-only (CQ-REVIEW-008), of 3db8898..303c061: approve, 0 blocking and 2 non-blocking (C1, C2); all 15 findings resolved; the security and privacy pass found no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn. C1 and C2 change approved text and are proposed as G7 in the pack |
+| Clarifications (G7) and merge approval | Third approval in session: "Approve G7, merge. Apply both clarifications, get them rechecked, merge to local main; no push", in answer to "How should I finish this change, valid until the end of today?" (expires 2026-12-29 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T10:39-05:00), because the message time was not available. C1 and C2 applied as approved; no version change, because the change was not merged |
+| Re-review of G7 | Same reviewer, read-only (CQ-REVIEW-008), of 303c061..6157cda: approve, no comments; the security and privacy pass found no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn |
+| ID | D-116, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
+| Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; not pushed |

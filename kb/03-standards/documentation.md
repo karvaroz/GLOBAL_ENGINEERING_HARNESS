@@ -6,12 +6,12 @@ domains: [DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.1.0
+version: 2.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K013, K015, K017]
 related: [K001, K014, K023, K024, K026, K045, K098, K099]
-sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112, decision-log D-114]
+sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112, decision-log D-114, decision-log D-116]
 supersedes: []
 ---
 
@@ -53,7 +53,7 @@ docs/
   security/      audit, owasp-mapping, controls, remediation-plan, wstg/ (matrix + numbered reports)
   qa/            strategy, traceability, test cases, permission matrix, journeys, release-readiness
   reviews/       review-validation, dead-code investigation, ux-audit
-  registers/     findings, tasks, risks, dependencies, tech-debt, decisions-log
+  registers/     findings, tasks, risks, dependencies, tech-debt, decisions-log, legal-obligations
 ```
 
 Artifacts that the sources placed in more than one location have a single home: the security test plan in `docs/security/security-test-plan.md`, the implementation plan in `docs/engineering/implementation-plan.md`, the remediation plan in `docs/security/remediation-plan.md`, individual ADRs in `docs/architecture/decisions/`, and the decisions index in `docs/registers/decisions-log.md`. Other locations link to these homes instead of holding copies.

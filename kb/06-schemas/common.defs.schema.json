@@ -283,7 +283,7 @@
     },
     "domain": {
       "type": "string",
-      "pattern": "^(GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|PLAN|CQ)(-[A-Z0-9]+)*$"
+      "pattern": "^(GOV|REQ|ARC|SEC|BE|FE|API|DB|UX|QA|CICD|INF|REL|PERF|OBS|DOC|AI|PRIV|LEGAL|PLAN|CQ)(-[A-Z0-9]+)*$"
     },
     "rule_id": {
       "type": "string",

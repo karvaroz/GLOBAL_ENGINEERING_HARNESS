@@ -366,6 +366,14 @@
       "status": "written"
     },
     {
+      "id": "K056",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/legal-and-regulatory-compliance.md",
+      "title": "Legal and regulatory compliance",
+      "status": "written"
+    },
+    {
       "id": "K060",
       "layer": "profile",
       "layer_order": 4,
@@ -683,6 +691,14 @@
       "layer_order": 8,
       "path": "08-references/distributed-design-patterns.md",
       "title": "Distributed design pattern reference",
+      "status": "written"
+    },
+    {
+      "id": "K115",
+      "layer": "reference",
+      "layer_order": 8,
+      "path": "08-references/legal-reference-colombia.md",
+      "title": "Legal reference for Colombia",
       "status": "written"
     }
   ]
