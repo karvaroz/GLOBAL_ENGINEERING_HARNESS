@@ -42,13 +42,19 @@
   "authors": [
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
-  "description": "List written on 2026-12-29 and kept privately. A second session looked for missing places and its findings were added. Open: questions that only the owner can answer. Resting on the implementing session's word only: that no value appeared in session output or a log, and that nothing was removed or changed.",
+  "description": "List written on 2026-12-29 and kept privately. A second session looked for missing places and its findings were added. Open: questions that only the owner can answer. A separate session then checked the recorded session: no secret value found in its output or files, and no recorded command changed a credential, login or setting. Limits: a secret of unusual form could be missed, and changes that leave no recorded command are not visible. Deviation from the proposed method, which said never to look at values: GitHub logins were loaded into memory and used for read-only queries, without being shown or stored.",
   "evidence": [
     {
       "kind": "command_output",
       "ref": "secret scan of the private list, kept outside the repository",
       "environment": "local",
       "description": "No secret value found; the reviewer read the list and repeated a pattern search"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gitleaks 8.28.0 with full redaction over the recorded session, kept outside the repository",
+      "environment": "local",
+      "description": "155 hits, all judged false positives by the phase 0 reviewer from field names and context; its script listed the inventory's tool calls and found no change"
     }
   ],
   "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
@@ -62,7 +68,7 @@
     {
       "item": "U1 Acceptance criteria met with evidence",
       "status": "MET",
-      "note": "Private list read by the reviewer; that no value appeared in output and nothing was changed rests on the implementing session's word"
+      "note": "Criteria 1 and 2: list read by the phase 0 reviewer. Criteria 3 and 4: the reviewer's check of the recorded session, with the limits in the description"
     },
     {
       "item": "U2 Linked (GOV-TRC-003)",
@@ -113,6 +119,21 @@
       "item": "U11 Limitations reported",
       "status": "MET",
       "note": "description, including the owner's open questions"
+    },
+    {
+      "item": "AUDIT extra: report validates against its schema",
+      "status": "NOT_APPLICABLE",
+      "justification": "A private list, not a finding report; no schema applies"
+    },
+    {
+      "item": "AUDIT extra: each entry has a proposal",
+      "status": "MET",
+      "note": "Checked by the phase 0 reviewer; every entry has a use, a project or 'ask owner', and a proposal"
+    },
+    {
+      "item": "AUDIT extra: no tracked files changed beyond declared outputs",
+      "status": "MET",
+      "note": "Only this record"
     }
   ]
 }

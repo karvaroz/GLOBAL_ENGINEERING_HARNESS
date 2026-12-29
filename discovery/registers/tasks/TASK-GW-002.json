@@ -76,12 +76,12 @@
     {
       "item": "U3 Reviewed by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, 2026-12-29"
+      "note": "Independent AI reviewer (phase 0 review session), separate and read-only, 2026-12-29: approve, at f96ebba; the three files on main are identical"
     },
     {
       "item": "U4 Verified by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, 2026-12-29"
+      "note": "Independent AI reviewer (phase 0 review session), separate and read-only, 2026-12-29: VERIFIED. Checked again after the merge by the design reviewer, 2026-12-29"
     },
     {
       "item": "U5 Tests and checks pass",
@@ -117,6 +117,11 @@
       "item": "U11 Limitations reported",
       "status": "MET",
       "note": "description"
+    },
+    {
+      "item": "DOCS extra: content matches the implementation; links resolve",
+      "status": "MET",
+      "note": "The texts match the live ruleset, read by both reviewers; no link was added or changed"
     }
   ]
 }
