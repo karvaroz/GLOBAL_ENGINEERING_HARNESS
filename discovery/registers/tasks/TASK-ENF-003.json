@@ -1,0 +1,64 @@
+{
+  "id": "TASK-ENF-003",
+  "title": "Report which mandatory rules apply to a project and which have a check",
+  "objective": "The owner sees, per project, which mandatory rules apply, and which of them no check covers yet",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority_rationale": "The first visible result for real projects. It needs no gateway.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-006",
+    "REQ-ENF-007",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-001"
+  ],
+  "affected_files": [
+    "kb/tools/rule_report.py",
+    "kb/policy/trigger-patterns.json",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "discovery/registers/evidence/TASK-ENF-003-example-report.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "A read-only command: python3 -I kb/tools/rule_report.py <repository> [--base <ref>] [--trigger <name> ...], or --self-test on its own. It reuses project_common.py. Detection rules live in kb/policy/trigger-patterns.json: for each trigger, the path patterns and manifest entries that raise it, or 'declared only' when files cannot show it. The builder drafts that file first and it is reviewed on its own before the command uses it, because a missing pattern hides rules. The command names the project's technologies and those without a profile. With --base it reads the diff and raises the triggers the patterns match. It lists declared, detected and not raised triggers, and changed paths that no pattern explains. It then lists the matching rules by area with proof kind and the state of the linked check. Version 1 reads no test results: it never says that a rule is met, and shows every rule as 'not proven here', with 'no check', 'reports only' or 'can block' beside it. Reading stored results needs a result record and comes with step C. The status line is therefore always 'partly enforced'. The command changes nothing in the project, uses no network and never prints file contents. It blocks nothing: exit code 0 for a finished report, 2 when it could not finish.",
+  "deliverables": [
+    "kb/policy/trigger-patterns.json, reviewed before use",
+    "kb/tools/rule_report.py with a self-test that builds its small repositories in a temporary folder",
+    "K100 row, report-only",
+    "discovery/registers/evidence/TASK-ENF-003-example-report.md for this repository"
+  ],
+  "acceptance_criteria": [
+    "Every trigger in rule-triggers.csv has patterns or is marked 'declared only'",
+    "An undeclared migration in the diff adds the data rules",
+    "An upload handler that was not declared raises file-upload, or its path is listed as unexplained",
+    "A technology without a profile is named at the top of the report",
+    "The report never says 'fully enforced', 'passed' or 'met' about a rule",
+    "An unreadable file or unknown commit gives exit code 2, not a clean report",
+    "The project's files are identical before and after"
+  ],
+  "tests": [
+    "Self-test on small fixture repositories for each criterion, run by kb_check.py as one of its project-check scripts",
+    "Run on this repository"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_report.py --self-test",
+  "risks": [
+    "The list of rules is long; the report shows totals by area first and the full list after",
+    "Detection from files misses intent, such as new behaviour; those triggers are listed as not raised for a person to confirm"
+  ],
+  "regression_risk": "Low: a new read-only command",
+  "priority": "P1",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+}

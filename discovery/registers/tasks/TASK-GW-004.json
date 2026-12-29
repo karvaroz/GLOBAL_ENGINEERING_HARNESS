@@ -8,10 +8,10 @@
   "priority_rationale": "The gateway's guarantee depends on this list being complete. Removing something unlisted could also break other projects.",
   "complexity": "MEDIUM",
   "effort": "M",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-GW-001",
   "owner": "implementing agent",
-  "author": "design session 2026-12-29",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
   "interface_change": "NONE",
   "requirement_ids": [
     "REQ-GW-006",
@@ -42,13 +42,98 @@
   "authors": [
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
-  "description": "List written on 2026-12-29 and kept privately. A second session looked for missing places and its findings were added. Open: questions that only the owner can answer.",
+  "description": "List written on 2026-12-29 and kept privately. A second session looked for missing places and its findings were added. Open: questions that only the owner can answer. A separate session then checked the recorded session: no secret value found in its output or files, and no recorded command changed a credential, login or setting. Limits: a secret of unusual form could be missed, and changes that leave no recorded command are not visible. Deviation from the proposed method, which said never to look at values: GitHub logins were loaded into memory and used for read-only queries, without being shown or stored.",
   "evidence": [
     {
-      "kind": "document",
-      "ref": "private list, kept outside the repository",
+      "kind": "command_output",
+      "ref": "secret scan of the private list, kept outside the repository",
       "environment": "local",
-      "description": "Written and reviewed on 2026-12-29"
+      "description": "No secret value found; the reviewer read the list and repeated a pattern search"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gitleaks 8.28.0 with full redaction over the recorded session, kept outside the repository",
+      "environment": "local",
+      "description": "155 hits, all judged false positives by the phase 0 reviewer from field names and context; its script listed the inventory's tool calls and found no change"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Criteria 1 and 2: list read by the phase 0 reviewer. Criteria 3 and 4: the reviewer's check of the recorded session, with the limits in the description"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GW-006, REQ-GW-014, APR-GW-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "NOT_APPLICABLE",
+      "justification": "AUDIT task, changes no code (definition of done, note on U3 to U5); a second session reviewed it anyway"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "NOT_APPLICABLE",
+      "justification": "AUDIT task, changes no code (definition of done, note on U3 to U5); a second session checked it anyway"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "NOT_APPLICABLE",
+      "justification": "AUDIT task, changes no code (definition of done, note on U3 to U5)"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "NOT_APPLICABLE",
+      "justification": "Read-only"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "NOT_APPLICABLE",
+      "justification": "Read-only"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Secret scan of the list; the list is not in the repository"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "NOT_APPLICABLE",
+      "justification": "No documented behaviour changed"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "This record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "description, including the owner's open questions"
+    },
+    {
+      "item": "AUDIT extra: report validates against its schema",
+      "status": "NOT_APPLICABLE",
+      "justification": "A private list, not a finding report; no schema applies"
+    },
+    {
+      "item": "AUDIT extra: each entry has a proposal",
+      "status": "MET",
+      "note": "Checked by the phase 0 reviewer; every entry has a use, a project or 'ask owner', and a proposal"
+    },
+    {
+      "item": "AUDIT extra: no tracked files changed beyond declared outputs",
+      "status": "MET",
+      "note": "Only this record"
     }
   ]
 }

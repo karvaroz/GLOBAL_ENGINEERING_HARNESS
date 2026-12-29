@@ -55,11 +55,73 @@
       "description": "KB check passed; squash-merged as 74567f5. Reviewed at f96ebba; the rebase changed no content"
     }
   ],
-  "reviewer": "independent AI reviewer, separate read-only session, 2026-12-29",
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
   "reviewers": [
-    "independent AI reviewer, separate read-only session, 2026-12-29"
+    "independent AI reviewer in a separate read-only session (2026-12-29)"
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
-  "evidence_level": "VERIFIED_TEST"
+  "evidence_level": "VERIFIED_TEST",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Four texts compared in review at f96ebba; search for the old statements"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GW-009, APR-GW-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer (phase 0 review session), separate and read-only, 2026-12-29: approve, at f96ebba; the three files on main are identical"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer (phase 0 review session), separate and read-only, 2026-12-29: VERIFIED. Checked again after the merge by the design reviewer, 2026-12-29"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 8 at 6307656"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "NOT_APPLICABLE",
+      "justification": "Instructions and one comment only"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "None in the diff"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Diff read in review"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "The change is documentation"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "This record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "description"
+    },
+    {
+      "item": "DOCS extra: content matches the implementation; links resolve",
+      "status": "MET",
+      "note": "The texts match the live ruleset, read by both reviewers; no link was added or changed"
+    }
+  ]
 }

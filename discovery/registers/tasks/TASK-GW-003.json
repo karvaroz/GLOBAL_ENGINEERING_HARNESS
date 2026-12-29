@@ -8,7 +8,7 @@
   "priority_rationale": "The first enforcement that does not depend on an agent's cooperation. Free, and useful even if the gateway is never built.",
   "complexity": "LOW",
   "effort": "S",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-GW-001",
   "owner": "implementing agent",
   "author": "design session 2026-12-29",
@@ -49,9 +49,10 @@
   "regression_risk": "Medium: every open branch and session changes how it merges. Rollback: set the ruleset to disabled",
   "approval_id": "APR-GW-002",
   "authors": [
+    "design session 2026-12-29",
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
-  "description": "Applied by the implementing session; the live ruleset was read and compared by the reviewer. Open: criterion 4, shown by merging a passing pull request. GitHub adds one setting by itself, require_extra_approval_for_unattributed_changes; its documentation says it has no effect when 0 approvals are required.",
+  "description": "Applied by the implementing session; the live ruleset was read and compared by the reviewer. Criterion 4 was met on 2026-12-29T18:56:44Z: pull request 10 passed its checks and merged as e20dd08, with the ruleset active and unchanged when read again afterwards. GitHub adds one setting by itself, require_extra_approval_for_unattributed_changes; its documentation says it has no effect when 0 approvals are required.",
   "evidence": [
     {
       "kind": "command_output",
@@ -64,6 +65,80 @@
       "ref": "discovery/registers/evidence/TASK-GW-003-tests.txt",
       "environment": "test",
       "description": "Direct push refused; merge with a failing check refused"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "1: TASK-GW-003-ruleset.json; 2 to 4: TASK-GW-003-tests.txt steps 1 to 3"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GW-009, APR-GW-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer (phase 0 review session), separate and read-only, 2026-12-29: criteria 1 to 3 met; pull request 10 approved at 61475be"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer (phase 0 review session), separate and read-only, 2026-12-29: criteria 1 to 3, and VERIFIED once pull request 10 merges with the ruleset unchanged. The design reviewer confirmed criterion 4 on GitHub, 2026-12-29. Criterion 2 rests on the stored output"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "TASK-GW-003-tests.txt; kb-check passed on pull request 10 at 61475be"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Pull request 10 merged normally with the ruleset active; direct pushes to main end by design, named in APR-GW-002"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "No bypass; no check removed"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Ruleset and test output read in review"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "TASK-GW-002"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "This record and its evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "An administrator can still switch the ruleset off (docs/engineering/implementation-plan.md, risks)"
+    },
+    {
+      "item": "FEATURE extra: documented acceptance criteria",
+      "status": "MET",
+      "note": "This record"
+    },
+    {
+      "item": "FEATURE extra: automated tests",
+      "status": "NOT_APPLICABLE",
+      "justification": "A GitHub setting, no code. The tests were run by hand and are recorded in TASK-GW-003-tests.txt"
     }
   ]
 }

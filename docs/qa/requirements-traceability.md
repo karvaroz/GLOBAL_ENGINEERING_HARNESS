@@ -25,3 +25,20 @@ All entries were proposed by the design session and confirmed by the owner with 
 | REQ-GW-019 | S | runs only pinned images and libraries | A changed digest is refused | AI-LLMSEC-005 | 4 | B26 |
 
 The security level is ASVS L2 (D4). The matching ASVS IDs are added to each security entry before the phase that builds it is planned, starting with phase 1 (SEC-TM-010). Phase 0 builds no part of the gateway.
+
+## Rule enforcement (DESIGN-ENF-001)
+
+Confirmed by the owner with the design on 2026-12-29 (APR-ENF-001). Source for every entry: the owner's directive of 2026-12-29. The requirement texts and their tests are in the [design](../design/rule-enforcement.md), section 10. Status: NOT_STARTED for all.
+
+| ID | Planned in | Still missing after these tasks |
+|---|---|---|
+| REQ-ENF-001 | TASK-ENF-001 | - |
+| REQ-ENF-002 | TASK-ENF-001 | - |
+| REQ-ENF-003 | TASK-ENF-003, partly | Running it before work and on the final diff (step F) |
+| REQ-ENF-004 | TASK-ENF-002, draft text only | The rule change and step F |
+| REQ-ENF-005 | Not planned yet | Step D |
+| REQ-ENF-006 | TASK-ENF-003 names the technology; TASK-ENF-002 drafts the rule | Waiting for the owner (rule change, step F) |
+| REQ-ENF-007 | TASK-ENF-003, partly | A status that can change needs stored results (step C) |
+| REQ-ENF-008 | Not planned yet | Step D |
+| REQ-ENF-009 | TASK-ENF-003 lists them | The reviewer's step (steps D and F) |
+| REQ-ENF-010 | TASK-ENF-003 lists them; TASK-ENF-002 drafts the rule | The list in the task and pull request (step F) |

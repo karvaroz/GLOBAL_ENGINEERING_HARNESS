@@ -1,0 +1,45 @@
+{
+  "id": "TASK-ENF-002",
+  "title": "Draft the exact rule changes for decisions E1 to E3",
+  "objective": "The owner can read and approve the precise wording before any rule changes",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority_rationale": "E1 makes 43 rules stricter. That needs exact text and a MAJOR version, not only a decision in principle.",
+  "complexity": "HIGH",
+  "effort": "L",
+  "requirement_ids": [
+    "REQ-ENF-004",
+    "REQ-ENF-006",
+    "REQ-ENF-007",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "discovery/rule-enforcement-pack.md"
+  ],
+  "proposed_solution": "Write one edit pack in discovery/, in the format of the earlier packs, with old text, new text, version step and evidence basis (AI-INSTR-004) for each change. E1: one general rule that, when building or changing an app, the result of the marked rules must pass, plus a stated pass condition for each of the 43; where no objective condition is possible, say so and propose moving the rule to the analysis group. E2: the K013 value PROOF_NOT_AVAILABLE, where it may be used, and the reporting and enforced states of an area. E3: the K084 step that stops for a technology without a profile. The pack also proposes what to do about the five check names that rules use and K100 does not have. Nothing in kb/ changes in this task.",
+  "deliverables": [
+    "discovery/rule-enforcement-pack.md"
+  ],
+  "acceptance_criteria": [
+    "All 43 rules have a pass condition or a stated reason why none is possible",
+    "Each change shows old text, new text and version step",
+    "The pack was checked for conflicts with K011, K012, K015, K084 and K100, and the result is recorded",
+    "No file in kb/ is changed"
+  ],
+  "tests": [
+    "Script: the set of rule IDs in the pack equals the 43 marked in the map",
+    "Independent review of the pack"
+  ],
+  "risks": [
+    "Vague pass conditions would make the stricter rules impossible to check; the reviewer samples them for this"
+  ],
+  "regression_risk": "None: a proposal only",
+  "priority": "P1",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+}
