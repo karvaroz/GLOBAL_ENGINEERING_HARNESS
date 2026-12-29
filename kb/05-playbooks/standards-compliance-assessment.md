@@ -142,7 +142,7 @@ Default locations apply only where the project has no owner artifact for that in
 | Output | Format / schema | Default location (DOC-ENG-001) |
 |---|---|---|
 | Standards and compliance report, with its candidate log | K099 T12 and T11 | `docs/compliance/compliance-report.md` |
-| Legal scope report, when K071 runs from here | K099 T2 | `docs/compliance/legal-scope.md` |
+| Legal scope report, when K071 runs from here, and any sub-assessment report of that run | K099 T2; the sub-assessment's own format | `docs/compliance/legal-scope.md`; beside it in `docs/compliance/` |
 | Applicability decisions and owner facts | K086 | `docs/registers/compliance/` |
 | Control rows | K095 | `docs/registers/control-assessments/` |
 | Findings | K090 | `docs/registers/findings` |

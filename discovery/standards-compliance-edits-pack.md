@@ -1,6 +1,6 @@
 # Standards and Compliance Assessment (Edit Pack, phases 1 and 2)
 
-**Prepared:** 2026-12-29 · **Applies to:** `main` at 6d6e48b (D-116) · **Design:** `DESIGN-COMP-001`, approved for phases 1 to 3 in [standards-compliance-pack.md](standards-compliance-pack.md), with the scope reduced as section 3 says · **Decision ID if approved:** `D-NEXT` · **Approver:** the KB maintainer · **Outcome:** approved on 2026-12-29 ("Approve and apply. Apply and commit on this branch; no merge or push. Valid until 31 Dec 2026"), expires 2026-12-31 23:59 local; no merge or push
+**Prepared:** 2026-12-29 · **Applies to:** `main` at 6d6e48b (D-116) · **Design:** `DESIGN-COMP-001`, approved for phases 1 to 3 in [standards-compliance-pack.md](standards-compliance-pack.md), with the scope reduced as section 3 says · **Decision ID if approved:** `D-NEXT` · **Approver:** the KB maintainer · **Outcome:** approved on 2026-12-29 ("Approve and apply. Apply and commit on this branch; no merge or push. Valid until 31 Dec 2026"), expires 2026-12-31 23:59 local; no merge or push. G2 and the merge to local `main` approved later the same day
 
 **Exact edits:** [phases-1-2.patch](standards-compliance-edits/phases-1-2.patch), 44 files, SHA-256 `577da1ebeffb040f03f29662e71d95a70a9e8f60400d46849d42cddfb328463b`. They were made and tested in a throwaway clone. Nothing in `kb/` had changed when the owner was asked; the approved patch was applied afterwards.
 
@@ -110,7 +110,7 @@ with:
 
 > \| Legal scope report, when K071 runs from here, and any sub-assessment report of that run \| K099 T2; the sub-assessment's own format \| `docs/compliance/legal-scope.md`; beside it in `docs/compliance/` \|
 
-No version change, because K085 is not merged yet. **Not applied:** it is outside the approved patch.
+No version change, because K085 is not merged yet. **Approved and applied on 2026-12-29** (see the decision log).
 
 ## 8. What approval would authorise
 
