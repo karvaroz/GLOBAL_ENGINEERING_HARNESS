@@ -43,6 +43,7 @@ SUBMODULE, LINK = '160000', '120000'  # git's file modes
 SEPARATE = 'separate repository: run the report there too'
 TIME_LIMIT = 600  # seconds
 SPARSE = 'not on disk because of a git flag'
+FULL_NAME = 'give the full name, such as refs/heads/main, refs/remotes/origin/main or refs/tags/v1'
 PROJECT_LIST = 40
 
 
@@ -162,6 +163,7 @@ class Project:
         if not os.path.isdir(self.root):
             raise CannotFinish('the repository folder does not exist')
         self.base = self.changed = None
+        self.base_name = ''
         self.before, self.head, self.index, self.sparse, self.removed, self.new_modules = {}, {}, {}, set(), [], []
         top = self.git('rev-parse', '--show-toplevel')
         if top is None:
@@ -320,8 +322,13 @@ class Project:
         if not commit:
             raise CannotFinish('the --base commit is unknown')
         if warning.strip():  # for example a tag with the name of the branch, which git would use instead
-            raise CannotFinish('git can read the --base name in more than one way; give the full name, such as refs/heads/main')
-        commit = commit.decode()
+            raise CannotFinish('git can read the --base name in more than one way; ' + FULL_NAME)
+        commit, name = commit.decode(), re.split('[~^:@]', base)[0]
+        self.base_name = (self.git('rev-parse', '--symbolic-full-name', name) or '').strip() if name else ''  # empty for a commit ID
+        # a clone can have a tag called main and no branch main, and git then uses the tag without a warning
+        if self.base_name not in ('', 'HEAD') and \
+                not self.base_name.startswith(('refs/heads/', 'refs/remotes/')) and not name.startswith('refs/'):
+            raise CannotFinish('the --base name is not a branch or a commit ID; ' + FULL_NAME)
         start = self.git('merge-base', commit.strip(), 'HEAD')
         if not start:
             raise CannotFinish('--base and HEAD have no commit in common')
@@ -508,7 +515,8 @@ def render(project, patterns, triggers, rules, declared):
     else:
         out += ['No technology without a profile was found.', '']
     if diff:
-        out += [f'Compared with commit `{project.base[:12]}`, uncommitted work included: {count(len(project.changed), "changed file")}.', '']
+        since = f' (where the work parted from {show(project.base_name)})' if project.base_name else ''
+        out += [f'Compared with commit `{project.base[:12]}`{since}, uncommitted work included: {count(len(project.changed), "changed file")}.', '']
     else:
         out += [f'Whole project: {count(len(project.files), "file")} (list from {project.source}).', '']
 
@@ -937,6 +945,24 @@ def self_test():
         run_git(r, 'config', 'core.warnAmbiguousRefs', 'false')
         check('a tag named like the base branch gives a report', go(r, 'start', code=2, name='ambiguous name') == '')
         check('full branch name: data not raised', 'data' in raised(go(r, 'refs/heads/start', name='full branch name')))
+        short = output(r, 'rev-parse', '--short', 'HEAD~1').decode()
+        go(r, short, name='short commit ID')
+        run_git(r, 'branch', short, 'HEAD')
+        go(r, short, code=2, name='branch named like a short commit ID')
+        source, tip = r, output(r, 'rev-parse', 'HEAD').decode()
+        run_git(source, 'checkout', '-qb', 'work')
+        for name, options in (('clone', ()), ('clone of one branch', ('--single-branch',))):  # no local branch `start`, only the tag
+            r = os.path.join(t, name)
+            run_git(source, 'clone', '-q', '-b', 'work', *options, 'file://' + source, r)
+            for base in ('start', 'start~0', 'tags/start'):
+                go(r, base, code=2, name=f'{name}, {base}')
+            check(f'{name}: the full tag name is not shown', 'refs/tags/start' in go(r, 'refs/tags/start', name=name + ', full tag name'))
+            go(r, tip, name=name + ', commit ID')
+        r = os.path.join(t, 'clone')
+        check('branch of the origin: data not raised', 'data' in raised(go(r, 'origin/start', name='branch of the origin')))
+        run_git(r, 'tag', '-d', 'start')
+        write(r, {'.git/start': tip + '\n'})
+        go(r, 'start', code=2, name='file in .git with the name of the branch')
         # a stored version whose content was replaced by hand
         r = repo('forged', app, {'notes.txt': 'other\n'})
         sha = output(r, 'rev-parse', 'HEAD~1:notes.txt').decode()

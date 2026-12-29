@@ -598,7 +598,7 @@ See which mandatory rules apply to a change, and which have no check:
 python3 -I kb/tools/rule_report.py /path/to/project --base main --trigger new-behaviour
 ```
 
-`rule_report.py` finds triggers from the changed files. Declare the ones that files cannot show, such as `bug-fix`, with `--trigger`. Without `--base` it looks at the whole project. If a tag has the same name as the branch, give the full name, such as `refs/heads/main`. It reads no test results, so it never says that a rule is satisfied and its status is always "partly enforced". Check its lists of triggers not raised and paths not explained, because a pattern can miss something.
+`rule_report.py` finds triggers from the changed files. Declare the ones that files cannot show, such as `bug-fix`, with `--trigger`. Without `--base` it looks at the whole project. A short `--base` name must be a branch: in a clone without a local `main`, use `origin/main`, and write a tag in full, such as `refs/tags/v1`. It reads no test results, so it never says that a rule is satisfied and its status is always "partly enforced". Check its lists of triggers not raised and paths not explained, because a pattern can miss something.
 
 Preview a recorded session without starting it:
 
