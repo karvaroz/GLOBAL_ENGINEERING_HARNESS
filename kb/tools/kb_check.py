@@ -452,7 +452,8 @@ def assign_decision_id(root, new_id, main_logs=None):
 
 
 # Rule map (DESIGN-ENF-001, TASK-ENF-001): kb/policy/rule-proof-map.csv holds one row per mandatory rule and rule-triggers.csv
-# defines when rules apply. Cells hold only known values, IDs and check names, so rule text stays in its own document (GOV-SSOT-001).
+# defines when rules apply. Map cells hold only known values, IDs and check names. Trigger definitions are short prose, checked for
+# copied rule text, which stays in its own document (GOV-SSOT-001).
 MAP_COLUMNS = ('rule_id', 'kb_doc', 'standard', 'applies_when', 'proof', 'also_needs', 'blocks', 'state_today', 'existing_checks',
                'work_needed', 'assess_rule_when_building')
 MAP_PROOFS = {'gateway control', 'automatic check', 'executed test', 'validated record', 'independent review', 'owner approval'}
@@ -465,6 +466,22 @@ MAP_VALUES = {
                     'add to the reviewer checklist', 'add an owner gate'},
     'assess_rule_when_building': {'', 'result must pass', 'analysis complete, findings settled'},
 }
+# Checks that rules name and K100 does not have (TASK-ENF-002 proposes what to do). Any other unknown name is an error.
+MAP_CHECKS_TO_SETTLE = {'CHK-READONLY-NO-WRITES', 'CHK-DELETION-NAMED-APPROVAL', 'CHK-PROD-EVIDENCE-SOURCE', 'CHK-REVIEWER-NOT-AUTHOR',
+                        'CHK-FIX-HAS-REGRESSION-TEST'}
+
+
+def csv_rows(name, text, columns, errs):
+    """Rows under the expected header; [] with an entry in errs when the text cannot be used."""
+    try:
+        table = list(csv.reader(text.splitlines()))
+    except csv.Error as x:
+        errs.append(f'{name}: not readable as CSV: {x}')
+        return []
+    if not table or tuple(table[0]) != columns:
+        errs.append(f"{name}: columns differ from {', '.join(columns)}")
+        return []
+    return table[1:]
 
 
 def catalog_rule_checks(k100_text):
@@ -476,6 +493,9 @@ def catalog_rule_checks(k100_text):
             hdr = None
             continue
         cells = [c.strip() for c in re.split(r'(?<!\\)\|', line)[1:-1]]
+        if not cells:
+            errs.append(f'K100: table line without cells: {line[:40]!r}')
+            continue
         if cells[0] == 'Check':
             hdr = cells
             if 'Rule' in hdr and hdr[-1] != 'State':
@@ -485,10 +505,15 @@ def catalog_rule_checks(k100_text):
         if not hdr or not cells[0].startswith('CHK-'):
             continue
         name = cells[0]
+        if name in checks:
+            errs.append(f'K100 {name}: listed more than once')
+        if len(cells) != len(hdr):
+            errs.append(f'K100 {name}: {len(cells)} cells instead of {len(hdr)}')
+            continue
         if 'Rule' not in hdr:
             checks[name] = (cells[hdr.index('Mode')].replace('*', '').lower(), True)
             continue
-        if len(cells) != len(hdr) or cells[-1] not in ('—', 'Not built'):
+        if cells[-1] not in ('—', 'Not built'):
             errs.append(f"K100 {name}: State must be '—' or 'Not built'")
             continue
         checks[name] = (cells[hdr.index('Mode')].replace('*', '').lower(), cells[-1] != 'Not built')
@@ -530,22 +555,17 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text):
     def words(t):
         return re.findall(r"[a-z0-9']+", t.lower())
     grams = {' '.join(w[i:i + 10]) for r in rules for w in [words(r['statement'])] for i in range(len(w) - 9)}
-    table = list(csv.reader(trigger_text.splitlines()))
-    if not table or table[0] != ['trigger', 'applies_when', 'detected_from']:
-        errs.append('rule-triggers.csv: columns differ from trigger, applies_when, detected_from')
-    for row in table[1:]:
+    short = [f" {' '.join(w)} " for r in rules for w in [words(r['statement'])] if 0 < len(w) < 10]
+    for row in csv_rows('rule-triggers.csv', trigger_text, ('trigger', 'applies_when', 'detected_from'), errs):
         name = row[0] if row else ''
         if len(row) != 3 or not all(c.strip() for c in row) or not re.fullmatch(r'[a-z0-9:-]+', name) or name in triggers:
-            errs.append(f'trigger {name!r}: repeated, or not three filled cells')
+            errs.append(f'trigger {name!r}: repeated, badly named, or not three filled cells')
         w = words(' '.join(row[1:]))
-        if any(' '.join(w[i:i + 10]) in grams for i in range(len(w) - 9)):
+        if any(' '.join(w[i:i + 10]) in grams for i in range(len(w) - 9)) or any(t in f" {' '.join(w)} " for t in short):
             errs.append(f'trigger {name!r}: contains rule text')
         triggers.add(name)
     must = {r['id']: r for r in rules if r['level'] == 'MUST' and r['doc_id'] in approved and r['fields'].get('Status') == 'approved'}
-    table = list(csv.reader(map_text.splitlines()))
-    if not table or tuple(table[0]) != MAP_COLUMNS:
-        return errs + [f"rule-proof-map.csv: columns differ from {', '.join(MAP_COLUMNS)}"], notes
-    for cells in table[1:]:
+    for cells in csv_rows('rule-proof-map.csv', map_text, MAP_COLUMNS, errs):
         rid = cells[0] if cells else ''
         if len(cells) != len(MAP_COLUMNS):
             errs.append(f'{rid or "empty line"}: {len(cells)} cells instead of {len(MAP_COLUMNS)}')
@@ -574,6 +594,7 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text):
             errs.append(f"{rid}: applies_when {row['applies_when']!r} has an undefined, empty or repeated trigger")
         used |= set(when)
         gone = sorted(both - set(checks))
+        errs += [f'{rid}: check {n} is not in K100' for n in gone if n not in MAP_CHECKS_TO_SETTLE]
         if gone:
             notes.append(f"{rid} names {', '.join(gone)}, not in K100")
         elif own != links.get(rid, set()):
@@ -593,18 +614,22 @@ def _rule_proof_selftest():
     def rule(i, checks='—', level='MUST'):
         return {'id': i, 'level': level, 'doc_id': 'K900', 'doc': '01-governance/x-doc.md', 'fields': {'Status': 'approved', 'Checks': checks},
                 'statement': 'One two three four five six seven eight nine ten eleven.'}
-    rules = [rule('GOV-X-001', 'CHK-ONE'), rule('GOV-X-002', 'CHK-TWO'), rule('GOV-X-003', 'CHK-ONE'), rule('GOV-X-004'), rule('GOV-X-005', 'CHK-GONE'), rule('GOV-X-007', 'CHK-KB-A'),
+    rules = [rule('GOV-X-001', 'CHK-ONE'), rule('GOV-X-002', 'CHK-TWO'), rule('GOV-X-003', 'CHK-ONE'), rule('GOV-X-004'), rule('GOV-X-005', 'CHK-READONLY-NO-WRITES'), rule('GOV-X-007', 'CHK-KB-A'),
              rule('GOV-X-006', level='SHOULD')]
+    short = dict(rule('GOV-X-006', level='SHOULD'), statement='Check every endpoint.')
     hdr = ','.join(MAP_COLUMNS) + '\n'
     rows = ['GOV-X-001,K900,x-doc,every-run,automatic check,,before done,can block,CHK-ONE,run it at the gate,',
             'GOV-X-002,K900,x-doc,every-run or api,automatic check,independent review,before done,"listed, not built",CHK-TWO,build the check,result must pass',
             'GOV-X-003,K900,x-doc,api,validated record,,before release,can block,CHK-ONE,run it at the gate,',
             'GOV-X-004,K900,x-doc,api,independent review,,before done,no check,,add to the reviewer checklist,',
-            'GOV-X-005,K900,x-doc,api,owner approval,,before done,check not in catalog,CHK-GONE,add an owner gate,',
+            'GOV-X-005,K900,x-doc,api,owner approval,,before done,check not in catalog,CHK-READONLY-NO-WRITES,add an owner gate,',
             'GOV-X-007,K900,x-doc,api,automatic check,,before done,can block,CHK-KB-A,run it at the gate,']
     trig = 'trigger,applies_when,detected_from\nevery-run,Any run,Run record\napi,K084 facet,Path rules\n'
-    def run(rs=rows, t=trig, k=k100, ru=rules, h=hdr):
-        return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, {'K900'}, k)
+    def run(rs=rows, t=trig, k=k100, ru=rules, h=hdr, ok=('K900',)):
+        try:
+            return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, set(ok), k)
+        except Exception as x:  # bad input must be reported, not end the whole run
+            return [f'crash: {x}'], []
     def edit(n, a, b):
         assert a in rows[n]
         return rows[:n] + [rows[n].replace(a, b, 1)] + rows[n + 1:]
@@ -616,6 +641,15 @@ def _rule_proof_selftest():
         errs.append('a check missing from K100 is not listed')
     if not any('GOV-X-001' in n for n in run(ru=[rule('GOV-X-001')] + rules[1:])[1]):
         errs.append("a rule whose Checks field differs from K100 is not listed")
+    if any('GOV-X-003' in n for n in notes):
+        errs.append('a short "-003" in K100 does not take the prefix before it')
+    if run(ru=[rule('GOV-X-001')] + rules[1:])[0]:
+        errs.append('a check that only K100 links to a rule is not accepted')
+    for want, *modes in (('can block', 'same as before'), ('follows project CI', "the project's own ci mode"), ('reports only, permanently', 'report-only, permanently'),
+                         ('reports only, permanently', 'never blocking'), ('reports only', 'report-only', 'never blocking')):
+        got = map_state({str(n) for n in range(len(modes))}, {str(n): (m, True) for n, m in enumerate(modes)})
+        if got != want:
+            errs.append(f'modes {modes} give {got!r}, expected {want!r}')
     planted = {
         'missing row': (run(rows[1:]), 'GOV-X-001'),
         'repeated row': (run(rows + rows[:1]), 'GOV-X-001'),
@@ -636,13 +670,26 @@ def _rule_proof_selftest():
         'check left out': (run(edit(0, 'CHK-ONE', '')), 'existing_checks'),
         'state better than K100': (run(edit(1, '"listed, not built"', 'can block')), 'state_today'),
         'mode changed in K100': (run(k=k100.replace('**Blocking**', 'Report-only')), 'state_today'),
-        'check now in K100': (run(k=k100 + '| CHK-GONE | GOV-X-005 | — | Report-only | — | — |\n'), 'state_today'),
-        'K100 without its State column': (run(k=k100.replace(' State |', '')), 'State'),
-        'unknown State in K100': (run(k=k100.replace('Not built', 'Soon')), 'State'),
+        'check now in K100': (run(k=k100 + '| CHK-READONLY-NO-WRITES | GOV-X-005 | — | Report-only | — | — |\n'), 'state_today'),
+        'K100 without its State column': (run(k=k100.replace(' State |', '')), 'no State column'),
+        'unknown State in K100': (run(k=k100.replace('Not built', 'Soon')), 'State must be'),
         'unused trigger': (run(t=trig + 'ghost,Never,Nowhere\n'), 'ghost'),
         'repeated trigger': (run(t=trig + 'api,K084 facet,Path rules\n'), 'api'),
         'empty trigger definition': (run(t=trig.replace('Any run,', ',')), 'every-run'),
         'rule text in a trigger': (run(t=trig.replace('Any run', 'One two three four five six seven eight nine ten eleven')), 'rule text'),
+        'short rule text in a trigger': (run(t=trig.replace('Any run', 'Now check every endpoint, always'), ru=rules[:-1] + [short]), 'rule text'),
+        'changed trigger header': (run(t=trig.replace('detected_from', 'found_in')), 'columns'),
+        'extra trigger cell': (run(t=trig.replace('Run record', 'Run record,more')), 'three filled cells'),
+        'badly named trigger': (run([x.replace('every-run', 'Every run') for x in rows], t=trig.replace('every-run', 'Every run')), 'three filled cells'),
+        'oversized cell': (run(t=trig.replace('Any run', 'x' * 140000)), 'rule-triggers.csv'),
+        'oversized map cell': (run(edit(0, 'every-run', 'x' * 140000)), 'rule-proof-map.csv'),
+        'row of an unapproved document': (run(ok=()), 'GOV-X-001: not an approved'),
+        'row of an unapproved rule': (run(ru=[dict(rules[0], fields={'Status': 'draft', 'Checks': 'CHK-ONE'})] + rules[1:]), 'GOV-X-001: not an approved'),
+        'misspelled check in a rule and its row': (run(edit(3, 'no check,,', 'check not in catalog,CHK-TYPO,'), ru=rules[:3] + [rule('GOV-X-004', 'CHK-TYPO')] + rules[4:]), 'CHK-TYPO'),
+        'range in K100': (run(k=k100.replace('GOV-X-001, -003', 'GOV-X-001…-003')), 'GOV-X-002: existing_checks'),
+        'lone bar in K100': (run(k=k100 + '|\n'), 'K100'),
+        'short row in a KB check table': (run(k=k100.replace('| CHK-KB-A | x | — | Blocking | — |', '| CHK-KB-A | x |')), 'K100 CHK-KB-A'),
+        'check listed twice in K100': (run(k=k100 + '| CHK-ONE | GOV-X-001 | — | **Blocking** | — | — |\n'), 'K100 CHK-ONE'),
         'changed map header': (run(h=hdr.replace('blocks', 'gate')), 'columns'),
         'extra cell': (run([rows[0] + ',Some rule text'] + rows[1:]), 'cells'),
         'empty map': (run([]), 'GOV-X-001'),

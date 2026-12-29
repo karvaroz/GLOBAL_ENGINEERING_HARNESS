@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Design ID | `DESIGN-ENF-001` |
-| Status | APPROVED, 2026-12-29, revision 3, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). Nothing here is built |
+| Status | APPROVED, 2026-12-29, revision 3, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). What is built so far is in the task records |
 | Extends | [Harness gateway](harness-gateway.md) (`DESIGN-GW-001`), sections 3, 5 and 8. It fills what `kb/policy/gates.json` would hold |
 | Data | [rule-proof-map.csv](../../kb/policy/rule-proof-map.csv): one row per mandatory rule. [rule-triggers.csv](../../kb/policy/rule-triggers.csv): when rules apply and how that is detected. Both moved to the knowledge base with TASK-ENF-001 |
 | Source | Owner's directive of 2026-12-29: no agent may silently disregard an applicable standard, convention or requirement, for any technology or type of application |

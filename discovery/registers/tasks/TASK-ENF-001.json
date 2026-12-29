@@ -60,13 +60,13 @@
   "authors": [
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
-  "description": "Not corrected here, only listed by the check as a warning: 6 rules name 5 checks that K100 does not have, and 77 rules have a Checks field that differs from K100. The wording for the 5 names is drafted in TASK-ENF-002.",
+  "description": "Not corrected here, only listed by the check as a warning: 6 rules name 5 checks that K100 does not have, and 77 rules have a Checks field that differs from K100. The wording for the 5 names is drafted in TASK-ENF-002. Criterion 3 is met for the map file: its cells accept only known values, IDs and check names. It is only partly met for rule-triggers.csv, whose definitions are prose by design: a copied rule is caught (a short rule in full, or ten words in a row of a longer one), other text is not. The approver has to accept this before the task can be VERIFIED.",
   "evidence": [
     {
       "kind": "command_output",
       "ref": "python3 -I kb/tools/kb_check.py on this branch, 2026-12-29",
       "environment": "local",
-      "description": "27 pass, 0 fail, 3 warn: 439 mandatory rules have one valid row each. Whole run 1m6.738s"
+      "description": "27 pass, 0 fail, 3 warn: 439 mandatory rules have one valid row each. Whole run 1m6.738s. After the review fixes: same result, 1m16.758s, while a second agent was working on the same machine. Timed alone, the check and its self-test take 0.06 s"
     },
     {
       "kind": "command_output",
@@ -78,7 +78,7 @@
       "kind": "command_output",
       "ref": "_rule_proof_selftest() in kb/tools/kb_check.py",
       "environment": "local",
-      "description": "30 planted errors are each caught and the clean map passes. Against an empty check the same self-test reported 32 problems"
+      "description": "43 planted errors are each caught and the clean map passes. Against an empty check the first version (30 errors) reported 32 problems; the review added 13, of which 7 were not caught before the fix"
     }
   ]
 }

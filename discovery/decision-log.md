@@ -2229,10 +2229,10 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Item | Done |
 |---|---|
 | `kb/policy/` | `rule-proof-map.csv` and `rule-triggers.csv` moved from `docs/design/`, content unchanged |
-| `kb/tools/kb_check.py` | CHK-KB-RULE-PROOF: fails when a mandatory rule has no row or more than one, or when a row has an unknown value, a wrong document or a state that differs from K100. Its self-test plants 30 problems |
-| K100 2.18.0 → 2.19.0 | The new check, and a State column that marks the 11 checks without an implementation. No mode changed |
+| `kb/tools/kb_check.py` | CHK-KB-RULE-PROOF: fails when a mandatory rule has no row or more than one, or when a row has an unknown value, a wrong document or a state that differs from K100. Its self-test plants 43 problems |
+| K100 2.18.0 → 2.19.0 | The new check, and a State column that marks the 11 checks K100 already described as not implemented. No mode changed |
 | `README.md` | Layout, the check, and what adding a mandatory rule or a check now needs |
 | Blocking from the start | A structural check of the knowledge base, like the others in group A; its first run on the real map had no error. It stops pull requests in this repository only |
 | Found by the check | Six rules name five checks that K100 does not have (proposal in TASK-ENF-002). 77 rules name other checks than K100 links to them; listed as a warning, not corrected here |
-| Limits | It shows that every rule has a classification, not that the classification is right, and it enforces no rule in any project |
+| Limits | Trigger definitions are short prose: the check finds rule text copied into them, but not any other text. It is not a secret scanner. It shows that every rule has a classification, not that the classification is right, and it enforces no rule in any project |
 | Evidence basis (AI-INSTR-004) | `observed` for the gap (rules could be added without a proof). No trial ran |
