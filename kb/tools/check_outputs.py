@@ -515,15 +515,15 @@ def waiver_due_check(rep, recs, today):
 LEGAL_COLUMNS = {'id', 'source', 'status', 'decided by', 'decided on', 'next review'}  # the ones the check reads
 LEGAL_LAYOUT = LEGAL_COLUMNS | {'obligation', 'requirement', 'control', 'evidence'}
 LEGAL_STATUSES = {'PROPOSED', 'APPLIES', 'DOES_NOT_APPLY'}
-PLACEHOLDERS = {'n/a', 'na', 'tbd', 'todo', 'pending', 'unknown', 'none', 'name or role', 'yyyy-mm-dd', '&nbsp;'}
-FENCE = re.compile(r'\s*(`{3,}|~{3,})')
+PLACEHOLDERS = {'n/a', 'na', 'tbd', 'tbc', 'todo', 'to be decided', 'not decided', 'pending', 'unknown', 'none', 'name or role', 'yyyy-mm-dd', '&nbsp;'}
+FENCE = re.compile(r' {0,3}(`{3,}(?=[^`]*$)|~{3,})')  # as Markdown reads it: a deeper indent or inline code opens no fence
 
 
 def filled(cell):
     """The cell's text, or '' when it is empty, only punctuation or a placeholder."""
-    v = (cell or '').strip(' \t*`')
+    v = (cell or '').strip(' \t*`_')
     low = v.rstrip('.').lower()
-    return '' if low in PLACEHOLDERS or not re.search(r'\w', v) or (v[0] == '<' and v[-1] == '>') else v
+    return '' if low in PLACEHOLDERS or not re.search(r'[^\W_]', v) or v[0] + v[-1] in ('<>', '[]') else v
 
 
 def is_date(v):
@@ -539,7 +539,7 @@ def visible_lines(text):
     for n, line in enumerate(text.splitlines(), 1):
         m = None if comment else FENCE.match(line)
         if fence:
-            if m and m[1].startswith(fence):
+            if m and m[1].startswith(fence) and not line[m.end():].strip():
                 fence = ''
             continue
         if m:
@@ -560,7 +560,7 @@ def visible_lines(text):
 def confirmation(line):
     """{by, on, rev} of a "No obligation applies" line, or None. Found by its labels, in order."""
     line = line.lstrip('*_-+ ')
-    if not line.lower().startswith('no obligation applies'):
+    if not re.match(r'no obligation applies(?:[*_]*\s*(?:[.:]|$)|.*confirmed by:)', line, re.I):
         return None
     found, rest = {}, line
     for key, label in (('rev', 'Next review:'), ('on', 'Date:'), ('by', 'Confirmed by:')):  # from the end of the line
@@ -576,7 +576,7 @@ def legal_entries(text):
     A table's header holds until the next header, so a blank line, a comment or a subheading inside the table does
     not drop the rows after it."""
     lines, unclosed = visible_lines(text)
-    rows, confirmed, unread, header = [], [], [], []
+    rows, confirmed, unread, header, legal = [], [], [], [], set()
     cells_of = lambda s: [c.strip() for c in re.split(r'(?<!\\)\|', s.removeprefix('|').removesuffix('|'))]
     rule = lambda s: '|' in s and all(re.fullmatch(r':?-+:?', c) for c in cells_of(s))
     for i, (n, line) in enumerate(lines):
@@ -588,12 +588,21 @@ def legal_entries(text):
         elif '|' in line and not rule(line):
             cells = cells_of(line)
             decided = any(x.strip('*` ').upper().replace(' ', '_') in LEGAL_STATUSES for x in cells)
-            in_row = line[0] == '|' or len(cells) > 2  # not prose that happens to hold a pipe
-            if i + 1 < len(lines) and rule(lines[i + 1][1]) and not decided:
+            used = [x for x in cells if x.strip()]
+            piped = line[0] == '|'  # without it, only a line with every cell is a row, not prose that holds a pipe
+            if i + 1 < len(lines) and rule(lines[i + 1][1]):
                 header = [h.strip('*`_ ').lower() for h in cells]
-            elif LEGAL_COLUMNS <= set(header) and in_row and len(cells) <= len(header):
+                legal = LEGAL_LAYOUT & set(header)
+                if any(header.count(h) > 1 for h in legal):  # a column given twice: its cells cannot be told apart
+                    header, legal = [], set()
+                if decided and len(used) > 3:  # an entry used as a header
+                    unread.append(n)
+            elif not used or (len(used) == 1 and used[0].startswith('**')):  # an empty row or a group title
+                continue
+            elif LEGAL_COLUMNS <= set(header) and (len(cells) == len(header) or (piped and len(cells) < len(header))):
                 rows.append(dict(zip(header, cells)))
-            elif decided or (in_row and len(LEGAL_LAYOUT & set(header)) > 2):
+            elif decided or (piped and (len(legal) > 2 or {'obligation', 'status'} <= legal
+                                        or (len(cells) != len(header) and len(cells) >= len(LEGAL_COLUMNS)))):
                 unread.append(n)
     if unclosed:
         unread.append(len(text.splitlines()))
@@ -602,8 +611,8 @@ def legal_entries(text):
 
 def legal_register_check(rep, root, rel, today):
     """CHK-LEGAL-REGISTER (LEGAL-OBL-001, D-NEXT), report-only: the obligations register exists, says who decided
-    each entry and when, and has no overdue review. It never passes a register it could not read whole. It cannot
-    see a missing obligation or a wrong decision."""
+    each entry and when, and has no overdue review. It reports the parts it recognises as entries but cannot read.
+    It cannot see a missing obligation or a wrong decision."""
     cid, path = 'CHK-LEGAL-REGISTER', os.path.join(root, rel)
     if not os.path.isfile(path):
         return rep.add(cid, 'WARN', f'no obligations register at {rel}; LEGAL-OBL-001 asks for one (--legal-register names another path)')
@@ -1062,6 +1071,26 @@ def legal_self_test(base, today):
         ('control character in an ID', entry(by='').replace('OBL-001', 'OBL\x1b[31m'), 'FAIL', 'OBL??31m'),
         ('binary file', '\0', 'WARN', 'could not be read'),
         ('slow input', 'No obligation applies. Confirmed by: ' + 'Date:' * 40000 + '\n' + '<!--' * 40000, 'FAIL', 'confirmation'),
+        ('underscores as deciding person', entry(by='____'), 'FAIL', 'nobody named'),
+        ('underscores as source', entry(src='_'), 'FAIL', 'no legal source'),
+        ('layout placeholder in underscores', entry(by='_name or role_'), 'FAIL', 'nobody named'),
+        ('square brackets', entry(by='[name]'), 'FAIL', 'nobody named'),
+        ('to be confirmed', entry(by='TBC'), 'FAIL', 'nobody named'),
+        ('link as source', entry(src='[Law 1](https://example.org)'), 'PASS', ''),
+        ('underscores in the confirmation', line.format('______', '2026-11-01', '2027-05-01'), 'FAIL', 'nobody named'),
+        ('second confirmation line bad', line.format('owner', '2026-11-01', '2027-05-01') + line.format('', '2026-11-01', '2027-05-01'), 'FAIL', 'nobody named'),
+        ('sentence that is no confirmation', entry() + '\nNo obligation applies to minors, because the product is for adults.\n', 'PASS', ''),
+        ('later table headed Applies', entry() + '\n| Law | Applies |\n|---|---|\n| Law 9 | yes |\n', 'PASS', ''),
+        ('navigation line', entry() + '\nHome | Docs | Legal\n', 'PASS', ''),
+        ('group row and empty row', head + '| **Privacy** | | | | | | | | | |\n' + entry()[len(head):] + '| | | | | | | | | | |\n', 'PASS', ''),
+        ('row with only an ID', entry() + '| OBL-002 | | | | | | | | | |\n', 'FAIL', 'OBL-002'),
+        ('row stranded after another table', entry() + '\n| Question | Asked |\n|---|---|\n| Which? | counsel |\n\n' + bad.replace('APPLIES', 'MAYBE'), 'WARN', 'by hand'),
+        ('table of obligation and status', entry() + '\n| Obligation | Status |\n|---|---|\n| Tax | open |\n', 'WARN', 'by hand'),
+        ('entry used as a header', entry() + '\n' + bad + '|---|---|---|---|---|---|---|---|---|---|\n', 'WARN', 'by hand'),
+        ('inline code is no fence', entry() + '```x``` note\n' + bad + '```y``` note\n', 'FAIL', 'OBL-002'),
+        ('deep indent is no fence', entry() + '    ```\n' + bad + '    ```\n', 'FAIL', 'OBL-002'),
+        ('column given twice', entry().replace('Control', 'Status'), 'WARN', 'by hand'),
+        ('long ID', entry(by='').replace('OBL-001', 'X' * 90), 'FAIL', 'X' * 40 + ':'),
         ('missing file', None, 'WARN', 'LEGAL-OBL-001'),
     ]
     problems = []
