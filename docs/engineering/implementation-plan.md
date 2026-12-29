@@ -51,7 +51,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 
 # Implementation Plan: Every Rule Has a Proof
 
-**Design approved** on 2026-12-29 for `DESIGN-ENF-001`, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). It covers the [design](../design/rule-enforcement.md) revision 3 and decisions E1 to E4. **Building is not approved**: each task below still needs an approval that names it.
+**Design approved** on 2026-12-29 for `DESIGN-ENF-001`, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). It covers the [design](../design/rule-enforcement.md) revision 3 and decisions E1 to E4. Tasks 1 and 2 were approved for building on 2026-12-29, until 2027-01-31 ([APR-ENF-002](../../discovery/registers/approvals/APR-ENF-002.json)). Task 3 still needs an approval that names it. The current state is in the task records.
 
 | Order | Task | What changes | Effort |
 |---|---|---|---|
