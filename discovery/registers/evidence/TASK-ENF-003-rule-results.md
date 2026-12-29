@@ -1,32 +1,36 @@
 # TASK-ENF-003: results of the marked rules (GOV-DOD-007, GOV-DOD-008)
 
-The change is one command-line program, `kb/tools/rule_report.py`, and its pattern file. It has no users, sign-in, database, network access or screen. The results are the author's proposal. A reviewer who is not the author confirms them, and the task record names that review.
+**Commit:** the head of pull request 15. The review entry in the task record names the exact commit that was checked. The results below are the author's proposal, and a reviewer who is not the author confirms or rejects each one there.
+
+The change is one command-line program, `kb/tools/rule_report.py`, and its pattern file. It has no users, sign-in, database, network access or screen. "Self-test" means `python3 -I kb/tools/rule_report.py --self-test`, which `kb-check` runs on every commit.
 
 ## Result must pass
 
 | Rule | Proposed result | Evidence |
 |---|---|---|
-| SEC-INPUT-001 | PASSED | Inputs: repository folder, `--base`, `--trigger`, file names, file contents, package manifests, and the three policy files. Self-test cases: missing folder, subfolder, unknown commit, an option in place of a commit, unknown trigger, broken manifest, wrong policy file. Output is Markdown: `show()` removes control characters and backticks from file names (case "odd file name") |
-| SEC-INPUT-002 | PASSED | Places: `git` runs with an argument list and no shell, and `--base` follows `--end-of-options`; JSON and TOML are read by the standard library; symbolic links are not followed. Static analysis: semgrep 1.140.0 with its Python and security rules, no findings. Patterns come only from the policy file, and are timed on very long lines |
-| SEC-ERR-001 | PASSED | Failing file read, manifest, git command and unexpected error each give exit code 2, and never a clean report (self-test). The message gives the kind of error, not its detail. Transactions and security checks: the program has none |
-| SEC-BIZ-001 | PASSED | Abuse cases: a rule is shown as proven, or the status as complete (words checked in every self-test report); a file name forges a line of the report; a trigger loses its patterns (policy check, planted six ways); a file is skipped without a trace. No state, amounts, approvals or repeated requests exist |
-| SEC-SECRETS-002 | PASSED | Gitleaks on the branch: no leaks. The program uses no secret. It does not open files that usually hold secrets, and never prints contents (self-test) |
+| SEC-INPUT-001 | PASSED | Inputs: the arguments; file names and contents; package manifests; the project's git settings, attributes, hooks, index flags and stored objects; `GIT_` variables; the policy files. Self-test cases refuse or neutralise each: missing folder, subfolder, bare repository, unknown, empty or option-like commit, unknown trigger, broken manifest, wrong policy file, hostile settings, hidden edits, a hook's `GIT_DIR`. Output is Markdown: `show()` replaces control characters and backticks in file names |
+| SEC-INPUT-002 | PASSED | Commands: git runs with an argument list and no shell, only to list files and read stored versions. The self-test plants a filter, hook, file monitor, diff program and fetch program, and none starts. Paths: links are not followed, also when a parent folder is the link (self-test). Parsers: JSON and TOML of the standard library. Static analysis: semgrep 1.140.0 with its Python and security rules gives 2 findings (insecure-file-permissions). Both are false positives: the self-test sets owner-only permissions on its own temporary folder and hook |
+| SEC-ERR-001 | PASSED | Operations that can fail: opening a file or folder, listing files, reading a stored version, reading a manifest or policy file, starting git, running too long. Self-test: each of these except starting git ends in exit code 2, marked INCOMPLETE or without a report. A pipe is not waited for. Messages give the kind of error, not its detail. The program has no transactions or security checks |
+| SEC-BIZ-001 | PASSED | Abuse cases, each in the self-test: a rule is shown as proven, or the status as complete; a file name forges a line; a trigger loses its patterns; a file is left out without a trace (unreadable, staged and undone, hidden by a flag, by a submodule setting, by an edit of the same size and time, by a link). No state, amounts, approvals or repeated requests exist |
+| SEC-SECRETS-002 | PASSED | Gitleaks on the branch: no leaks. The program uses no secret. Files whose names are on its list of secret files are compared, not searched, and contents are never printed (self-test). A secret file with another name is searched like any file |
 
 ## Analysis complete, findings settled
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | One defect: the task text did not say how results of the new rules are recorded. Settled in the task record. REQ-ENF-003, -006, -007 and -009 are covered only in part, as the requirements table says |
-| BE-ENG-001 | One process, no cache, queue, retry or network. The temporary index copy is removed when the program ends |
+| REQ-ENG-003 | No requirement defect found. REQ-ENF-003, -006, -007, -009 and -010 are covered only in part, as [the requirements table](../../../docs/qa/requirements-traceability.md) says |
+| BE-ENG-001 | One process, with no cache, queue, retry or network. A time limit of 10 minutes ends a run that a project keeps busy |
 
 ## Left out
 
 | Rules | Reason |
 |---|---|
 | SEC-AUTHN-001, SEC-AUTHZ-001, -002, -004, -005 | Raised by `backend`. The program has no endpoint, user or role, and runs with the rights of the person who starts it |
-| SEC-INPUT-003, SEC-BASE-005 | Raised by `backend`. It makes no request and has no cache |
-| All other marked rules | Their triggers do not apply. The command itself raises `ui`, `api`, `data`, `auth`, `personal-data`, `legal`, `integration`, `ai`, `file-upload`, `money` and others for this change, only because the pattern file and the self-test contain the words they look for |
+| SEC-INPUT-003, SEC-BASE-005 | Raised by `backend`. It makes no request (self-test: a missing object is not fetched) and has no cache |
+| PLAN-007 | `planning` is raised by paths. The change corrects two sentences of a plan and makes no new plan |
+| SEC-TM-003 | `significant-decision` is raised by the decision log. The change adds no trust boundary, and the design it follows was approved in APR-ENF-001 |
+| All other marked rules | For this change the command also raises `ui`, `api`, `data`, `auth`, `personal-data`, `legal`, `integration`, `ai`, `file-upload`, `money`, `delivery`, `new-infrastructure`, `exception` and `dynamic-test`. Only the pattern file, the self-test and the texts about them contain the words it looks for. The change adds nothing of these kinds. For `auth` and `legal`, the owner is asked to confirm this reading with the merge |
 
 ## Not passed, or due later
 
-None of the rules above is due at a later step. No rule has the result PROOF_NOT_AVAILABLE.
+None. No rule has the result PROOF_NOT_AVAILABLE, and none is due at a later step.

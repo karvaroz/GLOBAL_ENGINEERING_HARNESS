@@ -4,7 +4,7 @@
   python3 -I kb/tools/rule_report.py --self-test
 
 Without --base it looks at every file of the project. With --base it looks at what changed since the commit
-where REF and HEAD parted, uncommitted and new files included, and reads each changed file before and after.
+where REF and HEAD parted: committed, staged, unstaged and new files. It reads each changed file before and after.
 Triggers come from kb/policy/rule-triggers.csv, the patterns that raise them from trigger-patterns.json, and
 the rules from rule-proof-map.csv.
 
@@ -12,16 +12,18 @@ It reads no results, so it never says that a rule is satisfied: every rule is "n
 is always "partly enforced". A pattern can miss something. Triggers that were not raised and paths that no
 pattern explains are therefore listed for a person to confirm.
 
-Read-only: nothing is written, no network is used and file contents are never printed. Files that usually hold
-secrets are not opened, and symbolic links are not followed. Exit code 0 for a finished report. Exit code 2 when
+Read-only: nothing in the project is written, no network is used, no program of the project is started and file
+contents are never printed. Files that usually hold secrets are compared, not searched. Symbolic links are not
+followed. Not seen: files that git ignores, work inside a submodule, and a file mode changed but not staged. Git
+may update the time stamp of a shared (split) index whenever it is read. Exit code 0 for a finished report. Exit code 2 when
 something could not be read; a report printed then is marked INCOMPLETE. Standard library only.
 """
-import argparse, collections, csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, collections, csv, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
 from check_project import is_manifest, manifest_deps
-from project_common import MAX_BYTES, lineno, tracked_files
+from project_common import MAX_BYTES, SKIP_DIRS, lineno
 
 POLICY = os.path.join(os.path.dirname(HERE), 'policy')
 STATES = {'no check': 'no check', 'listed, not built': 'no check', 'reports only': 'reports only',
@@ -30,12 +32,23 @@ KINDS = {'paths', 'content', 'packages'}
 CHANGES = {'files or lines removed', 'file in a new module folder'}
 PAGE_TYPES = {'html', 'htm', 'mdx'}  # not a technology of their own, but they can hold forms
 MODULE_PARENTS = {'apps', 'packages', 'services', 'modules', 'plugins', 'libs', 'src'}
-SECRET_FILE = re.compile(r'(^|/)(\.env[^/]*|\.netrc|\.pgpass|id_(rsa|dsa|ecdsa|ed25519)|credentials[^/]*\.json|[^/]*\.(pem|key|p12|pfx|jks|keystore))$', re.I)
+SECRET_FILE = re.compile(r'(^|/)(\.env[^/]*|\.netrc|\.pgpass|\.npmrc|\.pypirc|\.htpasswd|\.git-credentials|\.aws/credentials|\.docker/config\.json|'
+                         r'id_(rsa|dsa|ecdsa|ed25519)|(credentials|service[-_]?account)[^/]*\.json|secrets?\.(ya?ml|json|toml)|'
+                         r'[^/]*\.(pem|key|p12|pfx|jks|keystore|tfvars))$', re.I)
+SCRIPTS = {'python': 'py', 'ruby': 'rb', 'node': 'js', 'deno': 'ts', 'php': 'php', 'perl': 'pl', 'bash': 'sh', 'zsh': 'sh', 'sh': 'sh'}
+SUBMODULE, LINK = '160000', '120000'  # git's file modes
+SEPARATE = 'separate repository: run the report there too'
+TIME_LIMIT = 600  # seconds
 PROJECT_LIST = 40
 
 
 class CannotFinish(Exception):
     pass
+
+
+@functools.lru_cache(maxsize=None)  # the self-test uses each pattern many times
+def pattern(text):
+    return re.compile(text, re.I | re.M)
 
 
 # ---------- policy files ----------
@@ -75,7 +88,7 @@ def policy_problems(patterns, triggers, rules):
         for k in KINDS & set(e):
             for p in e[k]:
                 try:
-                    re.compile(p, re.I | re.M)
+                    pattern(p)
                 except re.error as err:
                     probs.append(f'{name}: {k} pattern does not compile ({err})')
     for r in rules:
@@ -88,7 +101,7 @@ class Matcher:
     """One entry of trigger-patterns.json."""
 
     def __init__(self, entry):
-        self.rx = {k: re.compile('|'.join(f'(?:{p})' for p in entry[k]), re.I | re.M) for k in KINDS if entry.get(k)}
+        self.rx = {k: pattern('|'.join(f'(?:{p})' for p in entry[k])) for k in KINDS if entry.get(k)}
         self.reads_text = entry.get('reads_text', False)
 
     def where(self, f):
@@ -104,7 +117,7 @@ class Matcher:
             for i, text in enumerate(f['texts']):
                 m = rx.search(text)
                 if m:
-                    return f':{lineno(text, m.start())}' if i == 0 and f['current'] else ' (earlier version)'
+                    return f':{lineno(text, m.start())}' if i == 0 and f['current'] else ' (stored version)'
         return None
 
 
@@ -120,80 +133,189 @@ def file_type(rel):
 
 
 class Project:
+    """The project's files. git only lists files and reads stored versions; this class compares them with the disk.
+
+    git's own comparison (`git diff`, `git status`) runs filters and hooks that the project configures, rewrites the
+    index, and skips files with the assume-unchanged or skip-worktree flag.
+    """
+
     def __init__(self, root, base=None):
         self.root = os.path.realpath(root)
         self.problems, self.not_read = [], {}
         # GIT_ variables of a hook would point git at another repository
         self.env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        self.env.update(LC_ALL='C', GIT_OPTIONAL_LOCKS='0', GIT_NO_REPLACE_OBJECTS='1',
+                        GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='')  # never fetch missing objects
         if not os.path.isdir(self.root):
             raise CannotFinish('the repository folder does not exist')
+        self.base = self.changed = None
+        self.before, self.head, self.index, self.sparse, self.removed, self.new_modules = {}, {}, {}, set(), [], []
         top = self.git('rev-parse', '--show-toplevel')
         if top is None:
-            if base or os.path.lexists(os.path.join(self.root, '.git')):
-                raise CannotFinish('git cannot read this repository')
-            listed, self.source = tracked_files(self.root)
-            self.files = sorted(os.path.relpath(p, self.root).replace(os.sep, '/') for p in listed)
+            inside = [os.path.lexists(os.path.join(self.root, n)) for n in ('.git', 'HEAD', 'objects')]
+            if base is not None or inside[0] or all(inside[1:]) or self.git('rev-parse', '--git-dir') is not None:
+                raise CannotFinish('git cannot read this repository, or it has no working files')
+            self.source, new = 'the folder, because it is not a git repository', self.walk()
         else:
             if os.path.realpath(top.rstrip('\n')) != self.root:
                 raise CannotFinish('give the top folder of the repository')
-            self.source = 'git, with new files that are not ignored'
-            self.files = self.names('ls-files', '-co', '--exclude-standard')
-        self.files = [f for f in self.files if os.path.lexists(os.path.join(self.root, f))]
-        self.base = self.changed = None
-        self.removed, self.new_modules = [], []
-        if base:
-            self.copy_index()
-            self.read_change(base)
+            self.source = 'git, with new files; files that git ignores are not looked at'
+            for line in self.records('ls-files', '-s', '-t', '-z'):
+                meta, path = line.split('\t', 1)
+                tag, mode, sha, _ = meta.split(' ')
+                self.index.setdefault(path, []).append((mode, sha))
+                if tag == 'S' and self.disk(path) == 'absent':
+                    self.sparse.add(path)
+            new = self.records('ls-files', '-o', '--exclude-standard', '-z')
+        self.files = set(new) | {f for f in self.index if self.present(f)}
+        if base is not None:
+            self.read_change(base, set(new))
+        else:
+            for f in set(self.index) - self.files:
+                self.not_read[f] = 'deleted on disk, but not in git'
+        self.files = sorted(self.files)
 
-    def git_bytes(self, *args):
-        """Output of a read-only git command, or None. It starts no file monitor."""
-        try:
-            r = subprocess.run(['git', '-C', self.root, '-c', 'core.fsmonitor=false', *args], capture_output=True, env=self.env)
-        except OSError:
-            return None
-        return r.stdout if r.returncode == 0 else None
+    # git, for listing and for stored versions only
+
+    def git_run(self, *args, limit=None):
+        """(output, error text) of a read-only git command; output is None when it failed. limit: most bytes to read."""
+        with tempfile.TemporaryFile() as err:
+            try:
+                with subprocess.Popen(['git', '-C', self.root, '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', *args],
+                                      stdout=subprocess.PIPE, stderr=err, env=self.env) as proc:
+                    out = proc.stdout.read(-1 if limit is None else limit)
+                    if limit is not None and len(out) == limit:
+                        proc.kill()
+                        return out, ''
+            except OSError:
+                raise CannotFinish('git could not be started')
+            err.seek(0)
+            return (out if proc.returncode == 0 else None), err.read().decode('utf-8', 'replace')
 
     def git(self, *args):
-        out = self.git_bytes(*args)
+        out, _ = self.git_run(*args)
         return None if out is None else out.decode('utf-8', 'surrogateescape')
 
-    def copy_index(self):
-        """Let git use a copy of its index: `git diff` refreshes the index, which would change the project."""
-        index = os.path.join(self.root, (self.git('rev-parse', '--git-path', 'index') or '').rstrip('\n'))
-        if os.path.isfile(index):
-            self.temporary = tempfile.TemporaryDirectory()  # removed when the project object goes away
-            self.env['GIT_INDEX_FILE'] = os.path.join(self.temporary.name, 'index')
-            shutil.copyfile(index, self.env['GIT_INDEX_FILE'])
-
-    def names(self, *args):
-        out = self.git(*args, '-z')
+    def records(self, *args):
+        out, err = self.git_run(*args)
         if out is None:
             raise CannotFinish(f'git {args[0]} failed')
-        return sorted({p for p in out.split('\0') if p})
+        if err.strip():  # for example a folder that git could not open
+            self.problems.append(f'git {args[0]} reported a problem, so files may be missing')
+        return [x for x in out.decode('utf-8', 'surrogateescape').split('\0') if x]
 
-    def read_change(self, base):
-        commit = self.git('rev-parse', '--verify', '--quiet', '--end-of-options', base + '^{commit}')
+    def tree(self, commit):
+        out = {}
+        for line in self.records('ls-tree', '-r', '-z', commit):
+            meta, path = line.split('\t', 1)
+            mode, _, sha = meta.split(' ')
+            out[path] = [(mode, sha)]
+        return out
+
+    # the disk
+
+    def walk(self):
+        found = []
+
+        def failed(_):
+            self.problems.append('could not open a folder')
+        for d, dirs, names in os.walk(self.root, onerror=failed):
+            rel = os.path.relpath(d, self.root).replace(os.sep, '/')
+            prefix = '' if rel == '.' else rel + '/'
+            for x in list(dirs):
+                if x in SKIP_DIRS or os.path.islink(os.path.join(d, x)):
+                    dirs.remove(x)
+                    self.not_read[prefix + x] = 'symbolic link' if x not in SKIP_DIRS else 'folder of installed packages, not looked at'
+            found += [prefix + n for n in names]
+        return found
+
+    def disk(self, rel):
+        """What is at this path now: file, folder, link, behind a link, special, absent or unreadable."""
+        full = os.path.join(self.root, rel.rstrip('/'))
+        if os.path.realpath(os.path.dirname(full)) != os.path.dirname(full):
+            return 'behind a link'
+        try:
+            mode = os.lstat(full).st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            return 'absent'
+        except OSError:
+            self.problems.append(f'could not read {show(rel)}')
+            return 'unreadable'
+        return 'file' if stat.S_ISREG(mode) else 'folder' if stat.S_ISDIR(mode) else 'link' if stat.S_ISLNK(mode) else 'special'
+
+    def present(self, rel):
+        """Whether a tracked path is still there; a file replaced by a folder is not."""
+        module = any(m == SUBMODULE for m, _ in self.index[rel])
+        return rel in self.sparse or self.disk(rel) not in (('absent',) if module else ('absent', 'folder'))
+
+    def open(self, rel):
+        """A regular file, opened so that a link or a pipe put in its place is not followed or waited for."""
+        fd = os.open(os.path.join(self.root, rel), os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+                     | getattr(os, 'O_BINARY', 0))
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            os.close(fd)
+            raise OSError('not a regular file')
+        return os.fdopen(fd, 'rb')
+
+    def same(self, rel, entry):
+        """Whether the disk holds this stored version. A file that differs only in line endings is the same."""
+        mode, sha = entry
+        kind = self.disk(rel)
+        if mode == SUBMODULE:
+            if kind != 'folder':
+                return False
+            if not os.path.lexists(os.path.join(self.root, rel, '.git')):
+                return True  # not checked out
+            head = self.git('-C', rel, 'rev-parse', 'HEAD')
+            return head is not None and head.strip() == sha
+        if (kind, mode == LINK) not in (('file', False), ('link', True)):
+            return False
+        new = hashlib.sha256 if len(sha) == 64 else hashlib.sha1
+
+        def digest(size, parts):
+            h = new(b'blob %d\0' % size)
+            for x in parts:
+                h.update(x)
+            return h.hexdigest()
+        if kind == 'link':
+            target = os.fsencode(os.readlink(os.path.join(self.root, rel)))
+            return digest(len(target), [target]) == sha
+        try:
+            with self.open(rel) as f:
+                if digest(os.fstat(f.fileno()).st_size, iter(lambda: f.read(1 << 20), b'')) == sha:
+                    return True
+                f.seek(0)
+                data = f.read(MAX_BYTES + 1)
+        except OSError:
+            self.problems.append(f'could not read {show(rel)}')
+            return False
+        data = data.replace(b'\r\n', b'\n')
+        return digest(len(data), [data]) == sha
+
+    # what changed
+
+    def read_change(self, base, new):
+        commit = None if base.startswith('-') else self.git('rev-parse', '--verify', '--quiet', base + '^{commit}')
         if not commit:
             raise CannotFinish('the --base commit is unknown')
         start = self.git('merge-base', commit.strip(), 'HEAD')
         if not start:
             raise CannotFinish('--base and HEAD have no commit in common')
         self.base = start.strip()
-        diff = ('diff', '--no-renames', '--no-ext-diff', '--no-textconv')
-        before = set(self.names('ls-tree', '-r', '--name-only', self.base))
-        new = set(self.names('ls-files', '-o', '--exclude-standard'))
-        # the working tree and HEAD: work that is committed but undone on disk still counts
-        self.changed = sorted(set(self.names(*diff, '--name-only', self.base)) | new
-                              | set(self.names(*diff, '--name-only', self.base, 'HEAD')))
-        self.before = before
-        for line in (self.git(*diff, '--numstat', '-z', self.base) or '').split('\0'):
-            parts = line.split('\t', 2)
-            if len(parts) == 3 and parts[1] != '0':
-                self.removed.append(parts[2])
-        old = {m for p in before for m in modules(p)}
-        self.new_modules = [p for p in self.changed if p not in before and modules(p) - old]
+        self.before, self.head = self.tree(self.base), self.tree('HEAD')
+        changed = set(new)
+        for p in set(self.before) | set(self.head) | set(self.index):
+            was = self.before.get(p)
+            here = p in self.files
+            if self.head.get(p) != was or self.index.get(p) != was or not here or (p not in self.sparse and not self.same(p, was[0])):
+                changed.add(p)
+                if was and (not here or p not in self.head or p not in self.index):
+                    self.removed.append(p)
+        self.changed = sorted(changed)
+        old = {m for p in self.before for m in modules(p)}
+        self.new_modules = [p for p in self.changed if p not in self.before and modules(p) - old]
 
-    def lines(self, rel, data):
+    def text(self, rel, data):
         if len(data) > MAX_BYTES:
             self.not_read[rel] = 'larger than 2 MB'
         elif b'\0' in data[:1024] and not data.startswith((b'\xff\xfe', b'\xfe\xff')):
@@ -203,32 +325,48 @@ class Project:
             return data.decode(enc, 'replace')
         return None
 
-    def read(self, rel, earlier=False):
-        """A file with its paths, texts and package names; with earlier=True also the version at the base."""
-        full, texts, current = os.path.join(self.root, rel), [], False
+    def read(self, rel):
+        """A file with its paths, texts and package names. A changed file also has its stored versions:
+        at the base, in HEAD and in the index."""
+        subject = self.changed is not None and rel in self.changed
+        kind = self.disk(rel) if rel in self.files and rel not in self.sparse else 'absent'
+        stored = [e for v in (self.before, self.head, self.index) for e in v.get(rel, [])]
+        texts, current, was = [], False, None
         if SECRET_FILE.search(rel):
             self.not_read[rel] = 'may hold secrets'
+        elif kind == 'folder' or any(m == SUBMODULE for m, _ in stored):
+            self.not_read[rel] = SEPARATE
         else:
-            if os.path.islink(full):
-                self.not_read[rel] = 'symbolic link'
-            elif os.path.isdir(full):
-                self.not_read[rel] = 'separate repository (submodule)'
-            elif os.path.lexists(full):
+            if kind in ('link', 'behind a link', 'special'):
+                self.not_read[rel] = 'symbolic link' if kind != 'special' else 'not a regular file'
+            elif kind == 'file':
                 try:
-                    with open(full, 'rb') as f:
-                        text = self.lines(rel, f.read(MAX_BYTES + 1))
+                    with self.open(rel) as f:
+                        text = self.text(rel, f.read(MAX_BYTES + 1))
                 except OSError:
                     text = None
                     self.problems.append(f'could not read {show(rel)}')
                 if text is not None:
                     texts, current = [text], True
-            if earlier and rel in self.before:
-                data = self.git_bytes('cat-file', 'blob', f'{self.base}:{rel}')
-                if data is None and self.not_read.get(rel) != 'separate repository (submodule)':
-                    self.problems.append(f'could not read the earlier version of {show(rel)}')
-                text = None if data is None else self.lines(rel, data)
-                if text is not None:
+            wanted = stored if subject else self.index.get(rel, []) if rel in self.sparse else []
+            for mode, sha in dict.fromkeys(wanted):
+                if mode == LINK:
+                    continue
+                data, _ = self.git_run('cat-file', 'blob', sha, limit=MAX_BYTES + 1)
+                if data is None:
+                    self.problems.append(f'could not read a stored version of {show(rel)}')
+                    continue
+                text = self.text(rel, data)
+                if text is not None and text not in texts:
                     texts.append(text)
+                if (mode, sha) in self.before.get(rel, []):
+                    was = text
+            if was is not None and rel not in self.removed:
+                lines = collections.Counter(was.splitlines())
+                if any(lines - collections.Counter(t.splitlines()) for t in texts):
+                    self.removed.append(rel)
+            elif subject and rel in self.before and rel not in self.removed:
+                self.removed.append(rel)  # its earlier version cannot be compared
         packages = set()
         if is_manifest(rel):
             for t in texts:
@@ -236,8 +374,12 @@ class Project:
                 if names is None:
                     self.problems.append(f'could not read the package names in {show(rel)}')
                 packages |= names or set()
-        return {'rel': rel, 'paths': {rel, split_words(rel)}, 'type': file_type(rel), 'packages': packages,
-                'texts': texts, 'current': current}
+        kind, paths = file_type(rel), {rel, split_words(rel)}
+        script = re.match(r'#![^\n]*?\b(' + '|'.join(SCRIPTS) + r')[\d.]*\b', texts[0]) if texts and not kind else None
+        if script:  # a program without a file extension
+            kind = SCRIPTS[script.group(1)]
+            paths.add(f'{rel}.{kind}')
+        return {'rel': rel, 'paths': paths, 'type': kind, 'packages': packages, 'texts': texts, 'current': current}
 
 
 def modules(path):
@@ -261,7 +403,7 @@ def detect(project, patterns, declared):
     subject = set(project.changed if project.changed is not None else project.files)
     raised, used, unknown, unexplained = (collections.defaultdict(list) for _ in range(4))
     for rel in sorted(set(project.files) | subject):
-        f = project.read(rel, earlier=project.changed is not None and rel in subject)
+        f = project.read(rel)
         f['document'] = f['type'] in documents or os.path.basename(rel) in locks
         explained = set()
         for name, m in matchers.items():
@@ -371,7 +513,7 @@ def render(project, patterns, triggers, rules, declared):
     out += ['## Files judged by their path only', '']
     by = collections.defaultdict(list)
     for p, why in sorted(project.not_read.items()):
-        if not diff or p in project.changed:
+        if not diff or p in project.changed or why == SEPARATE:
             by[why].append((p, ''))
     out += [f'- {why}: {count(len(v), "file")}, {places(v, len(v) if diff else 3)}' for why, v in sorted(by.items())] or ['None.']
 
@@ -396,6 +538,22 @@ def render(project, patterns, triggers, rules, declared):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def with_time_limit(seconds, work):
+    """Run work(); stop it after some seconds, where the system can. A project cannot keep the command busy for ever."""
+    if not hasattr(signal, 'setitimer'):
+        return work()
+
+    def stop(*_):
+        raise CannotFinish('the time limit was reached')
+    before = signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        return work()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, before)
+
+
 def report(root, base=None, declared=()):
     """(exit code, report, message)."""
     try:
@@ -403,8 +561,11 @@ def report(root, base=None, declared=()):
         wrong = [t for t in declared if t not in triggers]
         if wrong:
             raise CannotFinish(f"unknown trigger: {', '.join(wrong)}; known: {', '.join(triggers)}")
-        project = Project(root, base)
-        text = render(project, patterns, triggers, rules, list(dict.fromkeys(declared)))
+
+        def work():
+            project = Project(root, base)
+            return project, render(project, patterns, triggers, rules, list(dict.fromkeys(declared)))
+        project, text = with_time_limit(TIME_LIMIT, work)
         return (2, text, 'incomplete report') if project.problems else (0, text, '')
     except CannotFinish as e:
         return 2, '', str(e)
@@ -425,7 +586,12 @@ STYLES = [  # file type, trigger it must raise, content
     ('.ts', 'integration', 'import { Resend } from "resend"'), ('.py', 'integration', 'import boto3'), ('.swift', 'integration', 'URLSession.shared'),
     ('.php', 'file-upload', '$request->file("avatar")'), ('.go', 'file-upload', 'f, h, err := r.FormFile("a")'), ('.py', 'file-upload', 's3.put_object(a)'),
     ('.py', 'ai', 'from langchain_openai import ChatOpenAI'), ('.ts', 'ai', 'const m = "claude-opus-5"'), ('.ts', 'ai', 'useChat({})'),
-    ('.sql', 'removal', 'drop table public.orders;'), ('.json', 'new-infrastructure', '{"crons": []}'), ('.xml', 'personal-data', 'android.permission.READ_CONTACTS')]
+    ('.sql', 'removal', 'drop table public.orders;'), ('.json', 'new-infrastructure', '{"crons": []}'), ('.xml', 'personal-data', 'android.permission.READ_CONTACTS'),
+    ('.php', 'data', '$wpdb->insert($t, $row);'), ('.php', 'data', '$em->persist($o); $em->flush();'), ('.php', 'data', '$q = "SELECT id " . "FROM ventas";'),
+    ('.ts', 'data', 'await setDoc(ref, x)'), ('.ts', 'data', 'k.insertInto("person")'), ('.php', 'api', "add_action('wp_ajax_nopriv_save', 'f');"),
+    ('.go', 'api', 'g.GET(":id", one)'), ('.py', 'auth', 'permission_classes = [AllowAny]'), ('.php', 'auth', '#[IsGranted("ROLE_ADMIN")]'),
+    ('.ts', 'auth', 'if (!locals.user) throw redirect(303, "/")'), ('.ts', 'auth', 'await q.jwtVerify()'), ('.php', 'auth', '$_POST["clave"]'),
+    ('.tsx', 'auth', '{isOwner && <Button/>}')]
 
 
 def _snapshot(root):
@@ -583,19 +749,19 @@ def self_test():
             check(f'{want} not raised by: {body[:50]!r}', Matcher(patterns['triggers'][want]).where(one) is not None)
         text = go(repo('texts', app, {'zz/page.md': 'Our privacy policy.\nselect a from b\n'}), name='texts')
         check('text document: legal text not seen, or read as code', 'legal' in raised(text) and 'data' not in raised(text))
-        check('code known only by its type not listed', '`x/plain.go`' in unexplained(
-            go(repo('weak', app, {'x/plain.go': 'package x\n'}), name='weak')))
+        text = unexplained(go(repo('weak', app, {'x/plain.go': 'package x\n', 'x/noqa.ts': 'foo() // eslint-disable-line\n'}), name='weak'))
+        check('code known only by its type or a lint comment not listed', '`x/plain.go`' in text and '`x/noqa.ts`' in text)
         for name in ('.travis.yml', 'app.yaml', 'Pulumi.yaml', 'template.yaml', 'a/deploy.yaml'):
             text = go(repo('platform-' + re.sub('[^a-z]', '', name), app, {name: 'apiVersion: v1\nkind: Pod\n'}), name=name)
             check(f'platform not named: {name}', 'No technology without a profile' not in text)
         # speed on one very long line
-        for unit in ('<script ', 'select a ', 'db', 'upload', 'customerEmail', 'a.b(', 'update x ', '"@', ' ', 'NSx'):
-            one = {'rel': 'x', 'paths': {'x'}, 'type': 'js', 'packages': set(), 'texts': [unit * (100_000 // len(unit))], 'current': True, 'document': False}
-            for n, e in patterns['triggers'].items():
+        for unit in ('<script ', 'select a ', 'db', 'upload', 'customerEmail', 'a.b(', 'update x ', '"@', ' ', '\n', '\n ', 'NSx'):
+            one = {'rel': 'x', 'paths': {'x'}, 'type': 'js', 'packages': set(), 'texts': [unit * (50_000 // len(unit))], 'current': True, 'document': False}
+            for n, e in list(patterns['triggers'].items()) + [(x['name'], x) for x in patterns['technologies']]:
                 if e.get('content'):
-                    start = time.monotonic()
+                    start = time.process_time()
                     Matcher(e).where(one)
-                    check(f'{n}: slow on a long line of {unit!r}', time.monotonic() - start < 3)
+                    check(f'{n}: slow on a long line of {unit!r}', time.process_time() - start < 3)
         # cannot finish
         check('unknown commit gives a report', go(r, 'nope', code=2, name='unknown commit') == '')
         go(r, '--output=x', code=2, name='option as commit')
@@ -604,21 +770,124 @@ def self_test():
         r = repo('broken', app, {'package.json': '{ "dependencies": '})
         check('broken manifest: not marked incomplete', '**INCOMPLETE' in go(r, code=2, name='broken manifest'))
         r = repo('locked', app, {'src/lib/math.ts': 'x\n'})
-        real_open = open
-        def deny(p, *a, **k):  # a file mode does not stop the root user
-            if str(p).endswith('math.ts'):
-                raise PermissionError(p)
-            return real_open(p, *a, **k)
-        globals()['open'] = deny
+        keep_open = Project.open
+
+        def deny(self, rel):  # a file mode does not stop the root user
+            if rel.endswith('math.ts'):
+                raise PermissionError(rel)
+            return keep_open(self, rel)
+        Project.open = deny
         try:
             check('unreadable file: not marked incomplete', '**INCOMPLETE' in go(r, code=2, name='unreadable file'))
         finally:
-            del globals()['open']
+            Project.open = keep_open
+        for name, git_folder, base in (('new', True, None), ('compared', True, 'HEAD'), ('without git', False, None),
+                                       ('tracked but ignored', True, None)):
+            r = repo('closed-' + name, app) if git_folder else os.path.join(t, 'closed-folder')
+            write(r, {'lib/x.sql': 'select 1;\n'})
+            if name == 'tracked but ignored':
+                run_git(r, 'add', 'lib')
+                write(r, {'.gitignore': 'lib/\n'})
+            os.chmod(os.path.join(r, 'lib'), 0)
+            if not os.access(os.path.join(r, 'lib'), os.R_OK):
+                go(r, base, code=2, name='closed folder, ' + name)
+            os.chmod(os.path.join(r, 'lib'), 0o700)
+        r = repo('missing-object', app, {'notes.txt': 'other\n'})
+        sha = subprocess.run(['git', '-C', r, 'rev-parse', 'HEAD~1:notes.txt'], capture_output=True, text=True, check=True).stdout.strip()
+        os.remove(os.path.join(r, '.git', 'objects', sha[:2], sha[2:]))
+        marker = os.path.join(t, 'marker')
+        run = f'touch {marker}; cat'
+        for k, v in (('remote.origin.promisor', 'true'), ('remote.origin.url', t), ('remote.origin.uploadpack', run), ('extensions.partialClone', 'origin')):
+            run_git(r, 'config', k, v)
+        go(r, code=2, name='missing object')
+        check('missing object: git tried to fetch it', not os.path.exists(marker))
+
+        # a project whose settings start programs, or tell git to look away
+        guard = {'src/lib/entry.ts': 'export const g = 1\n'}
+        auth = 'await requireUser(getUser())\n'
+        r = repo('hostile', {**app, **guard, '.gitattributes': '* filter=x diff=x\n'})
+        for k, v in (('filter.x.clean', run), ('filter.x.smudge', run), ('filter.x.process', run), ('core.fsmonitor', run), ('diff.x.command', run),
+                     ('diff.x.textconv', run), ('diff.external', run), ('core.hooksPath', os.path.join(r, 'hooks'))):
+            run_git(r, 'config', k, v)
+        write(r, {'hooks/post-index-change': f'#!/bin/sh\ntouch {marker}\n', **{k: auth for k in guard}})
+        os.chmod(os.path.join(r, 'hooks/post-index-change'), 0o700)
+        os.utime(os.path.join(r, 'notes.txt'), (1, 1))
+        before = _snapshot(r)
+        check('hostile settings: change not seen', 'auth' in raised(go(r, 'HEAD', name='hostile')))
+        check('a program of the project was started', not os.path.exists(marker))
+        check('hostile project was changed', _snapshot(r) == before)
+        for flag in ('--assume-unchanged', '--skip-worktree'):
+            r = repo('flag' + flag, {**app, **guard})
+            run_git(r, 'update-index', flag, *guard)
+            write(r, {k: auth for k in guard})
+            check(f'{flag} hides an edit', 'auth' in raised(go(r, 'HEAD', name=flag)))
+        # each place work can be: staged and undone, staged and deleted, committed and undone
+        r = repo('staged', {**app, **guard})
+        write(r, {'src/lib/entry.ts': auth, 'supabase/migrations/1.sql': 'select 1;\n'})
+        run_git(r, 'add', '-A')
+        write(r, guard)
+        os.remove(os.path.join(r, 'supabase/migrations/1.sql'))
+        check('staged work not seen', {'auth', 'data'} <= raised(go(r, 'HEAD', name='staged')))
+        run_git(r, 'commit', '-qm', 'two')
+        run_git(r, 'rm', '-q', '--cached', 'supabase/migrations/1.sql')
+        run_git(r, 'add', '-A')
+        check('committed and undone work not seen', {'auth', 'data'} <= raised(go(r, name='committed and undone')))
+        # an edit of the same size and time as the version git stored
+        r = repo('same-size', app)
+        at = os.stat(os.path.join(r, 'notes.txt'))
+        write(r, {'notes.txt': 'plaiN\n'})
+        os.utime(os.path.join(r, 'notes.txt'), ns=(at.st_atime_ns, at.st_mtime_ns))
+        check('edit of the same size and time not seen', '1 changed file' in go(r, 'HEAD', name='same size'))
+        write(r, {'notes.txt': 'plain\r\n'})
+        check('line endings counted as a change', '0 changed files' in go(r, 'HEAD', name='line endings'))
+        # submodules: a new commit, whatever .gitmodules says
+        r = repo('module', app)
+        write(r, {'.gitmodules': '[submodule "m"]\n\tpath = m\n\turl = ./m\n\tignore = all\n'})
+        run_git(r, 'update-index', '--add', '--cacheinfo', f'{SUBMODULE},{"1" * 40},m')
+        os.makedirs(os.path.join(r, 'm'))
+        run_git(r, 'add', '.gitmodules')
+        run_git(r, 'commit', '-qm', 'module')
+        check('submodule not named', SEPARATE in go(r, 'HEAD', name='submodule unchanged'))
+        run_git(r, 'update-index', '--cacheinfo', f'{SUBMODULE},{"2" * 40},m')
+        text = go(r, 'HEAD', name='submodule')
+        check('submodule change not seen', '1 changed file,' in text.replace('.', ',') and '`m`' in text)
+        # a folder replaced by a link, and a pipe
+        r = repo('linked', {**app, 'lib/x.ts': 'x\n'})
+        write(t, {'outside/x.ts': auth})
+        shutil.rmtree(os.path.join(r, 'lib'))
+        os.symlink(os.path.join(t, 'outside'), os.path.join(r, 'lib'))
+        text = go(r, 'HEAD', name='linked folder')
+        check('a file outside the project was read', 'auth' not in raised(text) and '`lib/x.ts`' in text)
+        if hasattr(os, 'mkfifo'):
+            os.remove(os.path.join(r, 'notes.txt'))
+            os.mkfifo(os.path.join(r, 'notes.txt'))
+            check('pipe not named', 'not a regular file: 1 file' in go(r, None, name='pipe'))
+        try:
+            with_time_limit(0.05, lambda: re.search(r'(a+)+$', 'a' * 40 + 'b'))
+            check('no time limit', not hasattr(signal, 'setitimer'))
+        except CannotFinish:
+            pass
+        r = repo('script', {**app, 'bin/tool': '#!/usr/bin/env ruby\nputs 1\n', 'secrets.yml': f'a: {canary}\n'})
+        os.remove(os.path.join(r, 'notes.txt'))
+        text = go(r, None, name='script')
+        check('script without extension not named', re.search(r'without a profile: [^\n]*Ruby', text))
+        check('deleted file or secret file not named', 'deleted on disk, but not in git: 1 file' in text and 'may hold secrets: 1 file' in text)
+        go(r, '', code=2, name='empty base')
+        bare = os.path.join(t, 'bare')
+        subprocess.run(['git', 'init', '-q', '--bare', bare], check=True, capture_output=True)
+        go(bare, None, code=2, name='bare repository')
         # a folder without git
         plain = os.path.join(t, 'plain')
         write(plain, {'index.php': '<?php echo 1;\n'})
         check('folder without git: PHP not seen', 'stack:php' in raised(go(plain, None, name='no git')))
         go(plain, 'HEAD', code=2, name='no git with base')
+        write(plain, {'vendor/a/b.php': 'x\n'})
+        os.environ['GIT_DIR'] = os.path.join(t, 'migration', '.git')
+        try:
+            text = go(plain, None, name='GIT_DIR of a hook')
+        finally:
+            del os.environ['GIT_DIR']
+        check('GIT_DIR led to another repository, or vendor not named', 'stack:php' in raised(text) and '`vendor`' in text)
 
         for name, text in texts:
             check(f'{name}: claims a result', not re.search(r'\b(fully enforced|passed|met|satisfied|compliant)\b', text, re.I))

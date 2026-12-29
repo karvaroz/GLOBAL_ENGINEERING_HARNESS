@@ -21,7 +21,8 @@
     "assessment": {
       "paths": [
         "(^|[^a-z0-9])(audits?|findings?|assessments?)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "ui": {
       "paths": [
@@ -64,13 +65,15 @@
         "\\$_(GET|POST|REQUEST|SERVER)\\b",
         "\\bcreate\\s+(or\\s+replace\\s+)?function\\b",
         "(app|router|routes|bp|blueprint|server|api)\\.(get|post|put|patch|delete|all|route|handle|any)\\(\\s*[\"\\'`]",
-        "\\b(mux|r|e|g)\\.(get|post|put|patch|delete|handle|any)\\(\\s*[\"\\'`]/",
+        "\\b(mux|r|e|g)\\.(get|post|put|patch|delete|handle|any)\\(\\s*[\"'`](/|:|[\"'`])",
         "\\bMap(Get|Post|Put|Patch|Delete)\\(",
         "\\[(Http(Get|Post|Put|Patch|Delete)|ApiController|Route)\\b",
         "@RestController\\b",
         "\\bhttp\\.ResponseWriter\\b",
         "\\breq(uest)?\\.(body|query|params|json\\(|form|args|input\\()",
-        "\\(\\s*req\\w*\\s*,\\s*res\\w*\\b"
+        "\\(\\s*req\\w*\\s*,\\s*res\\w*\\b",
+        "\\bwp_ajax_\\w+|\\bregister_rest_route\\(|\\badmin_post_\\w+",
+        "\\bRouter::new\\(|\\bhandle_event\\("
       ]
     },
     "data": {
@@ -93,7 +96,7 @@
         "\\.rpc\\(",
         "\\.from\\([\"\\'`]",
         "\\bprisma\\.\\w+\\.",
-        "\\bselect\\s[^;]{1,500}?\\sfrom\\s",
+        "\\bselect\\s[^;]{1,500}?[\\s\"'`]from\\b",
         "\\bupdate\\s+[\\w.\"`\\[\\]]{1,100}(\\s+(as\\s+)?\\w{1,60})?\\s+set\\b",
         "\\.(insert|delete|update|select)\\(\\w*\\)",
         "\\.(insertOne|insertMany|updateOne|updateMany|deleteOne|deleteMany|findOne|findMany|findAll|findUnique|findByPk|bulkCreate)\\(",
@@ -101,12 +104,19 @@
         "\\bsession\\.(query|add|execute|scalars|delete|merge)\\(",
         "\\b(mysqli|PDO|sqlx|gorm|sqflite|CoreData)\\b|\\bDB::|@(Dao|Query|Insert)\\b",
         "(db|tx|pool|conn)\\w{0,40}\\.(Query|QueryRow|Exec|Create|Save|Find|Where)\\w{0,40}\\(",
-        "::(where|find|findOrFail|create|all|query)\\("
+        "::(where|find|findOrFail|create|all|query)\\(",
+        "\\$wpdb\\b|\\b(get|update|add|delete)_(option|post_meta|user_meta)\\(|\\bwp_(insert|update|delete)_\\w+\\(",
+        "\\bEntityManager(Interface)?\\b|->\\s*(persist|flush|save|saveOrFail|update|delete|insert|create|createMany|updateOrCreate|firstOrCreate|sync|attach|detach)\\(",
+        "\\b(setDoc|addDoc|updateDoc|deleteDoc|getDocs?|onSnapshot)\\(",
+        "\\b(insertInto|selectFrom|updateTable|deleteFrom)\\(|\\bcreateQueryBuilder\\(|\\bInjectRepository\\b",
+        "\\b(SaveChanges(Async)?|ExecuteSql\\w*)\\(|\\bRepo\\.\\w+\\(|\\bselect\\(\\s*\\w+",
+        "\\bredis\\.(set|get|hset|del|expire)\\w*\\("
       ],
       "packages": [
         "^(pg|postgres|mysql2?|sqlite3|better-sqlite3|mongodb|mongoose|typeorm|sequelize|knex|drizzle-orm|prisma|sqlalchemy|alembic|psycopg[\\w-]*|django|pymongo|asyncpg|mariadb|pymysql|mysqlclient|motor|mssql|pyodbc)$",
         "^@prisma/",
-        "^doctrine/"
+        "^doctrine/",
+        "^(@neondatabase/|@planetscale/|@libsql/)"
       ]
     },
     "auth": {
@@ -147,7 +157,14 @@
         "session\\??\\.user",
         "SecItem(Add|CopyMatching)",
         "UseGuards",
-        "is_(staff|superuser)"
+        "is_(staff|superuser)",
+        "\\blocals\\.(user|session|auth)",
+        "\\bIsGranted\\b|\\bdenyAccessUnlessGranted\\(|\\bpermission_classes\\b|\\bpermission_callback\\b|\\b(current_)?user_can\\(|\\bcheck_(admin|ajax)_referer\\(|\\bwp_verify_nonce\\(",
+        "jwt_?Verify|\\b(createHmac|createCipheriv|timingSafeEqual|Fernet|SubtleCrypto|crypto\\.subtle)\\b",
+        "(?-i:\\bis(Owner|Admin|Member|Manager|Staff|Allowed|Authorized)\\b)",
+        "(LAContext|ASAuthorization\\w*|BiometricPrompt|FirebaseAuth)\\b",
+        "(?-i:MemberRole)",
+        "\\bclave\\b"
       ],
       "packages": [
         "^(next-auth|passport.*|jsonwebtoken|jose|bcrypt.*|argon2|iron-session|express-session|lucia|better-auth|firebase.*|pyjwt|authlib|passlib)$",
@@ -158,7 +175,8 @@
     "personal-data": {
       "paths": [
         "(^|[^a-z0-9])(users?|profiles?|customers?|clients?|patients?|employees?|contacts?|accounts?|members?|people|personas?|personal-?data|privacy|data-?inventory|gdpr|consents?|newsletter|leads?|usuarios?|clientes?|empleados?)([^a-z0-9]|$)",
-        "(profile|cliente|customer|usuario)"
+        "(profile|cliente|customer|usuario)",
+        "(contacto)"
       ],
       "content": [
         "(?:(?<![a-z])|(?-i:(?<=[a-z0-9])(?=[A-Z])))(e-?mail|phone|telephone|mobile_?number|first_?name|last_?name|full_?name|sur_?name|birth_?(date|day)|date_?of_?birth|passport_?(no|number)|national_?id|tax_?id|ssn|address_?line\\w*|postal_?code|ip_?address|geo_?location|gender|correo|telefono|cedula|apellidos?|address|nombre|direccion|celular)(?:s?(?![a-z])|(?-i:s?(?=[A-Z])))",
@@ -227,7 +245,8 @@
       ],
       "packages": [
         "^(@lhci/cli|lighthouse|autocannon|artillery|locust)$"
-      ]
+      ],
+      "weak": true
     },
     "ai": {
       "paths": [
@@ -271,7 +290,7 @@
       ],
       "content": [
         "AWSTemplateFormatVersion|\\bType:\\s*[\"\\']?AWS::",
-        "^\\s*apiVersion:\\s*\\S+",
+        "^[ \\t]*apiVersion:[ \\t]*\\S+",
         "\\baws-cdk-lib\\b"
       ]
     },
@@ -375,7 +394,7 @@
       "content": [
         "\\b(new Redis|createQueue|new Queue|new Worker|kafka|rabbitmq|amqp|sqs|pubsub|cloudfront|elasticache|memcached?|pgmq|pg_cron|cron\\.schedule)\\b",
         "AWSTemplateFormatVersion|\\bType:\\s*[\"\\']?AWS::",
-        "^\\s*apiVersion:\\s*\\S+",
+        "^[ \\t]*apiVersion:[ \\t]*\\S+",
         "\\baws-cdk-lib\\b",
         "\"crons\"",
         "@shared_task\\b"
@@ -388,7 +407,8 @@
     "significant-decision": {
       "paths": [
         "(^|[^a-z0-9])(adrs?|decisions?|decision-log|rfcs?)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "substantial-ui": {
       "declared_only": "Task field interface_change"
@@ -443,7 +463,8 @@
       ],
       "content": [
         "(eslint-disable|@ts-(ignore|expect-error|nocheck)|\\bnosec\\b|\\bnoqa\\b|type:\\s*ignore|phpcs:ignore|@phpstan-ignore|nosemgrep|gitleaks:allow|@SuppressWarnings|NOSONAR|pragma: no cover|istanbul ignore|c8 ignore)"
-      ]
+      ],
+      "weak": true
     },
     "delegation": {
       "declared_only": "Whether the run starts another agent is known only to the run"
@@ -461,7 +482,8 @@
       "packages": [
         "^(@playwright/test|playwright.*|cypress|puppeteer.*|selenium.*|supertest|webdriverio|testcontainers|pytest-playwright)$",
         "^@testcontainers/"
-      ]
+      ],
+      "weak": true
     },
     "read-only-stage": {
       "declared_only": "Whether the run has an approval is known only to the run"
@@ -470,7 +492,8 @@
       "paths": [
         "(^|[^a-z0-9])(plans?|planning|roadmap|backlog|implementation-plan)([^a-z0-9]|$)",
         "(^|/)registers/tasks/"
-      ]
+      ],
+      "weak": true
     },
     "project-setup": {
       "declared_only": "Connecting or creating a project is an event, not a file"
@@ -479,12 +502,14 @@
       "paths": [
         "(^|/)(CHANGELOG|RELEASES?|HISTORY)[^/]*$",
         "(^|[^a-z0-9])(releases?|release-notes|releasing)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "milestone": {
       "paths": [
         "(^|[^a-z0-9])(milestones?)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "ci-outage": {
       "declared_only": "Known only from the platform"
@@ -492,7 +517,8 @@
     "incident": {
       "paths": [
         "(^|[^a-z0-9])(incidents?|post-?mortems?|runbooks?|outages?)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "dead-code": {
       "declared_only": "A judgement of the run"
@@ -500,12 +526,14 @@
     "cost-analysis": {
       "paths": [
         "(^|[^a-z0-9])(costs?|cost-analysis|budgets?)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "standards-assessment": {
       "paths": [
         "(^|[^a-z0-9])(compliance|standards-?assessment|statement-of-applicability)([^a-z0-9]|$)"
-      ]
+      ],
+      "weak": true
     },
     "harness": {
       "paths": [
@@ -930,7 +958,7 @@
     {
       "name": "AWS services",
       "packages": [
-        "^(@aws-sdk/|aws-sdk$|boto3$|aws-cdk-lib$|@aws-amplify/)"
+        "^(@aws-sdk/|aws-sdk$|boto3$|aws-cdk(-lib)?$|@aws-amplify/)"
       ]
     },
     {
@@ -949,7 +977,8 @@
       "name": "Docker or containers",
       "paths": [
         "(^|/)[^/]*(Docker|Container)file[^/]*$",
-        "(^|/)(docker-)?compose[^/]*\\.ya?ml$"
+        "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
+        "(^|/)docker-stack[^/]*\\.ya?ml$"
       ]
     },
     {
@@ -959,7 +988,7 @@
         "(^|/)Chart\\.yaml$"
       ],
       "content": [
-        "^\\s*apiVersion:\\s*\\S+\\s*\\n\\s*kind:|^\\s*kind:\\s*\\S+\\s*\\n\\s*apiVersion:"
+        "^[ \\t]*apiVersion:[ \\t]*\\S+[ \\t]*\\r?\\n[ \\t]*kind:|^[ \\t]*kind:[ \\t]*\\S+[ \\t]*\\r?\\n[ \\t]*apiVersion:"
       ]
     },
     {
@@ -1057,9 +1086,9 @@
       ]
     },
     {
-      "name": "Travis, Drone, Buildkite or Cloud Build",
+      "name": "Travis, Drone, Woodpecker, Buildkite or Cloud Build",
       "paths": [
-        "(^|/)(\\.travis\\.yml|\\.drone\\.yml|cloudbuild[^/]*\\.ya?ml)$",
+        "(^|/)(\\.travis\\.yml|\\.drone\\.yml|\\.woodpecker\\.ya?ml|cloudbuild[^/]*\\.ya?ml)$",
         "(^|/)\\.buildkite/"
       ]
     },
@@ -1124,9 +1153,9 @@
       ]
     },
     {
-      "name": "Queues (Kafka, RabbitMQ, BullMQ, Celery)",
+      "name": "Queues (Kafka, RabbitMQ, BullMQ, Celery, RQ, QStash)",
       "packages": [
-        "^(kafkajs|amqplib|pika|bull|bullmq|celery)$"
+        "^(kafkajs|amqplib|pika|bull|bullmq|celery|rq|@upstash/qstash)$"
       ]
     },
     {
@@ -1193,6 +1222,24 @@
       "name": "CodeIgniter, Slim, CakePHP or Yii",
       "packages": [
         "^(codeigniter4/|slim/slim$|cakephp/cakephp$|yiisoft/)"
+      ]
+    },
+    {
+      "name": "SurrealDB",
+      "packages": [
+        "^surrealdb$"
+      ]
+    },
+    {
+      "name": "TanStack Start",
+      "packages": [
+        "^@tanstack/(react-|solid-)?start$"
+      ]
+    },
+    {
+      "name": "Vagrant",
+      "paths": [
+        "(^|/)Vagrantfile$"
       ]
     }
   ],
