@@ -50,7 +50,7 @@
   ],
   "regression_risk": "Medium: a new blocking check on every pull request. Rollback: revert the pull request",
   "priority": "P1",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-001",
   "owner": "implementing agent",
   "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
@@ -58,6 +58,7 @@
   "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
   "approval_id": "APR-ENF-002",
   "authors": [
+    "design session 2026-12-29 (brave-maxwell-c83e04)",
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
   "description": "Not corrected here, only listed by the check as a warning: 6 rules name 5 checks that K100 does not have, and 77 rules have a Checks field that differs from K100. The wording for the 5 names is drafted in TASK-ENF-002. Criterion 3 is met for the map file: its cells accept only known values, IDs and check names. It is only partly met for rule-triggers.csv, whose definitions are prose by design: a copied rule is caught (a short rule in full, or ten words in a row of a longer one), other text is not. The approver accepted this on 2026-12-29, recorded 2026-12-29T14:47:05-05:00 (system clock), in answer to a separate question in the session: \"Accept\", with the line \"The descriptions stay readable. I record your answer in the task as your decision, and it can then be marked verified.\"",
@@ -79,6 +80,20 @@
       "ref": "_rule_proof_selftest() in kb/tools/kb_check.py",
       "environment": "local",
       "description": "44 planted errors are each caught and the clean map passes. Against an empty check the first version (30 errors) reported 32 problems. The other 14 come from the review; the reviewer disabled 42 conditions one at a time at b8044bb and the self-test noticed each"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 12, kb-check on ad98473",
+      "environment": "test",
+      "description": "All checks passed; squash-merged as 693f0ce on 2026-12-29 under APR-ENF-003, with the same content as the reviewed commit"
+    },
+    {
+      "kind": "human_attestation",
+      "ref": "approver's answer of 2026-12-29 on criterion 3, quoted in description",
+      "environment": "local",
+      "description": "The criterion as accepted: map cells hold only known values, IDs and check names; trigger definitions are short prose, where copied rule text fails the check and a reviewer reads the rest. The original criterion is kept above",
+      "attested_by": "Karina Vargas Rios",
+      "attested_at": "2026-12-29T14:47:05-05:00"
     }
   ],
   "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
@@ -99,17 +114,17 @@
     {
       "item": "U3 Reviewed by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at b8044bb and 90528c4: general pass approve, security pass approve. First review at 4cb3845 asked for changes"
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at b8044bb, 90528c4 and ad98473: general pass approve, security pass approve. First review at 4cb3845 asked for changes"
     },
     {
       "item": "U4 Verified by someone else",
-      "status": "NOT_MET",
-      "note": "At 90528c4 the reviewer had only the approver's answer on criterion 3 open. Waits for the reviewer's outcome after that answer"
+      "status": "MET",
+      "note": "Same independent reviewer at ad98473: VERIFIED, with criterion 3 as the approver accepted it"
     },
     {
       "item": "U5 Tests and checks pass",
       "status": "MET",
-      "note": "kb_check.py: 27 pass, 0 fail, 3 warn (run by the reviewer too)"
+      "note": "kb-check passed on pull request 12 at ad98473; the reviewer ran it too: 28 pass, 0 fail, 2 warn"
     },
     {
       "item": "U6 No functionality lost",
@@ -146,5 +161,8 @@
       "status": "MET",
       "note": "_rule_proof_selftest() runs with every kb_check.py run"
     }
-  ]
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST"
 }
