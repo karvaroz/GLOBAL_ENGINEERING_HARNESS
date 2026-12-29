@@ -1,6 +1,6 @@
 # Every Rule Has a Proof: Exact Rule Changes for E1 to E3 (Approval Pack)
 
-**Prepared:** 2026-12-29 · **Applies to:** `enf-001-rule-proof-check` at ad98473 (D-121), which comes to `main` first · **Task:** TASK-ENF-002, under APR-ENF-002 · **Input:** decisions E1, E2 and E3 of [DESIGN-ENF-001](../docs/design/rule-enforcement.md) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** not decided yet
+**Prepared:** 2026-12-29 · **Applies to:** `main` at 693f0ce (D-121) · **Task:** TASK-ENF-002, under APR-ENF-002 · **Input:** decisions E1, E2 and E3 of [DESIGN-ENF-001](../docs/design/rule-enforcement.md) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** not decided yet
 
 Nothing in `kb/` or the root `README.md` has changed. The design approval accepted the direction of E1 to E3. It did not approve this wording, and the request for this pack is not an approval of its edits (GOV-AUTH-014).
 
@@ -1220,7 +1220,7 @@ Approving a group accepts the recommendations that belong to it, unless you answ
 - **Cost.** The extra work for reviewers and the number of values the owner must set were not measured.
 - **Test environments.** Many conditions need a running app. The design does not name an authorized environment yet, so those rules start as `PROOF_NOT_AVAILABLE`, with the reviewer's answer.
 - **CHK-READONLY-NO-WRITES and CHK-DELETION-NAMED-APPROVAL:** "no implementation" means that none was found by searching the repository for their names and reading the output checks.
-- **Whether TASK-ENF-001 changes again before its merge.** The edits were tested on ad98473 only.
+- **Later versions of `main`.** The edits were tested on ad98473, which has the same content as `main` at 693f0ce.
 
 ## 11. After approval
 
