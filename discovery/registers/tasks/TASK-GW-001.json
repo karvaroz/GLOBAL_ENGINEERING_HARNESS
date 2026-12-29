@@ -52,7 +52,28 @@
   "regression_risk": "None: documents only",
   "approval_id": "APR-GW-002",
   "authors": [
-    "design session 2026-12-29 (brave-maxwell-c83e04)"
+    "design session 2026-12-29",
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
-  "description": "Criterion 2 (no earlier version in the pushed commits) is NOT met: commit 163a333 holds wording the review asked to generalise. The approver accepted this, and the rewording of criteria 1 and 3 made after the approval, recorded 2026-12-29T13:45:32-05:00 (system clock): \"Accept and continue. Accept the miss and rewordings, squash-merge, finish tasks 2 and 3 with stricter merge wording\". Main does not hold the earlier wording, but the commit stays reachable on GitHub."
+  "description": "Criterion 2 (no earlier version in the pushed commits) is NOT met: commit 163a333 holds wording the review asked to generalise. The approver accepted this, and the rewording of criteria 1 and 3 made after the approval, recorded 2026-12-29T13:45:32-05:00 (system clock): \"Accept and continue. Accept the miss and rewordings, squash-merge, finish tasks 2 and 3 with stricter merge wording\". Main does not hold the earlier wording, but the commit stays reachable on GitHub.",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "pull request 7, kb-check on 6350efd",
+      "environment": "test",
+      "description": "KB check passed; squash-merged as 5fcad5f"
+    },
+    {
+      "kind": "human_attestation",
+      "ref": "TASK-GW-001 description",
+      "environment": "documentation",
+      "attested_by": "Karina Vargas Rios",
+      "attested_at": "2026-12-29T13:45:32-05:00",
+      "description": "Acceptance that criterion 2 is not met: \"Accept the miss and rewordings\". Time is the system clock when recorded"
+    }
+  ],
+  "reviewers": [
+    "independent AI reviewer, separate read-only session, 2026-12-29"
+  ],
+  "review_outcome": "APPROVE"
 }

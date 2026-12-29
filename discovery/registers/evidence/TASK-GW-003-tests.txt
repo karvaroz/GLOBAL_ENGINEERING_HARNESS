@@ -1,0 +1,24 @@
+TASK-GW-003 test output, 2026-12-29 (system clock, -05:00). Trimmed to the relevant lines.
+
+1. Direct push of an empty commit to main, with the ruleset active
+2026-12-29T13:49:26-0500
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: Review all repository rules at https://github.com/karvaroz/GLOBAL_ENGINEERING_HARNESS/rules?ref=refs%2Fheads%2Fmain
+remote:
+remote: - Changes must be made through a pull request.
+remote:
+remote: - Required status check "kb-check" is expected.
+remote:
+To https://github.com/karvaroz/GLOBAL_ENGINEERING_HARNESS.git
+ ! [remote rejected] 90fabea2b96c743fb150f3243afdbf2f7a5c8342 -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/karvaroz/GLOBAL_ENGINEERING_HARNESS.git'
+exit=1
+
+2. Merge of pull request 9 (kb-check failing, up to date with main)
+9	OPEN	6d5d9ca0b4f409729baa6bad346977a62016e058	BLOCKED	kb-check=COMPLETED/FAILURE	GitGuardian Security Checks=COMPLETED/SUCCESS
+{"message":"Repository rule violations found\n\nRequired status check \"kb-check\" is failing.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+merge exit=1
+
+3. Merge of a passing pull request: not done yet when this file was written.
+
+4. Clean-up: pull request 9 closed without merging, its branch deleted.
