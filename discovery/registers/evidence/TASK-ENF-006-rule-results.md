@@ -13,7 +13,7 @@ The change is one check in `kb/tools/check_outputs.py` (CHK-REPORT-ATTACHED), on
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | `README.md`, `APR-ENF-011.json` and `requirements-traceability.md` match no pattern | Descriptions of the check, one approval record and table rows. They need no other trigger |
-| The three evidence files of this task match no pattern | Records. They need no other trigger |
+| The report and this file match no pattern | Records. They need no other trigger. The list of planted faults matches patterns only because it quotes program text |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (K082 is a playbook that agents follow), `delegation` (the reviewer is a separate agent). The change corrects a sentence in a record, which is not a `bug-fix` of a program |
 
 An earlier report, made at `a08ae3e`, was replaced after the first review, because the check itself changed.
