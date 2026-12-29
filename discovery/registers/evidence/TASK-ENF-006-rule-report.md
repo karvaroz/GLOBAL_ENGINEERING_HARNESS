@@ -26,10 +26,10 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1326 |
+| `ui` | `kb/tools/check_outputs.py`:1337 |
 | `data` | `kb/tools/check_outputs.py`:790 |
 | `auth` | `kb/policy/rule-proof-map.csv` |
-| `personal-data` | `kb/tools/check_outputs.py`:1428 |
+| `personal-data` | `kb/tools/check_outputs.py`:1439 |
 | `backend` | `kb/tools/check_outputs.py` |
 | `delivery` | `.github/workflows/kb-check.yml` |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
