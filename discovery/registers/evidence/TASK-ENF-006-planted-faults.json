@@ -66,24 +66,24 @@
    "new": "        if False:\n"
   },
   {
-   "old": "if (r.get('type') == 'AUDIT' or not",
-   "new": "if (not"
+   "old": "if r.get('type') == 'AUDIT' or not",
+   "new": "if not"
   },
   {
-   "old": "not (in_change or r.get",
-   "new": "not (r.get"
+   "old": "not (in_change or (r.get('work_status') in SUBMITTED and not documents))",
+   "new": "not (r.get('work_status') in SUBMITTED and not documents)"
   },
   {
-   "old": "(files and all(document(f) for f in files))",
+   "old": "files and all(document(f) for f in files)",
    "new": "False"
   },
   {
-   "old": "(files and all(document",
-   "new": "(files and any(document"
+   "old": "files and all(document",
+   "new": "files and any(document"
   },
   {
-   "old": "or not under_rule_report(r, approvals)",
-   "new": ""
+   "old": " or not under_rule_report(r, approvals):",
+   "new": ":"
   },
   {
    "old": "SUBMITTED = {'IN_REVIEW', ",
@@ -106,8 +106,8 @@
    "new": "if w and "
   },
   {
-   "old": "and str(w.get('expires_at', ''))[:10] >= today",
-   "new": "and True"
+   "old": " and str(w.get('expires_at', ''))[:10] >= today",
+   "new": ""
   },
   {
    "old": "in ('VERIFIED', 'DONE') and u13",
@@ -166,8 +166,60 @@
    "new": "        if False:\n"
   },
   {
-   "old": "elif not any(d.isdisjoint(files) for d in since):",
+   "old": "        elif None in since:\n",
+   "new": "        elif False:\n"
+  },
+  {
+   "old": "elif not set.union(*since).isdisjoint(files):",
    "new": "elif False:"
+  },
+  {
+   "old": "elif not set.union(*since).isdisjoint(files):",
+   "new": "elif not set.intersection(*since).isdisjoint(files):"
+  },
+  {
+   "old": "\\bmade at (?:commit )?`?([0-9a-f]",
+   "new": "\\b([0-9a-f]"
+  },
+  {
+   "old": "{7,40})\\b', re.I)",
+   "new": "{8,40})\\b', re.I)"
+  },
+  {
+   "old": ".partition('\\n## ')[0]",
+   "new": ""
+  },
+  {
+   "old": "        if unchecked:\n",
+   "new": "        if False:\n"
+  },
+  {
+   "old": "covers(r, c) for r in here if not any(r is x for x in older)",
+   "new": "covers(r, c) for r in here"
+  },
+  {
+   "old": "                declared += triggers\n",
+   "new": "                declared = triggers\n"
+  },
+  {
+   "old": "[:10] >= today",
+   "new": "[:10] > today"
+  },
+  {
+   "old": "f'; and {len(warns) - 20} more'",
+   "new": "''"
+  },
+  {
+   "old": "            made.append(name)\n",
+   "new": "            other.append(name)\n"
+  },
+  {
+   "old": "            other.append(name)\n        if",
+   "new": "            made.append(name)\n        if"
+  },
+  {
+   "old": "'.png', ",
+   "new": ""
   },
   {
    "old": "        elif hidden:\n",

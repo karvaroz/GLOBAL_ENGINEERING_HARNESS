@@ -34,9 +34,9 @@
     "discovery/registers/evidence/TASK-ENF-006-rule-results.md",
     "discovery/registers/evidence/TASK-ENF-006-planted-faults.json"
   ],
-  "proposed_solution": "CHK-REPORT-ATTACHED in check_outputs.py, report-only. For each task approved after D-124 that changes an application and is in review or finished, it looks for the report in the evidence of the task, and for the result of U13. With --diff-base it also requires a task in the same change for every changed application file, runs rule_report.py itself with the triggers that the attached report declares, and names each applicable rule that the attached report does not list. The report must name its commit, and no file of the task may have changed since. The GitHub workflow runs it on each pull request and shows the result as an annotation (--annotate). It proves presence and completeness, never that an answer is right.",
+  "proposed_solution": "CHK-REPORT-ATTACHED in check_outputs.py, report-only. For each task approved after D-124 that changes an application and is in review or finished, it looks for the report in the evidence of the task, and for the result of U13. With --diff-base it also requires a task in the same change for every changed application file, runs rule_report.py itself with the triggers that the attached report declares, and names each applicable rule that the attached report does not list. Each changed file is judged on its own: its report names the commit it was made at, and the file may not have changed since. The GitHub workflow runs it on each pull request and shows the result as an annotation (--annotate). It proves presence and completeness, never that an answer is right.",
   "acceptance_criteria": [
-    "A pull request that changes an application file that no task in it covers gets a warning",
+    "A pull request that changes an application file gets a warning when no task in it covers the file, or only a task from before the rule does",
     "A task in review or finished without a report gets a warning, and so does a started task whose files the pull request changes",
     "A report that is incomplete, cut, or covers the whole project does not count",
     "A report of another change, or from before the last edit of a file, gets a warning, and a rule that applies to the final change but is not in the report is named",
