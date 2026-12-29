@@ -1,0 +1,10 @@
+{
+  "id": "CMP-iso-27001",
+  "entry": "iso-27001",
+  "edition": "2022 with Amd 1:2024",
+  "edition_status": "unconfirmed",
+  "decision": "UNKNOWN",
+  "obligation": "contract",
+  "reason": "Owner has not answered",
+  "coverage_status": "NOT_ASSESSED"
+}

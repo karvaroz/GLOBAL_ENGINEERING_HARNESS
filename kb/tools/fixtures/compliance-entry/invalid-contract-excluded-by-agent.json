@@ -1,0 +1,18 @@
+{
+  "id": "CMP-iso-27001",
+  "entry": "iso-27001",
+  "edition": "2022 with Amd 1:2024",
+  "edition_status": "unconfirmed",
+  "decision": "DOES_NOT_APPLY",
+  "obligation": "contract",
+  "reason": "A customer contract requires it",
+  "coverage_status": "NOT_APPLICABLE",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "docs/test-runs/run-001.txt",
+      "environment": "source",
+      "description": "dependency and import search: no font files"
+    }
+  ]
+}

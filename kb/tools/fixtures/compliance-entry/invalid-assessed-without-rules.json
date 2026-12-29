@@ -1,0 +1,12 @@
+{
+  "id": "CMP-iso-27001",
+  "entry": "iso-27001",
+  "edition": "2022 with Amd 1:2024",
+  "edition_status": "unconfirmed",
+  "decision": "APPLIES",
+  "obligation": "contract",
+  "reason": "A customer contract requires it",
+  "confirmed_by": "human:owner-1",
+  "confirmed_at": "2026-11-15",
+  "coverage_status": "ASSESSED"
+}

@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 8210fb3eff305f43 -->
+<!-- fingerprint: 00734fc2f22100f5 -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -46,6 +46,7 @@ Start with K084: it chooses the playbooks for the request and their order. Load 
 | K082 | `kb/05-playbooks/implementation-and-verification.md` | After an approver has granted an approval record (K088), or a project register entry that counts as one (GOV-AUTH-013), whose scope names the tasks. Never without one. A LIGHT task follows the short procedure in K084 instead. |
 | K083 | `kb/05-playbooks/system-design.md` | After K070 discovery, before K077 planning, whenever GOV-AUTH-012 or UX-UI-010 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook. |
 | K084 | `kb/05-playbooks/work-routing.md` | First, for every request, before any other playbook. Again whenever the work reveals something the route did not cover. It also holds the short procedure for small changes (LIGHT). |
+| K085 | `kb/05-playbooks/standards-compliance-assessment.md` | When the user asks which external standards apply to a project, or whether it meets an ISO or NIST standard, or several standards at once, with or without laws. For laws only, use K071 limited to area K. For OWASP alone, use K072. |
 
 ## Rules
 

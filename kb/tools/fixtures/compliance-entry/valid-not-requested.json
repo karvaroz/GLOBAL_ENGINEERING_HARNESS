@@ -1,0 +1,10 @@
+{
+  "id": "CMP-iso-22301",
+  "entry": "iso-22301",
+  "edition": "2026",
+  "edition_status": "unconfirmed",
+  "decision": "NOT_REQUESTED",
+  "obligation": "good_practice",
+  "reason": "Not requested",
+  "coverage_status": "NOT_ASSESSED"
+}

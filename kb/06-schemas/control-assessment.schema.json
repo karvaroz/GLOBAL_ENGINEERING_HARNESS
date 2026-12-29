@@ -8,7 +8,7 @@
     "D06 §14",
     "D08 §7",
     "D12 §6",
-    "decision-log D-04 D-23"
+    "decision-log D-04 D-23 D-117"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -95,6 +95,13 @@
               "type": "string"
             },
             "minItems": 0
+          },
+          "method": {
+            "$ref": "common.defs.schema.json#/$defs/assessment_method"
+          },
+          "review_needed": {
+            "$ref": "common.defs.schema.json#/$defs/review_needed",
+            "description": "Who must still review the result; such a row is never PASS"
           }
         },
         "allOf": [
@@ -213,6 +220,103 @@
                 "severity",
                 "remediation_status"
               ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "review_needed": {
+                  "enum": [
+                    "human",
+                    "legal"
+                  ]
+                }
+              },
+              "required": [
+                "review_needed"
+              ]
+            },
+            "then": {
+              "properties": {
+                "verdict": {
+                  "not": {
+                    "const": "PASS"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "method": {
+                  "enum": [
+                    "code_inspection",
+                    "config_review",
+                    "document_review"
+                  ]
+                }
+              },
+              "required": [
+                "method"
+              ]
+            },
+            "then": {
+              "properties": {
+                "verdict": {
+                  "not": {
+                    "const": "PASS"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "allOf": [
+                {
+                  "properties": {
+                    "method": {
+                      "enum": [
+                        "human_assessment"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "method"
+                  ]
+                },
+                {
+                  "properties": {
+                    "verdict": {
+                      "enum": [
+                        "PASS"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "verdict"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "contains": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "human_attestation"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  }
+                }
+              }
             }
           }
         ]
