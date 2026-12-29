@@ -48,19 +48,19 @@
     "implementing session 2026-12-29 (brave-maxwell-c83e04)",
     "drafting subagent of that session"
   ],
-  "description": "Two of the 43 rules (SEC-BASE-011, SEC-BASE-016) have no objective pass condition; the pack gives the reason and proposes the analysis group. The pack has seven questions for the owner. No rule changes in this task; applying the pack needs its own approval and task.",
+  "description": "Two of the 43 rules (SEC-BASE-011, SEC-BASE-016) have no objective pass condition; the pack gives the reason and proposes the analysis group. The pack has eight questions for the owner. No rule changes in this task; applying the pack needs its own approval and task.",
   "evidence": [
     {
       "kind": "command_output",
       "ref": "script over discovery/rule-enforcement-pack.md and main at 693f0ce, 2026-12-29",
       "environment": "local",
-      "description": "The 41 + 2 rule IDs in the pack equal the 43 marked in the map. Each of the 48 old texts occurs exactly once in its file"
+      "description": "The 41 + 2 rule IDs in the pack equal the 43 marked in the map. Each of the 49 old texts occurs exactly once in its file"
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py on a temporary copy of ad98473 (same content as main at 693f0ce) with all edits applied, 2026-12-29",
+      "ref": "kb_check.py on a temporary copy of this branch with all edits, versions and README counts applied, 2026-12-29",
       "environment": "local",
-      "description": "Run by the drafting subagent: 28 pass, 0 fail, 2 warn. First review at c810daa asked for changes (5 blocking); the pack was revised"
+      "description": "28 pass, 0 fail, 2 warn. The first review (c810daa, 5 blocking) and the second (059b9c7, 3 blocking) asked for changes; the pack was revised after each"
     }
   ]
 }

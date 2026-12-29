@@ -7,6 +7,8 @@ Nothing in `kb/` or the root `README.md` has changed. The design approval accept
 ## 1. Summary
 
 - **Results must pass.** 43 rules say "assess" or "verify". When an app is built or changed, an assessment that says "no" is no longer enough. Each rule gets a yes-or-no condition. Two rules cannot have one, and move to another group.
+- **Analyses must be finished.** 22 rules, including those two, ask for an analysis. It must be complete, and every finding needs a decision or a task.
+- **"Application" is meant broadly.** It includes scripts, jobs, workflows and configuration, also in this repository, so that nothing escapes by its name (question 8).
 - **Missing proofs are visible.** When a proof cannot be produced yet, the task and the pull request list the rule as `PROOF_NOT_AVAILABLE`. It never reads as passed.
 - **Unknown technology stops the work.** You are asked first: write its profile, or continue as "partly enforced"?
 - **Five wrong check names are settled.**
@@ -69,13 +71,13 @@ GOV-DOD-008 belongs to group G2 and is explained in section 4. Both are shown he
 ~~~text
 ### GOV-DOD-007 · MUST
 
-When a task builds or changes an application, the result of each rule marked "result must pass" in the rule map (`kb/policy/rule-proof-map.csv`) must pass. Writing the assessment is not enough. For each rule marked "analysis complete, findings settled", the analysis is complete, and each finding is fixed, covered by a waiver, or has a task or a recorded disposition (GOV-TRC-002).
+When a task builds or changes an application, the result of each rule marked "result must pass" in the rule map (`kb/policy/rule-proof-map.csv`) must pass. Writing the assessment is not enough. For each rule marked "analysis complete, findings settled", the analysis is complete, and each finding is fixed, covered by a waiver, or has a task or a recorded disposition (GOV-TRC-002). Both groups are "marked rules" below.
 
 An application is anything that runs or is delivered: a program, script, function, job, workflow, configuration, infrastructure definition, or text published to users. Internal documents and records are not. When it is unclear, it is an application.
 
-- **Condition.** The pass condition that K058 states is true for everything the change adds, alters or newly exposes, or whose behaviour, protection or truth it can affect. For a new application, it is true for the whole application.
+- **Condition.** For a "result must pass" rule, the pass condition that K058 states is true for everything the change adds, alters or newly exposes, or whose behaviour, protection or truth it can affect. For a new application, it is true for the whole application.
 - **Evidence.** It is recorded by rule ID and commit (GOV-EVID-001), and a reviewer who is not the author confirms it (GOV-AUTH-011).
-- **Owner.** When a rule applies through the `auth` or `legal` facet (K084) and its proof includes a review, the reviewer reports and the owner decides, once for the whole group.
+- **Owner.** When a rule applies through the `auth` or `legal` facet (K084) and its proof includes a review, the reviewer reports and the owner decides, once for the whole group. This holds for PROOF_NOT_AVAILABLE too.
 - **Rules left out.** Each marked rule that is left out or NOT_APPLICABLE is listed with its reason, and a reviewer who is not the author confirms it (GOV-EVID-008). Rules left out because the same trigger was not raised may share one reason. Only the owner rules out a whole facet that was declared or that the diff touches. When it is unclear whether a rule applies, it applies.
 - **Breach.** A condition that is not true is a breach. It is fixed, or covered by a waiver where K015 allows one.
 
@@ -93,18 +95,20 @@ In an audit or other read-only work, the literal reading of these rules stays: t
 
 ### GOV-DOD-008 · MUST
 
-Each rule in the scope that K100 states gets one `rule_result` (K013) when it applies to a task. Each area is REPORTING or ENFORCED (`area_state`, K013), as recorded in K100. For the rules that GOV-DOD-007 covers, the result decides whether the task may move to VERIFIED:
+Each rule in the scope that K100 states gets one `rule_result` (K013) when it applies to a task. Each area is REPORTING or ENFORCED (`area_state`, K013), as recorded in K100. The `blocks` column of the rule map says when a result is due. For the rules that GOV-DOD-007 covers, the result decides whether that step may happen, for example whether the task may move to VERIFIED ("before done") or the release may start ("before release"):
 
 | Result | REPORTING area | ENFORCED area |
 |---|---|---|
 | PASSED | Yes | Yes |
 | NOT_APPLICABLE | Yes, when a reviewer who is not the author has confirmed the reason | The same |
-| PROOF_NOT_AVAILABLE | Yes, when a reviewer who is not the author has answered for the rule, citing a file and line or a captured result | No |
+| PROOF_NOT_AVAILABLE | Yes, when a reviewer who is not the author has confirmed the reason and answered for the rule, citing a file and line or a captured result | No |
 | FAILED | No | No |
 | NOT_RUN, BLOCKED, INCONCLUSIVE | No | No |
 
+- A rule can have several parts. Its result is that of its worst part, in this order: FAILED; then NOT_RUN, BLOCKED or INCONCLUSIVE; then PROOF_NOT_AVAILABLE; then PASSED. A NOT_APPLICABLE part is left out of this order and listed. Every part that is not PASSED is named.
+- A result that is due at a later step does not stop the task from being VERIFIED. The task, its report and the pull request list the rule by ID as due at that step, never as passed.
 - "No" holds until the cause is resolved, or a waiver that K015 allows covers the rule. When the reviewer's answer is that the rule is not met, the result is FAILED.
-- Every result other than PASSED is listed by rule ID in the task, its report and the pull request before the merge is decided. NOT_APPLICABLE is listed with its reason.
+- Every result other than PASSED is listed by rule ID in the task, its report and the pull request before the merge is decided. NOT_APPLICABLE and PROOF_NOT_AVAILABLE are listed with their reason.
 - PROOF_NOT_AVAILABLE is never counted, shown or summarized as passed, met or verified. A test that the task could write and run now is not unavailable: it is NOT_RUN.
 - For a rule that GOV-DOD-007 does not cover, a REPORTING area shows NOT_RUN, BLOCKED and INCONCLUSIVE without stopping the task. The other rows apply.
 - REPORTING relaxes nothing. A check that K100 lists as blocking, the project's own merge gate and every human approval gate keep blocking.
@@ -135,7 +139,7 @@ GOV-DOD-001 already lets a task advance only when each checklist item is met. Th
 
 ~~~text
 | U11 | Limitations and unverified items are reported | GOV-PRIN-020 |
-| U12 | Application changes: each marked rule has a result that lets the task advance. The item's note lists by ID every rule whose result is not PASSED, with the reason for NOT_APPLICABLE | GOV-DOD-007, GOV-DOD-008 |
+| U12 | Application changes: each marked rule has a result that lets the task advance, or is due at a later step. The item's note lists by ID every rule whose result is not PASSED, with the reason, and every rule due later | GOV-DOD-007, GOV-DOD-008 |
 ~~~
 
 ### Edit G1-3 · new file `kb/03-standards/assessment-pass-conditions.md` (K058)
@@ -183,7 +187,7 @@ A pass condition is part of an obligation. Changing one needs the owner's approv
 
 ## How to answer
 
-- Answer each numbered part with yes or no, and give the evidence. One "no" means FAILED. GOV-DOD-008 says what each result means for the task.
+- Answer each numbered part with yes or no, and give the evidence. One "no" means FAILED. GOV-DOD-008 says how the parts make one result, and what each result means for the task.
 - Reading code is never enough on its own. Each PASSED result has at least one test run, command output, runtime capture or human attestation (GOV-EVID-016). An agent's own statement is not a human attestation.
 - A part about something the application does not have is NOT_APPLICABLE with the reason.
 - Reading code never replaces a test. Without the test, the result is PROOF_NOT_AVAILABLE when the test cannot be produced yet, for example because no environment is authorized. What the reviewer read in the code is then the cited answer. The result is BLOCKED when the test exists and is temporarily stopped, and NOT_RUN when it could run and did not.
@@ -208,7 +212,7 @@ The first table goes into K058. The second holds the two rules for which no obje
 | SEC-AUTHN-002 | Protection against brute force | Tested on every sign-in, reset, recovery and one-time-code path in scope: after the recorded number of failed attempts, the next attempt is delayed or refused for the recorded time, also when attempts are spread over accounts or addresses as the recorded value describes |
 | SEC-AUTHN-003 | Sign-in mechanisms | (1) Tested: credentials are never accepted over an unencrypted connection. (2) Shown: no default credential works. (3) Tested: passwords outside the recorded policy are refused. (4) Shown: passwords are stored only with the recorded password-hashing algorithm and settings. (5) Tested: MFA is required where the recorded value says so. (6) Tested: change, reset and recovery need proof of identity, and reset tokens expire at the recorded time and work once. (7) Tested: no listed alternative channel or direct request bypasses sign-in. (8) Tested: remember-me tokens can be revoked and expire at the recorded time |
 | SEC-AUTHN-004 | Identity management | (1) Every role is defined in a recorded list, and the code has no other. (2) Tested: registration and provisioning give only the recorded default role. (3) Tested: a deactivated account cannot sign in or use an old session, and reactivation follows the recorded procedure. (4) Tested: identity is verified as the recorded value says before the account can act. (5) Tested: sign-in, registration and recovery answer the same for existing and unknown accounts. (6) Tested: user names follow the recorded policy, and accounts cannot be guessed from a sequence |
-| SEC-SESS-001 | Sessions and tokens | Tested or shown: (1) session identifiers and tokens come from a cryptographic random source or are signed, and do not appear in URLs, logs or page content; (2) session cookies have Secure, HttpOnly and SameSite, or a recorded value gives the reason for a difference; (3) the identifier changes at sign-in; (4) after sign-out the session is refused. For stateless tokens, a recorded value may instead set the longest time they stay valid, with the remaining risk stated; (5) sessions and tokens expire at the recorded times; (6) concurrent sessions follow the recorded value; (7) session data from one flow gives no rights in another, and the recorded measures against stolen sessions work; (8) a token with a wrong signature, algorithm or expiry, or a wrong issuer or audience where the token has them, is refused |
+| SEC-SESS-001 | Sessions and tokens | Tested, except that part (1) may be shown: (1) session identifiers and tokens come from a cryptographic random source or are signed, and do not appear in URLs, logs or page content; (2) session cookies have Secure, HttpOnly and SameSite, or a recorded value gives the reason for a difference; (3) the identifier changes at sign-in and at a change of privilege; (4) after sign-out the session is refused. For stateless tokens, a recorded value may instead set the longest time they stay valid, with the remaining risk stated; (5) sessions and tokens expire at the recorded times; (6) concurrent sessions follow the recorded value; (7) session data from one flow gives no rights in another, and the recorded measures against stolen sessions work; (8) a token with a wrong signature, algorithm or expiry, or a wrong issuer or audience where the token has them, is refused |
 | SEC-SESS-002 | CSRF protection | (1) Every state-changing request in scope is listed, with how it is authenticated. (2) Tested: each one that a browser authenticates automatically, for example with a cookie, refuses a request from another origin and a request without a valid anti-CSRF proof: a token bound to the session, or a server check of the request's origin headers. A SameSite cookie alone is not a proof. (3) No listed GET request changes state |
 | SEC-AUTHZ-001 | Authorization on the server for every sensitive operation | (1) Every sensitive operation in scope is listed with who may do it and on which resources. (2) Tested for each one: a signed-in user without the permission is refused, and a user with the permission is refused on a resource outside their access. (3) Shown: the check runs on the server before the operation takes effect |
 | SEC-AUTHZ-002 | The backend enforces what the frontend restricts | (1) Every restriction the interface shows in scope is listed: hidden, disabled, filtered or validated. (2) Tested: a direct request that ignores each one is refused by the backend |
@@ -350,7 +354,7 @@ A failed assessment becomes a finding (K090) with a severity (K013).
 **New text**
 
 ~~~text
-A failed assessment becomes a finding (K090) with a severity (K013). When a task builds or changes an application, the result of the rules that GOV-DOD-007 covers must also pass.
+A failed assessment becomes a finding (K090) with a severity (K013). When a task builds or changes an application, GOV-DOD-007 says which results must also pass, and which analyses must be complete.
 ~~~
 
 ### Edit G1-8 · `kb/05-playbooks/implementation-and-verification.md` (load K058)
@@ -427,7 +431,7 @@ check every acceptance criterion, check the result against the user's original r
 **New text**
 
 ~~~text
-- [ ] Verifier: each marked rule that applies to an application change has a result and its evidence, and every result other than PASSED is listed by ID
+- [ ] Verifier: each marked rule that applies to an application change has a result and its evidence, or is listed as due at a later step, and every result other than PASSED is listed by ID
 - [ ] Verifier: no reviewer is an author, and both are recorded
 ~~~
 
@@ -442,7 +446,7 @@ check every acceptance criterion, check the result against the user's original r
 **New text**
 
 ~~~text
-    "Verifier: each marked rule that applies to an application change has a result and its evidence, and every result other than PASSED is listed by ID",
+    "Verifier: each marked rule that applies to an application change has a result and its evidence, or is listed as due at a later step, and every result other than PASSED is listed by ID",
     "Verifier: no reviewer is an author, and both are recorded",
 ~~~
 
@@ -473,7 +477,7 @@ GOV-DOD-008,K014,definition-of-done,every-change,validated record,independent re
 **New text**
 
 ~~~text
-## 3.1 Tables that complete a rule
+### 3.1 Tables that complete a rule
 
 A rule may refer to a table that says exactly what it asks for, in its own document or in another one. The table binds only through that rule. Changing what it asks for changes the obligation: it needs the same approval as a rule change, and a MAJOR version of the document that holds the table.
 
@@ -1052,6 +1056,7 @@ QA-STRAT-007,K045,testing-and-quality-assurance,bug-fix,executed test,gateway co
 **Old text**
 
 ~~~text
+# Checks that rules name and K100 does not have (TASK-ENF-002 proposes what to do). Any other unknown name is an error.
 MAP_CHECKS_TO_SETTLE = {'CHK-READONLY-NO-WRITES', 'CHK-DELETION-NAMED-APPROVAL', 'CHK-PROD-EVIDENCE-SOURCE', 'CHK-REVIEWER-NOT-AUTHOR',
                         'CHK-FIX-HAS-REGRESSION-TEST'}
 ~~~
@@ -1059,6 +1064,7 @@ MAP_CHECKS_TO_SETTLE = {'CHK-READONLY-NO-WRITES', 'CHK-DELETION-NAMED-APPROVAL',
 **New text**
 
 ~~~text
+# Check names that rules may use before K100 has them. Empty: every unknown name is an error. Adding one needs the owner's decision.
 MAP_CHECKS_TO_SETTLE = set()
 ~~~
 
@@ -1104,11 +1110,25 @@ return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, set(ok), k)
 return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, set(ok), k, {'CHK-READONLY-NO-WRITES'})
 ~~~
 
+### Edit G4-15 · `kb/07-checks/check-catalog.md` (CHK-KB-RULE-PROOF)
+
+**Old text**
+
+~~~text
+It fails on a check name missing from this catalog, except five known names, and WARNs about those five and about rules that name other checks than this catalog links to them.
+~~~
+
+**New text**
+
+~~~text
+It fails on a check name missing from this catalog, and WARNs about rules that name other checks than this catalog links to them.
+~~~
+
 ## 7. Versions, evidence and side effects
 
 ### Version steps (K001 §2.1)
 
-The "Now" column is the state on the branch of TASK-ENF-001. MAJOR: an obligation changes, or a mandatory playbook step is added or widened (D-88). MINOR: a new section. PATCH: wording, references and corrections.
+The "Now" column is the state of `main` at 693f0ce. MAJOR: an obligation changes, or a mandatory playbook step is added or widened (D-88). MINOR: a new section. PATCH: wording, references and corrections.
 
 | Document | Groups | Now | Becomes | Step and reason |
 |---|---|---|---|---|
@@ -1139,7 +1159,7 @@ In each document, also update `last_reviewed` and add the new decision to `sourc
 
 No trial with agents ran, so there is no `edit_effect` to report.
 
-**Mechanical test.** All edits, versions and README counts of this pack were applied to a temporary copy of `enf-001-rule-proof-check` at ad98473, outside the repository. `kb_check.py` gave 28 pass, 0 fail and 2 warnings: CHK-KB-DPREF, about entries this pack does not touch, and CHK-KB-RULE-PROOF, which lists rules whose Checks field and K100 differ. The five missing names are no longer among its notes. This shows that the edits fit together. It does not show that the wording is good.
+**Mechanical test.** All edits, versions and README counts of this pack were applied to a temporary copy of this branch, which holds `main` at 693f0ce, outside the repository. `kb_check.py` gave 28 pass, 0 fail and 2 warnings: CHK-KB-DPREF, about entries this pack does not touch, and CHK-KB-RULE-PROOF, which lists rules whose Checks field and K100 differ. The five missing names are no longer among its notes. This shows that the edits fit together. It does not show that the wording is good.
 
 ### Side effects
 
@@ -1153,7 +1173,7 @@ No trial with agents ran, so there is no `edit_effect` to report.
 | Design document | Its counts (439 rules, 43 and 20) describe the state at its approval. They stay as history |
 | `depends_on` | No existing document changes. K058 depends on K012, K013 and K014 |
 | Catalog | One entry, K058 |
-| Order | TASK-ENF-001 is merged first. This pack is written for its version of K100, the map and `kb_check.py` |
+| Order | TASK-ENF-001 is merged. This pack is written for its version of K100, the map and `kb_check.py` |
 | `kb/tools/build/` | These historical generators hold old text and stay as they are |
 
 README counts:
@@ -1192,6 +1212,7 @@ README counts:
 | Design | This pack |
 |---|---|
 | All mandatory rules get a result (section 6) | At first only the assessment rules do (question 3) |
+| Each proof is due at the moment the map names (section 5) | The same. No playbook edit in this pack adds the check at release: until one exists, the list in the task and the pull request is the only reminder |
 | Results use the K013 test results (section 5) | A separate vocabulary with the same values and two more (section 4) |
 | In a reporting area, the result of an existing proof is only shown (section 6) | The same for most rules. For the rules of GOV-DOD-007, NOT_RUN, BLOCKED and INCONCLUSIVE stop the task, because E1 says that their result must pass. The analysis group follows the same table |
 | A review answer counts with a file and line (section 8) | A PASSED result of a marked rule also needs a run, an output, a capture or a human attestation, because of GOV-EVID-016 |
@@ -1202,15 +1223,16 @@ README counts:
 
 Approving a group accepts the recommendations that belong to it, unless you answer otherwise.
 
-| # | Question | Recommendation |
-|---|---|---|
-| 1 | In an existing app, must the result pass for the whole app or for what the change touches? | **What the change adds, alters or newly exposes, or whose behaviour, protection or truth it can affect**, and the whole app when it is new. Otherwise an old defect blocks every small fix. A defect seen outside the change is still recorded as a finding |
-| 2 | May SEC-BASE-011 and SEC-BASE-016 move to the analysis group? | **Yes.** No yes-or-no condition is possible. GOV-DOD-007 still asks for a complete analysis with settled findings, and the parts that can fail are covered by other rules |
-| 3 | From when are missing proofs listed for all mandatory rules, and not only for the assessment rules? | **When the report of TASK-ENF-003 exists.** Until then an agent would have to list more than 100 rules by hand for one change, with many mistakes |
-| 4 | Does one answer about a technology without a profile hold for the whole project? | **Yes, until you change it.** Every report still names the technology. The alternative is a question for each task |
-| 5 | Are tasks that are already approved exempt? | **Yes.** They finish under the old text, because their approval did not include this work. A known breach is still handled as today |
-| 6 | Is the state of an area the same for all projects? | **Yes, to begin with.** One list in K100 is simple to check. In an enforced area, a project without a proof stops until it has one |
-| 7 | Which technologies count as one that needs a profile? | **The list in edit G3-2:** languages, frameworks, platforms, databases and storage, sign-in providers, hosting and CI. Libraries, outside services and file formats do not count. A longer list means more questions |
+| # | Group | Question | Recommendation |
+|---|---|---|---|
+| 1 | G1 | In an existing app, must the result pass for the whole app or for what the change touches? | **What the change adds, alters or newly exposes, or whose behaviour, protection or truth it can affect**, and the whole app when it is new. Otherwise an old defect blocks every small fix. A defect seen outside the change is still recorded as a finding |
+| 2 | G1 | May SEC-BASE-011 and SEC-BASE-016 move to the analysis group? | **Yes.** No yes-or-no condition is possible. GOV-DOD-007 still asks for a complete analysis with settled findings, and the parts that can fail are covered by other rules |
+| 3 | G2 | From when are missing proofs listed for all mandatory rules, and not only for the assessment rules? | **When the report of TASK-ENF-003 exists.** Until then an agent would have to list more than 100 rules by hand for one change, with many mistakes |
+| 4 | G3 | Does one answer about a technology without a profile hold for the whole project? | **Yes, until you change it.** Every report still names the technology. The alternative is a question for each task |
+| 5 | G1 | Are tasks that are already approved exempt? | **Yes.** They finish under the old text, because their approval did not include this work. A known breach is still handled as today |
+| 6 | G2 | Is the state of an area the same for all projects? | **Yes, to begin with.** One list in K100 is simple to check. In an enforced area, a project without a proof stops until it has one |
+| 7 | G3 | Which technologies count as one that needs a profile? | **The list in edit G3-2:** languages, frameworks, platforms, databases and storage, sign-in providers, hosting and CI. Libraries, outside services and file formats do not count. A longer list means more questions |
+| 8 | G1 | Does "application" include scripts, jobs, workflows and configuration, and not only apps with users? | **Yes.** Otherwise an agent can avoid the rules by calling its work a script. Rules that do not apply are still left out with a reason. The cost is a longer list for small technical changes, also in this repository |
 
 ## 10. Not verified
 
@@ -1220,13 +1242,13 @@ Approving a group accepts the recommendations that belong to it, unless you answ
 - **Cost.** The extra work for reviewers and the number of values the owner must set were not measured.
 - **Test environments.** Many conditions need a running app. The design does not name an authorized environment yet, so those rules start as `PROOF_NOT_AVAILABLE`, with the reviewer's answer.
 - **CHK-READONLY-NO-WRITES and CHK-DELETION-NAMED-APPROVAL:** "no implementation" means that none was found by searching the repository for their names and reading the output checks.
-- **Later versions of `main`.** The edits were tested on ad98473, which has the same content as `main` at 693f0ce.
+- **Later versions of `main`.** The edits were tested on `main` at 693f0ce only.
 
 ## 11. After approval
 
 A new task applies the approved groups on its own branch. It runs `kb_check.py` and the self-tests, and a separate session reviews the change (CQ-REVIEW-007). Merging needs its own approval.
 
-**Approval requested:** groups G1 to G4, or a subset as section 1 allows, with an expiry date, and an answer to the seven questions.
+**Approval requested:** groups G1 to G4, or a subset as section 1 allows, with an expiry date, and an answer to the eight questions.
 
 **Decision G1 (results must pass):** ☐ Approve ☐ Reject — *Notes:*
 
