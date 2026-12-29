@@ -515,15 +515,15 @@ def waiver_due_check(rep, recs, today):
 LEGAL_COLUMNS = {'id', 'source', 'status', 'decided by', 'decided on', 'next review'}  # the ones the check reads
 LEGAL_LAYOUT = LEGAL_COLUMNS | {'obligation', 'requirement', 'control', 'evidence'}
 LEGAL_STATUSES = {'PROPOSED', 'APPLIES', 'DOES_NOT_APPLY'}
-PLACEHOLDERS = {'n/a', 'na', 'tbd', 'tbc', 'todo', 'to be decided', 'not decided', 'pending', 'unknown', 'none', 'name or role', 'yyyy-mm-dd', '&nbsp;'}
+PLACEHOLDERS = {'n/a', 'na', 'tbd', 'tbc', 'todo', 'to be decided', 'not decided', 'pending', 'unknown', 'none', 'name', 'role', 'name or role', 'date', 'source', 'yyyy-mm-dd', '&nbsp;'}
 FENCE = re.compile(r' {0,3}(`{3,}(?=[^`]*$)|~{3,})')  # as Markdown reads it: a deeper indent or inline code opens no fence
 
 
 def filled(cell):
     """The cell's text, or '' when it is empty, only punctuation or a placeholder."""
     v = (cell or '').strip(' \t*`_')
-    low = v.rstrip('.').lower()
-    return '' if low in PLACEHOLDERS or not re.search(r'[^\W_]', v) or v[0] + v[-1] in ('<>', '[]') else v
+    low = (v[1:-1] if v[:1] + v[-1:] in ('<>', '[]') else v).strip().rstrip('.').lower()  # '[name]', but not '[Law 1]' or '<https://...>'
+    return '' if low in PLACEHOLDERS or not re.search(r'[^\W_]', v) else v
 
 
 def is_date(v):
@@ -610,12 +610,16 @@ def legal_entries(text):
 
 
 def has_facts(text):
-    """Whether a "Facts" section exists and has content before the next heading."""
-    inside = False
+    """Whether a "Facts" section exists and has content, in itself or under its subheadings."""
+    level = 0  # heading level of the Facts section while inside it
     for _, line in visible_lines(text)[0]:
         if line.startswith('#'):
-            inside = bool(re.match(r'#+\s*[\d.]*\s*\**facts\b', line, re.I))
-        elif inside and re.search(r'\w', line):
+            depth = len(line) - len(line.lstrip('#'))
+            if re.match(r'#+\s*[\d.]*\s*\**facts\b', line, re.I):
+                level = depth
+            elif depth <= level:
+                level = 0
+        elif level and filled(line.partition(': ')[2] or line):
             return True
     return False
 
@@ -636,7 +640,7 @@ def legal_register_check(rep, root, rel, today):
     errs, warns, proposed = [], [], 0
 
     def decided(name, by, on, review):
-        if not filled(by):
+        if not filled(by) or re.match(r'(?:pending|not yet)\b', filled(by), re.I):
             errs.append(f'{name}: nobody named as deciding it')
         if not is_date(filled(on)):
             errs.append(f'{name}: no valid decision date')
@@ -1112,6 +1116,14 @@ def legal_self_test(base, today):
         ('does not apply, no control or evidence', entry(st='DOES_NOT_APPLY', ctl='', ev=''), 'PASS', ''),
         ('no Facts section', '#' + entry(), 'WARN', 'Facts'),
         ('Facts section without content', '##' + entry(), 'WARN', 'Facts'),
+        ('Facts with subheadings', '##\n### Company\n\nCountry X\n\n' + entry(), 'PASS', ''),
+        ('Facts left as a form', '##\n- Country: ____\n- Sector: TBD\n\n' + entry(), 'WARN', 'Facts'),
+        ('reference link as source', entry(src='[Law 1, art. 9][law]'), 'PASS', ''),
+        ('bracketed law as source', entry(src='[Law 1]'), 'PASS', ''),
+        ('autolink as evidence', entry(ev='<https://example.org/t>'), 'PASS', ''),
+        ('decision still pending', entry(by='pending counsel'), 'FAIL', 'nobody named'),
+        ('decision not yet made', entry(by='Not yet decided'), 'FAIL', 'nobody named'),
+        ('fence text that does not close it', entry() + '```\n' + bad + '``` text\n' + bad + '```\n', 'PASS', ''),
         ('missing file', None, 'WARN', 'LEGAL-OBL-001'),
     ]
     problems = []
@@ -1124,6 +1136,7 @@ def legal_self_test(base, today):
                 with open(p, 'w', encoding='utf-8') as f:
                     f.write('\0' if text == '\0' else '# Register\n\n' + text[1:] if text.startswith('#|')
                             else '# Register\n\n## Facts\n\n## Obligations\n\n' + text[2:] if text.startswith('##|')
+                            else '# Register\n\n## Facts\n\n' + text[3:].replace('| ID |', '## Obligations\n\n| ID |', 1) if text.startswith('##\n')
                             else '# Register\n\n## Facts\n\n| Fact | Value |\n|---|---|\n| Country | X |\n\n' + text)
             rep = Report()
             legal_register_check(rep, td, 'own.md', today)
