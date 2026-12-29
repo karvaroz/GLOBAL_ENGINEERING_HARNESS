@@ -55,9 +55,9 @@
       "description": "KB check passed; squash-merged as 74567f5. Reviewed at f96ebba; the rebase changed no content"
     }
   ],
-  "reviewer": "independent AI reviewer, separate read-only session, 2026-12-29",
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
   "reviewers": [
-    "independent AI reviewer, separate read-only session, 2026-12-29"
+    "independent AI reviewer in a separate read-only session (2026-12-29)"
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",

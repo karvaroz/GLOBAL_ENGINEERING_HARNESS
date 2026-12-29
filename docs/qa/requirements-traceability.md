@@ -25,3 +25,20 @@ All entries were proposed by the design session and confirmed by the owner with 
 | REQ-GW-019 | S | runs only pinned images and libraries | A changed digest is refused | AI-LLMSEC-005 | 4 | B26 |
 
 The security level is ASVS L2 (D4). The matching ASVS IDs are added to each security entry before the phase that builds it is planned, starting with phase 1 (SEC-TM-010). Phase 0 builds no part of the gateway.
+
+## Rule enforcement (DESIGN-ENF-001)
+
+Confirmed by the owner with the design on 2026-12-29 (APR-ENF-001). Source for every entry: the owner's directive of 2026-12-29. The requirement texts and their tests are in the [design](../design/rule-enforcement.md), section 10. Status: NOT_STARTED for all.
+
+| ID | Planned in |
+|---|---|
+| REQ-ENF-001 | TASK-ENF-001 |
+| REQ-ENF-002 | TASK-ENF-001 |
+| REQ-ENF-003 | TASK-ENF-003 |
+| REQ-ENF-004 | TASK-ENF-002 |
+| REQ-ENF-005 | Not planned yet: step D |
+| REQ-ENF-006 | TASK-ENF-002, TASK-ENF-003 |
+| REQ-ENF-007 | TASK-ENF-002, TASK-ENF-003 |
+| REQ-ENF-008 | Not planned yet: step D |
+| REQ-ENF-009 | TASK-ENF-003 |
+| REQ-ENF-010 | TASK-ENF-002, TASK-ENF-003 |

@@ -10,7 +10,7 @@ ADR-002 (where the gateway runs) and ADR-003 (identities and approvals) stay PRO
 
 ## Phase 0
 
-Tasks 1 to 4 were approved on 2026-12-29, until 2027-01-15 ([APR-GW-002](../../discovery/registers/approvals/APR-GW-002.json)). Their current state is in the task records.
+Tasks 1 to 4 were approved on 2026-12-29, until 2027-01-15 ([APR-GW-002](../../discovery/registers/approvals/APR-GW-002.json)). All four were verified on 2026-12-29; the evidence, and the one criterion of task 1 that was not met and that the owner accepted, are in the task records.
 
 **Objective:** changes reach `main` of the harness repository only through a pull request whose KB check passed, and the owner knows what access agents have today. It is useful even if no later phase is built.
 
@@ -48,3 +48,23 @@ Critical path: 1, 2, 3. Task 4 shares no files with the others and can run besid
 | The ruleset is mistaken for full enforcement | Medium | Medium | Task 3 and the report say that an administrator's login can switch it off | Phase 3 closes it |
 
 GitHub's documentation confirms one assumption that was open when the design was approved: an App can ask for a token with fewer permissions than it holds.
+
+# Implementation Plan: Every Rule Has a Proof
+
+**Design approved** on 2026-12-29 for `DESIGN-ENF-001`, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). It covers the [design](../design/rule-enforcement.md) revision 3 and decisions E1 to E4. **Building is not approved**: each task below still needs an approval that names it.
+
+| Order | Task | What changes | Effort |
+|---|---|---|---|
+| 1 | [TASK-ENF-001](../../discovery/registers/tasks/TASK-ENF-001.json) Map in the knowledge base, with a blocking check (step A) | `kb/policy/`, `kb_check.py`, K100 | M |
+| any time | [TASK-ENF-002](../../discovery/registers/tasks/TASK-ENF-002.json) Draft the exact rule changes for E1 to E3 (step A) | One proposal in `discovery/`; no rule | L |
+| 2 | [TASK-ENF-003](../../discovery/registers/tasks/TASK-ENF-003.json) Report per project (step B) | One read-only command | M |
+
+Tasks 1 and 3 change the same files, so they run one after the other. Task 2 shares no file with them. Each is one pull request. No dates are set.
+
+**Done when** all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it. After task 3 the owner can see what is missing in a project. Nothing blocks an app yet: that starts with steps C to F of the design.
+
+| Risk | Likelihood | Impact | Mitigation | If it happens |
+|---|---|---|---|---|
+| The report is mistaken for enforcement | Medium | High | It says "partly enforced" and lists what is missing | Correct the wording; nothing depends on it |
+| The new check stops unrelated rule work | Medium | Low | Its message says which field to fill in | Add the row, or revert the check |
+| The 43 pass conditions turn out vague | Medium | Medium | Drafted and reviewed before any rule changes | Leave those rules as assessments |

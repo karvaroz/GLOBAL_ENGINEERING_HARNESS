@@ -1,0 +1,47 @@
+trigger,applies_when,detected_from
+every-run,"Any run, including a change the owner submits",Run record
+every-change,Any run that changes files or settings,Final diff
+assessment,The run is an audit or produces a report of findings,Track ASSESS or a reviewer run
+ui,K084 facet,Path rules and diff
+api,K084 facet,Path rules and diff
+data,K084 facet,Path rules and diff
+auth,K084 facet,Path rules and diff; the reviewer also checks new endpoints that have no sign-in
+personal-data,K084 facet,Changes to the data inventory or schema; reviewer
+legal,K084 facet,Path rules for published texts; reviewer
+integration,K084 facet,New outside addresses or client libraries in the diff; reviewer
+backend,K084 facet,Path rules and diff
+performance,K084 facet,Declared; or a load target exists for the project
+ai,K084 facet,Model libraries or prompts in the diff; agent instruction files
+delivery,K084 facet,"Workflow, hosting and container files in the diff"
+dependency,K084 facet,Manifest or lockfile in the diff
+stack:nextjs,The project uses it,Manifest
+stack:php,The project uses it,Manifest
+stack:supabase,The project uses it,Configuration folder or manifest
+stack:vercel,The project uses it,Hosting configuration or project record
+stack:github-actions,The project uses it,Workflow folder
+stack:claude-code,The project uses it,Agent settings and instruction files
+new-behaviour,Users can do something they could not do before,Task type FEATURE; reviewer
+bug-fix,The task corrects a defect,Task type BUGFIX or SECURITY_FIX; reviewer
+refactor,Structure changes and behaviour does not,Task type REFACTOR; reviewer
+removal,"A file, function, endpoint, table or permission disappears",Deletions in the diff
+new-system-or-module,A new application or a new top-level module,New project or new top-level folder in the diff; reviewer
+new-infrastructure,"A queue, cache, CDN, server or service is added",Infrastructure and container files in the diff; reviewer
+significant-decision,ARC-ADR-001 lists the decision,Reviewer compares the diff with ARC-ADR-001
+substantial-ui,UX-UI-010 defines it,Task field interface_change; reviewer
+file-upload,The app receives files,Upload handlers or storage policies in the diff; reviewer
+money,The app stores or moves monetary value,Payment libraries or money fields in the diff; reviewer
+paid-service,Something with a price is added,Declared; reviewer
+exception,A waiver is created or used,Waiver register
+delegation,The run starts another agent,Gateway log
+dynamic-test,A test sends requests or starts services,Test configuration
+read-only-stage,The run has no approval to change files,Run record
+planning,The run produces a plan with several tasks,Track and output files
+project-setup,The project is connected or created,Project record
+release,A version goes to production,Release record
+milestone,A milestone is closed,Milestone register
+ci-outage,A required check cannot run on the platform,Check result
+incident,Production is failing,Track INCIDENT
+dead-code,The run judges code as unused,Track and findings
+cost-analysis,The run states costs,Reviewer
+standards-assessment,Playbook K085 runs,Track and playbook
+harness,The harness itself changes,Repository and path

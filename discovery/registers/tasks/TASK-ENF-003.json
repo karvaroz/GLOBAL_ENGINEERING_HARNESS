@@ -1,0 +1,58 @@
+{
+  "id": "TASK-ENF-003",
+  "title": "Report which applicable rules have proof in a project",
+  "objective": "The owner sees, per project, which mandatory rules apply, which have proof and which do not",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority_rationale": "The first visible result for real projects. It needs no gateway.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-006",
+    "REQ-ENF-007",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-001"
+  ],
+  "affected_files": [
+    "kb/tools/rule_report.py",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md"
+  ],
+  "proposed_solution": "A read-only command: python3 -I kb/tools/rule_report.py <repository> [--base <ref>] [--trigger <name> ...]. It reuses project_common.py. It detects the project's technologies and names those without a profile. With --base it reads the diff and raises the triggers that files can prove. It lists declared, detected and not raised triggers, and changed paths that no trigger explains. It then lists the matching rules by area with proof kind and state. A rule counts as proven only when a stored result for the same commit exists; a linked check alone never counts. Until the pack of TASK-ENF-002 is approved, a missing proof is printed as 'no proof available' and no K013 value is used. The status line says 'partly enforced' unless every condition in section 9 of the design holds. The command changes nothing in the project, uses no network and never prints file contents. It blocks nothing: exit code 0 for a finished report, 2 when it could not finish.",
+  "deliverables": [
+    "kb/tools/rule_report.py with a self-test",
+    "K100 row, report-only",
+    "One example report for this repository"
+  ],
+  "acceptance_criteria": [
+    "An undeclared migration in the diff adds the data rules",
+    "An upload handler that was not declared appears as an open trigger",
+    "A technology without a profile is named at the top of the report",
+    "With one proof removed, the report never says 'fully enforced'",
+    "A linked check without a stored result is not shown as proven",
+    "An unreadable file or unknown commit gives exit code 2, not a clean report",
+    "The project's files are identical before and after"
+  ],
+  "tests": [
+    "Self-test on small fixture repositories for each criterion, run by kb_check.py as one of its project-check scripts",
+    "Run on this repository"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_report.py --self-test",
+  "risks": [
+    "The list of rules is long; the report shows totals by area first and the full list after",
+    "Detection from files misses intent, such as new behaviour; those triggers are listed as not raised for a person to confirm"
+  ],
+  "regression_risk": "Low: a new read-only command",
+  "priority": "P1",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+}

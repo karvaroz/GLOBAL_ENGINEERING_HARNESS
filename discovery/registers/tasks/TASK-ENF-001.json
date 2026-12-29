@@ -1,0 +1,56 @@
+{
+  "id": "TASK-ENF-001",
+  "title": "Put the rule map in the knowledge base, with checks that keep it complete",
+  "objective": "A mandatory rule cannot be added, changed or removed without its proof, trigger and blocking point being settled",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority_rationale": "Every later step reads the map. Without a check it goes out of date with the first new rule.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-001",
+    "REQ-ENF-002"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-triggers.csv",
+    "docs/design/rule-proof-map.csv",
+    "docs/design/rule-triggers.csv",
+    "docs/design/rule-enforcement.md",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md"
+  ],
+  "proposed_solution": "Move both data files from docs/design/ to kb/policy/, so each has one place (GOV-SSOT-001), and correct the links in the design. The two old paths are moved, not kept as copies. Add one blocking check, CHK-KB-RULE-PROOF, to kb_check.py. It reuses the rule and catalog parsing already there and fails when: a mandatory rule of an approved document has no row or more than one; a row names an unknown rule, trigger, proof kind, blocking point or check; a required field is empty; a trigger is defined and never used; or state_today differs from what K100 says. Rows in the state 'check not in catalog' are allowed only while that is still true, and the check lists them. Add its row to K100 (MINOR version) and one line to the README. It must not read files a second time, because the KB check already takes about 97 seconds locally.",
+  "deliverables": [
+    "kb/policy/ with the two data files",
+    "CHK-KB-RULE-PROOF with its self-test",
+    "K100 row"
+  ],
+  "acceptance_criteria": [
+    "The check passes on the real map with every approved mandatory rule present once",
+    "Each planted error fails the check: missing row, duplicate, unknown rule, unknown trigger, unknown proof kind, unknown check, empty field, unused trigger, wrong state",
+    "No rule text appears in kb/policy/",
+    "The data files exist in one place only and no link is broken",
+    "The KB check takes at most 5 seconds longer than before, measured on the same machine"
+  ],
+  "tests": [
+    "Self-test with the planted errors, run by kb_check.py itself",
+    "kb_check.py: 0 fail",
+    "The workflow passes on the pull request"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Whoever adds a mandatory rule must now also classify it: this is intended, and the failure message says what to fill in",
+    "Open branches that add rules will fail until they add rows"
+  ],
+  "regression_risk": "Medium: a new blocking check on every pull request. Rollback: revert the pull request",
+  "priority": "P1",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+}

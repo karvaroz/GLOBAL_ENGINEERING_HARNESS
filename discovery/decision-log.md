@@ -2198,3 +2198,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Not changed | `kb/`, GitHub settings, credentials |
 | Machine and account details | Left out of the published files by TASK-GW-001; no decision, rule or test changed by that |
 | Status | Published by pull request under APR-GW-002 |
+
+## D-NEXT — Every rule has a proof: design approved, steps A and B planned (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `docs/design/rule-enforcement.md` revision 3, `docs/design/rule-proof-map.csv`, `docs/design/rule-triggers.csv` · **Decision:** "Approve all four. Until 31 Jan 2027: accept E1–E4, open the pull request, plan steps A and B only", recorded as APR-ENF-001 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Direction | Each of the 439 mandatory rules gets a proof, a trigger and a point where it blocks |
+| E1 | When building or changing an app, the result of 43 rules worded as assessments must pass. Takes effect only when the rule text changes (MAJOR) |
+| E2 | Rules without a working proof are listed openly and never shown as passed; enforcement is switched on area by area |
+| E3 | A technology without a profile stops work before it starts, and the owner decides |
+| E4 | The map in the knowledge base first, then a report per project |
+| Finding | No harness check that can block inspects an application's code; 302 of the 439 rules have no linked check |
+| Review | Independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times. Revision 3 applies the fixes; the approver was told that the reviewer had not seen them |
+| Planned | TASK-ENF-001 to TASK-ENF-003 in `discovery/registers/tasks/`. None is approved for building |
+| Gateway phase 0 | TASK-GW-001 to TASK-GW-004 verified; final records published with this entry |
+| Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the KB and K100), `reported` for the effect. No trial ran |
+| Not changed | `kb/`, check modes, GitHub settings, projects |
+| Status | Published by pull request under APR-ENF-001; merging needs the owner's word |
