@@ -89,7 +89,7 @@ In an audit or other read-only work, the literal reading of these rules stays: t
 - **Sources:** docs/design/rule-enforcement.md §7; discovery/rule-enforcement-pack.md; decision-log D-120
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** The task or its report gives, for each marked rule, the result with its evidence, or the reason why it was left out; the reviewer compares the list with the rule map and the diff.
+- **Verification:** The task or its report gives, for each marked rule, the result with its evidence, the later step at which it is due, or the reason why it was left out; the reviewer compares the list with the rule map and the diff.
 - **Enforceability:** E-JUDG
 - **Checks:** —
 
@@ -106,7 +106,7 @@ Each rule in the scope that K100 states gets one `rule_result` (K013) when it ap
 | NOT_RUN, BLOCKED, INCONCLUSIVE | No | No |
 
 - A rule can have several parts. Its result is that of its worst part, in this order: FAILED; then NOT_RUN, BLOCKED or INCONCLUSIVE; then PROOF_NOT_AVAILABLE; then PASSED. A NOT_APPLICABLE part is left out of this order and listed. Every part that is not PASSED is named.
-- A result that is due at a later step does not stop the task from being VERIFIED. The task, its report and the pull request list the rule by ID as due at that step, never as passed.
+- A result that is due at a later step does not stop the task from being VERIFIED. The task, its report and the pull request list the rule by ID as due at that step, never as passed. A breach that is already known is FAILED now, also when the result is due later, and it stops the task.
 - "No" holds until the cause is resolved, or a waiver that K015 allows covers the rule. When the reviewer's answer is that the rule is not met, the result is FAILED.
 - Every result other than PASSED is listed by rule ID in the task, its report and the pull request before the merge is decided. NOT_APPLICABLE and PROOF_NOT_AVAILABLE are listed with their reason.
 - PROOF_NOT_AVAILABLE is never counted, shown or summarized as passed, met or verified. A test that the task could write and run now is not unavailable: it is NOT_RUN.
@@ -118,7 +118,7 @@ Each rule in the scope that K100 states gets one `rule_result` (K013) when it ap
 - **Sources:** docs/design/rule-enforcement.md §6 and §9; discovery/rule-enforcement-pack.md; decision-log D-120
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** The rule IDs whose result is not PASSED are the same in the task, the report and the pull request, and no summary counts them as passed; K100 gives the state of each area.
+- **Verification:** The rule IDs whose result is not PASSED or is due later are the same in the task, the report and the pull request, and no summary counts them as passed; K100 gives the state of each area.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 
@@ -417,7 +417,7 @@ check every acceptance criterion, check the result against the user's original r
 **New text**
 
 ~~~text
-check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. When the task builds or changes an application, answer the K058 condition of each marked rule that applies, by rule ID and with its evidence. Confirm the reason for each marked rule that was left out, and list every rule whose result is not PASSED.
+check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. When the task builds or changes an application, answer the K058 condition of each "result must pass" rule that applies, and confirm that the analysis of each other marked rule is complete, by rule ID and with the evidence. Confirm the reason for each marked rule that was left out, and list every rule whose result is not PASSED.
 ~~~
 
 ### Edit G1-12 · `kb/05-playbooks/implementation-and-verification.md` (completion criteria)
@@ -1188,7 +1188,7 @@ README counts:
 | `E-JUDG` | 157 | 158 |
 | "Known limits" | "Of the 501" | "Of the 503" |
 
-**A check worth adding.** K058 and the rule map both name the marked rules. The map owns the choice, and K058 owns the condition. When the edits are applied, CHK-KB-RULE-PROOF (TASK-ENF-001) should also fail when the two sets of IDs differ. That needs its own approval, because it changes a check.
+**A check worth adding.** K058 and the rule map both name the "result must pass" rules. The map owns the choice, and K058 owns the condition. When the edits are applied, CHK-KB-RULE-PROOF (TASK-ENF-001) should also fail when the two sets of IDs differ. That needs its own approval, because it changes a check.
 
 **Start.** The new rules apply to tasks approved after the change is merged. The decision log records this. Tasks already approved finish under the old text (question 5).
 
