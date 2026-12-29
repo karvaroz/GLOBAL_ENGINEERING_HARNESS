@@ -7,10 +7,10 @@
   "priority_rationale": "Must land before TASK-GW-003, or the harness's own merge steps stop working.",
   "complexity": "LOW",
   "effort": "S",
-  "work_status": "READY",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-GW-001",
   "owner": "implementing agent",
-  "author": "design session 2026-12-29",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
   "interface_change": "NONE",
   "request_ref": "docs/engineering/implementation-plan.md#phase-0",
   "requirement_ids": [
@@ -43,5 +43,23 @@
   ],
   "regression_risk": "Low: one workflow comment and instructions",
   "approval_id": "APR-GW-002",
-  "description": "The merge wording in edits 3 and 4 was made stricter after the approval, to match CQ-REVIEW-009. The approver agreed, recorded 2026-12-29T13:45:32-05:00 (system clock): \"finish tasks 2 and 3 with stricter merge wording\"."
+  "description": "The merge wording in edits 3 and 4 was made stricter after the approval, to match CQ-REVIEW-009. The approver agreed, recorded 2026-12-29T13:45:32-05:00 (system clock): \"finish tasks 2 and 3 with stricter merge wording\".",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "pull request 8, kb-check on 6307656",
+      "environment": "test",
+      "description": "KB check passed; squash-merged as 74567f5. Reviewed at f96ebba; the rebase changed no content"
+    }
+  ],
+  "reviewer": "independent AI reviewer, separate read-only session, 2026-12-29",
+  "reviewers": [
+    "independent AI reviewer, separate read-only session, 2026-12-29"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST"
 }

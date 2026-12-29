@@ -8,7 +8,7 @@
   "priority_rationale": "The gateway's guarantee depends on this list being complete. Removing something unlisted could also break other projects.",
   "complexity": "MEDIUM",
   "effort": "M",
-  "work_status": "READY",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-GW-001",
   "owner": "implementing agent",
   "author": "design session 2026-12-29",
@@ -38,5 +38,17 @@
     "A command prints a value by accident; then it is reported and replaced (AI-LLMSEC-014)"
   ],
   "regression_risk": "None: read-only",
-  "approval_id": "APR-GW-002"
+  "approval_id": "APR-GW-002",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "description": "List written on 2026-12-29 and kept privately. A second session looked for missing places and its findings were added. Open: questions that only the owner can answer.",
+  "evidence": [
+    {
+      "kind": "document",
+      "ref": "private list, kept outside the repository",
+      "environment": "local",
+      "description": "Written and reviewed on 2026-12-29"
+    }
+  ]
 }
