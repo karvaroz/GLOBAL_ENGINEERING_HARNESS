@@ -6,7 +6,7 @@ domains: [GOV, ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.1.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K099]

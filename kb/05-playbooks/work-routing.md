@@ -124,7 +124,7 @@ Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it 
 | A test plan from existing requirements | K076 |
 | Architecture, provider or cost overview | K078 |
 | A confusing, inconsistent or unattractive interface | K079. If the user wants it changed and not only reviewed, state both routes: ASSESS now, then DESIGN_FIRST or STANDARD for the proposals they pick |
-| Legal, privacy or compliance review | K071, limited with `focus_areas` to area K |
+| Legal, privacy or compliance review | K071, limited with `focus_areas` to area K; for a privacy review, also area B, limited to personal data |
 | Slow or heavy behaviour | K071 area E only, with the `performance` facet. Measure before proposing a change |
 | An audit of one subject with no row here (code quality, data, functionality or business logic, tests, delivery, frontend, documentation) | K071, limited with `focus_areas` |
 | A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007). K070 is not needed |

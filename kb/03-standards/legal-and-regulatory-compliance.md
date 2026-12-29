@@ -44,6 +44,8 @@ Not covered: card data (PCI DSS), which needs its own security review (K055), an
 
 Keep an obligations register in the project's owner artifact, by default `docs/registers/legal-obligations.md`. It first records the facts: where the company is established, where the product is offered, where its users are, the kinds of personal data, whether minors use it, what is sold and to whom, and the sector. Then, for each obligation: the legal source and article, the requirement in one sentence, any deadline or figure, who determined that it applies and when, the control that meets it, the evidence, and the next review date.
 
+The register may hold only the facts once the owners confirm that no obligation applies.
+
 An agent may propose entries, for example from a jurisdiction reference such as K115, and marks them PROPOSED. Only the owners or their counsel determine that an obligation applies or does not. This extends PRIV-DATA-006 to every legal area.
 
 - **Concepts:** —
@@ -83,7 +85,7 @@ A gap in an obligation determined to apply blocks what it affects, not automatic
 | No working opt-out | The affected promotional messages |
 | Personal data is exposed | Handled at once as an incident (K027) |
 
-Severity is judged separately by K013. The owners may accept a gap only through a waiver (K015) that names the obligation and records who advised them.
+Severity is judged separately by K013. The owners may accept a gap only through a waiver (K015) that names the obligation and records who advised them. An ongoing exposure of personal data is never accepted by waiver.
 
 - **Concepts:** —
 - **Sources:** discovery/legal-compliance-pack.md; decision-log D-NEXT
@@ -154,7 +156,7 @@ Where the product sells to users, verify in the running flow, or in code when no
 
 ### LEGAL-MKT-001 · MUST
 
-Separate promotional messages from messages needed to provide the service. Before each promotional send, on any channel, the server checks the person's consent, their preferences, the suppression list and the permitted sending times in the obligations register. Each message offers a working way to stop. An opt-out takes effect on every system that sends, and importing a contact list never removes it. Sensitive data is not used for targeting unless the obligations register permits it.
+Separate promotional messages from messages needed to provide the service. Before each promotional send, on any channel, the server checks the person's consent where it is required, their preferences, the suppression list and the permitted sending times in the obligations register. Each message offers a working way to stop. An opt-out takes effect on every system that sends, and importing a contact list never removes it. Sensitive data is not used for targeting unless the obligations register permits it.
 
 - **Concepts:** —
 - **Sources:** discovery/legal-compliance-pack.md; decision-log D-NEXT

@@ -225,7 +225,7 @@ Default locations apply only where the project has no owner artifact for that in
 - [ ] Every area A–K has a coverage row with its status, reason and number of findings
 - [ ] Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2
 - [ ] Area A has its standards enforcement table, or its coverage row says why not
-- [ ] Area K lists the questions for counsel, or says that there are none
+- [ ] Area K lists the questions for counsel, or says that there are none, or its coverage row says why it was not assessed
 - [ ] Every finding has evidence, severity and confidence
 - [ ] No duplicate findings
 - [ ] Severity levels are reasonable
@@ -368,7 +368,7 @@ Closing principle (D12, verbatim): *Understand before changing. Evidence over as
     "Every area A–K has a coverage row with its status, reason and number of findings",
     "Every sub-assessment the depth calls for has its own report, or its coverage row gives one of the reasons listed in step 2",
     "Area A has its standards enforcement table, or its coverage row says why not",
-    "Area K lists the questions for counsel, or says that there are none",
+    "Area K lists the questions for counsel, or says that there are none, or its coverage row says why it was not assessed",
     "Every finding has evidence, severity and confidence",
     "No duplicate findings",
     "Severity levels are reasonable",

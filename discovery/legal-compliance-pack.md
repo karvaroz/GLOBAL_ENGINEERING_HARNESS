@@ -207,7 +207,7 @@ Apply G1 to G5 on this branch, run `kb_check.py`, regenerate the adapters, then 
 
 ## Addendum: G6, corrections after the independent review
 
-**Prepared:** 2026-12-29, after the review of 3db8898 (request changes: 5 blocking, 10 non-blocking). **Outcome:** pending. Nothing in this table is applied yet. The author checked every finding against the files and, for the legal rows, against the law texts; all of them hold. Where this table differs from sections 4 and 5, it replaces them.
+**Prepared:** 2026-12-29, after the review of 3db8898 (request changes: 5 blocking, 10 non-blocking). **Outcome:** approved on 2026-12-29 and applied, expires 2026-12-29 23:59 local; no merge or push. The author checked every finding against the files and, for the legal rows, against the law texts; all of them hold. Where this table differs from sections 4 and 5, it replaces them.
 
 | # | Target | Change | Why |
 |---|---|---|---|
@@ -236,4 +236,4 @@ N1 asked for a "Deviations" row in the decision log. It changes no approved text
 
 **After approval:** apply, run `kb_check.py`, and have the same reviewer check the changed parts (CQ-REVIEW-008). Merging and pushing still need their own approval.
 
-**Decision G6 (B1 to B5, N2 to N10):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G6 (B1 to B5, N2 to N10):** ☑ Approve ☐ Reject — *Notes:* "Approve G6. Apply all 14 fixes here and have the same reviewer recheck; no merge or push", 2026-12-29 (D-NEXT)
