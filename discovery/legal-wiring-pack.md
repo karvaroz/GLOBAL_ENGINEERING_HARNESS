@@ -120,7 +120,7 @@ Apply the approved groups on this branch, run `kb_check.py` and the self-tests, 
 
 ## Addendum: G4, three improvements after the independent review
 
-**Prepared:** 2026-12-29, after the review of b91453a. **Outcome:** pending. Nothing below is applied, and none of it holds up G1 to G3. The code fixes from the same review are within G3 and are listed in the decision log.
+**Prepared:** 2026-12-29, after the review of b91453a. **Outcome:** approved on 2026-12-29 as single use and applied; merge to local `main` after an approving recheck; no push. The code fixes from the same review are within G3 and are listed in the decision log.
 
 | # | Target | Change | Why |
 |---|---|---|---|
@@ -132,4 +132,4 @@ Apply the approved groups on this branch, run `kb_check.py` and the self-tests, 
 
 **Evidence basis (AI-INSTR-004):** `reported` (independent review). No trial ran.
 
-**Decision G4 (N4, N7 and N8):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G4 (N4, N7 and N8):** ☑ Approve ☐ Reject — *Notes:* "Approve G4, apply it, recheck, then merge", 2026-12-29 (D-NEXT)

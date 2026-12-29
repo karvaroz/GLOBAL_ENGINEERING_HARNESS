@@ -609,6 +609,17 @@ def legal_entries(text):
     return rows, confirmed, unread
 
 
+def has_facts(text):
+    """Whether a "Facts" section exists and has content before the next heading."""
+    inside = False
+    for _, line in visible_lines(text)[0]:
+        if line.startswith('#'):
+            inside = bool(re.match(r'#+\s*[\d.]*\s*\**facts\b', line, re.I))
+        elif inside and re.search(r'\w', line):
+            return True
+    return False
+
+
 def legal_register_check(rep, root, rel, today):
     """CHK-LEGAL-REGISTER (LEGAL-OBL-001, D-NEXT), report-only: the obligations register exists, says who decided
     each entry and when, and has no overdue review. It reports the parts it recognises as entries but cannot read.
@@ -647,10 +658,14 @@ def legal_register_check(rep, root, rel, today):
             decided(name, r.get('decided by'), r.get('decided on'), r.get('next review'))
             if status == 'APPLIES' and not filled(r.get('source')):
                 errs.append(f'{name}: no legal source')
+            if status == 'APPLIES':
+                warns += [f'{name}: no {part} recorded' for part in ('control', 'evidence') if not filled(r.get(part))]
     for c in confirmed:
         decided('confirmation that no obligation applies', c['by'], c['on'], c['rev'])
     if confirmed and any(r.get('status', '').strip('*` ') != 'DOES_NOT_APPLY' for r in rows):
         warns.append('the "No obligation applies" line stands beside entries that apply or are undecided; review by hand')
+    if not has_facts(text):
+        warns.append('no "Facts" section with content')
     if unread:
         warns.insert(0, f'{len(unread)} part(s) not in the K056 layout could not be read, from line {unread[0]}; review by hand')
     found = errs + warns
@@ -658,7 +673,7 @@ def legal_register_check(rep, root, rel, today):
     note = f'; {proposed} still PROPOSED' if proposed else ''
     rep.add(cid, 'FAIL' if errs else 'WARN' if warns else 'PASS', f'{rel}: ' + (
         '; '.join(found[:20]) + more if found
-        else 'the register is complete and current; this says nothing about legal compliance') + note)
+        else 'every decided entry says who and when, and no review is overdue; this says nothing about legal compliance') + note)
 
 
 TOP10_CWE_DATA = os.path.join(KB, '08-references', 'top10-2025-cwe.json')
@@ -1008,8 +1023,8 @@ def legal_self_test(base, today):
     """D-NEXT: the good fixture passes, and each situation in the CHK-LEGAL-REGISTER table gives its result."""
     head = ('| ID | Obligation | Source | Requirement | Status | Decided by | Decided on | Control | Evidence | Next review |\n'
             '|---|---|---|---|---|---|---|---|---|---|\n')
-    row = '| OBL-001 | Consent | {src} | Ask first | {st} | {by} | {on} | form | t.txt | {rev} |\n'
-    ok = {'src': 'Law 1, art. 2', 'st': 'APPLIES', 'by': 'owner', 'on': '2026-11-01', 'rev': '2027-05-01'}
+    row = '| OBL-001 | Consent | {src} | Ask first | {st} | {by} | {on} | {ctl} | {ev} | {rev} |\n'
+    ok = {'src': 'Law 1, art. 2', 'st': 'APPLIES', 'by': 'owner', 'on': '2026-11-01', 'rev': '2027-05-01', 'ctl': 'form', 'ev': 't.txt'}
     bad = '| OBL-002 | Tax |  | File it | APPLIES |  |  | c | e |  |\n'
     entry = lambda **kw: head + row.format(**{**ok, **kw})
     line = 'No obligation applies. Confirmed by: {}. Date: {}. Next review: {}.\n'
@@ -1072,6 +1087,7 @@ def legal_self_test(base, today):
         ('binary file', '\0', 'WARN', 'could not be read'),
         ('slow input', 'No obligation applies. Confirmed by: ' + 'Date:' * 40000 + '\n' + '<!--' * 40000, 'FAIL', 'confirmation'),
         ('underscores as deciding person', entry(by='____'), 'FAIL', 'nobody named'),
+        ('dashes and underscores as deciding person', entry(by='-_-'), 'FAIL', 'nobody named'),
         ('underscores as source', entry(src='_'), 'FAIL', 'no legal source'),
         ('layout placeholder in underscores', entry(by='_name or role_'), 'FAIL', 'nobody named'),
         ('square brackets', entry(by='[name]'), 'FAIL', 'nobody named'),
@@ -1090,7 +1106,12 @@ def legal_self_test(base, today):
         ('inline code is no fence', entry() + '```x``` note\n' + bad + '```y``` note\n', 'FAIL', 'OBL-002'),
         ('deep indent is no fence', entry() + '    ```\n' + bad + '    ```\n', 'FAIL', 'OBL-002'),
         ('column given twice', entry().replace('Control', 'Status'), 'WARN', 'by hand'),
-        ('long ID', entry(by='').replace('OBL-001', 'X' * 90), 'FAIL', 'X' * 40 + ':'),
+        ('long ID', entry(by='').replace('OBL-001', 'X' * 90), 'FAIL', ' ' + 'X' * 40 + ':'),
+        ('applies without control', entry(ctl=''), 'WARN', 'no control'),
+        ('applies without evidence', entry(ev='TBD'), 'WARN', 'no evidence'),
+        ('does not apply, no control or evidence', entry(st='DOES_NOT_APPLY', ctl='', ev=''), 'PASS', ''),
+        ('no Facts section', '#' + entry(), 'WARN', 'Facts'),
+        ('Facts section without content', '##' + entry(), 'WARN', 'Facts'),
         ('missing file', None, 'WARN', 'LEGAL-OBL-001'),
     ]
     problems = []
@@ -1101,7 +1122,9 @@ def legal_self_test(base, today):
                 os.remove(p)
             else:
                 with open(p, 'w', encoding='utf-8') as f:
-                    f.write('\0' if text == '\0' else '# Register\n\n## Facts\n\n| Fact | Value |\n|---|---|\n| Country | X |\n\n' + text)
+                    f.write('\0' if text == '\0' else '# Register\n\n' + text[1:] if text.startswith('#|')
+                            else '# Register\n\n## Facts\n\n## Obligations\n\n' + text[2:] if text.startswith('##|')
+                            else '# Register\n\n## Facts\n\n| Fact | Value |\n|---|---|\n| Country | X |\n\n' + text)
             rep = Report()
             legal_register_check(rep, td, 'own.md', today)
             r = rep.rows[0]
