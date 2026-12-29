@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `d1a8ac72d268` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 13 changed files.
+Compared with commit `d1a8ac72d268` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
 
 ## Technologies
 
@@ -26,10 +26,10 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1295 |
-| `data` | `kb/tools/check_outputs.py`:789 |
+| `ui` | `kb/tools/check_outputs.py`:1326 |
+| `data` | `kb/tools/check_outputs.py`:790 |
 | `auth` | `kb/policy/rule-proof-map.csv` |
-| `personal-data` | `kb/tools/check_outputs.py`:1394 |
+| `personal-data` | `kb/tools/check_outputs.py`:1428 |
 | `backend` | `kb/tools/check_outputs.py` |
 | `delivery` | `.github/workflows/kb-check.yml` |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -37,7 +37,7 @@ A trigger decides which rules apply.
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
 | `removal` | `README.md`, `discovery/registers/tasks/TASK-ENF-005.json`, `docs/qa/requirements-traceability.md` and 6 more |
 | `significant-decision` | `discovery/decision-log.md` |
-| `money` | `docs/engineering/implementation-plan.md`, `kb/tools/check_outputs.py`:124 |
+| `money` | `discovery/registers/evidence/TASK-ENF-006-planted-faults.json`:157, `docs/engineering/implementation-plan.md`, `kb/tools/check_outputs.py`:124 |
 | `planning` | `discovery/registers/tasks/TASK-ENF-005.json`, `discovery/registers/tasks/TASK-ENF-006.json`, `docs/engineering/implementation-plan.md` |
 | `harness` | `kb/01-governance/definition-of-done.md`, `kb/05-playbooks/implementation-and-verification.md`, `kb/07-checks/check-catalog.md` and 2 more |
 
@@ -75,10 +75,12 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 3 files. A person must say which triggers they need, if any.
+No pattern matches 5 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/approvals/APR-ENF-011.json`
+- `discovery/registers/evidence/TASK-ENF-006-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-006-rule-results.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -91,9 +93,12 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `README.md` | removal |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/approvals/APR-ENF-011.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-006-planted-faults.json` | money |
+| `discovery/registers/evidence/TASK-ENF-006-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-006-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-005.json` | planning, removal |
 | `discovery/registers/tasks/TASK-ENF-006.json` | planning |
-| `docs/engineering/implementation-plan.md` | planning, money |
+| `docs/engineering/implementation-plan.md` | money, planning |
 | `docs/qa/requirements-traceability.md` | removal |
 | `kb/01-governance/definition-of-done.md` | harness, removal |
 | `kb/05-playbooks/implementation-and-verification.md` | harness, removal |

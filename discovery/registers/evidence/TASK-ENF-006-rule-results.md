@@ -4,7 +4,7 @@ The change is one check in `kb/tools/check_outputs.py` (CHK-REPORT-ATTACHED), on
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-006-rule-report.md) was made at commit `a08ae3e645eb30d7bd0a3294cbc299aa4ffe04b5`, with no uncommitted files, with this command. It finished with exit code 0.
+[The report](TASK-ENF-006-rule-report.md) was made at commit `e80e80dd818ccd38068d5457adff451fc1dc00f4`, with no uncommitted files, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger harness --trigger delegation --trigger new-behaviour --trigger ai
 
@@ -13,18 +13,19 @@ The change is one check in `kb/tools/check_outputs.py` (CHK-REPORT-ATTACHED), on
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | `README.md`, `APR-ENF-011.json` and `requirements-traceability.md` match no pattern | Descriptions of the check, one approval record and table rows. They need no other trigger |
+| The three evidence files of this task match no pattern | Records. They need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (K082 is a playbook that agents follow), `delegation` (the reviewer is a separate agent). The change corrects a sentence in a record, which is not a `bug-fix` of a program |
 
-The two evidence files of this task came after the report. They are records and need no other trigger.
+An earlier report, made at `a08ae3e`, was replaced after the first review, because the check itself changed.
 
 ## Result must pass
 
 | Rule | Result | Evidence |
 |---|---|---|
-| SEC-INPUT-001 | PASSED | Inputs: the base name, file names, task, approval and waiver records, and the attached report. Self-test: unknown and option-like base, malformed record, reference outside the project, another document, cut or edited report, unknown trigger. Output: control characters in names are replaced, and line breaks are escaped, so a record cannot start a GitHub workflow command |
+| SEC-INPUT-001 | PASSED | Inputs: the base name, file names, task, approval and waiver records, and the attached report. Self-test: unknown and option-like base, malformed record, a real report outside the project, another document, cut or edited report, unknown trigger. Output: control characters in names are replaced, and line breaks are escaped, so a record cannot start a GitHub workflow command |
 | SEC-INPUT-002 | PASSED | git runs with an argument list, no shell, and `--end-of-options` before the base name (self-test: a base named `--output=...` writes no file). The workflow passes the branch name through an environment variable, in quotes. Links and `..` are resolved before a report is opened |
-| SEC-ERR-001 | PASSED | Self-test: a failed git comparison, a report that cannot be opened, a file that cannot be read and an unexpected error each give a warning, never a pass. The workflow says "not checked" when the program stops, and its time limit of 3 minutes cannot fail the required job |
-| SEC-BIZ-001 | PASSED | Ways to look compliant without a report, each in the self-test: an unrelated task record, a task record that the change does not touch, an audit task, an old task, a moved or removed file, a report of the whole project, a rule deleted from the report, U13 without a reason, an unknown waiver. Known and stated in K100: text in `.md` files, the author's own U13 entry (the message names it), and a pull request that changes the checker |
+| SEC-ERR-001 | PASSED | Self-test: git that is not installed, a failed git comparison, a report that cannot be opened, a file that cannot be read and an unexpected error each give a warning, never a pass. The workflow says "not checked" when the program stops, and its time limit of 3 minutes cannot fail the required job |
+| SEC-BIZ-001 | PASSED | Ways found to look compliant without a report, each in the self-test: the report of an earlier task, a corrected record of a finished task, an edit or a new file after the report, a report that names no commit or does not show a changed file, an unrelated task record, a task record that the change does not touch, an audit task, an old task, a moved or removed file, a report of the whole project, a rule deleted from the report, U13 without a reason, an unknown, expired or unrelated waiver. The first four were missing until the first review found the cause. Known and stated in K100: text in `.md` files, data files in the register folder, the author's own U13 entry (the message names it), the joined reports of several tasks, and a pull request that changes the checker |
 | SEC-SECRETS-002 | PASSED | Gitleaks on the branch: no leaks. The step uses no secret |
 | SEC-ENV-002 | PASSED | The workflow keeps `contents: read` and does not store the checkout credential. The step has a time limit |
 | SEC-SUPPLY-003 | PASSED | No new action or package. The checkout action stays pinned to a commit. The step runs on `pull_request`, never with a write token. A pull request can change the checker that runs on it, as with `kb_check.py`; the reviewer sees that change |
