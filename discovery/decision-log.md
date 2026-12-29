@@ -2199,7 +2199,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Machine and account details | Left out of the published files by TASK-GW-001; no decision, rule or test changed by that |
 | Status | Published by pull request under APR-GW-002 |
 
-## D-NEXT — Every rule has a proof: design approved, steps A and B planned (2026-12-29)
+## D-120 — Every rule has a proof: design approved, steps A and B planned (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `docs/design/rule-enforcement.md` revision 3, `docs/design/rule-proof-map.csv`, `docs/design/rule-triggers.csv` · **Decision:** "Approve all four. Until 31 Jan 2027: accept E1–E4, open the pull request, plan steps A and B only", recorded as APR-ENF-001 under GOV-AUTH-014.
 
@@ -2217,4 +2217,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Gateway phase 0 | TASK-GW-002 to TASK-GW-004 verified. TASK-GW-001 is merged but BLOCKED: criterion 2 is not met, the owner accepted that, and the waiver needs an expiry and a review date. Records published with this entry |
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the KB and K100), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
-| Status | Published by pull request under APR-ENF-001; merging needs the owner's word |
+| Review before merge | Same reviewer, read-only, of b95bec1: approve, general and security passes, no blocking comment |
+| Merge approval | "Merge it", with the line "Today only: assign the decision number, recheck, then squash-merge. Build nothing", in answer to "What should I do with pull request 11?". Expires 2026-12-29 23:59 local, consumed by this merge. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T14:28:11-05:00), because the message time was not available |
+| ID | D-120, assigned before merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
+| Status | Published by pull request 11 |
