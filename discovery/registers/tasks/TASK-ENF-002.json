@@ -63,9 +63,9 @@
       "description": "28 pass, 0 fail, 2 warn. The first review (c810daa, 5 blocking) and the second (059b9c7, 3 blocking) asked for changes; the pack was revised after each"
     }
   ],
-  "reviewer": "independent AI reviewer in a separate read-only session (wording review, 2026-12-29)",
+  "reviewer": "independent AI reviewer in a separate read-only session (wording review of 2026-12-29)",
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (wording review, 2026-12-29)"
+    "independent AI reviewer in a separate read-only session (wording review of 2026-12-29)"
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
