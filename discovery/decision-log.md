@@ -2130,4 +2130,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Clarifications (G7) and merge approval | Third approval in session: "Approve G7, merge. Apply both clarifications, get them rechecked, merge to local main; no push", in answer to "How should I finish this change, valid until the end of today?" (expires 2026-12-29 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T10:39-05:00), because the message time was not available. C1 and C2 applied as approved; no version change, because the change was not merged |
 | Re-review of G7 | Same reviewer, read-only (CQ-REVIEW-008), of 303c061..6157cda: approve, no comments; the security and privacy pass found no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn |
 | ID | D-116, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
-| Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; not pushed |
+| Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; pushed 2026-12-29, KB check passed |
+
+## D-NEXT — Wiring gaps of the legal rules: routing, setup, discovery and a register check (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/legal-wiring-pack.md` · **Decision:** "Approve all, merge. Apply, get it reviewed, then merge to local main if approved; no push", in answer to "Which groups do you approve, valid until the end of today?"; approval expires 2026-12-29 23:59 local and covers G1 to G3 and the merge to local `main` after an approving review. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T10:57-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| K084 4.0.0 → 5.0.0, K080 3.0.0 → 4.0.0 (G1) | The `personal-data` facet also loads K056, and K115 for Colombia; setup maps every document in `kb/03-standards/` instead of K030–K055 |
+| K070 3.0.0 → 4.0.0 (G2) | Step 5: report a missing obligations register or an overdue review, and propose one task |
+| K056 1.0.0 → 1.1.0 (G3) | Section "Register layout"; LEGAL-OBL-001 names its check, its text is unchanged |
+| K100 2.16.0 → 2.17.0, `kb/tools/check_outputs.py`, `README.md` (G3) | CHK-LEGAL-REGISTER, report-only, with `--legal-register` |
+| D-116 status row | Corrected from "not pushed" to pushed on 2026-12-29 with the KB check passed |
+| Deviations from the pack | Added when it was applied: the good output fixture has a register (`kb/tools/output-fixtures/good/docs/registers/legal-obligations.md`), which the self-test needs; K070 lists LEGAL-OBL-001 and -003 among its governing rules; front matter sources and related documents; the LEGAL-OBL-001 Note names the check |
+| Evidence basis (AI-INSTR-004) | `observed` for the gaps (read in the KB), `reported` for the harm. No trial ran, so the effect is unproven |
+| Status | On branch `legal-wiring`; independent review pending; merge to local `main` approved, no push |

@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 4.0.0
+version: 5.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -141,7 +141,7 @@ Load only the rows that apply. Several usually do. A facet applies when the chan
 | `api` | Endpoints, contracts or untrusted input | K040, K035 |
 | `data` | Tables, migrations, queries or access policies | K041, K034 |
 | `auth` | Sign-in, sessions, roles or permissions | K032, K033, K034 |
-| `personal-data` | Personal or sensitive data, including uploaded files | K050, K036 |
+| `personal-data` | Personal or sensitive data, including uploaded files | K050, K036, K056; also K115 for Colombia |
 | `legal` | Published legal texts, consent, sales or subscriptions, promotional messages, trackers, ownership of code or assets, or a new country | K056, K050; also K115 for Colombia |
 | `integration` | A third-party service or webhook | K038, K049, K052 |
 | `backend` | Jobs, queues, server functions or money | K055, K038 |

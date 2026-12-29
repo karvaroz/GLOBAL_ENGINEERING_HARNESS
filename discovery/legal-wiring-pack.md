@@ -1,8 +1,8 @@
 # Legal Rules: Closing the Wiring Gaps (Approval Pack)
 
-**Prepared:** 2026-12-29 · **Applies to:** `main` at 6d6e48b (D-116) · **Input:** the owner's question whether the D-116 rules are connected and automatic, and "Propose the fixes" · **Decision ID if approved:** D-NEXT, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** pending
+**Prepared:** 2026-12-29 · **Applies to:** `main` at 6d6e48b (D-116) · **Input:** the owner's question whether the D-116 rules are connected and automatic, and "Propose the fixes" · **Decision ID if approved:** D-NEXT, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** G1 to G3 approved on 2026-12-29 ("Approve all, merge"), expires 2026-12-29 23:59 local; merge to local `main` after an approving review; no push
 
-Nothing in `kb/` or the root `README.md` has changed. The request for this pack is not an approval of its edits (GOV-AUTH-014).
+Nothing in `kb/` or the root `README.md` had changed when this pack was prepared. The request for this pack is not an approval of its edits (GOV-AUTH-014).
 
 ## 1. Summary
 
@@ -112,8 +112,8 @@ Apply the approved groups on this branch, run `kb_check.py` and the self-tests, 
 
 **Approval requested:** groups G1 to G3, or a subset, with an expiry date.
 
-**Decision G1 (routing and setup):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G1 (routing and setup):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
 
-**Decision G2 (discovery step):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G2 (discovery step):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
 
-**Decision G3 (register layout and check):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G3 (register layout and check):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)

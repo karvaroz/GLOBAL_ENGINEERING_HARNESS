@@ -5,7 +5,7 @@ against the KB rules. Report-only by default (CICD-PIPE-005). --strict exits 1 w
 (K100, D-40) fails; --strict-all exits 1 on any FAIL.
 
   python -I kb/tools/check_outputs.py --root PROJECT [--registers docs/registers] [--outputs docs]
-         [--diff-base REF --task TASK-ID] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
+         [--diff-base REF --task TASK-ID] [--legal-register PATH] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
   python -I kb/tools/check_outputs.py --self-test
 
 Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
@@ -107,7 +107,7 @@ def short(p, root):
     return os.path.relpath(p, root)
 
 
-def run(root, reg_rel, outputs, diff_base, task_id, today):
+def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
     rep = Report()
     reg = os.path.join(root, reg_rel)
     if not os.path.isdir(reg):
@@ -450,6 +450,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     id_unique_check(rep, root, recs)
     top10_cwe_check(rep, recs)
     waiver_due_check(rep, recs, today)
+    legal_register_check(rep, root, legal_register or os.path.join(reg_rel, 'legal-obligations.md'), today)
     return rep
 
 
@@ -509,6 +510,83 @@ def waiver_due_check(rep, recs, today):
     else:
         rep.add('CHK-WAIVER-DUE', 'WARN' if due else 'PASS',
                 f'{len(due)} of {n} waivers need action: ' + '; '.join(due) if due else f'{n} waivers within their review and expiry dates')
+
+
+LEGAL_COLUMNS = {'id', 'source', 'status', 'decided by', 'decided on', 'next review'}  # the ones the check reads
+LEGAL_STATUSES = {'PROPOSED', 'APPLIES', 'DOES_NOT_APPLY'}
+NO_OBLIGATION = re.compile(r'^No obligation applies\.?\s*(?:Confirmed by:\s*(?P<by>.*?)\.?\s*(?=Date:|Next review:|$))?'
+                           r'(?:Date:\s*(?P<on>\S*?)\.?\s*(?=Next review:|$))?(?:Next review:\s*(?P<rev>\S*?)\.?\s*)?$', re.I)
+
+
+def filled(cell):
+    """The cell's text, or '' when it is empty, a dash or a placeholder left from the layout."""
+    v = (cell or '').strip()
+    return '' if re.fullmatch(r'[-–—*_?\s]*|n/?a|tbd|\*name or role\*|YYYY-MM-DD', v, re.I) else v
+
+
+def is_date(v):
+    try:
+        return bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', v)) and bool(datetime.date.fromisoformat(v))
+    except ValueError:
+        return False
+
+
+def legal_entries(text):
+    """(rows of the obligations table as dicts, match of the "No obligation applies" line or None)."""
+    text = re.sub(r'<!--.*?-->|^```.*?^```', '', text, flags=re.S | re.M)
+    rows, header, confirmation = [], None, None
+    for line in text.splitlines():
+        line = line.strip()
+        confirmation = confirmation or NO_OBLIGATION.match(line)
+        if not line.startswith('|'):
+            header = None
+            continue
+        cells = [c.strip() for c in re.split(r'(?<!\\)\|', line.removeprefix('|').removesuffix('|'))]
+        if header is None:
+            header = [c.lower() for c in cells]
+        elif LEGAL_COLUMNS <= set(header) and not all(re.fullmatch(r':?-+:?', c) for c in cells):
+            rows.append(dict(zip(header, cells)))
+    return rows, confirmation
+
+
+def legal_register_check(rep, root, rel, today):
+    """CHK-LEGAL-REGISTER (LEGAL-OBL-001, D-NEXT), report-only: the obligations register exists, says who decided
+    each entry and when, and has no overdue review. It cannot see a missing obligation or a wrong decision."""
+    cid, path = 'CHK-LEGAL-REGISTER', os.path.join(root, rel)
+    if not os.path.isfile(path):
+        return rep.add(cid, 'WARN', f'no obligations register at {rel}; LEGAL-OBL-001 asks for one (--legal-register names another path)')
+    with open(path, encoding='utf-8', errors='replace') as f:
+        rows, line = legal_entries(f.read())
+    if not rows and not line:
+        return rep.add(cid, 'WARN', f'{rel}: no obligations table with entries and no "No obligation applies" line (K056 layout); review it by hand')
+    errs, warns, proposed = [], [], 0
+
+    def decided(name, by, on, review):
+        if not filled(by):
+            errs.append(f'{name}: nobody named as deciding it')
+        if not is_date(filled(on)):
+            errs.append(f'{name}: no valid decision date')
+        if not is_date(filled(review)):
+            warns.append(f'{name}: no valid next review date')
+        elif filled(review) < today:
+            warns.append(f'{name}: review was due {filled(review)}')
+
+    for n, r in enumerate(rows, 1):
+        name, status = filled(r.get('id')) or f'row {n}', r.get('status', '')
+        if status not in LEGAL_STATUSES:
+            errs.append(f'{name}: status is not one of {", ".join(sorted(LEGAL_STATUSES))}')
+        elif status == 'PROPOSED':
+            proposed += 1
+        else:
+            decided(name, r.get('decided by'), r.get('decided on'), r.get('next review'))
+            if status == 'APPLIES' and not filled(r.get('source')):
+                errs.append(f'{name}: no legal source')
+    if line:
+        decided('confirmation that no obligation applies', line['by'], line['on'], line['rev'])
+    note = f'; {proposed} still PROPOSED' if proposed else ''
+    rep.add(cid, 'FAIL' if errs else 'WARN' if warns else 'PASS', f'{rel}: ' + (
+        '; '.join((errs + warns)[:20]) if errs or warns
+        else 'the register is complete and current; this says nothing about legal compliance') + note)
 
 
 TOP10_CWE_DATA = os.path.join(KB, '08-references', 'top10-2025-cwe.json')
@@ -854,6 +932,67 @@ def ui_self_test(base, today):
     return problems
 
 
+def legal_self_test(base, today):
+    """D-NEXT: the good fixture passes, and each situation in the CHK-LEGAL-REGISTER table gives its result."""
+    head = ('| ID | Obligation | Source | Requirement | Status | Decided by | Decided on | Control | Evidence | Next review |\n'
+            '|---|---|---|---|---|---|---|---|---|---|\n')
+    row = '| OBL-001 | Consent | {src} | Ask first | {st} | {by} | {on} | form | t.txt | {rev} |\n'
+    ok = {'src': 'Law 1, art. 2', 'st': 'APPLIES', 'by': 'owner', 'on': '2026-11-01', 'rev': '2027-05-01'}
+    entry = lambda **kw: head + row.format(**{**ok, **kw})
+    line = 'No obligation applies. Confirmed by: {}. Date: {}. Next review: {}.\n'
+    cases = [
+        ('applies', entry(), 'PASS', 'nothing about legal compliance'),
+        ('review due today', entry(rev=today), 'PASS', ''),
+        ('does not apply, no source', entry(st='DOES_NOT_APPLY', src='—'), 'PASS', ''),
+        ('proposed only', entry(st='PROPOSED', by='', on='', rev='', src=''), 'PASS', '1 still PROPOSED'),
+        ('escaped pipe in a cell', entry(src='Law 1 \\| art. 2'), 'PASS', ''),
+        ('facts only', line.format('J. Doe, owner', '2026-11-01', '2027-05-01'), 'PASS', ''),
+        ('no deciding person', entry(by=''), 'FAIL', 'OBL-001'),
+        ('dash as deciding person', entry(st='DOES_NOT_APPLY', by='—'), 'FAIL', 'OBL-001'),
+        ('no decision date', entry(on=''), 'FAIL', 'OBL-001'),
+        ('impossible decision date', entry(on='2026-02-30'), 'FAIL', 'OBL-001'),
+        ('unknown status', entry(st='MAYBE'), 'FAIL', 'OBL-001'),
+        ('empty status', entry(st=''), 'FAIL', 'OBL-001'),
+        ('applies without source', entry(src=''), 'FAIL', 'OBL-001'),
+        ('row cut short', head + '| OBL-001 | Consent | Law 1 | Ask first | APPLIES |\n', 'FAIL', 'OBL-001'),
+        ('confirmation without name', line.format('', '2026-11-01', '2027-05-01'), 'FAIL', 'confirmation'),
+        ('confirmation left as template', line.format('*name or role*', 'YYYY-MM-DD', 'YYYY-MM-DD'), 'FAIL', 'confirmation'),
+        ('confirmation without date', line.format('owner', '', '2027-05-01'), 'FAIL', 'confirmation'),
+        ('review overdue', entry(rev='2026-11-16'), 'WARN', '2026-11-16'),
+        ('review missing', entry(rev=''), 'WARN', 'no valid next review'),
+        ('review not a date', entry(rev='soon'), 'WARN', 'no valid next review'),
+        ('not-applicable review overdue', entry(st='DOES_NOT_APPLY', rev='2026-11-16'), 'WARN', '2026-11-16'),
+        ('confirmation review overdue', line.format('owner', '2026-11-01', '2026-11-16'), 'WARN', '2026-11-16'),
+        ('confirmation review missing', 'No obligation applies. Confirmed by: owner. Date: 2026-11-01.\n', 'WARN', 'confirmation'),
+        ('unreadable', '# Legal\n\nWe follow the law.\n', 'WARN', 'by hand'),
+        ('table without entries', head, 'WARN', 'by hand'),
+        ('table only inside a comment', '<!--\n' + entry() + '-->\n', 'WARN', 'by hand'),
+        ('missing file', None, 'WARN', 'LEGAL-OBL-001'),
+    ]
+    problems = []
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 'own.md')
+        for name, text, want, part in cases:
+            if text is None:
+                os.remove(p)
+            else:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write('# Register\n\n## Facts\n\n| Fact | Value |\n|---|---|\n| Country | X |\n\n' + text)
+            rep = Report()
+            legal_register_check(rep, td, 'own.md', today)
+            r = rep.rows[0]
+            if len(rep.rows) != 1 or r['status'] != want or part not in r['message']:
+                problems.append(f'legal: {name} should be {want} with "{part}", got {r}')
+    good = os.path.join(base, 'good')
+    for legal, want in ((None, 'PASS'), ('docs/none.md', 'WARN')):  # through run(), at the default and a given path
+        got = [r['status'] for r in run(good, 'docs/registers', ['docs'], None, None, today, legal).rows if r['check'] == 'CHK-LEGAL-REGISTER']
+        if got != [want]:
+            problems.append(f'legal: run with register {legal} should give {want}, got {got}')
+    if 'CHK-LEGAL-REGISTER' in BLOCKING:
+        problems.append('legal: CHK-LEGAL-REGISTER must stay report-only until a pilot')
+    return problems
+
+
 def design_approval_warnings(tasks, approvals, today):
     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
@@ -882,6 +1021,7 @@ def self_test():
     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
     problems += ui_self_test(base, today)  # D-114
+    problems += legal_self_test(base, today)  # D-NEXT
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')
@@ -1047,6 +1187,7 @@ def main():
                     help='paths to scan for secrets; default: docs/registers, docs/test-runs and the docs files the records reference (D-49)')
     ap.add_argument('--diff-base')
     ap.add_argument('--task')
+    ap.add_argument('--legal-register', help='obligations register kept elsewhere, relative to --root (default: legal-obligations.md in --registers)')
     ap.add_argument('--today', default=datetime.date.today().isoformat())
     ap.add_argument('--strict', action='store_true', help='exit 1 if a blocking check (K100, D-40) fails')
     ap.add_argument('--strict-all', action='store_true', help='exit 1 if any check fails, including report-only ones')
@@ -1059,7 +1200,7 @@ def main():
             print(p)
         print('self-test: ' + ('FAIL' if problems else 'PASS'))
         return 1 if problems else 0
-    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today)
+    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today, a.legal_register)
     rep.print()
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:
