@@ -95,7 +95,7 @@
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
   "evidence_level": "VERIFIED_TEST",
-  "description": "Two reviews. The owner kept the approved rule text; four clearer wordings and a pointer in K024 were offered and declined (decision-log D-NEXT). No program checks for a missing report.",
+  "description": "Two reviews. The owner kept the approved rule text; four clearer wordings and a pointer in K024 were offered and declined (decision-log D-124). No program checks for a missing report.",
   "dod": [
     {
       "item": "U1 Acceptance criteria met with evidence",
