@@ -17,7 +17,7 @@ When an agent acts with a person's GitHub login, GitHub cannot tell them apart. 
 2. **A second GitHub user for agents.** Simple; long-lived token, and one more account to protect.
 3. **A GitHub App for agents.** Its installation tokens are short-lived, limited to chosen repositories and permissions, and a required check can be tied to it. Needs a key kept in the gateway.
 4. **For approvals: a page in the gateway with passkey sign-in.** Independent of GitHub, but a new screen and login to build and secure.
-5. **For approvals: comments on GitHub by the owner.** Nothing to build, works from a phone, protected by the owner's passkey. Depends on GitHub being available.
+5. **For approvals: comments on GitHub by the owner.** Nothing to build, works from a phone, can be protected by a passkey. Depends on GitHub being available.
 
 ## Decision
 Options 3 and 5.
@@ -30,8 +30,8 @@ Options 3 and 5.
 
 ## Consequences
 - An approval takes one more step than answering in chat.
-- `gh` and `git push` as the owner stop on this machine for connected repositories. A login that also serves unconnected projects is replaced by one limited to those projects.
-- Until those credentials are gone, approvals are only as trustworthy as they are today, and reports say so.
+- Command-line access as a person ends for connected repositories. A login that also serves unconnected projects is replaced by one limited to those projects.
+- Where agents can reach a person's credentials, an approval by comment proves less, and reports say so.
 - A single account is still both approver and administrator (R5).
 - Cost: free. Rollback: sign in again and remove the App.
 

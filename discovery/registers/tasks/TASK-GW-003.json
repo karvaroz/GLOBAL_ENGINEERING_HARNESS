@@ -35,14 +35,14 @@
   ],
   "tests": [
     "Read the ruleset and the rules for main back from the API",
-    "Push one empty commit to main and record the refusal",
-    "Open a test pull request that breaks one KB check, record that merging is blocked, then close it and delete its branch",
+    "Only after the API shows the ruleset as active: push one empty commit to main and record the refusal",
+    "Open a test pull request, up to date with main, that breaks one KB check, record that merging is blocked, then close it and delete its branch",
     "Merge a normal pull request"
   ],
   "risks": [
     "If GitHub Actions is unavailable, nothing can merge until it returns or the owner switches the ruleset off",
     "If the direct-push test is not refused, an empty commit lands on main",
-    "An agent using the owner's login can still switch the ruleset off; only phase 3 closes that",
+    "A ruleset does not stop someone who holds an administrator's login; phase 3 addresses that",
     "Work that was merged only to a local main must go through a pull request"
   ],
   "regression_risk": "Medium: every open branch and session changes how it merges. Rollback: set the ruleset to disabled",

@@ -15,7 +15,7 @@ Labels: **Fact** was read or run on 2026-12-29. Details of particular machines a
 An agent works inside a container that holds no GitHub login, no Claude login and no other credential that works elsewhere. Its one network route is the gateway. Inside, it can read, write and run what it likes. Its work goes to a private holding repository inside the gateway, where the checks run. **Only work that passes is sent to GitHub.**
 
 ```
- Owner (GitHub in a browser, passkey)
+ Owner (GitHub in a browser)
         | approves requests, merges
         v
  +------------- GitHub -------------+      required check "harness/gate",
@@ -40,13 +40,13 @@ The guarantee is about results, not thoughts. The gateway can show that a policy
 
 | # | Fact | Evidence |
 |---|---|---|
-| F1 | The harness reaches agents as text only: a `SessionStart` hook prints instructions. No hook checks routing, approval or completion | `~/.claude/settings.json` |
-| F2 | `check_outputs.py` and `check_project.py` are not part of any connected project's CI today | Review of project workflows |
+| F1 | The harness reaches agents as text only: a `SessionStart` hook prints instructions. No hook checks routing, approval or completion | Harness documentation (README) |
+| F2 | `check_outputs.py` and `check_project.py` are not part of a project's CI by default | Harness documentation (README) |
 | F3 | The harness repository is public and has no protection on `main`. `kb-check.yml` still says the plan does not offer it; GitHub's documentation says public repositories have it | GitHub API; docs.github.com |
 | F4 | GitHub cannot tell an agent from a person when the agent uses that person's login. An agent with an administrator's login could approve, merge or remove protection | GitHub's permission model |
 | F5 | An agent that runs directly on a person's machine has that person's rights. Where these include administering containers or the system, root-owned settings files do not stop it | Docker's and Claude Code's documentation |
-| F6 | A workstation has limited memory, shared with everything else that runs on it | General; to be measured in phase 1 |
-| F7 | A Claude Code hook that fails or times out lets the action through unless it sets `onFailure: "block"` (from v2.1.295; 2.1.334 is installed). A `Stop` hook is overridden after 8 blocks in a row | code.claude.com/docs/en/hooks.md |
+| F6 | **Assumption:** the pilot machine has limited memory, shared with everything else that runs on it | To be measured in phase 1 |
+| F7 | A Claude Code hook that fails or times out lets the action through unless it sets `onFailure: "block"` (from v2.1.295). A `Stop` hook is overridden after 8 blocks in a row | code.claude.com/docs/en/hooks.md |
 | F8 | The routing gap for personal data is closed: the facet loads K056 since D-118. A report-only check for the obligations register exists | K084; K100 |
 
 F4 and F5 are why hooks on the host are not enough, and why the gateway needs its own identity and a place agents cannot reach.
@@ -269,7 +269,7 @@ A free private repository cannot have a ruleset (Fact: GitHub's documentation). 
 | Model provider limit | Depends on the account | Unknown |
 | Storage at the end of the retention period | Needs D6 | Unknown |
 
-At most 1 run × 4 containers = 4 more containers in the pilot; at the owner's limit, 5 × 4 = 20. **Memory is expected to run out first.** The launcher refuses a new run when free memory is below the measured need plus a reserve. A refused run waits; it never starts with fewer checks.
+At most 1 run × 4 containers = 4 more containers in the pilot; at the owner's limit, 5 × 4 = 20. **Memory is expected to run out first** (Assumption, F6). The launcher refuses a new run when free memory is below the measured need plus a reserve. A refused run waits; it never starts with fewer checks.
 
 ## 11. Delivery in phases
 
@@ -280,7 +280,7 @@ Each phase has its own approval, and its bypass tests are written with it. **Exi
 | 0. GitHub basics | Ruleset on the harness repository with pull request and the existing KB check. List of every credential and signed-in tool that agents can reach, kept privately; nothing removed yet | Ruleset refuses a direct push and a failing check |
 | 1. Isolation and exits | Launcher, containers, holding repository, model and web exits with their limits, log. Nothing is published yet: the owner still pushes | B1 to B6, B22, B25, B26 |
 | 2. Routes and policies | Generated graph, gates, routes, approvals. The App is created now, with access to the approvals repository only | B7 to B12 |
-| 3. Verifier, review, publishing | Checks, reviewer, owner's gates. The App gets access to the project and publishes; `harness/gate` is posted once, then it and code-owner review become required. After that, the owner's tokens for this repository leave this machine | B13 to B17, B21, B23, B24, B27 |
+| 3. Verifier, review, publishing | Checks, reviewer, owner's gates. The App gets access to the project and publishes; `harness/gate` is posted once, then it and code-owner review become required. After that, any personal token that agents can reach is removed for this repository | B13 to B17, B21, B23, B24, B27 |
 | 4. Projects and dates | `connect`, baseline, daily workflow | B18 to B20 |
 | 5. Rollout | One project at a time; refusals are only reported for its first runs, then block | Each refusal reviewed; coverage report |
 
@@ -347,7 +347,7 @@ Each phase has its own approval, and its bypass tests are written with it. **Exi
 | ID | Decision | Recommendation |
 |---|---|---|
 | D1 | Where the gateway runs (ADR-002) | This machine for the pilot, then a small separate machine before calling it "cannot be skipped" |
-| D2 | Approve by GitHub comment, and remove agents' access to your accounts once phase 3 works, starting with the harness repository (ADR-003) | Yes. `git push` and `gh` as you would then stop on this machine for that repository |
+| D2 | Approve by GitHub comment, and give agents no access to personal accounts once phase 3 works, starting with the harness repository (ADR-003) | Yes. Command-line access as a person then ends for that repository |
 | D3 | First project | **Decided 2026-12-29:** the harness repository |
 | D4 | Security level (ASVS L1, L2 or L3) | **Decided 2026-12-29:** L2 |
 | D5 | Whether a missing obligations register blocks from the start | Yes, only for `personal-data` and `legal` work |

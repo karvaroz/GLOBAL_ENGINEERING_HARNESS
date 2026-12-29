@@ -75,7 +75,7 @@ S spoofing, T tampering, R repudiation, I information disclosure, D denial of se
 | R2 | Small leaks through allowed traffic, and everything the model provider receives | KB maintainer | Needs acceptance |
 | R3 | A facet or defect missed by path rules, author and a mistaken or misled reviewer together | KB maintainer | Needs acceptance |
 | R4 | Repositories without rulesets rely only on credential separation | Each project's owner | Reported as "not fully enforced" |
-| R5 | A single owner account is both approver and administrator | KB maintainer | Needs acceptance; passkey sign-in recommended |
+| R5 | A single owner account is both approver and administrator | KB maintainer | Needs acceptance; strong sign-in is part of the design |
 | R6 | An agent outside the gateway uses a browser or tool where the owner is signed in | KB maintainer | Needs acceptance, or browser control kept out of that profile |
 | R7 | Hostile code fakes a test pass and the reviewer misses it | KB maintainer | Needs acceptance |
 

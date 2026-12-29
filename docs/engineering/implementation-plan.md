@@ -23,7 +23,7 @@ Tasks 1 to 4 were approved on 2026-12-29, until 2027-01-15 ([APR-GW-002](../../d
 
 Critical path: 1, 2, 3. Task 4 shares no files with the others and can run beside them. Everything is effort S, except task 4 (M). No dates are set.
 
-**What changes for the owner after task 3:** work can no longer be merged on this machine and pushed to `main`. Every change, from any session, goes through a pull request.
+**What changes for the owner after task 3:** work can no longer be merged locally and pushed to `main`. Every change, from any session, goes through a pull request.
 
 **Done when** all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it.
 
@@ -45,6 +45,6 @@ Critical path: 1, 2, 3. Task 4 shares no files with the others and can run besid
 | GitHub Actions is down and nothing can merge | Low | Medium | None needed beforehand | Owner switches the ruleset off, merges and switches it on |
 | Another session still merges to its local `main` | Medium | Low | Task 2 first | Move the commits to a branch and open a pull request |
 | A decision placeholder reaches `main`, because pull requests only warn about it | Medium | Low | Instruction in task 2 | The check on `main` fails; assign the ID in a new pull request |
-| The ruleset is mistaken for full enforcement | Medium | Medium | Task 3 and the report say that an agent with the owner's login can switch it off | Phase 3 closes it |
+| The ruleset is mistaken for full enforcement | Medium | Medium | Task 3 and the report say that an administrator's login can switch it off | Phase 3 closes it |
 
 GitHub's documentation confirms one assumption that was open when the design was approved: an App can ask for a token with fewer permissions than it holds.

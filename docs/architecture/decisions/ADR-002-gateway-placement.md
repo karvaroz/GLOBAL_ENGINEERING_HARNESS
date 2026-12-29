@@ -16,7 +16,7 @@ Whoever controls the gateway's machine controls the gateway. On a personal works
 1. **The owner's workstation.** Free and quick to build. An agent started directly on it, outside the launcher, could defeat it.
 2. **A second WSL distribution.** Free. It looks separate, but WSL distributions share one virtual machine and Windows can start any of them, so it is not a strong barrier (Assumption: not tested here).
 3. **A virtual machine on this computer.** Free or included, stronger barrier, but takes a fixed share of memory.
-4. **A small separate machine or cloud server for the gateway and the agent containers.** Strongest barrier, frees memory here, works when the laptop is off. Recurring cost (paid; price not researched) and one more server to keep updated. The owner reaches it over SSH with a key that agents do not hold.
+4. **A small separate machine or cloud server for the gateway and the agent containers.** Strongest barrier, does not share a workstation's memory, works when the workstation is off. Recurring cost (paid; price not researched) and one more server to keep updated. The owner reaches it over SSH with a key that agents do not hold.
 
 ## Decision
 Proposed: option 1 for the pilot, option 4 before any project is reported as fully enforced. The gateway and launcher are built so that moving them is a configuration change. While it runs on this machine, reports say: "enforced for runs started by the launcher; not protected from a session on the host".

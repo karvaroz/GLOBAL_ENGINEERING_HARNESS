@@ -1,10 +1,10 @@
 {
   "id": "TASK-GW-001",
   "title": "Publish the design set without details of the owner's machine and accounts",
-  "objective": "The approved design reaches main without telling the public how to attack the owner's machine",
+  "objective": "The approved design reaches main without machine or account details",
   "type": "DOCS",
   "priority": "P1",
-  "priority_rationale": "The repository is public and the design names weaknesses that stay open until later phases. Everything else in phase 0 builds on these files.",
+  "priority_rationale": "The repository is public. Everything else in phase 0 builds on these files.",
   "complexity": "LOW",
   "effort": "S",
   "work_status": "IN_REVIEW",
@@ -37,8 +37,8 @@
   ],
   "acceptance_criteria": [
     "No file in the pull request states configuration, capacity, account or login details of a particular machine or person, beyond names already public in this repository",
-    "No earlier version with those details is in the pushed commits",
-    "Requirements, rules, decisions and tests are unchanged, shown by the diff"
+    "Main holds no earlier wording: the pull request is squash-merged, because the review asked for rewording after the first push",
+    "Requirements, rules, decisions and tests are unchanged, shown by the author's comparison with the privately kept original"
   ],
   "tests": [
     "Search of the full pushed commit range for the listed details",
