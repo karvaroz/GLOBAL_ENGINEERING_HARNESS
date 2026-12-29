@@ -1,0 +1,1063 @@
+{
+  "about": "Which files raise which trigger of rule-triggers.csv, for kb/tools/rule_report.py. A missing pattern hides rules: when in doubt, a pattern is too wide rather than too narrow. Patterns are Python regular expressions, matched without regard to case.",
+  "fields": {
+    "paths": "searched in the path from the top of the repository, and again with its camelCase words split by a hyphen",
+    "content": "searched line by line in changed files; text documents are skipped (text_types)",
+    "packages": "searched in package names of the manifests",
+    "scope: project": "looks at every file of the project, not only the changed ones",
+    "always, change": "raised by the run or by the kind of change, not by a pattern",
+    "declared_only": "files cannot show it; the value says why",
+    "covered_by": "not listed when that trigger is raised"
+  },
+  "triggers": {
+    "every-run": {
+      "always": "every run"
+    },
+    "every-change": {
+      "always": "any changed file"
+    },
+    "assessment": {
+      "paths": [
+        "(^|[/._-])(audits?|findings?|assessments?)([/._-]|$)"
+      ]
+    },
+    "ui": {
+      "paths": [
+        "\\.(tsx|jsx|vue|svelte|astro|css|scss|sass|less|styl|html?|xhtml|mdx|hbs|ejs|pug|twig|liquid|erb|haml|heex|phtml|cshtml|razor|jsp|xaml|storyboard|xib)$",
+        "\\.blade\\.php$",
+        "(^|/)(components|pages|views|templates|layouts|screens|widgets|styles|locales|i18n|messages|public|static|assets)/",
+        "tailwind\\.config\\."
+      ],
+      "content": [
+        "<(html|body|form|input|button|div|table)\\b",
+        "\\bimport SwiftUI\\b",
+        "@Composable\\b",
+        "extends State(less|ful)Widget",
+        "\\buseState\\(",
+        "\\b(tkinter|PyQt\\d|PySide\\d)\\b"
+      ]
+    },
+    "api": {
+      "paths": [
+        "(^|[/._-])(api|graphql|trpc|rpc|controllers?|routes?|routers?|handlers?|endpoints?|webhooks?|openapi|swagger)([/._-]|$)",
+        "\\.(proto|graphql|gql|wsdl)$",
+        "(^|/)(urls|views)\\.py$",
+        "(^|/)supabase/functions/",
+        "(^|/)pages/api/"
+      ],
+      "content": [
+        "\\b(app|router|server|fastify|api)\\.(get|post|put|patch|delete|all|route)\\(",
+        "@(Get|Post|Put|Patch|Delete|Request)Mapping\\b",
+        "@(Get|Post|Put|Patch|Delete|Controller)\\(",
+        "\\bNextResponse\\b",
+        "[\"\\']use server[\"\\']",
+        "\\bRoute::(get|post|put|patch|delete|resource|match|any)\\b",
+        "\\bHandleFunc\\(",
+        "\\bBaseHTTPRequestHandler\\b",
+        "\\bexport (async )?(function|const) (GET|POST|PUT|PATCH|DELETE)\\b",
+        "\\bDeno\\.serve\\(",
+        "\\bcreateServer\\(",
+        "\\b(exports\\.handler|lambda_handler)\\b",
+        "\\$_(GET|POST|REQUEST|SERVER)\\b",
+        "\\bcreate\\s+(or\\s+replace\\s+)?function\\b"
+      ]
+    },
+    "data": {
+      "paths": [
+        "\\.(sql|prisma|dbml|sqlite3?|db)$",
+        "(^|[/._-])(migrations?|migrate|schemas?|models?|entit(y|ies)|seeds?|seeders?|databases?|db|repositor(y|ies))([/._-]|$)",
+        "(^|/)supabase/"
+      ],
+      "content": [
+        "\\b(create|alter|drop|truncate)\\s+(table|policy|view|index|type|trigger|materialized)\\b",
+        "\\binsert\\s+into\\b",
+        "\\bdelete\\s+from\\b",
+        "\\bselect\\b.{1,200}\\bfrom\\b",
+        "\\bupdate\\s+\\w+\\s+set\\b",
+        "\\b(createTable|addColumn|dropColumn|dropTable|renameColumn)\\b",
+        "\\bSchema::(create|table|drop)",
+        "\\bmodels\\.Model\\b",
+        "@Entity\\b",
+        "\\bmongoose\\.Schema\\b",
+        "\\b(pgTable|mysqlTable|sqliteTable)\\(",
+        "\\.rpc\\(",
+        "\\.from\\([\"\\'`]",
+        "\\bprisma\\.\\w+\\."
+      ],
+      "packages": [
+        "^(pg|postgres|mysql2?|sqlite3|better-sqlite3|mongodb|mongoose|typeorm|sequelize|knex|drizzle-orm|prisma|sqlalchemy|alembic|psycopg\\w*|django|pymongo)$",
+        "^@prisma/",
+        "^doctrine/"
+      ]
+    },
+    "auth": {
+      "paths": [
+        "(^|[/._-])(auth\\w*|login|logout|sign-?in|sign-?up|sign-?out|register|registration|sessions?|passwords?|credentials?|permissions?|roles?|polic(y|ies)|rls|rbac|acl|middleware|proxy|oauth\\w*|sso|saml|oidc|jwt|tokens?|guards?|mfa|otp|2fa|invit(e|es|ation|ations)|admin)([/._-]|$)"
+      ],
+      "content": [
+        "\\b(create|alter|drop)\\s+policy\\b",
+        "\\brow level security\\b",
+        "\\bsecurity\\s+(definer|invoker)\\b",
+        "\\b(grant|revoke)\\s+\\w+",
+        "\\bjwt\\b",
+        "\\b(getUser|getSession|getClaims|getServerSession|signIn\\w*|signUp|signOut|useSession)\\(",
+        "\\bauth\\.\\w+",
+        "\\b(bcrypt|argon2|scrypt|pbkdf2|password_hash|password_verify)\\b",
+        "\\boauth2?\\b",
+        "\\bsetcookie\\b",
+        "\\bcookies?\\(",
+        "\\bhttponly\\b",
+        "\\bauthoriz(e|ation)\\b",
+        "\\b(hasRole|isAdmin|is_admin|has_permission|login_required|service_role|csrf\\w*)\\b",
+        "\\$_SESSION\\b",
+        "\\bapi[_-]?key\\b"
+      ],
+      "packages": [
+        "^(next-auth|passport.*|jsonwebtoken|jose|bcrypt.*|argon2|iron-session|express-session|lucia|better-auth|firebase.*|pyjwt|authlib|passlib)$",
+        "^@(auth|clerk|auth0|okta|workos-inc|supabase)/",
+        "^(laravel/(sanctum|passport|fortify)|firebase/php-jwt)$"
+      ]
+    },
+    "personal-data": {
+      "paths": [
+        "(^|[/._-])(users?|profiles?|customers?|clients?|patients?|employees?|contacts?|accounts?|members?|people|personas?|personal-?data|privacy|data-?inventory|gdpr|consents?|newsletter|leads?|usuarios?|clientes?|empleados?)([/._-]|$)"
+      ],
+      "content": [
+        "(?<![a-z])(e-?mail|phone|telephone|mobile_?number|first_?name|last_?name|full_?name|sur_?name|birth_?(date|day)|date_?of_?birth|passport_?(no|number)|national_?id|tax_?id|ssn|address_?line\\w*|postal_?code|ip_?address|geo_?location|gender|correo|telefono|cedula|apellidos?)(?![a-z])"
+      ]
+    },
+    "legal": {
+      "paths": [
+        "(^|[/._-])(terms|tos|privacy|cookies?|legal|refunds?|cancellation|imprint|disclaimer|consents?|dpa|gdpr|licen[cs]es?|eula|terminos|politicas?|privacidad|aviso)([/._-]|$)"
+      ],
+      "content": [
+        "\\b(terms of (service|use)|privacy (policy|notice)|cookie (policy|banner|consent)|refund policy|right of withdrawal|t[eé]rminos y condiciones|pol[ií]tica de privacidad)\\b"
+      ]
+    },
+    "integration": {
+      "paths": [
+        "(^|[/._-])(webhooks?|integrations?|connectors?|providers?|adapters?|clients?|gateways?|sdk)([/._-]|$)"
+      ],
+      "content": [
+        "\\b(fetch|axios|ky|got)\\(",
+        "\\baxios\\.",
+        "\\b(requests|httpx)\\.(get|post|put|patch|delete|request|Client|Session)\\b",
+        "\\burllib\\.request\\b",
+        "\\bhttp\\.client\\b",
+        "\\bcurl_(init|exec)\\b",
+        "\\bfile_get_contents\\([\"\\']https?:",
+        "\\bGuzzleHttp\\b",
+        "\\b(HttpClient|RestTemplate|WebClient)\\b",
+        "\\bhttp\\.(Get|Post|NewRequest)\\b",
+        "\\bnew (WebSocket|EventSource)\\(",
+        "\\bwebhooks?\\b",
+        "\\bsmtp\\w*\\b",
+        "[\"\\'`]https?://(?!(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\]|www\\.w3\\.org|json-schema\\.org|schema\\.org)\\b)"
+      ],
+      "packages": [
+        "^(axios|got|ky|node-fetch|undici|requests|httpx|aiohttp|urllib3|twilio|resend|nodemailer|stripe|boto3|guzzlehttp/guzzle|googleapis)$",
+        "(^|[/-])sdk($|[/-])",
+        "^@(aws-sdk|sendgrid|slack|google-cloud|azure|octokit|hubspot|sentry|stripe)/"
+      ]
+    },
+    "backend": {
+      "paths": [
+        "\\.(php|py|go|rb|java|kt|kts|cs|fs|vb|rs|ex|exs|scala|clj|pl|sql|c|cc|cpp|h|hpp|sh|bash|ps1)$",
+        "(^|[/._-])(server|backend|api|services?|jobs?|workers?|queues?|cron|functions|lambdas?|controllers?|middleware|proxy|commands?|actions?|webhooks?|instrumentation)([/._-]|$)",
+        "(^|/)(app|main|index)\\.(js|ts|mjs|cjs|mts|cts)$",
+        "(^|/)supabase/"
+      ],
+      "content": [
+        "[\"\\']use server[\"\\']",
+        "[\"\\']server-only[\"\\']",
+        "\\bprocess\\.env\\b",
+        "\\bDeno\\.\\w+",
+        "[\"\\'](node:)?(fs|child_process|http|https|net|crypto|os|path)(/promises)?[\"\\']",
+        "^#!"
+      ]
+    },
+    "performance": {
+      "paths": [
+        "(^|[/._-])(performance|perf|benchmarks?|k6|load-?tests?|lighthouse\\w*|lhci|lighthouserc|slo|slos)([/._-]|$)"
+      ],
+      "packages": [
+        "^(@lhci/cli|lighthouse|autocannon|artillery|locust)$"
+      ]
+    },
+    "ai": {
+      "paths": [
+        "(^|/)(CLAUDE|AGENTS|GEMINI)(\\.local)?\\.md$",
+        "(^|/)\\.(claude|cursor|codex|gemini|windsurf|aider)[^/]*(/|$)",
+        "copilot-instructions\\.md$",
+        "(^|/)\\.github/(prompts|instructions|agents)/",
+        "(^|/)\\.mcp\\.json$",
+        "(^|/)SKILL\\.md$",
+        "(^|[/._-])(prompts?|agents?|llm|llms|embeddings?|rag|mcp|chatbot)([/._-]|$)"
+      ],
+      "content": [
+        "\\b(anthropic|openai|langchain|llama_?index|ollama|mistralai|cohere|huggingface|bedrock-runtime|generativeai|genai)\\b",
+        "\\b(generateText|streamText|generateObject|streamObject)\\(",
+        "\\b(system_?prompt|max_tokens|chat\\.completions|embeddings?\\.create)\\b",
+        "\\b(claude|gpt|gemini)-\\d"
+      ],
+      "packages": [
+        "^(ai|openai|anthropic|langchain.*|llamaindex|llama-index.*|ollama|transformers|cohere.*|mistralai|google-generativeai|google-genai|litellm|groq-sdk|mcp|fastmcp)$",
+        "^@(anthropic-ai|ai-sdk|langchain|google/(genai|generative-ai)|modelcontextprotocol|mistralai|huggingface)(/|$)",
+        "^openai-php/"
+      ]
+    },
+    "delivery": {
+      "paths": [
+        "(^|/)\\.github/(workflows|actions)/",
+        "(^|/)(\\.gitlab-ci\\.ya?ml|Jenkinsfile|azure-pipelines[^/]*\\.ya?ml|bitbucket-pipelines\\.yml|\\.travis\\.yml|\\.drone\\.yml|buildspec[^/]*\\.ya?ml|appspec\\.ya?ml|cloudbuild[^/]*\\.ya?ml)$",
+        "(^|/)\\.(circleci|buildkite)/",
+        "(^|/)[^/]*(Docker|Container)file[^/]*$",
+        "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
+        "(^|/)(\\.dockerignore|vercel\\.(json|ts)|\\.vercelignore|netlify\\.toml|fly\\.toml|render\\.ya?ml|railway\\.(json|toml)|Procfile|app\\.ya?ml|wrangler\\.(toml|jsonc?)|firebase\\.json|amplify\\.ya?ml|serverless\\.(ya?ml|ts)|cdk\\.json|Pulumi[^/]*\\.ya?ml|nginx[^/]*\\.conf|\\.htaccess|web\\.config|ecosystem\\.config\\.[cm]?js)$",
+        "\\.(tf|tfvars|bicep)$",
+        "(^|[/._-])(deploy|deployment|deployments|deploys|infra|infrastructure|terraform|k8s|kubernetes|helm|charts?|ansible|hosting|cicd|ci)([/._-]|$)"
+      ]
+    },
+    "dependency": {
+      "paths": [
+        "(^|/)(package(-lock)?\\.json|npm-shrinkwrap\\.json|yarn\\.lock|pnpm-(lock|workspace)\\.yaml|bun\\.lockb?|deno\\.(json|jsonc|lock)|composer\\.(json|lock)|requirements[^/]*\\.(txt|in)|constraints[^/]*\\.txt|pyproject\\.toml|setup\\.(py|cfg)|Pipfile(\\.lock)?|poetry\\.lock|uv\\.lock|pdm\\.lock|environment\\.ya?ml|go\\.(mod|sum|work)|Cargo\\.(toml|lock)|Gemfile(\\.lock)?|[^/]*\\.gemspec|pom\\.xml|(build|settings)\\.gradle(\\.kts)?|libs\\.versions\\.toml|packages\\.(config|lock\\.json)|Directory\\.Packages\\.props|[^/]*\\.(cs|fs|vb)proj|pubspec\\.(yaml|lock)|Package\\.(swift|resolved)|Podfile(\\.lock)?|mix\\.(exs|lock)|renovate\\.json5?|\\.npmrc|\\.yarnrc\\.yml|\\.gitmodules)$",
+        "(^|/)\\.github/dependabot\\.ya?ml$"
+      ],
+      "content": [
+        "<script[^>]+src=[\"\\']?(https?:)?//"
+      ]
+    },
+    "stack:nextjs": {
+      "paths": [
+        "(^|/)next\\.config\\.[cm]?[jt]s$"
+      ],
+      "packages": [
+        "^next$"
+      ],
+      "scope": "project"
+    },
+    "stack:php": {
+      "paths": [
+        "\\.(php|phtml)$",
+        "(^|/)composer\\.(json|lock)$"
+      ],
+      "scope": "project"
+    },
+    "stack:supabase": {
+      "paths": [
+        "(^|/)supabase/(config\\.toml|migrations/|functions/|seed\\.sql)"
+      ],
+      "packages": [
+        "^@supabase/",
+        "^supabase($|-)"
+      ],
+      "content": [
+        "\\bsupabase\\.(co|com)\\b"
+      ],
+      "scope": "project"
+    },
+    "stack:vercel": {
+      "paths": [
+        "(^|/)(vercel\\.(json|ts)|\\.vercelignore)$",
+        "(^|/)\\.vercel/"
+      ],
+      "packages": [
+        "^@vercel/",
+        "^vercel$"
+      ],
+      "content": [
+        "\\b(VERCEL_(ENV|URL|TOKEN|PROJECT_ID|ORG_ID)|vercel (deploy|pull|build|--prod))\\b"
+      ],
+      "scope": "project"
+    },
+    "stack:github-actions": {
+      "paths": [
+        "(^|/)\\.github/(workflows|actions)/",
+        "(^|/)action\\.ya?ml$"
+      ],
+      "scope": "project"
+    },
+    "stack:claude-code": {
+      "paths": [
+        "(^|/)\\.claude/",
+        "(^|/)CLAUDE(\\.local)?\\.md$",
+        "(^|/)\\.mcp\\.json$",
+        "(^|/)\\.claude-plugin/"
+      ],
+      "scope": "project"
+    },
+    "new-behaviour": {
+      "declared_only": "Files cannot show what users can now do"
+    },
+    "bug-fix": {
+      "declared_only": "Task type BUGFIX or SECURITY_FIX"
+    },
+    "refactor": {
+      "declared_only": "Task type REFACTOR"
+    },
+    "removal": {
+      "change": "deleted file"
+    },
+    "new-system-or-module": {
+      "change": "file in a new top-level folder"
+    },
+    "new-infrastructure": {
+      "paths": [
+        "(^|/)[^/]*(Docker|Container)file[^/]*$",
+        "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
+        "\\.(tf|bicep)$",
+        "(^|/)(serverless\\.(ya?ml|ts)|cdk\\.json|Pulumi[^/]*\\.ya?ml|nginx[^/]*\\.conf|wrangler\\.(toml|jsonc?)|fly\\.toml|render\\.ya?ml)$",
+        "(^|[/._-])(infra|infrastructure|terraform|k8s|kubernetes|helm|charts?|queues?|cache|caching|cdn|redis)([/._-]|$)"
+      ],
+      "content": [
+        "\\b(new Redis|createQueue|new Queue|new Worker|kafka|rabbitmq|amqp|sqs|pubsub|cloudfront|elasticache|memcached?|pgmq|pg_cron|cron\\.schedule)\\b"
+      ],
+      "packages": [
+        "^(redis|ioredis|bull|bullmq|amqplib|kafkajs|celery|rq|memcached|predis/predis)$",
+        "^@(upstash|vercel/(kv|blob|postgres|edge-config|queue))"
+      ]
+    },
+    "significant-decision": {
+      "paths": [
+        "(^|[/._-])(adrs?|decisions?|decision-log|rfcs?)([/._-]|$)"
+      ]
+    },
+    "substantial-ui": {
+      "declared_only": "Task field interface_change"
+    },
+    "file-upload": {
+      "paths": [
+        "(^|[/._-])(uploads?|uploader|attachments?|dropzone|imports?|storage|buckets?)([/._-]|$)"
+      ],
+      "content": [
+        "multipart/form-data",
+        "type=[\"\\'{ ]*file[\"\\'} ]",
+        "\\.formData\\(",
+        "\\$_FILES\\b",
+        "\\b(move_uploaded_file|multer|busboy|formidable|UploadFile|MultipartFile|IFormFile|dropzone|uploadthing|createSignedUploadUrl|createPresignedPost|getSignedUrl|putObject|PutObjectCommand)\\b",
+        "\\bstorage\\s*\\.\\s*(from|objects|buckets)\\b",
+        "\\brequest\\.(files|FILES)\\b",
+        "\\bupload\\w*\\(",
+        "\\binput\\w*\\.files\\b",
+        "\\.files\\[\\d"
+      ],
+      "packages": [
+        "^(multer|busboy|formidable|uploadthing|react-dropzone|python-multipart|express-fileupload|tus-js-client)$",
+        "^@(uploadthing|uppy)/"
+      ]
+    },
+    "money": {
+      "paths": [
+        "(^|[/._-])(billing|payments?|pay|checkout|invoices?|invoicing|subscriptions?|pricing|prices?|plans?|orders?|cart|refunds?|wallets?|payouts?|credits?|coupons?|discounts?|tax|taxes|ledger|transactions?|pagos?|facturas?)([/._-]|$)"
+      ],
+      "content": [
+        "(?<![a-z])(amount|unit_?amount|amount_?cents|price|price_?cents|currency|sub_?total|total_?amount|balance|payment_?intent|invoice|refund|payout|tax_?rate|precio|importe)(?![a-z])",
+        "\\b(stripe|paypal|paddle|lemonsqueezy|mercadopago|adyen|braintree|wompi|epayco|payu)\\b"
+      ],
+      "packages": [
+        "^(stripe|braintree|square|mercadopago|razorpay|paypal.*|dinero\\.js|money|stripe/stripe-php)$",
+        "^@(stripe|paypal|paddle|lemonsqueezy|adyen|mercadopago)/"
+      ]
+    },
+    "paid-service": {
+      "declared_only": "Files do not show prices"
+    },
+    "exception": {
+      "paths": [
+        "(^|[/._-])(waivers?|exceptions?|allowlists?|baselines?|suppressions?)([/._-]|$)",
+        "(^|/)(\\.gitleaksignore|\\.trivyignore|\\.snyk|\\.semgrepignore)$"
+      ],
+      "content": [
+        "(eslint-disable|@ts-(ignore|expect-error|nocheck)|\\bnosec\\b|\\bnoqa\\b|type:\\s*ignore|phpcs:ignore|@phpstan-ignore|nosemgrep|gitleaks:allow|@SuppressWarnings|NOSONAR|pragma: no cover|istanbul ignore|c8 ignore)"
+      ]
+    },
+    "delegation": {
+      "declared_only": "Whether the run starts another agent is known only to the run"
+    },
+    "dynamic-test": {
+      "paths": [
+        "(^|/)(playwright|cypress|wdio|nightwatch|k6|artillery)[^/]*\\.(config\\.)?[cm]?[jt]s$",
+        "(^|[/._-])(e2e|end-to-end|cypress|playwright|dast|zap|smoke|integration-?tests?|load-?tests?)([/._-]|$)"
+      ],
+      "content": [
+        "\\b(page\\.goto|cy\\.visit|supertest|TestClient|webdriver)\\b",
+        "\\bsupabase (start|db reset|test)\\b",
+        "\\bdocker[ -]compose up\\b"
+      ],
+      "packages": [
+        "^(@playwright/test|playwright.*|cypress|puppeteer.*|selenium.*|supertest|webdriverio|testcontainers|pytest-playwright)$",
+        "^@testcontainers/"
+      ]
+    },
+    "read-only-stage": {
+      "declared_only": "Whether the run has an approval is known only to the run"
+    },
+    "planning": {
+      "paths": [
+        "(^|[/._-])(plans?|planning|roadmap|backlog|implementation-plan)([/._-]|$)",
+        "(^|/)registers/tasks/"
+      ]
+    },
+    "project-setup": {
+      "declared_only": "Connecting or creating a project is an event, not a file"
+    },
+    "release": {
+      "paths": [
+        "(^|/)(CHANGELOG|RELEASES?|HISTORY)[^/]*$",
+        "(^|[/._-])(releases?|release-notes|releasing)([/._-]|$)"
+      ]
+    },
+    "milestone": {
+      "paths": [
+        "(^|[/._-])(milestones?)([/._-]|$)"
+      ]
+    },
+    "ci-outage": {
+      "declared_only": "Known only from the platform"
+    },
+    "incident": {
+      "paths": [
+        "(^|[/._-])(incidents?|post-?mortems?|runbooks?|outages?)([/._-]|$)"
+      ]
+    },
+    "dead-code": {
+      "declared_only": "A judgement of the run"
+    },
+    "cost-analysis": {
+      "paths": [
+        "(^|[/._-])(costs?|cost-analysis|budgets?)([/._-]|$)"
+      ]
+    },
+    "standards-assessment": {
+      "paths": [
+        "(^|[/._-])(compliance|standards-?assessment|statement-of-applicability)([/._-]|$)"
+      ]
+    },
+    "harness": {
+      "paths": [
+        "^kb/(\\d\\d-[a-z]+|policy|tools)/",
+        "^dist/adapters/"
+      ]
+    }
+  },
+  "technologies": [
+    {
+      "name": "Next.js",
+      "trigger": "stack:nextjs"
+    },
+    {
+      "name": "PHP with Composer",
+      "trigger": "stack:php"
+    },
+    {
+      "name": "Supabase",
+      "trigger": "stack:supabase"
+    },
+    {
+      "name": "Vercel",
+      "trigger": "stack:vercel"
+    },
+    {
+      "name": "GitHub Actions",
+      "trigger": "stack:github-actions"
+    },
+    {
+      "name": "Claude Code",
+      "trigger": "stack:claude-code"
+    },
+    {
+      "name": "JavaScript or TypeScript outside Next.js",
+      "paths": [
+        "\\.([cm]?[jt]s|[jt]sx)$"
+      ],
+      "covered_by": "stack:nextjs"
+    },
+    {
+      "name": "Python",
+      "paths": [
+        "\\.(pyi?|ipynb)$"
+      ]
+    },
+    {
+      "name": "Go",
+      "paths": [
+        "\\.(go)$"
+      ]
+    },
+    {
+      "name": "Rust",
+      "paths": [
+        "\\.(rs)$"
+      ]
+    },
+    {
+      "name": "Java",
+      "paths": [
+        "\\.(java)$"
+      ]
+    },
+    {
+      "name": "Kotlin",
+      "paths": [
+        "\\.(kts?)$"
+      ]
+    },
+    {
+      "name": "Swift",
+      "paths": [
+        "\\.(swift)$"
+      ]
+    },
+    {
+      "name": "Objective-C",
+      "paths": [
+        "\\.(mm?)$"
+      ]
+    },
+    {
+      "name": "Dart",
+      "paths": [
+        "\\.(dart)$"
+      ]
+    },
+    {
+      "name": "Ruby",
+      "paths": [
+        "\\.(rb)$"
+      ]
+    },
+    {
+      "name": "C#",
+      "paths": [
+        "\\.(cs)$"
+      ]
+    },
+    {
+      "name": "F#",
+      "paths": [
+        "\\.(fs)$"
+      ]
+    },
+    {
+      "name": "Visual Basic",
+      "paths": [
+        "\\.(vb)$"
+      ]
+    },
+    {
+      "name": "C or C++",
+      "paths": [
+        "\\.(c|cc|cpp|cxx|h|hh|hpp)$"
+      ]
+    },
+    {
+      "name": "Elixir",
+      "paths": [
+        "\\.(exs?)$"
+      ]
+    },
+    {
+      "name": "Erlang",
+      "paths": [
+        "\\.(erl)$"
+      ]
+    },
+    {
+      "name": "Scala",
+      "paths": [
+        "\\.(scala)$"
+      ]
+    },
+    {
+      "name": "Clojure",
+      "paths": [
+        "\\.(cljs?)$"
+      ]
+    },
+    {
+      "name": "Perl",
+      "paths": [
+        "\\.(pl|pm)$"
+      ]
+    },
+    {
+      "name": "Lua",
+      "paths": [
+        "\\.(lua)$"
+      ]
+    },
+    {
+      "name": "R",
+      "paths": [
+        "\\.(r)$"
+      ]
+    },
+    {
+      "name": "Julia",
+      "paths": [
+        "\\.(jl)$"
+      ]
+    },
+    {
+      "name": "Haskell",
+      "paths": [
+        "\\.(hs)$"
+      ]
+    },
+    {
+      "name": "Zig",
+      "paths": [
+        "\\.(zig)$"
+      ]
+    },
+    {
+      "name": "Shell",
+      "paths": [
+        "\\.(sh|bash|zsh)$"
+      ]
+    },
+    {
+      "name": "PowerShell",
+      "paths": [
+        "\\.(ps1|psm1)$"
+      ]
+    },
+    {
+      "name": "Solidity",
+      "paths": [
+        "\\.(sol)$"
+      ]
+    },
+    {
+      "name": "Terraform",
+      "paths": [
+        "\\.(tf)$"
+      ]
+    },
+    {
+      "name": "Bicep",
+      "paths": [
+        "\\.(bicep)$"
+      ]
+    },
+    {
+      "name": "SQL outside Supabase",
+      "paths": [
+        "\\.(sql|psql)$"
+      ],
+      "covered_by": "stack:supabase"
+    },
+    {
+      "name": "Java or Kotlin build (Maven, Gradle)",
+      "paths": [
+        "(^|/)(pom\\.xml|build\\.gradle(\\.kts)?)$"
+      ]
+    },
+    {
+      "name": "React outside Next.js",
+      "packages": [
+        "^react$"
+      ],
+      "covered_by": "stack:nextjs"
+    },
+    {
+      "name": "Vue",
+      "packages": [
+        "^vue$"
+      ]
+    },
+    {
+      "name": "Nuxt",
+      "packages": [
+        "^nuxt$"
+      ]
+    },
+    {
+      "name": "Angular",
+      "packages": [
+        "^@angular/core$"
+      ]
+    },
+    {
+      "name": "Svelte",
+      "packages": [
+        "^(svelte|@sveltejs/kit)$"
+      ]
+    },
+    {
+      "name": "Astro",
+      "packages": [
+        "^astro$"
+      ]
+    },
+    {
+      "name": "Remix or React Router framework",
+      "packages": [
+        "^@(remix-run|react-router)/"
+      ]
+    },
+    {
+      "name": "SolidJS",
+      "packages": [
+        "^solid-js$"
+      ]
+    },
+    {
+      "name": "React Native or Expo",
+      "packages": [
+        "^(react-native|expo)$"
+      ]
+    },
+    {
+      "name": "Electron",
+      "packages": [
+        "^electron$"
+      ]
+    },
+    {
+      "name": "Tauri",
+      "packages": [
+        "^@tauri-apps/"
+      ]
+    },
+    {
+      "name": "Express",
+      "packages": [
+        "^express$"
+      ]
+    },
+    {
+      "name": "Fastify",
+      "packages": [
+        "^fastify$"
+      ]
+    },
+    {
+      "name": "NestJS",
+      "packages": [
+        "^@nestjs/core$"
+      ]
+    },
+    {
+      "name": "Hono",
+      "packages": [
+        "^hono$"
+      ]
+    },
+    {
+      "name": "Koa",
+      "packages": [
+        "^koa$"
+      ]
+    },
+    {
+      "name": "Django",
+      "packages": [
+        "^django$"
+      ]
+    },
+    {
+      "name": "Flask",
+      "packages": [
+        "^flask$"
+      ]
+    },
+    {
+      "name": "FastAPI",
+      "packages": [
+        "^fastapi$"
+      ]
+    },
+    {
+      "name": "Laravel",
+      "packages": [
+        "^laravel/framework$"
+      ]
+    },
+    {
+      "name": "Symfony",
+      "packages": [
+        "^symfony/(framework-bundle|symfony)$"
+      ]
+    },
+    {
+      "name": "MySQL or MariaDB",
+      "packages": [
+        "^(mysql2?|mariadb|pymysql|mysqlclient)$"
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "packages": [
+        "^(mongodb|mongoose|pymongo|motor)$"
+      ]
+    },
+    {
+      "name": "Redis",
+      "packages": [
+        "^(redis|ioredis|predis/predis|@upstash/redis)$"
+      ]
+    },
+    {
+      "name": "SQLite",
+      "packages": [
+        "^(sqlite3|better-sqlite3)$"
+      ]
+    },
+    {
+      "name": "PostgreSQL outside Supabase",
+      "packages": [
+        "^(pg|postgres|psycopg\\w*|asyncpg)$"
+      ],
+      "covered_by": "stack:supabase"
+    },
+    {
+      "name": "DynamoDB",
+      "packages": [
+        "^@aws-sdk/(client|lib)-dynamodb$"
+      ]
+    },
+    {
+      "name": "Firebase",
+      "packages": [
+        "^firebase.*$"
+      ]
+    },
+    {
+      "name": "Auth.js (NextAuth)",
+      "packages": [
+        "^(next-auth|@auth/.*)$"
+      ]
+    },
+    {
+      "name": "Clerk",
+      "packages": [
+        "^@clerk/"
+      ]
+    },
+    {
+      "name": "Auth0",
+      "packages": [
+        "^(@auth0/.*|auth0)$"
+      ]
+    },
+    {
+      "name": "Better Auth",
+      "packages": [
+        "^better-auth$"
+      ]
+    },
+    {
+      "name": "Passport",
+      "packages": [
+        "^passport$"
+      ]
+    },
+    {
+      "name": "AWS services",
+      "packages": [
+        "^(@aws-sdk/|aws-sdk$|boto3$|aws-cdk-lib$|@aws-amplify/)"
+      ]
+    },
+    {
+      "name": "Google Cloud",
+      "packages": [
+        "^(@google-cloud/|google-cloud-)"
+      ]
+    },
+    {
+      "name": "Azure",
+      "packages": [
+        "^(@azure/|azure-)"
+      ]
+    },
+    {
+      "name": "Docker or containers",
+      "paths": [
+        "(^|/)[^/]*(Docker|Container)file[^/]*$",
+        "(^|/)(docker-)?compose[^/]*\\.ya?ml$"
+      ]
+    },
+    {
+      "name": "Kubernetes or Helm",
+      "paths": [
+        "(^|[/._-])(k8s|kubernetes|helm)([/._-]|$)",
+        "(^|/)Chart\\.yaml$"
+      ]
+    },
+    {
+      "name": "GitLab CI",
+      "paths": [
+        "(^|/)\\.gitlab-ci\\.ya?ml$"
+      ]
+    },
+    {
+      "name": "Jenkins",
+      "paths": [
+        "(^|/)Jenkinsfile$"
+      ]
+    },
+    {
+      "name": "CircleCI",
+      "paths": [
+        "(^|/)\\.circleci/"
+      ]
+    },
+    {
+      "name": "Azure Pipelines",
+      "paths": [
+        "(^|/)azure-pipelines[^/]*\\.ya?ml$"
+      ]
+    },
+    {
+      "name": "Bitbucket Pipelines",
+      "paths": [
+        "(^|/)bitbucket-pipelines\\.yml$"
+      ]
+    },
+    {
+      "name": "AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild)",
+      "paths": [
+        "(^|/)(cdk\\.json|samconfig\\.toml|serverless\\.(ya?ml|ts)|amplify\\.ya?ml|buildspec[^/]*\\.ya?ml|appspec\\.ya?ml)$"
+      ]
+    },
+    {
+      "name": "Netlify",
+      "paths": [
+        "(^|/)netlify\\.toml$"
+      ]
+    },
+    {
+      "name": "Cloudflare Workers",
+      "paths": [
+        "(^|/)wrangler\\.(toml|jsonc?)$"
+      ]
+    },
+    {
+      "name": "Fly.io",
+      "paths": [
+        "(^|/)fly\\.toml$"
+      ]
+    },
+    {
+      "name": "Render",
+      "paths": [
+        "(^|/)render\\.ya?ml$"
+      ]
+    },
+    {
+      "name": "Firebase hosting or rules",
+      "paths": [
+        "(^|/)(firebase\\.json|firestore\\.rules|storage\\.rules)$"
+      ]
+    },
+    {
+      "name": "Nginx or Apache",
+      "paths": [
+        "(^|/)(nginx[^/]*\\.conf|\\.htaccess|httpd\\.conf)$"
+      ]
+    },
+    {
+      "name": "IIS",
+      "paths": [
+        "(^|/)web\\.config$"
+      ]
+    },
+    {
+      "name": "Prisma schema",
+      "paths": [
+        "\\.prisma$"
+      ]
+    },
+    {
+      "name": "Power BI or Fabric",
+      "paths": [
+        "\\.(pbix|pbip|tmdl|dax)$"
+      ]
+    }
+  ],
+  "text_types": [
+    "md",
+    "markdown",
+    "txt",
+    "rst",
+    "adoc",
+    "csv",
+    "tsv",
+    "log",
+    "lock",
+    "svg",
+    "map",
+    "pdf"
+  ],
+  "plain_types": [
+    "md",
+    "markdown",
+    "txt",
+    "rst",
+    "adoc",
+    "csv",
+    "tsv",
+    "log",
+    "lock",
+    "json",
+    "jsonc",
+    "json5",
+    "jsonl",
+    "yaml",
+    "yml",
+    "toml",
+    "ini",
+    "cfg",
+    "conf",
+    "env",
+    "example",
+    "sample",
+    "xml",
+    "svg",
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "webp",
+    "avif",
+    "ico",
+    "bmp",
+    "pdf",
+    "woff",
+    "woff2",
+    "ttf",
+    "otf",
+    "eot",
+    "mp3",
+    "mp4",
+    "webm",
+    "wav",
+    "zip",
+    "gz",
+    "map",
+    "css",
+    "scss",
+    "sass",
+    "less",
+    "html",
+    "htm",
+    "mdx",
+    "docx",
+    "xlsx",
+    "pptx",
+    "drawio",
+    "snap",
+    "patch",
+    "diff",
+    "gitkeep",
+    "sum",
+    "mod",
+    "properties",
+    "editorconfig",
+    "pem",
+    "crt",
+    "po",
+    "mo"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-007",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-003"
+  ],
+  "granted_at": "2026-12-29T15:27:27-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Option chosen: \"Update and build report\", with the line \"Update your main folder, then build TASK-ENF-003 until 31 Jan 2027; ask before merging\". granted_at is the system clock when this record was written, because the message time was not available. Covers building the task as its record describes, pushing the branch and opening a pull request. Merging needs the approver's word. K084 step 4 was answered before the work started: \"General rules only\" for Python in this repository, until the approver changes it."
+}
