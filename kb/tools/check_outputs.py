@@ -1036,11 +1036,16 @@ def attached_report(root, task):
     """(rules listed, triggers declared, '') of the attached reports that count, or (None, None, what is wrong)."""
     rules, declared, wrong = set(), [], ''
     for e in task.get('evidence') or []:
-        for ref in re.findall(r'[^\s,;]+\.md\b', str(e.get('ref', ''))):
-            if not inside(root, ref):
+        for word in re.split(r'[\s,;]+', str(e.get('ref', ''))):
+            ref = word.strip('().').split(':')[0]
+            if not ref.endswith('.md') or not inside(root, ref):
                 continue
-            with open(os.path.join(root, ref), encoding='utf-8', errors='replace') as f:
-                text = f.read()
+            try:
+                with open(os.path.join(root, ref), encoding='utf-8', errors='replace') as f:
+                    text = f.read()
+            except OSError:
+                wrong = 'an attached document cannot be read'
+                continue
             if not text.startswith('# Rule report: '):
                 continue
             total = re.search(r'^(\d+) of \d+ mandatory rules apply\.$', text, re.M)
@@ -1073,6 +1078,8 @@ def rules_of_change(root, base, declared, reg):
         raised = rr.with_time_limit(rr.TIME_LIMIT, lambda: rr.detect(project, patterns, declared))[0]
     except rr.CannotFinish as e:
         return None, str(e)
+    except Exception as e:  # never a clean result after an unexpected error; the type only, not file contents
+        return None, f'unexpected {type(e).__name__}'
     if project.problems:
         return None, '; '.join(sorted(set(project.problems))[:3])
     on = {t for t, places in raised.items() if not places or any(not p.startswith(reg) for p, _ in places)} | set(declared)
@@ -1097,7 +1104,7 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base):
     warns, changed, here = [], [], []
     if base:
         # three dots: only what this branch changed since it parted from the base; without renames, the old path counts too
-        out = subprocess.run(['git', '-C', root, 'diff', '--name-only', '--no-renames', '-z', f'{base}...HEAD'], capture_output=True)
+        out = subprocess.run(['git', '-C', root, 'diff', '--name-only', '--no-renames', '-z', '--end-of-options', f'{base}...HEAD'], capture_output=True)
         if out.returncode:
             rep.add(cid, 'WARN', f'not checked: git cannot compare with {names([base])}')
             return
@@ -1500,6 +1507,27 @@ def rule_report_self_test():
         case('an unknown trigger in the report', 'WARN', 'not checked', text=good.replace('`new-behaviour`.', '`no-such-trigger`.', 1))
         case('a file that cannot be read', 'WARN', 'not checked', change={'app/pay.py': 'x = 2\n', 'package.json': '{'}, task={'affected_files': ['app/pay.py', 'package.json']})
         case('an unknown base', 'WARN', 'not checked', base='no-such-branch')
+        case('a base that looks like an option', 'WARN', 'not checked', base='--output=planted')
+        if any(n.startswith('planted') for n in os.listdir(td)):
+            problems.append('rule report: a base name was read as a git option')
+        case('a longer reference', 'PASS', task={'evidence': [{'ref': f'see ({rep_path}).'}]})
+        case('a line number', 'PASS', task={'evidence': [{'ref': rep_path + ':1'}]})
+        rr, real_open = rule_report_command(), open
+        try:
+            def refuse(path, *a, **k):
+                if str(path).endswith('report.md') and 'w' not in a:
+                    raise PermissionError(path)
+                return real_open(path, *a, **k)
+            globals()['open'] = refuse
+            case('a report that cannot be opened', 'WARN', 'TASK-1', 'cannot be read')
+        finally:
+            del globals()['open']
+        before = rr.detect
+        try:
+            rr.detect = lambda *_: 1 / 0
+            case('an unexpected error', 'WARN', 'not checked', 'ZeroDivisionError')
+        finally:
+            rr.detect = before
         # the reviewer's confirmation
         case('verified without U13', 'WARN', 'U13', task={'dod': []})
         case('verified, U13 not met', 'WARN', 'U13', task={'dod': [{'item': 'U13', 'status': 'NOT_MET'}]})
