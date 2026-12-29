@@ -556,7 +556,7 @@ Both only read the repository and only report by default. K100 also lists checks
 
 ### How a check becomes blocking
 
-New checks start as report-only. To block, a check must run on real output, have every result triaged, have its false-positive rate accepted by a named person, and have existing violations fixed or waived. This is why some checks remain report-only permanently.
+New checks start as report-only, unless their approval says otherwise (CHK-KB-RULE-PROOF blocks from the start). To block, a check must run on real output, have every result triaged, have its false-positive rate accepted by a named person, and have existing violations fixed or waived. This is why some checks remain report-only permanently.
 
 ## 12. Tool reference
 
@@ -798,7 +798,7 @@ The placeholder exists because parallel branches would otherwise claim the same 
 | A profile or playbook | Start from K061 or K081 |
 | An allowed value | Update `vocabularies.json`, the K013 text and `common.defs.schema.json` together |
 | A schema constraint | Add a valid fixture and an invalid one that breaks only that constraint |
-| A check | List it in K100, update the rows of its rules in the rule map, start it as report-only and add a planted failure to its self-test |
+| A check | List it in K100, update the rows of its rules in the rule map, start it as report-only unless its approval says otherwise, and add a planted failure to its self-test |
 
 Files under `archive/sources/` are never edited. `.gitattributes` keeps their bytes unchanged so their hashes stay valid.
 

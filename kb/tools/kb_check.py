@@ -498,6 +498,10 @@ def catalog_rule_checks(k100_text):
             continue
         if cells[0] == 'Check':
             hdr = cells
+            if 'Mode' not in hdr:
+                errs.append('K100: a check table has no Mode column')
+                hdr = None
+                continue
             if 'Rule' in hdr and hdr[-1] != 'State':
                 errs.append('K100: a rule check table has no State column at its end')
                 hdr = None
@@ -687,6 +691,7 @@ def _rule_proof_selftest():
         'row of an unapproved rule': (run(ru=[dict(rules[0], fields={'Status': 'draft', 'Checks': 'CHK-ONE'})] + rules[1:]), 'GOV-X-001: not an approved'),
         'misspelled check in a rule and its row': (run(edit(3, 'no check,,', 'check not in catalog,CHK-TYPO,'), ru=rules[:3] + [rule('GOV-X-004', 'CHK-TYPO')] + rules[4:]), 'CHK-TYPO'),
         'range in K100': (run(k=k100.replace('GOV-X-001, -003', 'GOV-X-001…-003')), 'GOV-X-002: existing_checks'),
+        'K100 table without its Mode column': (run(k=k100.replace('| Mode |', '| Kind |')), 'no Mode column'),
         'lone bar in K100': (run(k=k100 + '|\n'), 'K100'),
         'short row in a KB check table': (run(k=k100.replace('| CHK-KB-A | x | — | Blocking | — |', '| CHK-KB-A | x |')), 'K100 CHK-KB-A'),
         'check listed twice in K100': (run(k=k100 + '| CHK-ONE | GOV-X-001 | — | **Blocking** | — | — |\n'), 'K100 CHK-ONE'),

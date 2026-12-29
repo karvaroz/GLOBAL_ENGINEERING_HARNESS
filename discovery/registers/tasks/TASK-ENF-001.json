@@ -78,7 +78,73 @@
       "kind": "command_output",
       "ref": "_rule_proof_selftest() in kb/tools/kb_check.py",
       "environment": "local",
-      "description": "43 planted errors are each caught and the clean map passes. Against an empty check the first version (30 errors) reported 32 problems; the review added 13, of which 7 were not caught before the fix"
+      "description": "44 planted errors are each caught and the clean map passes. Against an empty check the first version (30 errors) reported 32 problems. The other 14 come from the review; the reviewer disabled 42 conditions one at a time at b8044bb and the self-test noticed each"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-29)"
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "NOT_MET",
+      "note": "Criteria 1, 2, 4 and 5 met. Criterion 3 met for the map file only; waits for the approver (see description)"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-001, REQ-ENF-002, APR-ENF-002, DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at b8044bb: general pass approve, security pass approve. First review at 4cb3845 asked for changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "NOT_MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at b8044bb: criteria 1, 2, 4 and 5 met; blocked only on criterion 3"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb_check.py: 27 pass, 0 fail, 3 warn (run by the reviewer too)"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "The two data files moved unchanged; no check mode changed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "The five check names in MAP_CHECKS_TO_SETTLE stay visible as warnings; any other unknown name fails"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Security pass read the whole diff; CHK-NO-SECRETS-IN-OUTPUTS passed"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, K100, design, plan"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, requirements table"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "description; decision-log Limits row"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "_rule_proof_selftest() runs with every kb_check.py run"
     }
   ]
 }
