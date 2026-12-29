@@ -236,7 +236,7 @@ N1 asked for a "Deviations" row in the decision log. It changes no approved text
 
 **After approval:** apply, run `kb_check.py`, and have the same reviewer check the changed parts (CQ-REVIEW-008). Merging and pushing still need their own approval.
 
-**Decision G6 (B1 to B5, N2 to N10):** ☑ Approve ☐ Reject — *Notes:* "Approve G6. Apply all 14 fixes here and have the same reviewer recheck; no merge or push", 2026-12-29 (D-NEXT)
+**Decision G6 (B1 to B5, N2 to N10):** ☑ Approve ☐ Reject — *Notes:* "Approve G6. Apply all 14 fixes here and have the same reviewer recheck; no merge or push", 2026-12-29 (D-116)
 
 ## Addendum: G7, two optional clarifications after the re-review
 
@@ -249,4 +249,4 @@ N1 asked for a "Deviations" row in the decision log. It changes no approved text
 
 **Version effect:** none, because the change is not merged. **Evidence basis (AI-INSTR-004):** `reported` (independent re-review).
 
-**Decision G7 (C1 and C2):** ☑ Approve ☐ Reject — *Notes:* "Approve G7, merge. Apply both clarifications, get them rechecked, merge to local main; no push", 2026-12-29 (D-NEXT)
+**Decision G7 (C1 and C2):** ☑ Approve ☐ Reject — *Notes:* "Approve G7, merge. Apply both clarifications, get them rechecked, merge to local main; no push", 2026-12-29 (D-116)

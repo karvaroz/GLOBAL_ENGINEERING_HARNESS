@@ -41,7 +41,7 @@
 | Gap | Why it is closed, and where it goes |
 |---|---|
 | GAP-API API contracts | The project records its own conventions (API-ENG-001, K040); a framework profile may prescribe defaults |
-| GAP-PRIV Privacy | Impact assessments are regime-specific; K050's regulatory mapping routes them to the project. Consent, data-subject requests and transfers were reopened and are covered by PRIV-DATA-007 to -010 (D-NEXT) |
+| GAP-PRIV Privacy | Impact assessments are regime-specific; K050's regulatory mapping routes them to the project. Consent, data-subject requests and transfers were reopened and are covered by PRIV-DATA-007 to -010 (D-116) |
 | GAP-BE Backend | The sources forbid inventing timeout, retry and cache values (D07 §9); they are project-set, informed by K046, and a profile may record a platform's documented limits |
 | GAP-CODE Coding conventions | Per technology profile (D-14, K061): K062, K063, K060, K064 and K065 exist; TypeScript conventions for Next.js are in K065 FE-NEXT-003 (D-66); Deno stays in the profile backlog |
 
@@ -57,7 +57,7 @@
 | Gap | Note |
 |---|---|
 | GAP-I18N Internationalisation | Not covered. Left open by design until a project serves more than one locale or time zone (D-56): no source content, and no pilot needed it |
-| GAP-LEGALREF Legal references | K115 covers Colombia only and lists four points it could not establish; other countries get a reference when a project needs one (D-NEXT) |
+| GAP-LEGALREF Legal references | K115 covers Colombia only and lists four points it could not establish; other countries get a reference when a project needs one (D-116) |
 | GAP-OPSREVIEW Production operations review | No playbook for a read-only review of live runtime behaviour (call or chat transcripts, logs): handling of real user data read into agent context (PRIV-DATA rules) and mapping findings to deployed versions. K070 and K071 assess a codebase, not runtime behaviour. Opened from two harness notes (2026-11-30, 2026-12-03), D-71 |
 
 ## Profile backlog

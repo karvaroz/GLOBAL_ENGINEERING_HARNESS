@@ -2104,7 +2104,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Decision ID | Assigned with `kb_check.py --assign-decision-id` after the re-review, which changed only the placeholders and these last rows |
 | Status | Approved for merge to local `main` and push, at the owner's go-ahead ("Approve, merge, push") |
 
-## D-NEXT — Legal, privacy and regulatory compliance (2026-12-29)
+## D-116 — Legal, privacy and regulatory compliance (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/legal-compliance-pack.md` · **Decision:** "Approve G1 to G5. Apply all five on this branch and get an independent review; no merge or push", in answer to "Which groups do you approve, valid until the end of today?"; approval expires 2026-12-29 23:59 local. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T10:22-05:00), because the message time was not available.
 
@@ -2128,4 +2128,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review fixes (G6) | Second approval in session: "Approve G6. Apply all 14 fixes here and have the same reviewer recheck; no merge or push", in answer to "What should I do with the G6 corrections, valid until the end of today?" (expires 2026-12-29 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T10:32-05:00), because the message time was not available. B1 to B5 and N2 to N10 applied as approved. Only K070 changes version, because G1 to G5 were not merged |
 | Re-review of G6 | Same reviewer, read-only (CQ-REVIEW-008), of 3db8898..303c061: approve, 0 blocking and 2 non-blocking (C1, C2); all 15 findings resolved; the security and privacy pass found no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn. C1 and C2 change approved text and are proposed as G7 in the pack |
 | Clarifications (G7) and merge approval | Third approval in session: "Approve G7, merge. Apply both clarifications, get them rechecked, merge to local main; no push", in answer to "How should I finish this change, valid until the end of today?" (expires 2026-12-29 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T10:39-05:00), because the message time was not available. C1 and C2 applied as approved; no version change, because the change was not merged |
-| Status | On branch `claude/nervous-gould-e52aaa`; re-review of G7 pending; merge to local `main` approved, no push |
+| Re-review of G7 | Same reviewer, read-only (CQ-REVIEW-008), of 303c061..6157cda: approve, no comments; the security and privacy pass found no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn |
+| ID | D-116, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
+| Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; not pushed |

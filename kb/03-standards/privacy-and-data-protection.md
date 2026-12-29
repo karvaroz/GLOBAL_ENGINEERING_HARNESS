@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K036, K038]
 related: [K056, K034, K039, K041, K045, K047, K054, K017]
-sources: [C150, C014, C151, D05 §4, D08 §4, D10 §5, D10 §6, D12 §3B, D12 §3C, discovery/missing-coverage.md GAP-PRIV, decision-log D-NEXT]
+sources: [C150, C014, C151, D05 §4, D08 §4, D10 §5, D10 §6, D12 §3B, D12 §3C, discovery/missing-coverage.md GAP-PRIV, decision-log D-116]
 supersedes: []
 ---
 
@@ -44,7 +44,7 @@ Rules that apply here without being repeated:
 | Personal-data inventory, retention and deletion | Minimal rules PRIV-DATA-002, -003 (origin new) |
 | Data classification, data minimization | Minimal rules PRIV-DATA-004, -005 (origin new) |
 | Regulatory mapping | Minimal rule PRIV-DATA-006 (origin new): recorded from the owners' determination only; LEGAL-OBL-001 (K056) extends it to every legal area |
-| Consent, data-subject requests, third parties and transfers, trackers | PRIV-DATA-007 to -010 (origin new, D-NEXT): what the system must be able to do once the owners have determined what applies |
+| Consent, data-subject requests, third parties and transfers, trackers | PRIV-DATA-007 to -010 (origin new, D-116): what the system must be able to do once the owners have determined what applies |
 | Privacy impact assessments | Closed by design (D-56): regime-specific |
 
 ## Rules
@@ -145,13 +145,13 @@ For each purpose that the owners have determined needs the person's consent (LEG
 Consent for sensitive data and for minors' data follows the extra conditions recorded in the obligations register.
 
 - **Concepts:** C150
-- **Sources:** discovery/legal-compliance-pack.md; decision-log D-NEXT
+- **Sources:** discovery/legal-compliance-pack.md; decision-log D-116
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Consent records, server-side checks and a withdrawal run with synthetic data (GOV-AUTH-003).
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-NEXT, legal compliance pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack).
 
 ### PRIV-DATA-008 · MUST
 
@@ -166,36 +166,36 @@ Where the owners have identified data-subject rights, the system or a written pr
 A record that is only marked as deleted is not deleted. Verify deletion by running it with synthetic data in an authorized environment (GOV-AUTH-003), never from the presence of an endpoint or a button.
 
 - **Concepts:** C150
-- **Sources:** discovery/legal-compliance-pack.md; decision-log D-NEXT
+- **Sources:** discovery/legal-compliance-pack.md; decision-log D-116
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Each request type run with synthetic data, and the stores compared with the inventory before and after.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-NEXT, legal compliance pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack).
 
 ### PRIV-DATA-009 · MUST
 
 Before a third party receives personal data, record in the inventory: the data it receives and why; whether it acts on the project's behalf or for its own purposes; the countries where it stores or accesses the data; its subcontractors, where published; the contract or terms that cover the processing; how long it keeps the data and how it is deleted or exported at the end; and whether it uses the data for its own purposes or to train models. This includes hosting, analytics, error tracking, messaging, payment and AI model providers. A recipient found in the code, configuration or network traffic but not in the inventory is a finding. Whether a transfer to another country is allowed is the owners' determination.
 
 - **Concepts:** C150
-- **Sources:** discovery/legal-compliance-pack.md; decision-log D-NEXT
+- **Sources:** discovery/legal-compliance-pack.md; decision-log D-116
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Inventory compared with the integrations found in code, configuration and network traffic.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-NEXT, legal compliance pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack).
 
 ### PRIV-DATA-010 · SHOULD
 
 Keep a list of the cookies, local storage, pixels and SDKs that the interface loads, with the provider, purpose, lifetime and whether each collects personal data. Compare it with what a browser actually loads before and after the user chooses. Where the owners determined that a tracker needs consent, it does not load before the choice.
 
 - **Concepts:** C150
-- **Sources:** discovery/legal-compliance-pack.md; decision-log D-NEXT
+- **Sources:** discovery/legal-compliance-pack.md; decision-log D-116
 - **Origin:** new
 - **Status:** approved
 - **Verification:** Tracker list compared with what a browser loads before and after the choice.
 - **Enforceability:** E-TOOL
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-NEXT, legal compliance pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack).

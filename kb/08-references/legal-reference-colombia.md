@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: []
 related: [K027, K050, K056, K071, K084]
-sources: [discovery/legal-compliance-pack.md, decision-log D-NEXT]
+sources: [discovery/legal-compliance-pack.md, decision-log D-116]
 supersedes: []
 ---
 

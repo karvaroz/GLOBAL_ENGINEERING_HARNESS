@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K026]
 related: [K056, K047, K050, K036, K038, K091]
-sources: [C224, D10 §13, D11 §8, discovery/missing-coverage.md GAP-IR, decision-log D-NEXT]
+sources: [C224, D10 §13, D11 §8, discovery/missing-coverage.md GAP-IR, decision-log D-116]
 supersedes: []
 ---
 
@@ -85,7 +85,7 @@ When an incident exposes a secret, rotate it and record the rotation. When it ma
 - **Verification:** Incident record shows rotation and the owners' notification decision.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-40, W7 batch 1 approval pack). Detection time and deadline added on 2026-12-29 (D-NEXT).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-17 (D-40, W7 batch 1 approval pack). Detection time and deadline added on 2026-12-29 (D-116).
 
 ### OBS-IR-005 · MUST
 
