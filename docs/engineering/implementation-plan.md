@@ -10,7 +10,7 @@ ADR-002 (where the gateway runs) and ADR-003 (identities and approvals) stay PRO
 
 ## Phase 0
 
-Tasks 1 to 4 were approved on 2026-12-29, until 2027-01-15 ([APR-GW-002](../../discovery/registers/approvals/APR-GW-002.json)). All four were verified on 2026-12-29; the evidence, and the one criterion of task 1 that was not met and that the owner accepted, are in the task records.
+Tasks 1 to 4 were approved on 2026-12-29, until 2027-01-15 ([APR-GW-002](../../discovery/registers/approvals/APR-GW-002.json)). On 2026-12-29 tasks 2 to 4 were verified. Task 1 is merged but not complete: one criterion was not met. The owner accepted that, and the waiver still needs its dates. Details are in the task records.
 
 **Objective:** changes reach `main` of the harness repository only through a pull request whose KB check passed, and the owner knows what access agents have today. It is useful even if no later phase is built.
 

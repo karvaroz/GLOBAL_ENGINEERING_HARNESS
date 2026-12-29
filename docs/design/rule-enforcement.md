@@ -137,9 +137,9 @@ The column `assess_rule_when_building` holds the choice. In an audit, the litera
 
 | Step | Content | Can start |
 |---|---|---|
-| A | Map and triggers in the knowledge base, with checks that keep them complete | After approval, before the gateway exists |
-| B | Report per project: which applicable rules have proof and which do not. It blocks nothing | After A |
-| C | Existing checks: triage results, then block | After A, in small batches |
+| A | Map and triggers in the knowledge base, with checks that keep them complete. Draft of the exact rule changes for E1 to E3, for the owner to approve | After approval, before the gateway exists |
+| B | Report per project: which rules apply and which have a check. It blocks nothing and does not read test results yet | After A |
+| C | Existing checks: triage results, then block. A record that ties each result to a rule and a commit | After A, in small batches |
 | D | Reviewer checklist by rule ID, with planted defects | After A |
 | E | Tests for API, data, sign-in, accessibility and load | After an app type is chosen |
 | F | Gateway enforces the results | Gateway phases 2 and 3 |
@@ -191,7 +191,7 @@ The approval allows planning steps A and B: [TASK-ENF-001](../../discovery/regis
 |---|---|---|
 | Revision 1 | Independent AI reviewer, separate read-only session, top tier | Request changes: 7 blocking and 8 non-blocking comments, about 85 row corrections. Main cause: triggers too narrow, so rules would have been skipped silently |
 | Revision 2 | The same reviewer | Request changes, small: 3 blocking and 5 non-blocking comments. The reviewer sees no need for another full round if they are applied as written |
-| Revision 3 | Design session | All 8 comments applied. Not seen again by the reviewer |
+| Revision 3 | Design session | All 8 comments applied. The reviewer later confirmed them in the review of the commit that publishes this design |
 
 Not covered by the review: the wording of every rule was not read in full, and no check was run to confirm the catalog's notes.
 

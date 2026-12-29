@@ -2212,8 +2212,9 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | E4 | The map in the knowledge base first, then a report per project |
 | Finding | No harness check that can block inspects an application's code; 302 of the 439 rules have no linked check |
 | Review | Independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times. Revision 3 applies the fixes; the approver was told that the reviewer had not seen them |
+| Review of the commit | Same reviewer, read-only, of 19913d1: general pass request changes, 2 blocking (completion checklists of phase 0; TASK-ENF-003 not buildable as written) and 8 non-blocking; it confirmed that the fixes in revision 3 are applied. Security pass approve |
 | Planned | TASK-ENF-001 to TASK-ENF-003 in `discovery/registers/tasks/`. None is approved for building |
-| Gateway phase 0 | TASK-GW-001 to TASK-GW-004 verified; final records published with this entry |
+| Gateway phase 0 | TASK-GW-002 to TASK-GW-004 verified. TASK-GW-001 is merged but BLOCKED: criterion 2 is not met, the owner accepted that, and the waiver needs an expiry and a review date. Records published with this entry |
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the KB and K100), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
 | Status | Published by pull request under APR-ENF-001; merging needs the owner's word |

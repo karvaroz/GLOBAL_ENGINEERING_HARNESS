@@ -73,5 +73,62 @@
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
-  "evidence_level": "VERIFIED_TEST"
+  "evidence_level": "VERIFIED_TEST",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "1: TASK-GW-003-ruleset.json; 2 to 4: TASK-GW-003-tests.txt steps 1 to 3"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GW-009, APR-GW-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "TASK-GW-003-tests.txt; kb-check passed on pull request 10 at 61475be"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Pull requests 7, 8 and 10 merged normally; direct pushes to main end by design, named in APR-GW-002"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "No bypass; no check removed"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Ruleset and test output read in review"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "TASK-GW-002"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "This record and its evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "An administrator can still switch the ruleset off (docs/engineering/implementation-plan.md, risks)"
+    }
+  ]
 }

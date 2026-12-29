@@ -57,5 +57,62 @@
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
-  "evidence_level": "VERIFIED_LOCAL"
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Private list read by the reviewer; that no value appeared in output and nothing was changed rests on the implementing session's word"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GW-006, REQ-GW-014, APR-GW-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "NOT_APPLICABLE",
+      "justification": "AUDIT task, changes no code (definition of done, note on U3 to U5); a second session reviewed it anyway"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "NOT_APPLICABLE",
+      "justification": "AUDIT task, changes no code (definition of done, note on U3 to U5); a second session checked it anyway"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "NOT_APPLICABLE",
+      "justification": "AUDIT task, changes no code (definition of done, note on U3 to U5)"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "NOT_APPLICABLE",
+      "justification": "Read-only"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "NOT_APPLICABLE",
+      "justification": "Read-only"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Secret scan of the list; the list is not in the repository"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "NOT_APPLICABLE",
+      "justification": "No documented behaviour changed"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "This record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "description, including the owner's open questions"
+    }
+  ]
 }

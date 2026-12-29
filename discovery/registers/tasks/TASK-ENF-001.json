@@ -20,9 +20,12 @@
     "docs/design/rule-enforcement.md",
     "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
-    "README.md"
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
   ],
-  "proposed_solution": "Move both data files from docs/design/ to kb/policy/, so each has one place (GOV-SSOT-001), and correct the links in the design. The two old paths are moved, not kept as copies. Add one blocking check, CHK-KB-RULE-PROOF, to kb_check.py. It reuses the rule and catalog parsing already there and fails when: a mandatory rule of an approved document has no row or more than one; a row names an unknown rule, trigger, proof kind, blocking point or check; a required field is empty; a trigger is defined and never used; or state_today differs from what K100 says. Rows in the state 'check not in catalog' are allowed only while that is still true, and the check lists them. Add its row to K100 (MINOR version) and one line to the README. It must not read files a second time, because the KB check already takes about 97 seconds locally.",
+  "proposed_solution": "Move both data files from docs/design/ to kb/policy/, so each has one place (GOV-SSOT-001), and correct the links in the design. The two old paths are moved, not kept as copies. Add one blocking check, CHK-KB-RULE-PROOF, to kb_check.py. It reuses the rule and catalog parsing already there and fails when: a mandatory rule of an approved document has no row or more than one; a row names an unknown rule, trigger, proof kind, blocking point or check; a required field is empty; a trigger is defined and never used; or state_today differs from what K100 says. Rows in the state 'check not in catalog' are allowed only while that is still true, and the check lists them. Add its row to K100 (MINOR version) and one line to the README. The Mode and state in K100 decide state_today; when a rule's own Checks field names a different check than K100, the check lists the difference as a warning. K100 today says 'not implemented' only in free text, so the task adds a fixed marker to its State column for those rows, without changing any mode. Cells may hold only the known values, IDs and check names, so rule text cannot enter. The check must not read files a second time: one local run took 97 seconds on 2026-12-29 (timed by the design session; no stored output).",
   "deliverables": [
     "kb/policy/ with the two data files",
     "CHK-KB-RULE-PROOF with its self-test",
@@ -31,9 +34,9 @@
   "acceptance_criteria": [
     "The check passes on the real map with every approved mandatory rule present once",
     "Each planted error fails the check: missing row, duplicate, unknown rule, unknown trigger, unknown proof kind, unknown check, empty field, unused trigger, wrong state",
-    "No rule text appears in kb/policy/",
+    "A cell with anything other than the known values, IDs and check names fails, so no rule text can enter kb/policy/",
     "The data files exist in one place only and no link is broken",
-    "The KB check takes at most 5 seconds longer than before, measured on the same machine"
+    "The KB check takes at most 5 seconds longer than before, with both times recorded in this task"
   ],
   "tests": [
     "Self-test with the planted errors, run by kb_check.py itself",

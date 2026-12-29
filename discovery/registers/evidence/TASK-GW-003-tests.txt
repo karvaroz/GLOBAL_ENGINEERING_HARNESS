@@ -19,6 +19,9 @@ exit=1
 {"message":"Repository rule violations found\n\nRequired status check \"kb-check\" is failing.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
 merge exit=1
 
-3. Merge of a passing pull request: done. Pull request 10 merged as e20dd08 at 2026-12-29T18:56:44Z; the ruleset read afterwards was active and identical.
+3. Merge of a passing pull request: done. Read back from GitHub afterwards:
+number 10, head 61475be9c00a585e61d3f2d3def60107e4daedd6, merge commit e20dd08adb0cf6669e6f1d4dd23b9fc19def9a4f, mergedAt 2026-12-29T18:56:44Z
+kb-check=COMPLETED/SUCCESS (18:55:41Z, actions run 52590761563)	GitGuardian Security Checks=COMPLETED/SUCCESS (18:55:30Z)
+ruleset 30821231: enforcement active, bypass_actors [], rules deletion, non_fast_forward, pull_request, required_status_checks, updated_at 2026-12-29T13:49:05.734-05:00 (before the tests)
 
 4. Clean-up: pull request 9 closed without merging, its branch deleted.
