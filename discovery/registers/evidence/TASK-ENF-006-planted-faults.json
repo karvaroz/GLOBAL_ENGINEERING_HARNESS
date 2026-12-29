@@ -234,6 +234,10 @@
    "new": "        elif False:"
   },
   {
+   "old": "{plain(made)}: the attached",
+   "new": "{plain(rid(r) for r in here)}: the attached"
+  },
+  {
    "old": "    if project.problems:\n        return None",
    "new": "    if False:\n        return None"
   },

@@ -1197,7 +1197,7 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
         if now is None:
             warns.append(f'not checked against the final change: {plain([why])}')
         elif now - listed:
-            warns.append(f'{plain(rid(r) for r in here)}: the attached report does not list {plain(now - listed)}, which apply to the final change')
+            warns.append(f'{plain(made)}: the attached report does not list {plain(now - listed)}, which apply to the final change')
     if warns:
         rep.add(cid, 'WARN', '; '.join(warns[:20]) + (f'; and {len(warns) - 20} more' if len(warns) > 20 else ''))
     elif not (made or other or exempt):
@@ -1607,6 +1607,8 @@ def rule_report_self_test():
                     text='fresh', records=second(approval_id='APR-OLD', evidence=[]))
         case('an unknown commit', 'WARN', 'does not have', task={'evidence': [{'ref': rep_path + ', made at 0123456789'}]})
         case('a rule that is not in the report', 'WARN', 'TASK-1', one, text=without(one))
+        case('a missing rule beside an older task', 'WARN', '; TASK-1: the attached report does not list ' + one, change={**pay, 'app/two.py': 'x = 1\n'},
+             text=without(one), records=second(approval_id='APR-OLD', evidence=[]))
         case('a rule of a declared trigger that is not in the report', 'WARN', behaviour, text=without(behaviour))
         said = case('a trigger that came later', 'WARN', 'does not list', after=[{'supabase/migrations/001_a.sql': 'drop table a;\n'}], task={'affected_files': ['app/pay.py', 'supabase/']})
         if 'no task' in said:
