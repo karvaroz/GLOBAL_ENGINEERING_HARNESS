@@ -36,10 +36,30 @@
   ],
   "regression_risk": "None: a proposal only",
   "priority": "P1",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-001",
   "owner": "implementing agent",
   "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
+  "approval_id": "APR-ENF-002",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+    "drafting subagent of that session"
+  ],
+  "description": "Two of the 43 rules (SEC-BASE-011, SEC-BASE-016) have no objective pass condition; the pack gives the reason and proposes the analysis group. The pack has four questions for the owner. No rule changes in this task; applying the pack needs its own approval and task.",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "script over discovery/rule-enforcement-pack.md, 2026-12-29",
+      "environment": "local",
+      "description": "The 41 + 2 rule IDs in the pack equal the 43 marked in the map. Each of the 28 old texts occurs exactly once in its file"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py on a temporary copy with all edits applied, 2026-12-29",
+      "environment": "local",
+      "description": "Reported by the drafting subagent: 28 pass, 0 fail, 1 warn. The output was not stored"
+    }
+  ]
 }
