@@ -204,3 +204,36 @@ Added to QA-REL-001 in K045 (next MAJOR):
 Apply G1 to G5 on this branch, run `kb_check.py`, regenerate the adapters, then have a separate session review it (CQ-REVIEW-007). Merging and pushing need their own approval.
 
 **Approval requested:** groups G1 to G5, or a subset, with an expiry date.
+
+## Addendum: G6, corrections after the independent review
+
+**Prepared:** 2026-12-29, after the review of 3db8898 (request changes: 5 blocking, 10 non-blocking). **Outcome:** pending. Nothing in this table is applied yet. The author checked every finding against the files and, for the legal rows, against the law texts; all of them hold. Where this table differs from sections 4 and 5, it replaces them.
+
+| # | Target | Change | Why |
+|---|---|---|---|
+| B1 | K070 `version` | 2.1.0 becomes 3.0.0 | Item 16 widens a mandatory procedure step, which K001 §2.1 makes MAJOR. "Next MINOR" in section 4 was wrong |
+| B2 | K071, completion criterion and its copy in the skill block | "Area K lists the questions for counsel, or says that there are none, or its coverage row says why it was not assessed" | An audit limited to another area could not meet the criterion |
+| B3 | K115, Promotional messages | Replace "never on Sundays or public holidays." with "not on Sundays or public holidays; other hours only if the consumer asks for them expressly, in a separate, later document. Art. 3 also limits frequency: after direct contact, not through several channels in the same week, nor more than once a day. It is written for debt collectors, and art. 5 extends the law to commercial messages in the same terms; whether the frequency limit reaches advertising is a question for counsel." | The row gave only the hours |
+| B4 | K115, Software copyright and Assignment of rights | "Registration is not required" becomes "Registration of the work is not required". Add to Assignment: "The act of transfer, and any exclusive contract, must be registered to be effective against third parties. A general transfer of future works has no effect." | Art. 183 requires registration of transfers; a reader would have concluded the opposite |
+| B5 | K084, ASSESS row for legal, privacy or compliance reviews | "K071, limited with `focus_areas` to area K; for a privacy review, also area B, limited to personal data" | Access to personal data and its exposure stay in area B, so a privacy review would have skipped them |
+| N2 | K056, LEGAL-OBL-003 | Add at the end: "An ongoing exposure of personal data is never accepted by waiver." | The waiver sentence also covered the exposure row |
+| N3 | K056, LEGAL-OBL-001 | Add after the first paragraph: "The register may hold only the facts once the owners confirm that no obligation applies." | The rule has no lighter form for a small tool. The release-gate text stays as it is |
+| N4 | K056, LEGAL-MKT-001 | "the person's consent" becomes "the person's consent where it is required" | PRIV-DATA-007 requires consent only where the owners determined that it is needed |
+| N5 | K115, Identity theft | "Duties for telecoms, lenders and businesses with that role to protect impersonated people from negative credit reports and debt collection. In force within six months of promulgation; two paragraphs of art. 5 at once" · Law 2573 of 2026, arts. 1, 5 and 13 | The duties are in art. 5, and the subject was missing |
+| N6 | K115, Withdrawal | "For seller-financed, timeshare, non-traditional and distance sales: 5 business days from delivery, or from signing for services, with exceptions that include services already begun with the buyer's agreement. Money back within 15 calendar days after the buyer uses the right, gives the correct data and returns the product" | The scope and the start of both periods were missing |
+| N7 | K115, Work by employees and contractors | "Economic rights are presumed transferred" becomes "Unless agreed otherwise, economic rights are presumed transferred" | Condition in art. 20 |
+| N8 | K115, Minimum-stay clauses | Add: "The provider must also offer an option without a minimum stay. Leaving early costs only the proportional part of the subsidy." | Conditions in art. 41 |
+| N9 | K115, Online sales | Begin with "For sellers located in Colombia:" | Scope of art. 50 |
+| N10 | K115, Security incidents | "When security codes are violated and there are risks in managing the data, both the responsible party and the processor must inform the authority" | The trigger was missing |
+
+N1 asked for a "Deviations" row in the decision log. It changes no approved text and is done.
+
+**Files:** K056, K070, K071, K084, K115, this pack and the decision log. `dist/adapters/` is regenerated only if its check asks for it.
+
+**Version effect:** only B1. The other versions already belong to this unmerged change.
+
+**Evidence basis (AI-INSTR-004):** `reported` (independent review), confirmed by reading. No trial ran.
+
+**After approval:** apply, run `kb_check.py`, and have the same reviewer check the changed parts (CQ-REVIEW-008). Merging and pushing still need their own approval.
+
+**Decision G6 (B1 to B5, N2 to N10):** ☐ Approve ☐ Reject — *Notes:*
