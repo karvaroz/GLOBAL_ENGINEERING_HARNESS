@@ -51,7 +51,7 @@
     "Long reports may be attached without being read"
   ],
   "regression_risk": "Medium: adds a step to every later task that changes an application. Rollback: revert the pull request",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-001",
   "approval_id": "APR-ENF-009",
   "owner": "implementing agent",
@@ -60,5 +60,13 @@
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
   "interface_change": "NONE",
-  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-005-rule-report.md, made at 0baeb7b",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-005-rule-results.md"
+    }
+  ]
 }

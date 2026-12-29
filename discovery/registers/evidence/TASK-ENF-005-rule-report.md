@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `dd0c1d5380cd` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 13 changed files.
+Compared with commit `dd0c1d5380cd` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 14 changed files.
 
 ## Technologies
 
@@ -20,7 +20,7 @@ Compared with commit `dd0c1d5380cd` (where the work parted from `refs/remotes/or
 
 A trigger decides which rules apply.
 
-**Declared:** `harness`, `delegation`.
+**Declared:** `harness`, `delegation`, `new-behaviour`, `ai`.
 
 | Detected | Because of |
 |---|---|
@@ -49,13 +49,11 @@ A trigger decides which rules apply.
 | `integration` | K084 facet | No file matched |
 | `backend` | K084 facet | No file matched |
 | `performance` | K084 facet | No file matched |
-| `ai` | K084 facet | No file matched |
 | `delivery` | K084 facet | No file matched |
 | `dependency` | K084 facet | No file matched |
 | `stack:nextjs` | The project uses it | No file matched |
 | `stack:supabase` | The project uses it | No file matched |
 | `stack:vercel` | The project uses it | No file matched |
-| `new-behaviour` | Users can do something they could not do before | Files cannot show what users can now do |
 | `bug-fix` | The task corrects a defect | Task type BUGFIX or SECURITY_FIX |
 | `refactor` | Structure changes and behaviour does not | Task type REFACTOR |
 | `new-system-or-module` | A new application or a new top-level module | Not seen in the change |
@@ -77,11 +75,12 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 5 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/approvals/APR-ENF-009.json`
 - `discovery/registers/evidence/TASK-ENF-005-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-005-rule-results.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -94,6 +93,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/approvals/APR-ENF-009.json` | **none** |
 | `discovery/registers/evidence/TASK-ENF-005-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-005-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-005.json` | planning |
 | `docs/engineering/implementation-plan.md` | planning, money |
 | `docs/qa/requirements-traceability.md` | removal |
@@ -110,7 +110,7 @@ None.
 
 ## Rules that apply, by area
 
-216 of 442 mandatory rules apply.
+234 of 442 mandatory rules apply.
 
 | Area | Rules | No check | Reports only | Can block |
 |---|---|---|---|---|
@@ -122,13 +122,15 @@ None.
 | operating principles | 17 | 10 | 4 | 3 |
 | ssot registry | 4 | 3 | 0 | 1 |
 | traceability model | 6 | 1 | 1 | 4 |
+| acceptance criteria and edge cases | 4 | 4 | 0 | 0 |
 | architecture decision records | 4 | 4 | 0 | 0 |
 | code review | 8 | 7 | 0 | 1 |
 | independent verification | 2 | 1 | 0 | 1 |
 | planning and work breakdown | 10 | 9 | 0 | 1 |
 | release deployment and rollback | 1 | 0 | 1 | 0 |
+| requirements engineering | 7 | 6 | 0 | 1 |
 | ai agent conduct and orchestration | 24 | 22 | 1 | 1 |
-| ai llm and agent security | 12 | 12 | 0 | 0 |
+| ai llm and agent security | 15 | 15 | 0 | 0 |
 | architecture and system design | 2 | 2 | 0 | 0 |
 | backend engineering | 4 | 4 | 0 | 0 |
 | code quality and maintainability | 4 | 3 | 1 | 0 |
@@ -137,17 +139,18 @@ None.
 | environments and infrastructure | 1 | 1 | 0 | 0 |
 | authentication and sessions | 6 | 6 | 0 | 0 |
 | authorization and access control | 6 | 6 | 0 | 0 |
-| input handling and injection | 2 | 1 | 1 | 0 |
+| input handling and injection | 3 | 2 | 1 | 0 |
 | logging errors and abuse resistance | 5 | 4 | 1 | 0 |
 | secrets cryptography and environments | 3 | 1 | 2 | 0 |
 | security baseline | 4 | 4 | 0 | 0 |
 | threat modeling | 8 | 6 | 1 | 1 |
-| testing and quality assurance | 14 | 9 | 3 | 2 |
+| standards compliance and ai governance | 2 | 2 | 0 | 0 |
+| testing and quality assurance | 15 | 10 | 3 | 2 |
 | profile template | 4 | 4 | 0 | 0 |
 | claude code | 3 | 3 | 0 | 0 |
 | github actions | 7 | 4 | 3 | 0 |
 | php composer | 12 | 4 | 8 | 0 |
-| **All** | 216 | 156 | 28 | 32 |
+| **All** | 234 | 173 | 28 | 33 |
 
 "Can block" means that a linked check exists and can stop work. It may cover only part of its rule, and it was not run here.
 
@@ -162,7 +165,7 @@ Result of every rule: not proven here.
 | GOV-AUTH-004 | every-change | gateway control + validated record | before work starts | can block |
 | GOV-AUTH-005 | removal | automatic check + owner approval | before done | no check |
 | GOV-AUTH-007 | every-run | gateway control + owner approval | during the run | can block |
-| GOV-AUTH-008 | data, auth, money | automatic check + owner approval | before done | no check |
+| GOV-AUTH-008 | data, auth, new-behaviour, money | automatic check + owner approval | before done | no check |
 | GOV-AUTH-010 | every-run | gateway control + validated record | before work starts | no check |
 | GOV-AUTH-011 | every-change | gateway control + independent review | before done | can block |
 | GOV-AUTH-012 | data, auth, significant-decision | owner approval + validated record | before design approval | can block |
@@ -258,6 +261,15 @@ Result of every rule: not proven here.
 | GOV-TRC-005 | every-change | validated record | before done | can block |
 | GOV-TRC-007 | every-change | automatic check | before done | reports only |
 
+### acceptance criteria and edge cases
+
+| Rule | Raised by | Proof needed | Due | Linked check |
+|---|---|---|---|---|
+| REQ-AC-001 | new-behaviour | independent review | before work starts | no check |
+| REQ-AC-002 | new-behaviour | validated record + independent review | before work starts | no check |
+| REQ-AC-003 | new-behaviour | validated record | before work starts | no check |
+| REQ-AC-005 | new-behaviour | owner approval + validated record | before work starts | no check |
+
 ### architecture decision records
 
 | Rule | Raised by | Proof needed | Due | Linked check |
@@ -274,7 +286,7 @@ Result of every rule: not proven here.
 | CQ-REVIEW-001 | every-change | validated record | before done | no check |
 | CQ-REVIEW-002 | every-change | gateway control | before done | no check |
 | CQ-REVIEW-003 | every-change | independent review + validated record | before done | no check |
-| CQ-REVIEW-004 | auth, money | independent review + validated record + owner approval | before done | no check |
+| CQ-REVIEW-004 | auth, ai, money | independent review + validated record + owner approval | before done | no check |
 | CQ-REVIEW-006 | every-change | gateway control + validated record | before done | no check |
 | CQ-REVIEW-007 | every-change | gateway control | before done | can block |
 | CQ-REVIEW-008 | every-change | gateway control | before done | no check |
@@ -307,6 +319,18 @@ Result of every rule: not proven here.
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
 | REL-DEPLOY-005 | data | executed test + independent review | before done | reports only |
+
+### requirements engineering
+
+| Rule | Raised by | Proof needed | Due | Linked check |
+|---|---|---|---|---|
+| REQ-ENG-001 | new-behaviour | validated record + independent review | before work starts | no check |
+| REQ-ENG-002 | new-behaviour | validated record | before work starts | can block |
+| REQ-ENG-003 | new-behaviour | independent review (analysis complete, findings settled) | before work starts | no check |
+| REQ-ENG-004 | new-behaviour | independent review | before work starts | no check |
+| REQ-ENG-005 | new-behaviour | owner approval + validated record | before work starts | no check |
+| REQ-ENG-007 | new-behaviour | validated record | before work starts | no check |
+| REQ-ENG-008 | new-behaviour | validated record | before done | no check |
 
 ### ai agent conduct and orchestration
 
@@ -344,7 +368,7 @@ Result of every rule: not proven here.
 | AI-LLMSEC-001 | every-run | executed test + independent review | on a schedule | no check |
 | AI-LLMSEC-002 | every-run | gateway control | during the run | no check |
 | AI-LLMSEC-003 | every-run | gateway control + executed test | during the run | no check |
-| AI-LLMSEC-004 | every-run | independent review + executed test | before done | no check |
+| AI-LLMSEC-004 | every-run, ai | independent review + executed test | before done | no check |
 | AI-LLMSEC-005 | harness | validated record + independent review | before done | no check |
 | AI-LLMSEC-006 | every-run | independent review | during the run | no check |
 | AI-LLMSEC-007 | delegation | validated record | during the run | no check |
@@ -353,6 +377,9 @@ Result of every rule: not proven here.
 | AI-LLMSEC-010 | every-change | owner approval + independent review | before work starts | no check |
 | AI-LLMSEC-014 | every-run | gateway control | during the run | no check |
 | AI-LLMSEC-015 | harness | gateway control + executed test | before done | no check |
+| AI-LLMSEC-011 | ai | independent review + validated record (result must pass) | before done | no check |
+| AI-LLMSEC-012 | ai | independent review + executed test | before done | no check |
+| AI-LLMSEC-013 | ai | executed test + independent review | before done | no check |
 
 ### architecture and system design
 
@@ -428,8 +455,9 @@ Result of every rule: not proven here.
 
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
-| SEC-INPUT-001 | data | executed test + independent review (result must pass) | before done | no check |
-| SEC-INPUT-002 | data | automatic check + executed test (result must pass) | before done | reports only |
+| SEC-INPUT-001 | data, ai | executed test + independent review (result must pass) | before done | no check |
+| SEC-INPUT-002 | data, ai | automatic check + executed test (result must pass) | before done | reports only |
+| SEC-INPUT-003 | ai | executed test (result must pass) | before done | no check |
 
 ### logging errors and abuse resistance
 
@@ -438,8 +466,8 @@ Result of every rule: not proven here.
 | SEC-LOG-001 | every-change | automatic check + executed test + independent review | before done | reports only |
 | SEC-LOG-002 | auth, money | independent review + executed test (result must pass) | before done | no check |
 | SEC-ERR-001 | data | executed test + independent review (result must pass) | before done | no check |
-| SEC-ABUSE-001 | auth | executed test (result must pass) | before done | no check |
-| SEC-BIZ-001 | money | executed test + independent review (result must pass) | before done | no check |
+| SEC-ABUSE-001 | auth, ai | executed test (result must pass) | before done | no check |
+| SEC-BIZ-001 | new-behaviour, money | executed test + independent review (result must pass) | before done | no check |
 
 ### secrets cryptography and environments
 
@@ -462,14 +490,21 @@ Result of every rule: not proven here.
 
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
-| SEC-TM-001 | auth, significant-decision | independent review + validated record | before design approval | no check |
-| SEC-TM-002 | auth, significant-decision | validated record + independent review | before design approval | no check |
-| SEC-TM-003 | auth, significant-decision | independent review (analysis complete, findings settled) | before design approval | no check |
-| SEC-TM-004 | auth, significant-decision | validated record + owner approval | before design approval | no check |
-| SEC-TM-005 | auth, significant-decision | executed test + validated record | before done | no check |
-| SEC-TM-006 | auth, significant-decision | independent review + validated record | before design approval | no check |
-| SEC-TM-009 | auth, significant-decision | owner approval + validated record | before design approval | reports only |
-| SEC-TM-010 | auth | validated record + independent review | before design approval | can block |
+| SEC-TM-001 | auth, ai, significant-decision | independent review + validated record | before design approval | no check |
+| SEC-TM-002 | auth, ai, significant-decision | validated record + independent review | before design approval | no check |
+| SEC-TM-003 | auth, ai, significant-decision | independent review (analysis complete, findings settled) | before design approval | no check |
+| SEC-TM-004 | auth, ai, significant-decision | validated record + owner approval | before design approval | no check |
+| SEC-TM-005 | auth, ai, significant-decision | executed test + validated record | before done | no check |
+| SEC-TM-006 | auth, ai, significant-decision | independent review + validated record | before design approval | no check |
+| SEC-TM-009 | auth, ai, significant-decision | owner approval + validated record | before design approval | reports only |
+| SEC-TM-010 | auth, ai | validated record + independent review | before design approval | can block |
+
+### standards compliance and ai governance
+
+| Rule | Raised by | Proof needed | Due | Linked check |
+|---|---|---|---|---|
+| AI-GOV-001 | ai | validated record + independent review | before done | no check |
+| AI-GOV-002 | ai | independent review + owner approval | before design approval | no check |
 
 ### testing and quality assurance
 
@@ -485,9 +520,10 @@ Result of every rule: not proven here.
 | QA-CASE-001 | every-change | validated record | before done | can block |
 | QA-CASE-002 | every-change | validated record + independent review | before done | no check |
 | QA-PERM-001 | data, auth | executed test + validated record | before done | no check |
-| QA-JRN-001 | auth | executed test + validated record | before done | no check |
+| QA-JRN-001 | auth, new-behaviour | executed test + validated record | before done | no check |
 | QA-SEC-001 | auth, money | executed test + validated record | before done | no check |
 | QA-DATA-001 | data | executed test | before done | no check |
+| QA-NFR-001 | new-behaviour | executed test + validated record | before done | no check |
 | QA-DEF-001 | every-change | validated record | before done | no check |
 
 ### profile template
