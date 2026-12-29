@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-NEXT]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ D05 names a Definition of Done twice (§4 #22, §11 "Establish a clear Definitio
 
 The work-status lifecycle (GOV-VOC-005) already says **when** a task may move to VERIFIED and DONE. This document says **what must be true** first: a universal checklist for every task, plus extra items per `task_type` (K013).
 
-Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-NEXT).
+Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-124).
 
 ## How the checklist relates to other rules
 
@@ -193,7 +193,7 @@ When a task builds or changes an application, the report of applicable rules (`k
 - **Meaning.** The report shows which rules apply. It is never evidence that a rule is met. The marked rules get their results under GOV-DOD-007. The other rules get no `rule_result` yet.
 
 - **Concepts:** C063
-- **Sources:** docs/design/rule-enforcement.md §9; decision-log D-122, D-NEXT
+- **Sources:** docs/design/rule-enforcement.md §9; decision-log D-122, D-124
 - **Origin:** decision
 - **Status:** approved
 - **Verification:** The task links a complete report with its command and commit; every open point has an answer; the reviewer's own run on the commit under review shows the same rules, or the difference is explained.

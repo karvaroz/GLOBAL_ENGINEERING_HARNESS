@@ -31,7 +31,8 @@
     "discovery/registers/approvals/APR-ENF-009.json",
     "discovery/registers/tasks/TASK-ENF-005.json",
     "discovery/registers/evidence/TASK-ENF-005-rule-report.md",
-    "discovery/registers/evidence/TASK-ENF-005-rule-results.md"
+    "discovery/registers/evidence/TASK-ENF-005-rule-results.md",
+    "discovery/registers/approvals/APR-ENF-010.json"
   ],
   "proposed_solution": "New rule GOV-DOD-009 with the text approved in APR-ENF-009, checklist item U13, and a pointer in each step where an author or reviewer works: K082, K084 (LIGHT) and K099. K100 says that the other mandatory rules get no result yet. No program checks the rule.",
   "acceptance_criteria": [
@@ -51,7 +52,7 @@
     "Long reports may be attached without being read"
   ],
   "regression_risk": "Medium: adds a step to every later task that changes an application. Rollback: revert the pull request",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-001",
   "approval_id": "APR-ENF-009",
   "owner": "implementing agent",
@@ -67,6 +68,104 @@
       "ref": "discovery/registers/evidence/TASK-ENF-005-rule-report.md, made at 0baeb7b",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-005-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/kb_check.py at 1632651, 2026-12-29",
+      "environment": "local",
+      "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 16, kb-check on 1632651",
+      "environment": "test",
+      "description": "All checks passed"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of GOV-DOD-009 with the approved draft by script, 2026-12-29",
+      "environment": "local",
+      "description": "Identical. Run by the author; the reviewer could not repeat it, because the draft is not in the repository"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (review of 2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (review of 2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "description": "Two reviews. The owner kept the approved rule text; four clearer wordings and a pointer in K024 were offered and declined (decision-log D-NEXT). No program checks for a missing report.",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Criterion 1: script comparison by the author, and the approver confirmed the text (APR-ENF-010). Independent AI reviewer, separate read-only session, 2026-12-29, at 1632651: criteria 2 to 5 met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-003, -009, -010; APR-ENF-009; DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 1632651: general pass approve, security pass approve. The first review, at f09016f, had requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 1632651: criteria 2 to 5 met. Criterion 1 confirmed by the approver (APR-ENF-010)"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 16 at 1632651; the reviewer ran kb_check.py: 27 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Rule text and records; no program changes"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Security pass; no check changed or removed"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks on the branch: no leaks, run by author and reviewer"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, K100, K099, plan, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, approvals"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Decision-log rows Limits, Wording offered and Not changed"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results, reasons and evidence: discovery/registers/evidence/TASK-ENF-005-rule-results.md. Independent AI reviewer, separate read-only session, 2026-12-29, at 1632651: every result confirmed. PASSED: SEC-SECRETS-002. Analysis complete: REQ-ENG-003. NOT_APPLICABLE, for the reasons in that file: DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, PLAN-007, SEC-TM-003, AI-LLMSEC-011, SEC-INPUT-003, REL-DEPLOY-003, UX-A11Y-001, ARC-DES-001, ARC-DES-008, BE-ENG-001, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, FE-ENG-001, LEGAL-DOC-001, LEGAL-SALE-001, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, PRIV-DATA-001, SEC-INPUT-004, SEC-CLIENT-001, SEC-INTEG-001, SEC-INTEG-002, SEC-ENV-002, SEC-BASE-002, SEC-BASE-003, SEC-BASE-013, SEC-BASE-014, SEC-BASE-015, SEC-SUPPLY-001, SEC-SUPPLY-003, UX-UI-002, UX-UI-003, UX-UI-004. Not passed or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-005-rule-report.md, made at 0baeb7b. Independent AI reviewer, separate read-only session, 2026-12-29, at 1632651: own run gives the same triggers, rules and files; every answer confirmed. Later commits change only records and the decision number"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "The change is rule text. kb_check.py covers its structure, map row and counts. Nothing automated checks the wording or that later tasks follow it"
     }
   ]
 }

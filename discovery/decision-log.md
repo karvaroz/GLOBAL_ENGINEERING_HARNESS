@@ -2276,7 +2276,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | Patterns are judgement and can miss a trigger. They are wide: on two real projects, a change of 46 and one of 59 files matched about 320 to 330 of the 441 rules. The command reads no results. Nothing makes an agent run it yet. A whole project of 2,000 files takes about half a minute. Not seen: files that git ignores, work inside a submodule, and a file mode or line endings changed but not staged. A file that git stores in another form, for example with Git LFS, is reported as changed although it may not be. A base branch that exists only on the origin, and whose name could be a short commit ID (only 0-9 and a-f), can be taken for that commit; the report then shows a commit ID and not a branch name. A tag named `HEAD`, or like the full ID of the base commit, makes the report stop as incomplete |
 | Open | From when each task lists all mandatory rules, and not only the assessment rules (K100, "Rules that get a `rule_result` today"). The owner decides |
 
-## D-NEXT — Attach the report of applicable rules to each application change (2026-12-29)
+## D-124 — Attach the report of applicable rules to each application change (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** the open question of D-123, `TASK-ENF-005` · **Decision:** "Attach report first", then "Approve it", with the line "Until 31 Jan 2027: I apply these edits in a new pull request and ask before merging", recorded as APR-ENF-009 under GOV-AUTH-014.
 
@@ -2286,6 +2286,10 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Steps | K082: the author attaches the report, and the verifier runs it again and compares. K084: the same for LIGHT. K099: T3 links it |
 | Added while applying | K084 says who runs the report again in LIGHT, where the approver is the reviewer: the approver, or a read-only session that is not the author's. It also says that the approver's answer confirms the open points |
 | README | It said that the Definition of Done has 11 universal items. It has 13: U12 was missed in D-122, and U13 is new |
+| Review | First review at `f09016f`: changes requested (the README count, two triggers not declared, one open point without an answer). Second review at `1632651`: approve, general and security |
+| Merge | "Merge as it is", APR-ENF-010, single use. It also confirms the rule text, the LIGHT sentences and that `auth` does not apply |
+| Wording offered | The reviewer found four places where the rule could be clearer, and the owner kept the approved text. (1) Run: uncommitted and new files are counted too, so the report can count its own output. (2) Run: a later commit that changes the application needs a new report; the text implies it. (3) Run: after a squash merge, the pull request leads to the commit of the report. (4) Not finished: it does not say who answers the open points when the reviewer's report is used |
+| Not changed | K024 names neither the rule results nor the report, so a review routed to K024 alone does not show these duties. A pointer was offered and declined with the wording |
 | Versions | K014 3.0.0, K082 7.0.0, K084 7.0.0 (MAJOR: new obligation, wider steps); K099 1.7.3, K100 2.21.1 (PATCH) |
 | Start | Tasks approved after this change is merged |
 | Limits | An instruction: the reviewer can find a missing report, but no program checks for one. Agents that see only `AGENTS.md` do not see this rule, because K014 is not in the adapters |
