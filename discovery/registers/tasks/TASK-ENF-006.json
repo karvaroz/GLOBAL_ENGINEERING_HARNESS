@@ -1,0 +1,68 @@
+{
+  "id": "TASK-ENF-006",
+  "title": "Warn when a change to an application has no report of applicable rules",
+  "objective": "A missing, unusable or outdated report is shown on every pull request, without depending on the agent that made the change",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "GOV-DOD-009 is only an instruction. A reviewer has to notice a missing report",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-005"
+  ],
+  "affected_files": [
+    "kb/tools/check_outputs.py",
+    ".github/workflows/kb-check.yml",
+    "kb/07-checks/check-catalog.md",
+    "kb/01-governance/definition-of-done.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/policy/rule-proof-map.csv",
+    "README.md",
+    "docs/engineering/implementation-plan.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/registers/approvals/APR-ENF-011.json",
+    "discovery/registers/tasks/TASK-ENF-005.json",
+    "discovery/registers/tasks/TASK-ENF-006.json",
+    "discovery/registers/evidence/TASK-ENF-006-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-006-rule-results.md"
+  ],
+  "proposed_solution": "CHK-REPORT-ATTACHED in check_outputs.py, report-only. For each task approved after D-124 that changes an application and is in review or finished, it looks for the report in the evidence of the task, and for the result of U13. With --diff-base it also requires a task in the same change for every changed application file, runs rule_report.py itself with the triggers that the attached report declares, and names each applicable rule that the attached report does not list. The GitHub workflow runs it on each pull request and shows the result as an annotation (--annotate). It proves presence and completeness, never that an answer is right.",
+  "acceptance_criteria": [
+    "A pull request that changes an application file that no task in it covers gets a warning",
+    "A task in review or finished without a report gets a warning, and so does a started task whose files the pull request changes",
+    "A report that is incomplete, cut, or covers the whole project does not count",
+    "A rule that applies to the final change and is not in the attached report is named",
+    "A verified task needs a result for U13; NOT_APPLICABLE needs a reason",
+    "When the check cannot finish it says \"not checked\", and never passes",
+    "A correct task gets no warning, and the message says what was not judged",
+    "The result is shown on the pull request and does not block it"
+  ],
+  "tests": [
+    "check_outputs.py --self-test: one case for each criterion",
+    "The workflow run on the pull request of this task"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --self-test",
+  "risks": [
+    "False warnings: a data file that belongs to a document counts as an application file",
+    "Missed changes: every .md file counts as a document",
+    "A pull request can change the checker that runs on it"
+  ],
+  "regression_risk": "Low: one report-only check and one workflow step. The required job must still finish when the check fails to run",
+  "work_status": "IN_PROGRESS",
+  "design_approval_id": "APR-ENF-001",
+  "approval_id": "APR-ENF-011",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+}

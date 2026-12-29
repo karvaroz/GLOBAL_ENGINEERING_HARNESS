@@ -25,7 +25,7 @@ GOV-DOD-004,K014,definition-of-done,bug-fix or refactor,independent review,,befo
 GOV-DOD-006,K014,definition-of-done,milestone,validated record,owner approval,before release,no check,,define required fields and validate,
 GOV-DOD-007,K014,definition-of-done,every-change,independent review,executed test + owner approval,before done,no check,,add to the reviewer checklist,
 GOV-DOD-008,K014,definition-of-done,every-change,validated record,independent review,before done,no check,,define required fields and validate,
-GOV-DOD-009,K014,definition-of-done,every-change,validated record,independent review,before done,no check,,define required fields and validate,
+GOV-DOD-009,K014,definition-of-done,every-change,validated record,independent review,before done,reports only,CHK-REPORT-ATTACHED,"triage results, then make it block",
 GOV-EVID-001,K012,evidence-and-verification-model,every-run,validated record,independent review,before done,can block,CHK-EVIDENCE-REQUIRED CHK-SCHEMA-VALID,run it at the gate,
 GOV-EVID-002,K012,evidence-and-verification-model,every-run,validated record,independent review,before done,no check,,define required fields and validate,
 GOV-EVID-003,K012,evidence-and-verification-model,every-change,executed test,validated record,before done,can block,CHK-EVIDENCE-REQUIRED,define the test; verifier runs it,

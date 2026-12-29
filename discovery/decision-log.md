@@ -2294,3 +2294,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Start | Tasks approved after this change is merged |
 | Limits | An instruction: the reviewer can find a missing report, but no program checks for one. Agents that see only `AGENTS.md` do not see this rule, because K014 is not in the adapters |
 | Evidence basis (AI-INSTR-004) | `observed`: the command exists and nothing asks an agent to run it (D-123, Limits). That attached reports change behaviour is unproven. No trial ran |
+
+## D-NEXT — Warn when a change to an application has no report of applicable rules (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** the limit of D-124 (no program checks for a report), a draft of the check and a trial on the last 16 merges, `TASK-ENF-006` · **Decision:** "Build with GitHub", with the line "Until 31 Jan 2027: build all six parts in a new pull request; ask before merging", recorded as APR-ENF-011 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Check | CHK-REPORT-ATTACHED in `check_outputs.py`, report-only. K100 lists what it warns about and its limits |
+| Name | The approved draft called it CHK-RULE-REPORT. K100 already uses that name for the report command (D-123), so the check has another one |
+| Where it runs | A step of the `KB check` workflow, on each pull request, as an annotation. An agent that must remember to run a check can skip it too |
+| Steps | K082: the verifier explains each result |
+| Added while building | Every changed application file needs a task whose record is in the same pull request; one unrelated task record would otherwise hide it. A report that was cut or edited does not count. A rule raised only by the records is not compared, because the records are written after the report |
+| Trial before building | A rough version on the last 16 merges, most of them older than the rule: no warning on 4, one report recognised (D-124), a warning on 11. One of the 11 was false: two data files of a design document |
+| Tests | One case for each situation. 32 faults planted in copies, 32 caught |
+| Versions | K100 2.22.0 (MINOR); K014 3.0.1 (PATCH, only the Checks field); K082 8.0.0 (MAJOR: a verifier step widened) |
+| Limits | It only warns. It sees `.md` files as documents. A pull request can change the checker that runs on it. Other projects need the same step in their own workflow. A record with a list field of the wrong type can stop the whole checker, as before; the workflow then says "not checked" |
+| Correction | The record of TASK-ENF-005 said that four wordings were offered and declined. Three were, with the pointer in K024. The fourth, on squash merges, was mentioned but not recommended |
+| Evidence basis (AI-INSTR-004) | `trial`: the rough version on past merges. That warnings change what agents do is unproven |

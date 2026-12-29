@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 7.0.0
+version: 8.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
 related: [K061, K099, K100, K081, K043, K044, K079, K055, K046, K049, K084]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-114, decision-log D-122, decision-log D-124]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-114, decision-log D-122, decision-log D-124, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -176,7 +176,7 @@ Default locations apply only where the project has no owner artifact for that in
 - [ ] Verifier: each marked rule that applies to an application change has a result and its evidence, or is listed as due at a later step, and every result other than PASSED is listed by ID
 - [ ] Verifier: for an application change, the report of applicable rules was run again on the commit under review and compared, and the answers to its open points are confirmed
 - [ ] Verifier: no reviewer is an author, and both are recorded
-- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report
+- [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD, CHK-UI-ROUND and CHK-REPORT-ATTACHED explained in the report
 - [ ] Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded
 - [ ] Both roles: the run's manifest is reconciled and its T10 cleanup report is written (AI-ORCH-009, AI-ORCH-010)
 - [ ] Approver: DONE only by the approver
@@ -298,7 +298,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "Verifier: each marked rule that applies to an application change has a result and its evidence, or is listed as due at a later step, and every result other than PASSED is listed by ID",
     "Verifier: for an application change, the report of applicable rules was run again on the commit under review and compared, and the answers to its open points are confirmed",
     "Verifier: no reviewer is an author, and both are recorded",
-    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report",
+    "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD, CHK-UI-ROUND and CHK-REPORT-ATTACHED explained in the report",
     "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",
     "Both roles: the run's manifest is reconciled and its T10 cleanup report is written (AI-ORCH-009, AI-ORCH-010)",
     "Approver: DONE only by the approver"

@@ -60,6 +60,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 | 2 | [TASK-ENF-003](../../discovery/registers/tasks/TASK-ENF-003.json) Report per project (step B) | One read-only command | M |
 | after TASK-ENF-002 | [TASK-ENF-004](../../discovery/registers/tasks/TASK-ENF-004.json) Apply the approved wording for E1 to E3 (approved until 2027-01-31, [APR-ENF-005](../../discovery/registers/approvals/APR-ENF-005.json)) | Two rules, K058, K084 step, K100, rule map | M |
 | after TASK-ENF-003 | [TASK-ENF-005](../../discovery/registers/tasks/TASK-ENF-005.json) Attach the report to each application change (approved until 2027-01-31, [APR-ENF-009](../../discovery/registers/approvals/APR-ENF-009.json)) | One rule, K082, K084, K099, K100, rule map | S |
+| after TASK-ENF-005 | [TASK-ENF-006](../../discovery/registers/tasks/TASK-ENF-006.json) Warn when a change has no usable report (approved until 2027-01-31, [APR-ENF-011](../../discovery/registers/approvals/APR-ENF-011.json)) | `check_outputs.py`, GitHub workflow, K100, K082, rule map | M |
 
 TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so they run one after the other, in that order. TASK-ENF-002 comes before TASK-ENF-004, which edits its proposal. Each is one pull request. No dates are set.
 

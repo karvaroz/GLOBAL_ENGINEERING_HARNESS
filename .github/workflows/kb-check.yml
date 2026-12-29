@@ -17,9 +17,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0  # the rule report check compares with the base branch
       - name: Install the pinned dev dependencies
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install -r kb/tools/requirements-dev.txt
       - name: Run the KB checks
         run: .venv/bin/python -I kb/tools/kb_check.py
+      - name: Show whether the change has its report of applicable rules
+        # Report-only (K100, CHK-REPORT-ATTACHED): it shows a notice or a warning and never fails the job.
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: |
+          .venv/bin/python -I kb/tools/check_outputs.py --registers discovery/registers \
+            --diff-base "refs/remotes/origin/$BASE_BRANCH" --annotate CHK-REPORT-ATTACHED ||
+            echo "::warning title=CHK-REPORT-ATTACHED::not checked: the check could not run"
