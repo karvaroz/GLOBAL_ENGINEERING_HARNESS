@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-010",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-005"
+  ],
+  "granted_at": "2026-12-29T18:02:30-05:00",
+  "expires_at": "2026-12-29T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Merge as it is\", with the line \"Today only: keep the rule text you approved, get the last records checked, then merge\", in answer to the question \"How should I finish pull request 16?\". Single use. It covers the squash-merge of pull request 16. The message with the question said that either merge answer also confirms three points: GOV-DOD-009 is the text approved in APR-ENF-009; the two sentences added to K084 for LIGHT, which it quoted; and that the change does no sign-in or permission work, so that the trigger auth does not apply. The approver declined the four additions offered with it. granted_at is the system clock when this record was written, because the message time was not available."
+}

@@ -59,6 +59,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 | any time | [TASK-ENF-002](../../discovery/registers/tasks/TASK-ENF-002.json) Draft the exact rule changes for E1 to E3 (step A) | One proposal in `discovery/`; no rule | L |
 | 2 | [TASK-ENF-003](../../discovery/registers/tasks/TASK-ENF-003.json) Report per project (step B) | One read-only command | M |
 | after TASK-ENF-002 | [TASK-ENF-004](../../discovery/registers/tasks/TASK-ENF-004.json) Apply the approved wording for E1 to E3 (approved until 2027-01-31, [APR-ENF-005](../../discovery/registers/approvals/APR-ENF-005.json)) | Two rules, K058, K084 step, K100, rule map | M |
+| after TASK-ENF-003 | [TASK-ENF-005](../../discovery/registers/tasks/TASK-ENF-005.json) Attach the report to each application change (approved until 2027-01-31, [APR-ENF-009](../../discovery/registers/approvals/APR-ENF-009.json)) | One rule, K082, K084, K099, K100, rule map | S |
 
 TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so they run one after the other, in that order. TASK-ENF-002 comes before TASK-ENF-004, which edits its proposal. Each is one pull request. No dates are set.
 

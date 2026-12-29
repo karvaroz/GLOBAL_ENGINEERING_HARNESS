@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 6.0.0
+version: 7.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124]
 supersedes: []
 ---
 
@@ -71,6 +71,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-AUTH-014 | approvals given in a session |
 | GOV-TRC-003 | task traceability |
 | GOV-DOD-007 | results that must pass when an application changes |
+| GOV-DOD-009 | report of applicable rules attached to an application change |
 | GOV-VOC-005 | work status lifecycle |
 | OBS-IR-003 | incidents keep the approval gates |
 
@@ -199,10 +200,12 @@ When it is unclear whether something counts, it counts.
 1. **Find** every place the edit applies to.
 2. **Ask once.** Show the exact edit and the files, and ask the approver to confirm it with an expiry or as "single use" (GOV-AUTH-014).
 3. **Record** the approval (K088) and one task (K091), linked as GOV-TRC-003 requires, with `author`, `acceptance_criteria`, `affected_files`, `depends_on` (empty if none), `tests` (the checks that cover the change) and, where the `ui` facet applies, `interface_change` NONE.
-4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, list the results of the marked rules (GOV-DOD-007), fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
+4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, list the results of the marked rules (GOV-DOD-007), attach the report of applicable rules when the edit changes an application (GOV-DOD-009), fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
 5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level`, `accepted_by` and the `dod` items for review and verification (U3, U4), moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
 
 **Marked rules in LIGHT.** They apply when the edit changes an application. Automatic proofs run as usual. The approver's answer to the diff also answers the marked rules that need a review, and confirms the list of rules left out. A marked rule that only a test can show is NOT_APPLICABLE, because behaviour does not change.
+
+**Report of applicable rules in LIGHT.** The approver, or a read-only session that is not the author's, runs it again and compares the two before the approver answers. The approver's answer also confirms the answers to the open points (GOV-DOD-009).
 
 If a condition stops holding, or an edit can affect what such a test would show, route again as STANDARD.
 
@@ -282,6 +285,7 @@ The last playbook of the track produces the report. For LIGHT it is a K099 T3 re
     "GOV-AUTH-014",
     "GOV-TRC-003",
     "GOV-DOD-007",
+    "GOV-DOD-009",
     "GOV-VOC-005",
     "OBS-IR-003"
   ],

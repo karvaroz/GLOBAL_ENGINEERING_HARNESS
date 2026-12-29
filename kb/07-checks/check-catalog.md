@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.21.0
+version: 2.21.1
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K015, K048]
 related: [K056, K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124]
 supersedes: []
 ---
 
@@ -157,7 +157,7 @@ An area is the group of mandatory rules that share one home document, for exampl
 |---|---|---|
 | Every area | REPORTING | D-120 |
 
-**Rules that get a `rule_result` today:** the rules that GOV-DOD-007 covers. The other mandatory rules join when the report of applicable rules (TASK-ENF-003) is in use. The owner decides that, and the change is recorded here.
+**Rules that get a `rule_result` today:** the rules that GOV-DOD-007 covers. For the other mandatory rules, the task attaches the report of applicable rules (GOV-DOD-009). The owner decides when they get results too, and the change is recorded here.
 
 **Working proof.** This is only the bar for ENFORCED. It does not decide a `rule_result`. A proof works when all of these are true:
 
