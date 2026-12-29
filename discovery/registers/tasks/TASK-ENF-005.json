@@ -1,0 +1,64 @@
+{
+  "id": "TASK-ENF-005",
+  "title": "Attach the report of applicable rules to each task that changes an application",
+  "objective": "No mandatory rule that applies to a change is left out of sight: the task shows the full list before its review",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "The report exists, but nothing tells an agent to run it",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-003",
+    "TASK-ENF-004"
+  ],
+  "affected_files": [
+    "kb/01-governance/definition-of-done.md",
+    "kb/07-checks/check-catalog.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/06-schemas/report-templates.md",
+    "kb/policy/rule-proof-map.csv",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md",
+    "discovery/registers/approvals/APR-ENF-009.json",
+    "discovery/registers/tasks/TASK-ENF-005.json",
+    "discovery/registers/evidence/TASK-ENF-005-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-005-rule-results.md"
+  ],
+  "proposed_solution": "New rule GOV-DOD-009 with the text approved in APR-ENF-009, checklist item U13, and a pointer in each step where an author or reviewer works: K082, K084 (LIGHT) and K099. K100 says that the other mandatory rules get no result yet. No program checks the rule.",
+  "acceptance_criteria": [
+    "GOV-DOD-009 has the approved text, word for word",
+    "K082, K084 LIGHT and K099 name the report at the step where it is made, compared and shown",
+    "K100 no longer says that the other rules join when the report is in use",
+    "The rule map, README counts and skill blocks agree with the new rule",
+    "The command runs on this change, and its report is attached with its open points answered"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Comparison of the rule text with the approved draft"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "An instruction only: a missing report is found by the reviewer, not by a program",
+    "Long reports may be attached without being read"
+  ],
+  "regression_risk": "Medium: adds a step to every later task that changes an application. Rollback: revert the pull request",
+  "work_status": "IN_PROGRESS",
+  "design_approval_id": "APR-ENF-001",
+  "approval_id": "APR-ENF-009",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+}

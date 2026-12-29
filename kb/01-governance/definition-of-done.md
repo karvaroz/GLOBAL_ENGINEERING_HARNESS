@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ D05 names a Definition of Done twice (§4 #22, §11 "Establish a clear Definitio
 
 The work-status lifecycle (GOV-VOC-005) already says **when** a task may move to VERIFIED and DONE. This document says **what must be true** first: a universal checklist for every task, plus extra items per `task_type` (K013).
 
-Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122).
+Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-NEXT).
 
 ## How the checklist relates to other rules
 
@@ -45,6 +45,7 @@ Most checklist items are not new obligations. They point to the rule that alread
 | U10 | Registers updated in place (findings, decisions, waivers, debt) | GOV-PRIN-019 |
 | U11 | Limitations and unverified items are reported | GOV-PRIN-020 |
 | U12 | Application changes: each marked rule has a result that lets the task advance, or is due at a later step. The item's note lists by ID every rule whose result is not PASSED, with the reason, and every rule due later | GOV-DOD-007, GOV-DOD-008 |
+| U13 | Application changes: a complete report of applicable rules is attached, and its open points are answered | GOV-DOD-009 |
 
 ### Extra items per task type
 
@@ -178,6 +179,24 @@ Each rule in the scope that K100 states gets one `rule_result` (K013) when it ap
 - **Origin:** decision
 - **Status:** approved
 - **Verification:** The rule IDs whose result is not PASSED or is due later are the same in the task, the report and the pull request, and no summary counts them as passed; K100 gives the state of each area.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+
+### GOV-DOD-009 · MUST
+
+When a task builds or changes an application, the report of applicable rules (`kb/tools/rule_report.py` with `--base`) is attached to the task before its review.
+
+- **Run.** The author runs it on the last commit that changes the application, and declares with `--trigger` each trigger that applies but that files cannot show. The report is stored unchanged as evidence, with its command and commit, and linked in the task and the pull request.
+- **Open points.** The author answers each one: every technology without a profile, every file that no pattern explains, and every trigger that was not raised although the request suggests it. Points with the same reason may share one answer.
+- **Reviewer.** A reviewer who is not the author runs it again on the commit under review, compares the two reports, and confirms the answers.
+- **Not finished.** A report that is missing, marked INCOMPLETE or ended with exit code 2 does not count. The task is not VERIFIED until a complete one exists. An author who cannot run the command says so, and the reviewer's run is attached instead.
+- **Meaning.** The report shows which rules apply. It is never evidence that a rule is met. The marked rules get their results under GOV-DOD-007. The other rules get no `rule_result` yet.
+
+- **Concepts:** C063
+- **Sources:** docs/design/rule-enforcement.md §9; decision-log D-122, D-NEXT
+- **Origin:** decision
+- **Status:** approved
+- **Verification:** The task links a complete report with its command and commit; every open point has an answer; the reviewer's own run on the commit under review shows the same rules, or the difference is explained.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 

@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-009",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-005"
+  ],
+  "granted_at": "2026-12-29T17:30:01-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Approve it\", with the line \"Until 31 Jan 2027: I apply these edits in a new pull request and ask before merging\", in answer to \"Approve this wording?\". The question followed the full text of GOV-DOD-009 and a table of the other edits: K014 item U13, the K100 sentence on rule results, the author's and verifier's steps in K082, the LIGHT step in K084, the K099 link, the rule-map row and the README counts, for tasks approved after the merge. granted_at is the system clock when this record was written, because the message time was not available. Merging needs the approver's separate word."
+}

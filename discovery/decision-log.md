@@ -2275,3 +2275,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | K100 2.21.0 (MINOR) |
 | Limits | Patterns are judgement and can miss a trigger. They are wide: on two real projects, a change of 46 and one of 59 files matched about 320 to 330 of the 441 rules. The command reads no results. Nothing makes an agent run it yet. A whole project of 2,000 files takes about half a minute. Not seen: files that git ignores, work inside a submodule, and a file mode or line endings changed but not staged. A file that git stores in another form, for example with Git LFS, is reported as changed although it may not be. A base branch that exists only on the origin, and whose name could be a short commit ID (only 0-9 and a-f), can be taken for that commit; the report then shows a commit ID and not a branch name. A tag named `HEAD`, or like the full ID of the base commit, makes the report stop as incomplete |
 | Open | From when each task lists all mandatory rules, and not only the assessment rules (K100, "Rules that get a `rule_result` today"). The owner decides |
+
+## D-NEXT — Attach the report of applicable rules to each application change (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** the open question of D-123, `TASK-ENF-005` · **Decision:** "Attach report first", then "Approve it", with the line "Until 31 Jan 2027: I apply these edits in a new pull request and ask before merging", recorded as APR-ENF-009 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Rule | GOV-DOD-009 in K014, with checklist item U13. Results stay limited to the 63 marked rules (GOV-DOD-007). The other mandatory rules are shown in the attached report and get no result yet |
+| Steps | K082: the author attaches the report, and the verifier runs it again and compares. K084: the same for LIGHT. K099: T3 links it |
+| Added while applying | K084 says who runs the report again in LIGHT, where the approver is the reviewer: the approver, or a read-only session that is not the author's |
+| Versions | K014 3.0.0, K082 7.0.0, K084 7.0.0 (MAJOR: new obligation, wider steps); K099 1.7.3, K100 2.21.1 (PATCH) |
+| Start | Tasks approved after this change is merged |
+| Limits | An instruction: the reviewer can find a missing report, but no program checks for one. Agents that see only `AGENTS.md` do not see this rule, because K014 is not in the adapters |
+| Evidence basis (AI-INSTR-004) | `observed`: the command exists and nothing asks an agent to run it (D-123, Limits). That attached reports change behaviour is unproven. No trial ran |
