@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-003",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-001"
+  ],
+  "granted_at": "2026-12-29T14:47:05-05:00",
+  "expires_at": "2026-12-29T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Option chosen: \"Merge it\", with the line \"This pull request only, squash-merged, today only. From then on, any pull request here that adds a mandatory rule must also add its row to the map.\", in answer to a question that named pull request 12, decision number D-121, a recheck of the last commit and passing checks. granted_at is the system clock when this record was written, because the message time was not available. Single use: covers the squash merge of pull request 12 only."
+}

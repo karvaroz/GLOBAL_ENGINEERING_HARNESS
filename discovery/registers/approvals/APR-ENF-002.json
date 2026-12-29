@@ -1,0 +1,11 @@
+{
+  "id": "APR-ENF-002",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-001",
+    "TASK-ENF-002"
+  ],
+  "granted_at": "2026-12-29T14:29:40-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Option chosen: \"Both\", with the line \"Both tasks until 31 Jan 2027, in two separate pull requests; ask before merging\", in answer to \"Which planned task should I build first?\". granted_at is the system clock when this record was written, because the message time was not available. Covers building both tasks as their records describe, pushing their branches and opening two pull requests. Merging needs the approver's word for each pull request. TASK-ENF-002 changes no rule."
+}

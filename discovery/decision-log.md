@@ -2221,3 +2221,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Merge approval | "Merge it", with the line "Today only: assign the decision number, recheck, then squash-merge. Build nothing", in answer to "What should I do with pull request 11?". Expires 2026-12-29 23:59 local, consumed by this merge. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T14:28:11-05:00), because the message time was not available |
 | ID | D-120, assigned before merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Published by pull request 11 |
+
+## D-121 — The rule map is in the knowledge base, with a check that keeps it complete (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `TASK-ENF-001`, `docs/design/rule-enforcement.md` step A · **Decision:** "Both", with the line "Both tasks until 31 Jan 2027, in two separate pull requests; ask before merging", recorded as APR-ENF-002 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| `kb/policy/` | `rule-proof-map.csv` and `rule-triggers.csv` moved from `docs/design/`, content unchanged |
+| `kb/tools/kb_check.py` | CHK-KB-RULE-PROOF: fails when a mandatory rule has no row or more than one, or when a row has an unknown value, a wrong document or a state that differs from K100. Its self-test plants 44 problems |
+| K100 2.18.0 → 2.19.0 | The new check, and a State column that marks the 11 checks K100 already described as not implemented. No mode changed |
+| `README.md` | Layout, the check, and what adding a mandatory rule or a check now needs |
+| Blocking from the start | A structural check of the knowledge base, like the others in group A; its first run on the real map had no error. It stops pull requests in this repository only |
+| Found by the check | Six rules name five checks that K100 does not have (proposal in TASK-ENF-002). 77 rules name other checks than K100 links to them; listed as a warning, not corrected here |
+| Accepted by the approver | Criterion 3 of the task is met for the map only: trigger definitions stay as short prose. Merging pull request 12 is approved in APR-ENF-003 |
+| Limits | Trigger definitions are short prose: the check finds rule text copied into them, but not any other text. It is not a secret scanner. It shows that every rule has a classification, not that the classification is right, and it enforces no rule in any project |
+| Evidence basis (AI-INSTR-004) | `observed` for the gap (rules could be added without a proof). No trial ran |

@@ -451,6 +451,259 @@ def assign_decision_id(root, new_id, main_logs=None):
     return list(texts)
 
 
+# Rule map (DESIGN-ENF-001, TASK-ENF-001): kb/policy/rule-proof-map.csv holds one row per mandatory rule and rule-triggers.csv
+# defines when rules apply. Map cells hold only known values, IDs and check names. Trigger definitions are short prose, checked for
+# copied rule text, which stays in its own document (GOV-SSOT-001).
+MAP_COLUMNS = ('rule_id', 'kb_doc', 'standard', 'applies_when', 'proof', 'also_needs', 'blocks', 'state_today', 'existing_checks',
+               'work_needed', 'assess_rule_when_building')
+MAP_PROOFS = {'gateway control', 'automatic check', 'executed test', 'validated record', 'independent review', 'owner approval'}
+MAP_VALUES = {
+    'proof': MAP_PROOFS,
+    'blocks': {'before work starts', 'before design approval', 'during the run', 'before done', 'before release',
+               'before a report is accepted', 'on a schedule', 'before an incident closes'},
+    'work_needed': {'run it at the gate', 'triage results, then make it block', 'gateway runs it itself', 'build the check',
+                    'build into the gateway', 'define the test; verifier runs it', 'define required fields and validate',
+                    'add to the reviewer checklist', 'add an owner gate'},
+    'assess_rule_when_building': {'', 'result must pass', 'analysis complete, findings settled'},
+}
+# Checks that rules name and K100 does not have (TASK-ENF-002 proposes what to do). Any other unknown name is an error.
+MAP_CHECKS_TO_SETTLE = {'CHK-READONLY-NO-WRITES', 'CHK-DELETION-NAMED-APPROVAL', 'CHK-PROD-EVIDENCE-SOURCE', 'CHK-REVIEWER-NOT-AUTHOR',
+                        'CHK-FIX-HAS-REGRESSION-TEST'}
+
+
+def csv_rows(name, text, columns, errs):
+    """Rows under the expected header; [] with an entry in errs when the text cannot be used."""
+    try:
+        table = list(csv.reader(text.splitlines()))
+    except csv.Error as x:
+        errs.append(f'{name}: not readable as CSV: {x}')
+        return []
+    if not table or tuple(table[0]) != columns:
+        errs.append(f"{name}: columns differ from {', '.join(columns)}")
+        return []
+    return table[1:]
+
+
+def catalog_rule_checks(k100_text):
+    """K100: ({check: (mode, built)}, {rule: checks}, problems). Only groups B and C have the Rule and State columns.
+    A short "-003" takes the prefix of the ID before it."""
+    checks, links, errs, hdr = {}, {}, [], None
+    for line in k100_text.splitlines():
+        if not line.startswith('|'):
+            hdr = None
+            continue
+        cells = [c.strip() for c in re.split(r'(?<!\\)\|', line)[1:-1]]
+        if not cells:
+            errs.append(f'K100: table line without cells: {line[:40]!r}')
+            continue
+        if cells[0] == 'Check':
+            hdr = cells
+            if 'Mode' not in hdr:
+                errs.append('K100: a check table has no Mode column')
+                hdr = None
+                continue
+            if 'Rule' in hdr and hdr[-1] != 'State':
+                errs.append('K100: a rule check table has no State column at its end')
+                hdr = None
+            continue
+        if not hdr or not cells[0].startswith('CHK-'):
+            continue
+        name = cells[0]
+        if name in checks:
+            errs.append(f'K100 {name}: listed more than once')
+        if len(cells) != len(hdr):
+            errs.append(f'K100 {name}: {len(cells)} cells instead of {len(hdr)}')
+            continue
+        if 'Rule' not in hdr:
+            checks[name] = (cells[hdr.index('Mode')].replace('*', '').lower(), True)
+            continue
+        if cells[-1] not in ('—', 'Not built'):
+            errs.append(f"K100 {name}: State must be '—' or 'Not built'")
+            continue
+        checks[name] = (cells[hdr.index('Mode')].replace('*', '').lower(), cells[-1] != 'Not built')
+        prefix, last, to = '', 0, False
+        for m in re.finditer(r'\b([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-)(\d{3})\b|(?<![A-Z0-9])-(\d{3})\b|…', cells[hdr.index('Rule')]):
+            if m.group() == '…':
+                to = True
+                continue
+            prefix, n = m.group(1) or prefix, int(m.group(2) or m.group(3))
+            for k in range(last + 1 if to else n, n + 1):
+                links.setdefault(f'{prefix}{k:03d}', set()).add(name)
+            last, to = n, False
+    return checks, links, errs
+
+
+def map_state(names, checks):
+    """state_today of a rule, from the modes K100 gives its checks."""
+    if not names:
+        return 'no check'
+    known = [checks[n] for n in names if n in checks]
+    if not known:
+        return 'check not in catalog'
+    modes = [mode for mode, built in known if built]
+    if not modes:
+        return 'listed, not built'
+    if any(m.startswith(('blocking', 'same')) for m in modes):
+        return 'can block'
+    if any('own ci mode' in m for m in modes):
+        return 'follows project CI'
+    if all('permanently' in m or m.startswith('never blocking') for m in modes):
+        return 'reports only, permanently'
+    return 'reports only'
+
+
+def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text):
+    """(errors, notes) for the rule map. rules: parse_rules() rows with doc and doc_id; approved: IDs of approved documents."""
+    checks, links, errs = catalog_rule_checks(k100_text)
+    notes, differ, triggers, seen, used = [], [], set(), set(), set()
+    def words(t):
+        return re.findall(r"[a-z0-9']+", t.lower())
+    grams = {' '.join(w[i:i + 10]) for r in rules for w in [words(r['statement'])] for i in range(len(w) - 9)}
+    short = [f" {' '.join(w)} " for r in rules for w in [words(r['statement'])] if 0 < len(w) < 10]
+    for row in csv_rows('rule-triggers.csv', trigger_text, ('trigger', 'applies_when', 'detected_from'), errs):
+        name = row[0] if row else ''
+        if len(row) != 3 or not all(c.strip() for c in row) or not re.fullmatch(r'[a-z0-9:-]+', name) or name in triggers:
+            errs.append(f'trigger {name!r}: repeated, badly named, or not three filled cells')
+        w = words(' '.join(row[1:]))
+        if any(' '.join(w[i:i + 10]) in grams for i in range(len(w) - 9)) or any(t in f" {' '.join(w)} " for t in short):
+            errs.append(f'trigger {name!r}: contains rule text')
+        triggers.add(name)
+    must = {r['id']: r for r in rules if r['level'] == 'MUST' and r['doc_id'] in approved and r['fields'].get('Status') == 'approved'}
+    for cells in csv_rows('rule-proof-map.csv', map_text, MAP_COLUMNS, errs):
+        rid = cells[0] if cells else ''
+        if len(cells) != len(MAP_COLUMNS):
+            errs.append(f'{rid or "empty line"}: {len(cells)} cells instead of {len(MAP_COLUMNS)}')
+            seen.add(rid)
+            continue
+        row = dict(zip(MAP_COLUMNS, cells))
+        if rid in seen:
+            errs.append(f'{rid}: more than one row')
+            continue
+        seen.add(rid)
+        rule = must.get(rid)
+        if not rule:
+            errs.append(f'{rid}: not an approved mandatory rule')
+            continue
+        own = set(split_list(rule['fields'].get('Checks', '')))
+        both = own | links.get(rid, set())
+        want = {'kb_doc': rule['doc_id'], 'standard': rule['doc'].split('/')[-1][:-3], 'existing_checks': ' '.join(sorted(both)),
+                'state_today': map_state(both, checks)}
+        errs += [f'{rid}: {k} is {row[k]!r}, expected {v!r}' for k, v in want.items() if row[k] != v]
+        errs += [f'{rid}: unknown {k} {row[k]!r}' for k, ok in MAP_VALUES.items() if row[k] not in ok]
+        more = row['also_needs'].split(' + ') if row['also_needs'] else []
+        if set(more) - MAP_PROOFS or len({row['proof'], *more}) != len(more) + 1:
+            errs.append(f"{rid}: also_needs {row['also_needs']!r} has an unknown or repeated proof")
+        when = row['applies_when'].split(' or ')
+        if set(when) - triggers or len(set(when)) != len(when):
+            errs.append(f"{rid}: applies_when {row['applies_when']!r} has an undefined, empty or repeated trigger")
+        used |= set(when)
+        gone = sorted(both - set(checks))
+        errs += [f'{rid}: check {n} is not in K100' for n in gone if n not in MAP_CHECKS_TO_SETTLE]
+        if gone:
+            notes.append(f"{rid} names {', '.join(gone)}, not in K100")
+        elif own != links.get(rid, set()):
+            differ.append(rid)
+    errs += [f'{i}: no row; add its proof, trigger and blocking point' for i in sorted(set(must) - seen)]
+    errs += [f'trigger {t}: defined but not used' for t in sorted(triggers - used)]
+    if differ:
+        notes.append(f"{len(differ)} rules whose Checks field and K100 differ: {', '.join(differ)}")
+    return errs, notes
+
+
+def _rule_proof_selftest():
+    """Plants one problem at a time in a small map; each must be the reason for a failure, and the clean map must pass."""
+    k100 = ('| Check | Checks | Before D-40 | Mode | Condition |\n|---|---|---|---|---|\n| CHK-KB-A | x | — | Blocking | — |\n\n'
+            '| Check | Rule | Before D-40 | Mode | Condition | State |\n|---|---|---|---|---|---|\n'
+            '| CHK-ONE | GOV-X-001, -003 | — | **Blocking** | — | — |\n| CHK-TWO | GOV-X-002 | — | Report-only | — | Not built |\n')
+    def rule(i, checks='—', level='MUST'):
+        return {'id': i, 'level': level, 'doc_id': 'K900', 'doc': '01-governance/x-doc.md', 'fields': {'Status': 'approved', 'Checks': checks},
+                'statement': 'One two three four five six seven eight nine ten eleven.'}
+    rules = [rule('GOV-X-001', 'CHK-ONE'), rule('GOV-X-002', 'CHK-TWO'), rule('GOV-X-003', 'CHK-ONE'), rule('GOV-X-004'), rule('GOV-X-005', 'CHK-READONLY-NO-WRITES'), rule('GOV-X-007', 'CHK-KB-A'),
+             rule('GOV-X-006', level='SHOULD')]
+    short = dict(rule('GOV-X-006', level='SHOULD'), statement='Check every endpoint.')
+    hdr = ','.join(MAP_COLUMNS) + '\n'
+    rows = ['GOV-X-001,K900,x-doc,every-run,automatic check,,before done,can block,CHK-ONE,run it at the gate,',
+            'GOV-X-002,K900,x-doc,every-run or api,automatic check,independent review,before done,"listed, not built",CHK-TWO,build the check,result must pass',
+            'GOV-X-003,K900,x-doc,api,validated record,,before release,can block,CHK-ONE,run it at the gate,',
+            'GOV-X-004,K900,x-doc,api,independent review,,before done,no check,,add to the reviewer checklist,',
+            'GOV-X-005,K900,x-doc,api,owner approval,,before done,check not in catalog,CHK-READONLY-NO-WRITES,add an owner gate,',
+            'GOV-X-007,K900,x-doc,api,automatic check,,before done,can block,CHK-KB-A,run it at the gate,']
+    trig = 'trigger,applies_when,detected_from\nevery-run,Any run,Run record\napi,K084 facet,Path rules\n'
+    def run(rs=rows, t=trig, k=k100, ru=rules, h=hdr, ok=('K900',)):
+        try:
+            return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, set(ok), k)
+        except Exception as x:  # bad input must be reported, not end the whole run
+            return [f'crash: {x}'], []
+    def edit(n, a, b):
+        assert a in rows[n]
+        return rows[:n] + [rows[n].replace(a, b, 1)] + rows[n + 1:]
+    errs = []
+    clean, notes = run()
+    if clean:
+        errs.append(f'the clean map is rejected: {clean[0]}')
+    if not any('GOV-X-005' in n for n in notes):
+        errs.append('a check missing from K100 is not listed')
+    if not any('GOV-X-001' in n for n in run(ru=[rule('GOV-X-001')] + rules[1:])[1]):
+        errs.append("a rule whose Checks field differs from K100 is not listed")
+    if any('GOV-X-003' in n for n in notes):
+        errs.append('a short "-003" in K100 does not take the prefix before it')
+    if run(ru=[rule('GOV-X-001')] + rules[1:])[0]:
+        errs.append('a check that only K100 links to a rule is not accepted')
+    for want, *modes in (('can block', 'same as before'), ('follows project CI', "the project's own ci mode"), ('reports only, permanently', 'report-only, permanently'),
+                         ('reports only, permanently', 'never blocking'), ('reports only', 'report-only', 'never blocking')):
+        got = map_state({str(n) for n in range(len(modes))}, {str(n): (m, True) for n, m in enumerate(modes)})
+        if got != want:
+            errs.append(f'modes {modes} give {got!r}, expected {want!r}')
+    planted = {
+        'missing row': (run(rows[1:]), 'GOV-X-001'),
+        'repeated row': (run(rows + rows[:1]), 'GOV-X-001'),
+        'unknown rule': (run(rows + [rows[3].replace('GOV-X-004', 'GOV-X-999')]), 'GOV-X-999'),
+        'row for a SHOULD rule': (run(rows + [rows[3].replace('GOV-X-004', 'GOV-X-006')]), 'GOV-X-006'),
+        'wrong document': (run(edit(0, 'K900', 'K901')), 'kb_doc'),
+        'wrong standard': (run(edit(0, 'x-doc', 'y-doc')), 'standard'),
+        'unknown trigger': (run(edit(0, 'every-run', 'whenever')), 'whenever'),
+        'no trigger': (run(edit(3, ',api,', ',,')), 'applies_when'),
+        'repeated trigger in a row': (run(edit(1, 'every-run or api', 'api or every-run or api')), 'applies_when'),
+        'unknown proof': (run(edit(0, 'automatic check', 'trust me')), 'proof'),
+        'unknown second proof': (run(edit(1, 'independent review', 'a promise')), 'also_needs'),
+        'same proof twice': (run(edit(1, 'independent review', 'automatic check')), 'also_needs'),
+        'unknown blocking point': (run(edit(0, 'before done', 'some day')), 'blocks'),
+        'unknown work': (run(edit(0, 'run it at the gate', 'later')), 'work_needed'),
+        'unknown assessment value': (run(edit(1, 'result must pass', 'maybe')), 'assess_rule_when_building'),
+        'unknown check': (run(edit(3, 'no check,,', 'no check,CHK-NOPE,')), 'existing_checks'),
+        'check left out': (run(edit(0, 'CHK-ONE', '')), 'existing_checks'),
+        'state better than K100': (run(edit(1, '"listed, not built"', 'can block')), 'state_today'),
+        'mode changed in K100': (run(k=k100.replace('**Blocking**', 'Report-only')), 'state_today'),
+        'check now in K100': (run(k=k100 + '| CHK-READONLY-NO-WRITES | GOV-X-005 | — | Report-only | — | — |\n'), 'state_today'),
+        'K100 without its State column': (run(k=k100.replace(' State |', '')), 'no State column'),
+        'unknown State in K100': (run(k=k100.replace('Not built', 'Soon')), 'State must be'),
+        'unused trigger': (run(t=trig + 'ghost,Never,Nowhere\n'), 'ghost'),
+        'repeated trigger': (run(t=trig + 'api,K084 facet,Path rules\n'), 'api'),
+        'empty trigger definition': (run(t=trig.replace('Any run,', ',')), 'every-run'),
+        'rule text in a trigger': (run(t=trig.replace('Any run', 'One two three four five six seven eight nine ten eleven')), 'rule text'),
+        'short rule text in a trigger': (run(t=trig.replace('Any run', 'Now check every endpoint, always'), ru=rules[:-1] + [short]), 'rule text'),
+        'changed trigger header': (run(t=trig.replace('detected_from', 'found_in')), 'columns'),
+        'extra trigger cell': (run(t=trig.replace('Run record', 'Run record,more')), 'three filled cells'),
+        'badly named trigger': (run([x.replace('every-run', 'Every run') for x in rows], t=trig.replace('every-run', 'Every run')), 'three filled cells'),
+        'oversized cell': (run(t=trig.replace('Any run', 'x' * 140000)), 'rule-triggers.csv'),
+        'oversized map cell': (run(edit(0, 'every-run', 'x' * 140000)), 'rule-proof-map.csv'),
+        'row of an unapproved document': (run(ok=()), 'GOV-X-001: not an approved'),
+        'row of an unapproved rule': (run(ru=[dict(rules[0], fields={'Status': 'draft', 'Checks': 'CHK-ONE'})] + rules[1:]), 'GOV-X-001: not an approved'),
+        'misspelled check in a rule and its row': (run(edit(3, 'no check,,', 'check not in catalog,CHK-TYPO,'), ru=rules[:3] + [rule('GOV-X-004', 'CHK-TYPO')] + rules[4:]), 'CHK-TYPO'),
+        'range in K100': (run(k=k100.replace('GOV-X-001, -003', 'GOV-X-001…-003')), 'GOV-X-002: existing_checks'),
+        'K100 table without its Mode column': (run(k=k100.replace('| Mode |', '| Kind |')), 'no Mode column'),
+        'lone bar in K100': (run(k=k100 + '|\n'), 'K100'),
+        'short row in a KB check table': (run(k=k100.replace('| CHK-KB-A | x | — | Blocking | — |', '| CHK-KB-A | x |')), 'K100 CHK-KB-A'),
+        'check listed twice in K100': (run(k=k100 + '| CHK-ONE | GOV-X-001 | — | **Blocking** | — | — |\n'), 'K100 CHK-ONE'),
+        'changed map header': (run(h=hdr.replace('blocks', 'gate')), 'columns'),
+        'extra cell': (run([rows[0] + ',Some rule text'] + rows[1:]), 'cells'),
+        'empty map': (run([]), 'GOV-X-001'),
+        'new mandatory rule': (run(ru=rules + [rule('GOV-X-008')]), 'GOV-X-008'),
+    }
+    errs += [f'{name} not caught' for name, ((e, _), word) in planted.items() if not any(word in x for x in e)]
+    return errs
+
+
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
@@ -1148,6 +1401,27 @@ def main():
         else:
             _errs = readme_count_errors(open(_rm, encoding='utf-8').read(), _counts)
             rep.add('CHK-KB-README-COUNTS', 'FAIL' if _errs else 'PASS', '; '.join(_errs) or f'{len(_counts)} README counts match the KB')
+
+    # --- Rule map (DESIGN-ENF-001): every approved mandatory rule has one row with its proof, trigger and blocking point ---
+    _texts = []
+    for _n in ('rule-proof-map.csv', 'rule-triggers.csv'):
+        _p = os.path.join(kb, 'policy', _n)
+        if os.path.exists(_p):
+            with open(_p, encoding='utf-8', newline='') as _f:
+                _texts.append(_f.read())
+    _probs = _rule_proof_selftest()
+    if _probs:
+        rep.add('CHK-KB-RULE-PROOF', 'FAIL', 'self-test: ' + '; '.join(_probs[:10]))
+    elif len(_texts) != 2:
+        rep.add('CHK-KB-RULE-PROOF', 'FAIL', 'kb/policy/rule-proof-map.csv or rule-triggers.csv missing')
+    else:
+        _ok = {i for i, fm in doc_fm.items() if fm.get('status') == 'approved'}
+        _errs, _notes = rule_proof_problems(*_texts, rules, _ok, bodies.get('07-checks/check-catalog.md', ''))
+        if _errs:
+            rep.add('CHK-KB-RULE-PROOF', 'FAIL', '; '.join(_errs[:10]) + (f' and {len(_errs) - 10} more' if len(_errs) > 10 else ''))
+        else:
+            rep.add('CHK-KB-RULE-PROOF', 'WARN' if _notes else 'PASS', f"{len(_texts[0].splitlines()) - 1} mandatory rules have one valid row each"
+                    + (f"; check names to settle: {'; '.join(_notes)}" if _notes else ''), blocking=False)
 
     # --- Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4): assigned at merge ---
     _probe = [len(PLACEHOLDER.findall(t)) for t in ('decision-log D-NEXT]', 'use `D-NEXT` here', 'D-NEXTX', '(D-NEXT, G1)')]
