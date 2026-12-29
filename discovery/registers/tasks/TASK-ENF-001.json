@@ -58,6 +58,7 @@
   "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
   "approval_id": "APR-ENF-002",
   "authors": [
+    "design session 2026-12-29 (brave-maxwell-c83e04)",
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
   "description": "Not corrected here, only listed by the check as a warning: 6 rules name 5 checks that K100 does not have, and 77 rules have a Checks field that differs from K100. The wording for the 5 names is drafted in TASK-ENF-002. Criterion 3 is met for the map file: its cells accept only known values, IDs and check names. It is only partly met for rule-triggers.csv, whose definitions are prose by design: a copied rule is caught (a short rule in full, or ten words in a row of a longer one), other text is not. The approver accepted this on 2026-12-29, recorded 2026-12-29T14:47:05-05:00 (system clock), in answer to a separate question in the session: \"Accept\", with the line \"The descriptions stay readable. I record your answer in the task as your decision, and it can then be marked verified.\"",

@@ -44,6 +44,7 @@
   "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
   "approval_id": "APR-ENF-002",
   "authors": [
+    "design session 2026-12-29 (brave-maxwell-c83e04)",
     "implementing session 2026-12-29 (brave-maxwell-c83e04)",
     "drafting subagent of that session"
   ],
