@@ -111,7 +111,7 @@
         "\\b(insertInto|selectFrom|updateTable|deleteFrom)\\(|\\bcreateQueryBuilder\\(|\\bInjectRepository\\b",
         "\\b(SaveChanges(Async)?|ExecuteSql\\w*)\\(|\\bRepo\\.\\w+\\(|\\bselect\\(\\s*\\w+",
         "\\bredis\\.(set|get|hset|del|expire)\\w*\\(",
-        "\\.(insert|upsert)\\(\\s*[\\w.\"\\']+\\s*[,)]",
+        "\\.(insert|upsert)\\(\\s*(?!\\d)[\\w.\"\\']+\\s*[,)]",
         "\\b(put|get|update|delete|batch_write)_item\\(|\\bto_sql\\(|\\bread_sql\\w*\\(|\\bTypeOrmModule\\b"
       ],
       "packages": [
@@ -167,7 +167,7 @@
         "(LAContext|ASAuthorization\\w*|BiometricPrompt|FirebaseAuth)\\b",
         "(?-i:MemberRole)",
         "\\bclave\\b",
-        "\\b(status_?code|abort|status|http_response_code|sendStatus)\\s*[=(:]\\s*40[13]\\b|\\b(Err)?(Forbidden|Unauthorized)\\w*|\\bAllowAnonymous\\b",
+        "\\b(status_?code|abort|status|http_response_code|sendStatus)[\"\\']?\\s*[=(:]\\s*40[13]\\b|\\b(Err|Status|HTTP_(40[13]_)?)?(Forbidden|Unauthorized)\\w*|\\bAllowAnonymous\\b",
         "\\.(role|rol)\\b\\s*[=!]==?|\\brol\\s*[=!]==?"
       ],
       "packages": [
@@ -219,7 +219,7 @@
         "[\"\\'`]https?://(?!(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\]|www\\.w3\\.org|json-schema\\.org|schema\\.org)\\b)",
         "(from|require\\(|import)\\s*\\(?[\"\\'](axios|got|ky|twilio|resend|nodemailer|stripe|@(aws-sdk|sendgrid|slack|google-cloud|azure|octokit|hubspot|sentry|stripe)/)",
         "\\b(boto3|XMLHttpRequest|URLSession|OkHttpClient|Retrofit|Alamofire|PHPMailer)\\b|\\$\\.(ajax|get|post)\\(|\\bHttp::|\\bmail\\(|\\bSentry\\.",
-        "@(GET|POST|PUT|PATCH|DELETE)\\([\"\\'][^)]{0,200}\\)\\s*(suspend\\s+)?fun\\b|\\bamqp\\."
+        "@(GET|POST|PUT|PATCH|DELETE)\\([\"\\'][^)]{0,200}\\)\\s*(@\\w+(\\([^)]{0,200}\\))?\\s*){0,5}(suspend\\s+)?fun\\b|\\bamqp\\."
       ],
       "packages": [
         "^(axios|got|ky|node-fetch|undici|requests|httpx|aiohttp|urllib3|twilio|resend|nodemailer|stripe|boto3|guzzlehttp/guzzle|googleapis)$",

@@ -21,7 +21,7 @@ Git may update time stamps inside .git when the index is split or sparse.
 Exit code 0 for a finished report. Exit code 2 when something could not be read or the time limit was reached; a
 report printed then is marked INCOMPLETE. Standard library only.
 """
-import argparse, collections, csv, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, threading, time
+import argparse, collections, csv, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, threading, time, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
@@ -42,7 +42,7 @@ SCRIPTS = {'python': 'py', 'ruby': 'rb', 'node': 'js', 'deno': 'ts', 'php': 'php
 SUBMODULE, LINK = '160000', '120000'  # git's file modes
 SEPARATE = 'separate repository: run the report there too'
 TIME_LIMIT = 600  # seconds
-SPARSE = 'not on disk because of a git flag, stored version read'
+SPARSE = 'not on disk because of a git flag'
 PROJECT_LIST = 40
 
 
@@ -136,6 +136,14 @@ def file_type(rel):
     return os.path.splitext(os.path.basename(rel))[1].lstrip('.').lower()
 
 
+def blob_id(like, size, parts):
+    """The name git gives to this content, with the same kind of hash as `like`."""
+    h = (hashlib.sha256 if len(like) == 64 else hashlib.sha1)(b'blob %d\0' % size)
+    for x in parts:
+        h.update(x)
+    return h.hexdigest()
+
+
 class Project:
     """The project's files. git only lists files and reads stored versions; this class compares them with the disk.
 
@@ -189,7 +197,8 @@ class Project:
         with tempfile.TemporaryFile() as err:
             try:
                 with subprocess.Popen(['git', '-C', self.root, '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null',
-                                       '-c', 'core.commitGraph=false', '-c', 'advice.graftFileDeprecated=false', *args],
+                                       '-c', 'core.commitGraph=false', '-c', 'advice.graftFileDeprecated=false',
+                                       '-c', 'core.warnAmbiguousRefs=true', '-c', 'core.ignoreCase=false', *args],
                                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, env=self.env) as proc:
                     try:
                         out = proc.stdout.read(-1 if limit is None else limit)
@@ -289,19 +298,12 @@ class Project:
             return head is not None and head.strip() == sha
         if (kind, mode == LINK) not in (('file', False), ('link', True)):
             return False
-        new = hashlib.sha256 if len(sha) == 64 else hashlib.sha1
-
-        def digest(size, parts):
-            h = new(b'blob %d\0' % size)
-            for x in parts:
-                h.update(x)
-            return h.hexdigest()
         if kind == 'link':
             target = os.fsencode(os.readlink(os.path.join(self.root, rel)))
-            return digest(len(target), [target]) == sha
+            return blob_id(sha, len(target), [target]) == sha
         try:
             with self.open(rel) as f:
-                if digest(os.fstat(f.fileno()).st_size, iter(lambda: f.read(1 << 20), b'')) == sha:
+                if blob_id(sha, os.fstat(f.fileno()).st_size, iter(lambda: f.read(1 << 20), b'')) == sha:
                     return True
                 f.seek(0)
                 data = f.read(MAX_BYTES + 1)
@@ -309,14 +311,17 @@ class Project:
             self.problems.append(f'could not read {show(rel)}')
             return False
         data = data.replace(b'\r\n', b'\n')
-        return digest(len(data), [data]) == sha
+        return blob_id(sha, len(data), [data]) == sha
 
     # what changed
 
     def read_change(self, base, new):
-        commit = None if base.startswith('-') else self.git('rev-parse', '--verify', '--quiet', base + '^{commit}')
+        commit, warning = (None, '') if base.startswith('-') else self.git_run('rev-parse', '--verify', base + '^{commit}')
         if not commit:
             raise CannotFinish('the --base commit is unknown')
+        if warning.strip():  # for example a tag with the name of the branch, which git would use instead
+            raise CannotFinish('git can read the --base name in more than one way; give the full name, such as refs/heads/main')
+        commit = commit.decode()
         start = self.git('merge-base', commit.strip(), 'HEAD')
         if not start:
             raise CannotFinish('--base and HEAD have no commit in common')
@@ -334,11 +339,14 @@ class Project:
         old = {m for p in self.before for m in modules(p)}
         self.new_modules = [p for p in self.changed if p not in self.before and modules(p) - old]
 
+    def note(self, rel, why):
+        self.not_read[rel] = f'{SPARSE}; {why}' if rel in self.sparse else why
+
     def text(self, rel, data):
         if len(data) > MAX_BYTES:
-            self.not_read[rel] = 'larger than 2 MB'
+            self.note(rel, 'larger than 2 MB')
         elif b'\0' in data[:1024] and not data.startswith((b'\xff\xfe', b'\xfe\xff')):
-            self.not_read[rel] = 'not text'
+            self.note(rel, 'not text')
         else:
             enc = 'utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8'
             return data.decode(enc, 'replace')
@@ -352,9 +360,9 @@ class Project:
         stored = [e for v in (self.before, self.head, self.index) for e in v.get(rel, [])]
         texts, current, was = [], False, None
         if SECRET_FILE.search(rel):
-            self.not_read[rel] = 'may hold secrets'
+            self.note(rel, 'may hold secrets')
         elif kind == 'folder' or any(m == SUBMODULE for m, _ in stored):
-            self.not_read[rel] = SEPARATE
+            self.note(rel, SEPARATE)
         else:
             if kind in ('link', 'behind a link', 'special'):
                 self.not_read[rel] = 'symbolic link' if kind != 'special' else 'not a regular file'
@@ -372,7 +380,7 @@ class Project:
                 if mode == LINK:
                     continue
                 data, _ = self.git_run('cat-file', 'blob', sha, limit=MAX_BYTES + 1)
-                if data is None:
+                if data is None or (len(data) <= MAX_BYTES and blob_id(sha, len(data), [data]) != sha):
                     self.problems.append(f'could not read a stored version of {show(rel)}')
                     continue
                 text = self.text(rel, data)
@@ -419,7 +427,6 @@ def detect(project, patterns, declared):
     weak = {n for n in matchers if pats[n].get('weak')}
     techs = [(t, Matcher(t)) for t in patterns['technologies'] if KINDS & set(t)]
     subject = set(project.changed if project.changed is not None else project.files)
-    by_file = {}
     raised, used, unknown, unexplained = (collections.defaultdict(list) for _ in range(4))
     for rel in sorted(set(project.files) | subject):
         f = project.read(rel)
@@ -432,12 +439,9 @@ def detect(project, patterns, declared):
             if at is not None:
                 raised[name].append((rel, at))
                 explained |= {name} - wide
-        code = f['type'] not in plain or f['type'] in PAGE_TYPES
-        if rel in subject and code:
-            by_file[rel] = [n for n in matchers if n in explained]
         if rel in subject and not explained:
             unexplained['nothing'].append(rel)
-        elif rel in subject and explained <= weak and code:
+        elif rel in subject and explained <= weak and (f['type'] not in plain or f['type'] in PAGE_TYPES):
             unexplained['file type'].append(rel)
         known = False
         for t, m in techs:
@@ -457,6 +461,10 @@ def detect(project, patterns, declared):
         if found:
             raised[n] = [(p, '') for p in found] + raised[n]
     raised = {n: v for n, v in raised.items() if v or 'always' in pats[n]}
+    by_file = {rel: [] for rel in sorted(subject)}
+    for n, v in raised.items():
+        for rel in {p for p, _ in v} & subject:
+            by_file[rel].append(n)
     on = set(raised) | set(declared)
     missing = {t['name']: used[t['name']] for t, _ in techs if used.get(t['name'])}
     covered = {t['name']: t['covered_by'] for t, _ in techs if t.get('covered_by') in on}
@@ -533,14 +541,15 @@ def render(project, patterns, triggers, rules, declared):
     if not any(unexplained.values()):
         out += ['None.', '']
     if diff and by_file:
-        out += ['## Changed code files and what each one raised', '', 'Check that nothing is missing in a row. A pattern list is never complete.', '']
+        out += ['## Changed files and what each one raised', '', 'Check that nothing is missing in a row. A pattern list is never complete. '
+                'Triggers that any change raises are not repeated here.', '']
         out += table(('File', 'Triggers'), [(show(p), ', '.join(v) or '**none**') for p, v in by_file.items()])
     out += ['## Files not fully read', '']
     by = collections.defaultdict(list)
     for p, why in sorted(project.not_read.items()):
-        if not diff or p in project.changed or why in (SEPARATE, SPARSE):
+        if not diff or p in project.changed or why == SEPARATE or why.startswith(SPARSE):
             by[why].append((p, ''))
-    out += [f'- {why}: {count(len(v), "file")}, {places(v, len(v) if diff and why != SPARSE else 3)}' for why, v in sorted(by.items())] or ['None.']
+    out += [f'- {why}: {count(len(v), "file")}, {places(v, len(v) if diff and not why.startswith(SPARSE) else 3)}' for why, v in sorted(by.items())] or ['None.']
 
     match = [r for r in rules if rule_triggers(r) & on]
     areas = collections.OrderedDict()
@@ -618,7 +627,8 @@ STYLES = [  # file type, trigger it must raise, content
     ('.ts', 'auth', 'if (!locals.user) throw redirect(303, "/")'), ('.ts', 'auth', 'await q.jwtVerify()'), ('.php', 'auth', '$_POST["clave"]'),
     ('.tsx', 'auth', '{isOwner && <Button/>}'), ('.py', 'auth', 'raise HTTPException(status_code=403)'), ('.js', 'auth', 'usuario.rol === "admin"'),
     ('.ts', 'data', 'ctx.db.insert("items", a)'), ('.py', 'data', 'table.put_item(Item=a)'), ('.php', 'file-upload', 'use WithFileUploads;'),
-    ('.kt', 'integration', '@POST("items") suspend fun a()')]
+    ('.kt', 'integration', '@POST("items") suspend fun a()'), ('.kt', 'integration', '@POST("items")\n@Headers("A: b")\nsuspend fun a()'),
+    ('.go', 'auth', 'w.WriteHeader(http.StatusForbidden)'), ('.php', 'auth', 'Response::HTTP_FORBIDDEN'), ('.js', 'auth', '{"statusCode": 403}')]
 
 
 def _snapshot(root):
@@ -774,10 +784,11 @@ def self_test():
         for i, (ext, want, body) in enumerate(STYLES):
             one = {'rel': 'x', 'paths': {'x/y' + ext}, 'type': ext.rsplit('.')[-1], 'packages': set(), 'texts': [body], 'current': True, 'document': False}
             check(f'{want} not raised by: {body[:50]!r}', Matcher(patterns['triggers'][want]).where(one) is not None)
+        one = {'rel': 'x', 'paths': {'x.py'}, 'type': 'py', 'packages': set(), 'texts': ['sys.path.insert(0, HERE)'], 'current': True, 'document': False}
+        check('a list insert raises data', Matcher(patterns['triggers']['data']).where(one) is None)
         text = go(repo('texts', app, {'zz/page.md': 'Our privacy policy.\nselect a from b\n'}), name='texts')
         check('text document: legal text not seen, or read as code', 'legal' in raised(text) and 'data' not in raised(text))
         text = unexplained(go(repo('weak', app, {'x/plain.go': 'package x\n', 'x/noqa.ts': 'foo() // eslint-disable-line\n'}), name='weak'))
-        check('table of changed files missing', '| `x/plain.go` | backend |' in report(os.path.join(t, 'weak'), 'HEAD~1')[1])
         check('code known only by its type or a lint comment not listed', '`x/plain.go`' in text and '`x/noqa.ts`' in text)
         for name in ('.travis.yml', 'app.yaml', 'Pulumi.yaml', 'template.yaml', 'a/deploy.yaml'):
             text = go(repo('platform-' + re.sub('[^a-z]', '', name), app, {name: 'apiVersion: v1\nkind: Pod\n'}), name=name)
@@ -918,6 +929,34 @@ def self_test():
         os.remove(graph)
         write(r, {'.git/objects/info/commit-graph': bytes(data)})
         check('a commit graph hides committed work', 'data' in raised(go(r, main.decode(), name='commit graph')))
+        # a name that git can read in two ways: a tag called like the base branch hides all committed work
+        r = repo('two-names', app, {'supabase/migrations/1.sql': 'select 1;\n'})
+        run_git(r, 'branch', 'start', 'HEAD~1')
+        check('base branch: data not raised', 'data' in raised(go(r, 'start', name='base branch')))
+        run_git(r, 'tag', 'start', 'HEAD')
+        run_git(r, 'config', 'core.warnAmbiguousRefs', 'false')
+        check('a tag named like the base branch gives a report', go(r, 'start', code=2, name='ambiguous name') == '')
+        check('full branch name: data not raised', 'data' in raised(go(r, 'refs/heads/start', name='full branch name')))
+        # a stored version whose content was replaced by hand
+        r = repo('forged', app, {'notes.txt': 'other\n'})
+        sha = output(r, 'rev-parse', 'HEAD~1:notes.txt').decode()
+        blob = os.path.join(r, '.git/objects', sha[:2], sha[2:])
+        os.remove(blob)
+        write(r, {os.path.relpath(blob, r): zlib.compress(b'blob 6\0forged')})
+        check('forged stored version: not marked incomplete', '**INCOMPLETE' in go(r, code=2, name='forged stored version'))
+        # two names that differ only in case, where the disk allows it
+        r = repo('case', app)
+        run_git(r, 'config', 'core.ignoreCase', 'true')
+        if not os.path.exists(os.path.join(r, 'NOTES.txt')):
+            write(r, {'Notes.txt': 'x\n'})
+            check('new file hidden by core.ignoreCase', '`Notes.txt`' in go(r, 'HEAD', name='ignoreCase'))
+        # every changed file has a row with everything it raised
+        r = repo('rows', {**app, 'lib/old.ts': 'a\n', 'lib/x.py': 'a = 1\nb = 2\n'},
+                 {'lib/x.py': 'a = 1\n', 'zz/new.go': 'package x\n', 'services.yml': 'a: 1\n', 'notes.txt': 'plain\nmore\n'}, ['lib/old.ts'])
+        rows = dict(re.findall(r'^\| `([^`]+)` \| ([^|]*) \|$', go(r, name='rows').split('## Changed files and what each one raised')[-1].split('\n## ')[0], re.M))
+        check('table of changed files is not complete', set(rows) == {'lib/old.ts', 'lib/x.py', 'zz/new.go', 'services.yml', 'notes.txt'})
+        for f, want in (('lib/old.ts', 'removal'), ('lib/x.py', 'removal'), ('lib/x.py', 'backend'), ('zz/new.go', 'new-system-or-module'), ('services.yml', 'backend'), ('notes.txt', '**none**')):
+            check(f'table of changed files: {want} missing at {f}', want in rows.get(f, ''))
         r = repo('index', app)
         outside = os.path.join(t, 'outside/x.ts')
         for name in (outside, '../outside/x.ts'):
@@ -960,10 +999,12 @@ def self_test():
         run_git(os.path.join(r, 'm'), 'checkout', '-q', 'HEAD~1')
         check('moved submodule not seen', '1 changed file' in go(r, 'HEAD', name='moved submodule'))
         # a file that is not on disk because of a git flag: named, not counted as removed
-        r = repo('sparse', {**app, 'supabase/migrations/1.sql': 'select 1;\n'})
-        run_git(r, 'update-index', '--skip-worktree', 'supabase/migrations/1.sql')
-        os.remove(os.path.join(r, 'supabase/migrations/1.sql'))
+        r = repo('sparse', {**app, 'supabase/migrations/1.sql': 'select 1;\n', '.env.local': 'A=1\n'})
+        for f in ('supabase/migrations/1.sql', '.env.local'):
+            run_git(r, 'update-index', '--skip-worktree', f)
+            os.remove(os.path.join(r, f))
         text = go(r, 'HEAD', name='sparse')
+        check('secret file that is not checked out: not named', f'{SPARSE}; may hold secrets: 1 file, `.env.local`' in text)
         check('file that is not checked out: not named, or counted as changed', '0 changed files' in text and f'{SPARSE}: 1 file, `supabase' in text)
         check('file that is not checked out: stored version not read', 'data' in raised(go(r, None, name='sparse, whole')))
         # a repository with SHA-256 names
