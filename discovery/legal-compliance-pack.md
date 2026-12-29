@@ -237,3 +237,16 @@ N1 asked for a "Deviations" row in the decision log. It changes no approved text
 **After approval:** apply, run `kb_check.py`, and have the same reviewer check the changed parts (CQ-REVIEW-008). Merging and pushing still need their own approval.
 
 **Decision G6 (B1 to B5, N2 to N10):** ☑ Approve ☐ Reject — *Notes:* "Approve G6. Apply all 14 fixes here and have the same reviewer recheck; no merge or push", 2026-12-29 (D-NEXT)
+
+## Addendum: G7, two optional clarifications after the re-review
+
+**Prepared:** 2026-12-29, after the re-review of 303c061 (approve: 0 blocking, 2 non-blocking). **Outcome:** pending. Nothing below is applied yet, and neither item holds up the change.
+
+| # | Target | Change | Why |
+|---|---|---|---|
+| C1 | K056, LEGAL-OBL-001 | "The register may hold only the facts once the owners confirm that no obligation applies; it then records who confirmed it and when." | Every other determination records who made it and when |
+| C2 | K115, Identity theft | "In force within six months of promulgation" becomes "In force within six months of promulgation (Diario Oficial of 20 May 2026)" | A reader cannot tell whether the period has ended |
+
+**Version effect:** none, because the change is not merged. **Evidence basis (AI-INSTR-004):** `reported` (independent re-review).
+
+**Decision G7 (C1 and C2):** ☐ Approve ☐ Reject — *Notes:*
