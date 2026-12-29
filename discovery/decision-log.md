@@ -2131,3 +2131,25 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review of G7 | Same reviewer, read-only (CQ-REVIEW-008), of 303c061..6157cda: approve, no comments; the security and privacy pass found no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn |
 | ID | D-116, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; not pushed |
+
+## D-NEXT — Standards compliance: catalog, applicability decisions, assessment playbook, AI governance (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-compliance-pack.md` (design `DESIGN-COMP-001`), `discovery/standards-compliance-edits-pack.md` (exact edits) · **Decision:** "Approve and apply. Apply and commit on this branch; no merge or push. Valid until 31 Dec 2026", in answer to "Apply the standards edits on this branch, valid until 31 Dec 2026?"; approval expires 2026-12-31 23:59 local. It covers the patch with SHA-256 `577da1ebeffb040f03f29662e71d95a70a9e8f60400d46849d42cddfb328463b`, committing on the branch, and neither merging to `main` nor pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T11:13-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| Design approval | `DESIGN-COMP-001`, phases 1 to 3, approved the same day and recorded in the design pack |
+| Reopens D-44 in part | NIST SP 800-218 (CHECK) and OWASP SAMM (SELECT) enter the catalog. No external framework replaces the KB's rules |
+| K110 1.2.0 → 1.3.0 | Compliance catalog: 37 entries, 30 of them `unconfirmed` |
+| K057 1.0.0, new | GOV-COMP-001 to -005, AI-GOV-001 and -002 MUST; AI-GOV-003 SHOULD |
+| K085 1.0.0 and K086, new | Assessment playbook and compliance entry schema |
+| K013 3.2.0 → 3.3.0, K095, `vocabularies.json`, `common.defs.schema.json` | Decision, obligation, method and review values |
+| K099 1.6.0 → 1.7.0 | Report template T12 |
+| K084 4.0.0 → 4.1.0, K051 2.2.0 → 2.3.0, K017 1.1.0 → 1.2.0, K000 3.1.0 → 3.2.0 | Routing row, folders, ownership row, index |
+| Checks, K100 2.16.0 → 2.17.0 | CHK-COMP-COVERAGE and CHK-COMP-EDITION, report-only; CHK-KB-VERSIONS-PINNED also covers the catalog |
+| `README.md`, `dist/adapters/` | 501 rules, 439 MUST and 62 SHOULD; adapters regenerated |
+| Scope change | D-116 was merged while this was drafted. The design's legal and privacy rules and its Colombian laws were dropped in favour of D-116, and the new standard became K057 |
+| Not covered by D-116 or this decision | Ley 527 of 1999, SIC External Circular 002 of 2024, Ley 1266 of 2008, and a check that users can reach a required legal text |
+| Evidence basis (AI-INSTR-004) | `reported`. No trial ran, so the effect is unproven until phase 3 |
+| Review before approval | Independent read-only review (CQ-REVIEW-007, top tier) of the draft in a throwaway clone; outcomes in section 4 of the edit pack. One sentence in K085 step 6 was added after the last review |
+| Status | Applied on branch `claude/musing-wilson-15e8f0`; not merged, not pushed |

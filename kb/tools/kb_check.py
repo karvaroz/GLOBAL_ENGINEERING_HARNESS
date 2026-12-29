@@ -84,7 +84,7 @@ def parse_rules(body):
 
 # Schemas have no front matter: one counts as approved only when a schema review decision names it (D-53).
 # D-55 R1 reviewed K087-K097. A new schema joins this set only through a later review decision.
-SCHEMAS_REVIEWED = {f'K{n:03d}' for n in range(87, 98)}
+SCHEMAS_REVIEWED = {f'K{n:03d}' for n in range(86, 98)}  # K086: D-NEXT
 
 
 def doc_status_errors(doc_fm, rules, reviewed_schemas=frozenset()):
@@ -256,6 +256,36 @@ def readme_count_errors(text, counts):
         got = tuple(int(x) for x in m.groups()) if m else None
         if got != want:
             errs.append(f"{label}: README says {', '.join(map(str, got)) if got else 'nothing'}, the KB has {', '.join(map(str, want))}")
+    return errs
+
+
+def catalog_errors(rows, rule_ids, pinned=''):
+    """D-NEXT: problems in the K110 compliance catalog. rows: project_common.compliance_catalog();
+    pinned: the "Pinned versions" section, which must agree with the rows that point to it."""
+    if not rows:
+        return ['compliance catalog missing, or its table header changed']
+    errs, seen = [], set()
+    for r in rows:
+        i = r['ID']
+        if not re.fullmatch(r'[a-z0-9-]+', i) or i in seen:
+            errs.append(f'catalog: bad or repeated ID {i!r}')
+        seen.add(i)
+        errs += [f'catalog {i}: empty {k}' for k, v in r.items() if not v]
+        for k, ok in (('Type', ('standard', 'framework')), ('Status', ('confirmed', 'unconfirmed')), ('Use', ('CHECK', 'SELECT', 'REFERENCE'))):
+            if r[k] not in ok:
+                errs.append(f'catalog {i}: {k} {r[k]!r}')
+        try:
+            dated = bool(re.fullmatch(r'\d{4}-\d\d-\d\d', r['Verified on']) and datetime.date.fromisoformat(r['Verified on']))
+        except ValueError:
+            dated = False
+        if r['Official page'] == 'As pinned':
+            pin = next((l for l in pinned.splitlines() if l.startswith(f"| {r['Entry'].split(',')[0]} |")), '')
+            if not re.search(r'\*\*v?' + re.escape(r['Edition']) + r'\*\*', pin) \
+                    or r['Verified on'] not in (re.findall(r'verified(?:_on)? (\d{4}-\d\d-\d\d)', pin) or re.findall(r'\d{4}-\d\d-\d\d', pinned.split('\n', 1)[0])):
+                errs.append(f'catalog {i}: edition or date differs from the pinned table')
+        if r['Status'] == 'confirmed' and (not dated or r['Edition'].lower().startswith('to confirm')):
+            errs.append(f'catalog {i}: confirmed without a date or an edition')
+        errs += [f'catalog {i}: unknown rule {x}' for x in re.findall(r'\b[A-Z]+(?:-[A-Z]+)+-\d{3}\b', r['Assessed by']) if x not in rule_ids]
     return errs
 
 
@@ -538,7 +568,7 @@ def main():
         _n = sum(1 for fm in doc_fm.values() if fm.get('status') == 'approved')
         rep.add('CHK-KB-DOC-STATUS', 'FAIL' if _ds else 'PASS', '; '.join(_ds[:10]) or
                 f"{_n} approved documents meet the D-53 criteria (rules and dependencies approved, version >= 1.0.0, owner set; "
-                f"{len(SCHEMAS_REVIEWED)} schemas reviewed in D-55)")
+                f"{len(SCHEMAS_REVIEWED)} schemas reviewed)")
 
     # --- Layer direction + cycles ---
     lerrs = []
@@ -931,7 +961,18 @@ def main():
                 verrs.append(f"{f}: unversioned reference '{m.group(0)}'")
             for m in unpinned_cs.finditer(b):  # D-84: the Cheat Sheet Series is cited through its K110 commit pin
                 verrs.append(f"{f}: Cheat Sheet Series cited without its commit pin '{m.group(0)}'")
-        rep.add('CHK-KB-VERSIONS-PINNED', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or f"{len(rows)} standards listed with verified_on; no unversioned OWASP references in other documents")
+        sys.path.insert(0, here)  # sibling helper; -I does not add it
+        from project_common import compliance_catalog, CATALOG_COLS
+        _ok = dict(zip(CATALOG_COLS, ['a', 'A', 'framework', '1', 'confirmed', '2026-12-29', 'CHECK', 'always', 'GOV-PRIN-001', 'x']))
+        _bad = [{**_ok, 'ID': 'b', 'Verified on': '—'}, {**_ok, 'ID': 'c', 'Use': 'MAYBE'}, {**_ok, 'ID': 'd', 'Assessed by': 'GOV-NONE-999'}, {**_ok, 'ID': 'e', 'Edition': ''}, _ok,
+                {**_ok, 'ID': 'f', 'Verified on': '2026-13-45'}, {**_ok, 'ID': 'g', 'Official page': 'As pinned', 'Edition': '9'},
+                {**_ok, 'ID': 'i', 'Verified on': '20261229'}, {**_ok, 'ID': 'j', 'Official page': 'As pinned', 'Verified on': '2026-12-01'}]
+        _pin = '2026-12-29\n| A | **1** | x |\n| B | **1** | verified 2026-12-01 |'
+        if catalog_errors([_ok, {**_ok, 'ID': 'h', 'Official page': 'As pinned'}], ids, _pin) or len(catalog_errors([_ok] + _bad, ids, _pin)) != 9 or not catalog_errors([], ids):
+            verrs.append('self-test: planted compliance catalog problems were not exactly the ones reported')
+        _cat = compliance_catalog(body)
+        verrs += catalog_errors(_cat, ids, sect)
+        rep.add('CHK-KB-VERSIONS-PINNED', 'FAIL' if verrs else 'PASS', '; '.join(verrs) or f"{len(rows)} standards listed with verified_on; {len(_cat)} compliance catalog entries well-formed; no unversioned OWASP references in other documents")
         if unpinned:
             rep.add('CHK-KB-VERSIONS-PINNED', 'WARN', f"listed but not pinned to a specific version: {', '.join(unpinned)}", blocking=False)
 

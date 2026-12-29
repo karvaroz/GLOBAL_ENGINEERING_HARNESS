@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Canonical closed vocabularies (K013). Single source of truth for every enum used by schemas and agent outputs. See classification-vocabularies.md for definitions.",
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-29",
   "vocabularies": {
     "severity": {
       "values": [
@@ -374,6 +374,47 @@
       "applies_to": "finding, task, KB document",
       "source": "taxonomy.md dim. 1",
       "note": "Sub-domain codes (e.g. SEC-AUTHZ) are allowed as '<DOMAIN>-<SUB>'."
+    },
+    "compliance_decision": {
+      "values": [
+        "APPLIES",
+        "DOES_NOT_APPLY",
+        "UNKNOWN",
+        "NOT_REQUESTED"
+      ],
+      "applies_to": "compliance entry (K086)",
+      "decision": "D-NEXT"
+    },
+    "obligation": {
+      "values": [
+        "law",
+        "contract",
+        "adopted_standard",
+        "good_practice"
+      ],
+      "applies_to": "compliance entry (K086)",
+      "decision": "D-NEXT"
+    },
+    "assessment_method": {
+      "values": [
+        "static_analysis",
+        "test",
+        "code_inspection",
+        "config_review",
+        "document_review",
+        "human_assessment"
+      ],
+      "applies_to": "control assessment (K095)",
+      "decision": "D-NEXT"
+    },
+    "review_needed": {
+      "values": [
+        "none",
+        "human",
+        "legal"
+      ],
+      "applies_to": "control assessment (K095)",
+      "decision": "D-NEXT"
     }
   },
   "synonyms": {

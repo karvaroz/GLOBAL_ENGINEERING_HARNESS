@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 4.0.0
+version: 4.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
-related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116]
+related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -124,6 +124,7 @@ Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it 
 | A test plan from existing requirements | K076 |
 | Architecture, provider or cost overview | K078 |
 | A confusing, inconsistent or unattractive interface | K079. If the user wants it changed and not only reviewed, state both routes: ASSESS now, then DESIGN_FIRST or STANDARD for the proposals they pick |
+| Which external standards apply; or compliance with an ISO or NIST standard, or with several standards, with or without laws. OWASP alone stays with K072 | K085 |
 | Legal, privacy or compliance review | K071, limited with `focus_areas` to area K; for a privacy review, also area B, limited to personal data |
 | Slow or heavy behaviour | K071 area E only, with the `performance` facet. Measure before proposing a change |
 | An audit of one subject with no row here (code quality, data, functionality or business logic, tests, delivery, frontend, documentation) | K071, limited with `focus_areas` |

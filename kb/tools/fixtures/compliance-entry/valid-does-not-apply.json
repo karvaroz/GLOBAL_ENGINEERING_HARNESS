@@ -1,0 +1,18 @@
+{
+  "id": "CMP-iso-14496-22",
+  "entry": "iso-14496-22",
+  "edition": "2026",
+  "edition_status": "unconfirmed",
+  "decision": "DOES_NOT_APPLY",
+  "obligation": "good_practice",
+  "reason": "No font files or font processing found",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "docs/test-runs/run-001.txt",
+      "environment": "source",
+      "description": "dependency and import search: no font files"
+    }
+  ],
+  "coverage_status": "NOT_APPLICABLE"
+}

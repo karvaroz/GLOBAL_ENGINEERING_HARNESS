@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compliance-entry.schema.json",
+  "title": "Compliance entry (K086)",
+  "description": "Applicability decision for one entry of the K110 compliance catalog in one project (GOV-COMP-001, GOV-COMP-002). Laws themselves are recorded in the obligations register (LEGAL-OBL-001).",
+  "x-kb-id": "K086",
+  "x-sources": [
+    "decision-log D-NEXT"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "entry",
+    "edition",
+    "edition_status",
+    "decision",
+    "obligation",
+    "reason",
+    "coverage_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CMP-[a-z0-9-]+$",
+      "description": "CMP- followed by the catalog ID"
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Catalog ID in K110"
+    },
+    "edition": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The edition, as K110 lists it"
+    },
+    "edition_status": {
+      "enum": [
+        "confirmed",
+        "unconfirmed"
+      ],
+      "description": "The catalog status when the record was written"
+    },
+    "verified_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "decision": {
+      "$ref": "common.defs.schema.json#/$defs/compliance_decision"
+    },
+    "obligation": {
+      "$ref": "common.defs.schema.json#/$defs/obligation"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/evidence_ref"
+      }
+    },
+    "confirmed_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The person who gave an owner fact"
+    },
+    "confirmed_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "coverage_status": {
+      "$ref": "common.defs.schema.json#/$defs/coverage_status"
+    },
+    "coverage_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/rule_id"
+      },
+      "uniqueItems": true,
+      "description": "KB rules assessed for this entry"
+    },
+    "attestations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statement",
+          "attested_by",
+          "attested_at"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attested_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attested_at": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owner-register entry this sidecar mirrors, path#entry-id (DOC-ENG-007)"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "APPLIES",
+                  "DOES_NOT_APPLY"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "properties": {
+              "obligation": {
+                "enum": [
+                  "law",
+                  "contract",
+                  "adopted_standard"
+                ]
+              }
+            },
+            "required": [
+              "obligation"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "confirmed_by",
+          "confirmed_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "DOES_NOT_APPLY"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "coverage_status": {
+            "const": "NOT_APPLICABLE"
+          }
+        },
+        "anyOf": [
+          {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "evidence"
+            ]
+          },
+          {
+            "required": [
+              "confirmed_by"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "UNKNOWN",
+              "NOT_REQUESTED"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "coverage_status": {
+            "const": "NOT_ASSESSED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "APPLIES"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "coverage_status": {
+            "enum": [
+              "ASSESSED",
+              "PARTIAL",
+              "NOT_ASSESSED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "APPLIES"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "properties": {
+              "coverage_status": {
+                "enum": [
+                  "PARTIAL",
+                  "NOT_ASSESSED"
+                ]
+              }
+            },
+            "required": [
+              "coverage_status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "coverage_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "coverage_status": {
+            "enum": [
+              "ASSESSED",
+              "PARTIAL"
+            ]
+          }
+        },
+        "required": [
+          "coverage_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rules": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "rules"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "edition_status": {
+            "enum": [
+              "confirmed"
+            ]
+          }
+        },
+        "required": [
+          "edition_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "verified_on"
+        ]
+      }
+    }
+  ],
+  "dependentRequired": {
+    "confirmed_by": [
+      "confirmed_at"
+    ],
+    "confirmed_at": [
+      "confirmed_by"
+    ]
+  }
+}

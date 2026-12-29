@@ -1,0 +1,15 @@
+{
+  "id": "CMP-iso-27001",
+  "entry": "iso-27001",
+  "edition": "2022 with Amd 1:2024",
+  "edition_status": "unconfirmed",
+  "decision": "APPLIES",
+  "obligation": "good_practice",
+  "reason": "A customer contract requires it",
+  "confirmed_by": "human:owner-1",
+  "coverage_status": "PARTIAL",
+  "coverage_reason": "baseline level",
+  "rules": [
+    "SEC-BASE-001"
+  ]
+}

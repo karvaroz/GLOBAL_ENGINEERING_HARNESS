@@ -207,17 +207,17 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 86 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **493 approved rules: 432 MUST and 61 SHOULD**.
+The KB has 89 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **501 approved rules: 439 MUST and 62 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
 | 1 Governance | `01-governance` | 8 | 84 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
-| 3 Standards | `03-standards` | 27 | 271 | Rules by engineering domain |
+| 3 Standards | `03-standards` | 28 | 279 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 7 | 76 | Rules by technology |
-| 5 Playbooks | `05-playbooks` | 15 | 0 | Procedures that cite rules |
-| 6 Schemas | `06-schemas` | 13 | 0 | Record formats and templates |
+| 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
+| 6 Schemas | `06-schemas` | 14 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
 
@@ -243,6 +243,7 @@ That dependency set varies a lot. Discovery (K070) pulls in 6 documents, impleme
 | Code quality and review | [K031](kb/03-standards/code-quality-and-maintainability.md), [K024](kb/02-lifecycle/code-review.md), [K025](kb/02-lifecycle/independent-verification.md) |
 | Security | [K032](kb/03-standards/security/security-baseline.md) baseline, [K033](kb/03-standards/security/authentication-and-sessions.md) authentication, [K034](kb/03-standards/security/authorization-and-access-control.md) authorization, [K035](kb/03-standards/security/input-handling-and-injection.md) input, [K036](kb/03-standards/security/secrets-cryptography-and-environments.md) secrets, [K037](kb/03-standards/security/supply-chain-security.md) supply chain, [K038](kb/03-standards/security/logging-errors-and-abuse-resistance.md) logging, [K039](kb/03-standards/security/threat-modeling.md) threat modeling |
 | Backend, API and data | [K055](kb/03-standards/backend-engineering.md), [K040](kb/03-standards/api-engineering.md), [K041](kb/03-standards/database-engineering.md), [K050](kb/03-standards/privacy-and-data-protection.md) privacy |
+| Standards compliance and AI governance | [K057](kb/03-standards/standards-compliance-and-ai-governance.md) |
 | Legal and compliance | [K056](kb/03-standards/legal-and-regulatory-compliance.md), [K050](kb/03-standards/privacy-and-data-protection.md) privacy |
 | Frontend and UX | [K042](kb/03-standards/frontend-engineering.md), [K043](kb/03-standards/ux-ui-and-design-system.md), [K044](kb/03-standards/accessibility.md) |
 | Testing | [K045](kb/03-standards/testing-and-quality-assurance.md) |
@@ -277,10 +278,10 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 
 | Class | Meaning | Rules |
 |---|---|---:|
-| `E-DET` | A machine can decide pass or fail | 88 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 204 |
+| `E-DET` | A machine can decide pass or fail | 90 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 207 |
 | `E-TOOL` | A tool finds candidates and a person or agent judges them | 47 |
-| `E-JUDG` | Needs expert judgment | 154 |
+| `E-JUDG` | Needs expert judgment | 157 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -396,6 +397,7 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
 | [K071](kb/05-playbooks/engineering-audit.md) | Engineering audit | Audit a whole codebase; runs K072, K073, K074 and K079 as its depth requires | One audit report, coverage table, findings, remediation tasks |
 | [K072](kb/05-playbooks/security-audit-owasp-standards.md) | Security audit, OWASP | Assess security posture against standards | Compliance matrix, controls inventory |
 | [K073](kb/05-playbooks/security-testing-wstg.md) | Security testing, WSTG | Test security case by case | Test matrix with explicit coverage |
+| [K085](kb/05-playbooks/standards-compliance-assessment.md) | Standards and compliance | See which external standards apply, what passes and what is missing | Compliance report, applicability decisions |
 | [K074](kb/05-playbooks/dead-code-and-wiring-audit.md) | Dead code and wiring | Learn why code is unused before deciding its fate | Investigation report |
 | [K075](kb/05-playbooks/review-validation.md) | Review validation | Verify someone else's review or audit | Validation status for every finding |
 | [K076](kb/05-playbooks/requirements-to-qa-plan.md) | Requirements to QA plan | Turn requirements into tests and release gates | QA plan, traceability |
@@ -467,6 +469,7 @@ Agents write one JSON file per record. By default these go under the target proj
 
 | Schema | Record | Examples of what it enforces |
 |---|---|---|
+| [K086](kb/06-schemas/compliance-entry.schema.json) | Compliance entry | An entry a law, contract or adopted standard calls for names who confirmed it |
 | [K087](kb/06-schemas/dependency-record.schema.json) | Dependency | Need, alternatives, licence, maintenance and vulnerabilities are filled in |
 | [K088](kb/06-schemas/approval.schema.json) | Approval | Expiry present, no wildcard scope |
 | [K089](kb/06-schemas/waiver.schema.json) | Waiver | Risk accepted, approver, expiry and review date |
@@ -488,7 +491,7 @@ Agents write one JSON file per record. By default these go under the target proj
 | T3 | Implementation report | T9 | Interface specification |
 | T4 | Executive summary | T10 | Cleanup report |
 | T5 | Traceability appendix | T11 | Candidate log |
-| T6 | Domain model | | |
+| T6 | Domain model | T12 | Standards and compliance report |
 
 Default locations in a target project:
 
@@ -499,6 +502,7 @@ docs/
 ├── design/          Design records from K083
 ├── qa/              Requirements traceability and test plans
 ├── security/        Threat model, audits, WSTG reports
+├── compliance/      Standards and compliance report
 ├── reviews/         Audit, implementation and cleanup reports
 ├── registers/       One JSON file per finding, task, approval, waiver...
 └── test-runs/       Stored command output that evidence points to
@@ -538,7 +542,7 @@ docs/
 | `CHK-OWNER-REF` | Do sidecar records point to real owner entries? |
 | `CHK-VERIFIER-INDEPENDENT` | Do author and reviewer identities differ? |
 
-Others only report, including scope of the diff, ASVS level and coverage, duplicate IDs and CWE mapping.
+Others only report, including scope of the diff, ASVS level and coverage, duplicate IDs, CWE mapping, and compliance decisions and editions.
 
 ### Group C: the target repository
 
@@ -747,6 +751,8 @@ A profile adds rules for one technology and may only make the general rules stri
 | OWASP Cheat Sheet Series | Commit `9b44ea2` |
 | OWASP Developer Guide | Accessed 2026-11-12 (it has no versions) |
 
+The [K110](kb/08-references/external-standards-map.md) compliance catalog also lists ISO, NIST and other standards, each with its status and the condition that activates it (K085).
+
 ### Other references
 
 - [K111](kb/08-references/tooling-catalog.md): vetted tools and their status, free tools first.
@@ -820,7 +826,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 493, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 501, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.
