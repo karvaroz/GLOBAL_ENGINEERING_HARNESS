@@ -2182,3 +2182,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Re-review 3 | Same reviewer, read-only (CQ-REVIEW-008), of bd688c2..52fbaa1, including the merge of `main`: approve, 0 blocking and 3 non-blocking (D1 to D3); nothing from D-117 or this change was lost, no contradiction between them, no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn. Left open: an unfilled facts form can still count as content (D1, D3), and C1 is fixed except for a name followed by "(pending)" (D2) |
 | ID | D-118, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Done 2026-12-29; merged into local `main` from branch `legal-wiring` under the second approval, which is now consumed; not pushed |
+
+## D-119 — Harness gateway: design approved, phase 0 planned (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `docs/design/harness-gateway.md` revision 3 and the documents it lists · **Decision:** "Approve the design. Until 31 Jan 2027, level L2, harness repo first. I plan phase 0, build nothing", recorded as APR-GW-001 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Direction | Agents work in containers and their results leave only through a gateway that runs the checks (ADR-001, ADR-004 accepted) |
+| Decided | D3: this repository first. D4: ASVS L2 |
+| Still open | D1, D2 and D5 to D10 in the design; ADR-002 and ADR-003 stay proposed |
+| Review | Two independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times. Revision 3 applies the fixes and was not rechecked; the approver was told |
+| Phase 0 | TASK-GW-001 to TASK-GW-004 in `discovery/registers/tasks/`, approved on 2026-12-29 with "All four tasks", recorded as APR-GW-002. Their state is in the task records |
+| Evidence basis (AI-INSTR-004) | `observed` for the gaps (configuration and repository settings read), `reported` for the effect. No trial ran |
+| Not changed | `kb/`, GitHub settings, credentials |
+| Machine and account details | Left out of the published files by TASK-GW-001; no decision, rule or test changed by that |
+| Status | Published by pull request under APR-GW-002 |

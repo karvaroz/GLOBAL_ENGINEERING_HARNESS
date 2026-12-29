@@ -1,0 +1,50 @@
+{
+  "id": "TASK-GW-003",
+  "title": "Protect the main branch of the harness repository",
+  "objective": "A change reaches main only through a pull request whose KB check passed",
+  "type": "FEATURE",
+  "domain": "SEC",
+  "priority": "P0",
+  "priority_rationale": "The first enforcement that does not depend on an agent's cooperation. Free, and useful even if the gateway is never built.",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "READY",
+  "design_approval_id": "APR-GW-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29",
+  "interface_change": "NONE",
+  "requirement_ids": [
+    "REQ-GW-009"
+  ],
+  "depends_on": [
+    "TASK-GW-002"
+  ],
+  "affected_files": [
+    "discovery/registers/evidence/TASK-GW-003-ruleset.json"
+  ],
+  "proposed_solution": "Create one active repository ruleset named 'main' on this repository for the default branch, with an empty bypass list and these rules: deletion and force pushes blocked; pull request required with 0 approvals and no code-owner review; status check 'kb-check' required from the GitHub Actions app (integration 15368), branch up to date. Merge commits, squash and rebase stay allowed. Code-owner review and harness/gate come in phase 3. The owner may apply it in the browser, or approve an agent to send this one API request.",
+  "deliverables": [
+    "Active ruleset",
+    "discovery/registers/evidence/TASK-GW-003-ruleset.json: the ruleset as returned by GitHub"
+  ],
+  "acceptance_criteria": [
+    "GitHub returns the ruleset as active with exactly these rules and no bypass",
+    "A direct push to main is refused",
+    "A pull request with a failing kb-check cannot be merged",
+    "A pull request with a passing kb-check can be merged by the owner"
+  ],
+  "tests": [
+    "Read the ruleset and the rules for main back from the API",
+    "Push one empty commit to main and record the refusal",
+    "Open a test pull request that breaks one KB check, record that merging is blocked, then close it and delete its branch",
+    "Merge a normal pull request"
+  ],
+  "risks": [
+    "If GitHub Actions is unavailable, nothing can merge until it returns or the owner switches the ruleset off",
+    "If the direct-push test is not refused, an empty commit lands on main",
+    "An agent using the owner's login can still switch the ruleset off; only phase 3 closes that",
+    "Work that was merged only to a local main must go through a pull request"
+  ],
+  "regression_risk": "Medium: every open branch and session changes how it merges. Rollback: set the ruleset to disabled",
+  "approval_id": "APR-GW-002"
+}

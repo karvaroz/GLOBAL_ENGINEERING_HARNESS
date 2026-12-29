@@ -1,0 +1,42 @@
+{
+  "id": "TASK-GW-004",
+  "title": "List every credential and signed-in tool that agents can reach",
+  "objective": "The owner knows what must be removed or limited in phase 3",
+  "type": "AUDIT",
+  "domain": "SEC",
+  "priority": "P1",
+  "priority_rationale": "The gateway's guarantee depends on this list being complete. Removing something unlisted could also break other projects.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "work_status": "READY",
+  "design_approval_id": "APR-GW-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29",
+  "interface_change": "NONE",
+  "requirement_ids": [
+    "REQ-GW-006",
+    "REQ-GW-014"
+  ],
+  "depends_on": [],
+  "affected_files": [],
+  "proposed_solution": "Read-only. Look at names, locations, owners and permissions, never at values: gh logins, git credential helpers, names of environment variables, SSH keys, cloud and package-registry logins, MCP servers and connectors, Docker logins, and Windows credential entries. Ask the owner about what an agent cannot see: GitHub's connection to Claude cloud sessions, browser profiles agents may control, and tokens listed in GitHub's settings. For each: what it allows, which projects use it, and a proposal (remove, limit or keep). Store the list outside the repository, because the repository is public.",
+  "deliverables": [
+    "Private list outside the repository, readable only by the owner's user",
+    "In the repository, only the fact that it was done and when"
+  ],
+  "acceptance_criteria": [
+    "Every place named in the proposal is marked checked, or not checked with the reason",
+    "Every entry has its use, the projects that need it and a proposal",
+    "No secret value appears in the list, the session output or any log",
+    "Nothing was removed or changed"
+  ],
+  "tests": [
+    "Pattern search for secrets over the list",
+    "Second look by a separate session over the list of places, not values"
+  ],
+  "risks": [
+    "A command prints a value by accident; then it is reported and replaced (AI-LLMSEC-014)"
+  ],
+  "regression_risk": "None: read-only",
+  "approval_id": "APR-GW-002"
+}

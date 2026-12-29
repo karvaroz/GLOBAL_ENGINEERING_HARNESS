@@ -1,0 +1,13 @@
+{
+  "id": "APR-GW-002",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-GW-001",
+    "TASK-GW-002",
+    "TASK-GW-003",
+    "TASK-GW-004"
+  ],
+  "granted_at": "2026-12-29T13:33:23-05:00",
+  "expires_at": "2027-01-15T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"All four tasks. Until 15 Jan 2027: three pull requests, GitHub rule through your login, and the private list\", in answer to \"Which phase 0 tasks do you approve?\". granted_at is the system clock when this record was written, because the message time was not available. Covers pushing the task branches, opening and merging the three pull requests after an independent review and a passing check, creating the ruleset described in TASK-GW-003 through the owner's login, and its tests. Allows no other GitHub setting, no credential removal and no KB rule change."
+}

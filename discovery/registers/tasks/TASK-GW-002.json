@@ -1,0 +1,46 @@
+{
+  "id": "TASK-GW-002",
+  "title": "Correct the merge instructions for a protected main branch",
+  "objective": "Nobody follows an instruction that the ruleset will refuse",
+  "type": "DOCS",
+  "priority": "P1",
+  "priority_rationale": "Must land before TASK-GW-003, or the harness's own merge steps stop working.",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "READY",
+  "design_approval_id": "APR-GW-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29",
+  "interface_change": "NONE",
+  "request_ref": "docs/engineering/implementation-plan.md#phase-0",
+  "requirement_ids": [
+    "REQ-GW-009"
+  ],
+  "depends_on": [
+    "TASK-GW-001"
+  ],
+  "affected_files": [
+    "README.md",
+    ".claude/skills/harness-review/SKILL.md",
+    ".github/workflows/kb-check.yml"
+  ],
+  "proposed_solution": "Exact edits.\n(1) kb-check.yml line 1 becomes: '# Runs the KB checks (K100 group A). A ruleset on main requires this check before a merge.'\n(2) README section 2: 'It reports but cannot block a merge, because the repository's GitHub plan has no branch protection.' becomes 'A ruleset on `main` requires it: changes reach `main` only through a pull request whose check passed.'\n(3) README section 17 step 7: 'Update from `main`, take the next free number and assign it:' becomes 'Update from `origin/main`, take the next free number, assign it on the branch, push, and merge the pull request when the check passes:'; and after the code block add: 'A pull request with an unassigned placeholder still passes, with a warning. Read the check result before merging.'\n(4) SKILL.md step 10: 'Commit and merge at once, before another branch can take the same ID. Push right after the merge when the owner has approved pushing; otherwise report that the ID is not yet visible to other clones.' becomes 'Commit. When the owner has approved pushing, push the branch, open a pull request, and merge it as soon as the `kb-check` check passes; if `main` moved, update the branch and check that the ID is still free. Without that approval, stop and report that the ID is not yet visible to other clones. Never merge into local `main`: it cannot be pushed.'",
+  "deliverables": [
+    "Pull request, merged immediately before TASK-GW-003 is applied"
+  ],
+  "acceptance_criteria": [
+    "The four texts match the proposed wording",
+    "No other tracked instruction tells anyone to push to main directly, or says that protection is unavailable (dated records in discovery/ stay as they are)"
+  ],
+  "tests": [
+    "Search of README.md, kb/, .claude/ and .github/ for the old statements",
+    "kb_check.py: 0 fail",
+    "The workflow runs and passes on the pull request"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "The text is wrong for the short time between this merge and TASK-GW-003"
+  ],
+  "regression_risk": "Low: one workflow comment and instructions",
+  "approval_id": "APR-GW-002"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "TASK-GW-001",
+  "title": "Publish the design set without details of the owner's machine and accounts",
+  "objective": "The approved design reaches main without telling the public how to attack the owner's machine",
+  "type": "DOCS",
+  "priority": "P1",
+  "priority_rationale": "The repository is public and the design names weaknesses that stay open until later phases. Everything else in phase 0 builds on these files.",
+  "complexity": "LOW",
+  "effort": "S",
+  "work_status": "IN_REVIEW",
+  "design_approval_id": "APR-GW-001",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-29",
+  "interface_change": "NONE",
+  "request_ref": "docs/engineering/implementation-plan.md#phase-0",
+  "requirement_ids": [
+    "REQ-GW-014"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "docs/design/harness-gateway.md",
+    "docs/architecture/decisions/ADR-001-enforce-at-the-exits.md",
+    "docs/architecture/decisions/ADR-002-gateway-placement.md",
+    "docs/architecture/decisions/ADR-003-identities-and-approvals.md",
+    "docs/architecture/decisions/ADR-004-generated-policy-graph.md",
+    "docs/security/threat-model-harness-gateway.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/registers/approvals/APR-GW-001.json",
+    "discovery/registers/tasks/",
+    "discovery/decision-log.md",
+    "discovery/registers/approvals/APR-GW-002.json"
+  ],
+  "proposed_solution": "Replace facts about particular machines and accounts with general wording: which kind of access is a risk, not what a particular machine has. Keep the original wording privately, outside the repository. Then commit, open a pull request and merge it after review. No design decision changes.",
+  "deliverables": [
+    "Pull request with the design set"
+  ],
+  "acceptance_criteria": [
+    "No file in the pull request states configuration, capacity, account or login details of a particular machine or person, beyond names already public in this repository",
+    "No earlier version with those details is in the pushed commits",
+    "Requirements, rules, decisions and tests are unchanged, shown by the diff"
+  ],
+  "tests": [
+    "Search of the full pushed commit range for the listed details",
+    "kb_check.py: 0 fail",
+    "Independent review of the diff"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Too much is removed and the reasons for a decision become unclear"
+  ],
+  "regression_risk": "None: documents only",
+  "approval_id": "APR-GW-002",
+  "authors": [
+    "design session 2026-12-29 (brave-maxwell-c83e04)"
+  ]
+}
