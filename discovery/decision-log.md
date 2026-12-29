@@ -2132,7 +2132,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | ID | D-116, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; not pushed |
 
-## D-NEXT — Standards compliance: catalog, applicability decisions, assessment playbook, AI governance (2026-12-29)
+## D-117 — Standards compliance: catalog, applicability decisions, assessment playbook, AI governance (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-compliance-pack.md` (design `DESIGN-COMP-001`), `discovery/standards-compliance-edits-pack.md` (exact edits) · **Decision:** "Approve and apply. Apply and commit on this branch; no merge or push. Valid until 31 Dec 2026", in answer to "Apply the standards edits on this branch, valid until 31 Dec 2026?"; approval expires 2026-12-31 23:59 local. It covers the patch with SHA-256 `577da1ebeffb040f03f29662e71d95a70a9e8f60400d46849d42cddfb328463b`, committing on the branch, and neither merging to `main` nor pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T11:13-05:00), because the message time was not available.
 
@@ -2154,4 +2154,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review before approval | Independent read-only review (CQ-REVIEW-007, top tier) of the draft in a throwaway clone; outcomes in section 4 of the edit pack. One sentence in K085 step 6 was added after the last of them |
 | Review of the commit | Same reviewer, read-only, general and security passes, of cba492e: approve, 0 blocking and 4 non-blocking; no control weakened; the new K085 sentence is covered. Three points corrected the packs and this entry. The fourth changes `kb/` and is proposed as G2 in the edit pack |
 | G2 and merge approval | Second approval in session: "Approve G2, merge. Apply the one-row fix, recheck, assign the ID, merge to local main; no push", in answer to "How should I finish this change, valid until 31 Dec 2026?" (expires 2026-12-31 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T11:18-05:00), because the message time was not available. G2 applied as approved; no version change, because K085 was not merged |
-| Status | Applied on branch `claude/musing-wilson-15e8f0`; not merged, not pushed |
+| Re-review of G2 | Same reviewer, read-only (CQ-REVIEW-008), of cba492e..d99acf1: approve, no findings |
+| ID | D-117, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
+| Status | Done 2026-12-29; merged into local `main` from branch `claude/musing-wilson-15e8f0` under the G2 approval; not pushed. Next: phase 3, a trial on a project the owner names |

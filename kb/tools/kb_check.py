@@ -84,7 +84,7 @@ def parse_rules(body):
 
 # Schemas have no front matter: one counts as approved only when a schema review decision names it (D-53).
 # D-55 R1 reviewed K087-K097. A new schema joins this set only through a later review decision.
-SCHEMAS_REVIEWED = {f'K{n:03d}' for n in range(86, 98)}  # K086: D-NEXT
+SCHEMAS_REVIEWED = {f'K{n:03d}' for n in range(86, 98)}  # K086: D-117
 
 
 def doc_status_errors(doc_fm, rules, reviewed_schemas=frozenset()):
@@ -260,7 +260,7 @@ def readme_count_errors(text, counts):
 
 
 def catalog_errors(rows, rule_ids, pinned=''):
-    """D-NEXT: problems in the K110 compliance catalog. rows: project_common.compliance_catalog();
+    """D-117: problems in the K110 compliance catalog. rows: project_common.compliance_catalog();
     pinned: the "Pinned versions" section, which must agree with the rows that point to it."""
     if not rows:
         return ['compliance catalog missing, or its table header changed']

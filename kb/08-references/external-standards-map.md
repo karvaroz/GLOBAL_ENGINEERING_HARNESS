@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: []
 related: [K032, K044, K057, K072, K073, K085, K086]
-sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json, decision-log D-82, decision-log D-84, OWASP/Top10 commit 3a31f35, OWASP/CheatSheetSeries commit 9b44ea2, decision-log D-NEXT]
+sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json, decision-log D-82, decision-log D-84, OWASP/Top10 commit 3a31f35, OWASP/CheatSheetSeries commit 9b44ea2, decision-log D-117]
 supersedes: []
 ---
 
@@ -37,7 +37,7 @@ This is the single place where external standards are pinned and mapped (D-17). 
 | OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles verified 2026-11-18 against the official document ("Version 2026, December 2025", genai.owasp.org resource download) | Used by K054. Entries below. |
 | OWASP Top 10 for LLM Applications | **2026** (published 4 Aug 2026) | github.com/GenAI-Security-Project/GenAI-LLM-Top10, verified 2026-11-17 | Used by K054. Entries below. Resolves OUT-17a: the genai.owasp.org list page still showed 2025 entries; the project repository is authoritative. Do not mix 2025 and 2026 IDs. |
 
-## Compliance catalog (D-NEXT)
+## Compliance catalog (D-117)
 
 The standards and frameworks that K085 decides on for a project (GOV-COMP-001). It holds numbers, titles, editions and the harness's own conditions, never the text of a licensed standard (GOV-COMP-004). The conditions are the harness's proposals. Laws are not listed here: they belong to the project's obligations register (LEGAL-OBL-001) and to jurisdiction references such as K115.
 
@@ -227,7 +227,7 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 
 ## Secure development lifecycle
 
-D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC framework is adopted in place of the KB's own rules (D-44). D-NEXT adds NIST SP 800-218 and OWASP SAMM to the compliance catalog, to compare a project against them. The KB's own lifecycle layer is the secure development lifecycle: requirements and acceptance criteria (K020, K021), architecture decisions (K023), code review (K024), independent verification (K025), release and rollback (K026) and incident response (K027), with threat modelling (K039) and the security standards (K032–K038) applied throughout.
+D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC framework is adopted in place of the KB's own rules (D-44). D-117 adds NIST SP 800-218 and OWASP SAMM to the compliance catalog, to compare a project against them. The KB's own lifecycle layer is the secure development lifecycle: requirements and acceptance criteria (K020, K021), architecture decisions (K023), code review (K024), independent verification (K025), release and rollback (K026) and incident response (K027), with threat modelling (K039) and the security standards (K032–K038) applied throughout.
 
 ## Rule → standard mapping
 

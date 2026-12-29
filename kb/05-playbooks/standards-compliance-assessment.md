@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K070, K012, K013, K037, K050, K056, K057, K099, K110, K086, K090, K091, K095]
 related: [K071, K072, K073, K074, K079, K084]
-sources: [discovery/standards-compliance-pack.md, discovery/standards-compliance-edits-pack.md, decision-log D-NEXT]
+sources: [discovery/standards-compliance-pack.md, discovery/standards-compliance-edits-pack.md, decision-log D-117]
 supersedes: []
 ---
 

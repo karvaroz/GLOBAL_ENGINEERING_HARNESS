@@ -22,7 +22,7 @@ FOLDERS = {  # register folder name(s) -> schema stem
     'waiver': ['waivers'], 'trace-link': ['trace-links', 'trace_links'],
     'control-assessment': ['controls', 'control-assessments'],
     'dependency-record': ['dependencies'],  # K087 (D-51)
-    'compliance-entry': ['compliance'],  # K086 (D-NEXT)
+    'compliance-entry': ['compliance'],  # K086 (D-117)
 }
 VERIFICATION_KINDS = {'test_run', 'command_output', 'runtime', 'telemetry', 'human_attestation'}
 # Checks whose FAIL blocks under --strict (K100, decision-log D-40, D-63). The others stay report-only.

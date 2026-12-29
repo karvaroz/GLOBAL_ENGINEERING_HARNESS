@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: []
 related: [K001, K010, K013]
-sources: [discovery/knowledge-architecture.md, decision-log D-108, decision-log D-109, decision-log D-114, decision-log D-116, decision-log D-NEXT]
+sources: [discovery/knowledge-architecture.md, decision-log D-108, decision-log D-109, decision-log D-114, decision-log D-116, decision-log D-117]
 supersedes: []
 ---
 
@@ -43,7 +43,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Version 1.0 | Move every document to `approved`, version `1.0.0`, owner `kb-maintainer` | **Done 2026-11-18 (D-53, D-55): all 66 documents approved and the 11 schemas reviewed. KB release 1.0.0.** |
 | Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-109) |
 | Legal and compliance | Standard K056, Colombia reference K115, PRIV-DATA-007 to -010, audit area K, `legal` facet, release gate | Approved (D-116) |
-| Standards compliance | Compliance catalog (K110), K057, K085, K086 | Approved (D-NEXT) |
+| Standards compliance | Compliance catalog (K110), K057, K085, K086 | Approved (D-117) |
 | Learning loop | harness_note.py, harness-review skill | Approved and built 2026-11-19 (D-68) |
 
 `00-meta/catalog.json` lists every canonical artifact with its path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).

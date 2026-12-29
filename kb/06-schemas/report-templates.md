@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-NEXT]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117]
 supersedes: []
 ---
 
@@ -130,7 +130,7 @@ One row per candidate an agent raised during the assessment, whether from a tool
 
 Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share a row that lists their IDs and the shared cause. A candidate never leaves the log without an outcome. A playbook whose own register already lists every candidate with an outcome (K074's master table) uses that register as its candidate log. It states how its values map to `candidate_outcome` and does not write a second list (D-91).
 
-## T12 — Standards and compliance report (K085, D-NEXT)
+## T12 — Standards and compliance report (K085, D-117)
 
 The report opens with this statement: "This report shows evidence and gaps. It is not a certification or legal advice."
 

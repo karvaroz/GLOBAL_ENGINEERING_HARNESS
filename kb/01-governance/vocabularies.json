@@ -383,7 +383,7 @@
         "NOT_REQUESTED"
       ],
       "applies_to": "compliance entry (K086)",
-      "decision": "D-NEXT"
+      "decision": "D-117"
     },
     "obligation": {
       "values": [
@@ -393,7 +393,7 @@
         "good_practice"
       ],
       "applies_to": "compliance entry (K086)",
-      "decision": "D-NEXT"
+      "decision": "D-117"
     },
     "assessment_method": {
       "values": [
@@ -405,7 +405,7 @@
         "human_assessment"
       ],
       "applies_to": "control assessment (K095)",
-      "decision": "D-NEXT"
+      "decision": "D-117"
     },
     "review_needed": {
       "values": [
@@ -414,7 +414,7 @@
         "legal"
       ],
       "applies_to": "control assessment (K095)",
-      "decision": "D-NEXT"
+      "decision": "D-117"
     }
   },
   "synonyms": {

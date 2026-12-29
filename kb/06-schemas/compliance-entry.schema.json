@@ -5,7 +5,7 @@
   "description": "Applicability decision for one entry of the K110 compliance catalog in one project (GOV-COMP-001, GOV-COMP-002). Laws themselves are recorded in the obligations register (LEGAL-OBL-001).",
   "x-kb-id": "K086",
   "x-sources": [
-    "decision-log D-NEXT"
+    "decision-log D-117"
   ],
   "type": "object",
   "additionalProperties": false,
