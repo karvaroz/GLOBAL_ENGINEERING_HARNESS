@@ -109,7 +109,7 @@ There are three levels of control, and only the last two are automated:
 | Detection | Check scripts run over records and repositories | Reliable for what they cover, and only when they are run |
 | Blocking | `--strict` on output checks, or a failing `kb_check.py` | Stops a pipeline, if you wire it into one |
 
-In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. It reports but cannot block a merge, because the repository's GitHub plan has no branch protection. The other checks run when a person, an agent or a target project's pipeline runs them.
+In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. A ruleset on `main` requires it: changes reach `main` only through a pull request whose check passed. The other checks run when a person, an agent or a target project's pipeline runs them.
 
 ## 3. Quick start
 
@@ -770,11 +770,13 @@ The [K110](kb/08-references/external-standards-map.md) compliance catalog also l
 4. **Regenerate** the adapters into `dist/adapters`.
 5. **Check.** `kb_check.py` must show 0 failures.
 6. **Review.** Someone other than the author reviews it.
-7. **Merge.** Update from `main`, take the next free number and assign it:
+7. **Merge.** Update from `origin/main`, take the next free number, assign it on the branch, push, and merge the pull request when every check has passed and the review is recorded:
 
 ```bash
 python3 -I kb/tools/kb_check.py --assign-decision-id D-NN
 ```
+
+A pull request with an unassigned placeholder still passes, with a warning. Read the check result before merging.
 
 The placeholder exists because parallel branches would otherwise claim the same number. The check warns about it on a branch and fails on `main`.
 

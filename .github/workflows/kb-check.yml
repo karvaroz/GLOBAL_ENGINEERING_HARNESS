@@ -1,4 +1,4 @@
-# Runs the KB checks (K100 group A). It reports: this repository's plan has no branch protection, so it cannot block a merge.
+# Runs the KB checks (K100 group A). A ruleset on main requires this check before a merge.
 name: KB check
 
 on:
