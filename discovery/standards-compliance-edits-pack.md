@@ -60,7 +60,7 @@ Other differences from the design:
 | GOV-COMP-005 also reports the catalog status, and its 12-month limit covers frameworks as well as standards | Otherwise frameworks had no limit |
 | K017 gets an ownership row for these decisions | GOV-SSOT-001: one owner per information type |
 | K086 also records the entry's status, date and the reason for partial coverage | The checks and the report need them |
-| The schema enforces that code reading alone never gives PASS, and that a result awaiting review is never PASS | The design states it |
+| The schema enforces that code reading alone never gives PASS, and that a result awaiting review is never PASS | The first is in the design; the second follows from it and was added in review |
 
 ## 4. Tests and review
 
@@ -76,7 +76,8 @@ Other differences from the design:
 |---|---|
 | First draft, before D-116 | Changes requested (4 blocking, 9 non-blocking); approved after the fixes |
 | Rebuilt on D-116 | Changes requested: 2 blocking (R1, R2) and 4 non-blocking, all about K085. D-116's content found intact |
-| After those fixes | Approved, with one more non-blocking point (the legal run could overwrite an existing security audit). Fixed with one sentence in K085 step 6, which was not re-reviewed |
+| After those fixes | Approved, with one more non-blocking point (the legal run could overwrite an existing security audit). Fixed with one sentence in K085 step 6, reviewed in the next row |
+| Applied commit cba492e | Approved, general and security passes: 0 blocking, 4 non-blocking. Three correct the records and are done. The fourth is G2 below |
 
 ## 5. Limits
 
@@ -99,7 +100,19 @@ The ISO site refuses automated access, so a person must open these pages. Most u
 | ISO/IEC 29500-1: is 2026 published? | https://www.iso.org/standard/85626.html |
 | NIST SP 800-218 version 1.1 (an agent read this page; a person has not) | https://csrc.nist.gov/pubs/sp/800/218/final |
 
-## 7. What approval would authorise
+## 7. G2: one more edit, proposed after the review
+
+K085 step 6 lets the legal run write sub-assessment reports to `docs/compliance/`, but the Outputs table does not declare them, and GOV-AUTH-001 allows only declared outputs. In `kb/05-playbooks/standards-compliance-assessment.md`, replace the Outputs row:
+
+> \| Legal scope report, when K071 runs from here \| K099 T2 \| `docs/compliance/legal-scope.md` \|
+
+with:
+
+> \| Legal scope report, when K071 runs from here, and any sub-assessment report of that run \| K099 T2; the sub-assessment's own format \| `docs/compliance/legal-scope.md`; beside it in `docs/compliance/` \|
+
+No version change, because K085 is not merged yet. **Not applied:** it is outside the approved patch.
+
+## 8. What approval would authorise
 
 1. Bring local `main` (6d6e48b) into the branch `claude/musing-wilson-15e8f0`, then apply the patch above, unchanged.
 2. Replace `APPROVER-PENDING` and `DATE-PENDING` with the approver and date.

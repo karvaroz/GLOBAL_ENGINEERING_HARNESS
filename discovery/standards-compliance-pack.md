@@ -19,6 +19,8 @@ Nothing in `kb/` was changed. This pack asks for **design approval only** (GOV-A
 | Q2 | Yes, as recommended: D-44 is reopened for NIST SP 800-218 (CHECK) and OWASP SAMM (SELECT) |
 | Q3, Q4 | Not answered. Entries stay `unconfirmed`, and mappings stay at standard level |
 
+**Scope reduced after this approval.** D-116 was merged while the edits were drafted. The K056, K050, GOV-LEGAL and Colombian-law parts below were dropped in its favour, and the new standard became K057. See section 3 of [the edit pack](standards-compliance-edits-pack.md).
+
 ## 1. Summary
 
 The owner names a project. The harness answers, with evidence:
