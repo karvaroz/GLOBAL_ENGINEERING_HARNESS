@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-008",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-003"
+  ],
+  "granted_at": "2026-12-29T16:58:30-05:00",
+  "expires_at": "2026-12-29T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Merge it\", with the line \"Today only: I assign D-123, get the last lines checked, squash-merge, update your main folder\", in answer to the question \"Merge pull request 15 today, and confirm it adds no sign-in or legal work?\". Single use. It covers the squash-merge of pull request 15 and the approver's confirmation that the triggers auth and legal are raised only by words in the pattern file and the self-test. granted_at is the system clock when this record was written, because the message time was not available."
+}

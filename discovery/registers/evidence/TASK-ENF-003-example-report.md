@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Whole project: 451 files (list from git, with new files; files that git ignores are not looked at).
+Whole project: 452 files (list from git, with new files; files that git ignores are not looked at).
 
 ## Technologies
 
@@ -77,7 +77,7 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 114 files. A person must say which triggers they need, if any.
+No pattern matches 115 files. A person must say which triggers they need, if any.
 
 - `.gitattributes`
 - `.gitignore`
@@ -119,7 +119,7 @@ No pattern matches 114 files. A person must say which triggers they need, if any
 - `discovery/inbox-2026-12-22-9-pack.md`
 - `discovery/inbox-2026-12-22-pack.md`
 - `discovery/inbox-2026-12-24-2-pack.md`
-- and 74 more, not listed
+- and 75 more, not listed
 
 ## Files not fully read
 

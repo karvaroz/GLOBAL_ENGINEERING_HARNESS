@@ -29,6 +29,7 @@
     "discovery/decision-log.md",
     "discovery/registers/evidence/TASK-ENF-003-rule-results.md",
     "discovery/registers/approvals/APR-ENF-007.json",
+    "discovery/registers/approvals/APR-ENF-008.json",
     "discovery/registers/tasks/TASK-ENF-003.json",
     "discovery/registers/tasks/TASK-ENF-004.json"
   ],

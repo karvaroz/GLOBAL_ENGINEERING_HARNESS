@@ -2255,7 +2255,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | These are written rules: no program blocks on them yet, and nothing checks at release the proofs that are due then. No agent has used the wording, and no condition was tried on a real app. Agents that see only `AGENTS.md` do not see the two new rules |
 | Evidence basis (AI-INSTR-004) | As in section 7 of the pack: `observed` for the wording and the missing proofs, `reported` for the harm. No trial ran |
 
-## D-NEXT — Report of the mandatory rules that apply to a project (2026-12-29)
+## D-123 — Report of the mandatory rules that apply to a project (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `TASK-ENF-003`, `docs/design/rule-enforcement.md` section 9, step B · **Decision:** "Update and build report", with the line "Update your main folder, then build TASK-ENF-003 until 31 Jan 2027; ask before merging", recorded as APR-ENF-007 under GOV-AUTH-014.
 
@@ -2270,6 +2270,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Fourth review of the command | Security: approve. General: request changes, 1 blocking: the same tag still worked in a clone without the local branch, because git then sees only the tag |
 | Fifth review of the command | Security: approve. General: request changes, 1 blocking: tags named like a full branch name, or with `@` in them, got round the correction. Cause of all three: git guesses what a name means. The command no longer asks git to guess. It looks up exactly that branch, `HEAD` or commit ID; a tag must be written in full. The report shows the full name it used |
 | Sixth review of the command | At `0b9cab1`: approve, general and security. All rule results confirmed |
+| Merge | Pull request 15, approved in APR-ENF-008 (single use). The owner also confirmed that the change adds no sign-in or legal work |
 | Checks | CHK-RULE-REPORT added as report-only. Its self-test runs in CHK-KB-PROJECT-CHECKS, which blocks |
 | Versions | K100 2.21.0 (MINOR) |
 | Limits | Patterns are judgement and can miss a trigger. They are wide: on two real projects, a change of 46 and one of 59 files matched about 320 to 330 of the 441 rules. The command reads no results. Nothing makes an agent run it yet. A whole project of 2,000 files takes about half a minute. Not seen: files that git ignores, work inside a submodule, and a file mode or line endings changed but not staged. A file that git stores in another form, for example with Git LFS, is reported as changed although it may not be. A base branch that exists only on the origin, and whose name could be a short commit ID (only 0-9 and a-f), can be taken for that commit; the report then shows a commit ID and not a branch name. A tag named `HEAD`, or like the full ID of the base commit, makes the report stop as incomplete |
