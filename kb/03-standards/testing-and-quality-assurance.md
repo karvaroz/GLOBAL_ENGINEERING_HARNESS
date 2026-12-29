@@ -6,12 +6,12 @@ domains: [QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 6.0.0
+version: 6.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013, K016, K021]
 related: [K056, K034, K035, K039, K040, K041, K026, K092, K093, K076, K046, K049, K055]
-sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16, decision-log D-105, decision-log D-108, decision-log D-116]
+sources: [D07, D05 §9, D06 §7, D10 §9, D03 §6, D12 §3F, decision-log D-16, decision-log D-105, decision-log D-108, decision-log D-116, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -130,7 +130,7 @@ Every bug fix includes a regression test that fails before the fix and passes af
 - **Status:** approved
 - **Verification:** Task schema requires tests or a waiver for BUGFIX and SECURITY_FIX.
 - **Enforceability:** E-STRUCT
-- **Checks:** CHK-FIX-HAS-REGRESSION-TEST, CHK-SCHEMA-VALID
+- **Checks:** CHK-SCHEMA-VALID, CHK-RTM-COMPLETE
 
 ### QA-STRAT-008 · SHOULD
 

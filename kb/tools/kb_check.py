@@ -466,9 +466,8 @@ MAP_VALUES = {
                     'add to the reviewer checklist', 'add an owner gate'},
     'assess_rule_when_building': {'', 'result must pass', 'analysis complete, findings settled'},
 }
-# Checks that rules name and K100 does not have (TASK-ENF-002 proposes what to do). Any other unknown name is an error.
-MAP_CHECKS_TO_SETTLE = {'CHK-READONLY-NO-WRITES', 'CHK-DELETION-NAMED-APPROVAL', 'CHK-PROD-EVIDENCE-SOURCE', 'CHK-REVIEWER-NOT-AUTHOR',
-                        'CHK-FIX-HAS-REGRESSION-TEST'}
+# Check names that rules may use before K100 has them. Empty: every unknown name is an error. Adding one needs the owner's decision.
+MAP_CHECKS_TO_SETTLE = set()
 
 
 def csv_rows(name, text, columns, errs):
@@ -552,7 +551,7 @@ def map_state(names, checks):
     return 'reports only'
 
 
-def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text):
+def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text, settle=MAP_CHECKS_TO_SETTLE):
     """(errors, notes) for the rule map. rules: parse_rules() rows with doc and doc_id; approved: IDs of approved documents."""
     checks, links, errs = catalog_rule_checks(k100_text)
     notes, differ, triggers, seen, used = [], [], set(), set(), set()
@@ -598,7 +597,7 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text):
             errs.append(f"{rid}: applies_when {row['applies_when']!r} has an undefined, empty or repeated trigger")
         used |= set(when)
         gone = sorted(both - set(checks))
-        errs += [f'{rid}: check {n} is not in K100' for n in gone if n not in MAP_CHECKS_TO_SETTLE]
+        errs += [f'{rid}: check {n} is not in K100' for n in gone if n not in settle]
         if gone:
             notes.append(f"{rid} names {', '.join(gone)}, not in K100")
         elif own != links.get(rid, set()):
@@ -631,7 +630,7 @@ def _rule_proof_selftest():
     trig = 'trigger,applies_when,detected_from\nevery-run,Any run,Run record\napi,K084 facet,Path rules\n'
     def run(rs=rows, t=trig, k=k100, ru=rules, h=hdr, ok=('K900',)):
         try:
-            return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, set(ok), k)
+            return rule_proof_problems(h + '\n'.join(rs) + '\n', t, ru, set(ok), k, {'CHK-READONLY-NO-WRITES'})
         except Exception as x:  # bad input must be reported, not end the whole run
             return [f'crash: {x}'], []
     def edit(n, a, b):

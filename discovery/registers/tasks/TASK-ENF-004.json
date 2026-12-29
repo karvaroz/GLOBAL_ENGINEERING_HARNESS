@@ -1,0 +1,92 @@
+{
+  "id": "TASK-ENF-004",
+  "title": "Apply the approved wording for decisions E1 to E3",
+  "objective": "The harness rules say that marked results must pass, that missing proofs are shown, and that a technology without a profile needs the owner's choice",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority_rationale": "The later steps (report, gateway) need these rules to exist.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-004",
+    "REQ-ENF-006",
+    "REQ-ENF-007",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-001",
+    "TASK-ENF-002"
+  ],
+  "affected_files": [
+    "kb/00-meta/catalog.json",
+    "kb/00-meta/kb-conventions.md",
+    "kb/01-governance/authority-and-approval-gates.md",
+    "kb/01-governance/classification-vocabularies.md",
+    "kb/01-governance/definition-of-done.md",
+    "kb/01-governance/vocabularies.json",
+    "kb/03-standards/assessment-pass-conditions.md",
+    "kb/03-standards/security/security-baseline.md",
+    "kb/03-standards/testing-and-quality-assurance.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/06-schemas/common.defs.schema.json",
+    "kb/06-schemas/report-templates.md",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/tools/kb_check.py",
+    "README.md",
+    "discovery/rule-enforcement-pack.md",
+    "discovery/decision-log.md",
+    "docs/engineering/implementation-plan.md",
+    "docs/qa/requirements-traceability.md"
+  ],
+  "proposed_solution": "Apply every edit of discovery/rule-enforcement-pack.md as written at 56c1f89, with a script that requires each old text exactly once, then its version steps, front matter and README counts. No other change to a rule or check.",
+  "deliverables": [
+    "GOV-DOD-007, GOV-DOD-008 and K058",
+    "Updated K001, K011, K013, K014, K032, K045, K082, K084, K099 and K100",
+    "Rule map and kb_check.py edits of group G4"
+  ],
+  "acceptance_criteria": [
+    "Every edit of the pack is applied exactly as approved, and nothing else in kb/ changes except version, last_reviewed and sources",
+    "The versions equal the pack's table",
+    "The marked rules in the map equal the rules in K058",
+    "kb_check.py: 0 fail, and an unknown check name in the map fails",
+    "The generated adapters in dist/ do not change"
+  ],
+  "tests": [
+    "Script that compares each file with the old file plus the approved edits",
+    "kb_check.py with its self-tests",
+    "The workflow passes on the pull request"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "No agent has used the new wording; some pass conditions will need corrections after first use",
+    "Tasks will stop more often for values that only the owner can give"
+  ],
+  "regression_risk": "Medium: changes what every later task must show. Rollback: revert the pull request",
+  "priority": "P1",
+  "work_status": "IN_REVIEW",
+  "approval_id": "APR-ENF-005",
+  "design_approval_id": "APR-ENF-001",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/rule-enforcement-pack.md#11-after-approval",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "script: kb/ at 56c1f89 plus the 49 edits and K058, compared with this branch, 2026-12-29",
+      "environment": "local",
+      "description": "No difference except version, last_reviewed and sources; no other file in kb/ or dist/ changed; the 41 marked rules in the map equal those in K058"
+    },
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/kb_check.py on this branch, 2026-12-29",
+      "environment": "local",
+      "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    }
+  ]
+}

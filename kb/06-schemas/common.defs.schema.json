@@ -80,6 +80,23 @@
         "INCONCLUSIVE"
       ]
     },
+    "rule_result": {
+      "enum": [
+        "PASSED",
+        "FAILED",
+        "BLOCKED",
+        "INCONCLUSIVE",
+        "NOT_RUN",
+        "NOT_APPLICABLE",
+        "PROOF_NOT_AVAILABLE"
+      ]
+    },
+    "area_state": {
+      "enum": [
+        "REPORTING",
+        "ENFORCED"
+      ]
+    },
     "edit_effect": {
       "enum": [
         "HELPED",

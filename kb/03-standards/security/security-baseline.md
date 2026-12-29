@@ -6,12 +6,12 @@ domains: [SEC, SEC-CONFIG]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.1
+version: 2.0.2
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K010, K012, K013]
 related: [K033, K034, K035, K036, K037, K038, K039, K050, K110]
-sources: [D08, D09, D03 §3, D06 §6, D10 §5, D12 §3B, D05 §7, D07 §6, decision-log D-108]
+sources: [D08, D09, D03 §3, D06 §6, D10 §5, D12 §3B, D05 §7, D07 §6, decision-log D-108, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -40,7 +40,7 @@ Every system in every mode. Technology-specific controls belong in profiles.
 
 ## Requirement candidates (D-25)
 
-These items appear in the sources only as "consider / evaluate" checklist entries, so they are written as **assessments**. Promoting any of them to a requirement ("the system MUST …") needs a recorded decision:
+These items appear in the sources only as "consider / evaluate" checklist entries, so they are written as **assessments**. Promoting any of them to a requirement ("the system MUST …") needs a recorded decision. For work that builds or changes an application, D-120 (E1) is that decision, and GOV-DOD-007 applies it. In an audit they stay assessments:
 
 | Candidate | Current assessment rule |
 |---|---|
@@ -58,7 +58,7 @@ These items appear in the sources only as "consider / evaluate" checklist entrie
 Rules in this standard fall into two kinds:
 
 - **Requirement**: a property the system must have. Written only where a source states it as a property or principle (D-25).
-- **Assessment**: something an auditor must evaluate. The statement starts with "Assess" or "Verify". Items that appear only in "Consider / Evaluate" lists are assessments (D-25). A failed assessment becomes a finding (K090) with a severity (K013).
+- **Assessment**: something an auditor must evaluate. The statement starts with "Assess" or "Verify". Items that appear only in "Consider / Evaluate" lists are assessments (D-25). A failed assessment becomes a finding (K090) with a severity (K013). When a task builds or changes an application, GOV-DOD-007 says which results must also pass, and which analyses must be complete.
 
 Mappings to OWASP Top 10:2025, ASVS 5.0.0 and WSTG v4.2 are kept only in K110, not repeated here.
 

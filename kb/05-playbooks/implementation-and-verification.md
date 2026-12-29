@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 5.0.0
+version: 6.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
 related: [K061, K099, K100, K081, K043, K044, K079, K055, K046, K049, K084]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-114]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-114, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -55,6 +55,7 @@ Load these KB documents, plus their `depends_on` closure: K010, K011, K012, K013
 | The project has a load target (K046), or the task runs a load test, states a capacity or changes scaling (D-105) | K046, K049, K055 |
 | The task changes a user interface (D-74) | The approved interface specification with its mock-ups, or the text mock-up in the task; K043, K044, K079 sections "Roles (optional delegation)" and "Design criteria (default rubric)" |
 | The task has any facet of K084 | The documents the K084 Facets table lists for it, including the matching technology profile, in both roles |
+| The task builds or changes an application | K058 for the marked rules that apply, the section "Area states" of K100, and the rule map `kb/policy/rule-proof-map.csv`, in both roles |
 
 ## Governing rules
 
@@ -85,6 +86,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | AI-VERIFY-001 | independent verification |
 | DOC-ENG-007 | sidecar records |
 | GOV-DOD-002 | Definition of Done in the task |
+| GOV-DOD-007 | results that must pass when an application changes |
+| GOV-DOD-008 | what each rule result means |
 | AI-LLMSEC-008 | log modifying commands |
 | UX-UI-009 | verifying a UI change (UI tasks) |
 | UX-UI-013 | scored design criteria (UI tasks) |
@@ -131,7 +134,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
 2. **Review** the change (K024), including the security pass. When the CI platform cannot run, follow CQ-REVIEW-010.
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. The throwaway worktree is recorded in the run's manifest when it is created (AI-ORCH-008), so Finalize can confirm it is gone. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
-4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. For a UI task, also apply UX-UI-009 and UX-A11Y-002. Unless only static text changes, also apply UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). For that round, make your own captures; the implementer's are a claim to check, not evidence. When you cannot render the screens, ask the approver for captures of the changed commit; without them the round is BLOCKED and the task is not VERIFIED. Never update a visual-regression baseline (UX-UI-014).
+4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. When the task builds or changes an application, answer the K058 condition of each "result must pass" rule that applies, and confirm that the analysis of each other marked rule is complete, by rule ID and with the evidence. Confirm the reason for each marked rule that was left out, and list every rule whose result is not PASSED. For a UI task, also apply UX-UI-009 and UX-A11Y-002. Unless only static text changes, also apply UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). For that round, make your own captures; the implementer's are a claim to check, not evidence. When you cannot render the screens, ask the approver for captures of the changed commit; without them the round is BLOCKED and the task is not VERIFIED. Never update a visual-regression baseline (UX-UI-014).
 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:
    - **Changes requested:** set IN_PROGRESS with the reasons, and for a UI task the number of the design round, and stop. After the third FAILED design round of a UI task, unless the task sets another limit, set BLOCKED instead and escalate with the open findings (AI-ORCH-004).
    - **Blocked:** the code passes but a Definition of Done item cannot be met within the approval. Set BLOCKED and name what would unblock it (an amended approval or a waiver). When it is resolved, the task returns to the state it was in (GOV-VOC-005).
@@ -168,6 +171,7 @@ Default locations apply only where the project has no owner artifact for that in
 - [ ] Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named
 - [ ] Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)
 - [ ] Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED
+- [ ] Verifier: each marked rule that applies to an application change has a result and its evidence, or is listed as due at a later step, and every result other than PASSED is listed by ID
 - [ ] Verifier: no reviewer is an author, and both are recorded
 - [ ] Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report
 - [ ] Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded
@@ -244,6 +248,8 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "AI-VERIFY-001",
     "DOC-ENG-007",
     "GOV-DOD-002",
+    "GOV-DOD-007",
+    "GOV-DOD-008",
     "AI-LLMSEC-008",
     "UX-UI-009",
     "UX-UI-013",
@@ -284,6 +290,7 @@ Use **T3** for each role's report. The implementer lists batches, commits, the b
     "Implementer: the task is IN_REVIEW, or BLOCKED with the item and reason named",
     "Implementer: a UI task other than static text has captures per size and state, or NOT_RUN with the reason, and its deviations listed (UX-UI-016)",
     "Verifier: a UI task other than static text has a scored round on captures the verifier made or the approver supplied (UX-UI-013), or is BLOCKED",
+    "Verifier: each marked rule that applies to an application change has a result and its evidence, or is listed as due at a later step, and every result other than PASSED is listed by ID",
     "Verifier: no reviewer is an author, and both are recorded",
     "Verifier: check_outputs.py on the project shows CHK-TEST-CLAIM-BACKED, CHK-RTM-COMPLETE, CHK-APPROVAL-REF, CHK-VERIFIER-INDEPENDENT and CHK-OWNER-REF as PASS on the records as kept, and each result of the report-only CHK-UI-DESIGN-RECORD and CHK-UI-ROUND explained in the report",
     "Verifier: the task is VERIFIED, BLOCKED or IN_PROGRESS, with the outcome recorded",

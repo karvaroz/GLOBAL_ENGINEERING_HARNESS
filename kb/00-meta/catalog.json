@@ -382,6 +382,14 @@
       "status": "written"
     },
     {
+      "id": "K058",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/assessment-pass-conditions.md",
+      "title": "Pass conditions for assessment rules",
+      "status": "written"
+    },
+    {
       "id": "K060",
       "layer": "profile",
       "layer_order": 4,

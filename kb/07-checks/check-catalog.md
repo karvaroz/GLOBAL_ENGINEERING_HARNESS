@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.19.0
+version: 2.20.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K015, K048]
 related: [K056, K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -65,7 +65,7 @@ Three groups:
 | CHK-KB-DPREF | K114 entries have every K114 field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; reuses the CHK-KB-UXREF logic with K114's field list, plus a self-test (D-85) | — (new, D-85) | Report-only (WARN; FAIL only when the self-test fails) | — |
 | CHK-KB-UXREF | K112 entries have every field with a value, a known evidence type and status, a source URL in Sources when `verified`, a review date neither in the future nor over 12 months old, and a unique ID listed in the Index; a self-test plants bad entries and checks each is caught (D-75) | — (new, D-75) | Report-only (WARN; FAIL only when the self-test fails) | — |
 | CHK-KB-DECISION-PLACEHOLDER | A decision ID written as the placeholder `D-NEXT` (outside backticks) in `kb/` (including the harness tools' Python code, except the checker itself, whose pattern and self-test hold it on purpose), `discovery/`, `dist/` or skills: WARN on a branch, FAIL on `main`, so a decision gets its ID at merge and never reaches `main` without one (GOV-TRC-007; D-87). A self-test checks the scan, that a placeholder in tool code is found and assigned, and that the checker never reports its own file (D-92). The FAIL fires only when the checked-out branch is `main` or `master`; on a detached HEAD (for example a CI merge ref) it is a WARN | — (new, D-87) | WARN on a branch; **Blocking** on `main` | — |
-| CHK-KB-RULE-PROOF | `kb/policy/rule-proof-map.csv` has exactly one row for each approved mandatory rule, with a known proof, defined triggers, a known blocking point and the state this catalog gives its checks; every trigger in `rule-triggers.csv` is defined and used; no trigger definition repeats a short rule in full or ten words in a row of a longer one. Map cells hold only known values; trigger definitions are short prose, so a reviewer reads them. It fails on a check name missing from this catalog, except five known names, and WARNs about those five and about rules that name other checks than this catalog links to them. A self-test plants 44 problems | — (new, D-121) | Blocking | Blocking from the start, as approved for TASK-ENF-001 (APR-ENF-002). First run on the real map: 439 rows, 0 errors. A valid row does not show that the chosen proof or trigger is right: that stays a review question |
+| CHK-KB-RULE-PROOF | `kb/policy/rule-proof-map.csv` has exactly one row for each approved mandatory rule, with a known proof, defined triggers, a known blocking point and the state this catalog gives its checks; every trigger in `rule-triggers.csv` is defined and used; no trigger definition repeats a short rule in full or ten words in a row of a longer one. Map cells hold only known values; trigger definitions are short prose, so a reviewer reads them. It fails on a check name missing from this catalog, and WARNs about rules that name other checks than this catalog links to them. A self-test plants 44 problems | — (new, D-121) | Blocking | Blocking from the start, as approved for TASK-ENF-001 (APR-ENF-002). First run on the real map: 439 rows, 0 errors. A valid row does not show that the chosen proof or trigger is right: that stays a review question |
 
 ## B. Harness-output checks (§6.2)
 
@@ -98,6 +98,8 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-UI-DESIGN-RECORD | UX-UI-010, UX-UI-015 | — (new, D-114) | Report-only | `check_outputs.py`: FAIL when a task marked `interface_change` SUBSTANTIAL cites no design approval with a `DESIGN-` entry, or no `docs/**/interface-spec*.md` names that entry; WARN when the specification has fewer than two references (a K112 entry ID, or a URL with its access date on the same line) or links no mock-up that exists, and when a task that is not DONE changes interface files without `interface_change`. It proves presence, not quality. Known limits: it warns on text mock-ups, and it does not find a specification kept outside `docs/` or under another name. Blocking after two real projects with every result triaged | — |
 | CHK-UI-ROUND | UX-UI-013 | — (new, D-114) | Report-only | `check_outputs.py`: a VERIFIED or DONE task with an interface change has a PASSED `ui_round`: at least one rendered size and one scored criterion, every criterion of the K079 rubric present and no threshold below the K079 one (neither is tested when `rubric` names a file with the project criteria), every score at or above its threshold and citing a capture or snapshot that exists (WARN when it lies outside the project), nothing NOT_RUN, every NOT_APPLICABLE justified. Whether a score is right stays a judgement (UX-UI-013, K082 Approver). Blocking on the same condition | — |
 | CHK-VERIFIER-INDEPENDENT | GOV-AUTH-011, AI-VERIFY-001 | Report-only | **Blocking** (D-63) | Compares the identity lists in the records (D-49); WARN when singular and list fields disagree (D-61). Pilot 4: `kb/tools/run_session.py` recorded 9 of 9 identities. Limit: it does not compare the records' labels with the runner's session records | — |
+| CHK-DELETION-NAMED-APPROVAL | GOV-AUTH-005 | — | Planned, report-only | Not implemented. Compares the files, functions, endpoints, database objects and permissions that a diff removes with the `deletions` list of its approved task (K091). Today CHK-SCHEMA-VALID only checks that a REMOVAL task has such a list. Until it is built, the reviewer compares them by hand | Not built |
+| CHK-READONLY-NO-WRITES | GOV-AUTH-001, GOV-AUTH-002 | — | Planned, report-only | Not implemented. After a read-only phase, compares the tracked files and package manifests with their state before it: only the playbook's declared outputs may differ. It cannot see writes to outside systems. The gateway design would make most such writes impossible | Not built |
 | CHK-RUN-CLEANUP | AI-ORCH-008, AI-ORCH-009, AI-ORCH-010 | — (new, D-80) | Report-only | A run's resource manifest and its T10 cleanup report: every manifest entry appears in T10 with an outcome, every removal passed the AI-ORCH-009 checks, nothing removed lacks a manifest entry. `kb/tools/run_cleanup.py` writes T10 from the manifest, so a report it wrote meets the first and third conditions by construction; a hand-written T10 is checked in review. No separate checker yet | Not built |
 
 ## C. Project checks (§6.1)
@@ -145,6 +147,32 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-SECDEF-INVENTORY | SEC-SUPA-005 | Deferred | Report-only | `check_supabase.py`: inventory with search_path, schema and EXECUTE grants (default privileges modelled). First run: 596 functions, 0 problems, 203 RPCs to confirm; one function checked by hand. E-TOOL: an inventory to review, report-only permanently | — |
 | CHK-SERVICE-KEY-CLIENT | SEC-SUPA-007, SEC-NEXT-003 | Deferred | Report-only | `check_supabase.py`: tracked files, public env-var names, client files, optional `--build-dir`. First run: 0 on 1,927 tracked files (no built output scanned). Needs a run with a real exposure, or a less mature repository (Q2) | — |
 | CHK-SUPA-ADVISORS | SEC-SUPA-002 … -006, -010, -011 | — | Report-only | New (D-50). `check_supabase.py --advisors-json` triages saved advisor output (ERROR = FAIL, WARN = WARN). Producing the file needs the local stack or a non-production branch (a dynamic test, GOV-AUTH-001). Not yet run on real output | — |
+
+## Area states (GOV-DOD-008)
+
+An area is the group of mandatory rules that share one home document, for example all mandatory rules of K040. Its state is one of the K013 `area_state` values. The state is the same for every project.
+
+| Area | State | Decision |
+|---|---|---|
+| Every area | REPORTING | D-120 |
+
+**Rules that get a `rule_result` today:** the rules that GOV-DOD-007 covers. The other mandatory rules join when the report of applicable rules (TASK-ENF-003) is in use. The owner decides that, and the change is recorded here.
+
+**Working proof.** This is only the bar for ENFORCED. It does not decide a `rule_result`. A proof works when all of these are true:
+
+- the check, test, record validation, review or approval that the rule map names for the rule exists;
+- it has run on real work, and its results were triaged;
+- its result can be traced to the rule and the commit.
+
+An automatic check that K100 keeps report-only permanently informs the review. It is not a working proof on its own.
+
+**How an area becomes ENFORCED:**
+
+1. Every rule of the area has a working proof. Each automatic check among them has moved to blocking by the procedure below.
+2. Existing breaches are fixed or covered by waivers (K015), so the first enforced run is green.
+3. The owner approves the change and names the area. It is recorded here and in the decision log.
+
+Only the owner returns an area to REPORTING, with a recorded decision. A proof that stops working does not change the state: its rules then block, like any missing result.
 
 ## How a check moves to blocking
 

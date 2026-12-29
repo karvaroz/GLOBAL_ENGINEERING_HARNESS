@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-005",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-004"
+  ],
+  "granted_at": "2026-12-29T15:14:10-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Option chosen: \"Accept all eight\", with the line \"Approve G1 to G4 with my recommendations until 31 Jan 2027. I apply them; ask before merging\", after the eight questions of discovery/rule-enforcement-pack.md were explained one by one. granted_at is the system clock when this record was written, because the message time was not available. Covers applying the 49 edits, the new document K058, the version steps and the README counts of that pack as written at 56c1f89, pushing the branch and opening a pull request. Merging needs the approver's word."
+}

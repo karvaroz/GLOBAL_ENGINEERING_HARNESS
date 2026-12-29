@@ -1,6 +1,6 @@
 # Every Rule Has a Proof: Exact Rule Changes for E1 to E3 (Approval Pack)
 
-**Prepared:** 2026-12-29 · **Applies to:** `main` at 693f0ce (D-121) · **Task:** TASK-ENF-002, under APR-ENF-002 · **Input:** decisions E1, E2 and E3 of [DESIGN-ENF-001](../docs/design/rule-enforcement.md) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** not decided yet
+**Prepared:** 2026-12-29 · **Applies to:** `main` at 693f0ce (D-121) · **Task:** TASK-ENF-002, under APR-ENF-002 · **Input:** decisions E1, E2 and E3 of [DESIGN-ENF-001](../docs/design/rule-enforcement.md) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** G1 to G4 approved in full on 2026-12-29, with the recommended answer to each of the eight questions (APR-ENF-005, decision-log D-NEXT)
 
 Nothing in `kb/` or the root `README.md` has changed. The design approval accepted the direction of E1 to E3. It did not approve this wording, and the request for this pack is not an approval of its edits (GOV-AUTH-014).
 
@@ -1250,10 +1250,10 @@ A new task applies the approved groups on its own branch. It runs `kb_check.py` 
 
 **Approval requested:** groups G1 to G4, or a subset as section 1 allows, with an expiry date, and an answer to the eight questions.
 
-**Decision G1 (results must pass):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G1 (results must pass):** ☒ Approve ☐ Reject — *Notes:*
 
-**Decision G2 (missing proofs and area states):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G2 (missing proofs and area states):** ☒ Approve ☐ Reject — *Notes:*
 
-**Decision G3 (technology without a profile):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G3 (technology without a profile):** ☒ Approve ☐ Reject — *Notes:*
 
-**Decision G4 (check names):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G4 (check names):** ☒ Approve ☐ Reject — *Notes:*
