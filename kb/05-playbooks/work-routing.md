@@ -205,7 +205,7 @@ When it is unclear whether something counts, it counts.
 
 **Marked rules in LIGHT.** They apply when the edit changes an application. Automatic proofs run as usual. The approver's answer to the diff also answers the marked rules that need a review, and confirms the list of rules left out. A marked rule that only a test can show is NOT_APPLICABLE, because behaviour does not change.
 
-**Report of applicable rules in LIGHT.** The approver, or a read-only session that is not the author's, runs it again before the approver answers (GOV-DOD-009).
+**Report of applicable rules in LIGHT.** The approver, or a read-only session that is not the author's, runs it again and compares the two before the approver answers. The approver's answer also confirms the answers to the open points (GOV-DOD-009).
 
 If a condition stops holding, or an edit can affect what such a test would show, route again as STANDARD.
 

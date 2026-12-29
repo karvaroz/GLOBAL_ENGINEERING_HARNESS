@@ -2284,7 +2284,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 |---|---|
 | Rule | GOV-DOD-009 in K014, with checklist item U13. Results stay limited to the 63 marked rules (GOV-DOD-007). The other mandatory rules are shown in the attached report and get no result yet |
 | Steps | K082: the author attaches the report, and the verifier runs it again and compares. K084: the same for LIGHT. K099: T3 links it |
-| Added while applying | K084 says who runs the report again in LIGHT, where the approver is the reviewer: the approver, or a read-only session that is not the author's |
+| Added while applying | K084 says who runs the report again in LIGHT, where the approver is the reviewer: the approver, or a read-only session that is not the author's. It also says that the approver's answer confirms the open points |
+| README | It said that the Definition of Done has 11 universal items. It has 13: U12 was missed in D-122, and U13 is new |
 | Versions | K014 3.0.0, K082 7.0.0, K084 7.0.0 (MAJOR: new obligation, wider steps); K099 1.7.3, K100 2.21.1 (PATCH) |
 | Start | Tasks approved after this change is merged |
 | Limits | An instruction: the reviewer can find a missing report, but no program checks for one. Agents that see only `AGENTS.md` do not see this rule, because K014 is not in the adapters |

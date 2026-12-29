@@ -385,7 +385,7 @@ flowchart LR
 
 - **Single source of truth** ([K017](kb/01-governance/ssot-registry.md)): each type of information has one owner file. A project's existing file wins over the harness default.
 - **Waivers** ([K015](kb/01-governance/exceptions-and-waivers.md)): exceptions are legal but recorded, with an approver, a review date and an expiry. No waiver can cover exposed secrets or skipped authorization.
-- **Definition of Done** ([K014](kb/01-governance/definition-of-done.md)): 11 universal items plus extras for each task type. A bug fix, for example, needs a test that failed before the fix, and a recorded root cause.
+- **Definition of Done** ([K014](kb/01-governance/definition-of-done.md)): 13 universal items plus extras for each task type. A bug fix, for example, needs a test that failed before the fix, and a recorded root cause.
 
 ## 8. Playbooks
 
