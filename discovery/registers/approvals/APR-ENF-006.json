@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-006",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-004"
+  ],
+  "granted_at": "2026-12-29T15:20:43-05:00",
+  "expires_at": "2026-12-29T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04), from two answers. (1) \"Merge it\", with the line \"This pull request only, squash-merged, today only. The new rules then apply to tasks you approve after the merge.\", in answer to a question that named pull request 14, decision number D-122, a recheck of the last commit and passing checks. Single use. (2) \"Correct both\", with the line \"One sentence in pull request 14, and one number in your personal file right after the merge. No obligation changes.\": the sentence in kb/01-governance/definition-of-done.md about when its rules were approved, and the K084 step number in the owner's personal session file. granted_at is the system clock when this record was written, because the message time was not available."
+}

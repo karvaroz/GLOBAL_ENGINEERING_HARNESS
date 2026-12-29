@@ -60,7 +60,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 | 2 | [TASK-ENF-003](../../discovery/registers/tasks/TASK-ENF-003.json) Report per project (step B) | One read-only command | M |
 | after TASK-ENF-002 | [TASK-ENF-004](../../discovery/registers/tasks/TASK-ENF-004.json) Apply the approved wording for E1 to E3 (approved until 2027-01-31, [APR-ENF-005](../../discovery/registers/approvals/APR-ENF-005.json)) | Two rules, K058, K084 step, K100, rule map | M |
 
-Tasks 1 and 3 change the same files, so they run one after the other. Task 2 shares no file with them. Each is one pull request. No dates are set.
+TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so they run one after the other, in that order. TASK-ENF-002 shares no file with them. Each is one pull request. No dates are set.
 
 **Done when** all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it. After task 3 the owner can see what is missing in a project. Nothing blocks an app yet: that starts with steps C to F of the design.
 

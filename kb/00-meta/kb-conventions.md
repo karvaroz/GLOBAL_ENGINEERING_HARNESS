@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: []
 related: [K097, K013]
-sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82, decision-log D-NEXT]
+sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82, decision-log D-122]
 supersedes: []
 ---
 

@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013, K014]
 related: [K015, K024, K025, K032, K044, K045, K082, K093, K100]
-sources: [docs/design/rule-enforcement.md §7, discovery/rule-enforcement-pack.md, decision-log D-120, decision-log D-NEXT]
+sources: [docs/design/rule-enforcement.md §7, discovery/rule-enforcement-pack.md, decision-log D-120, decision-log D-122]
 supersedes: []
 ---
 

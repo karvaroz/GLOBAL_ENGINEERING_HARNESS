@@ -1,8 +1,8 @@
 # Every Rule Has a Proof: Exact Rule Changes for E1 to E3 (Approval Pack)
 
-**Prepared:** 2026-12-29 · **Applies to:** `main` at 693f0ce (D-121) · **Task:** TASK-ENF-002, under APR-ENF-002 · **Input:** decisions E1, E2 and E3 of [DESIGN-ENF-001](../docs/design/rule-enforcement.md) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** G1 to G4 approved in full on 2026-12-29, with the recommended answer to each of the eight questions (APR-ENF-005, decision-log D-NEXT)
+**Prepared:** 2026-12-29 · **Applies to:** `main` at 693f0ce (D-121) · **Task:** TASK-ENF-002, under APR-ENF-002 · **Input:** decisions E1, E2 and E3 of [DESIGN-ENF-001](../docs/design/rule-enforcement.md) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** G1 to G4 approved in full on 2026-12-29, with the recommended answer to each of the eight questions (APR-ENF-005, decision-log D-122)
 
-Nothing in `kb/` or the root `README.md` has changed. The design approval accepted the direction of E1 to E3. It did not approve this wording, and the request for this pack is not an approval of its edits (GOV-AUTH-014).
+When this pack was written, nothing in `kb/` or the root `README.md` had changed. The design approval accepted the direction of E1 to E3. It did not approve this wording, and the request for this pack is not an approval of its edits (GOV-AUTH-014).
 
 ## 1. Summary
 

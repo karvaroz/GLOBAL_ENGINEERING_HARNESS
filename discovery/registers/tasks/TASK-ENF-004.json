@@ -65,7 +65,7 @@
   ],
   "regression_risk": "Medium: changes what every later task must show. Rollback: revert the pull request",
   "priority": "P1",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "approval_id": "APR-ENF-005",
   "design_approval_id": "APR-ENF-001",
   "owner": "implementing agent",
@@ -87,6 +87,82 @@
       "ref": "python3 -I kb/tools/kb_check.py on this branch, 2026-12-29",
       "environment": "local",
       "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 14, kb-check on 482710e",
+      "environment": "test",
+      "description": "All checks passed"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (wording review of 2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (wording review of 2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "description": "After the review, one sentence of K014 that is not in the pack was corrected (APR-ENF-006), and two sentences in the pack and the plan. No program blocks on the new rules yet.",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 482710e: all five met. Criterion 1 has one later exception, approved in APR-ENF-006: a sentence in K014"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-004, -006, -007, -010; APR-ENF-005; DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 482710e: general pass approve, security pass approve"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 482710e: VERIFIED"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 14 at 482710e; the reviewer ran kb_check.py: 27 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Rule changes approved in APR-ENF-005; no other change in kb/ found by the reviewer"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Security pass; CHK-KB-RULE-PROOF is stricter"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Security pass; CHK-NO-SECRETS-IN-OUTPUTS passed"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, plan, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, approvals"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Decision-log Limits row; description"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "kb_check.py with its self-tests covers the map, versions, counts and adapters. The exact application of the edits was compared by script, twice, by author and reviewer"
     }
   ]
 }
