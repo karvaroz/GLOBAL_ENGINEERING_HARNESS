@@ -188,6 +188,7 @@ To load the rules in *every* project instead, see [the global install](#global-i
 │   ├── 06-schemas/          JSON Schemas and report templates
 │   ├── 07-checks/           Check catalog: every check, its rule and its mode
 │   ├── 08-references/       Pinned standards, tool catalog, pattern libraries
+│   ├── policy/              Rule map: the proof, trigger and blocking point of each mandatory rule
 │   └── tools/               Checkers, generators, session runner, fixtures
 ├── discovery/               Audit trail: decisions, approval packs, pilots, gaps
 │   └── registers/           The harness's own waivers and dependency records
@@ -517,7 +518,7 @@ docs/
 `kb_check.py` protects the harness from drifting. It covers:
 
 - **Structure:** valid JSON and front matter, catalog matches disk, layer direction, no cycles.
-- **Rules:** unique IDs, required fields, recorded sources, links that resolve, no restated text.
+- **Rules:** unique IDs, required fields, recorded sources, links that resolve, no restated text, and one row in the [rule map](kb/policy/rule-proof-map.csv) for each mandatory rule. The map says which proof each rule needs. It does not enforce the rules.
 - **Schemas:** 32 valid fixtures must pass and 55 invalid ones must be *rejected*.
 - **External data:** ASVS IDs and levels, and pinned versions.
 - **Provenance:** archived prompts match their SHA-256, and sampled source content still exists.
@@ -551,7 +552,7 @@ Others only report, including scope of the diff, ASVS level and coverage, duplic
 | `check_project.py` | Justified dependencies, licences, suppressions without waivers, CI and local parity, sensitive data in logs, file-mode and line-ending changes, invisible characters |
 | `check_supabase.py` | Row-level security, `SECURITY DEFINER` functions, service keys in client code, saved security-advisor output |
 
-Both only read the repository and only report by default. K100 also lists checks that rely on the project's own tools (lint, build, tests, scanners) and some that are **planned but not implemented**, such as the Next.js and Vercel configuration checks. Read the *Condition* column before assuming a check exists.
+Both only read the repository and only report by default. K100 also lists checks that rely on the project's own tools (lint, build, tests, scanners) and some that are **planned but not implemented**, such as the Next.js and Vercel configuration checks. Read the *State* and *Condition* columns before assuming a check exists.
 
 ### How a check becomes blocking
 
@@ -792,12 +793,12 @@ The placeholder exists because parallel branches would otherwise claim the same 
 
 | To add | Also do |
 |---|---|
-| A rule | Use the next free ID in its one home document; include every field |
+| A rule | Use the next free ID in its one home document; include every field. A mandatory rule also needs a row in `kb/policy/rule-proof-map.csv` |
 | A document | Register its `K###` in `catalog.json` |
 | A profile or playbook | Start from K061 or K081 |
 | An allowed value | Update `vocabularies.json`, the K013 text and `common.defs.schema.json` together |
 | A schema constraint | Add a valid fixture and an invalid one that breaks only that constraint |
-| A check | List it in K100, start it as report-only and add a planted failure to its self-test |
+| A check | List it in K100, update the rows of its rules in the rule map, start it as report-only and add a planted failure to its self-test |
 
 Files under `archive/sources/` are never edited. `.gitattributes` keeps their bytes unchanged so their hashes stay valid.
 

@@ -28,7 +28,7 @@ The security level is ASVS L2 (D4). The matching ASVS IDs are added to each secu
 
 ## Rule enforcement (DESIGN-ENF-001)
 
-Confirmed by the owner with the design on 2026-12-29 (APR-ENF-001). Source for every entry: the owner's directive of 2026-12-29. The requirement texts and their tests are in the [design](../design/rule-enforcement.md), section 10. Status: NOT_STARTED for all.
+Confirmed by the owner with the design on 2026-12-29 (APR-ENF-001). Source for every entry: the owner's directive of 2026-12-29. The requirement texts and their tests are in the [design](../design/rule-enforcement.md), section 10. The state of each task is in its record.
 
 | ID | Planned in | Still missing after these tasks |
 |---|---|---|

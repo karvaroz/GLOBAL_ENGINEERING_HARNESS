@@ -5,7 +5,7 @@
 | Design ID | `DESIGN-ENF-001` |
 | Status | APPROVED, 2026-12-29, revision 3, until 2027-01-31 ([APR-ENF-001](../../discovery/registers/approvals/APR-ENF-001.json)). Nothing here is built |
 | Extends | [Harness gateway](harness-gateway.md) (`DESIGN-GW-001`), sections 3, 5 and 8. It fills what `kb/policy/gates.json` would hold |
-| Data | [rule-proof-map.csv](rule-proof-map.csv): one row per mandatory rule. [rule-triggers.csv](rule-triggers.csv): when rules apply and how that is detected |
+| Data | [rule-proof-map.csv](../../kb/policy/rule-proof-map.csv): one row per mandatory rule. [rule-triggers.csv](../../kb/policy/rule-triggers.csv): when rules apply and how that is detected. Both moved to the knowledge base with TASK-ENF-001 |
 | Source | Owner's directive of 2026-12-29: no agent may silently disregard an applicable standard, convention or requirement, for any technology or type of application |
 
 Labels: **Fact** was counted from the knowledge base at `e20dd08`. **Judgement** was assigned by the design session. **Proposal** was approved with the design as a direction; each building step still needs its own approval.
@@ -52,7 +52,7 @@ The rules stay where they are. The map holds IDs, never rule text (GOV-SSOT-001)
 
 ## 4. Which rules apply (Proposal)
 
-1. The gateway combines the declared triggers with those found in the real diff (REQ-GW-003). [rule-triggers.csv](rule-triggers.csv) defines each trigger and how it is detected. It uses K084's facet names and adds narrower ones.
+1. The gateway combines the declared triggers with those found in the real diff (REQ-GW-003). [rule-triggers.csv](../../kb/policy/rule-triggers.csv) defines each trigger and how it is detected. It uses K084's facet names and adds narrower ones.
 2. The gateway lists the matching rules before work starts and again on the final diff. New matches are added, never dropped.
 3. **Every trigger that was not raised is listed too**, with a short reason. The reviewer confirms the list against the diff. Without this, a trigger nobody thought of would leave no trace.
 4. A changed path that no trigger explains is UNRESOLVED and blocks (REQ-GW-004).
