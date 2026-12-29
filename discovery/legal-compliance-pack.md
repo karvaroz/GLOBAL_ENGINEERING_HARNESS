@@ -240,7 +240,7 @@ N1 asked for a "Deviations" row in the decision log. It changes no approved text
 
 ## Addendum: G7, two optional clarifications after the re-review
 
-**Prepared:** 2026-12-29, after the re-review of 303c061 (approve: 0 blocking, 2 non-blocking). **Outcome:** pending. Nothing below is applied yet, and neither item holds up the change.
+**Prepared:** 2026-12-29, after the re-review of 303c061 (approve: 0 blocking, 2 non-blocking). **Outcome:** approved on 2026-12-29 and applied, expires 2026-12-29 23:59 local; merge to local `main` approved, no push.
 
 | # | Target | Change | Why |
 |---|---|---|---|
@@ -249,4 +249,4 @@ N1 asked for a "Deviations" row in the decision log. It changes no approved text
 
 **Version effect:** none, because the change is not merged. **Evidence basis (AI-INSTR-004):** `reported` (independent re-review).
 
-**Decision G7 (C1 and C2):** ☐ Approve ☐ Reject — *Notes:*
+**Decision G7 (C1 and C2):** ☑ Approve ☐ Reject — *Notes:* "Approve G7, merge. Apply both clarifications, get them rechecked, merge to local main; no push", 2026-12-29 (D-NEXT)

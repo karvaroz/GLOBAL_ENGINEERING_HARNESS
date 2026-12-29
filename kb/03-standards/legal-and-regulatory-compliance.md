@@ -44,7 +44,7 @@ Not covered: card data (PCI DSS), which needs its own security review (K055), an
 
 Keep an obligations register in the project's owner artifact, by default `docs/registers/legal-obligations.md`. It first records the facts: where the company is established, where the product is offered, where its users are, the kinds of personal data, whether minors use it, what is sold and to whom, and the sector. Then, for each obligation: the legal source and article, the requirement in one sentence, any deadline or figure, who determined that it applies and when, the control that meets it, the evidence, and the next review date.
 
-The register may hold only the facts once the owners confirm that no obligation applies.
+The register may hold only the facts once the owners confirm that no obligation applies; it then records who confirmed it and when.
 
 An agent may propose entries, for example from a jurisdiction reference such as K115, and marks them PROPOSED. Only the owners or their counsel determine that an obligation applies or does not. This extends PRIV-DATA-006 to every legal area.
 
