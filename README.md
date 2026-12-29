@@ -543,7 +543,7 @@ docs/
 | `CHK-OWNER-REF` | Do sidecar records point to real owner entries? |
 | `CHK-VERIFIER-INDEPENDENT` | Do author and reviewer identities differ? |
 
-Others only report, including the report of applicable rules (is it attached, and does it list every rule that applies?), scope of the diff, ASVS level and coverage, duplicate IDs, CWE mapping, compliance decisions and editions, and the legal obligations register (who decided, when, and overdue reviews).
+Others only report, including the report of applicable rules (is it attached, made for this change, and complete?), scope of the diff, ASVS level and coverage, duplicate IDs, CWE mapping, compliance decisions and editions, and the legal obligations register (who decided, when, and overdue reviews).
 
 ### Group C: the target repository
 
