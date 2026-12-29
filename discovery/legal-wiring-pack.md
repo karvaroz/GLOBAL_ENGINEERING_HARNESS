@@ -1,6 +1,6 @@
 # Legal Rules: Closing the Wiring Gaps (Approval Pack)
 
-**Prepared:** 2026-12-29 · **Applies to:** `main` at 6d6e48b (D-116) · **Input:** the owner's question whether the D-116 rules are connected and automatic, and "Propose the fixes" · **Decision ID if approved:** D-NEXT, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** G1 to G3 approved on 2026-12-29 ("Approve all, merge"), expires 2026-12-29 23:59 local; merge to local `main` after an approving review; no push
+**Prepared:** 2026-12-29 · **Applies to:** `main` at 6d6e48b (D-116) · **Input:** the owner's question whether the D-116 rules are connected and automatic, and "Propose the fixes" · **Decision ID if approved:** D-118, assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** G1 to G3 approved on 2026-12-29 ("Approve all, merge"), expires 2026-12-29 23:59 local; merge to local `main` after an approving review; no push
 
 Nothing in `kb/` or the root `README.md` had changed when this pack was prepared. The request for this pack is not an approval of its edits (GOV-AUTH-014).
 
@@ -112,11 +112,11 @@ Apply the approved groups on this branch, run `kb_check.py` and the self-tests, 
 
 **Approval requested:** groups G1 to G3, or a subset, with an expiry date.
 
-**Decision G1 (routing and setup):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
+**Decision G1 (routing and setup):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-118)
 
-**Decision G2 (discovery step):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
+**Decision G2 (discovery step):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-118)
 
-**Decision G3 (register layout and check):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-NEXT)
+**Decision G3 (register layout and check):** ☑ Approve ☐ Reject — *Notes:* "Approve all, merge", 2026-12-29 (D-118)
 
 ## Addendum: G4, three improvements after the independent review
 
@@ -132,4 +132,4 @@ Apply the approved groups on this branch, run `kb_check.py` and the self-tests, 
 
 **Evidence basis (AI-INSTR-004):** `reported` (independent review). No trial ran.
 
-**Decision G4 (N4, N7 and N8):** ☑ Approve ☐ Reject — *Notes:* "Approve G4, apply it, recheck, then merge", 2026-12-29 (D-NEXT)
+**Decision G4 (N4, N7 and N8):** ☑ Approve ☐ Reject — *Notes:* "Approve G4, apply it, recheck, then merge", 2026-12-29 (D-118)

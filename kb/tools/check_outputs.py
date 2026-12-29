@@ -679,7 +679,7 @@ def has_facts(text):
 
 
 def legal_register_check(rep, root, rel, today):
-    """CHK-LEGAL-REGISTER (LEGAL-OBL-001, D-NEXT), report-only: the obligations register exists, says who decided
+    """CHK-LEGAL-REGISTER (LEGAL-OBL-001, D-118), report-only: the obligations register exists, says who decided
     each entry and when, and has no overdue review. It reports the parts it recognises as entries but cannot read.
     It cannot see a missing obligation or a wrong decision."""
     cid, path = 'CHK-LEGAL-REGISTER', os.path.join(root, rel)
@@ -1078,7 +1078,7 @@ def ui_self_test(base, today):
 
 
 def legal_self_test(base, today):
-    """D-NEXT: the good fixture passes, and each situation in the CHK-LEGAL-REGISTER table gives its result."""
+    """D-118: the good fixture passes, and each situation in the CHK-LEGAL-REGISTER table gives its result."""
     head = ('| ID | Obligation | Source | Requirement | Status | Decided by | Decided on | Control | Evidence | Next review |\n'
             '|---|---|---|---|---|---|---|---|---|---|\n')
     row = '| OBL-001 | Consent | {src} | Ask first | {st} | {by} | {on} | {ctl} | {ev} | {rev} |\n'
@@ -1239,7 +1239,7 @@ def self_test():
     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
     problems += ui_self_test(base, today)  # D-114
-    problems += legal_self_test(base, today)  # D-NEXT
+    problems += legal_self_test(base, today)  # D-118
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')

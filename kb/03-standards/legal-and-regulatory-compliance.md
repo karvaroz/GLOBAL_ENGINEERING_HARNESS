@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013, K015, K050]
 related: [K017, K027, K037, K045, K054, K055, K071, K084, K100, K115]
-sources: [discovery/legal-compliance-pack.md, decision-log D-116, discovery/legal-wiring-pack.md, decision-log D-NEXT]
+sources: [discovery/legal-compliance-pack.md, decision-log D-116, discovery/legal-wiring-pack.md, decision-log D-118]
 supersedes: []
 ---
 
@@ -68,7 +68,7 @@ An agent may propose entries, for example from a jurisdiction reference such as 
 - **Verification:** The register has the facts, and each determined entry names who determined it and when.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-LEGAL-REGISTER
-- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack). Check added on 2026-12-29 (D-NEXT).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack). Check added on 2026-12-29 (D-118).
 
 ### LEGAL-OBL-002 · MUST
 

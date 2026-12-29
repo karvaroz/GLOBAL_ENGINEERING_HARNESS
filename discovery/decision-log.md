@@ -2158,7 +2158,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | ID | D-117, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Done 2026-12-29; merged into local `main` from branch `claude/musing-wilson-15e8f0` under the G2 approval; not pushed. Next: phase 3, a trial on a project the owner names |
 
-## D-NEXT — Wiring gaps of the legal rules: routing, setup, discovery and a register check (2026-12-29)
+## D-118 — Wiring gaps of the legal rules: routing, setup, discovery and a register check (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/legal-wiring-pack.md` · **Decision:** "Approve all, merge. Apply, get it reviewed, then merge to local main if approved; no push", in answer to "Which groups do you approve, valid until the end of today?"; approval expires 2026-12-29 23:59 local and covers G1 to G3 and the merge to local `main` after an approving review. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T10:57-05:00), because the message time was not available.
 
@@ -2179,4 +2179,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | G4 applied | N4: CHK-LEGAL-REGISTER warns when the Facts section is missing or empty and when an entry that applies has no control or evidence, and its PASS message claims less; the K100 row follows. N7: K070 step 5 says when to read K056. N8: K099 1.7.0 → 1.7.1, T1 item 16 names the state of the register (PATCH: the duty is already in K070) |
 | Re-review 2 | Same reviewer, read-only (CQ-REVIEW-008), of 2c0ff03..bd688c2: request changes, 3 blocking (B2 to B4) and 6 non-blocking (C1 to C6). R1 to R4 are resolved, no plausible false PASS was found and no control is weakened. B2: a Facts section with subheadings was reported as missing. B3: links in brackets counted as empty cells. B4: `main` had gained D-117, which conflicts with this branch. B2, B3, C1, C2 and C6 fixed with a test for each; C3 to C5 left as they are (acceptable by the layout, or a stricter result) |
 | Merge of `main` | While this was under review, `main` gained D-117 (4b4c9f8), which adds to the same places. `main` was merged into the branch: both sets of additions are kept, and K084, K099 and K100 are renumbered from D-117's versions. The D-116 status row keeps "pushed" |
-| Status | On branch `legal-wiring`; re-review of the fixes, G4 and the merge of `main` pending; merge to local `main` approved, no push |
+| Re-review 3 | Same reviewer, read-only (CQ-REVIEW-008), of bd688c2..52fbaa1, including the merge of `main`: approve, 0 blocking and 3 non-blocking (D1 to D3); nothing from D-117 or this change was lost, no contradiction between them, no control weakened; `kb_check.py` 27 pass, 0 fail, 2 warn. Left open: an unfilled facts form can still count as content (D1, D3), and C1 is fixed except for a name followed by "(pending)" (D2) |
+| ID | D-118, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
+| Status | Done 2026-12-29; merged into local `main` from branch `legal-wiring` under the second approval, which is now consumed; not pushed |
