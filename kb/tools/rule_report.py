@@ -14,11 +14,14 @@ pattern explains are therefore listed for a person to confirm.
 
 Read-only: nothing in the project is written, no network is used, no program of the project is started and file
 contents are never printed. Files that usually hold secrets are compared, not searched. Symbolic links are not
-followed. Not seen: files that git ignores, work inside a submodule, and a file mode changed but not staged. Git
-may update the time stamp of a shared (split) index whenever it is read. Exit code 0 for a finished report. Exit code 2 when
-something could not be read; a report printed then is marked INCOMPLETE. Standard library only.
+followed. Not seen: files that git ignores, work inside a submodule, and a file mode or line endings changed but not
+staged. Seen as changed although it may not be: a file that git stores in another form, for example with Git LFS.
+Git may update time stamps inside .git when the index is split or sparse.
+
+Exit code 0 for a finished report. Exit code 2 when something could not be read or the time limit was reached; a
+report printed then is marked INCOMPLETE. Standard library only.
 """
-import argparse, collections, csv, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, time
+import argparse, collections, csv, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
@@ -39,6 +42,7 @@ SCRIPTS = {'python': 'py', 'ruby': 'rb', 'node': 'js', 'deno': 'ts', 'php': 'php
 SUBMODULE, LINK = '160000', '120000'  # git's file modes
 SEPARATE = 'separate repository: run the report there too'
 TIME_LIMIT = 600  # seconds
+SPARSE = 'not on disk because of a git flag, stored version read'
 PROJECT_LIST = 40
 
 
@@ -145,7 +149,8 @@ class Project:
         # GIT_ variables of a hook would point git at another repository
         self.env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
         self.env.update(LC_ALL='C', GIT_OPTIONAL_LOCKS='0', GIT_NO_REPLACE_OBJECTS='1',
-                        GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='')  # never fetch missing objects
+                        GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='',  # never fetch missing objects
+                        GIT_GRAFT_FILE=os.devnull)  # like a stored commit graph, it can give a commit false parents
         if not os.path.isdir(self.root):
             raise CannotFinish('the repository folder does not exist')
         self.base = self.changed = None
@@ -163,9 +168,11 @@ class Project:
             for line in self.records('ls-files', '-s', '-t', '-z'):
                 meta, path = line.split('\t', 1)
                 tag, mode, sha, _ = meta.split(' ')
+                self.check_inside(path)
                 self.index.setdefault(path, []).append((mode, sha))
                 if tag == 'S' and self.disk(path) == 'absent':
                     self.sparse.add(path)
+                    self.not_read[path] = SPARSE
             new = self.records('ls-files', '-o', '--exclude-standard', '-z')
         self.files = set(new) | {f for f in self.index if self.present(f)}
         if base is not None:
@@ -181,12 +188,18 @@ class Project:
         """(output, error text) of a read-only git command; output is None when it failed. limit: most bytes to read."""
         with tempfile.TemporaryFile() as err:
             try:
-                with subprocess.Popen(['git', '-C', self.root, '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', *args],
-                                      stdout=subprocess.PIPE, stderr=err, env=self.env) as proc:
-                    out = proc.stdout.read(-1 if limit is None else limit)
-                    if limit is not None and len(out) == limit:
+                with subprocess.Popen(['git', '-C', self.root, '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null',
+                                       '-c', 'core.commitGraph=false', '-c', 'advice.graftFileDeprecated=false', *args],
+                                      stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, env=self.env) as proc:
+                    try:
+                        out = proc.stdout.read(-1 if limit is None else limit)
+                        if limit is not None and len(out) == limit:
+                            proc.kill()
+                            return out, ''
+                        proc.wait()
+                    except BaseException:  # the time limit: leaving `with` would wait for git
                         proc.kill()
-                        return out, ''
+                        raise
             except OSError:
                 raise CannotFinish('git could not be started')
             err.seek(0)
@@ -204,11 +217,17 @@ class Project:
             self.problems.append(f'git {args[0]} reported a problem, so files may be missing')
         return [x for x in out.decode('utf-8', 'surrogateescape').split('\0') if x]
 
+    def check_inside(self, path):
+        """git never stores such a path itself, but reads one from an index or tree made by hand."""
+        if os.path.isabs(path) or '..' in re.split(r'[/\\]' if os.sep != '/' else '/', path):
+            raise CannotFinish('git lists a path outside the project')
+
     def tree(self, commit):
         out = {}
         for line in self.records('ls-tree', '-r', '-z', commit):
             meta, path = line.split('\t', 1)
             mode, _, sha = meta.split(' ')
+            self.check_inside(path)
             out[path] = [(mode, sha)]
         return out
 
@@ -361,12 +380,11 @@ class Project:
                     texts.append(text)
                 if (mode, sha) in self.before.get(rel, []):
                     was = text
-            if was is not None and rel not in self.removed:
-                lines = collections.Counter(was.splitlines())
-                if any(lines - collections.Counter(t.splitlines()) for t in texts):
-                    self.removed.append(rel)
-            elif subject and rel in self.before and rel not in self.removed:
-                self.removed.append(rel)  # its earlier version cannot be compared
+        if subject and rel in self.before and rel not in self.removed and any(m != SUBMODULE for m, _ in stored):
+            lines = collections.Counter(was.splitlines()) if was is not None else None
+            # without two texts to compare, something may have been removed
+            if lines is None or not (current or rel in self.sparse) or any(lines - collections.Counter(t.splitlines()) for t in texts):
+                self.removed.append(rel)
         packages = set()
         if is_manifest(rel):
             for t in texts:
@@ -401,6 +419,7 @@ def detect(project, patterns, declared):
     weak = {n for n in matchers if pats[n].get('weak')}
     techs = [(t, Matcher(t)) for t in patterns['technologies'] if KINDS & set(t)]
     subject = set(project.changed if project.changed is not None else project.files)
+    by_file = {}
     raised, used, unknown, unexplained = (collections.defaultdict(list) for _ in range(4))
     for rel in sorted(set(project.files) | subject):
         f = project.read(rel)
@@ -413,9 +432,12 @@ def detect(project, patterns, declared):
             if at is not None:
                 raised[name].append((rel, at))
                 explained |= {name} - wide
+        code = f['type'] not in plain or f['type'] in PAGE_TYPES
+        if rel in subject and code:
+            by_file[rel] = [n for n in matchers if n in explained]
         if rel in subject and not explained:
             unexplained['nothing'].append(rel)
-        elif rel in subject and explained <= weak and (f['type'] not in plain or f['type'] in PAGE_TYPES):
+        elif rel in subject and explained <= weak and code:
             unexplained['file type'].append(rel)
         known = False
         for t, m in techs:
@@ -439,7 +461,7 @@ def detect(project, patterns, declared):
     missing = {t['name']: used[t['name']] for t, _ in techs if used.get(t['name'])}
     covered = {t['name']: t['covered_by'] for t, _ in techs if t.get('covered_by') in on}
     known = {t['name']: raised.get(t['trigger'], []) for t in patterns['technologies'] if t.get('trigger') in on}
-    return raised, known, missing, covered, unexplained, dict(unknown)
+    return raised, known, missing, covered, unexplained, by_file, dict(unknown)
 
 
 # ---------- the report ----------
@@ -462,7 +484,7 @@ def table(head, rows):
 
 
 def render(project, patterns, triggers, rules, declared):
-    raised, known, found, covered, unexplained, unknown = detect(project, patterns, declared)
+    raised, known, found, covered, unexplained, by_file, unknown = detect(project, patterns, declared)
     missing = [n for n in found if n not in covered]
     on = set(raised) | set(declared)
     pats, diff = patterns['triggers'], project.changed is not None
@@ -510,12 +532,15 @@ def render(project, patterns, triggers, rules, declared):
             out += ['']
     if not any(unexplained.values()):
         out += ['None.', '']
-    out += ['## Files judged by their path only', '']
+    if diff and by_file:
+        out += ['## Changed code files and what each one raised', '', 'Check that nothing is missing in a row. A pattern list is never complete.', '']
+        out += table(('File', 'Triggers'), [(show(p), ', '.join(v) or '**none**') for p, v in by_file.items()])
+    out += ['## Files not fully read', '']
     by = collections.defaultdict(list)
     for p, why in sorted(project.not_read.items()):
-        if not diff or p in project.changed or why == SEPARATE:
+        if not diff or p in project.changed or why in (SEPARATE, SPARSE):
             by[why].append((p, ''))
-    out += [f'- {why}: {count(len(v), "file")}, {places(v, len(v) if diff else 3)}' for why, v in sorted(by.items())] or ['None.']
+    out += [f'- {why}: {count(len(v), "file")}, {places(v, len(v) if diff and why != SPARSE else 3)}' for why, v in sorted(by.items())] or ['None.']
 
     match = [r for r in rules if rule_triggers(r) & on]
     areas = collections.OrderedDict()
@@ -591,7 +616,9 @@ STYLES = [  # file type, trigger it must raise, content
     ('.ts', 'data', 'await setDoc(ref, x)'), ('.ts', 'data', 'k.insertInto("person")'), ('.php', 'api', "add_action('wp_ajax_nopriv_save', 'f');"),
     ('.go', 'api', 'g.GET(":id", one)'), ('.py', 'auth', 'permission_classes = [AllowAny]'), ('.php', 'auth', '#[IsGranted("ROLE_ADMIN")]'),
     ('.ts', 'auth', 'if (!locals.user) throw redirect(303, "/")'), ('.ts', 'auth', 'await q.jwtVerify()'), ('.php', 'auth', '$_POST["clave"]'),
-    ('.tsx', 'auth', '{isOwner && <Button/>}')]
+    ('.tsx', 'auth', '{isOwner && <Button/>}'), ('.py', 'auth', 'raise HTTPException(status_code=403)'), ('.js', 'auth', 'usuario.rol === "admin"'),
+    ('.ts', 'data', 'ctx.db.insert("items", a)'), ('.py', 'data', 'table.put_item(Item=a)'), ('.php', 'file-upload', 'use WithFileUploads;'),
+    ('.kt', 'integration', '@POST("items") suspend fun a()')]
 
 
 def _snapshot(root):
@@ -609,7 +636,7 @@ def _snapshot(root):
 
 
 def self_test():
-    probs = []
+    probs, limit = [], TIME_LIMIT
     for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
         del os.environ[k]
     if not shutil.which('git'):
@@ -750,6 +777,7 @@ def self_test():
         text = go(repo('texts', app, {'zz/page.md': 'Our privacy policy.\nselect a from b\n'}), name='texts')
         check('text document: legal text not seen, or read as code', 'legal' in raised(text) and 'data' not in raised(text))
         text = unexplained(go(repo('weak', app, {'x/plain.go': 'package x\n', 'x/noqa.ts': 'foo() // eslint-disable-line\n'}), name='weak'))
+        check('table of changed files missing', '| `x/plain.go` | backend |' in report(os.path.join(t, 'weak'), 'HEAD~1')[1])
         check('code known only by its type or a lint comment not listed', '`x/plain.go`' in text and '`x/noqa.ts`' in text)
         for name in ('.travis.yml', 'app.yaml', 'Pulumi.yaml', 'template.yaml', 'a/deploy.yaml'):
             text = go(repo('platform-' + re.sub('[^a-z]', '', name), app, {name: 'apiVersion: v1\nkind: Pod\n'}), name=name)
@@ -867,6 +895,97 @@ def self_test():
             check('no time limit', not hasattr(signal, 'setitimer'))
         except CannotFinish:
             pass
+        # stored data of git that was made by hand: false history, and paths that lead outside the project
+        def output(root, *a, **k):
+            return subprocess.run(['git', '-C', root, *a], check=True, capture_output=True, **k).stdout.strip()
+        r = repo('grafts', app, {'supabase/migrations/1.sql': 'select 1;\n'})
+        first, last = output(r, 'rev-parse', 'HEAD~1'), output(r, 'rev-parse', 'HEAD')
+        write(r, {'.git/info/grafts': first + b' ' + last + b'\n' + last + b'\n'})
+        run_git(r, 'config', 'advice.graftFileDeprecated', 'false')
+        check('a grafts file hides committed work', 'data' in raised(go(r, first.decode(), name='grafts')))
+        r = repo('graph', app, {'supabase/migrations/1.sql': 'select 1;\n'})
+        first, last = output(r, 'rev-parse', 'HEAD~1'), output(r, 'rev-parse', 'HEAD')
+        run_git(r, 'commit-graph', 'write', '--reachable')
+        main = output(r, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit-tree', '-m', 'x', '-p', first.decode(), 'HEAD~1^{tree}')
+        graph = os.path.join(r, '.git/objects/info/commit-graph')
+        with open(graph, 'rb') as f:
+            data = bytearray(f.read())
+        chunks = {bytes(data[i:i + 4]): int.from_bytes(data[i + 4:i + 12], 'big') for i in range(8, 8 + 12 * data[6], 12)}
+        order, none = sorted((first, last)), (0x70000000).to_bytes(4, 'big')
+        for c, parent, level in ((last, none, 1), (first, order.index(last).to_bytes(4, 'big'), 2)):  # the first commit becomes the child
+            at = chunks[b'CDAT'] + 36 * order.index(c)
+            data[at + 20:at + 32] = parent + none + (level << 2).to_bytes(4, 'big')
+        os.remove(graph)
+        write(r, {'.git/objects/info/commit-graph': bytes(data)})
+        check('a commit graph hides committed work', 'data' in raised(go(r, main.decode(), name='commit graph')))
+        r = repo('index', app)
+        outside = os.path.join(t, 'outside/x.ts')
+        for name in (outside, '../outside/x.ts'):
+            raw = name.encode()
+            entry = b'\0' * 24 + (0o100644).to_bytes(4, 'big') + b'\0' * 12 + b'\1' * 20 + len(raw).to_bytes(2, 'big') + raw
+            data = b'DIRC' + (2).to_bytes(4, 'big') + (1).to_bytes(4, 'big') + entry + b'\0' * (8 - len(entry) % 8)
+            write(r, {'.git/index': data + hashlib.sha1(data).digest()})
+            check('index: a path outside the project was read', go(r, None, code=2, name='index path') == '')
+        r = repo('tree', app)
+        inner = output(r, 'mktree', input=b'100644 blob ' + output(r, 'rev-parse', 'HEAD:notes.txt') + b'\tx.ts\n')
+        outer = output(r, 'mktree', input=b'040000 tree ' + inner + b'\t..\n')
+        run_git(r, 'update-ref', 'HEAD', output(r, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit-tree', '-m', 'x', outer.decode()).decode())
+        check('tree: a path outside the project was used', go(r, 'HEAD', code=2, name='tree path') == '')
+        # git itself: kept waiting by a pipe, and not there at all
+        if hasattr(os, 'mkfifo') and hasattr(signal, 'setitimer'):
+            r = repo('waiting', app)
+            os.mkfifo(os.path.join(r, '.gitignore'))
+            watchdog = threading.Timer(8, lambda: write(r, {'.gitignore': ''}))  # ends a wait that the limit did not end
+            watchdog.start()
+            start = time.monotonic()
+            globals()['TIME_LIMIT'] = 1
+            try:
+                go(r, None, code=2, name='git waits for a pipe')
+            finally:
+                globals()['TIME_LIMIT'] = limit
+                watchdog.cancel()
+            check('git was not stopped at the time limit', time.monotonic() - start < 5)
+        path = os.environ['PATH']
+        os.environ['PATH'] = os.path.join(t, 'outside')
+        try:
+            go(os.path.join(t, 'graph'), None, code=2, name='no git program')
+        finally:
+            os.environ['PATH'] = path
+        # a submodule moved to another commit, with the project's index left as it was
+        r = repo('moved', app)
+        os.rename(repo('inner', {'a.txt': 'a\n'}, {'a.txt': 'b\n'}), os.path.join(r, 'm'))
+        run_git(r, 'add', 'm')
+        run_git(r, 'commit', '-qm', 'module')
+        check('submodule in place counted as a change', '0 changed files' in go(r, 'HEAD', name='submodule in place'))
+        run_git(os.path.join(r, 'm'), 'checkout', '-q', 'HEAD~1')
+        check('moved submodule not seen', '1 changed file' in go(r, 'HEAD', name='moved submodule'))
+        # a file that is not on disk because of a git flag: named, not counted as removed
+        r = repo('sparse', {**app, 'supabase/migrations/1.sql': 'select 1;\n'})
+        run_git(r, 'update-index', '--skip-worktree', 'supabase/migrations/1.sql')
+        os.remove(os.path.join(r, 'supabase/migrations/1.sql'))
+        text = go(r, 'HEAD', name='sparse')
+        check('file that is not checked out: not named, or counted as changed', '0 changed files' in text and f'{SPARSE}: 1 file, `supabase' in text)
+        check('file that is not checked out: stored version not read', 'data' in raised(go(r, None, name='sparse, whole')))
+        # a repository with SHA-256 names
+        r = os.path.join(t, 'sha256')
+        os.makedirs(r)
+        if not subprocess.run(['git', 'init', '-q', '--object-format=sha256', r], capture_output=True).returncode:
+            write(r, app)
+            run_git(r, 'add', '-A')
+            run_git(r, 'commit', '-qm', 'one')
+            check('SHA-256 repository: unchanged files counted as changed', '0 changed files' in go(r, 'HEAD', name='sha256'))
+        # earlier versions that cannot be compared count as something removed
+        r = repo('no-compare', {**app, '.env.local': 'A=1\nB=2\n'}, {'.env.local': 'A=1\n'})
+        check('changed secret file: removal not raised', 'removal' in raised(go(r, name='secret file changed')))
+        r = repo('was-binary', {**app, 'notes.txt': b'a\0b'}, {'notes.txt': 'plain\n'})
+        check('file that was not text: removal not raised', 'removal' in raised(go(r, name='was not text')))
+        r = repo('untracked', app)
+        run_git(r, 'rm', '-q', '--cached', 'notes.txt')
+        check('file taken out of git: removal not raised', 'removal' in raised(go(r, 'HEAD', name='taken out of git')))
+        r = repo('replaced', app)
+        os.remove(os.path.join(r, 'notes.txt'))
+        os.symlink('src', os.path.join(r, 'notes.txt'))
+        check('file replaced by a link: removal not raised', 'removal' in raised(go(r, 'HEAD', name='replaced by a link')))
         r = repo('script', {**app, 'bin/tool': '#!/usr/bin/env ruby\nputs 1\n', 'secrets.yml': f'a: {canary}\n'})
         os.remove(os.path.join(r, 'notes.txt'))
         text = go(r, None, name='script')

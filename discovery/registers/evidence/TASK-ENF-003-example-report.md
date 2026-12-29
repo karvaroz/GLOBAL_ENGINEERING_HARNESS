@@ -29,8 +29,8 @@ A trigger decides which rules apply.
 | `assessment` | `archive/sources/# UNIVERSAL PROJECT AUDIT & ENGINEE.txt`, `archive/sources/DEAD CODE & UNWIRED FUNCTIONALITY AUDIT.txt`, `archive/sources/UNIVERSAL CODE QUALITY, SECURITY & ENGINEERING AUDIT.txt` and 44 more |
 | `ui` | `discovery/ux-design-quality-example/a-table-and-panel.html`, `discovery/ux-design-quality-example/b-board.html`, `discovery/ux-design-quality-example/generic-start.html` and 3 more |
 | `api` | `kb/03-standards/api-engineering.md`, `kb/policy/trigger-patterns.json`:64, `kb/tools/check_supabase.py`:180 and 1 more |
-| `data` | `discovery/gap-db-test-rules-pack.md`, `discovery/schema-and-templates-review-pack.md`, `discovery/standards-compliance-edits/phases-1-2.patch`:2224 and 33 more |
-| `auth` | `.gitleaksignore`:3, `archive/sources/# ROLE Senior Application Security 2.txt`, `archive/sources/# ROLE Senior Application Security.txt` and 70 more |
+| `data` | `discovery/gap-db-test-rules-pack.md`, `discovery/schema-and-templates-review-pack.md`, `discovery/standards-compliance-edits/phases-1-2.patch`:1583 and 36 more |
+| `auth` | `.gitleaksignore`:3, `archive/sources/# ROLE Senior Application Security 2.txt`, `archive/sources/# ROLE Senior Application Security.txt` and 71 more |
 | `personal-data` | `archive/sources/# UNIVERSAL UXUI & USER EXPERIENCE.txt`, `discovery/nextjs-profile-approval-pack.md`, `discovery/php-profile-approval-pack.md` and 23 more |
 | `legal` | `.claude/skills/grilling/LICENSE-upstream`, `discovery/legal-compliance-pack.md`, `discovery/legal-wiring-pack.md` and 12 more |
 | `integration` | `discovery/registers/evidence/TASK-GW-003-ruleset.json`:61, `discovery/ux-design-quality-edits/g2.patch`:150, `dist/adapters/AGENTS.md` and 12 more |
@@ -42,13 +42,13 @@ A trigger decides which rules apply.
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
-| `removal` | `kb/tools/check_supabase.py`:504, `kb/tools/rule_report.py`:589 |
-| `new-infrastructure` | `kb/03-standards/environments-and-infrastructure.md`, `kb/policy/trigger-patterns.json`:292, `kb/tools/rule_report.py`:589 |
+| `removal` | `kb/tools/check_supabase.py`:504, `kb/tools/rule_report.py`:614 |
+| `new-infrastructure` | `kb/03-standards/environments-and-infrastructure.md`, `kb/policy/trigger-patterns.json`:297, `kb/tools/rule_report.py`:614 |
 | `significant-decision` | `discovery/decision-log.md`, `docs/architecture/decisions/ADR-001-enforce-at-the-exits.md`, `docs/architecture/decisions/ADR-002-gateway-placement.md` and 5 more |
-| `file-upload` | `kb/policy/trigger-patterns.json`:418, `kb/tools/rule_report.py`:587 |
+| `file-upload` | `kb/policy/trigger-patterns.json`:423, `kb/tools/rule_report.py`:612 |
 | `money` | `discovery/consolidation-plan.md`, `discovery/pilot-2-plan.md`, `discovery/pilot-3-plan.md` and 20 more |
 | `exception` | `.gitleaksignore`, `discovery/registers/waivers/WVR-001.json`, `discovery/registers/waivers/WVR-002.json` and 13 more |
-| `dynamic-test` | `kb/policy/trigger-patterns.json`:478 |
+| `dynamic-test` | `kb/policy/trigger-patterns.json`:484 |
 | `planning` | `archive/sources/PROJECT PLANNING.txt`, `discovery/consolidation-plan.md`, `discovery/pilot-2-plan.md` and 24 more |
 | `release` | `kb/02-lifecycle/release-deployment-and-rollback.md` |
 | `incident` | `kb/02-lifecycle/incident-response.md` |
@@ -121,7 +121,7 @@ No pattern matches 114 files. A person must say which triggers they need, if any
 - `discovery/inbox-2026-12-24-2-pack.md`
 - and 74 more, not listed
 
-## Files judged by their path only
+## Files not fully read
 
 - not text: 6 files, `discovery/ux-design-quality-example/a-phone-390-round-1.png`, `discovery/ux-design-quality-example/a-phone-390.png`, `discovery/ux-design-quality-example/a-table-and-panel.png` and 3 more
 
