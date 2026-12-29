@@ -26,9 +26,14 @@
     "discovery/registers/evidence/TASK-ENF-003-example-report.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "discovery/registers/evidence/TASK-ENF-003-rule-results.md",
+    "discovery/registers/approvals/APR-ENF-007.json",
+    "discovery/registers/approvals/APR-ENF-008.json",
+    "discovery/registers/tasks/TASK-ENF-003.json",
+    "discovery/registers/tasks/TASK-ENF-004.json"
   ],
-  "proposed_solution": "A read-only command: python3 -I kb/tools/rule_report.py <repository> [--base <ref>] [--trigger <name> ...], or --self-test on its own. It reuses project_common.py. Detection rules live in kb/policy/trigger-patterns.json: for each trigger, the path patterns and manifest entries that raise it, or 'declared only' when files cannot show it. The builder drafts that file first and it is reviewed on its own before the command uses it, because a missing pattern hides rules. The command names the project's technologies and those without a profile. With --base it reads the diff and raises the triggers the patterns match. It lists declared, detected and not raised triggers, and changed paths that no pattern explains. It then lists the matching rules by area with proof kind and the state of the linked check. Version 1 reads no test results: it never says that a rule is met, and shows every rule as 'not proven here', with 'no check', 'reports only' or 'can block' beside it. Reading stored results needs a result record and comes with step C. The status line is therefore always 'partly enforced'. The command changes nothing in the project, uses no network and never prints file contents. It blocks nothing: exit code 0 for a finished report, 2 when it could not finish.",
+  "proposed_solution": "A read-only command: python3 -I kb/tools/rule_report.py <repository> [--base <ref>] [--trigger <name> ...], or --self-test on its own. It reuses project_common.py. Detection rules live in kb/policy/trigger-patterns.json: for each trigger, the path patterns and manifest entries that raise it, or 'declared only' when files cannot show it. The builder drafts that file first and it is reviewed on its own before the command uses it, because a missing pattern hides rules. The command names the project's technologies and those without a profile. With --base it reads the diff and raises the triggers the patterns match. It lists declared, detected and not raised triggers, and changed paths that no pattern explains. It then lists the matching rules by area with proof kind and the state of the linked check. Version 1 reads no test results: it never says that a rule is met, and shows every rule as 'not proven here', with 'no check', 'reports only' or 'can block' beside it. Reading stored results needs a result record and comes with step C. The status line is therefore always 'partly enforced'. The command changes nothing in the project, uses no network and never prints file contents. It blocks nothing: exit code 0 for a finished report, 2 when it could not finish. Added while building: the rule results that GOV-DOD-007 and GOV-DOD-008 require are in TASK-ENF-003-rule-results.md; one statement in the record of TASK-ENF-004 is corrected.",
   "deliverables": [
     "kb/policy/trigger-patterns.json, reviewed before use",
     "kb/tools/rule_report.py with a self-test that builds its small repositories in a temporary folder",
@@ -55,10 +60,122 @@
   ],
   "regression_risk": "Low: a new read-only command",
   "priority": "P1",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-001",
   "owner": "implementing agent",
-  "author": "design session 2026-12-29 (brave-maxwell-c83e04)",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal"
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
+  "approval_id": "APR-ENF-007",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (command review of 2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (command review of 2026-12-29)",
+    "independent AI reviewer in a separate read-only session (pattern review of 2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "description": "Six reviews of the command and four of the patterns. Known limits are in the decision log: patterns can miss a trigger and are wide, and nothing makes an agent run the command yet.",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/rule_report.py --self-test at 0b9cab1, 2026-12-29",
+      "environment": "local",
+      "description": "Every case behaved as expected"
+    },
+    {
+      "kind": "command_output",
+      "ref": "76 faults planted in copies of the command, 2026-12-29",
+      "environment": "local",
+      "description": "71 caught. A second protection covers four others; the fifth can only cause a needless stop"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison with git on five real repositories, 2026-12-29",
+      "environment": "local",
+      "description": "The same changed files, none missing and none extra"
+    },
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/kb_check.py at 0b9cab1, 2026-12-29",
+      "environment": "local",
+      "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 15, kb-check on 0b9cab1",
+      "environment": "test",
+      "description": "All checks passed"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 0b9cab1: all seven met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-003, -006, -007, -009, -010; APR-ENF-007; DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 0b9cab1: general pass approve, security pass approve. Patterns: a second independent reviewer, approve at b14c575; the three pattern lines changed later were confirmed by the first"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, 2026-12-29, at 0b9cab1: VERIFIED"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 15 at 0b9cab1; the reviewer ran kb_check.py: 27 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "New read-only command; kb_check.py only gains its self-test"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Security pass; no check changed or removed. semgrep: 3 findings, all false positives in the self-test, listed in the rule results"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks on the branch: no leaks, run by author and reviewer"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, K100, plan"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, approvals"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Decision-log Limits row; description"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results, reasons and evidence: discovery/registers/evidence/TASK-ENF-003-rule-results.md. Independent AI reviewer, separate read-only session, 2026-12-29, at 0b9cab1: every result confirmed. PASSED: SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001, SEC-SECRETS-002. Analysis complete: REQ-ENG-003, BE-ENG-001. NOT_APPLICABLE, for the reasons in that file: SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-003, SEC-BASE-005, PLAN-007, SEC-TM-003, UX-A11Y-001, AI-LLMSEC-011, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, LEGAL-SALE-001, OBS-MON-001, OBS-MON-002, PRIV-DATA-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-006, SEC-INPUT-004, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-ENV-002, SEC-CRYPTO-001, SEC-BASE-002, SEC-BASE-003, SEC-BASE-004, SEC-BASE-011, SEC-BASE-013, SEC-BASE-014, SEC-BASE-015, SEC-BASE-016, SEC-SUPPLY-003, UX-UI-002, UX-UI-003, UX-UI-004, and, because their triggers were not raised, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, REL-DEPLOY-003, SEC-SUPPLY-001. Not passed or due later: none"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "The self-test covers each criterion and each review finding; kb_check.py runs it"
+    }
+  ]
 }

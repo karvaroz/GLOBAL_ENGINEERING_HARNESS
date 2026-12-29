@@ -568,6 +568,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`check_outputs.py`](kb/tools/check_outputs.py) | Check harness records in a project | Only the `--json` file you name |
 | [`check_project.py`](kb/tools/check_project.py) | Generic repository checks | Only the `--json` file you name |
 | [`check_supabase.py`](kb/tools/check_supabase.py) | Static Supabase checks | Only the `--json` file you name |
+| [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory rules that apply to a project or a change, and which have a check | No |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
 | [`run_session.py`](kb/tools/run_session.py) | Run and record a headless Claude Code session | Yes, to `--notes` |
@@ -591,6 +592,14 @@ python3 -I kb/tools/check_project.py --root /path/to/project --diff-base main
 
 `check_project.py` compares commits, so uncommitted work is not judged.
 
+See which mandatory rules apply to a change, and which have no check:
+
+```bash
+python3 -I kb/tools/rule_report.py /path/to/project --base main --trigger new-behaviour
+```
+
+`rule_report.py` finds triggers from the changed files. Declare the ones that files cannot show, such as `bug-fix`, with `--trigger`. Without `--base` it looks at the whole project. `--base` takes a branch, `HEAD` or a commit ID, with `~` or `^` if needed. In a clone without a local `main`, use `origin/main`. Write a tag in full, such as `refs/tags/v1`. It reads no test results, so it never says that a rule is satisfied and its status is always "partly enforced". Check its lists of triggers not raised and paths not explained, because a pattern can miss something.
+
 Preview a recorded session without starting it:
 
 ```bash
@@ -607,9 +616,9 @@ python3 -I kb/tools/run_cleanup.py reconcile --manifest /path/to/notes/RUN.manif
 
 ### Exit codes and self-tests
 
-`kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
+`kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. `rule_report.py` returns 0 for a finished report and 2 when something could not be read. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
 
-`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py` and `run_session.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all six.
+`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py` and `rule_report.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all seven.
 
 ### Build scripts
 
