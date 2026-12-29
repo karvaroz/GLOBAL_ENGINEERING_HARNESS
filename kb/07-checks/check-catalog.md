@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.17.0
+version: 2.18.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K015, K048]
-related: [K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117]
+related: [K056, K062, K111, K045, K025]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118]
 supersedes: []
 ---
 
@@ -89,6 +89,7 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-WAIVER-DUE | GOV-EXC-003, GOV-EXC-004 | — (new, D-108) | Report-only | `check_outputs.py`: WARN for each waiver in the register past its `expires_at` or `review_at`. An expired waiver that a suppression or licence still relies on fails in `check_project.py` |
 | CHK-COMP-COVERAGE | GOV-COMP-001 | — (new, D-117) | Report-only | `check_outputs.py`: WARN for each CHECK or SELECT entry of the K110 catalog without exactly one K086 record; FAIL when a CHECK entry is NOT_REQUESTED, or an ID does not match its entry. N/A when the project has no compliance register. Blocking candidate after a pilot |
 | CHK-COMP-EDITION | GOV-COMP-005 | — (new, D-117) | Report-only | `check_outputs.py`: FAIL when a K086 record names an entry K110 does not assess, an edition or status that differs from K110, or a date that is missing or later than K110's; WARN when the record's date is older than K110's, or when a confirmed entry that applies is stale (after 12 months) |
+| CHK-LEGAL-REGISTER | LEGAL-OBL-001 | — (new, D-118) | Report-only | `check_outputs.py`: reads the obligations register in the K056 layout (`--legal-register` names another path). FAIL when a decided entry, or the line that no obligation applies, does not say who decided and when, when a status is unknown, or when an entry that applies has no source; WARN when there is no register, when it or any part that looks like an entry cannot be read, when the line stands beside entries that apply or are undecided, when a next review date is missing or has passed, when the Facts section is missing or empty, or when an entry that applies has no control or evidence. It reads Markdown tables only, does not judge whether the facts are complete, and cannot see a missing obligation, a wrong decision or whether a control works, and a PASS says nothing about legal compliance. Blocking candidate after a pilot |
 | CHK-OWNER-REF | DOC-ENG-007, GOV-SSOT-002 | — (new, D-47) | **Blocking** (D-63) | Pilot 3: PASS on 90 real sidecars; pilot 4: PASS on every run, 0 false positives |
 | CHK-DESIGN-CONSISTENT | ARC-DES-011 | — (new, D-64) | Planned, report-only | Not implemented. Needs a structured design record; built after one pilot of K083. Until then K083 step 7 applies the cross-check by hand |
 | CHK-UI-DESIGN-RECORD | UX-UI-010, UX-UI-015 | — (new, D-114) | Report-only | `check_outputs.py`: FAIL when a task marked `interface_change` SUBSTANTIAL cites no design approval with a `DESIGN-` entry, or no `docs/**/interface-spec*.md` names that entry; WARN when the specification has fewer than two references (a K112 entry ID, or a URL with its access date on the same line) or links no mock-up that exists, and when a task that is not DONE changes interface files without `interface_change`. It proves presence, not quality. Known limits: it warns on text mock-ups, and it does not find a specification kept outside `docs/` or under another name. Blocking after two real projects with every result triaged |

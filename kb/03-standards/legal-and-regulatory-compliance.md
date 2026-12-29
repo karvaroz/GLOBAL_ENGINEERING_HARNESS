@@ -6,12 +6,12 @@ domains: [LEGAL, PRIV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013, K015, K050]
-related: [K017, K027, K037, K045, K054, K055, K071, K084, K115]
-sources: [discovery/legal-compliance-pack.md, decision-log D-116]
+related: [K017, K027, K037, K045, K054, K055, K071, K084, K100, K115]
+sources: [discovery/legal-compliance-pack.md, decision-log D-116, discovery/legal-wiring-pack.md, decision-log D-118]
 supersedes: []
 ---
 
@@ -38,6 +38,19 @@ Jurisdiction references: K115 (Colombia). A country without one has no starting 
 
 Not covered: card data (PCI DSS), which needs its own security review (K055), and the drafting of policies or contracts.
 
+## Register layout
+
+The default register, `docs/registers/legal-obligations.md`, has a "Facts" section and one obligations table with these columns:
+
+| ID | Obligation | Source | Requirement | Status | Decided by | Decided on | Control | Evidence | Next review |
+|---|---|---|---|---|---|---|---|---|---|
+
+Status is PROPOSED, APPLIES or DOES_NOT_APPLY. Only an entry decided by the owners or their counsel leaves PROPOSED. Dates are YYYY-MM-DD.
+
+A register that holds only the facts has, in place of the table, the line "No obligation applies. Confirmed by: *name or role*. Date: YYYY-MM-DD. Next review: YYYY-MM-DD."
+
+A project with its own register keeps its format (GOV-SSOT-002); the check then reports that it could not read it.
+
 ## Rules
 
 ### LEGAL-OBL-001 · MUST
@@ -54,8 +67,8 @@ An agent may propose entries, for example from a jurisdiction reference such as 
 - **Status:** approved
 - **Verification:** The register has the facts, and each determined entry names who determined it and when.
 - **Enforceability:** E-STRUCT
-- **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack).
+- **Checks:** CHK-LEGAL-REGISTER
+- **Note:** Approved by Karina Vargas Rios on 2026-12-29 (D-116, legal compliance pack). Check added on 2026-12-29 (D-118).
 
 ### LEGAL-OBL-002 · MUST
 

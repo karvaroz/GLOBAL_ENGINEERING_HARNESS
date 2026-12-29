@@ -5,7 +5,7 @@ against the KB rules. Report-only by default (CICD-PIPE-005). --strict exits 1 w
 (K100, D-40) fails; --strict-all exits 1 on any FAIL.
 
   python -I kb/tools/check_outputs.py --root PROJECT [--registers docs/registers] [--outputs docs]
-         [--diff-base REF --task TASK-ID] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
+         [--diff-base REF --task TASK-ID] [--legal-register PATH] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
   python -I kb/tools/check_outputs.py --self-test
 
 Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
@@ -33,7 +33,7 @@ BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
-from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog
+from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog, read_text
 SECRET_PATTERNS = [rx for _, rx in _SHARED_PATTERNS]  # fallback when gitleaks is not installed; one shared list (D-69)
 
 
@@ -108,7 +108,7 @@ def short(p, root):
     return os.path.relpath(p, root)
 
 
-def run(root, reg_rel, outputs, diff_base, task_id, today):
+def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
     rep = Report()
     reg = os.path.join(root, reg_rel)
     if not os.path.isdir(reg):
@@ -453,6 +453,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today):
     top10_cwe_check(rep, recs)
     waiver_due_check(rep, recs, today)
     compliance_checks(rep, recs, today)
+    legal_register_check(rep, root, legal_register or os.path.join(reg_rel, 'legal-obligations.md'), today)
     return rep
 
 
@@ -563,6 +564,174 @@ def compliance_checks(rep, recs, today, catalog=None):
                 stale.append(f"{entry_of(r)} last checked {c['Verified on']}")
     rep.add('CHK-COMP-EDITION', 'FAIL' if errs else 'WARN' if stale else 'PASS',
             '; '.join((errs + ['stale: ' + x for x in stale])[:10]) or f'{len(records)} records match the K110 catalog')
+
+
+LEGAL_COLUMNS = {'id', 'source', 'status', 'decided by', 'decided on', 'next review'}  # the ones the check reads
+LEGAL_LAYOUT = LEGAL_COLUMNS | {'obligation', 'requirement', 'control', 'evidence'}
+LEGAL_STATUSES = {'PROPOSED', 'APPLIES', 'DOES_NOT_APPLY'}
+PLACEHOLDERS = {'n/a', 'na', 'tbd', 'tbc', 'todo', 'to be decided', 'not decided', 'pending', 'unknown', 'none', 'name', 'role', 'name or role', 'date', 'source', 'yyyy-mm-dd', '&nbsp;'}
+FENCE = re.compile(r' {0,3}(`{3,}(?=[^`]*$)|~{3,})')  # as Markdown reads it: a deeper indent or inline code opens no fence
+
+
+def filled(cell):
+    """The cell's text, or '' when it is empty, only punctuation or a placeholder."""
+    v = (cell or '').strip(' \t*`_')
+    low = (v[1:-1] if v[:1] + v[-1:] in ('<>', '[]') else v).strip().rstrip('.').lower()  # '[name]', but not '[Law 1]' or '<https://...>'
+    return '' if low in PLACEHOLDERS or not re.search(r'[^\W_]', v) else v
+
+
+def is_date(v):
+    try:
+        return bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', v)) and bool(datetime.date.fromisoformat(v))
+    except ValueError:
+        return False
+
+
+def visible_lines(text):
+    """([(line number, text outside code fences and HTML comments)], whether a fence or comment is never closed)."""
+    out, fence, comment = [], '', False
+    for n, line in enumerate(text.splitlines(), 1):
+        m = None if comment else FENCE.match(line)
+        if fence:
+            if m and m[1].startswith(fence) and not line[m.end():].strip():
+                fence = ''
+            continue
+        if m:
+            fence = m[1]
+            continue
+        keep, pos = '', 0
+        while pos < len(line):
+            end = line.find('-->' if comment else '<!--', pos)
+            if not comment:
+                keep += line[pos:] if end < 0 else line[pos:end]
+            if end < 0:
+                break
+            pos, comment = end + (3 if comment else 4), not comment
+        out.append((n, keep.strip(' \t>')))
+    return out, bool(fence or comment)
+
+
+def confirmation(line):
+    """{by, on, rev} of a "No obligation applies" line, or None. Found by its labels, in order."""
+    line = line.lstrip('*_-+ ')
+    if not re.match(r'no obligation applies(?:[*_]*\s*(?:[.:]|$)|.*confirmed by:)', line, re.I):
+        return None
+    found, rest = {}, line
+    for key, label in (('rev', 'Next review:'), ('on', 'Date:'), ('by', 'Confirmed by:')):  # from the end of the line
+        parts = re.split(re.escape(label), rest, maxsplit=1, flags=re.I)
+        rest, value = parts[0], parts[1].strip() if len(parts) == 2 else ''
+        found[key] = value.rstrip('. ') if key == 'by' else (value.split() or [''])[0].rstrip('.*_,;')
+    return found
+
+
+def legal_entries(text):
+    """(entries as dicts, confirmation lines, numbers of the lines that look like entries but were not read).
+
+    A table's header holds until the next header, so a blank line, a comment or a subheading inside the table does
+    not drop the rows after it."""
+    lines, unclosed = visible_lines(text)
+    rows, confirmed, unread, header, legal = [], [], [], [], set()
+    cells_of = lambda s: [c.strip() for c in re.split(r'(?<!\\)\|', s.removeprefix('|').removesuffix('|'))]
+    rule = lambda s: '|' in s and all(re.fullmatch(r':?-+:?', c) for c in cells_of(s))
+    for i, (n, line) in enumerate(lines):
+        c = confirmation(line)
+        if c:
+            confirmed.append(c)
+        elif re.search(r'<t[dr][\s>]', line, re.I):  # an HTML table
+            unread.append(n)
+        elif '|' in line and not rule(line):
+            cells = cells_of(line)
+            decided = any(x.strip('*` ').upper().replace(' ', '_') in LEGAL_STATUSES for x in cells)
+            used = [x for x in cells if x.strip()]
+            piped = line[0] == '|'  # without it, only a line with every cell is a row, not prose that holds a pipe
+            if i + 1 < len(lines) and rule(lines[i + 1][1]):
+                header = [h.strip('*`_ ').lower() for h in cells]
+                legal = LEGAL_LAYOUT & set(header)
+                if any(header.count(h) > 1 for h in legal):  # a column given twice: its cells cannot be told apart
+                    header, legal = [], set()
+                if decided and len(used) > 3:  # an entry used as a header
+                    unread.append(n)
+            elif not used or (len(used) == 1 and used[0].startswith('**')):  # an empty row or a group title
+                continue
+            elif LEGAL_COLUMNS <= set(header) and (len(cells) == len(header) or (piped and len(cells) < len(header))):
+                rows.append(dict(zip(header, cells)))
+            elif decided or (piped and (len(legal) > 2 or {'obligation', 'status'} <= legal
+                                        or (len(cells) != len(header) and len(cells) >= len(LEGAL_COLUMNS)))):
+                unread.append(n)
+    if unclosed:
+        unread.append(len(text.splitlines()))
+    return rows, confirmed, unread
+
+
+def has_facts(text):
+    """Whether a "Facts" section exists and has content, in itself or under its subheadings."""
+    level = 0  # heading level of the Facts section while inside it
+    for _, line in visible_lines(text)[0]:
+        if line.startswith('#'):
+            depth = len(line) - len(line.lstrip('#'))
+            if re.match(r'#+\s*[\d.]*\s*\**facts\b', line, re.I):
+                level = depth
+            elif depth <= level:
+                level = 0
+        elif level and filled(line.partition(': ')[2] or line):
+            return True
+    return False
+
+
+def legal_register_check(rep, root, rel, today):
+    """CHK-LEGAL-REGISTER (LEGAL-OBL-001, D-118), report-only: the obligations register exists, says who decided
+    each entry and when, and has no overdue review. It reports the parts it recognises as entries but cannot read.
+    It cannot see a missing obligation or a wrong decision."""
+    cid, path = 'CHK-LEGAL-REGISTER', os.path.join(root, rel)
+    if not os.path.isfile(path):
+        return rep.add(cid, 'WARN', f'no obligations register at {rel}; LEGAL-OBL-001 asks for one (--legal-register names another path)')
+    text = read_text(path)
+    if text is None:
+        return rep.add(cid, 'WARN', f'{rel}: could not be read (no permission, not text, or too large); review it by hand')
+    rows, confirmed, unread = legal_entries(text)
+    if not rows and not confirmed:
+        return rep.add(cid, 'WARN', f'{rel}: no obligations table with entries and no "No obligation applies" line (K056 layout); review it by hand')
+    errs, warns, proposed = [], [], 0
+
+    def decided(name, by, on, review):
+        if not filled(by) or re.match(r'(?:pending|not yet)\b', filled(by), re.I):
+            errs.append(f'{name}: nobody named as deciding it')
+        if not is_date(filled(on)):
+            errs.append(f'{name}: no valid decision date')
+        elif filled(on) > today:
+            errs.append(f'{name}: decision date {filled(on)} is in the future')
+        if not is_date(filled(review)):
+            warns.append(f'{name}: no valid next review date')
+        elif filled(review) < today:
+            warns.append(f'{name}: review was due {filled(review)}')
+
+    for n, r in enumerate(rows, 1):
+        name = re.sub(r'[^\w./ -]', '?', filled(r.get('id')))[:40] or f'entry {n}'
+        status = r.get('status', '').strip('*` ')
+        if status not in LEGAL_STATUSES:
+            errs.append(f'{name}: status is not one of {", ".join(sorted(LEGAL_STATUSES))}')
+        elif status == 'PROPOSED':
+            proposed += 1
+        else:
+            decided(name, r.get('decided by'), r.get('decided on'), r.get('next review'))
+            if status == 'APPLIES' and not filled(r.get('source')):
+                errs.append(f'{name}: no legal source')
+            if status == 'APPLIES':
+                warns += [f'{name}: no {part} recorded' for part in ('control', 'evidence') if not filled(r.get(part))]
+    for c in confirmed:
+        decided('confirmation that no obligation applies', c['by'], c['on'], c['rev'])
+    if confirmed and any(r.get('status', '').strip('*` ') != 'DOES_NOT_APPLY' for r in rows):
+        warns.append('the "No obligation applies" line stands beside entries that apply or are undecided; review by hand')
+    if not has_facts(text):
+        warns.append('no "Facts" section with content')
+    if unread:
+        warns.insert(0, f'{len(unread)} part(s) not in the K056 layout could not be read, from line {unread[0]}; review by hand')
+    found = errs + warns
+    more = f'; and {len(found) - 20} more' if len(found) > 20 else ''
+    note = f'; {proposed} still PROPOSED' if proposed else ''
+    rep.add(cid, 'FAIL' if errs else 'WARN' if warns else 'PASS', f'{rel}: ' + (
+        '; '.join(found[:20]) + more if found
+        else 'every decided entry says who and when, and no review is overdue; this says nothing about legal compliance') + note)
 
 
 TOP10_CWE_DATA = os.path.join(KB, '08-references', 'top10-2025-cwe.json')
@@ -908,6 +1077,140 @@ def ui_self_test(base, today):
     return problems
 
 
+def legal_self_test(base, today):
+    """D-118: the good fixture passes, and each situation in the CHK-LEGAL-REGISTER table gives its result."""
+    head = ('| ID | Obligation | Source | Requirement | Status | Decided by | Decided on | Control | Evidence | Next review |\n'
+            '|---|---|---|---|---|---|---|---|---|---|\n')
+    row = '| OBL-001 | Consent | {src} | Ask first | {st} | {by} | {on} | {ctl} | {ev} | {rev} |\n'
+    ok = {'src': 'Law 1, art. 2', 'st': 'APPLIES', 'by': 'owner', 'on': '2026-11-01', 'rev': '2027-05-01', 'ctl': 'form', 'ev': 't.txt'}
+    bad = '| OBL-002 | Tax |  | File it | APPLIES |  |  | c | e |  |\n'
+    entry = lambda **kw: head + row.format(**{**ok, **kw})
+    line = 'No obligation applies. Confirmed by: {}. Date: {}. Next review: {}.\n'
+    cases = [
+        ('applies', entry(), 'PASS', 'nothing about legal compliance'),
+        ('review due today', entry(rev=today), 'PASS', ''),
+        ('does not apply, no source', entry(st='DOES_NOT_APPLY', src='—'), 'PASS', ''),
+        ('proposed only', entry(st='PROPOSED', by='', on='', rev='', src=''), 'PASS', '1 still PROPOSED'),
+        ('escaped pipe in a cell', entry(src='Law 1 \\| art. 2'), 'PASS', ''),
+        ('facts only', line.format('J. Doe, owner', '2026-11-01', '2027-05-01'), 'PASS', ''),
+        ('no deciding person', entry(by=''), 'FAIL', 'OBL-001'),
+        ('dash as deciding person', entry(st='DOES_NOT_APPLY', by='—'), 'FAIL', 'OBL-001'),
+        ('no decision date', entry(on=''), 'FAIL', 'OBL-001'),
+        ('impossible decision date', entry(on='2026-02-30'), 'FAIL', 'OBL-001'),
+        ('unknown status', entry(st='MAYBE'), 'FAIL', 'OBL-001'),
+        ('empty status', entry(st=''), 'FAIL', 'OBL-001'),
+        ('applies without source', entry(src=''), 'FAIL', 'OBL-001'),
+        ('row cut short', head + '| OBL-001 | Consent | Law 1 | Ask first | APPLIES |\n', 'FAIL', 'OBL-001'),
+        ('confirmation without name', line.format('', '2026-11-01', '2027-05-01'), 'FAIL', 'confirmation'),
+        ('confirmation left as template', line.format('*name or role*', 'YYYY-MM-DD', 'YYYY-MM-DD'), 'FAIL', 'confirmation'),
+        ('confirmation without date', line.format('owner', '', '2027-05-01'), 'FAIL', 'confirmation'),
+        ('review overdue', entry(rev='2026-11-16'), 'WARN', '2026-11-16'),
+        ('review missing', entry(rev=''), 'WARN', 'no valid next review'),
+        ('review not a date', entry(rev='soon'), 'WARN', 'no valid next review'),
+        ('not-applicable review overdue', entry(st='DOES_NOT_APPLY', rev='2026-11-16'), 'WARN', '2026-11-16'),
+        ('confirmation review overdue', line.format('owner', '2026-11-01', '2026-11-16'), 'WARN', '2026-11-16'),
+        ('confirmation review missing', 'No obligation applies. Confirmed by: owner. Date: 2026-11-01.\n', 'WARN', 'confirmation'),
+        ('unreadable', '# Legal\n\nWe follow the law.\n', 'WARN', 'by hand'),
+        ('table without entries', head, 'WARN', 'by hand'),
+        ('table only inside a comment', '<!--\n' + entry() + '-->\n', 'WARN', 'by hand'),
+        ('blank line inside the table', entry() + '\n' + bad, 'FAIL', 'OBL-002'),
+        ('comment inside the table', entry() + '<!-- consumer law -->\n' + bad, 'FAIL', 'OBL-002'),
+        ('text inside the table', entry() + 'Consumer law:\n' + bad, 'FAIL', 'OBL-002'),
+        ('row without its first pipe', entry() + bad[2:], 'FAIL', 'OBL-002'),
+        ('second table', entry() + '\n### Tax\n\n' + head + bad, 'FAIL', 'OBL-002'),
+        ('quoted table', entry() + '\n> ' + (head + bad).replace('\n', '\n> '), 'FAIL', 'OBL-002'),
+        ('bold headers and status', entry(st='**APPLIES**', by='').replace('Status', '**Status**'), 'FAIL', 'OBL-001'),
+        ('second table, column renamed', entry() + '\n' + head.replace('Source', 'Legal source') + bad, 'WARN', 'from line 15'),
+        ('second table, few columns', entry() + '\n| ID | Obligation | Status |\n|---|---|---|\n| OBL-002 | Tax | open |\n', 'WARN', 'by hand'),
+        ('table in another language', entry() + '\n| Nr | Estado |\n|---|---|\n| 2 | APPLIES |\n', 'WARN', 'by hand'),
+        ('unescaped pipe adds a cell', entry(src='Law 1 | art. 2'), 'WARN', 'by hand'),
+        ('HTML table', entry() + '<table><tr><td>OBL-002</td></tr></table>\n', 'WARN', 'by hand'),
+        ('comment never closed', entry() + '<!-- draft\n' + bad, 'WARN', 'by hand'),
+        ('fence never closed', entry() + '```\n' + bad, 'WARN', 'by hand'),
+        ('line beside an entry that applies', entry() + '\n' + line.format('owner', '2026-11-01', '2027-05-01'), 'WARN', 'stands beside'),
+        ('line beside entries that do not apply', entry(st='DOES_NOT_APPLY') + '\n' + line.format('owner', '2026-11-01', '2027-05-01'), 'PASS', ''),
+        ('bad line beside entries', entry(st='DOES_NOT_APPLY') + '\n' + line.format('', '2026-11-01', '2027-05-01'), 'FAIL', 'confirmation'),
+        ('example in a fence', entry() + '```\n' + head + bad + '```\n~~~\n' + bad + '~~~\n', 'PASS', ''),
+        ('another table and prose with a pipe', entry() + '\n| Question | Asked |\n|---|---|\n| Which law? | counsel |\n\na | b\n', 'PASS', ''),
+        ('prose with a pipe after the table', entry() + '\nSee a | b\n', 'PASS', ''),
+        ('sentence after the line', line.format('owner', '2026-11-01', '2027-05-01').strip() + ' See the memo.\n', 'PASS', ''),
+        ('bold line', '**No obligation applies.** Confirmed by: owner. Date: 2026-11-01. Next review: 2027-05-01\n', 'PASS', ''),
+        ('decision in the future', entry(on='2026-11-18'), 'FAIL', 'in the future'),
+        ('compact date', entry(on='20261101'), 'FAIL', 'no valid decision date'),
+        ('placeholder TODO', entry(by='TODO'), 'FAIL', 'OBL-001'),
+        ('placeholder N/A as source', entry(src='N/A'), 'FAIL', 'OBL-001'),
+        ('placeholder in angle brackets', entry(by='<name>'), 'FAIL', 'OBL-001'),
+        ('more problems than shown', head + bad * 9, 'FAIL', 'and 16 more'),
+        ('control character in an ID', entry(by='').replace('OBL-001', 'OBL\x1b[31m'), 'FAIL', 'OBL??31m'),
+        ('binary file', '\0', 'WARN', 'could not be read'),
+        ('slow input', 'No obligation applies. Confirmed by: ' + 'Date:' * 40000 + '\n' + '<!--' * 40000, 'FAIL', 'confirmation'),
+        ('underscores as deciding person', entry(by='____'), 'FAIL', 'nobody named'),
+        ('dashes and underscores as deciding person', entry(by='-_-'), 'FAIL', 'nobody named'),
+        ('underscores as source', entry(src='_'), 'FAIL', 'no legal source'),
+        ('layout placeholder in underscores', entry(by='_name or role_'), 'FAIL', 'nobody named'),
+        ('square brackets', entry(by='[name]'), 'FAIL', 'nobody named'),
+        ('to be confirmed', entry(by='TBC'), 'FAIL', 'nobody named'),
+        ('link as source', entry(src='[Law 1](https://example.org)'), 'PASS', ''),
+        ('underscores in the confirmation', line.format('______', '2026-11-01', '2027-05-01'), 'FAIL', 'nobody named'),
+        ('second confirmation line bad', line.format('owner', '2026-11-01', '2027-05-01') + line.format('', '2026-11-01', '2027-05-01'), 'FAIL', 'nobody named'),
+        ('sentence that is no confirmation', entry() + '\nNo obligation applies to minors, because the product is for adults.\n', 'PASS', ''),
+        ('later table headed Applies', entry() + '\n| Law | Applies |\n|---|---|\n| Law 9 | yes |\n', 'PASS', ''),
+        ('navigation line', entry() + '\nHome | Docs | Legal\n', 'PASS', ''),
+        ('group row and empty row', head + '| **Privacy** | | | | | | | | | |\n' + entry()[len(head):] + '| | | | | | | | | | |\n', 'PASS', ''),
+        ('row with only an ID', entry() + '| OBL-002 | | | | | | | | | |\n', 'FAIL', 'OBL-002'),
+        ('row stranded after another table', entry() + '\n| Question | Asked |\n|---|---|\n| Which? | counsel |\n\n' + bad.replace('APPLIES', 'MAYBE'), 'WARN', 'by hand'),
+        ('table of obligation and status', entry() + '\n| Obligation | Status |\n|---|---|\n| Tax | open |\n', 'WARN', 'by hand'),
+        ('entry used as a header', entry() + '\n' + bad + '|---|---|---|---|---|---|---|---|---|---|\n', 'WARN', 'by hand'),
+        ('inline code is no fence', entry() + '```x``` note\n' + bad + '```y``` note\n', 'FAIL', 'OBL-002'),
+        ('deep indent is no fence', entry() + '    ```\n' + bad + '    ```\n', 'FAIL', 'OBL-002'),
+        ('column given twice', entry().replace('Control', 'Status'), 'WARN', 'by hand'),
+        ('long ID', entry(by='').replace('OBL-001', 'X' * 90), 'FAIL', ' ' + 'X' * 40 + ':'),
+        ('applies without control', entry(ctl=''), 'WARN', 'no control'),
+        ('applies without evidence', entry(ev='TBD'), 'WARN', 'no evidence'),
+        ('does not apply, no control or evidence', entry(st='DOES_NOT_APPLY', ctl='', ev=''), 'PASS', ''),
+        ('no Facts section', '#' + entry(), 'WARN', 'Facts'),
+        ('Facts section without content', '##' + entry(), 'WARN', 'Facts'),
+        ('Facts with subheadings', '##\n### Company\n\nCountry X\n\n' + entry(), 'PASS', ''),
+        ('Facts left as a form', '##\n- Country: ____\n- Sector: TBD\n\n' + entry(), 'WARN', 'Facts'),
+        ('reference link as source', entry(src='[Law 1, art. 9][law]'), 'PASS', ''),
+        ('bracketed law as source', entry(src='[Law 1]'), 'PASS', ''),
+        ('autolink as evidence', entry(ev='<https://example.org/t>'), 'PASS', ''),
+        ('decision still pending', entry(by='pending counsel'), 'FAIL', 'nobody named'),
+        ('decision not yet made', entry(by='Not yet decided'), 'FAIL', 'nobody named'),
+        ('fence text that does not close it', entry() + '```\n' + bad + '``` text\n' + bad + '```\n', 'PASS', ''),
+        ('missing file', None, 'WARN', 'LEGAL-OBL-001'),
+    ]
+    problems = []
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 'own.md')
+        for name, text, want, part in cases:
+            if text is None:
+                os.remove(p)
+            else:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write('\0' if text == '\0' else '# Register\n\n' + text[1:] if text.startswith('#|')
+                            else '# Register\n\n## Facts\n\n## Obligations\n\n' + text[2:] if text.startswith('##|')
+                            else '# Register\n\n## Facts\n\n' + text[3:].replace('| ID |', '## Obligations\n\n| ID |', 1) if text.startswith('##\n')
+                            else '# Register\n\n## Facts\n\n| Fact | Value |\n|---|---|\n| Country | X |\n\n' + text)
+            rep = Report()
+            legal_register_check(rep, td, 'own.md', today)
+            r = rep.rows[0]
+            if len(rep.rows) != 1 or r['status'] != want or part not in r['message']:
+                problems.append(f'legal: {name} should be {want} with "{part}", got {r}')
+    good = os.path.join(base, 'good')
+    for legal, want in ((None, 'PASS'), ('docs/none.md', 'WARN')):  # through run(), at the default and a given path
+        got = [r['status'] for r in run(good, 'docs/registers', ['docs'], None, None, today, legal).rows if r['check'] == 'CHK-LEGAL-REGISTER']
+        if got != [want]:
+            problems.append(f'legal: run with register {legal} should give {want}, got {got}')
+    cli = subprocess.run([sys.executable, '-I', os.path.abspath(__file__), '--root', good, '--outputs', '--legal-register', 'docs/none.md'],
+                         capture_output=True, text=True).stdout  # the option reaches the check
+    if 'no obligations register at docs/none.md' not in cli:
+        problems.append('legal: --legal-register is not passed on')
+    if 'CHK-LEGAL-REGISTER' in BLOCKING:
+        problems.append('legal: CHK-LEGAL-REGISTER must stay report-only until a pilot')
+    return problems
+
+
 def design_approval_warnings(tasks, approvals, today):
     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
@@ -936,6 +1239,7 @@ def self_test():
     good = run(os.path.join(base, 'good'), 'docs/registers', ['docs'], None, None, today)
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
     problems += ui_self_test(base, today)  # D-114
+    problems += legal_self_test(base, today)  # D-118
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')
@@ -1136,6 +1440,7 @@ def main():
                     help='paths to scan for secrets; default: docs/registers, docs/test-runs and the docs files the records reference (D-49)')
     ap.add_argument('--diff-base')
     ap.add_argument('--task')
+    ap.add_argument('--legal-register', help='obligations register kept elsewhere, relative to --root or absolute (default: legal-obligations.md in --registers)')
     ap.add_argument('--today', default=datetime.date.today().isoformat())
     ap.add_argument('--strict', action='store_true', help='exit 1 if a blocking check (K100, D-40) fails')
     ap.add_argument('--strict-all', action='store_true', help='exit 1 if any check fails, including report-only ones')
@@ -1148,7 +1453,7 @@ def main():
             print(p)
         print('self-test: ' + ('FAIL' if problems else 'PASS'))
         return 1 if problems else 0
-    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today)
+    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today, a.legal_register)
     rep.print()
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:

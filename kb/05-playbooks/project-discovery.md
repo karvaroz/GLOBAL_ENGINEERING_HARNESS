@@ -6,12 +6,12 @@ domains: [GOV, ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 4.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K010, K011, K012, K013, K099]
-related: [K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K084]
-sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-109, decision-log D-116]
+related: [K056, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K084]
+sources: [D01 §2, D02 §1, D03 §2, D04 §1, D05 §3, D06 §3, D07 §1, D08 §5 PHASE 1, D09 §2, D10 §1, D11 §1, D12 §2, D13 §3, duplicate-analysis CL-01, decision-log D-109, decision-log D-116, decision-log D-118]
 supersedes: []
 ---
 
@@ -59,6 +59,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 | GOV-SSOT-002 | existing owners stay owners |
 | GOV-PRIN-008 | reuse existing |
 | GOV-EVID-015 | re-verify persisted facts |
+| LEGAL-OBL-001 | obligations register |
+| LEGAL-OBL-003 | when a legal gap blocks |
 
 ## Allowed actions
 
@@ -114,7 +116,8 @@ Also record where the documentation and the implementation disagree.
 2. For every item, classify its provenance: CONFIRMED, INFERRED, PROPOSED or UNKNOWN (K013).
 3. List anything outdated, unused, duplicated, disconnected or potentially dangerous as a **candidate** for the relevant playbook. Do not classify it at this stage (GOV-EVID-009). Existence is not use: do not treat a dependency, feature or endpoint as used just because it exists (GOV-EVID-003, CQ-DEAD-001).
 4. List the missing information and the access needed to obtain it.
-5. **Reuse findings.** When the request will add something (a component, helper, table, endpoint, dependency or service), record for each one what already exists that could serve, with its location, or the search that found nothing. Include earlier decisions (ADRs) on the same subject.
+5. **Legal obligations register.** At any depth, look for the project's obligations register (LEGAL-OBL-001). Report it when there is none, or when an entry's next review date has passed, and propose one task for the owners to create or review it. When an open task or a recorded owner decision already covers this, cite it instead of proposing another. This does not stop the current request unless LEGAL-OBL-003 blocks what the request changes. Read K056 when a register exists or a legal gap is found.
+6. **Reuse findings.** When the request will add something (a component, helper, table, endpoint, dependency or service), record for each one what already exists that could serve, with its location, or the search that found nothing. Include earlier decisions (ADRs) on the same subject.
 
 ## Outputs
 
@@ -128,6 +131,7 @@ Default locations apply only where the project has no owner artifact for that in
 ## Completion criteria
 
 - [ ] Every core item in the requested depth has evidence or is marked UNKNOWN; items left out are listed
+- [ ] The state of the obligations register is reported
 - [ ] Each planned addition has a reuse finding
 - [ ] Every requested extension block is completed
 - [ ] No secret values appear in the output
@@ -185,7 +189,9 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
     "GOV-EVID-005",
     "GOV-SSOT-002",
     "GOV-PRIN-008",
-    "GOV-EVID-015"
+    "GOV-EVID-015",
+    "LEGAL-OBL-001",
+    "LEGAL-OBL-003"
   ],
   "allowed_actions": [
     "Read-only tier actions from GOV-AUTH-001, including writing this playbook's declared outputs (D-21)",
@@ -203,10 +209,12 @@ The project inventory (D05 §3 `project-inventory.md`, D-08 "inventory") is the 
     "Provenance classification",
     "Candidate list",
     "Limitations",
+    "Legal obligations register",
     "Reuse findings"
   ],
   "validation_requirements": [
     "Every core item in the requested depth has evidence or is marked UNKNOWN; items left out are listed",
+    "The state of the obligations register is reported",
     "Each planned addition has a reuse finding",
     "Every requested extension block is completed",
     "No secret values appear in the output",

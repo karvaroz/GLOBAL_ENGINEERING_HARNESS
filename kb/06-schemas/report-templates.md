@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.7.0
+version: 1.7.1
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118]
 supersedes: []
 ---
 
@@ -41,7 +41,7 @@ These are the canonical section structures for reports produced by playbooks. Th
 13. Missing engineering capabilities
 14. Infrastructure limitations
 15. Risks and recommendations
-16. Other core inventory items (K070 items not covered above: file storage, background jobs, caching, configuration names, logging and monitoring, personal data)
+16. Other core inventory items (K070 items not covered above: file storage, background jobs, caching, configuration names, logging and monitoring, personal data, state of the legal obligations register)
 17. Extension blocks requested (K070)
 18. Candidates for other playbooks (K070 step 3: listed, not classified)
 19. Limitations and missing access
