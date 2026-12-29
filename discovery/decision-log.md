@@ -2222,7 +2222,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | ID | D-120, assigned before merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Published by pull request 11 |
 
-## D-NEXT — The rule map is in the knowledge base, with a check that keeps it complete (2026-12-29)
+## D-121 — The rule map is in the knowledge base, with a check that keeps it complete (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `TASK-ENF-001`, `docs/design/rule-enforcement.md` step A · **Decision:** "Both", with the line "Both tasks until 31 Jan 2027, in two separate pull requests; ask before merging", recorded as APR-ENF-002 under GOV-AUTH-014.
 
@@ -2234,5 +2234,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | `README.md` | Layout, the check, and what adding a mandatory rule or a check now needs |
 | Blocking from the start | A structural check of the knowledge base, like the others in group A; its first run on the real map had no error. It stops pull requests in this repository only |
 | Found by the check | Six rules name five checks that K100 does not have (proposal in TASK-ENF-002). 77 rules name other checks than K100 links to them; listed as a warning, not corrected here |
+| Accepted by the approver | Criterion 3 of the task is met for the map only: trigger definitions stay as short prose. Merging pull request 12 is approved in APR-ENF-003 |
 | Limits | Trigger definitions are short prose: the check finds rule text copied into them, but not any other text. It is not a secret scanner. It shows that every rule has a classification, not that the classification is right, and it enforces no rule in any project |
 | Evidence basis (AI-INSTR-004) | `observed` for the gap (rules could be added without a proof). No trial ran |
