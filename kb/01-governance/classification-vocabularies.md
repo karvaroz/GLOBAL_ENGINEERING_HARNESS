@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.2.0
+version: 3.3.0
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117]
 supersedes: []
 ---
 
@@ -147,7 +147,7 @@ One value per candidate in a candidate log (K099 T11).
 
 ## Coverage status (audit areas) — D-107
 
-One value per row of an audit's coverage table (K099 T2 item 14). It says how much was examined, never how good the result is: an area can be ASSESSED and have many findings, and ASSESSED with no findings does not mean the area is sound (GOV-EVID-010).
+One value per row of an audit's coverage table (K099 T2 item 14), and one per compliance entry (K086). It says how much was examined, never how good the result is: an area can be ASSESSED and have many findings, and ASSESSED with no findings does not mean the area is sound (GOV-EVID-010).
 
 | Value | Meaning | What the row gives |
 |---|---|---|
@@ -157,6 +157,22 @@ One value per row of an audit's coverage table (K099 T2 item 14). It says how mu
 | NOT_APPLICABLE | The project has nothing in this area | The justification (GOV-EVID-008) |
 
 A control verdict of PARTIAL means the control is partly in place; a coverage status of PARTIAL means the review is incomplete. Each stays in its own field (GOV-EVID-012).
+
+## Compliance values — D-117
+
+Used by the compliance entry (K086) and, for the last two fields, by K095 rows. K085 says when each applies.
+
+| Field | Value | Meaning |
+|---|---|---|
+| compliance_decision | APPLIES | The condition in the K110 catalog holds |
+| compliance_decision | DOES_NOT_APPLY | The condition does not hold, with evidence or the owner's confirmation |
+| compliance_decision | UNKNOWN | The owner has not answered, or the evidence is not enough. Never treated as "no" |
+| compliance_decision | NOT_REQUESTED | A SELECT entry that the owner, when asked, did not name |
+| obligation | law, contract, adopted_standard, good_practice | Why the project would follow the entry: a law or a regulator's instruction calls for it, as recorded in the obligations register (LEGAL-OBL-001); an agreement; the owner's choice to adopt it; engineering advice |
+| assessment_method | static_analysis, test, code_inspection, config_review, document_review, human_assessment | How the result was obtained |
+| review_needed | none, human, legal | Who must still review the result. With `human` or `legal`, the verdict is never PASS; a failure already shown stays FAIL |
+
+An entry's decision says whether a standard applies. It never says whether the project meets it: that is the verdict of each rule.
 
 ## Disposition meanings (D01 §4, verbatim)
 

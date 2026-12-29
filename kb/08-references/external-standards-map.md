@@ -6,12 +6,12 @@ domains: [SEC, UX-A11Y, GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-29
 depends_on: []
-related: [K032, K044, K072, K073]
-sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json, decision-log D-82, decision-log D-84, OWASP/Top10 commit 3a31f35, OWASP/CheatSheetSeries commit 9b44ea2]
+related: [K032, K044, K057, K072, K073, K085, K086]
+sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json, decision-log D-82, decision-log D-84, OWASP/Top10 commit 3a31f35, OWASP/CheatSheetSeries commit 9b44ea2, decision-log D-117]
 supersedes: []
 ---
 
@@ -36,6 +36,55 @@ This is the single place where external standards are pinned and mapped (D-17). 
 | OWASP Cheat Sheet Series | **commit `9b44ea2`** (master, 2026-12-21) | github.com/OWASP/CheatSheetSeries, commit 9b44ea2c3c0cda4ae91bfb46874151cdf60c2dd0, licence CC-BY-SA-4.0 (GitHub API, verified 2026-12-22) | Implementation guidance for security rules. Cited by sheet name and link only; no text copied (CC BY-SA). Pinned under D-82. Per-rule citations: "Rule → Cheat Sheet mapping" below (D-84, which supersedes D-82's deferral) |
 | OWASP Top 10 for Agentic Applications | **2026** (published 9 Dec 2025) | genai.owasp.org (publication date); entry titles verified 2026-11-18 against the official document ("Version 2026, December 2025", genai.owasp.org resource download) | Used by K054. Entries below. |
 | OWASP Top 10 for LLM Applications | **2026** (published 4 Aug 2026) | github.com/GenAI-Security-Project/GenAI-LLM-Top10, verified 2026-11-17 | Used by K054. Entries below. Resolves OUT-17a: the genai.owasp.org list page still showed 2025 entries; the project repository is authoritative. Do not mix 2025 and 2026 IDs. |
+
+## Compliance catalog (D-117)
+
+The standards and frameworks that K085 decides on for a project (GOV-COMP-001). It holds numbers, titles, editions and the harness's own conditions, never the text of a licensed standard (GOV-COMP-004). The conditions are the harness's proposals. Laws are not listed here: they belong to the project's obligations register (LEGAL-OBL-001) and to jurisdiction references such as K115.
+
+- **Use:** CHECK entries are assessed when their condition holds. SELECT entries are assessed only when the owner or a contract asks. REFERENCE entries hold vocabulary or concepts and never produce a result.
+- **Status:** `confirmed` when a person has checked the edition on the official page, or when the "Pinned versions" table above already holds it; "Verified on" gives the date. Otherwise `unconfirmed`. An unconfirmed entry still gets a decision and is reported with that label, but no result is presented as a result against it. "As pinned" in the last column means the source is in that table; the edition must be the same in both.
+- **No rule yet:** the entry can apply, but the harness has no rule to assess it. The report says so.
+- **Mapping:** to documents or rules as a whole. Clause numbers are added only after a person with a licensed copy confirms them.
+
+| ID | Entry | Type | Edition | Status | Verified on | Use | Applies when | Assessed by | Official page |
+|---|---|---|---|---|---|---|---|---|---|
+| owasp-top10 | OWASP Top 10 | framework | 2025 | confirmed | 2026-12-22 | CHECK | A web application or API | K072 | As pinned |
+| owasp-api | OWASP API Security Top 10 | framework | 2023 | confirmed | 2026-11-12 | CHECK | An API | K072 | As pinned |
+| owasp-asvs | OWASP ASVS | framework | 5.0.0 | confirmed | 2026-11-18 | CHECK | A web application or API | K072 | As pinned |
+| owasp-wstg | OWASP WSTG | framework | 4.2 | confirmed | 2026-11-12 | CHECK | A web application with an authorized test environment | K073 | As pinned |
+| owasp-llm | OWASP Top 10 for LLM Applications | framework | 2026 | confirmed | 2026-11-17 | CHECK | An LLM feature | K054 Part B | As pinned |
+| owasp-agentic | OWASP Top 10 for Agentic Applications | framework | 2026 | confirmed | 2026-11-18 | CHECK | An agent feature | K054 Part B | As pinned |
+| wcag | WCAG, level AA | standard | 2.2 | confirmed | 2026-11-18 | CHECK | A user interface | K044 | As pinned |
+| iso-27001 | ISO/IEC 27001, security management requirements | standard | 2022 with Amd 1:2024 | unconfirmed | — | CHECK | Always, for its technical part | K032 to K039, K027, K047, K049 | iso.org/standard/27001 |
+| iso-27002 | ISO/IEC 27002, security controls | standard | To confirm: 2022 | unconfirmed | — | CHECK | With iso-27001 | K032 to K039, K027, K047, K049 | iso.org/standard/75652.html |
+| iso-27017 | ISO/IEC 27017, cloud security controls | standard | 2026 | unconfirmed | — | CHECK | Cloud hosting | K034, K036, K049 | iso.org/standard/27017 |
+| iso-27018 | ISO/IEC 27018, personal data in public clouds | standard | 2025 | unconfirmed | — | CHECK | The project processes personal data in the cloud on behalf of others | K036, K050 | iso.org |
+| iso-27701 | ISO/IEC 27701, privacy management | standard | 2025 | unconfirmed | — | CHECK | Personal data | K050, LEGAL-OBL-001 to LEGAL-OBL-003 | iso.org/standard/27701 |
+| iso-27090 | ISO/IEC 27090, security threats to AI systems (guidance) | standard | 2026 | unconfirmed | — | CHECK | An AI feature | K054 Part B | iso.org/standard/27090 |
+| iso-42001 | ISO/IEC 42001, AI management systems | standard | To confirm: 2023 | unconfirmed | — | CHECK | An AI feature, for its technical part | AI-GOV-001 to AI-GOV-003, K054 Part B | iso.org/standard/42001 |
+| iso-23894 | ISO/IEC 23894, AI risk management | standard | To confirm: 2023 | unconfirmed | — | CHECK | An AI feature, for its technical part | AI-GOV-001 to AI-GOV-003, K054 Part B | iso.org/standard/77304.html |
+| iso-25010 | ISO/IEC 25010, product quality model | standard | To confirm: 2023 | unconfirmed | — | CHECK | Always; groups results from other audits | K031, K044 to K046 | iso.org/standard/25010 |
+| nist-800-218 | NIST SP 800-218, Secure Software Development Framework | framework | 1.1 | unconfirmed | — | CHECK | Always | K020 to K027, K037, K048 | csrc.nist.gov/pubs/sp/800/218/final |
+| iso-29500-1 | ISO/IEC 29500-1, Office Open XML | standard | To confirm: 2016 or 2026 | unconfirmed | — | CHECK | The project creates or reads DOCX, XLSX or PPTX files | No rule yet | iso.org/standard/85626.html |
+| iso-14496-22 | ISO/IEC 14496-22, Open Font Format | standard | 2026 | unconfirmed | — | CHECK | The project processes or distributes fonts | No rule yet | iso.org/standard/14496-22 |
+| iso-27034-1 | ISO/IEC 27034-1, application security | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| iso-27035-1 | ISO/IEC 27035-1, incident management | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| iso-5338 | ISO/IEC 5338, AI system life cycle | standard | To confirm: 2023 | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org/standard/81118.html |
+| iso-12207 | ISO/IEC/IEEE 12207, software life cycle processes | standard | 2026 | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org/standard/90219.html |
+| iso-5055 | ISO/IEC 5055, automated source code quality | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| iso-29119-1 | ISO/IEC/IEEE 29119-1, software testing | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| iso-42010 | ISO/IEC/IEEE 42010, architecture description | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| iso-20000-1 | ISO/IEC 20000-1, service management | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| iso-22301 | ISO 22301, business continuity | standard | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | iso.org |
+| nist-csf | NIST Cybersecurity Framework | framework | 2.0 | unconfirmed | — | SELECT | Requested | Mapped when first requested | nist.gov/cyberframework |
+| nist-ai-rmf | NIST AI Risk Management Framework | framework | 1.0 | unconfirmed | — | SELECT | Requested | Mapped when first requested | nist.gov/itl/ai-risk-management-framework |
+| cis-controls | CIS Controls. Use in client services may need a CIS membership: check its terms first | framework | 8.1 | unconfirmed | — | SELECT | Requested | Mapped when first requested | cisecurity.org/controls |
+| owasp-samm | OWASP SAMM | framework | 2 | unconfirmed | — | SELECT | Requested | Mapped when first requested | owaspsamm.org |
+| mitre-atlas | MITRE ATLAS, threats to AI systems | framework | To confirm | unconfirmed | — | SELECT | Requested | Mapped when first requested | atlas.mitre.org |
+| iso-27000 | ISO/IEC 27000, overview of the 27000 family | standard | 2026 | unconfirmed | — | REFERENCE | Never assessed | None | iso.org/standard/27000 |
+| iso-22989 | ISO/IEC 22989, AI concepts and terminology | standard | 2022 | unconfirmed | — | REFERENCE | Never assessed | None | iso.org |
+| iso-29100 | ISO/IEC 29100, privacy framework | standard | To confirm | unconfirmed | — | REFERENCE | Never assessed | None | iso.org |
+| iso-7498-1 | ISO/IEC 7498-1, OSI reference model | standard | 1994 | unconfirmed | — | REFERENCE | Never assessed | None | iso.org |
 
 ## OWASP Top 10:2025
 
@@ -178,7 +227,7 @@ The upstream file lists WSTG-INPV-13 twice (Buffer Overflow and Format String In
 
 ## Secure development lifecycle
 
-D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC framework (for example NIST SSDF or OWASP SAMM) is adopted or pinned (D-44). The KB's own lifecycle layer is the secure development lifecycle: requirements and acceptance criteria (K020, K021), architecture decisions (K023), code review (K024), independent verification (K025), release and rollback (K026) and incident response (K027), with threat modelling (K039) and the security standards (K032–K038) applied throughout.
+D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC framework is adopted in place of the KB's own rules (D-44). D-117 adds NIST SP 800-218 and OWASP SAMM to the compliance catalog, to compare a project against them. The KB's own lifecycle layer is the secure development lifecycle: requirements and acceptance criteria (K020, K021), architecture decisions (K023), code review (K024), independent verification (K025), release and rollback (K026) and incident response (K027), with threat modelling (K039) and the security standards (K032–K038) applied throughout.
 
 ## Rule → standard mapping
 

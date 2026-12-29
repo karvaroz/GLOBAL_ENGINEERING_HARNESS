@@ -25,6 +25,18 @@ SECRET_PATTERNS = [
 ]
 
 
+CATALOG_COLS = ['ID', 'Entry', 'Type', 'Edition', 'Status', 'Verified on', 'Use', 'Applies when', 'Assessed by', 'Official page']
+
+
+def compliance_catalog(k110_text):
+    """Rows of the K110 compliance catalog as dicts keyed by CATALOG_COLS; [] when the section or its header is missing."""
+    sect = k110_text.split('\n## Compliance catalog', 1)[-1].split('\n## ', 1)[0] if '\n## Compliance catalog' in k110_text else ''
+    rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in sect.splitlines() if l.startswith('|')]
+    if not rows or rows[0] != CATALOG_COLS:
+        return []
+    return [dict(zip(CATALOG_COLS, r + [''] * len(CATALOG_COLS))) for r in rows[2:]]
+
+
 def git(root, *args):
     """Output of a read-only git command, or None if git or the revision is not available."""
     try:

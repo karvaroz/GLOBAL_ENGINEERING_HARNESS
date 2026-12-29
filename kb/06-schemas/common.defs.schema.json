@@ -422,6 +422,39 @@
           "type": "string"
         }
       }
+    },
+    "compliance_decision": {
+      "enum": [
+        "APPLIES",
+        "DOES_NOT_APPLY",
+        "UNKNOWN",
+        "NOT_REQUESTED"
+      ]
+    },
+    "obligation": {
+      "enum": [
+        "law",
+        "contract",
+        "adopted_standard",
+        "good_practice"
+      ]
+    },
+    "assessment_method": {
+      "enum": [
+        "static_analysis",
+        "test",
+        "code_inspection",
+        "config_review",
+        "document_review",
+        "human_assessment"
+      ]
+    },
+    "review_needed": {
+      "enum": [
+        "none",
+        "human",
+        "legal"
+      ]
     }
   }
 }

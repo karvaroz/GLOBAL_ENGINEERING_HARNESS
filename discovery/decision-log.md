@@ -2132,16 +2132,42 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | ID | D-116, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
 | Status | Done 2026-12-29; merged into local `main` from branch `claude/nervous-gould-e52aaa` under the G7 approval; pushed 2026-12-29, KB check passed |
 
+## D-117 — Standards compliance: catalog, applicability decisions, assessment playbook, AI governance (2026-12-29)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/standards-compliance-pack.md` (design `DESIGN-COMP-001`), `discovery/standards-compliance-edits-pack.md` (exact edits) · **Decision:** "Approve and apply. Apply and commit on this branch; no merge or push. Valid until 31 Dec 2026", in answer to "Apply the standards edits on this branch, valid until 31 Dec 2026?"; approval expires 2026-12-31 23:59 local. It covers the patch with SHA-256 `577da1ebeffb040f03f29662e71d95a70a9e8f60400d46849d42cddfb328463b`, committing on the branch, and neither merging to `main` nor pushing. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T11:13-05:00), because the message time was not available.
+
+| Item | Done |
+|---|---|
+| Design approval | `DESIGN-COMP-001`, phases 1 to 3, approved the same day and recorded in the design pack |
+| Reopens D-44 in part | NIST SP 800-218 (CHECK) and OWASP SAMM (SELECT) enter the catalog. No external framework replaces the KB's rules |
+| K110 1.2.0 → 1.3.0 | Compliance catalog: 37 entries, 30 of them `unconfirmed` |
+| K057 1.0.0, new | GOV-COMP-001 to -005, AI-GOV-001 and -002 MUST; AI-GOV-003 SHOULD |
+| K085 1.0.0 and K086, new | Assessment playbook and compliance entry schema |
+| K013 3.2.0 → 3.3.0, K095, `vocabularies.json`, `common.defs.schema.json` | Decision, obligation, method and review values |
+| K099 1.6.0 → 1.7.0 | Report template T12 |
+| K084 4.0.0 → 4.1.0, K051 2.2.0 → 2.3.0, K017 1.1.0 → 1.2.0, K000 3.1.0 → 3.2.0 | Routing row, folders, ownership row, index |
+| Checks, K100 2.16.0 → 2.17.0 | CHK-COMP-COVERAGE and CHK-COMP-EDITION, report-only; CHK-KB-VERSIONS-PINNED also covers the catalog |
+| `README.md`, `dist/adapters/` | 501 rules, 439 MUST and 62 SHOULD; adapters regenerated |
+| Scope change | D-116 was merged while this was drafted. The design's legal and privacy rules and its Colombian laws were dropped in favour of D-116, and the new standard became K057 |
+| Not covered by D-116 or this decision | Ley 527 of 1999, SIC External Circular 002 of 2024, Ley 1266 of 2008, and a check that users can reach a required legal text |
+| Evidence basis (AI-INSTR-004) | `reported`. No trial ran, so the effect is unproven until phase 3 |
+| Review before approval | Independent read-only review (CQ-REVIEW-007, top tier) of the draft in a throwaway clone; outcomes in section 4 of the edit pack. One sentence in K085 step 6 was added after the last of them |
+| Review of the commit | Same reviewer, read-only, general and security passes, of cba492e: approve, 0 blocking and 4 non-blocking; no control weakened; the new K085 sentence is covered. Three points corrected the packs and this entry. The fourth changes `kb/` and is proposed as G2 in the edit pack |
+| G2 and merge approval | Second approval in session: "Approve G2, merge. Apply the one-row fix, recheck, assign the ID, merge to local main; no push", in answer to "How should I finish this change, valid until 31 Dec 2026?" (expires 2026-12-31 23:59 local), transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T11:18-05:00), because the message time was not available. G2 applied as approved; no version change, because K085 was not merged |
+| Re-review of G2 | Same reviewer, read-only (CQ-REVIEW-008), of cba492e..d99acf1: approve, no findings |
+| ID | D-117, assigned at merge with `kb_check.py --assign-decision-id` (GOV-TRC-007) |
+| Status | Done 2026-12-29; merged into local `main` from branch `claude/musing-wilson-15e8f0` under the G2 approval; not pushed. Next: phase 3, a trial on a project the owner names |
+
 ## D-NEXT — Wiring gaps of the legal rules: routing, setup, discovery and a register check (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/legal-wiring-pack.md` · **Decision:** "Approve all, merge. Apply, get it reviewed, then merge to local main if approved; no push", in answer to "Which groups do you approve, valid until the end of today?"; approval expires 2026-12-29 23:59 local and covers G1 to G3 and the merge to local `main` after an approving review. Transcribed in session under GOV-AUTH-014; granted_at is the system clock when this entry was written (2026-12-29T10:57-05:00), because the message time was not available.
 
 | Item | Done |
 |---|---|
-| K084 4.0.0 → 5.0.0, K080 3.0.0 → 4.0.0 (G1) | The `personal-data` facet also loads K056, and K115 for Colombia; setup maps every document in `kb/03-standards/` instead of K030–K055 |
+| K084 4.1.0 → 5.0.0, K080 3.0.0 → 4.0.0 (G1) | The `personal-data` facet also loads K056, and K115 for Colombia; setup maps every document in `kb/03-standards/` instead of K030–K055 |
 | K070 3.0.0 → 4.0.0 (G2) | Step 5: report a missing obligations register or an overdue review, and propose one task |
 | K056 1.0.0 → 1.1.0 (G3) | Section "Register layout"; LEGAL-OBL-001 names its check, its text is unchanged |
-| K100 2.16.0 → 2.17.0, `kb/tools/check_outputs.py`, `README.md` (G3) | CHK-LEGAL-REGISTER, report-only, with `--legal-register` |
+| K100 2.17.0 → 2.18.0, `kb/tools/check_outputs.py`, `README.md` (G3) | CHK-LEGAL-REGISTER, report-only, with `--legal-register` |
 | D-116 status row | Corrected from "not pushed" to pushed on 2026-12-29 with the KB check passed |
 | Deviations from the pack | Added when it was applied: the good output fixture has a register (`kb/tools/output-fixtures/good/docs/registers/legal-obligations.md`), which the self-test needs; K070 lists LEGAL-OBL-001 and -003 among its governing rules; front matter sources and related documents; the LEGAL-OBL-001 Note names the check |
 | Evidence basis (AI-INSTR-004) | `observed` for the gaps (read in the KB), `reported` for the harm. No trial ran, so the effect is unproven |
@@ -2150,6 +2176,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Proposed as G4 | The rest of N4, N7 and N8 change approved text or a file outside the pack: group G4 in the pack |
 | Re-review 1 | Same reviewer, read-only (CQ-REVIEW-008), of b91453a..2c0ff03: request changes, 1 blocking (R1) and 3 non-blocking (R2 to R4). B1 and the other findings are resolved; the fixes, including the extra WARN row, are within G3 and need no separate approval; the security pass found an improvement. R1: a name or source written as underscores counted as filled. R1 to R4 fixed in `check_outputs.py` with a test for each |
 | Second approval (G4 and merge) | "Approve G4, apply it, recheck, then merge", with the expiry "Single use" in answer to "Until when is your approval of G4 (...), its recheck and the merge to local main valid?": expires 2026-12-29 23:59 local, single use, consumed by this application and merge; the option chosen says no push. Transcribed under GOV-AUTH-014; granted_at is the system clock when this row was written (2026-12-29T11:21-05:00), because the message time was not available |
-| G4 applied | N4: CHK-LEGAL-REGISTER warns when the Facts section is missing or empty and when an entry that applies has no control or evidence, and its PASS message claims less; the K100 row follows. N7: K070 step 5 says when to read K056. N8: K099 1.6.0 → 1.6.1, T1 item 16 names the state of the register (PATCH: the duty is already in K070) |
+| G4 applied | N4: CHK-LEGAL-REGISTER warns when the Facts section is missing or empty and when an entry that applies has no control or evidence, and its PASS message claims less; the K100 row follows. N7: K070 step 5 says when to read K056. N8: K099 1.7.0 → 1.7.1, T1 item 16 names the state of the register (PATCH: the duty is already in K070) |
 | Re-review 2 | Same reviewer, read-only (CQ-REVIEW-008), of 2c0ff03..bd688c2: request changes, 3 blocking (B2 to B4) and 6 non-blocking (C1 to C6). R1 to R4 are resolved, no plausible false PASS was found and no control is weakened. B2: a Facts section with subheadings was reported as missing. B3: links in brackets counted as empty cells. B4: `main` had gained D-117, which conflicts with this branch. B2, B3, C1, C2 and C6 fixed with a test for each; C3 to C5 left as they are (acceptable by the layout, or a stricter result) |
-| Status | On branch `legal-wiring`; re-review of G4 pending; merge to local `main` approved, no push |
+| Merge of `main` | While this was under review, `main` gained D-117 (4b4c9f8), which adds to the same places. `main` was merged into the branch: both sets of additions are kept, and K084, K099 and K100 are renumbered from D-117's versions. The D-116 status row keeps "pushed" |
+| Status | On branch `legal-wiring`; re-review of the fixes, G4 and the merge of `main` pending; merge to local `main` approved, no push |

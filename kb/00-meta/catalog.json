@@ -374,6 +374,14 @@
       "status": "written"
     },
     {
+      "id": "K057",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/standards-compliance-and-ai-governance.md",
+      "title": "Standards compliance and AI governance",
+      "status": "written"
+    },
+    {
       "id": "K060",
       "layer": "profile",
       "layer_order": 4,
@@ -539,6 +547,22 @@
       "layer_order": 5,
       "path": "05-playbooks/work-routing.md",
       "title": "Work routing",
+      "status": "written"
+    },
+    {
+      "id": "K085",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/standards-compliance-assessment.md",
+      "title": "Standards and compliance assessment",
+      "status": "written"
+    },
+    {
+      "id": "K086",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/compliance-entry.schema.json",
+      "title": "Compliance entry schema",
       "status": "written"
     },
     {

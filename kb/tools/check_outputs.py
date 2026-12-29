@@ -11,7 +11,7 @@ against the KB rules. Report-only by default (CICD-PIPE-005). --strict exits 1 w
 Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
 otherwise reports N/A; the other checks need no dependency.
 """
-import argparse, datetime, fnmatch, glob, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, datetime, fnmatch, glob, json, os, re, shutil, subprocess, sys, tempfile, functools
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KB = os.path.dirname(HERE)
@@ -22,6 +22,7 @@ FOLDERS = {  # register folder name(s) -> schema stem
     'waiver': ['waivers'], 'trace-link': ['trace-links', 'trace_links'],
     'control-assessment': ['controls', 'control-assessments'],
     'dependency-record': ['dependencies'],  # K087 (D-51)
+    'compliance-entry': ['compliance'],  # K086 (D-117)
 }
 VERIFICATION_KINDS = {'test_run', 'command_output', 'runtime', 'telemetry', 'human_attestation'}
 # Checks whose FAIL blocks under --strict (K100, decision-log D-40, D-63). The others stay report-only.
@@ -32,7 +33,7 @@ BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
-from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, read_text
+from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog, read_text
 SECRET_PATTERNS = [rx for _, rx in _SHARED_PATTERNS]  # fallback when gitleaks is not installed; one shared list (D-69)
 
 
@@ -178,7 +179,8 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
                 if k in r and name in enums and r[k] not in enums[name]:
                     errs.append(f'{rid(r)}.{k}={r[k]!r}')
             for row in r.get('rows', []) if stem == 'control-assessment' else []:
-                for k, name in (('verdict', 'verdict'), ('evidence_level', 'evidence_level'), ('applicability', 'applicability')):
+                for k, name in (('verdict', 'verdict'), ('evidence_level', 'evidence_level'), ('applicability', 'applicability'),
+                                ('method', 'assessment_method'), ('review_needed', 'review_needed')):
                     if k in row and row[k] not in enums.get(name, [row[k]]):
                         errs.append(f'{rid(r)} row {row.get("n")}.{k}={row[k]!r}')
     rep.add('CHK-VOCAB-VALID', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'all enumerated fields use K013 values ({total} records)')
@@ -450,6 +452,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
     id_unique_check(rep, root, recs)
     top10_cwe_check(rep, recs)
     waiver_due_check(rep, recs, today)
+    compliance_checks(rep, recs, today)
     legal_register_check(rep, root, legal_register or os.path.join(reg_rel, 'legal-obligations.md'), today)
     return rep
 
@@ -510,6 +513,57 @@ def waiver_due_check(rep, recs, today):
     else:
         rep.add('CHK-WAIVER-DUE', 'WARN' if due else 'PASS',
                 f'{len(due)} of {n} waivers need action: ' + '; '.join(due) if due else f'{n} waivers within their review and expiry dates')
+
+
+def compliance_checks(rep, recs, today, catalog=None):
+    """CHK-COMP-COVERAGE (GOV-COMP-001) and CHK-COMP-EDITION (GOV-COMP-005), report-only: K086 records against K110."""
+    records = [r for _, r in recs['compliance-entry']]
+    entry_of = lambda r: str(r.get('entry'))  # a malformed value is reported as unknown, never a crash
+    if not records:
+        for cid in ('CHK-COMP-COVERAGE', 'CHK-COMP-EDITION'):
+            rep.add(cid, 'N/A', 'no compliance records (K086)')
+        return
+    if catalog is None:
+        with open(os.path.join(KB, '08-references', 'external-standards-map.md'), encoding='utf-8') as f:
+            catalog = compliance_catalog(f.read())
+    want = {c['ID']: c for c in catalog if c['Use'] in ('CHECK', 'SELECT')}
+    if not want:  # an unreadable catalog must not look like full coverage
+        for cid in ('CHK-COMP-COVERAGE', 'CHK-COMP-EDITION'):
+            rep.add(cid, 'FAIL', 'the K110 compliance catalog could not be read')
+        return
+    seen = [entry_of(r) for r in records]
+    gaps = [f'{i} has no record' for i in want if i not in seen] + [f'{i} has {seen.count(i)} records' for i in want if seen.count(i) > 1]
+    wrong = []
+    for r in records:
+        c = want.get(entry_of(r))
+        if c and c['Use'] == 'CHECK' and r.get('decision') == 'NOT_REQUESTED':
+            wrong.append(f'{rid(r)}: NOT_REQUESTED is only for SELECT entries')
+        if r.get('id') != 'CMP-' + entry_of(r):
+            wrong.append(f'{rid(r)}: the ID does not match entry {entry_of(r)}')
+    gaps = wrong + gaps
+    rep.add('CHK-COMP-COVERAGE', 'FAIL' if wrong else 'WARN' if gaps else 'PASS',
+            f'{sum(seen.count(i) == 1 for i in want)} of {len(want)} catalog entries have one decision' + ('; ' + '; '.join(gaps[:10]) if gaps else ''))
+    errs, stale = [], []
+    now = datetime.date.fromisoformat(today)
+    for r in records:
+        c = want.get(entry_of(r))
+        if not c:
+            errs.append(f"{rid(r)}: {entry_of(r)} is not a CHECK or SELECT entry of K110")
+            continue
+        if r.get('edition') != c['Edition']:
+            errs.append(f"{rid(r)}: edition {r.get('edition')!r}, K110 has {c['Edition']!r}")
+        if r.get('edition_status') != c['Status']:
+            errs.append(f"{rid(r)}: status {r.get('edition_status')}, K110 has {c['Status']}")
+        if c['Status'] == 'confirmed' and r.get('verified_on') != c['Verified on']:
+            # an older date is a record written before K110 was re-checked; anything else is wrong
+            older = str(r.get('verified_on', '9999')) < c['Verified on']
+            (stale if older else errs).append(f"{rid(r)}: verified_on {r.get('verified_on')}, K110 has {c['Verified on']}")
+        if r.get('decision') == 'APPLIES' and re.fullmatch(r'\d{4}-\d\d-\d\d', c['Verified on']):
+            age = (now - datetime.date.fromisoformat(c['Verified on'])).days
+            if age > 366:
+                stale.append(f"{entry_of(r)} last checked {c['Verified on']}")
+    rep.add('CHK-COMP-EDITION', 'FAIL' if errs else 'WARN' if stale else 'PASS',
+            '; '.join((errs + ['stale: ' + x for x in stale])[:10]) or f'{len(records)} records match the K110 catalog')
 
 
 LEGAL_COLUMNS = {'id', 'source', 'status', 'decided by', 'decided on', 'next review'}  # the ones the check reads
@@ -1276,6 +1330,41 @@ def self_test():
         waiver_due_check(r2, {'waiver': [('w.json', {'id': 'WVR-T', 'expires_at': exp, 'review_at': rev})]}, today)
         if r2.rows[0]['status'] != want or text not in r2.rows[0]['message']:
             problems.append(f'waiver: expiry {exp}, review {rev} should be {want}, got {r2.rows[0]}')
+    chk = {'ID': 'x-chk', 'Type': 'framework', 'Edition': '1', 'Status': 'confirmed', 'Verified on': '2026-05-01', 'Use': 'CHECK'}
+    std = {**chk, 'ID': 'x-std', 'Type': 'standard', 'Use': 'SELECT'}
+    ref = {**chk, 'ID': 'x-ref', 'Use': 'REFERENCE'}
+
+    def entry(i, **k):
+        return ('c.json', {'id': 'CMP-' + str(i), 'entry': i, 'edition': '1', 'edition_status': 'confirmed', 'verified_on': '2026-05-01',
+                           'decision': 'APPLIES', 'obligation': 'good_practice', **k})
+    now_chk = {**chk, 'Verified on': '2026-11-01'}
+    fresh = [now_chk, std, ref]  # today is 2026-11-17
+    xc = functools.partial(entry, 'x-chk', verified_on='2026-11-01')
+    for name, cat, items, cov, edn in (
+            ('complete', fresh, [xc(), entry('x-std')], 'PASS', 'PASS'),
+            ('missing entry', fresh, [xc()], 'WARN', 'PASS'),
+            ('duplicate entry', fresh, [xc(), xc(), entry('x-std')], 'WARN', 'PASS'),
+            ('CHECK entry not requested', [now_chk], [xc(decision='NOT_REQUESTED')], 'FAIL', 'PASS'),
+            ('ID of another entry', [now_chk], [xc(id='CMP-x-std')], 'FAIL', 'PASS'),
+            ('malformed entry', [now_chk], [xc(), entry(['x'])], 'PASS', 'FAIL'),
+            ('stale standard', [{**std, 'Verified on': '2025-11-01'}], [entry('x-std', verified_on='2025-11-01')], 'PASS', 'WARN'),
+            ('stale entry that does not apply', [{**std, 'Verified on': '2025-11-01'}], [entry('x-std', verified_on='2025-11-01', decision='DOES_NOT_APPLY')], 'PASS', 'PASS'),
+            ('wrong edition', fresh, [xc(edition='2'), entry('x-std')], 'PASS', 'FAIL'),
+            ('wrong status', fresh, [xc(edition_status='unconfirmed'), entry('x-std')], 'PASS', 'FAIL'),
+            ('date before the K110 re-check', [now_chk], [entry('x-chk')], 'PASS', 'WARN'),
+            ('date after the K110 one', [now_chk], [xc(verified_on='2026-11-10')], 'PASS', 'FAIL'),
+            ('reference entry', fresh, [xc(), entry('x-std'), entry('x-ref')], 'PASS', 'FAIL'),
+            ('unreadable catalog', [], [xc()], 'FAIL', 'FAIL'),
+            ('no records', fresh, [], 'N/A', 'N/A')):
+        r3 = Report()
+        compliance_checks(r3, {'compliance-entry': items}, today, cat)
+        got3 = {r['check']: r['status'] for r in r3.rows}
+        if got3 != {'CHK-COMP-COVERAGE': cov, 'CHK-COMP-EDITION': edn}:
+            problems.append(f'compliance: {name} should give {cov} and {edn}, got {got3}')
+    if {r['check']: r['status'] for r in good.rows if r['check'].startswith('CHK-COMP-')} != {'CHK-COMP-COVERAGE': 'WARN', 'CHK-COMP-EDITION': 'PASS'}:
+        problems.append('good: the compliance checks did not run on the two fixture records')
+    if not any(r['check'] == 'CHK-VOCAB-VALID' and '.method=' in r['message'] and '.review_needed=' in r['message'] for r in bad.rows):
+        problems.append('bad: the planted method and review_needed values were not caught')
     if not any(r['check'] == 'CHK-WAIVER-DUE' for r in good.rows):
         problems.append('good: CHK-WAIVER-DUE did not run')
     if any(r['check'] == 'CHK-ID-UNIQUE' and r['status'] == 'FAIL' for r in good.rows):

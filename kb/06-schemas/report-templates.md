@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.6.1
+version: 1.7.1
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-NEXT]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -129,6 +129,22 @@ One row per candidate an agent raised during the assessment, whether from a tool
 | Reference | What the outcome requires (K013): finding ID; control, location and path evidence; scope exclusion or declared focus; or receiving playbook |
 
 Candidates with one root cause, such as repeated alerts of one rule on one code pattern, may share a row that lists their IDs and the shared cause. A candidate never leaves the log without an outcome. A playbook whose own register already lists every candidate with an outcome (K074's master table) uses that register as its candidate log. It states how its values map to `candidate_outcome` and does not write a second list (D-91).
+
+## T12 — Standards and compliance report (K085, D-117)
+
+The report opens with this statement: "This report shows evidence and gaps. It is not a certification or legal advice."
+
+1. Executive summary: the level, who confirmed the owner facts and when, and two separate counts. Catalog entries by decision, with those that apply split into assessed, partly assessed, not assessed at this level and not covered by harness rules. KB rules by verdict, with the total. No overall score
+2. Standards that apply, with obligation, edition, catalog status and `verified_on`; stale and unconfirmed entries marked (GOV-COMP-005)
+3. Applicability matrix: every K086 record with its decision and reason
+4. Results by domain: K095 rows, each with its method, evidence and related entries
+5. Critical and high findings
+6. Missing documents and evidence
+7. Laws, legal texts and privacy: the obligations register, the results of the legal scope (K085 step 6) and the questions for counsel (LEGAL-OBL-002)
+8. AI risks, or NOT_APPLICABLE with the search that found no AI feature
+9. Remediation: links to the tasks (K091)
+10. What a person or a lawyer must decide: the question, who answers it and the evidence they need; organisation-level parts
+11. Sources, the candidate log (T11) and limitations, including reports reused and the evidence re-verified
 
 ## Design records (K083, D-64)
 
