@@ -7,7 +7,7 @@
   "priority_rationale": "The repository is public. Everything else in phase 0 builds on these files.",
   "complexity": "LOW",
   "effort": "S",
-  "work_status": "IN_REVIEW",
+  "work_status": "BLOCKED",
   "design_approval_id": "APR-GW-001",
   "owner": "implementing agent",
   "author": "design session 2026-12-29",
@@ -37,7 +37,7 @@
   ],
   "acceptance_criteria": [
     "No file in the pull request states configuration, capacity, account or login details of a particular machine or person, beyond names already public in this repository",
-    "Main holds no earlier wording: the pull request is squash-merged, because the review asked for rewording after the first push",
+    "No earlier version with those details is in the pushed commits",
     "Requirements, rules, decisions and tests are unchanged, shown by the author's comparison with the privately kept original"
   ],
   "tests": [
@@ -53,5 +53,6 @@
   "approval_id": "APR-GW-002",
   "authors": [
     "design session 2026-12-29 (brave-maxwell-c83e04)"
-  ]
+  ],
+  "blocker": "Criterion 2 is not met: the first pushed commit, 163a333, holds wording that the review asked to generalise. Needs the owner's acceptance (squash merge, so main does not hold it) or another decision. The author had also reworded criteria 1 and 3 after the approval: 1 to name kinds of details instead of listing them, 3 to name how the comparison was made. The owner decides on those too."
 }

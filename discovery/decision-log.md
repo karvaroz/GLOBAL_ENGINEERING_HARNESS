@@ -2194,7 +2194,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Still open | D1, D2 and D5 to D10 in the design; ADR-002 and ADR-003 stay proposed |
 | Review | Two independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times. Revision 3 applies the fixes and was not rechecked; the approver was told |
 | Phase 0 | TASK-GW-001 to TASK-GW-004 in `discovery/registers/tasks/`, approved on 2026-12-29 with "All four tasks", recorded as APR-GW-002. Their state is in the task records |
-| Evidence basis (AI-INSTR-004) | `observed` for the gaps (configuration and repository settings read), `reported` for the effect. No trial ran |
+| Evidence basis (AI-INSTR-004) | `observed` for the gaps (documentation and repository settings read), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, GitHub settings, credentials |
 | Machine and account details | Left out of the published files by TASK-GW-001; no decision, rule or test changed by that |
 | Status | Published by pull request under APR-GW-002 |

@@ -45,7 +45,7 @@ The guarantee is about results, not thoughts. The gateway can show that a policy
 | F3 | The harness repository is public and has no protection on `main`. `kb-check.yml` still says the plan does not offer it; GitHub's documentation says public repositories have it | GitHub API; docs.github.com |
 | F4 | GitHub cannot tell an agent from a person when the agent uses that person's login. An agent with an administrator's login could approve, merge or remove protection | GitHub's permission model |
 | F5 | An agent that runs directly on a person's machine has that person's rights. Where these include administering containers or the system, root-owned settings files do not stop it | Docker's and Claude Code's documentation |
-| F6 | **Assumption:** the pilot machine has limited memory, shared with everything else that runs on it | To be measured in phase 1 |
+| F6 | **Assumption:** a workstation has limited memory, shared with everything else that runs on it | To be measured in phase 1 |
 | F7 | A Claude Code hook that fails or times out lets the action through unless it sets `onFailure: "block"` (from v2.1.295). A `Stop` hook is overridden after 8 blocks in a row | code.claude.com/docs/en/hooks.md |
 | F8 | The routing gap for personal data is closed: the facet loads K056 since D-118. A report-only check for the obligations register exists | K084; K100 |
 
