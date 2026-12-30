@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py. 'noticed' says whether the self-test failed. In the first full run it missed 14 of 95; cases were added, and what had been missed was planted again",
+ "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py. 'noticed' says whether the self-test failed. The author planted the first 106 before the first review, where the self-test had at first missed 14 of 95. The reviewer then planted 24 others, and the self-test missed 18 of them. After that, 48 were added: those 18 again, and faults in the new code. Of the 154, 14 were missed when they were first run on the corrected command; cases were added or corrected, and what had been missed was planted again",
  "faults": [
   {
    "old": "return not (path == self.conventions or",
@@ -12,18 +12,18 @@
    "noticed": true
   },
   {
-   "old": "        if state in ('FAILED', 'unconfirmed proposal', 'owner has not decided'):\n            return 'no'\n",
+   "old": "        if state in ('FAILED', 'unconfirmed proposal', 'no reviewer has reported', 'owner has not decided'):\n            return 'no'\n",
    "new": "",
    "noticed": true
   },
   {
-   "old": "        if state in ('FAILED', 'unconfirmed proposal', 'owner has not decided'):",
-   "new": "        if state in ('FAILED', 'owner has not decided'):",
+   "old": "        if state in ('FAILED', 'unconfirmed proposal', 'no reviewer has reported', 'owner has not decided'):",
+   "new": "        if state in ('FAILED', 'no reviewer has reported', 'owner has not decided'):",
    "noticed": true
   },
   {
-   "old": "        if state in ('FAILED', 'unconfirmed proposal', 'owner has not decided'):",
-   "new": "        if state in ('unconfirmed proposal', 'owner has not decided'):",
+   "old": "        if state in ('FAILED', 'unconfirmed proposal', 'no reviewer has reported', 'owner has not decided'):",
+   "new": "        if state in ('unconfirmed proposal', 'no reviewer has reported', 'owner has not decided'):",
    "noticed": false,
    "why_not": "No outcome changes: a FAILED result is also in the list of open breaches, which stops the merge"
   },
@@ -83,8 +83,8 @@
    "noticed": true
   },
   {
-   "old": "if x.who in self.authors(x.tasks or self.change):\n                return 'an author gave the answer'",
-   "new": "if False:\n                return 'an author gave the answer'",
+   "old": "            if x.who in self.authors(tasks):\n                return 'an author gave the answer'\n",
+   "new": "",
    "noticed": true
   },
   {
@@ -113,7 +113,7 @@
    "noticed": true
   },
   {
-   "old": "            if not self.shown(d['evidence'], stored=True):\n                return 'it names no stored run'\n",
+   "old": "            if not self.shown(x, stored=True):\n                return 'it names no stored run, or does not hold its hash'\n",
    "new": "",
    "noticed": true
   },
@@ -168,8 +168,8 @@
    "noticed": true
   },
   {
-   "old": "                self.missing.add(u['path'])\n",
-   "new": "",
+   "old": "                self.missing.add(x.id)\n                return 'a record that it used is missing'",
+   "new": "                return 'a record that it used is missing'",
    "noticed": true
   },
   {
@@ -213,7 +213,7 @@
    "noticed": true
   },
   {
-   "old": "or scope is not None and not set(scope) & set(a['scope'])",
+   "old": "or not set(scope) & set(a['scope'])",
    "new": "or False",
    "noticed": true
   },
@@ -238,7 +238,7 @@
    "noticed": true
   },
   {
-   "old": "and y.who not in self.authors(x.tasks | y.tasks):",
+   "old": "and y.who not in self.authors(x.tasks):",
    "new": "and True:",
    "noticed": true
   },
@@ -283,7 +283,7 @@
    "noticed": true
   },
   {
-   "old": "            self.stop('a record or a stored result that another record names is missing', record=m)",
+   "old": "            self.stop('a record or a stored result that this record names is missing', record=m)",
    "new": "            pass",
    "noticed": true
   },
@@ -323,8 +323,8 @@
    "noticed": true
   },
   {
-   "old": "state = 'owner has not decided' if ORDER.index(state) > 1 else state",
-   "new": "pass",
+   "old": "                                state = min(state, open_point, key=ORDER.index)",
+   "new": "                                pass",
    "noticed": true
   },
   {
@@ -434,8 +434,8 @@
    "why_not": "No outcome changes: the rule stays open for the project; only the name of its state differs"
   },
   {
-   "old": "self.status = 'NOT_COMPLIANT' if breach else",
-   "new": "self.status = 'NOT_COMPLIANT' if False else",
+   "old": "        self.status = 'NOT_COMPLIANT' if breach else 'PARTLY_ENFORCED'",
+   "new": "        self.status = 'PARTLY_ENFORCED'",
    "noticed": true
   },
   {
@@ -532,6 +532,246 @@
   {
    "old": "                        self.stop('a record of an open breach was removed or changed'",
    "new": "                        (lambda *a, **k: None)('a record of an open breach was removed or changed'",
+   "noticed": true
+  },
+  {
+   "old": "if y.rule != x.rule or y.finding != x.finding",
+   "new": "if y.finding != x.finding",
+   "noticed": true
+  },
+  {
+   "old": "or y.time < x.time or y.why:",
+   "new": "or y.why:",
+   "noticed": true
+  },
+  {
+   "old": "            if y.proof != x.proof:\n                continue\n",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "and x.who == y.who and y.result == 'PASSED' and all(self.covers(y, p) for p in files):",
+   "new": "and x.who == y.who and y.result == 'PASSED':",
+   "noticed": true
+  },
+  {
+   "old": "if x.kind == y.kind == 'check' and x.who == y.who and",
+   "new": "if x.kind == y.kind == 'check' and",
+   "noticed": true
+  },
+  {
+   "old": "if all(y.paths() is None or p in y.paths() for p in files) if y.known else all(self.covers(y, p) for p in files):",
+   "new": "if True:",
+   "noticed": true
+  },
+  {
+   "old": "if y.known else all(self.covers(y, p) for p in files):",
+   "new": "if True else False:",
+   "noticed": true
+  },
+  {
+   "old": "and self.only_one(x) and",
+   "new": "and",
+   "noticed": true
+  },
+  {
+   "old": "if x.rule in w['rule_ids'] and start and end and start <= self.now <= end",
+   "new": "if x.rule in w['rule_ids'] and start and end and self.now <= end",
+   "noticed": true
+  },
+  {
+   "old": "                if x.id in w['scope'] or x.tasks and x.tasks <= set(w['scope']) or paths and all(",
+   "new": "                if True or paths and all(",
+   "noticed": true
+  },
+  {
+   "old": "return a if start and end and start <= self.now <= end else None",
+   "new": "return a if start and end and self.now <= end else None",
+   "noticed": true
+  },
+  {
+   "old": "if not a or name_of(a['approver']) != x.who or not",
+   "new": "if not a or not",
+   "noticed": true
+  },
+  {
+   "old": "or not re.search(rf'(?<![\\w-]){re.escape(x.id)}(?![\\w-])', str(a.get('conditions', ''))):",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "{re.escape(x.id)}(?![\\w-])'",
+   "new": "{re.escape(x.id)}'",
+   "noticed": true
+  },
+  {
+   "old": "            ends.append(x.time + datetime.timedelta(days=h.expire[x.who]))",
+   "new": "            pass",
+   "noticed": true
+  },
+  {
+   "old": "for k in ('expires_at', 'look_again_at') if k in d]",
+   "new": "for k in ('expires_at',) if k in d]",
+   "noticed": true
+  },
+  {
+   "old": "            for c in [*commits, self.base]:\n                for r in",
+   "new": "            for c in commits:\n                for r in",
+   "noticed": true
+  },
+  {
+   "old": "if p.startswith(f'{self.repo.registers}/results/') and self.is_result(p):",
+   "new": "if p.startswith(f'{self.repo.registers}/results/'):",
+   "noticed": true
+  },
+  {
+   "old": "                    rows.append({'check': 'CHK-NEW-DEP-JUSTIFIED', 'status': s, 'message': m})",
+   "new": "                    pass",
+   "noticed": true
+  },
+  {
+   "old": "digest(data if m == '100644' else m.encode() + b'\\0' + data) for m in",
+   "new": "digest(data) for m in",
+   "noticed": true
+  },
+  {
+   "old": "or 'FEATURE' in h.rules[x.rule]['exception']\n                                                  and any(self.tasks.get(t, {}).get('type') == 'FEATURE' for t in x.tasks)):",
+   "new": "):",
+   "noticed": true
+  },
+  {
+   "old": "if tasks and x.result == 'DEVIATION_RECORDED' and 'FEATURE' in",
+   "new": "if False and 'FEATURE' in",
+   "noticed": true
+  },
+  {
+   "old": "or entries or any('FAILED' in s for s in self.live.values())",
+   "new": "or entries",
+   "noticed": true
+  },
+  {
+   "old": "x.waiver for x in self.breaches) or entries or any(",
+   "new": "x.waiver for x in self.breaches) or any(",
+   "noticed": true
+  },
+  {
+   "old": "                    if any(then.get(p) != files.get(p) for p in (set(files) | set(then)) - differ):\n                        return None",
+   "new": "                    if False:\n                        return None",
+   "noticed": true
+  },
+  {
+   "old": "last = max(x.time for x in here)",
+   "new": "last = here[-1].time",
+   "noticed": true
+  },
+  {
+   "old": "or name_of(a['approver']) in self.authors(set(scope) | self.change):",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "            if any(not self.authors({t}) for t in tasks):\n                return 'a task names no author, so nobody can say who is independent'\n",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "else x.tasks | self.change  #",
+   "new": "else x.tasks  #",
+   "noticed": true
+  },
+  {
+   "old": "            if not self.authors({t}):\n                self.stop(",
+   "new": "            if False:\n                self.stop(",
+   "noticed": true
+  },
+  {
+   "old": "                self.versions_of_tasks |= {id(r): r for r in self.before(c, 'tasks', 'task').values()}\n",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "return [p for p in self.proofs(rule) if p in BY_CHECK]\n",
+   "new": "return [p for p in self.proofs(rule) if p in BY_CHECK] or [self.rules[rule]['proof']]\n",
+   "noticed": true
+  },
+  {
+   "old": "            states += [('NOT_RUN', c) for c, state in",
+   "new": "            [('NOT_RUN', c) for c, state in",
+   "noticed": true
+  },
+  {
+   "old": "if state != 'listed, not built' and not c.startswith('CHK-KB-') and c not in ran]",
+   "new": "if c not in ran]",
+   "noticed": true
+  },
+  {
+   "old": "            self.bad_before.update((path, why) for path, why in bad)",
+   "new": "            pass",
+   "noticed": true
+  },
+  {
+   "old": "if self.bad or self.bad_before or self.missing:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "            if self.base is None:\n                raise CannotFinish('records cannot be used",
+   "new": "            if False:\n                raise CannotFinish('records cannot be used",
+   "noticed": true
+  },
+  {
+   "old": "            self.status = 'NOT_COMPLIANT' if breach else None",
+   "new": "            self.status = 'NOT_COMPLIANT' if breach else 'PARTLY_ENFORCED'",
+   "noticed": true
+  },
+  {
+   "old": "'rev-list', '-1', '--full-history', commit",
+   "new": "'rev-list', '-1', commit",
+   "noticed": true
+  },
+  {
+   "old": "        self.baseline_was_lost(self.base or self.head)\n",
+   "new": "        self.baseline_was_lost(self.base) if self.base else None\n",
+   "noticed": true
+  },
+  {
+   "old": ".strip() != 'false':",
+   "new": ".strip() == 'x':",
+   "noticed": true
+  },
+  {
+   "old": "(('owner', 'owner has not decided'), ('review', 'no reviewer has reported')):",
+   "new": "(('owner', 'owner has not decided'),):",
+   "noticed": true
+  },
+  {
+   "old": "            if not self.repo.application(path) and path not in held:\n                continue\n",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "                if mine and x.time > mine[0].time:\n",
+   "new": "                if mine:\n",
+   "noticed": true
+  },
+  {
+   "old": "            path = path if path in self.repo.tree(self.head) else ''  # what",
+   "new": "            path = path  # what",
+   "noticed": true
+  },
+  {
+   "old": "return '[hidden: looks like a secret]' if isinstance(v, str) and any(",
+   "new": "return v if isinstance(v, str) and any(",
+   "noticed": true
+  },
+  {
+   "old": "                if tasks and x.who in self.authors(tasks) and x.kind != 'author':\n                    continue  #",
+   "new": "                if False:\n                    continue  #",
+   "noticed": true
+  },
+  {
+   "old": "for r in new if r['scope'] == 'change' for t in r['task_ids']}",
+   "new": "for r in new for t in r.get('task_ids', [])}",
    "noticed": true
   }
  ]

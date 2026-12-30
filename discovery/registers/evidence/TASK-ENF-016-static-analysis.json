@@ -1,5 +1,5 @@
 {
- "about": "Semgrep 1.140.0, rule sets p/python and p/command-injection, 151 rules, on three programs of kb/tools at commit 830a7c6; container without write access to the files, metrics off, limit 200 s for each rule",
+ "about": "Semgrep 1.140.0, rule sets p/python and p/command-injection, 151 rules, on three programs of kb/tools at commit 2ffb49a; container without write access to the files, metrics off, limit 200 s for each rule",
  "files": [
   "kb/tools/kb_check.py",
   "kb/tools/rule_verdict.py",
@@ -16,8 +16,14 @@
   {
    "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
    "file": "kb/tools/rule_verdict_test.py",
-   "line": 802,
+   "line": 811,
    "settled": "No risk: the self-test makes its own planted script executable, in its own temporary folder, to show that the command never runs it"
+  },
+  {
+   "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+   "file": "kb/tools/rule_verdict_test.py",
+   "line": 1157,
+   "settled": "No risk: a planted change in a temporary project of the self-test, to show that a file that can now be run needs a new review"
   }
  ]
 }
