@@ -25,17 +25,19 @@
   ],
   "affected_files": [
     "kb/tools/rule_verdict.py",
-    "kb/tools/project_common.py",
-    "kb/tools/rule_report.py",
-    "kb/tools/check_outputs.py",
     "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
     "README.md",
     "discovery/registers/evidence/TASK-ENF-016-planted-faults.json",
     "discovery/registers/evidence/TASK-ENF-016-example-verdict.md",
     "docs/qa/requirements-traceability.md",
-    "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "kb/tools/rule_verdict_test.py",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/01-governance/definition-of-done.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-016.json"
   ],
   "proposed_solution": "A read-only command: rule_verdict.py <repository> [--base <ref>] [--json]. It takes the applicable rules from rule_report.py and valid records from check_outputs.py, reads stored results, answers, approvals and waivers, and gives each rule one result by the tables in section 7. It prints the change result, the project status with its date and \"valid until\", and every rule without an answer by ID. Each unknown, unreadable or outdated input becomes \"missing\". It runs no project code, uses no network and prints paths and IDs only. Until the gateway works it can never print \"fully verified\". It is report-only: the exit code says whether the change would pass, and nothing requires it yet. Without the baseline of TASK-ENF-017, every known breach counts as new or unlisted.",
   "deliverables": [
@@ -64,10 +66,131 @@
     "Large: split into status and merge decision if it exceeds the review limit"
   ],
   "regression_risk": "Low while report-only: a new command",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "approval_id": "APR-ENF-020",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-016-rule-report.md, made at 8494e34",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-016-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "rule_verdict.py --self-test, at 7ef5827, 2026-12-30",
+      "environment": "local",
+      "description": "Every case behaved as expected"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-016-planted-faults.json",
+      "environment": "local",
+      "description": "180 faults planted one at a time in the command, with most of those that two reviews planted and the self-test missed: it now notices 177, and the other 3 change no outcome"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-016-example-verdict.md",
+      "environment": "local",
+      "description": "Verdict on this repository in 24 to 36 seconds, and the trial on four past changes"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at 7ef5827, 2026-12-30",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings that were there before"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-016-static-analysis.json",
+      "environment": "local",
+      "description": "Semgrep at 7ef5827: three results, all settled"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1033bbb: all acceptance criteria met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020, 021, 023 and 024; DESIGN-ENF-002 (APR-ENF-014); D-140"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1033bbb: general pass approve, security pass approve, after two reviews that requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1033bbb: verified: earlier findings reproduced, 20 faults of their own planted (9 noticed, 11 missed, none of them a fault of the command)"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 32 at 1033bbb; the reviewer ran kb_check.py: 29 pass, 0 fail, 2 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1033bbb: nothing of the main branch was lost in the merge; no rule, file or check removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1033bbb: no suppression and no weakened test. The size of the pull request (CQ-REVIEW-005) deviates from the recommended limit; the reviewer accepted the reason"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1033bbb: Gitleaks found no leaks; no personal data"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K014, K100, README and requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-140, corrected after the reviews; this record; evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-140, rows \"Known gaps\", \"How far the tests go\", \"Stricter than the rules\" and \"Limits\", with the gaps that the last review found"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-016-rule-results.md. Independent AI reviewer, separate read-only session, at 1033bbb: all results confirmed: five PASSED, two analyses complete, 56 NOT_APPLICABLE; auth and legal were ruled out by the owner (APR-ENF-021). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-016-rule-report.md. Independent AI reviewer, separate read-only session, at 1033bbb: complete and reproduced"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "46 groups of cases in the self-test, run by kb_check.py"
+    }
+  ]
 }

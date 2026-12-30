@@ -6,7 +6,7 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 5.0.0
+version: 5.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K016]
@@ -239,7 +239,7 @@ In a connected project, the results of the rules decide whether a change may be 
 - **Status:** approved
 - **Verification:** A new run of `rule_verdict.py` on the commit under review gives the outcome that the task and the pull request state.
 - **Enforceability:** E-DET
-- **Checks:** —
+- **Checks:** CHK-RULE-VERDICT
 
 ### GOV-DOD-011 · MUST
 
@@ -274,7 +274,7 @@ The results of GOV-DOD-010, 011 and 012 come from the command's own run, not fro
 - **Status:** approved
 - **Verification:** A new run of `rule_verdict.py` on the commit under review gives the same results as the stored file, and each result other than NOT_RUN names the record it comes from.
 - **Enforceability:** E-DET
-- **Checks:** —
+- **Checks:** CHK-RULE-VERDICT
 
 ### GOV-DOD-012 · MUST
 
@@ -299,7 +299,7 @@ A connected project (GOV-DOD-010) has one `project_status` (K013). `kb/tools/rul
 - **Status:** approved
 - **Verification:** Every status that a record or report gives for the project equals the output of `rule_verdict.py` at the commit it names, with its date and "valid until".
 - **Enforceability:** E-DET
-- **Checks:** —
+- **Checks:** CHK-RULE-VERDICT
 
 ### GOV-DOD-006 · MUST
 
