@@ -1,6 +1,6 @@
 # TASK-GPE-001: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved texts: one playbook, one rule, three report templates, one list of six values, and the entries that index them. No program changes. The answers below are the author's until the independent reviewer confirms them; the `auth` row also needs the owner.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved texts: one playbook, one rule, three report templates, one list of six values, and the entries that index them. No program changes. The independent reviewer confirmed the answers below at `1e585ef`, except the `auth` row, which needs the owner; the reviewer found no sign-in, session, role or permission change in it.
 
 ## Report of applicable rules
 

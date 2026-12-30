@@ -60,7 +60,8 @@
   "validation_command": "python3 -I kb/tools/kb_check.py",
   "risks": [
     "No product has been built with K119 yet",
-    "A session that was open before the merge keeps the old routing"
+    "A session that was open before the merge keeps the old routing",
+    "Three low points of the second review are left for the pilot (decision log)"
   ],
   "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
   "work_status": "IN_REVIEW",
@@ -103,7 +104,7 @@
     {
       "item": "U1 Acceptance criteria met with evidence",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at c480871: all five met"
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: all five met"
     },
     {
       "item": "U2 Linked (GOV-TRC-003)",
@@ -112,33 +113,33 @@
     },
     {
       "item": "U3 Reviewed by someone else",
-      "status": "NOT_MET",
-      "note": "First review at c480871: changes requested (F1). Corrected with G7; a new review is due"
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: general pass and security pass approve. The first review, at c480871, had asked for changes; all ten findings are resolved"
     },
     {
       "item": "U4 Verified by someone else",
       "status": "NOT_MET",
-      "note": "First review at c480871: changes requested (F1). Corrected with G7; a new review is due"
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: everything it can verify passes. Not VERIFIED until the owner answers the auth row (GOV-DOD-007)"
     },
     {
       "item": "U5 Tests and checks pass",
       "status": "MET",
-      "note": "kb_check.py: 28 pass, 0 fail, 3 warnings, run by the author and by the reviewer. Not yet run on GitHub"
+      "note": "kb_check.py: 28 pass, 0 fail, 3 warnings, run by the author at 7dde4d3 and by the reviewer at 1e585ef. Not yet run on GitHub"
     },
     {
       "item": "U6 No functionality lost",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at c480871: no rule or file removed"
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: no rule or file removed"
     },
     {
       "item": "U7 Nothing suppressed or weakened",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at c480871: no rule weakened"
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: no rule weakened"
     },
     {
       "item": "U8 No secrets or personal data",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at c480871: Gitleaks found no leaks"
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: Gitleaks found no leaks"
     },
     {
       "item": "U9 Documentation updated",
@@ -163,7 +164,7 @@
     {
       "item": "U13 Report of applicable rules attached",
       "status": "MET",
-      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 7dde4d3"
+      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 7dde4d3; reproduced by the reviewer at 1e585ef"
     },
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",
@@ -175,5 +176,5 @@
     "independent AI reviewer in a separate read-only session (2026-12-30)"
   ],
   "reviewer": "independent AI reviewer in a separate read-only session (2026-12-30)",
-  "review_outcome": "CHANGES_REQUESTED"
+  "review_outcome": "APPROVE"
 }
