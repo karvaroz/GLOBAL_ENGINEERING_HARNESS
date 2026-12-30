@@ -2456,6 +2456,41 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | K001 1.3.0, K100 2.26.0 (MINOR) |
 | Limits | An entry shows how a rule is meant to be proved, not that it is met. The check cannot tell a good review question from a poor one, or whether the owner gave the approval that a gap names: reviewers read those rows. An existing mandatory rule that is rewritten under its old ID needs no new mechanism, only a new index. Text between two fields of a rule, a made-up field, and an indented criterion after an empty line are not seen. "Failure" says what the rules ask for; `check_state` says whether a program can stop anything. **Nothing new is enforced on an application** |
 
+## D-133 — An enforcement report from the index (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** DESIGN-ENF-002 (APR-ENF-014), `TASK-ENF-011` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Report | `gen_rule_index.py --report` prints the ten items of the directive's section 12: totals, the four classes with the state of their checks, rules without a working check by ID, gaps, waivers, coverage by domain and the bypass tests. Applicable rules and technical debt are marked "per project" |
+| Domains | `kb/policy/domains.csv` gives each document with rules one of the 24 domains of the design. With the rule map of 072346c it gives the same table as the design, all 24 rows and 9 columns. K066 is newer and is in Frontend. A document without a domain fails CHK-KB-RULE-INDEX |
+| First report | 519 rules: 456 mandatory, 63 recommended. 0 of 52 areas are enforced. 325 mandatory rules have no working check. Stored as `discovery/registers/evidence/TASK-ENF-011-coverage-report.md` |
+| Bypass tests | `discovery/registers/evidence/bypass-test-runs.csv` records each run with its date, commit, result and evidence. E1 was run on main at 90cda85 and passed; the other 21 have not been run |
+| From the review of TASK-ENF-010 | Text between the fields of a rule, a made-up field, and a criterion in any other form than "- [ ] " at the start of the line now fail CHK-KB-RULE-INDEX. D-132 listed them as limits |
+| First review | At `8bcd070`: changes requested in the general pass; the security pass approved. The report said 69 rules where 65 is right, because it counted four checks that report permanently; and the results file misread REQ-ENF-026. Also corrected: the self-test now counts the numbers in sections 3 to 7 and 9 a second time, after the reviewer planted nine faults that it missed; unknown domain names and dates without dashes are refused; text from a record cannot leave its table cell |
+| Second review | At `bf4e062`: approved, general and security pass. The reviewer planted 24 faults, 9 of them new; the self-test noticed 19, including 4 of the 9 new ones. This record corrects the sentence about the second count |
+| Files added to the task | `rule-index.json`, K100, `bypass-test-runs.csv` and the evidence of E1 |
+| Versions | K100 2.27.0 (MINOR) |
+| Limits | The report counts rules and checks; it does not show that a project meets a rule. For 65 mandatory rules, only the rule itself names the working check and K100 links none. A made-up heading without a rule ID, and a duty written into the field "Note", are still not noticed. The row of a bypass test is written by hand: the program checks that its evidence exists, not what it says. The self-test does not count again the totals of rules, documents and mandatory rules in section 1, the "52" of the areas, or the recommended IDs in section 7. The second count reads the same index, so it finds slips in the code, not a wrong definition. A run dated as a week (`2026-W01-1`) is accepted and sorts wrongly; a later task corrects it. **Nothing new is enforced on an application** |
+
+## D-134 — Verdict, baseline and deviations: texts approved, not applied (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/verdict-pack.md` at 392ec1d (DESIGN-VERDICT-001), `TASK-ENF-013` · **Decision:** each of the six texts "Approve (Recommended)", valid until "31 Jan 2027 (Recommended)", recorded as APR-ENF-023 under GOV-AUTH-014.
+
+| Item | Approved |
+|---|---|
+| V1 | GOV-DOD-010: for a project connected to the harness, which result of a rule lets a change merge, and who decides. A deviation needs a confirming record of someone else |
+| V2 | GOV-DOD-011: from when to when a result counts, and what makes it NOT_RUN |
+| V3 | GOV-DOD-012: one of three project statuses, worked out by the command, with a "valid until" date. "Fully verified" needs the gateway |
+| V4 | GOV-EXC-007: a reviewer who is not the author confirms each deviation from a recommended rule, and for 20 rules the owner too; in all projects, for deviations recorded after TASK-ENF-015 is merged |
+| V5 | GOV-EXC-008: one baseline of old breaches; a new breach stops a change |
+| V6 | The two formats, the playbook steps and the rule map rows |
+| Also approved | The line that K066 needs in its new section "Layout and conventions" (APR-ENF-024, scope TASK-ENF-014). K066 is newer than the conventions pack |
+| Effect | TASK-ENF-015, 016 and 017 may start under APR-ENF-020 |
+| Review | Independent read-only session (CQ-REVIEW-007, top tier), general and security: request changes twice, then approve twice, the last time at 392ec1d. The review of the pull request, at a359c28, asked to correct the lines V3 and V4 of this table |
+| Evidence basis (AI-INSTR-004) | `observed` for the differences between the design and K014 4.0.0, `reported` for the effect. No trial ran |
+| Not changed | `kb/`, projects, blocking modes. Until the gateway works, an agent with the owner's login can fake a record (ADR-005) |
+
 ## D-NEXT — Failing record checks stop a merge in this repository (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-018` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022).
@@ -2467,5 +2502,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Measured | The last nine merges and pull request 24: the record checks would have stopped none |
 | Not changed | CHK-REPORT-ATTACHED still only warns. TASK-ENF-019 changes that, after at least three real pull requests with this step and the owner's acceptance of the new counts |
 | Correction | TASK-ENF-008, item U4, now names the commits at which its reviewer ran the planted faults |
-| Versions | K100 2.27.0 (MINOR) |
+| First review | At `a24ee55`: changes requested; the security pass approved. The evidence for 2027-02-01 was not true on this branch, whose own records are in the change. Also corrected: a record that is not committed yet counts as in the change; git settings and variables no longer turn a failure into a warning; a list that is cut says so, and old approvals come last in it; five planted faults that the self-test had missed are now caught |
+| Versions | K100 2.28.0 (MINOR) |
 | Limits | A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005): this stops mistakes, not a determined bypass. Work whose task record is left out of the change gets only a warning. Correcting the record of an old task needs an approval that is still valid. **Nothing new is enforced on an application** |

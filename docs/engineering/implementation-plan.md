@@ -80,7 +80,7 @@ TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so th
 
 **Design approved** on 2026-12-30 for `DESIGN-ENF-002`, until 2027-01-31 ([APR-ENF-014](../../discovery/registers/approvals/APR-ENF-014.json)): the [design](../design/complete-standards-enforcement.md) revision 3, decisions S1 to S5, REQ-ENF-011 to 026, the [threat model](../security/threat-model-standards-enforcement.md) with ASVS L2, and [ADR-005](../architecture/decisions/ADR-005-where-the-verdict-counts.md).
 
-TASK-ENF-009, 010, 011 and 013 to 017 were approved for building on 2026-12-30, until 2027-01-31 ([APR-ENF-020](../../discovery/registers/approvals/APR-ENF-020.json)). 015, 016 and 017 start only after the owner approves the texts of 013. The current state is in the task records. Steps 4 to 8 of the design are not planned yet.
+TASK-ENF-009, 010, 011 and 013 to 017 were approved for building on 2026-12-30, until 2027-01-31 ([APR-ENF-020](../../discovery/registers/approvals/APR-ENF-020.json)). 015, 016 and 017 waited for the texts of 013, which the owner approved on the same day ([APR-ENF-023](../../discovery/registers/approvals/APR-ENF-023.json)). The current state is in the task records. Steps 4 to 8 of the design are not planned yet.
 
 | Task | What changes | Step | Effort | After | Kind |
 |---|---|---|---|---|---|
@@ -112,7 +112,7 @@ For each, all acceptance criteria are met with recorded evidence, a session that
 |---|---|---|---|
 | TASK-ENF-007 and 008 merged | 009, 013 | The session that builds them | Yes: 012 |
 | Approval to build each task | Given on 2026-12-30 ([APR-ENF-020](../../discovery/registers/approvals/APR-ENF-020.json)) | Owner | - |
-| Approval of the rule texts | 014: given on 2026-12-30 ([APR-ENF-016](../../discovery/registers/approvals/APR-ENF-016.json)). 015: open | Owner | Yes: 009 to 011 |
+| Approval of the rule texts | 014: given on 2026-12-30 ([APR-ENF-016](../../discovery/registers/approvals/APR-ENF-016.json)). 015, 016 and 017: given on 2026-12-30 ([APR-ENF-023](../../discovery/registers/approvals/APR-ENF-023.json)) | Owner | - |
 | Gateway decisions D1, D9, D10 | Gateway phase 1, which decision S5 starts beside step 1 | Owner | Yes: all tasks here |
 | GitHub repository for the starter, and whether its plan can block merges | Step 4 | Owner | Yes: all tasks here |
 

@@ -5,7 +5,7 @@
   "type": "FEATURE",
   "domain": "GOV",
   "priority": "P1",
-  "priority_rationale": "K100 calls these checks blocking, but GitHub only showed them as a warning. Switched on without the fix, they would refuse every pull request from 2027-02-01",
+  "priority_rationale": "K100 calls these checks blocking, but GitHub did not run them as a condition for merging. Switched on without the fix, they would refuse every pull request from 2027-02-01",
   "complexity": "LOW",
   "effort": "S",
   "requirement_ids": [
@@ -36,7 +36,7 @@
     "With --diff-base, a task outside the change with an expired approval warns, and names the task",
     "A missing approval, or one that does not name the task, fails in and outside the change",
     "Without --diff-base, or when git cannot compare, the result is as before",
-    "The records of this repository pass --strict --diff-base for 2027-02-01",
+    "Once merged, the records of this repository pass --strict --diff-base for 2027-02-01. A change that itself contains the record of a task with an expired approval still fails, this one included",
     "On GitHub, a pull request with a planted broken record fails the job kb-check, and the same pull request without it passes",
     "The report check still only warns"
   ],

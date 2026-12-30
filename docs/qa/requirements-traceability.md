@@ -66,6 +66,8 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-014). Source for e
 | REQ-ENF-025 | F | gives each result its scope, the application files, records and versions it relied on, and each project status a date and a "valid until" | A commit that changes only other records keeps results; a changed record or version that a result relied on makes it NOT_RUN; an application change resets the rules it raises; an expiry lowers the status without a commit | 9, 11.8 | 7 | E2, E16, E19, E21 |
 | REQ-ENF-026 | F | lists every rule without an answer by ID in the change and the project report | The list equals the applicable rules minus those with a result | 4, 7, 9 | 7 | Comparison with a second count |
 
+The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). No rule has changed yet: TASK-ENF-015 and 017 apply them.
+
 | ID | Planned in | Still missing after these tasks |
 |---|---|---|
 | REQ-ENF-011 | TASK-ENF-009 (map rows for every rule), 010 (index, criteria) | Rules or checks for the 11 completion criteria that are gaps |
@@ -78,5 +80,5 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-014). Source for e
 | REQ-ENF-019 | TASK-ENF-016, partly | Planted defects for reviewers (step 5) |
 | REQ-ENF-020 | TASK-ENF-013, 016, 017 | GitHub requiring the check (step 4) |
 | REQ-ENF-021 | TASK-ENF-013, 017 | Connecting a project (step 4) |
-| REQ-ENF-022 | TASK-ENF-011 | The parts that belong to one project (step 4) |
+| REQ-ENF-022 | TASK-ENF-011 (the harness's own parts) | The parts that belong to one project (016 and step 4) |
 | REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |

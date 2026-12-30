@@ -9,7 +9,7 @@
 
 ## 1. Summary
 
-GitHub already refuses a merge here when the job `kb-check` fails. The record checks and the report check run inside that job, but only as a warning. The proposal makes their failures count, in two steps:
+GitHub already refuses a merge here when the job `kb-check` fails. Of the record checks, that job shows only the report check, as a warning. The proposal makes their failures count, in two steps:
 
 1. **Record checks block.** K100 already calls them blocking; GitHub does not treat them so.
 2. **The report check blocks** (CHK-REPORT-ATTACHED, GOV-DOD-009): an application change needs a report of applicable rules that is present, complete and made for that change.

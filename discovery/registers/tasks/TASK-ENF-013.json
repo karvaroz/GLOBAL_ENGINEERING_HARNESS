@@ -24,7 +24,10 @@
     "discovery/verdict-pack.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "discovery/registers/approvals/APR-ENF-023.json",
+    "discovery/registers/approvals/APR-ENF-024.json",
+    "discovery/registers/tasks/TASK-ENF-013.json"
   ],
   "proposed_solution": "One proposal, with today's text and the new text side by side, for the table \"Rules this changes\" in section 7 of the design: GOV-DOD-007, 008 and 009 as they read after TASK-ENF-008; GOV-EXC-007; K013 (DEVIATION_RECORDED and the project status); K100 (which rules get a result, and the baseline condition); K091 links; K082 and K084 steps; and draft schemas for results and baseline. Recheck sections 5 and 7 of the design against the merged TASK-ENF-008 first, and list every difference.",
   "deliverables": [
@@ -47,10 +50,102 @@
     "The texts widen duties and can make small changes slower; the pack shows the effect on three past changes"
   ],
   "regression_risk": "None: a proposal only",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (five reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (five reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "independent reviews at c94a589, 0384953, ae260f4 and 392ec1d, 2026-12-30, recorded in discovery/verdict-pack.md section 15",
+      "environment": "local",
+      "description": "Request changes (17 findings), request changes (10), approve, approve; each time general and security. The review of the pull request at a359c28 requested one correction in D-134"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of the texts under \"Today\" with kb/ at 90cda85, 2026-12-30",
+      "environment": "local",
+      "description": "Every quoted text is in the knowledge base word for word"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at a359c28: all six criteria hold"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020; DESIGN-ENF-002 (APR-ENF-014)"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Four reviews in discovery/verdict-pack.md section 15; the last two approve"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at a359c28"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb_check.py run locally on this branch: 29 pass, 0 fail, 2 warnings that were there before"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "A proposal only; no file under kb/ changed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "A proposal only"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks found no leaks"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "Plan, requirements table, decision log"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-134, APR-ENF-023, APR-ENF-024, this record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Section 13 of the pack and D-134"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "NOT_APPLICABLE",
+      "justification": "An internal proposal, not an application"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "NOT_APPLICABLE",
+      "justification": "An internal proposal, not an application"
+    }
+  ]
 }
