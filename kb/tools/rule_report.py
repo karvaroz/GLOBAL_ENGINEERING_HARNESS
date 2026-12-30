@@ -1,4 +1,5 @@
-"""Rule report (K100 group C; TASK-ENF-003): which mandatory rules apply to a project, and which have a check.
+"""Rule report (K100 group C; TASK-ENF-003): which mandatory and recommended rules apply to a
+project, and which have a check.
 
   python3 -I kb/tools/rule_report.py REPOSITORY [--base REF] [--trigger NAME ...]
   python3 -I kb/tools/rule_report.py --self-test
@@ -61,7 +62,8 @@ def pattern(text):
 
 # ---------- policy files ----------
 
-def load_policy():
+def load_policy(level='MUST'):
+    """(patterns, triggers, rules of this level); all rows are checked, whatever the level."""
     def rows(name):
         with open(os.path.join(POLICY, name), encoding='utf-8', newline='') as f:
             return list(csv.DictReader(f))
@@ -72,7 +74,7 @@ def load_policy():
     probs = policy_problems(patterns, triggers, rules)
     if probs:
         raise CannotFinish('policy files: ' + '; '.join(probs))
-    return patterns, triggers, rules
+    return patterns, triggers, [r for r in rules if r['level'] == level]
 
 
 def rule_triggers(rule):
@@ -102,6 +104,8 @@ def policy_problems(patterns, triggers, rules):
     for r in rules:
         if rule_triggers(r) - set(triggers) or r['state_today'] not in STATES:
             probs.append(f"{r['rule_id']}: unknown trigger or check state")
+        if r['level'] not in ('MUST', 'SHOULD'):
+            probs.append(f"{r['rule_id']}: unknown level")
     return probs
 
 
@@ -561,7 +565,7 @@ def table(head, rows):
     return ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(map(str, r)) + ' |' for r in rows] + ['']
 
 
-def render(project, patterns, triggers, rules, declared):
+def render(project, patterns, triggers, rules, recommended, declared):
     raised, known, found, covered, unexplained, by_file, unknown, touched = detect(project, patterns, declared)
     missing = [n for n in found if n not in covered]
     on = set(raised) | set(declared)
@@ -570,7 +574,7 @@ def render(project, patterns, triggers, rules, declared):
     if project.problems:
         out += ['**INCOMPLETE. Do not rely on this report.** Rules may be missing, because:', '']
         out += [f'- {p}' for p in sorted(set(project.problems))] + ['']
-    out += ['**Status: partly enforced.** This report shows which mandatory rules apply. It reads no results, so every '
+    out += ['**Status: partly enforced.** This report shows which mandatory and recommended rules apply. It reads no results, so every '
             'rule below is not proven here.', '']
     if missing or unknown:
         out += ['**Technologies without a profile: ' + (', '.join(missing) or 'none known, but see the file types below') + '.** '
@@ -661,6 +665,13 @@ def render(project, patterns, triggers, rules, declared):
              ' + '.join(x for x in (r['proof'], r['also_needs']) if x)
              + (f" ({r['assess_rule_when_building']})" if r['assess_rule_when_building'] else ''),
              r['blocks'], STATES[r['state_today']] + (": the project's own CI" if r['state_today'] == 'follows project CI' else '')) for r in rs])
+    also = [r for r in recommended if rule_triggers(r) & on]
+    out += ['## Recommended rules that apply', '', f'{len(also)} of {len(recommended)} recommended rules apply. They are not in the numbers above. '
+            'Result of every rule: not proven here. When one is not followed, record why (GOV-EXC-007).', '']
+    out += table(('Area', 'Rule', 'Raised by', 'Proof needed', 'Due', 'Linked check', 'Who confirms a deviation'), [
+        (r['standard'].strip('_').replace('-', ' '), r['rule_id'], ', '.join(t for t in triggers if t in rule_triggers(r) & on),
+         ' + '.join(x for x in (r['proof'], r['also_needs']) if x), r['blocks'], STATES[r['state_today']],
+         r['exception'].removeprefix('deviation: ')) for r in also]) if also else []
     return '\n'.join(out).rstrip() + '\n'
 
 
@@ -684,13 +695,14 @@ def report(root, base=None, declared=()):
     """(exit code, report, message)."""
     try:
         patterns, triggers, rules = load_policy()
+        recommended = load_policy('SHOULD')[2]
         wrong = [t for t in declared if t not in triggers]
         if wrong:
             raise CannotFinish(f"unknown trigger: {', '.join(wrong)}; known: {', '.join(triggers)}")
 
         def work():
             project = Project(root, base)
-            return project, render(project, patterns, triggers, rules, list(dict.fromkeys(declared)))
+            return project, render(project, patterns, triggers, rules, recommended, list(dict.fromkeys(declared)))
         project, text = with_time_limit(TIME_LIMIT, work)
         return (2, text, 'incomplete report') if project.problems else (0, text, '')
     except CannotFinish as e:
@@ -805,6 +817,14 @@ def self_test():
                 probs.append(f"migration: data rule {x['rule_id']} missing")
         check('Next.js needs no profile', 'No technology without a profile' in text and 'TypeScript or JSX outside Next.js | covered by `stack:nextjs`; confirm' in text)
         check('a rule without a matching trigger was listed', '| INC-' not in text and 'SEC-PHP' not in text)
+        # recommended rules have their own section and are not counted as mandatory
+        also, tail = {x['rule_id']: rule_triggers(x) for x in load_policy('SHOULD')[2]}, text.split('\n## Recommended rules that apply\n')
+        on = raised(text)
+        check('the mandatory and recommended rules overlap or are empty', also and not set(also) & {x['rule_id'] for x in rules})
+        check('recommended rules: wrong list', len(tail) == 2 and set(re.findall(r'^\| [a-z][^|]* \| ([A-Z0-9-]+) \|', tail[-1], re.M)) == {i for i, t in also.items() if t & on})
+        check('recommended rules: wrong number', f"{sum(bool(t & on) for t in also.values())} of {len(also)} recommended rules apply." in tail[-1])
+        check('a recommended rule is among the mandatory ones', not any(f'| {i} |' in tail[0] for i in also))
+        check('mandatory rules: wrong number', f"{sum(bool(rule_triggers(x) & on) for x in rules)} of {len(rules)} mandatory rules apply." in tail[0])
         # pages that load plain scripts have a profile; a framework's own pages and server code do not raise it
         tag = '<' + 'script'  # split, so that this file does not raise the trigger in its own repository
         page = f'<!doctype html>\n{tag} src="assets/js/core.js?v=1" defer></script>\n'
@@ -1300,6 +1320,7 @@ def self_test():
         p, tr = json.loads(json.dumps(patterns)), dict(triggers)
         change(p, tr)
         check(f'policy check misses: {name}', policy_problems(p, tr, rules))
+    check('policy check misses: unknown level', any('level' in x for x in policy_problems(patterns, triggers, [dict(rules[0], level='MAY'), *rules[1:]])))
     def fail(*_):
         raise MemoryError('secret detail')
     keep = globals()['load_policy']

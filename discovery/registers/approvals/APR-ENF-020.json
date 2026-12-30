@@ -1,0 +1,17 @@
+{
+  "id": "APR-ENF-020",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-009",
+    "TASK-ENF-010",
+    "TASK-ENF-011",
+    "TASK-ENF-013",
+    "TASK-ENF-014",
+    "TASK-ENF-015",
+    "TASK-ENF-016",
+    "TASK-ENF-017"
+  ],
+  "granted_at": "2026-12-30T10:07:18-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree wonderful-payne-56bc94). The approver first wrote: \"then delegate the implementation and building of the The enforcement i asked for it isn't built yet.\" Options then chosen: \"All 8 tasks, to 31 Jan 2027\", with the line \"TASK-ENF-009, 010, 011, 013, 014, 015, 016, 017. 015 to 017 start only after you approve the verdict texts that 013 drafts. Then plan step 4 for your approval.\"; and for merging \"Merge when approved\", with the line \"Until 31 Jan 2027 the session squash-merges each task's pull request itself, once the independent review approves and all checks pass. It still asks about rule texts.\" granted_at is the system clock when this record was written, because the message time was not available. Covers building the tasks as their records say, in this repository only; TASK-ENF-014 applies DESIGN-CONV-001 (APR-ENF-016) word for word. A merge is covered only for the pull request of one of these tasks, by squash, when an independent reviewer has approved its head commit and every check on that commit has passed. TASK-ENF-015, 016 and 017 may not start before the approver has approved the texts drafted in TASK-ENF-013, recorded separately. Not covered: any rule text the approver has not approved, a change in another repository, making a check block an application, GitHub settings, spending, a waiver, a gateway phase, and building steps 4 to 8 of the design."
+}

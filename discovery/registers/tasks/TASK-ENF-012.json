@@ -39,7 +39,7 @@
     "ID clash with another session; check the other branches first"
   ],
   "regression_risk": "None: a proposal only",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
   "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
@@ -50,7 +50,8 @@
     "design session 2026-12-30 (wonderful-payne-56bc94)"
   ],
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (2026-12-30)"
+    "independent AI reviewer in a separate read-only session (2026-12-30)",
+    "independent AI reviewer in a separate read-only session (2026-12-30, at 22fa648)"
   ],
   "review_outcome": "APPROVE",
   "evidence": [
@@ -59,6 +60,81 @@
       "ref": "independent review at f36b87e and 29e8346, 2026-12-30, recorded in discovery/conventions-pack.md section 13",
       "environment": "local",
       "description": "Round 1: request changes, 7 blocking and 13 non-blocking. Round 2: approve, all acceptance criteria met; 7 non-blocking points applied afterwards and not rechecked"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of discovery/conventions-pack.md at 29e8346 and at d91c8b2, 2026-12-30",
+      "environment": "local",
+      "description": "The 7 points applied after round 2 are sound; after ad305bb, the version that APR-ENF-016 names, only the Outcome line changed"
+    }
+  ],
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Second independent AI reviewer, separate read-only session, 2026-12-30: all six met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-015; DESIGN-ENF-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Rounds 1 and 2 in discovery/conventions-pack.md section 13"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Second independent AI reviewer, separate read-only session, 2026-12-30"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on the pull request of D-127"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "A proposal only; no file under kb/ changed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "A proposal only"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Checked by the reviewer"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "Plan, requirements table, decision log"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, APR-ENF-016, this record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Section 11 of the pack"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "NOT_APPLICABLE",
+      "justification": "An internal proposal, not an application"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "NOT_APPLICABLE",
+      "justification": "An internal proposal, not an application"
     }
   ]
 }
