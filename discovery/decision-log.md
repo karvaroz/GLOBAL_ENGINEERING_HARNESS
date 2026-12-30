@@ -2337,7 +2337,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the knowledge base at 072346c), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
 
-## D-NEXT — Project conventions and internationalization: texts approved, not applied (2026-12-30)
+## D-127 — Project conventions and internationalization: texts approved, not applied (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/conventions-pack.md` at ad305bb · **Decision:** "Approve all seven", with the line "Record approval of the texts until 31 Jan 2027; apply and merge nothing", recorded as APR-ENF-016 under GOV-AUTH-014.
 
