@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `072346c93b92` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 15 changed files.
+Compared with commit `072346c93b92` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 17 changed files.
 
 ## Technologies
 
@@ -28,13 +28,13 @@ A trigger decides which rules apply.
 | `every-change` | any changed file |
 | `ui` | `kb/tools/check_outputs.py`:1339, `kb/tools/rule_report.py`:635 |
 | `api` | `kb/tools/rule_report.py`:640 |
-| `data` | `discovery/registers/evidence/TASK-ENF-007-planted-faults.json`:395, `kb/tools/check_outputs.py`:790, `kb/tools/gen_adapters.py`:182 and 2 more |
-| `auth` | `kb/tools/project_common.py`:33, `kb/tools/rule_report.py`:38 |
-| `personal-data` | `kb/tools/check_outputs.py`:1441, `kb/tools/gen_adapters.py`:271, `kb/tools/kb_check.py`:359 and 1 more |
+| `data` | `discovery/registers/evidence/TASK-ENF-007-planted-faults.json`:395, `kb/tools/check_outputs.py`:790, `kb/tools/gen_adapters.py`:183 and 2 more |
+| `auth` | `kb/tools/project_common.py`:34, `kb/tools/rule_report.py`:38 |
+| `personal-data` | `kb/tools/check_outputs.py`:1441, `kb/tools/gen_adapters.py`:312, `kb/tools/kb_check.py`:359 and 1 more |
 | `legal` | `kb/tools/rule_report.py`:747 |
 | `integration` | `kb/tools/gen_adapters.py`, `kb/tools/rule_report.py`:642 |
 | `backend` | `kb/tools/check_outputs.py`, `kb/tools/gen_adapters.py`, `kb/tools/kb_check.py` and 2 more |
-| `ai` | `kb/tools/project_common.py`:31, `kb/tools/rule_report.py`:637 |
+| `ai` | `kb/tools/project_common.py`:32, `kb/tools/rule_report.py`:637 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
@@ -76,10 +76,12 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 6 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/approvals/APR-ENF-013.json`
+- `discovery/registers/evidence/TASK-ENF-007-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-007-rule-results.md`
 - `discovery/report-fixes-pack.md`
 - `docs/qa/requirements-traceability.md`
 
@@ -93,6 +95,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/approvals/APR-ENF-013.json` | **none** |
 | `discovery/registers/evidence/TASK-ENF-007-planted-faults.json` | data, money |
+| `discovery/registers/evidence/TASK-ENF-007-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-007-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-007.json` | planning |
 | `discovery/registers/tasks/TASK-ENF-008.json` | planning |
 | `discovery/report-fixes-pack.md` | **none** |

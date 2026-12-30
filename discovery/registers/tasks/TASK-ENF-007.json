@@ -69,21 +69,21 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-007-rule-report.md, made at a47e293",
+      "ref": "discovery/registers/evidence/TASK-ENF-007-rule-report.md, made at 1fa5e8b",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-007-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "134 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-007-planted-faults.json",
+      "ref": "153 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-007-planted-faults.json",
       "environment": "local",
-      "description": "134 caught"
+      "description": "153 caught"
     },
     {
       "kind": "command_output",
       "ref": "24 past changes of two projects, run again in temporary copies, 2026-12-30",
       "environment": "local",
-      "description": "Rule lists equal those of the proposal; \"no task covers\" stays only on the 6 changes with a real gap in the project with task records"
+      "description": "Run before the first review. The later change concerns only requirements, constraints and CMakeLists .txt files under docs/, which neither project ever had. Rule lists equal those of the proposal; \"no task covers\" stays only on the 6 changes with a real gap in the project with task records"
     }
   ]
 }
