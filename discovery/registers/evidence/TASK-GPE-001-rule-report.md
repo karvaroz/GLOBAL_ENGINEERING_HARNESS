@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `0303f51d4c9f` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 28 changed files.
+Compared with commit `0303f51d4c9f` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 32 changed files.
 
 ## Technologies
 
@@ -27,7 +27,7 @@ A trigger decides which rules apply.
 | `every-run` | every run |
 | `every-change` | any changed file |
 | `data` | `discovery/greenfield-playbook-edits/other-files.patch`:315, `kb/01-governance/traceability-model.md`, `kb/06-schemas/common.defs.schema.json` and 1 more |
-| `auth` | `discovery/greenfield-playbook-edits/other-files.patch`:384, `kb/00-meta/catalog.json`:188, `kb/06-schemas/common.defs.schema.json`:393 and 4 more |
+| `auth` | `discovery/greenfield-playbook-edits/other-files.patch`:384, `discovery/greenfield-playbook-edits/review-corrections.patch`:33, `kb/00-meta/catalog.json`:188 and 5 more |
 | `personal-data` | `discovery/greenfield-playbook-edits/other-files.patch`:195, `kb/01-governance/vocabularies.json`:386, `kb/06-schemas/common.defs.schema.json`:310 |
 | `integration` | `dist/adapters/AGENTS.md`, `dist/adapters/CLAUDE.md` |
 | `backend` | `discovery/greenfield-playbook-edits/other-files.patch`:91, `kb/00-meta/catalog.json`:20, `kb/policy/rule-index.json`:14 |
@@ -78,12 +78,15 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 5 files. A person must say which triggers they need, if any.
+No pattern matches 8 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/greenfield-playbook-edits/greenfield-product-engineering.md`
 - `discovery/greenfield-playbook-pack.md`
 - `discovery/registers/approvals/APR-GPE-001.json`
+- `discovery/registers/approvals/APR-GPE-002.json`
+- `discovery/registers/evidence/TASK-GPE-001-rule-report.md`
+- `discovery/registers/evidence/TASK-GPE-001-rule-results.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -96,8 +99,12 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/greenfield-playbook-edits/greenfield-product-engineering.md` | **none** |
 | `discovery/greenfield-playbook-edits/other-files.patch` | data, auth, personal-data, backend, money |
+| `discovery/greenfield-playbook-edits/review-corrections.patch` | auth |
 | `discovery/greenfield-playbook-pack.md` | **none** |
 | `discovery/registers/approvals/APR-GPE-001.json` | **none** |
+| `discovery/registers/approvals/APR-GPE-002.json` | **none** |
+| `discovery/registers/evidence/TASK-GPE-001-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-GPE-001-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-GPE-001.json` | planning |
 | `dist/adapters/AGENTS.md` | integration, ai, harness, removal |
 | `dist/adapters/CLAUDE.md` | stack:claude-code, integration, ai, harness, removal |

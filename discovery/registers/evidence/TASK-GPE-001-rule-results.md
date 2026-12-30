@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-GPE-001-rule-report.md) was made at commit `a7b3d0e`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-GPE-001-rule-report.md) was made at commit `7dde4d3`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base refs/remotes/origin/main --trigger new-behaviour --trigger delegation
 
@@ -12,7 +12,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123). This change alters no Python file |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
-| Paths that no pattern explains | Documents, tables and records of the harness. They need no other trigger |
+| Paths that no pattern explains | Documents, tables, records and evidence of the harness. They need no other trigger |
 | Conventions record (CQ-CONV-001) | It exists: `docs/engineering/conventions.json`. The new files follow its rules for folders and names |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE) and `delegation` (reviewer agent). `harness` was detected |
 | `new-system-or-module`, `release`, `project-setup`, `paid-service` | Subjects of the new playbook, not of this change: nothing is created, released, connected or bought |

@@ -63,7 +63,7 @@
     "A session that was open before the merge keeps the old routing"
   ],
   "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-GPE-001",
   "approval_id": "APR-GPE-001",
   "owner": "implementing agent",
@@ -76,19 +76,19 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at a7b3d0e",
+      "ref": "discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 7dde4d3",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py at a7b3d0e, 2026-12-30",
+      "ref": "kb_check.py at 7dde4d3, 2026-12-30",
       "environment": "local",
       "description": "28 pass, 0 fail, 3 warnings: design references that need review, check names to settle, and the decision number that is assigned at merge"
     },
     {
       "kind": "command_output",
-      "ref": "comparison with discovery/greenfield-playbook-edits/ at a7b3d0e, 2026-12-30",
+      "ref": "comparison with discovery/greenfield-playbook-edits/ at a7b3d0e, 2026-12-30; then review-corrections.patch, checked by its SHA-256 before it was applied",
       "environment": "local",
       "description": "The playbook is byte-equal; 17 of 17 patched files equal main plus the approved patch; the other changes under kb/ and dist/ are the two generators' output"
     },
@@ -108,17 +108,17 @@
     {
       "item": "U2 Linked (GOV-TRC-003)",
       "status": "MET",
-      "note": "REQ-GPE-001 to 003; DESIGN-GPE-001 and TASK-GPE-001 under APR-GPE-001"
+      "note": "REQ-GPE-001 to 003; DESIGN-GPE-001 and TASK-GPE-001 under APR-GPE-001 and APR-GPE-002"
     },
     {
       "item": "U3 Reviewed by someone else",
       "status": "NOT_MET",
-      "note": "Independent AI reviewer, separate read-only session, at c480871: changes requested in the general pass (F1); security pass approves with comments"
+      "note": "First review at c480871: changes requested (F1). Corrected with G7; a new review is due"
     },
     {
       "item": "U4 Verified by someone else",
       "status": "NOT_MET",
-      "note": "Independent AI reviewer, separate read-only session, at c480871: not verified while F1 and the auth row are open"
+      "note": "First review at c480871: changes requested (F1). Corrected with G7; a new review is due"
     },
     {
       "item": "U5 Tests and checks pass",
@@ -158,12 +158,12 @@
     {
       "item": "U12 Marked rules have a result",
       "status": "NOT_MET",
-      "note": "Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md. One PASSED, one BLOCKED (REQ-ENG-003), 61 NOT_APPLICABLE. The auth row waits for the owner"
+      "note": "Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md. One PASSED, one analysis complete, 61 NOT_APPLICABLE. The auth row waits for the owner"
     },
     {
       "item": "U13 Report of applicable rules attached",
       "status": "MET",
-      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at a7b3d0e; reproduced by the reviewer at c480871"
+      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 7dde4d3"
     },
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",
