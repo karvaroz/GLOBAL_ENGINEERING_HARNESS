@@ -36,7 +36,7 @@ The other rules in the column "Rules that stop" had an answer in the older form.
 
 **Report-only.** Nothing requires this result yet, and it can be gone around until the harness gateway works. It rests on records that whoever can write to the project can make up.
 
-Commit `9f37ef5c3b78`, harness version `abb81d98162b0993`, registers in `discovery/registers`.
+Commit `342169e25a40`, harness version `4af667b383532407`, registers in `discovery/registers`.
 
 #### This change: STOPPED
 
@@ -69,11 +69,11 @@ Stopped for 67 reasons:
 | NOT_RUN | PRIV-DATA-001 | independent review | `kb/tools/kb_check.py`, `kb/tools/rule_verdict_test.py` | - |
 | NOT_RUN | SEC-AUTHN-001 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/kb_check.py` and 2 more | - |
 | NOT_RUN | SEC-AUTHN-001 | automatic check | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/kb_check.py` and 2 more | - |
-| NOT_RUN | SEC-AUTHN-002 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` | - |
-| NOT_RUN | SEC-AUTHN-003 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` | - |
-| no reviewer has reported | SEC-AUTHN-003 | independent review | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` | - |
-| NOT_RUN | SEC-AUTHN-004 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` | - |
-| NOT_RUN | SEC-SESS-001 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` | - |
+| NOT_RUN | SEC-AUTHN-002 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
+| NOT_RUN | SEC-AUTHN-003 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
+| no reviewer has reported | SEC-AUTHN-003 | independent review | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
+| NOT_RUN | SEC-AUTHN-004 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
+| NOT_RUN | SEC-SESS-001 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
 | NOT_RUN | SEC-SESS-002 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
 | no reviewer has reported | SEC-SESS-002 | independent review | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
 | NOT_RUN | SEC-AUTHZ-001 | executed test | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/kb_check.py` and 2 more | - |

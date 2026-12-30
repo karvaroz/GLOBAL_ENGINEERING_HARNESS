@@ -79,13 +79,13 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-016-rule-report.md, made at d45b045",
+      "ref": "discovery/registers/evidence/TASK-ENF-016-rule-report.md, made at HASH",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-016-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "rule_verdict.py --self-test, at 2ffb49a, 2026-12-30",
+      "ref": "rule_verdict.py --self-test, at 342169e, 2026-12-30",
       "environment": "local",
       "description": "Every case behaved as expected"
     },
@@ -93,17 +93,17 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-016-planted-faults.json",
       "environment": "local",
-      "description": "154 faults planted one at a time in the command, 18 of them first planted by the reviewer and missed: the self-test now notices 151, and the other 3 change no outcome"
+      "description": "180 faults planted one at a time in the command, with those that two reviews planted and the self-test missed: it now notices 177, and the other 3 change no outcome"
     },
     {
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-016-example-verdict.md",
       "environment": "local",
-      "description": "Verdict on this repository in 36 seconds, and the trial on four past changes"
+      "description": "Verdict on this repository in 24 to 36 seconds, and the trial on four past changes"
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py, all parts, at 2ffb49a, 2026-12-30",
+      "ref": "kb_check.py, all parts, at 342169e, 2026-12-30",
       "environment": "local",
       "description": "29 pass, 0 fail, 2 warnings that were there before"
     },
@@ -111,7 +111,7 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-016-static-analysis.json",
       "environment": "local",
-      "description": "Semgrep at 2ffb49a: three results, all settled"
+      "description": "Semgrep at 342169e: three results, all settled"
     }
   ]
 }
