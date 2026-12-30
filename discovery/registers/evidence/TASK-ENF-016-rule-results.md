@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-016-rule-report.md) was made at commit `d45b045`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-016-rule-report.md) was made at commit `aedd7e7`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation
 
@@ -24,16 +24,16 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Rule | Evidence |
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. The self-test builds a made-up key from two parts, and shows that it is in no output. Gitleaks on the branch: no leaks |
-| SEC-INPUT-001 | Every record is untrusted input: read from the commit, with each key once, checked against its format before use, and refused otherwise. Cases: cut, empty, deep nesting, NaN, double keys, unknown fields, values and rules, broken letters, a link in place of a file, and records of the main branch or of earlier commits that cannot be read (`r5_records_that_cannot_be_read`) |
+| SEC-INPUT-001 | Every record is untrusted input: read from the commit, with each key once, checked against its format before use, and refused otherwise. Cases: cut, empty, deep nesting, NaN, double keys, unknown fields, values and rules, broken letters, a link in place of a file, and result and task records of the main branch or of earlier commits that cannot be read (`r5_records_that_cannot_be_read`, `s6_broken_history`). A broken approval or waiver in an earlier commit is not reported: it can only permit something, and it permits nothing |
 | SEC-INPUT-002 | git runs with argument lists and no shell. Paths come from git's own listing and are looked up in the commit, not on disk. File names with `$(...)`, `;`, a line break or a leading `--`, and git settings, filters and hooks that name a program run nothing (case `nothing_is_changed_or_run`). Static analysis: [the result](TASK-ENF-016-static-analysis.json) |
 | SEC-ERR-001 | An error in the harness, in a check or in the history (missing or cut file, crash, unknown result, a history that is not complete, a lost baseline) gives exit code 2 and no verdict, with the type of the error only. A record that cannot be read stops the change, and gives no project status, unless a breach is known without it. Cases: `e10_checks_that_crash`, `r5_records_that_cannot_be_read`, `r6_lost_history` |
-| SEC-BIZ-001 | The misuse that matters is a false "may merge". Cases: the author who passes, reviews or ends a breach of their own work, under any task or after a change of the author's name; an approval by an author; removed, rewritten or unreadable breaches; an end for another rule, proof, file or time; results for other files or versions; a stored run that was rewritten; a widened file list; a waiver or approval that has not started or has ended. The first review broke ten of these; each now has a case (`r1` to `r12`). Not prevented: made-up names, runs and commits, and a changed command; that needs the gateway (ADR-005), and the output says so |
+| SEC-BIZ-001 | The misuse that matters is a false "may merge". Cases: the author who passes, reviews or ends a breach of their own work, also under another task whose record the change adds or alters, or after a change of the author's name; an open finding whose file is renamed or deleted; an approval by an author; removed, rewritten or unreadable breaches; an end for another rule, proof, file or time; results for other files or versions; a stored run that was rewritten; a widened file list; a waiver or approval that has not started or has ended. Two reviews broke twelve of these; each now has a case (`r1` to `r12`, `s1` to `s7`). Not prevented: made-up names, runs and commits, and a changed command; that needs the gateway (ADR-005), and the output says so |
 
 ## Analysis complete, findings settled
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | The ten requirements of the task have cases in the self-test: REQ-ENF-012, 016, 026 (`e11_and_e15_silence_is_shown`), 013 and 020 (`merge_table`), 015 (`e4_not_applicable`, `e18_owner_decides`, `r2_owner_and_reviewer`), 017 (`e19_only_records_change`, `nothing_is_changed_or_run`), 019 (`e9_who_answers`, `r1_authors_and_approvers`), 024 (`no_secret_in_the_output`, `r8_no_text_of_a_record`), 025 (`e2_deleted_or_moved_results`, `e21_what_a_result_used`, `r7_runs_and_double_answers`). REQ-ENF-018 and 021 follow with TASK-ENF-017 |
+| REQ-ENG-003 | The ten requirements of the task have cases in the self-test: REQ-ENF-012, 016, 026 (`e11_and_e15_silence_is_shown`), 013 and 020 (`merge_table`), 015 (`e4_not_applicable`, `e18_owner_decides`, `r2_owner_and_reviewer`), 017 (`e19_only_records_change`, `nothing_is_changed_or_run`), 019 (`e9_who_answers`, `r1_authors_and_approvers`, `s1_another_task`), 024 (`no_secret_in_the_output`, `r8_no_text_of_a_record`), 025 (`e2_deleted_or_moved_results`, `e21_what_a_result_used`, `r7_runs_and_double_answers`). REQ-ENF-018 and 021 follow with TASK-ENF-017 |
 | BE-ENG-001 | No service. One program that reads local files with a time limit; no queue, retry or network. It keeps what it read in memory for one run only, and history is limited to 500 commits and 10 older versions; beyond that a result is out of date |
 
 ## Does not apply

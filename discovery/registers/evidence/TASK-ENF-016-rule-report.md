@@ -28,9 +28,9 @@ A trigger decides which rules apply.
 | `every-change` | any changed file |
 | `api` | `kb/tools/rule_verdict_test.py`:337 |
 | `data` | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:121, `kb/tools/kb_check.py`:174, `kb/tools/rule_verdict.py`:187 and 1 more |
-| `auth` | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:381, `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv` and 1 more |
+| `auth` | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:381, `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv` and 2 more |
 | `personal-data` | `kb/tools/kb_check.py`:360, `kb/tools/rule_verdict_test.py`:35 |
-| `backend` | `kb/policy/rule-index.json`:14, `kb/tools/kb_check.py`, `kb/tools/rule_verdict.py` and 1 more |
+| `backend` | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:803, `kb/policy/rule-index.json`:14, `kb/tools/kb_check.py` and 2 more |
 | `ai` | `kb/policy/rule-index.json`:66 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
@@ -96,7 +96,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `README.md` | removal |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/evidence/TASK-ENF-016-example-verdict.md` | **none** |
-| `discovery/registers/evidence/TASK-ENF-016-planted-faults.json` | data, auth |
+| `discovery/registers/evidence/TASK-ENF-016-planted-faults.json` | data, auth, backend |
 | `discovery/registers/evidence/TASK-ENF-016-rule-report.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-016-rule-results.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-016-static-analysis.json` | **none** |
@@ -104,11 +104,11 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `docs/qa/requirements-traceability.md` | removal |
 | `kb/01-governance/definition-of-done.md` | harness, removal |
 | `kb/07-checks/check-catalog.md` | harness, removal |
-| `kb/policy/rule-index.json` | auth, harness, backend, ai, removal |
+| `kb/policy/rule-index.json` | auth, backend, harness, ai, removal |
 | `kb/policy/rule-proof-map.csv` | auth, harness, removal |
-| `kb/tools/kb_check.py` | data, harness, backend, personal-data, removal |
-| `kb/tools/rule_verdict.py` | data, auth, harness, backend |
-| `kb/tools/rule_verdict_test.py` | data, harness, backend, personal-data, api, file-upload, exception |
+| `kb/tools/kb_check.py` | data, backend, harness, personal-data, removal |
+| `kb/tools/rule_verdict.py` | data, auth, backend, harness |
+| `kb/tools/rule_verdict_test.py` | data, auth, backend, harness, personal-data, api, file-upload, exception |
 
 ## Files not fully read
 
@@ -127,7 +127,7 @@ None.
 | `data` | yes | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:121 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:381 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | yes | `kb/tools/rule_verdict_test.py`:35 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
-| `backend` | yes | `kb/policy/rule-index.json`:15 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
+| `backend` | yes | `discovery/registers/evidence/TASK-ENF-016-planted-faults.json`:803 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | no | `kb/policy/rule-index.json`:66 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
