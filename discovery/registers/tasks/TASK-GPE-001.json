@@ -62,7 +62,7 @@
     "A session that was open before the merge keeps the old routing"
   ],
   "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-GPE-001",
   "approval_id": "APR-GPE-001",
   "owner": "implementing agent",
@@ -71,5 +71,53 @@
     "implementing session 2026-12-30 (worktree heuristic-raman-f78b42)"
   ],
   "interface_change": "NONE",
-  "request_ref": "discovery/greenfield-playbook-pack.md, G1 to G6"
+  "request_ref": "discovery/greenfield-playbook-pack.md, G1 to G6",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at a7b3d0e",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py at a7b3d0e, 2026-12-30",
+      "environment": "local",
+      "description": "28 pass, 0 fail, 3 warnings: design references that need review, check names to settle, and the decision number that is assigned at merge"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison with discovery/greenfield-playbook-edits/ at a7b3d0e, 2026-12-30",
+      "environment": "local",
+      "description": "The playbook is byte-equal; 17 of 17 patched files equal main plus the approved patch; the other changes under kb/ and dist/ are the two generators' output"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gitleaks dir . , 2026-12-30",
+      "environment": "local",
+      "description": "No leaks"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GPE-001 to 003; DESIGN-GPE-001 and TASK-GPE-001 under APR-GPE-001"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, K000, K017, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, approval, this record, evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Pack section 7 and the decision log: no pilot, nothing enforced by a program, the scope decision has no rule behind it"
+    }
+  ]
 }
