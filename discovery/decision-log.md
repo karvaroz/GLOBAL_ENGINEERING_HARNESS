@@ -2396,7 +2396,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | Section 6 of the pack |
 | Evidence basis (AI-INSTR-004) | `observed`: a task stopped at the missing profile. That the profile improves the code agents write is unproven |
 
-## D-NEXT — One row for each trigger to answer, and results listed once (2026-12-30)
+## D-130 — One row for each trigger to answer, and results listed once (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-008` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fix 2; D-128 covers fixes 1 and 3.
 
@@ -2413,6 +2413,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Tests | Self-tests of the three programs. 48 faults planted in copies, all caught; the list is in `TASK-ENF-008-planted-faults.json` |
 | First review | At `d0318e2`: changes requested, general and security. In a file that is not UTF-8, a changed sign-in line could look unchanged, so the row said "no". Also corrected: a new file mode with an edit elsewhere, slow comparison of many equal lines, two missing tests |
 | Second review | At `8beea41`: approve, general and security. Its four missing tests were added, and one sentence of K100 corrected, when D-129 was brought in |
+| Third review | At `1de58dc`, the combined version: approve, general and security |
+| Merge | "Merge it", APR-ENF-019, single use, 2026-12-30. It also confirms that `auth` and `legal` do not apply |
 | Older wording | `docs/design/rule-enforcement.md` and `docs/design/harness-gateway.md` still say that only the owner rules out a facet. They are approved designs and record what was decided then; GOV-DOD-007 decides now |
 | Versions | K014 4.0.0 and K082 9.0.0 (MAJOR: who may rule out a facet, and what the verifier checks, changed); K099 1.7.4 (PATCH); K100 2.24.0 (MINOR) |
 | Limits | A shared reason can hide a rule that does apply; the reviewer looks for that. A change can affect code far from its own lines; the rule text and the report say that the row then counts as touched. Lines are compared, so code that moves past an unchanged sign-in line gives "no"; the reviewer looks for that |

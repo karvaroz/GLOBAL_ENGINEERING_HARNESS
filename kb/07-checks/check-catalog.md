@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K015, K048]
 related: [K056, K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-NEXT]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-130]
 supersedes: []
 ---
 

@@ -1,6 +1,6 @@
 # TASK-ENF-008: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change is a new section in the report of applicable rules, two rule texts that the owner approved word for word, the places that follow them, and three small leftovers of D-128. The answers are the author's proposal. A reviewer who is not the author confirms or rejects each one.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change is a new section in the report of applicable rules, two rule texts that the owner approved word for word, the places that follow them, and three small leftovers of D-128. The answers are the author's proposal. An independent reviewer confirmed them at `1de58dc` (third review). The records of the merge decision came later.
 
 ## Report of applicable rules
 
@@ -24,8 +24,8 @@ Earlier reports, made at `f343ed1` and `190b2f8`, were replaced, because the pro
 | SEC-SECRETS-002 | Gitleaks on the branch: no leaks |
 | SEC-INPUT-001 | The section reads the same project files as before. File names go through the same function that removes characters that could change the table. Self-test: contents never appear in the report. The number of lines and of equal pairs that are compared is limited (self-test: 20,000 equal lines); above it the text counts as changed. The time limit of the command stays |
 | SEC-INPUT-002 | No new command, query or path is built from project text |
-| SEC-ERR-001 | What cannot be compared counts as changed, never as untouched. Self-test: new, deleted and binary versions, text that is not UTF-8, a new file mode, versions stored in HEAD or the index only, and changes that are too large to compare line by line. A changed file that was not fully read is named in the section |
-| SEC-BIZ-001 | A wrong "no" would let a sign-in or legal rule be ruled out without the owner. The first review found one, in a file that is not UTF-8; it is fixed. Self-test: that case, a removed check, a line next to the change, a second match far from the first, a declared trigger, a second file. No rule leaves the report because of a "no": on 24 past changes the lists stayed the same |
+| SEC-ERR-001 | What cannot be compared counts as changed, never as untouched. Self-test: new, deleted and binary versions, text with letters that cannot be read exactly, a new file mode, versions stored in HEAD or the index only, and changes that are too large to compare line by line. A changed file that was not fully read is named in the section |
+| SEC-BIZ-001 | A wrong "no" would let a sign-in or legal rule be ruled out without the owner. The first review found one, in a file with letters that cannot be read exactly; it is fixed. Self-test: that case, a removed check, a line next to the change, a second match far from the first, a declared trigger, a second file. No rule leaves the report because of a "no": on 24 past changes the lists stayed the same |
 
 ## Analysis complete, findings settled
 
@@ -43,9 +43,9 @@ Earlier reports, made at `f343ed1` and `190b2f8`, were replaced, because the pro
 | `ui` | No screen or page. The words are in test data and patterns | UX-A11Y-001, FE-ENG-001, SEC-CLIENT-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
 | `api` | No endpoint. The words are in test data | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-003, SEC-LOG-002, SEC-ABUSE-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | Raised by a file name with "template" or "data" words and by test code. No database or stored data | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | Words in test code (`requireUser`) and in the names of the rules. No sign-in, session or permission changes. **Only the owner can rule it out** | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | Words in test code (`requireUser`) and in the names of the rules. No sign-in, session or permission changes. Ruled out by the owner (APR-ENF-019) | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | A pattern list and test data. No personal data is read or stored | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
-| `legal` | Test text ("privacy policy") and rule names. No legal text or duty changes. **Only the owner can rule it out** | LEGAL-DOC-001, LEGAL-SALE-001 |
+| `legal` | Test text ("privacy policy") and rule names. No legal text or duty changes. Ruled out by the owner (APR-ENF-019) | LEGAL-DOC-001, LEGAL-SALE-001 |
 | `integration` | Raised because the programs start git, a local command. No connected service | SEC-INPUT-003, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | BE-ENG-001 and the input, error and misuse rules have a result above. The others need an endpoint, a session or a cache, and there is none | SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-003, SEC-BASE-005 |
 | `ai` | The input rules have a result above. The change adds no language-model feature to an application | AI-LLMSEC-011, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |

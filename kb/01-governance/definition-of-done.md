@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-NEXT]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ D05 names a Definition of Done twice (§4 #22, §11 "Establish a clear Definitio
 
 The work-status lifecycle (GOV-VOC-005) already says **when** a task may move to VERIFIED and DONE. This document says **what must be true** first: a universal checklist for every task, plus extra items per `task_type` (K013).
 
-Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-124). The wording of GOV-DOD-007 (rules left out) and GOV-DOD-008 (where results are listed) was changed on 2026-12-30 (D-NEXT).
+Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-124). The wording of GOV-DOD-007 (rules left out) and GOV-DOD-008 (where results are listed) was changed on 2026-12-30 (D-130).
 
 ## How the checklist relates to other rules
 
