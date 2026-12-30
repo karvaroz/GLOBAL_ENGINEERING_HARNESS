@@ -1010,8 +1010,8 @@ def ui_round_check(rep, root, tasks):
 RULE_REPORT_SINCE = datetime.datetime(2026, 12, 29, 23, 8, 7, tzinfo=datetime.timezone.utc)  # GOV-DOD-009 merged (D-124)
 SUBMITTED = {'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 RECORD_TYPES = ('.json', '.jsonl', '.csv', '.tsv', '.txt', '.log', '.xml', '.yml', '.yaml', '.html', '.pdf', '.png', '.jpg', '.jpeg', '.gif',
-                '.webp', '.svg', '.diff', '.patch')  # records and evidence in the register folder; a program there is still a program
-REPORT_COMMIT = re.compile(r'\bmade at (?:commit )?`?([0-9a-f]{7,40})\b', re.I)
+                '.webp', '.svg', '.mp4', '.webm', '.har', '.zip', '.gz', '.diff', '.patch')  # records and evidence in the register folder; a program there is still a program
+REPORT_COMMIT = re.compile(r'\bmade\s+at(?:\s+commit)?:?\s+`?([0-9a-f]{7,40})\b', re.I)
 RULE_ROW = re.compile(r'^\| ([A-Z][A-Z0-9-]*-\d{3}) \|', re.M)
 
 
@@ -1076,24 +1076,18 @@ def attached_reports(root, task):
     return found, wrong
 
 
-def not_of_this_change(root, reports, files):
-    """GOV-DOD-009: the report is made on the last commit that changes the application. '' when one report is, for these files."""
-    why = ''
-    for text, _, _, commits in reports:
-        since = [changed_files(root, c, 'HEAD') for c in commits]
-        table = text.partition('\n## Changed files and what each one raised\n')[2].partition('\n## ')[0]
-        hidden = [f for f in files if f'\n| {rule_report_command().show(f)} |' not in table]
-        if not since:
-            why = 'its evidence does not say on which commit the report was made ("made at <commit>")'
-        elif None in since:
-            why = 'its evidence names a commit of the report that this repository does not have'
-        elif not set.union(*since).isdisjoint(files):
-            why = 'the attached report was made before the last change of ' + plain(set.union(*since) & set(files))
-        elif hidden:
-            why = 'the attached report does not show ' + plain(hidden)
-        else:
-            return ''
-    return why
+def report_gaps(root, report, files):
+    """{file: why the report is not current for it}. GOV-DOD-009: it is made on the last commit that changes the application."""
+    text, _, _, commits = report
+    since = [changed_files(root, c, 'HEAD') for c in commits]
+    if not since:
+        return dict.fromkeys(files, 'its evidence does not say on which commit the report was made ("made at <commit>"), needed for')
+    if None in since:
+        return dict.fromkeys(files, 'its evidence names a commit of the report that this repository does not have, needed for')
+    table = text.partition('\n## Changed files and what each one raised\n')[2].partition('\n## ')[0]
+    gaps = {f: 'the attached report does not show' for f in files if f'\n| {rule_report_command().show(f)} |' not in table}
+    gaps.update(dict.fromkeys(set.union(*since) & set(files), 'the attached report was made before the last change of'))
+    return gaps
 
 
 def rules_of_change(root, base, declared, document):
@@ -1154,7 +1148,7 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
             by = {rid(r) for r in older if any(covers(r, c) for c in unchecked)}
             warns.append(f'no report was checked for {plain(unchecked)}: covered only by {plain(by)}, approved before the rule')
 
-    made, other, exempt, listed, declared = [], [], [], set(), []
+    made, other, exempt, listed, declared, settled, gaps = [], [], [], set(), [], set(), []
     for _, r in tasks:
         files = r.get('affected_files') or []
         in_change = any(r is x for x in here)
@@ -1162,10 +1156,12 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
         if r.get('type') == 'AUDIT' or not (in_change or (r.get('work_status') in SUBMITTED and not documents)) or not under_rule_report(r, approvals):
             continue
         name = plain([rid(r)])
+        mine = [c for c in changed if covers(r, c)] if in_change else []
         u13 = next((d for d in r.get('dod') or [] if re.match(r'U13\b', str(d.get('item', '')))), {})
         if u13.get('status') == 'NOT_APPLICABLE':
             if str(u13.get('justification') or '').strip():
                 exempt.append(name)
+                settled.update(mine)
             else:
                 warns.append(f'{name}: U13 is NOT_APPLICABLE without a reason')
             continue
@@ -1173,26 +1169,35 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
             w = waivers.get(u13.get('waiver_id')) or {}
             if 'GOV-DOD-009' in (w.get('rule_ids') or []) and str(w.get('expires_at', ''))[:10] >= today:
                 exempt.append(name)
+                settled.update(mine)
             else:
                 warns.append(f'{name}: U13 is WAIVED without a valid waiver for GOV-DOD-009')
             continue
         reports, wrong = attached_reports(root, r)
+        current = []
+        for report in reports:
+            missing = report_gaps(root, report, mine)
+            gaps += [(c, name, why) for c, why in missing.items()]
+            if set(mine) - set(missing):
+                current.append(report)
+                settled |= set(mine) - set(missing)
+        for _, rules, triggers, _ in current:
+            listed |= rules
+            declared += triggers
         if not reports:
             warns.append(f'{name}: {wrong}')
-        elif in_change:
-            why = not_of_this_change(root, reports, [c for c in changed if covers(r, c)])
-            if why:
-                warns.append(f'{name}: {why}')
-            made.append(name)
-            for _, rules, triggers, _ in reports:
-                listed |= rules
-                declared += triggers
         else:
-            other.append(name)
+            (made if current else other).append(name)
         if r.get('work_status') in ('VERIFIED', 'DONE') and u13.get('status') != 'MET':
             warns.append(f'{name}: verified, but U13 (open points answered) is not MET')
 
-    if listed:
+    # one current report is enough for a file; the reasons are given only for a file that has none
+    reasons = {}
+    for c, name, why in gaps:
+        if c not in settled:
+            reasons.setdefault((name, why), set()).add(c)
+    warns += [f'{name}: {why} {plain(files)}' for (name, why), files in reasons.items()]
+    if made:
         now, why = rules_of_change(root, base, declared, document)
         if now is None:
             warns.append(f'not checked against the final change: {plain([why])}')
@@ -1519,7 +1524,7 @@ def rule_report_self_test():
         case('a task that changes only documents', 'N/A', base=None, task={'affected_files': ['docs/a.md', 'docs/registers/x.json'], 'evidence': []})
         case('a task from before the rule, no base', 'N/A', base=None, task={'approval_id': 'APR-OLD', 'evidence': [], 'dod': []})
         case('a task from before the rule beside the task of the change', 'PASS', 'TASK-1', records=second(approval_id='APR-OLD', affected_files=['app/pay.py'], evidence=[]))
-        case('screenshots and data after the report', 'PASS', after=[{f'docs/registers/evidence/a.{t}': 'x\n' for t in ('png', 'jsonl', 'yml', 'pdf', 'html')}])
+        case('screenshots and data after the report', 'PASS', after=[{f'docs/registers/evidence/a.{t}': 'x\n' for t in ('png', 'jsonl', 'yml', 'pdf', 'html', 'har', 'mp4')}])
         case('an audit', 'N/A', base=None, task={'type': 'AUDIT', 'evidence': []})
         case('not started, no base', 'N/A', base=None, task={'work_status': 'READY', 'evidence': [], 'dod': []})
         case('not an application, with a reason', 'PASS', 'by its own record', 'TASK-1', text=None, task=u13('NOT_APPLICABLE', justification='data of a design document'))
@@ -1528,7 +1533,7 @@ def rule_report_self_test():
         for a in ('app/*.py', 'app', 'app/', './app/pay.py'):
             case(f'affected_files {a}', 'PASS', task={'affected_files': [a]})
         case('a path with square brackets', 'PASS', change={'app/[id]/page.tsx': 'return 1\n'}, text='fresh', task={'affected_files': ['app/[id]/page.tsx']})
-        for form in ('`%s`, made at `{sha}`', '[report](%s) made at {sha}', 'see (./%s). Made at commit {sha}', '"%s#rules" made at {sha}', 'Made at {sha}: report %s.', '%s:1 made at {sha}'):
+        for form in ('`%s`, made at `{sha}`', '[report](%s) made at {sha}', 'see (./%s). Made at commit {sha}', '"%s#rules" made at {sha}', 'Made at {sha}: report %s.', '%s made  at commit: {sha}', '%s:1 made at {sha}'):
             case(f'reference {form}', 'PASS', task={'evidence': [{'ref': form % rep_path}]})
         case('the commit in the description', 'PASS', task={'evidence': [{'ref': rep_path, 'description': 'made at {sha}'}]})
         case('documents and records after the report', 'PASS', after=[{'docs/decision-log.md': '# Decision log\n', 'docs/registers/evidence/run.txt': 'x\n'}])
@@ -1582,17 +1587,36 @@ def rule_report_self_test():
             'id': 'TASK-0', 'type': 'FEATURE', 'work_status': 'VERIFIED', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
             'evidence': [{'ref': rep_path + ', made at ' + git('rev-parse', 'main')}], 'dod': [{'item': 'U13', 'status': 'MET'}]}})
         git('switch', '-q', 'work')
-        again = {'change': {'app/pay.py': 'def total_price(b):\n    return b\n'}, 'base': 'merged', 'start': 'merged', 'text': None}
+        later = [{'app/pay.py': 'def total_price(b):\n    return b\n'}]
+
+        def report_of_later(base):
+            """The report of the change in `later`, made on top of `base`."""
+            git('reset', '-q', '--hard', base)
+            commit(later[0])
+            return rr.report(td, base, ['new-behaviour'])[1]
+        again = {'change': later[0], 'base': 'merged', 'start': 'merged', 'text': None}
         case('the report of an earlier task', 'WARN', 'TASK-1', 'made before', 'app/pay.py', task={'evidence': [{'ref': f'{rep_path}, made at {old}'}]}, **again)
         done = {'id': 'TASK-0', 'type': 'FEATURE', 'work_status': 'VERIFIED', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'], 'title': 'corrected',
                 'evidence': [{'ref': f'{rep_path}, made at {old}'}], 'dod': [{'item': 'U13', 'status': 'MET'}]}
         case('a corrected record of a finished task', 'WARN', 'TASK-0', 'made before', task=False, records={'docs/registers/tasks/TASK-0.json': done}, **again)
+        case('a corrected record of a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not compared with a change: TASK-0',
+             records={'docs/registers/tasks/TASK-0.json': done, 'docs/registers/evidence/new.md': report_of_later('merged')},
+             task={'evidence': [{'ref': 'docs/registers/evidence/new.md, made at {sha}'}]}, **again)
+        for exemption in (u13('NOT_APPLICABLE', justification='data of a design document'), u13('WAIVED', waiver_id='WVR-1')):
+            case('a corrected record of a finished task beside an exempt task', 'PASS', 'by its own record: TASK-1', 'not compared with a change: TASK-0',
+                 records={'docs/registers/tasks/TASK-0.json': done}, task=exemption, **again)
+        first = {'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'], 'evidence': [{'ref': rep_path + ', made at LAST~2'}]}
+        case('two tasks share a file, the second report is current', 'PASS', 'made for this change: TASK-2.', 'not compared with a change: TASK-1', after=later + [{
+            'docs/registers/tasks/TASK-1.json': first, 'docs/registers/evidence/new.md': report_of_later('main'),
+            'docs/registers/tasks/TASK-2.json': {**first, 'id': 'TASK-2', 'evidence': [{'ref': 'docs/registers/evidence/new.md, made at LAST~1'}]}}])
+        case('two tasks share a file, both reports are old', 'WARN', 'TASK-1: the attached report was made before', 'TASK-2: the attached report was made before', after=later + [{
+            'docs/registers/tasks/TASK-1.json': first, 'docs/registers/tasks/TASK-2.json': {**first, 'id': 'TASK-2'}}])
+        case('a report without rules', 'WARN', 'does not list', text=re.sub(r'^\| [A-Z][A-Z0-9-]*-\d{3} \|.*\n', '', good, flags=re.M).replace(f'\n{len(listed)} of ', '\n0 of '))
         case('an edit after the report', 'WARN', 'made before', 'app/pay.py', after=[{'app/pay.py': 'def total_price(b):\n    return b\n'}])
         case('a file added after the report', 'WARN', 'app/odd.zzz', task={'affected_files': ['app/']}, after=[{'app/odd.zzz': 'x\n'}])
         case('a file that the report does not show', 'WARN', 'does not show', 'app/new.py', change={**pay, 'app/new.py': 'x = 1\n'}, task={'affected_files': ['app/']})
         case('no commit', 'WARN', 'made at', task={'evidence': [{'ref': rep_path}]})
         case('a commit without its meaning', 'WARN', 'made at', task={'evidence': [{'ref': rep_path + ' {sha}'}]})
-        later = [{'app/pay.py': 'def total_price(b):\n    return b\n'}]
         case('an old report, reviewed later', 'WARN', 'made before', after=later + [{'docs/registers/tasks/TASK-1.json': {
             'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
             'evidence': [{'ref': rep_path + ', made at main', 'description': 'made at LAST~2. Reviewed at LAST~1'}]}}])

@@ -162,26 +162,6 @@
    "new": "{e.get('ref', '')}"
   },
   {
-   "old": "        if not since:\n",
-   "new": "        if False:\n"
-  },
-  {
-   "old": "        elif None in since:\n",
-   "new": "        elif False:\n"
-  },
-  {
-   "old": "elif not set.union(*since).isdisjoint(files):",
-   "new": "elif False:"
-  },
-  {
-   "old": "elif not set.union(*since).isdisjoint(files):",
-   "new": "elif not set.intersection(*since).isdisjoint(files):"
-  },
-  {
-   "old": "\\bmade at (?:commit )?`?([0-9a-f]",
-   "new": "\\b([0-9a-f]"
-  },
-  {
    "old": "{7,40})\\b', re.I)",
    "new": "{8,40})\\b', re.I)"
   },
@@ -198,10 +178,6 @@
    "new": "covers(r, c) for r in here"
   },
   {
-   "old": "                declared += triggers\n",
-   "new": "                declared = triggers\n"
-  },
-  {
    "old": "[:10] >= today",
    "new": "[:10] > today"
   },
@@ -210,24 +186,8 @@
    "new": "''"
   },
   {
-   "old": "            made.append(name)\n",
-   "new": "            other.append(name)\n"
-  },
-  {
-   "old": "            other.append(name)\n        if",
-   "new": "            made.append(name)\n        if"
-  },
-  {
    "old": "'.png', ",
    "new": ""
-  },
-  {
-   "old": "        elif hidden:\n",
-   "new": "        elif False:\n"
-  },
-  {
-   "old": "            if why:\n                warns.append(f'{name}: {why}')",
-   "new": "            if False:\n                pass"
   },
   {
    "old": "        elif now - listed:",
@@ -290,12 +250,96 @@
    "new": "if False:"
   },
   {
-   "old": "                listed |= rules\n",
-   "new": "                listed = rules\n"
-  },
-  {
    "old": "    if warns:\n        rep.add(cid, 'WARN', '; '.join(warns[:20])",
    "new": "    if False:\n        rep.add(cid, 'WARN', '; '.join(warns[:20])"
+  },
+  {
+   "old": "    if not since:\n",
+   "new": "    if False:\n"
+  },
+  {
+   "old": "    if None in since:\n",
+   "new": "    if False:\n"
+  },
+  {
+   "old": "set.union(*since) & set(files), 'the attached",
+   "new": "set() & set(files), 'the attached"
+  },
+  {
+   "old": "set.union(*since) & set(files), 'the attached",
+   "new": "set.intersection(*since) & set(files), 'the attached"
+  },
+  {
+   "old": "\\bmade\\s+at(?:\\s+commit)?:?\\s+`?([0-9a-f]",
+   "new": "\\b([0-9a-f]"
+  },
+  {
+   "old": "            declared += triggers\n",
+   "new": "            declared = triggers\n"
+  },
+  {
+   "old": "            listed |= rules\n",
+   "new": "            listed = rules\n"
+  },
+  {
+   "old": "(made if current else other)",
+   "new": "made"
+  },
+  {
+   "old": "(made if current else other)",
+   "new": "other"
+  },
+  {
+   "old": "' not in table}",
+   "new": "' not in ''}"
+  },
+  {
+   "old": "' not in table}",
+   "new": "' in ''}"
+  },
+  {
+   "old": "            gaps += [(c, name, why) for c, why in missing.items()]\n",
+   "new": ""
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": ""
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "                settled |= set(mine)\n"
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "                settled |= set(changed)\n"
+  },
+  {
+   "old": "            if set(mine) - set(missing):\n",
+   "new": "            if True:\n"
+  },
+  {
+   "old": "        if c not in settled:\n",
+   "new": "        if True:\n"
+  },
+  {
+   "old": "        if c not in settled:\n",
+   "new": "        if False:\n"
+  },
+  {
+   "old": "    if made:\n        now",
+   "new": "    if listed:\n        now"
+  },
+  {
+   "old": "        if not reports:\n",
+   "new": "        if not reports and not settled:\n"
+  },
+  {
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is NOT",
+   "new": "                exempt.append(name)\n            else:\n                warns.append(f'{name}: U13 is NOT"
+  },
+  {
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is WAIVED",
+   "new": "                exempt.append(name)\n            else:\n                warns.append(f'{name}: U13 is WAIVED"
   }
  ]
 }
