@@ -188,7 +188,7 @@ To load the rules in *every* project instead, see [the global install](#global-i
 │   ├── 06-schemas/          JSON Schemas and report templates
 │   ├── 07-checks/           Check catalog: every check, its rule and its mode
 │   ├── 08-references/       Pinned standards, tool catalog, pattern libraries
-│   ├── policy/              Rule map: the proof, trigger and blocking point of each mandatory rule
+│   ├── policy/              Rule map: the proof, trigger, evidence and exception of each rule
 │   └── tools/               Checkers, generators, session runner, fixtures
 ├── discovery/               Audit trail: decisions, approval packs, pilots, gaps
 │   └── registers/           The harness's own waivers and dependency records
@@ -518,7 +518,7 @@ docs/
 `kb_check.py` protects the harness from drifting. It covers:
 
 - **Structure:** valid JSON and front matter, catalog matches disk, layer direction, no cycles.
-- **Rules:** unique IDs, required fields, recorded sources, links that resolve, no restated text, and one row in the [rule map](kb/policy/rule-proof-map.csv) for each mandatory rule. The map says which proof each rule needs. It does not enforce the rules.
+- **Rules:** unique IDs, required fields, recorded sources, links that resolve, no restated text, and one row in the [rule map](kb/policy/rule-proof-map.csv) for each mandatory and recommended rule. The map says which proof and evidence each rule needs, and who may allow an exception. It does not enforce the rules.
 - **Schemas:** 32 valid fixtures must pass and 55 invalid ones must be *rejected*.
 - **External data:** ASVS IDs and levels, and pinned versions.
 - **Provenance:** archived prompts match their SHA-256, and sampled source content still exists.
@@ -568,7 +568,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`check_outputs.py`](kb/tools/check_outputs.py) | Check harness records in a project | Only the `--json` file you name |
 | [`check_project.py`](kb/tools/check_project.py) | Generic repository checks | Only the `--json` file you name |
 | [`check_supabase.py`](kb/tools/check_supabase.py) | Static Supabase checks | Only the `--json` file you name |
-| [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory rules that apply to a project or a change, and which have a check | No |
+| [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory and recommended rules that apply to a project or a change, and which have a check | No |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
 | [`run_session.py`](kb/tools/run_session.py) | Run and record a headless Claude Code session | Yes, to `--notes` |
@@ -598,7 +598,7 @@ python3 -I kb/tools/check_project.py --root /path/to/project --diff-base main
 
 `check_project.py` compares commits, so uncommitted work is not judged.
 
-See which mandatory rules apply to a change, and which have no check:
+See which rules apply to a change, and which have no check:
 
 ```bash
 python3 -I kb/tools/rule_report.py /path/to/project --base main --trigger new-behaviour
@@ -817,7 +817,7 @@ The placeholder exists because parallel branches would otherwise claim the same 
 
 | To add | Also do |
 |---|---|
-| A rule | Use the next free ID in its one home document; include every field. A mandatory rule also needs a row in `kb/policy/rule-proof-map.csv` |
+| A rule | Use the next free ID in its one home document; include every field. It also needs a row in `kb/policy/rule-proof-map.csv` |
 | A document | Register its `K###` in `catalog.json` |
 | A profile or playbook | Start from K061 or K081 |
 | An allowed value | Update `vocabularies.json`, the K013 text and `common.defs.schema.json` together |

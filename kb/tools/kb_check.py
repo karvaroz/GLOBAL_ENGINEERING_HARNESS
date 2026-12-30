@@ -451,14 +451,19 @@ def assign_decision_id(root, new_id, main_logs=None):
     return list(texts)
 
 
-# Rule map (DESIGN-ENF-001, TASK-ENF-001): kb/policy/rule-proof-map.csv holds one row per mandatory rule and rule-triggers.csv
+# Rule map (DESIGN-ENF-001, TASK-ENF-001 and 009): kb/policy/rule-proof-map.csv holds one row per MUST and SHOULD rule and rule-triggers.csv
 # defines when rules apply. Map cells hold only known values, IDs and check names. Trigger definitions are short prose, checked for
 # copied rule text, which stays in its own document (GOV-SSOT-001).
-MAP_COLUMNS = ('rule_id', 'kb_doc', 'standard', 'applies_when', 'proof', 'also_needs', 'blocks', 'state_today', 'existing_checks',
-               'work_needed', 'assess_rule_when_building')
-MAP_PROOFS = {'gateway control', 'automatic check', 'executed test', 'validated record', 'independent review', 'owner approval'}
+MAP_COLUMNS = ('rule_id', 'level', 'kb_doc', 'standard', 'applies_when', 'proof', 'also_needs', 'evidence', 'blocks', 'exception', 'state_today',
+               'existing_checks', 'work_needed', 'assess_rule_when_building')
+# Each proof and the evidence it leaves behind.
+MAP_PROOFS = {'gateway control': 'tool run', 'automatic check': 'tool run', 'executed test': 'test run', 'validated record': 'record',
+              'independent review': 'review answer', 'owner approval': 'approval'}
+# Who may allow an exception. A MUST rule needs a waiver, or has no exception (GOV-EXC-005); a SHOULD rule has a recorded deviation.
+MAP_EXCEPTIONS = {'MUST': {'waiver', 'owner only', 'none'},
+                  'SHOULD': {'deviation: reviewer', 'deviation: reviewer and owner', 'deviation: reviewer; waiver for a FEATURE task'}}
 MAP_VALUES = {
-    'proof': MAP_PROOFS,
+    'proof': set(MAP_PROOFS),
     'blocks': {'before work starts', 'before design approval', 'during the run', 'before done', 'before release',
                'before a report is accepted', 'on a schedule', 'before an incident closes'},
     'work_needed': {'run it at the gate', 'triage results, then make it block', 'gateway runs it itself', 'build the check',
@@ -567,7 +572,7 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text, sett
         if any(' '.join(w[i:i + 10]) in grams for i in range(len(w) - 9)) or any(t in f" {' '.join(w)} " for t in short):
             errs.append(f'trigger {name!r}: contains rule text')
         triggers.add(name)
-    must = {r['id']: r for r in rules if r['level'] == 'MUST' and r['doc_id'] in approved and r['fields'].get('Status') == 'approved'}
+    known = {r['id']: r for r in rules if r['level'] in MAP_EXCEPTIONS and r['doc_id'] in approved and r['fields'].get('Status') == 'approved'}
     for cells in csv_rows('rule-proof-map.csv', map_text, MAP_COLUMNS, errs):
         rid = cells[0] if cells else ''
         if len(cells) != len(MAP_COLUMNS):
@@ -579,19 +584,28 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text, sett
             errs.append(f'{rid}: more than one row')
             continue
         seen.add(rid)
-        rule = must.get(rid)
+        rule = known.get(rid)
         if not rule:
-            errs.append(f'{rid}: not an approved mandatory rule')
+            errs.append(f'{rid}: not an approved MUST or SHOULD rule')
             continue
         own = set(split_list(rule['fields'].get('Checks', '')))
         both = own | links.get(rid, set())
-        want = {'kb_doc': rule['doc_id'], 'standard': rule['doc'].split('/')[-1][:-3], 'existing_checks': ' '.join(sorted(both)),
+        want = {'level': rule['level'], 'kb_doc': rule['doc_id'], 'standard': rule['doc'].split('/')[-1][:-3], 'existing_checks': ' '.join(sorted(both)),
                 'state_today': map_state(both, checks)}
         errs += [f'{rid}: {k} is {row[k]!r}, expected {v!r}' for k, v in want.items() if row[k] != v]
         errs += [f'{rid}: unknown {k} {row[k]!r}' for k, ok in MAP_VALUES.items() if row[k] not in ok]
         more = row['also_needs'].split(' + ') if row['also_needs'] else []
-        if set(more) - MAP_PROOFS or len({row['proof'], *more}) != len(more) + 1:
+        if set(more) - set(MAP_PROOFS) or len({row['proof'], *more}) != len(more) + 1:
             errs.append(f"{rid}: also_needs {row['also_needs']!r} has an unknown or repeated proof")
+        evidence = row['evidence'].split(' + ')
+        if set(evidence) - set(MAP_PROOFS.values()) or len(set(evidence)) != len(evidence):
+            errs.append(f"{rid}: evidence {row['evidence']!r} has an unknown, empty or repeated value")
+        lacking = {MAP_PROOFS[x] for x in [row['proof'], *more] if x in MAP_PROOFS} - set(evidence)
+        errs += [f"{rid}: evidence lacks {x!r}, which its proof leaves behind" for x in sorted(lacking)]
+        if row['exception'] not in MAP_EXCEPTIONS[rule['level']]:
+            errs.append(f"{rid}: exception {row['exception']!r} is not one for a {rule['level']} rule")
+        if rule['level'] == 'SHOULD' and row['assess_rule_when_building']:
+            errs.append(f'{rid}: assess_rule_when_building is for mandatory rules only (GOV-DOD-007)')
         when = row['applies_when'].split(' or ')
         if set(when) - triggers or len(set(when)) != len(when):
             errs.append(f"{rid}: applies_when {row['applies_when']!r} has an undefined, empty or repeated trigger")
@@ -602,7 +616,7 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text, sett
             notes.append(f"{rid} names {', '.join(gone)}, not in K100")
         elif own != links.get(rid, set()):
             differ.append(rid)
-    errs += [f'{i}: no row; add its proof, trigger and blocking point' for i in sorted(set(must) - seen)]
+    errs += [f'{i}: no row; add its proof, trigger, evidence and blocking point' for i in sorted(set(known) - seen)]
     errs += [f'trigger {t}: defined but not used' for t in sorted(triggers - used)]
     if differ:
         notes.append(f"{len(differ)} rules whose Checks field and K100 differ: {', '.join(differ)}")
@@ -621,12 +635,13 @@ def _rule_proof_selftest():
              rule('GOV-X-006', level='SHOULD')]
     short = dict(rule('GOV-X-006', level='SHOULD'), statement='Check every endpoint.')
     hdr = ','.join(MAP_COLUMNS) + '\n'
-    rows = ['GOV-X-001,K900,x-doc,every-run,automatic check,,before done,can block,CHK-ONE,run it at the gate,',
-            'GOV-X-002,K900,x-doc,every-run or api,automatic check,independent review,before done,"listed, not built",CHK-TWO,build the check,result must pass',
-            'GOV-X-003,K900,x-doc,api,validated record,,before release,can block,CHK-ONE,run it at the gate,',
-            'GOV-X-004,K900,x-doc,api,independent review,,before done,no check,,add to the reviewer checklist,',
-            'GOV-X-005,K900,x-doc,api,owner approval,,before done,check not in catalog,CHK-READONLY-NO-WRITES,add an owner gate,',
-            'GOV-X-007,K900,x-doc,api,automatic check,,before done,can block,CHK-KB-A,run it at the gate,']
+    rows = ['GOV-X-001,MUST,K900,x-doc,every-run,automatic check,,tool run,before done,waiver,can block,CHK-ONE,run it at the gate,',
+            'GOV-X-002,MUST,K900,x-doc,every-run or api,automatic check,independent review,tool run + review answer,before done,waiver,"listed, not built",CHK-TWO,build the check,result must pass',
+            'GOV-X-003,MUST,K900,x-doc,api,validated record,,record,before release,waiver,can block,CHK-ONE,run it at the gate,',
+            'GOV-X-004,MUST,K900,x-doc,api,independent review,,review answer,before done,none,no check,,add to the reviewer checklist,',
+            'GOV-X-005,MUST,K900,x-doc,api,owner approval,,approval,before done,owner only,check not in catalog,CHK-READONLY-NO-WRITES,add an owner gate,',
+            'GOV-X-007,MUST,K900,x-doc,api,automatic check,,tool run,before done,waiver,can block,CHK-KB-A,run it at the gate,',
+            'GOV-X-006,SHOULD,K900,x-doc,api,independent review,,review answer,before done,deviation: reviewer,no check,,add to the reviewer checklist,']
     trig = 'trigger,applies_when,detected_from\nevery-run,Any run,Run record\napi,K084 facet,Path rules\n'
     def run(rs=rows, t=trig, k=k100, ru=rules, h=hdr, ok=('K900',)):
         try:
@@ -657,7 +672,22 @@ def _rule_proof_selftest():
         'missing row': (run(rows[1:]), 'GOV-X-001'),
         'repeated row': (run(rows + rows[:1]), 'GOV-X-001'),
         'unknown rule': (run(rows + [rows[3].replace('GOV-X-004', 'GOV-X-999')]), 'GOV-X-999'),
-        'row for a SHOULD rule': (run(rows + [rows[3].replace('GOV-X-004', 'GOV-X-006')]), 'GOV-X-006'),
+        'missing row of a SHOULD rule': (run(rows[:6]), 'GOV-X-006: no row'),
+        'row for a MAY rule': (run(rows + [rows[6].replace('GOV-X-006', 'GOV-X-009').replace('SHOULD', 'MAY')], ru=rules + [rule('GOV-X-009', level='MAY')]), 'GOV-X-009'),
+        'MUST rule marked SHOULD': (run(edit(0, 'MUST', 'SHOULD')), 'GOV-X-001: level'),
+        'SHOULD rule marked MUST': (run(edit(6, 'SHOULD', 'MUST')), 'GOV-X-006: level'),
+        'unknown level': (run(edit(0, 'MUST', 'OUGHT')), 'GOV-X-001: level'),
+        'rule text now SHOULD': (run(ru=[rule('GOV-X-001', 'CHK-ONE', 'SHOULD')] + rules[1:]), 'GOV-X-001: level'),
+        'unknown evidence': (run(edit(0, ',tool run,', ',a promise,')), 'GOV-X-001: evidence'),
+        'empty evidence': (run(edit(3, ',review answer,', ',,')), 'GOV-X-004: evidence'),
+        'repeated evidence': (run(edit(0, 'tool run', 'tool run + tool run')), 'GOV-X-001: evidence'),
+        'evidence that its proof does not leave': (run(edit(0, 'tool run', 'record')), "GOV-X-001: evidence lacks 'tool run'"),
+        'evidence of the second proof missing': (run(edit(1, 'tool run + review answer', 'tool run')), "GOV-X-002: evidence lacks 'review answer'"),
+        'unknown exception': (run(edit(0, 'waiver', 'ask a friend')), 'GOV-X-001: exception'),
+        'empty exception': (run(edit(0, 'waiver', '')), 'GOV-X-001: exception'),
+        'deviation for a MUST rule': (run(edit(0, 'waiver', 'deviation: reviewer')), 'GOV-X-001: exception'),
+        'no exception possible for a SHOULD rule': (run(edit(6, 'deviation: reviewer', 'none')), 'GOV-X-006: exception'),
+        'marked SHOULD rule': (run(edit(6, 'add to the reviewer checklist,', 'add to the reviewer checklist,result must pass')), 'GOV-X-006: assess_rule'),
         'wrong document': (run(edit(0, 'K900', 'K901')), 'kb_doc'),
         'wrong standard': (run(edit(0, 'x-doc', 'y-doc')), 'standard'),
         'unknown trigger': (run(edit(0, 'every-run', 'whenever')), 'whenever'),
@@ -1401,7 +1431,7 @@ def main():
             _errs = readme_count_errors(open(_rm, encoding='utf-8').read(), _counts)
             rep.add('CHK-KB-README-COUNTS', 'FAIL' if _errs else 'PASS', '; '.join(_errs) or f'{len(_counts)} README counts match the KB')
 
-    # --- Rule map (DESIGN-ENF-001): every approved mandatory rule has one row with its proof, trigger and blocking point ---
+    # --- Rule map (DESIGN-ENF-001): every approved MUST and SHOULD rule has one row with its proof, trigger and blocking point ---
     _texts = []
     for _n in ('rule-proof-map.csv', 'rule-triggers.csv'):
         _p = os.path.join(kb, 'policy', _n)
@@ -1419,7 +1449,7 @@ def main():
         if _errs:
             rep.add('CHK-KB-RULE-PROOF', 'FAIL', '; '.join(_errs[:10]) + (f' and {len(_errs) - 10} more' if len(_errs) > 10 else ''))
         else:
-            rep.add('CHK-KB-RULE-PROOF', 'WARN' if _notes else 'PASS', f"{len(_texts[0].splitlines()) - 1} mandatory rules have one valid row each"
+            rep.add('CHK-KB-RULE-PROOF', 'WARN' if _notes else 'PASS', f"{len(_texts[0].splitlines()) - 1} MUST and SHOULD rules have one valid row each"
                     + (f"; check names to settle: {'; '.join(_notes)}" if _notes else ''), blocking=False)
 
     # --- Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4): assigned at merge ---

@@ -5,7 +5,7 @@
 | Design ID | `DESIGN-ENF-002` |
 | Status | APPROVED, 2026-12-30, revision 3, until 2027-01-31 ([APR-ENF-014](../../discovery/registers/approvals/APR-ENF-014.json)), after two rounds of independent review (section 16). What is built is in the task records |
 | Extends | [Every Rule Has a Proof](rule-enforcement.md) (`DESIGN-ENF-001`) and the [harness gateway](harness-gateway.md) (`DESIGN-GW-001`). Both stay valid. This design replaces nothing in them |
-| Also in the set | [Requirements](../qa/requirements-traceability.md) REQ-ENF-011 to 026, [threat model](../security/threat-model-standards-enforcement.md), [ADR-005](../architecture/decisions/ADR-005-where-the-verdict-counts.md), [draft map of the recommended rules](should-rule-map-draft.csv) |
+| Also in the set | [Requirements](../qa/requirements-traceability.md) REQ-ENF-011 to 026, [threat model](../security/threat-model-standards-enforcement.md), [ADR-005](../architecture/decisions/ADR-005-where-the-verdict-counts.md), the rows of the recommended rules, now in the [rule map](../../kb/policy/rule-proof-map.csv) (TASK-ENF-009) |
 | Source | Owner's directive of 2026-12-30, "Universal Engineering Standards, Rules and Conventions Enforcement" |
 
 Labels: **Fact** was counted or read at commit `072346c`. **Judgement** was assigned by the design session. Everything else was approved as a direction; each building step still needs its own approval.
@@ -112,7 +112,7 @@ The knowledge base check fails when a rule of any strength, or a criterion, has 
 
 ## 5. Recommended rules (SHOULD)
 
-Today GOV-EXC-007 asks for a justification and says that no waiver is needed. The [draft map](should-rule-map-draft.csv) gives all 62 rules a trigger, a proof and a moment (Judgement).
+Today GOV-EXC-007 asks for a justification and says that no waiver is needed. The draft map, now part of the [rule map](../../kb/policy/rule-proof-map.csv), gives all 62 rules a trigger, a proof and a moment (Judgement).
 
 | Result | Meaning | Who confirms |
 |---|---|---|
