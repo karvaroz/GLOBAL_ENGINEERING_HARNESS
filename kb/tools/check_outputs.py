@@ -1411,6 +1411,11 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
                 + 'This does not judge the answers to the open points.')
 
 
+def stops(rep, asked=None):
+    """What --strict refuses: a failure of the one check that was asked for by name, or else of any blocking check."""
+    return rep.failed({asked} if asked else BLOCKING)
+
+
 def annotation(row, strict=False):
     """A GitHub annotation, an error when the result stops the job. Record text cannot start a workflow command, because line breaks are escaped."""
     text = f"{row['status']}: {row['message']}".replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
@@ -2066,6 +2071,11 @@ def rule_report_self_test():
         problems.append('annotation: line breaks are not escaped')
     if [annotation({'check': 'A', 'status': s, 'message': ''}).split(' ')[0] for s in ('PASS', 'N/A', 'FAIL')] != ['::notice', '::notice', '::warning']:
         problems.append('annotation: a report-only result must be a notice or a warning')
+    alone, blocking = Report(), Report()
+    alone.add(cid, 'FAIL', '')
+    blocking.add('CHK-APPROVAL-REF', 'FAIL', '')
+    if [stops(alone), stops(alone, cid), stops(blocking), stops(blocking, cid)] != [False, True, True, False]:
+        problems.append('rule report: --strict must refuse it only when it is asked for by name')
     if [annotation({'check': 'A', 'status': s, 'message': ''}, True).split(' ')[0] for s in ('PASS', 'N/A', 'WARN', 'FAIL')] != ['::notice', '::notice', '::warning', '::error']:
         problems.append('annotation: only a failure that stops the job is an error')
     return problems
@@ -2503,7 +2513,7 @@ def main():
             json.dump(rep.rows, f, indent=2)
     if a.strict_all:
         return 1 if rep.failed() else 0
-    return 1 if (a.strict and rep.failed({a.annotate} if a.annotate else BLOCKING)) else 0
+    return 1 if (a.strict and stops(rep, a.annotate)) else 0
 
 
 if __name__ == '__main__':
