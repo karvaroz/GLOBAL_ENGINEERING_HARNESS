@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010, K011, K012, K013, K016, K017, K020, K022, K053, K054, K070, K099]
 related: [K014, K026, K045, K071, K076, K077, K080, K082, K083, K084, K085]
-sources: [discovery/greenfield-playbook-pack.md, decision-log D-NEXT]
+sources: [discovery/greenfield-playbook-pack.md, decision-log D-139]
 supersedes: []
 ---
 

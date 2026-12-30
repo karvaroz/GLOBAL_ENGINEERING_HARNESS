@@ -2570,9 +2570,9 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | K100 2.31.0 (MINOR) |
 | Limits | It does not see FAILED, NOT_RUN or unanswered rules (TASK-ENF-015 and 016), and it does not judge an answer. A new application file that is added to a started task approved before D-124 gets only a warning, because GOV-DOD-009 does not cover those tasks. When the base branch of a pull request is changed, GitHub does not run the job again by itself (as before; not tested). A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005). When main gains a rule that applies to an open pull request, that pull request must make its report again. **Nothing new is enforced on an application** |
 
-## D-NEXT — Greenfield Product Engineering: a playbook from raw material to release (2026-12-30)
+## D-139 — Greenfield Product Engineering: a playbook from raw material to release (2026-12-30)
 
-**Decided by:** Karina Vargas Rios · **Input:** `discovery/greenfield-playbook-pack.md` (DESIGN-GPE-001), `TASK-GPE-001` · **Decision:** "Approve all six", G1 to G6, until 2027-01-31 (APR-GPE-001). The merge is asked separately.
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/greenfield-playbook-pack.md` (DESIGN-GPE-001), `TASK-GPE-001` · **Decision:** "Approve all six", G1 to G6, until 2027-01-31 (APR-GPE-001). The owner ruled out the sign-in rules for this change and approved one merge on 2026-12-30: "Rule out and merge" (APR-GPE-003).
 
 | Item | Done |
 |---|---|

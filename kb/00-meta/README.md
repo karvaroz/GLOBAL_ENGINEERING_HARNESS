@@ -44,7 +44,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-109) |
 | Legal and compliance | Standard K056, Colombia reference K115, PRIV-DATA-007 to -010, audit area K, `legal` facet, release gate | Approved (D-116) |
 | Standards compliance | Compliance catalog (K110), K057, K085, K086 | Approved (D-117) |
-| Greenfield product engineering | Playbook K119, REQ-ENG-011, templates T13 to T15 (K099) | Approved (D-NEXT); no pilot has run |
+| Greenfield product engineering | Playbook K119, REQ-ENG-011, templates T13 to T15 (K099) | Approved (D-139); no pilot has run |
 | Learning loop | harness_note.py, harness-review skill | Approved and built 2026-11-19 (D-68) |
 
 `00-meta/catalog.json` lists every canonical artifact with its path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).

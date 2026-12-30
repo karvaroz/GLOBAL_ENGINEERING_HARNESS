@@ -163,7 +163,7 @@
       ],
       "applies_to": "statement in supplied material (source register, K099 T13)",
       "source": "REQ-ENG-011",
-      "decision": "D-NEXT"
+      "decision": "D-139"
     },
     "coverage_status": {
       "values": [

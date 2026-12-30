@@ -1,0 +1,10 @@
+{
+  "id": "APR-GPE-003",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-GPE-001"
+  ],
+  "granted_at": "2026-12-30T17:24:19-05:00",
+  "expires_at": "2026-12-30T23:59:59-05:00",
+  "conditions": "Single use, for the merge. Transcribed under GOV-AUTH-014 by the implementing session 2026-12-30 (worktree heuristic-raman-f78b42). Approving words: \"Rule out and merge\", with the line \"Sign-in rules don't apply; merge once when checks pass (single use)\", in answer to \"What should happen with the pull request?\". granted_at is the system clock when this record was written, because the message time was not available. (1) It is the owner's decision under GOV-DOD-007 that the auth facet does not apply to pull request 33. (2) It allows one merge of pull request 33 into main, only after every check on its head commit has passed. Before the merge, the change may get only its decision number and these records; any other change of a text needs a new approval."
+}

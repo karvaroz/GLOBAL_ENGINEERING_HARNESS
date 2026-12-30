@@ -1,6 +1,6 @@
 # Greenfield Product Engineering (Approval Pack)
 
-**Prepared:** 2026-12-30 · **Applies to:** `main` at 0303f51 · **Input:** an outside review of the harness supplied by the owner, checked against the knowledge base, and the owner's choice of a separate playbook over extending the existing ones · **Decision ID if approved:** `D-NEXT` · **Approver:** the KB maintainer · **Outcome:** G1 to G6 approved on 2026-12-30 ("Approve all six") as `DESIGN-GPE-001`, until 2027-01-31 (APR-GPE-001); applied by TASK-GPE-001. The merge is asked separately
+**Prepared:** 2026-12-30 · **Applies to:** `main` at 0303f51 · **Input:** an outside review of the harness supplied by the owner, checked against the knowledge base, and the owner's choice of a separate playbook over extending the existing ones · **Decision ID if approved:** `D-NEXT` · **Approver:** the KB maintainer · **Outcome:** G1 to G6 approved on 2026-12-30 ("Approve all six") as `DESIGN-GPE-001`, until 2027-01-31 (APR-GPE-001); applied by TASK-GPE-001. Merge approved the same day, single use (APR-GPE-003). The attached playbook got its decision number at the merge; the text with the approved SHA-256 is the one at commit `9ad9b15`
 
 **Exact texts:**
 

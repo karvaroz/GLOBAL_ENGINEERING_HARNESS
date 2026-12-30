@@ -1,6 +1,6 @@
 # TASK-GPE-001: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved texts: one playbook, one rule, three report templates, one list of six values, and the entries that index them. No program changes. The independent reviewer confirmed the answers below at `1e585ef`, except the `auth` row, which needs the owner; the reviewer found no sign-in, session, role or permission change in it.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved texts: one playbook, one rule, three report templates, one list of six values, and the entries that index them. No program changes. The independent reviewer confirmed the answers below at `1e585ef`, and found no sign-in, session, role or permission change in the `auth` row. The owner ruled that row out on 2026-12-30 (APR-GPE-003).
 
 ## Report of applicable rules
 
@@ -38,7 +38,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Row | Reason | Rules left out |
 |---|---|---|
 | `data` | Words such as "schema" and "tables". The one schema file gets a list of six allowed words; no program reads it for input, and there is no database | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | Words such as "authorization" and "role" in the playbook, the catalog and the index. No sign-in, session or permission of any system changes. **Waiting for the owner**, who alone can rule this row out | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | Words such as "authorization" and "role" in the playbook, the catalog and the index. No sign-in, session or permission of any system changes. **Ruled out by the owner** (APR-GPE-003) | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | Words in vocabularies and in the playbook, which tells agents not to copy documents that hold personal data. Nothing is read or stored by this change | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `integration` | Words in the generated instruction files. No outside service is called | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | Words in the catalog and the index. No endpoint, job or function | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
@@ -51,4 +51,4 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Open
 
-The owner's answer about the `auth` row. No rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.
+Nothing. No rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.
