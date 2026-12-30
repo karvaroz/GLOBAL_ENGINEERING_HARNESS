@@ -2,11 +2,13 @@
 
 Reads the JSON registers the harness writes (DOC-ENG-007: one JSON file per record) and checks them
 against the KB rules. Report-only by default (CICD-PIPE-005). --strict exits 1 when a blocking check
-(K100, D-40) fails; --strict-all exits 1 on any FAIL.
+(K100, D-40) fails; --strict-all exits 1 on any FAIL. --annotate CHECK prints only that check, as a
+GitHub annotation; with --strict it exits 1 when that check fails, also when K100 calls it report-only.
 
   python -I kb/tools/check_outputs.py --root PROJECT [--registers docs/registers] [--outputs docs]
          [--diff-base REF --task TASK-ID] [--legal-register PATH]
          [--conventions-record PATH] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
+         [--annotate CHECK]
   python -I kb/tools/check_outputs.py --self-test
 
 Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
