@@ -1,6 +1,6 @@
 # TASK-ENF-007: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-The change is one shared list of evidence file types, one new read-only option of `gen_adapters.py`, one corrected message, tests and texts. The answers are the author's proposal. A reviewer who is not the author confirms or rejects each one. "Self-test" means the self-tests of `check_outputs.py`, `rule_report.py` and `gen_adapters.py`, which `kb-check` runs on every commit.
+The change is one shared list of evidence file types, one new read-only option of `gen_adapters.py`, one corrected message, tests and texts. The answers are the author's proposal. An independent reviewer confirmed them at `7a4a453` (second review). The records of the merge decision came later. "Self-test" means the self-tests of `check_outputs.py`, `rule_report.py` and `gen_adapters.py`, which `kb-check` runs on every commit.
 
 ## Report of applicable rules
 
@@ -12,7 +12,7 @@ The change is one shared list of evidence file types, one new read-only option o
 |---|---|
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
-| Paths that no pattern explains | Records, one approval, and descriptions of the change. They need no other trigger |
+| Paths that no pattern explains | Records, approvals, and descriptions of the change. They need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (the new line is read by agents at session start), `delegation` (the reviewer is a separate agent). The corrected message is part of the approved change, not a separate `bug-fix` |
 
 An earlier report, made at `a47e293`, was replaced after the first review, because the programs changed.
@@ -46,7 +46,7 @@ An earlier report, made at `a47e293`, was replaced after the first review, becau
 | UX-A11Y-001, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, LEGAL-SALE-001, PRIV-DATA-001, SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-004, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-003, SEC-BASE-004, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, UX-UI-002, UX-UI-003, UX-UI-004 | NOT_APPLICABLE | Raised only by words in program text, test data, the plan and the list of planted faults. The change adds no screen, database, personal data, payment, legal text, upload, sign-in or permission |
 | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-001, SEC-SUPPLY-003 | NOT_APPLICABLE | Their triggers were not raised |
 
-For `auth`, only the owner can rule out the facet (GOV-DOD-007). The owner is asked to confirm it with the merge.
+For `auth`, only the owner can rule out the facet (GOV-DOD-007). The owner did so with the merge (APR-ENF-018).
 
 ## Warning explained
 

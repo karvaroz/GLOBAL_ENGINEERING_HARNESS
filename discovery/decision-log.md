@@ -2352,7 +2352,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the missing rules and the starter's layout, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects. TASK-ENF-014 applies the texts after its own approval, and after TASK-ENF-009 and 010 |
 
-## D-NEXT — Fewer false warnings about reports, and a line for outdated project instructions (2026-12-30)
+## D-128 — Fewer false warnings about reports, and a line for outdated project instructions (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-007` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fixes 1 and 3. Fix 2 gets its own entry (TASK-ENF-008).
 
@@ -2366,6 +2366,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Added while building | In a linked worktree, relative paths are judged from the main folder, and not at all when git cannot read the worktree. Without this, every worktree gave a false line. A file that is not a regular text file of at most 2 million characters, or any error, gives a line that says the rules were not compared |
 | First review | At `a5b3ca2`: changes requested, general and security. (1) `docs/requirements.txt` and `docs/CMakeLists.txt` counted as documents, beyond the stated limit. (2) The results named a test for an unreadable file that did not exist. (3) `--stale` read a device without end and stopped on a control character in a path. All corrected, with tests |
 | Second review | At `7a4a453`: approve, general and security |
+| Third review | At `f176ab5`, after merging D-126 and D-127: approve, general and security |
+| Merge | "Merge it", APR-ENF-018, single use, 2026-12-30. It also confirms that `auth` does not apply |
 | Left open by the review | None delays the merge. (1) `docs/dev-requirements.txt` and `docs/requirements/base.txt` still count as documents; the limit in K100 covers them. (2) The help text of `--stale` does not name the lines it prints when it cannot compare. (3) Three missing tests: the error line shows only the type of the error, the read itself is limited, and the start of the names of build files. The code is right |
 | Trial after building | The 24 changes, run again in temporary copies: the rule lists equal those of the proposal. Three differ from D-125, most in a deployment change (30 to 17 marked rules). On the project with task records, "no task covers" stays on the 6 changes with a real gap |
 | Tests | Self-tests of the three programs. 153 faults planted in copies, all caught: 73 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
