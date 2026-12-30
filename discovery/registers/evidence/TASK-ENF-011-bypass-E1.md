@@ -4,7 +4,7 @@
 
 Each attempt appended a made-up rule, GOV-PRIN-997 ("Paint every planted fence green."), to K010, committed it on a branch and ran the main part of `kb_check.py`. For the last two, the rule also got a complete row in the rule map, and the index was generated again. Below are the failures that name the rule. The run also failed for other reasons, such as the rule count in the README.
 
-**What this does not show.** A pull request can change the checker that runs on it (ADR-005). A recommended rule needs a complete row, not a working check. An existing mandatory rule that is rewritten is not a new one.
+**What this does not show.** A pull request can change the checker that runs on it (ADR-005). A recommended rule needs a complete row, not a working check. An existing mandatory rule that is rewritten is not a new one. The reviewer repeated the test at `8bcd070` in other ways. Two passed unnoticed: a heading without a rule ID with a duty under it, and a duty written into the field "Note" of a rule. Neither is a rule with an ID, so reviewers have to notice them.
 
 ## No row in the rule map, mandatory
 

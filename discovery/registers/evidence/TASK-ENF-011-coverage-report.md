@@ -4,7 +4,7 @@
 
 **Areas that are enforced: 0 of 52.** So no rule is called enforced here. "Can block" says what a check is able to do: `kb_check.py` stops a merge in this repository, and the checks of records and projects only report until an area is switched to ENFORCED (K100). Until the gateway works, an agent can bypass every check (ADR-005).
 
-A check counts for a rule when K100 links it to the rule or the rule names it. For 69 mandatory rules only the rule names it, so whether that check covers the rule is still to be settled.
+A check counts for a rule when K100 links it to the rule or the rule names it. For 65 mandatory rules, K100 links no working check and only the rule itself names one, so whether that check covers the rule is still to be settled. "Check only reports" includes 7 mandatory rules whose check will never block.
 
 ## 1. Rules and standards
 
