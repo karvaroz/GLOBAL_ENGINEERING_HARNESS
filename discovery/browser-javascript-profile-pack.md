@@ -63,8 +63,8 @@ Records of the work are added too: this pack, the decision-log entry, the task, 
 
 ## 6. Limits
 
-- A project that commits built files, such as a static Next.js site or a `dist` folder, or whose page loads a bundle, can be recognised as browser JavaScript by mistake. One such project was found in the trial. The agent then marks the profile as not applicable, with that reason.
-- Some pages are missed. A page that loads its files from `/src/` looks like a page of a build tool; the report then asks about JavaScript without a profile. A page whose only code is in event attributes, or in an inline script that uses none of the common browser names, is not noticed at all. The agent then declares `stack:browser-js` from the "Not raised" table.
+- A project that commits built files, such as a static Next.js site or a `dist` folder, or whose page loads a bundle, can be recognised as browser JavaScript by mistake. One such project was found in the trial. Component files of Vue, Svelte and Astro, and data blocks that contain words such as `document.`, can cause the same; the report still names those frameworks as without a profile. The agent then marks the profile as not applicable, with that reason.
+- Some pages are missed. A page that loads its files from `/src/` looks like a page of a build tool; the report then asks about JavaScript without a profile. The same happens with a page that has only an import map, or an inline module that starts with a comment or uses only `import()`. A page whose only code is in event attributes, or in an inline script that uses none of the common browser names, is not noticed at all. The agent then declares `stack:browser-js` from the "Not raised" table.
 - Node.js has no pattern of its own. Beside a page with plain scripts, the report shows server JavaScript as "covered by `stack:browser-js`; confirm". The agent has to answer that it is not.
 - The check for suppressions does not know ESLint's suppressions file, so a reviewer looks at it (CQ-JS-001, Verification).
 - Test files that contain script tags as hostile text can cause the same.
