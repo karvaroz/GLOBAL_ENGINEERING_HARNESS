@@ -12,7 +12,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
-| Paths that no pattern explains | The requirements table, the corrected results file of TASK-ENF-018, the approval records, and the earlier report and results of this task. They describe the change and need no other trigger |
+| Paths that no pattern explains | The requirements table, the corrected results file of TASK-ENF-018, the two approval records, the conventions record, and the earlier report and results of this task. They describe the change and need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `delegation` (reviewer agent) and `bug-fix` (planned tasks, records that git ignores) |
 | `removal` was detected | Lines were replaced. `records_in_change` became `unchanged_files` and `is_unchanged`, with the same purpose. No check or rule is removed |
 | `several-languages` was detected | A sample file of the conventions check. The repository has no translated interface |
