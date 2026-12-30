@@ -71,11 +71,12 @@ K082,5,9a30d370376d5033,implementer a ui task other than,UX-UI-016,
 K082,6,007b71a064ad8c48,verifier a ui task other than,UX-UI-013 CHK-UI-ROUND,who made or supplied the captures
 K082,7,99603baa7268cbc2,verifier each marked rule that applies,GOV-DOD-007 GOV-DOD-008,
 K082,8,3fc75d9f8b2d2a57,verifier for an application change the,GOV-DOD-009,
-K082,9,7c6a00da7e6734aa,verifier no reviewer is an author,AI-VERIFY-001 GOV-AUTH-011 CHK-VERIFIER-INDEPENDENT,
-K082,10,9181011126381107,verifier check outputs py on the,CHK-TEST-CLAIM-BACKED CHK-APPROVAL-REF CHK-VERIFIER-INDEPENDENT CHK-RTM-COMPLETE,"running the check, CHK-OWNER-REF and the explanation of report-only results"
-K082,11,84386dd7f0ddf329,verifier the task is verified blocked,GOV-VOC-005 GOV-DOD-003,
-K082,12,828409a273ea6689,both roles the run s manifest,AI-ORCH-009 AI-ORCH-010,
-K082,13,ab3d33a135f87b77,approver done only by the approver,GOV-VOC-005,
+K082,9,5f6f1d0a4c098e27,verifier in a connected project the,GOV-DOD-010,no check until CHK-RULE-VERDICT works
+K082,10,7c6a00da7e6734aa,verifier no reviewer is an author,AI-VERIFY-001 GOV-AUTH-011 CHK-VERIFIER-INDEPENDENT,
+K082,11,9181011126381107,verifier check outputs py on the,CHK-TEST-CLAIM-BACKED CHK-APPROVAL-REF CHK-VERIFIER-INDEPENDENT CHK-RTM-COMPLETE,"running the check, CHK-OWNER-REF and the explanation of report-only results"
+K082,12,84386dd7f0ddf329,verifier the task is verified blocked,GOV-VOC-005 GOV-DOD-003,
+K082,13,828409a273ea6689,both roles the run s manifest,AI-ORCH-009 AI-ORCH-010,
+K082,14,ab3d33a135f87b77,approver done only by the approver,GOV-VOC-005,
 K083,1,64e66c87b60d179a,each requirement in scope has a,REQ-ENG-005 REQ-AC-001,
 K083,2,c45aecd4f742f460,each id in requirement ids and,ARC-DES-011,saying why a requirement has no design element
 K083,3,6313d9751487991c,the arc des 011 cross check,ARC-DES-011,the check of the interface path

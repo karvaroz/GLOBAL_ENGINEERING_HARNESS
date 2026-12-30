@@ -1,0 +1,67 @@
+{
+ "about": "Constraints of the two record formats, loosened one at a time (kb/tools/fixtures/rule-result and baseline must then show a wrong judgement). These are the ones that no sample notices",
+ "formats": [
+  {
+   "format": "rule-result",
+   "loosened": 109,
+   "not_noticed": 34,
+   "list": [
+    "required -results",
+    "properties/task_ids/items/pattern drop",
+    "properties/source/additionalProperties drop",
+    "properties/source/allOf/0/if/required -kind",
+    "properties/source/allOf/0/then/properties/identity/additionalProperties drop",
+    "properties/source/allOf/0/then/properties/identity/required -check",
+    "allOf/0/if/required -scope",
+    "allOf/1/if/properties/source/required -kind",
+    "allOf/1/if/required -source",
+    "allOf/2/if/properties/source/required -kind",
+    "allOf/2/if/required -source",
+    "allOf/3/if/properties/source/required -kind",
+    "allOf/3/if/required -source",
+    "allOf/4/if/properties/source/required -kind",
+    "allOf/4/if/required -source",
+    "allOf/4/then/properties/results/items/if/required -result",
+    "allOf/5/if/required -scope",
+    "allOf/5/then/properties/results/items/if/properties/result/enum open",
+    "allOf/5/then/properties/results/items/if/required -result",
+    "$defs/sha256/pattern drop",
+    "$defs/covers/oneOf/0/required -all",
+    "$defs/covers/oneOf/1/required -files",
+    "$defs/covers/oneOf/1/properties/files/items/additionalProperties drop",
+    "$defs/covers/oneOf/1/properties/files/items/required -path",
+    "$defs/entry/required -result",
+    "$defs/entry/properties/confirms/pattern drop",
+    "$defs/entry/properties/finding/oneOf/0/pattern drop",
+    "$defs/entry/properties/finding/oneOf/1/additionalProperties drop",
+    "$defs/entry/properties/finding/oneOf/1/properties/check/pattern drop",
+    "$defs/entry/properties/ends/pattern drop",
+    "$defs/entry/properties/versions/additionalProperties drop",
+    "$defs/entry/properties/used/items/additionalProperties drop",
+    "$defs/entry/allOf/0/if/required -result",
+    "$defs/entry/allOf/1/if/required -result"
+   ]
+  },
+  {
+   "format": "baseline",
+   "loosened": 53,
+   "not_noticed": 14,
+   "list": [
+    "properties/connected/additionalProperties drop",
+    "properties/first_status/additionalProperties drop",
+    "$defs/entry/properties/found_by/oneOf/1/additionalProperties drop",
+    "$defs/entry/properties/found_by/oneOf/1/required -check",
+    "$defs/entry/properties/found_by/oneOf/1/properties/check/pattern drop",
+    "$defs/entry/properties/place/oneOf/0/required -file",
+    "$defs/entry/properties/place/oneOf/1/required -project",
+    "$defs/entry/properties/place/oneOf/1/properties/project/pattern drop",
+    "$defs/entry/properties/task_id/pattern drop",
+    "$defs/entry/properties/origin/pattern drop",
+    "$defs/entry/properties/confirmed/additionalProperties drop",
+    "$defs/entry/properties/confirmed/properties/result_id/pattern drop",
+    "$defs/entry/properties/not_exposed/items/pattern drop",
+    "$defs/entry/if/required -case"
+   ]
+  }
+ ]
+}

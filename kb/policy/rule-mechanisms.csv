@@ -4,3 +4,7 @@ ARC-DES-013,"Does the change add an import between modules that the module recor
 BE-ENG-002,"Which class of the strategy does each new or changed error path belong to, and does it return and log what that class says?",,,
 UX-I18N-002,"For each new or changed date or time field: is it a moment, a date or a local appointment, and does its type fit?",,,
 UX-I18N-004,"Are there joined messages, or new texts missing in a recorded language?",,,
+GOV-DOD-010,"Does the outcome that the task states follow from the table of the rule, for every decided part, proposal and finding of this change?",,,
+GOV-DOD-011,"Does each result that counts name a stored run or an answer of someone who is not an author, for the files as they are now?",,,
+GOV-DOD-012,"Is every status that this change states for a project the output of `rule_verdict.py` at the commit it names, with its date and ""valid until""?",,,
+GOV-EXC-008,"For each baseline entry that this change adds: which run or answer shows the breach on the main branch, and which approval covers the entry?",,,

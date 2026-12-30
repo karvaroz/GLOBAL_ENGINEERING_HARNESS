@@ -1,0 +1,5 @@
+{
+  "connected": {"date": "2026-12-30", "approval_id": "APR-001"},
+  "baseline_approval_id": "APR-002",
+  "first_status": {"status": "NOT_COMPLIANT", "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "date": "2026-12-30", "output": "docs/registers/results/status-1.json"}
+}

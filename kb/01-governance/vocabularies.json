@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Canonical closed vocabularies (K013). Single source of truth for every enum used by schemas and agent outputs. See classification-vocabularies.md for definitions.",
-  "last_reviewed": "2026-12-29",
+  "last_reviewed": "2026-12-30",
   "vocabularies": {
     "severity": {
       "values": [
@@ -105,11 +105,12 @@
         "INCONCLUSIVE",
         "NOT_RUN",
         "NOT_APPLICABLE",
-        "PROOF_NOT_AVAILABLE"
+        "PROOF_NOT_AVAILABLE",
+        "DEVIATION_RECORDED"
       ],
       "applies_to": "one rule for one task",
       "source": "GOV-DOD-008",
-      "decision": "D-120"
+      "decision": "D-120, D-134"
     },
     "area_state": {
       "values": [
@@ -119,6 +120,16 @@
       "applies_to": "area of the rule map (K100)",
       "source": "GOV-DOD-008",
       "decision": "D-120"
+    },
+    "project_status": {
+      "values": [
+        "NOT_COMPLIANT",
+        "PARTLY_ENFORCED",
+        "FULLY_VERIFIED"
+      ],
+      "applies_to": "one connected project",
+      "source": "GOV-DOD-012",
+      "decision": "D-134"
     },
     "edit_effect": {
       "values": [
