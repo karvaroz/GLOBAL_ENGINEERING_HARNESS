@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-014",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "DESIGN-ENF-002"
+  ],
+  "granted_at": "2026-12-30T09:15:56-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree wonderful-payne-56bc94). Approving words: \"Approve all five\", with the line \"Until 31 Jan 2027: accept S1 to S5 and ASVS L2; plan steps 1 to 3 only, build nothing\", in answer to \"How should I proceed with design DESIGN-ENF-002?\". granted_at is the system clock when this record was written, because the message time was not available. Covers design revision 3 as a direction with decisions S1 to S5 as recommended, requirements REQ-ENF-011 to 026, the threat model with ASVS level L2, ADR-005, and planning steps 1 to 3. Allows no building, no rule change, no change to a check's mode, no change to any project, no new repository, no spending and no start of a gateway phase. The approver was told that the reviewer had not seen the last fixes in revision 3."
+}

@@ -2319,6 +2319,63 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Correction | The record of TASK-ENF-005 said that four wordings were offered and declined. Three were, with the pointer in K024. The fourth, on squash merges, was mentioned but not recommended |
 | Evidence basis (AI-INSTR-004) | `trial`: the rough version on past merges. That warnings change what agents do is unproven |
 
+## D-126 — Complete standards enforcement: design approved, steps 1 to 3 planned (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** the owner's directive of 2026-12-30, `docs/design/complete-standards-enforcement.md` revision 3 · **Decision:** "Approve all five", with the line "Until 31 Jan 2027: accept S1 to S5 and ASVS L2; plan steps 1 to 3 only, build nothing", recorded as APR-ENF-014 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| S1 | New breaches of any rule block a merge, and so do missing answers for the 63 marked rules. Other rules are listed and join area by area. Softer than the directive's text; the approver was told |
+| S2 | A deviation from a recommended rule is confirmed by the reviewer, and also by the owner for 20 higher-risk rules |
+| S3 | A mandatory conventions record; ARC-DES-013 and BE-ENG-002 become MUST for applications. Takes effect only when the exact texts are approved |
+| S4 | First application: the Next.js and Supabase starter |
+| S5 | The gateway's phase 1 starts beside step 1. Not planned here: it needs decisions D1, D9 and D10 |
+| Findings | 319 of 442 mandatory rules have no working check; the 62 recommended rules were not mapped; no area is enforced; no rule covers folder structure or internationalization |
+| Limit | Agents can bypass every check until the gateway works, because they use the owner's login and a pull request can change its own workflow (ADR-005) |
+| Review | Independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times, 26 and 11 findings. Revision 3 applies them and was not rechecked; the approver was told |
+| Planned | TASK-ENF-009 to TASK-ENF-017 in `discovery/registers/tasks/`. None is approved for building |
+| Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the knowledge base at 072346c), `reported` for the effect. No trial ran |
+| Not changed | `kb/`, check modes, GitHub settings, projects |
+
+## D-127 — Project conventions and internationalization: texts approved, not applied (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/conventions-pack.md` at ad305bb · **Decision:** "Approve all seven", with the line "Record approval of the texts until 31 Jan 2027; apply and merge nothing", recorded as APR-ENF-016 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| C1, C7 | Each application repository keeps a conventions record with 13 topics, and new and changed code follows it: CQ-CONV-001 and CQ-CONV-002, with a format, one report-only check and playbook steps |
+| C2, C3 | ARC-DES-013 and BE-ENG-002 become MUST for applications |
+| C4, C5 | Profiles get a "Layout and conventions" section, with defaults for Next.js, Supabase and PHP that are guidance for new projects |
+| C6 | New standard K059, with UX-I18N-001 to 005 |
+| Effect when applied | 504 rules become 511: 449 MUST and 62 SHOULD |
+| Review | Independent read-only session (CQ-REVIEW-007, top tier): request changes, then approve. Seven small changes made afterwards were not rechecked; the approver was told |
+| Evidence basis (AI-INSTR-004) | `observed` for the missing rules and the starter's layout, `reported` for the effect. No trial ran |
+| Not changed | `kb/`, projects. TASK-ENF-014 applies the texts after its own approval, and after TASK-ENF-009 and 010 |
+
+## D-128 — Fewer false warnings about reports, and a line for outdated project instructions (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-007` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fixes 1 and 3. Fix 2 gets its own entry (TASK-ENF-008).
+
+| Item | Done |
+|---|---|
+| Evidence files | Pictures, video, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv` and `.har` under the top-level `docs/` folder count as documents, for the check and for the report. The list is in one place, `project_common.py`. `requirements*.txt`, `constraints*.txt` and `CMakeLists.txt` stay application files, because programs are built from them |
+| Records | The report reads data files in `docs/registers/` as records. Their words raise only the triggers that read text documents |
+| Outdated instructions | `gen_adapters.py --stale DIR` compares the rules in a project's `AGENTS.md` with the current ones and tests the harness files it names. It prints one line or nothing, never text of the project, and writes nothing |
+| Session start | One command added to the owner's user-level settings after this merge. It is outside this repository |
+| Left open by D-125 | The message says "not current, or not compared with a change". The missing tests are added |
+| Added while building | In a linked worktree, relative paths are judged from the main folder, and not at all when git cannot read the worktree. Without this, every worktree gave a false line. A file that is not a regular text file of at most 2 million characters, or any error, gives a line that says the rules were not compared |
+| First review | At `a5b3ca2`: changes requested, general and security. (1) `docs/requirements.txt` and `docs/CMakeLists.txt` counted as documents, beyond the stated limit. (2) The results named a test for an unreadable file that did not exist. (3) `--stale` read a device without end and stopped on a control character in a path. All corrected, with tests |
+| Second review | At `7a4a453`: approve, general and security |
+| Third review | At `f176ab5`, after merging D-126 and D-127: approve, general and security |
+| Merge | "Merge it", APR-ENF-018, single use, 2026-12-30. It also confirms that `auth` does not apply |
+| Left open by the review | None delays the merge. (1) `docs/dev-requirements.txt` and `docs/requirements/base.txt` still count as documents; the limit in K100 covers them. (2) The help text of `--stale` does not name the lines it prints when it cannot compare. (3) Three missing tests: the error line shows only the type of the error, the read itself is limited, and the start of the names of build files. The code is right |
+| Trial after building | The 24 changes, run again in temporary copies: the rule lists equal those of the proposal. Three differ from D-125, most in a deployment change (30 to 17 marked rules). On the project with task records, "no task covers" stays on the 6 changes with a real gap |
+| Tests | Self-tests of the three programs. 153 faults planted in copies, all caught: 73 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
+| Versions | K100 2.23.0 (MINOR) |
+| Known false warning | CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes |
+| Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
+| Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |
+
 ## D-NEXT — Browser JavaScript profile, K066 (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** «Write a profile first», the answer of 2026-12-30 when TASK-VSES-03 of the volunteer application met a technology without a profile; [approval pack](browser-javascript-profile-pack.md), `TASK-JS-001` · **Decision:** approved in full, "Until 31 Jan 2027", recorded as APR-JS-001 under GOV-AUTH-014.

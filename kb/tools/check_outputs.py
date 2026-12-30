@@ -33,7 +33,7 @@ BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
-from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog, read_text
+from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog, is_record, read_text
 SECRET_PATTERNS = [rx for _, rx in _SHARED_PATTERNS]  # fallback when gitleaks is not installed; one shared list (D-69)
 
 
@@ -1009,8 +1009,6 @@ def ui_round_check(rep, root, tasks):
 
 RULE_REPORT_SINCE = datetime.datetime(2026, 12, 29, 23, 8, 7, tzinfo=datetime.timezone.utc)  # GOV-DOD-009 merged (D-124)
 SUBMITTED = {'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
-RECORD_TYPES = ('.json', '.jsonl', '.csv', '.tsv', '.txt', '.log', '.xml', '.yml', '.yaml', '.html', '.pdf', '.png', '.jpg', '.jpeg', '.gif',
-                '.webp', '.svg', '.mp4', '.webm', '.har', '.zip', '.gz', '.diff', '.patch')  # records and evidence in the register folder; a program there is still a program
 REPORT_COMMIT = re.compile(r'\bmade\s+at(?:\s+commit)?:?\s+`?([0-9a-f]{7,40})\b', re.I)
 RULE_ROW = re.compile(r'^\| ([A-Z][A-Z0-9-]*-\d{3}) \|', re.M)
 
@@ -1123,8 +1121,7 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
     cid = 'CHK-REPORT-ATTACHED'
 
     def document(path):
-        path = path.lower()
-        return path.endswith('.md') or (path.startswith(reg_rel.lower().rstrip('/') + '/') and path.endswith(RECORD_TYPES))
+        return path.lower().endswith('.md') or is_record(path, reg_rel)
 
     def covers(task, path):
         return any(path == a or fnmatch.fnmatch(path, a) or path.startswith(a.rstrip('/') + '/')
@@ -1209,7 +1206,7 @@ def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today
         rep.add(cid, 'N/A', 'no committed application change or submitted task that needs a report')
     else:
         rep.add(cid, 'PASS', (f'report made for this change: {plain(made)}. It lists every rule that applies. ' if made else '')
-                + (f'Report attached, not compared with a change: {plain(other)}. ' if other else '')
+                + (f'Report attached, but not current, or not compared with a change: {plain(other)}. ' if other else '')
                 + (f'No report needed, by its own record: {plain(exempt)}; the reviewer confirms the reason. ' if exempt else '')
                 + 'This does not judge the answers to the open points.')
 
@@ -1515,16 +1512,24 @@ def rule_report_self_test():
 
         # nothing to warn about
         case('a correct task', 'PASS', 'TASK-1', 'does not judge', 'made for this change: TASK-1.')
-        case('a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not compared with a change: TASK-2',
+        case('a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not current, or not compared with a change: TASK-2',
                     records=second(affected_files=['app/other.py']))
         case('through the command', 'PASS', 'TASK-1', full=True)
         case('through the command, no report', 'WARN', 'no report', full=True, task={'evidence': []})
-        case('a correct task, no base', 'PASS', 'not compared', base=None)
+        case('a correct task, no base', 'PASS', 'not current, or not compared', base=None)
         case('only documents changed', 'N/A', change={'docs/guide.md': 'x\n', 'docs/OTHER.MD': 'x\n'}, task=False, text=None)
         case('a task that changes only documents', 'N/A', base=None, task={'affected_files': ['docs/a.md', 'docs/registers/x.json'], 'evidence': []})
         case('a task from before the rule, no base', 'N/A', base=None, task={'approval_id': 'APR-OLD', 'evidence': [], 'dod': []})
         case('a task from before the rule beside the task of the change', 'PASS', 'TASK-1', records=second(approval_id='APR-OLD', affected_files=['app/pay.py'], evidence=[]))
         case('screenshots and data after the report', 'PASS', after=[{f'docs/registers/evidence/a.{t}': 'x\n' for t in ('png', 'jsonl', 'yml', 'pdf', 'html', 'har', 'mp4')}])
+        proof = [f'docs/reviews/1/A.{t}' for t in ('png', 'JPG', 'svg', 'mp4', 'webm', 'pdf', 'txt', 'log', 'csv', 'tsv', 'har')]
+        case('evidence under docs after the report', 'PASS', after=[{p: 'x\n' for p in proof}])
+        case('only evidence under docs', 'N/A', change={p: 'x\n' for p in proof}, task=False, text=None)
+        for p in ('docs/app.js', 'docs/index.html', 'docs/site.yml', 'docs/package.json', 'web/docs/a.png', 'docs2/a.txt', 'public/a.png', 'docs/registers2/a.json',
+                  'docs/a.css', 'docs/a.xml', 'docs/requirements.txt', 'docs/x/Requirements-dev.txt', 'docs/constraints.txt', 'docs/CMakeLists.txt'):
+            case(f'{p} is not evidence', 'WARN', 'no task', p, change={p: 'x\n'}, task=False, text=None)
+        if not (is_record('own/reg/a.json', 'own/reg/') and is_record('docs/registers/requirements.txt')) or is_record('own/reg/a.json') or is_record('own/reg/a.py', 'own/reg'):
+            problems.append('rule report: the register folder that was given is not used')
         case('an audit', 'N/A', base=None, task={'type': 'AUDIT', 'evidence': []})
         case('not started, no base', 'N/A', base=None, task={'work_status': 'READY', 'evidence': [], 'dod': []})
         case('not an application, with a reason', 'PASS', 'by its own record', 'TASK-1', text=None, task=u13('NOT_APPLICABLE', justification='data of a design document'))
@@ -1599,16 +1604,36 @@ def rule_report_self_test():
         done = {'id': 'TASK-0', 'type': 'FEATURE', 'work_status': 'VERIFIED', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'], 'title': 'corrected',
                 'evidence': [{'ref': f'{rep_path}, made at {old}'}], 'dod': [{'item': 'U13', 'status': 'MET'}]}
         case('a corrected record of a finished task', 'WARN', 'TASK-0', 'made before', task=False, records={'docs/registers/tasks/TASK-0.json': done}, **again)
-        case('a corrected record of a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not compared with a change: TASK-0',
+        case('a corrected record of a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not current, or not compared with a change: TASK-0',
              records={'docs/registers/tasks/TASK-0.json': done, 'docs/registers/evidence/new.md': report_of_later('merged')},
              task={'evidence': [{'ref': 'docs/registers/evidence/new.md, made at {sha}'}]}, **again)
         for exemption in (u13('NOT_APPLICABLE', justification='data of a design document'), u13('WAIVED', waiver_id='WVR-1')):
-            case('a corrected record of a finished task beside an exempt task', 'PASS', 'by its own record: TASK-1', 'not compared with a change: TASK-0',
+            case('a corrected record of a finished task beside an exempt task', 'PASS', 'by its own record: TASK-1', 'not current, or not compared with a change: TASK-0',
                  records={'docs/registers/tasks/TASK-0.json': done}, task=exemption, **again)
         first = {'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'], 'evidence': [{'ref': rep_path + ', made at LAST~2'}]}
-        case('two tasks share a file, the second report is current', 'PASS', 'made for this change: TASK-2.', 'not compared with a change: TASK-1', after=later + [{
+        case('two tasks share a file, the second report is current', 'PASS', 'made for this change: TASK-2.', 'not current, or not compared with a change: TASK-1', after=later + [{
             'docs/registers/tasks/TASK-1.json': first, 'docs/registers/evidence/new.md': report_of_later('main'),
             'docs/registers/tasks/TASK-2.json': {**first, 'id': 'TASK-2', 'evidence': [{'ref': 'docs/registers/evidence/new.md, made at LAST~1'}]}}])
+        # a task speaks only for the files it covers, and only when it is part of the change
+        both, edit = {**pay, 'app/two.py': 'x = 1\n'}, {'app/two.py': 'x = 2\n'}
+        if 'TASK-1' in case('an old report is the fault of its own task', 'WARN', 'TASK-2: the attached report was made before', change=both, text='fresh', records=second(), after=[edit]):
+            problems.append('rule report: a task is blamed for a file it does not cover')
+        for exemption in (u13('NOT_APPLICABLE', justification='data of a design document'), u13('WAIVED', waiver_id='WVR-1')):
+            case('an exempt task beside an old report for another file', 'WARN', 'TASK-2: the attached report was made before the last change of app/two.py',
+                 change=both, text='fresh', task=exemption, records=second(), after=[edit])
+            case('a finished task, a task with a report and an exempt task', 'PASS', change={**later[0], 'app/two.py': 'x = 1\n'}, text='fresh', base='merged', start='merged',
+                 records={'docs/registers/tasks/TASK-0.json': done, **second(**exemption)})
+        case('a finished task and two tasks with a report', 'PASS', change={**later[0], 'app/two.py': 'x = 1\n'}, text='fresh', base='merged', start='merged',
+             records={'docs/registers/tasks/TASK-0.json': done, **second()})
+        case('a current report of a task that does not cover the file', 'WARN', 'TASK-2: the attached report was made before the last change of app/two.py', change=both, text='fresh',
+             after=[edit, {'docs/registers/tasks/TASK-1.json': {**first, 'evidence': [{'ref': rep_path + ', made at LAST~1'}]},
+                           **second(evidence=[{'ref': rep_path + ', made at LAST~2'}])}])
+        git('switch', '-q', '-c', 'exempt', 'main')
+        commit({'docs/registers/tasks/TASK-0.json': {**done, **u13('NOT_APPLICABLE', justification='data of a design document')}})
+        git('switch', '-q', 'work')
+        case('an exempt task that the change does not touch', 'WARN', 'TASK-1: the attached report was made before', base='exempt', start='exempt', after=later)
+        case('an old report that lists more than the current one', 'WARN', 'does not list ' + one, text=without(one), records={'docs/registers/evidence/old.md': good},
+             task={'evidence': [{'ref': 'docs/registers/evidence/old.md, made at main'}, {'ref': rep_path + ', made at {sha}'}]}, start='main')
         case('two tasks share a file, both reports are old', 'WARN', 'TASK-1: the attached report was made before', 'TASK-2: the attached report was made before', after=later + [{
             'docs/registers/tasks/TASK-1.json': first, 'docs/registers/tasks/TASK-2.json': {**first, 'id': 'TASK-2'}}])
         case('a report without rules', 'WARN', 'does not list', text=re.sub(r'^\| [A-Z][A-Z0-9-]*-\d{3} \|.*\n', '', good, flags=re.M).replace(f'\n{len(listed)} of ', '\n0 of '))
@@ -1616,7 +1641,8 @@ def rule_report_self_test():
         case('a file added after the report', 'WARN', 'app/odd.zzz', task={'affected_files': ['app/']}, after=[{'app/odd.zzz': 'x\n'}])
         case('a file that the report does not show', 'WARN', 'does not show', 'app/new.py', change={**pay, 'app/new.py': 'x = 1\n'}, task={'affected_files': ['app/']})
         case('no commit', 'WARN', 'made at', task={'evidence': [{'ref': rep_path}]})
-        case('a commit without its meaning', 'WARN', 'made at', task={'evidence': [{'ref': rep_path + ' {sha}'}]})
+        for form in (' {sha}', ', reviewed at {sha}', ', looked at {sha}'):
+            case(f'a commit without its meaning:{form}', 'WARN', 'made at', task={'evidence': [{'ref': rep_path + form}]})
         case('an old report, reviewed later', 'WARN', 'made before', after=later + [{'docs/registers/tasks/TASK-1.json': {
             'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
             'evidence': [{'ref': rep_path + ', made at main', 'description': 'made at LAST~2. Reviewed at LAST~1'}]}}])

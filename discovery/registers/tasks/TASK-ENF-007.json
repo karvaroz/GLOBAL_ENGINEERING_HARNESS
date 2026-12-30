@@ -1,0 +1,169 @@
+{
+  "id": "TASK-ENF-007",
+  "title": "Fewer false warnings about reports, and a line for outdated project instructions",
+  "objective": "The check of GOV-DOD-009 warns only about real gaps, and the owner sees when the harness rules in a project are outdated",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "In a trial on 24 past changes, 9 had evidence files that counted as an application, and one project had instructions that were six weeks old",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-006"
+  ],
+  "affected_files": [
+    "kb/tools/project_common.py",
+    "kb/tools/check_outputs.py",
+    "kb/tools/rule_report.py",
+    "kb/tools/gen_adapters.py",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "docs/engineering/implementation-plan.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/report-fixes-pack.md",
+    "discovery/registers/approvals/APR-ENF-013.json",
+    "discovery/registers/tasks/TASK-ENF-007.json",
+    "discovery/registers/tasks/TASK-ENF-008.json",
+    "discovery/registers/evidence/TASK-ENF-007-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-007-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-007-planted-faults.json",
+    "discovery/registers/approvals/APR-ENF-018.json"
+  ],
+  "proposed_solution": "Fix 1 of discovery/report-fixes-pack.md: one shared list of evidence file types; under the top-level docs/ folder they count as documents for CHK-REPORT-ATTACHED and for the report, and the report reads data in docs/registers/ as records. Fix 3: gen_adapters.py --stale DIR compares the rules of a generated block with the current ones and tests the paths it names; it prints one line or nothing and writes nothing. Also what the review of D-125 left open: the wording about reports that are not current, and the missing tests.",
+  "acceptance_criteria": [
+    "Pictures, video, .pdf, .txt, .log, .csv, .tsv and .har under the top-level docs/ folder need no task and no report",
+    "Programs, .html, .yml and .json under docs/, and evidence types outside it, still count as an application",
+    "Words in docs/registers/ data and in those files raise no trigger by content, except triggers that read text documents",
+    "--stale prints one line when a rule is missing, changed or removed, or a path does not exist, and nothing when the block is current or absent",
+    "--stale writes nothing, and never prints free text from the project",
+    "A report that is out of date is not described as \"not compared\"",
+    "The seven faults that the review of D-125 planted are caught",
+    "The 24 changes of the trial, run again, give the effect stated in the proposal, or the difference is reported"
+  ],
+  "tests": [
+    "check_outputs.py, rule_report.py and gen_adapters.py self-tests",
+    "The 24 past changes of the trial, in temporary copies"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "A picture or text file that a website publishes from docs/ is missed",
+    "--stale compares rules and paths, not the other text of the block"
+  ],
+  "regression_risk": "Low: report-only checks and one new read-only option",
+  "work_status": "VERIFIED",
+  "design_approval_id": "APR-ENF-001",
+  "approval_id": "APR-ENF-013",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/report-fixes-pack.md",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-007-rule-report.md, made at 1fa5e8b",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-007-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "153 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-007-planted-faults.json",
+      "environment": "local",
+      "description": "153 caught"
+    },
+    {
+      "kind": "command_output",
+      "ref": "24 past changes of two projects, run again in temporary copies, 2026-12-30",
+      "environment": "local",
+      "description": "Run before the first review. The later change concerns only requirements, constraints and CMakeLists .txt files under docs/, which neither project ever had. Rule lists equal those of the proposal; \"no task covers\" stays only on the 6 changes with a real gap in the project with task records"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 7a4a453: criteria 1 to 6 met. Criterion 7: the reviewer ran the planted faults of that area and all were caught, but could not match them one by one with the seven of D-125, which names only one. Criterion 8 (24 changes): shown by the author only, because the projects are private"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-010 and the others in requirement_ids; APR-ENF-013; DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 7a4a453: general pass approve, security pass approve; again at f176ab5 after merging main. The first review had requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 7a4a453: verified, with own runs, own planted faults and hostile files in a copy"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 19 at f176ab5; the reviewer ran kb_check.py: 27 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 7a4a453: earlier behaviour kept; no new wrong silence or false alarm found"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Review: no test weakened. The files that no longer need a task are the approved list"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks on the branch: no leaks, run by the author"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K100, README, plan, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, approvals"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Limits in K100; decision-log rows Known false warning, Limits and Left open by the review"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results, reasons and evidence: discovery/registers/evidence/TASK-ENF-007-rule-results.md. Independent AI reviewer, separate read-only session, at 7a4a453: every rule answered, the PASSED claims hold and the reasons hold. PASSED: SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001, SEC-SECRETS-002. Analysis complete: REQ-ENG-003, BE-ENG-001. NOT_APPLICABLE, for the reasons in that file: SEC-INPUT-003, SEC-BASE-005, AI-LLMSEC-011, PLAN-007, SEC-TM-003, SEC-INTEG-001, SEC-INTEG-002, UX-A11Y-001, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, LEGAL-SALE-001, PRIV-DATA-001, SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-004, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-003, SEC-BASE-004, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, UX-UI-002, UX-UI-003, UX-UI-004, REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-001, SEC-SUPPLY-003. The trigger auth was ruled out by the owner (APR-ENF-018). Not passed or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-007-rule-report.md, made at 1fa5e8b. Reviewer at f176ab5: no program changed since, the report holds"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Self-tests of check_outputs.py, rule_report.py and gen_adapters.py. Three small tests are left open (decision log)"
+    }
+  ],
+  "evidence_level": "VERIFIED_TEST",
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED"
+}

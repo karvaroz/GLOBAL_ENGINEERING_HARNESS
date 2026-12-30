@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-016",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "DESIGN-CONV-001"
+  ],
+  "granted_at": "2026-12-30T09:34:28-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree wonderful-payne-56bc94). Approving words: \"Approve all seven\", with the line \"Record approval of the texts until 31 Jan 2027; apply and merge nothing\", in answer to \"What should I do with the seven convention decisions, C1 to C7?\". granted_at is the system clock when this record was written, because the message time was not available. DESIGN-CONV-001 is discovery/conventions-pack.md as written at ad305bb, decisions C1 to C7: the rule texts of sections 3 to 8, the format, check and playbook steps of section 9, and the rule map rows of section 10. Allows no change under kb/ and no merge. TASK-ENF-014, which applies the texts, needs its own approval. The approver was told that seven small changes made after the reviewer's approval were not rechecked."
+}

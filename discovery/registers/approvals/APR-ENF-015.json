@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-015",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-012"
+  ],
+  "granted_at": "2026-12-30T09:20:57-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree wonderful-payne-56bc94). Approving words: \"Publish and draft 012\", with the line \"Open the pull request; draft convention texts in a second one, until 31 Jan 2027. No merging\", in answer to \"What should I do next with the plan?\". granted_at is the system clock when this record was written, because the message time was not available. Allows drafting discovery/conventions-pack.md, and publishing two pull requests: the approved design set with its plan, and this draft. Allows no merge, no change under kb/, and no other task. The rule texts in the draft are proposals; each needs its own approval."
+}
