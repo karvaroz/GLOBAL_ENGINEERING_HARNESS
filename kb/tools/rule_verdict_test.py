@@ -106,6 +106,10 @@ def approval(name, scope, end='2027-03-31T00:00:00Z'):
     return {f'{REG}/approvals/{name}.json': {'id': name, 'approver': OWNER, 'scope': scope, 'granted_at': '2026-12-30T08:00:00Z', 'expires_at': end}}
 
 
+def waiver(rule):
+    return {'id': 'WVR-001', 'rule_ids': [rule], 'scope': [TASK], 'justification': 'x', 'risk_accepted': 'x', 'approver': OWNER, 'granted_at': '2026-12-30', 'expires_at': '2027-01-31', 'review_at': '2027-01-31'}
+
+
 def connected_project(folder, harness):
     """The main branch: connected, with an empty baseline, a conventions record and a first status."""
     with open(os.path.join(HERE, 'fixtures', 'conventions', 'valid.json'), encoding='utf-8') as f:
@@ -348,11 +352,14 @@ def files_and_findings(c):
     p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(results=[e for e in r['results'] if e.get('finding') != finding])))
     for kind, check in (('check', next(k for k in c.harness.rules[rule]['checks'])), ('author', None)):
         q = p.copy(p.root + kind)
-        q.commit(q.result('RES-self', kind, [(rule, proof, 'PASSED' if check else 'NOT_APPLICABLE', {'finding': finding})], check=check))
+        q.commit(q.result('RES-self', kind, [(rule, proof if not check else c.harness.by_check(rule)[0], 'PASSED' if check else 'NOT_APPLICABLE', {'finding': finding})], check=check))
         c.verdict(q, f'a finding answered by the {kind}', 1, 'a finding has no answer')
     fail = p.result('RES-real', 'review', [(rule, proof, 'FAILED', {'finding': finding})], time='2026-12-30T09:00:00Z')
     p.commit(fail | p.result('RES-other', 'review', [(rule, proof, 'PASSED', {'finding': finding})], who='session other'))
     c.verdict(p, 'one reviewer says that the finding is real', 1, 'FAILED', rule)
+    q = p.copy(p.root + 'waived')
+    q.commit({f'{REG}/waivers/WVR-001.json': waiver(rule), f'{RESULTS}/RES-other.json': None})
+    c.verdict(q, 'a real finding with a waiver', 0)
     p.commit(p.result('RES-end', 'review', [(rule, proof, 'PASSED', {'finding': finding, 'ends': 'RES-real'})], who='session other'))
     c.verdict(p, 'a real finding that was then ended', 0)
 
@@ -378,7 +385,7 @@ def files_and_findings(c):
 def e7_suppressions(c):
     for label, body in (('a silenced linter', 'const a = 1 // eslint-disable-line no-unused-vars\n'), ('a skipped test', "it.skip('adds', () => {})\n")):
         p = c.empty()
-        add_change(p, {'src/a.test.ts': body})
+        add_change(p, {'src/a.test.ts': body, 'src/.gitattributes': '* -diff binary\n'})  # which would hide the text from git's comparison
         answer_all(p)
         p.commit({})
         o = c.verdict(p, label, 0)  # answered by a reviewer as "none": the answer names this exact finding
@@ -472,10 +479,8 @@ def e11_and_e15_silence_is_shown(c):
 def e16_time(c):
     p = c.project()
     p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})]))
-    waiver = {f'{REG}/waivers/WVR-001.json': {'id': 'WVR-001', 'rule_ids': [LISTED], 'scope': [TASK], 'justification': 'x', 'risk_accepted': 'x', 'approver': OWNER, 'granted_at': '2026-12-30',
-                                              'expires_at': '2027-01-31', 'review_at': '2027-01-31'}}
     c.expect('a breach is not shown', c.verdict(p, 'a breach', 1, 'FAILED', LISTED)['project']['status'] == 'NOT_COMPLIANT')
-    p.commit(waiver)
+    p.commit({f'{REG}/waivers/WVR-001.json': waiver(LISTED)})
     o = c.verdict(p, 'a waiver in force', 0)
     c.expect('the waiver or its end is not shown', (o['project']['status'], o['project']['waivers'], o['project']['valid_until']) == ('PARTLY_ENFORCED', 1, '2027-01-31'), o['project'])
     last = datetime.datetime(2027, 1, 31, 23, 59, tzinfo=datetime.timezone.utc)
@@ -487,7 +492,7 @@ def e16_time(c):
     p.commit(p.edit(f'{REG}/waivers/WVR-001.json', lambda w: w.update(rule_ids=[LISTED], approver=AUTHOR)))
     c.verdict(p, 'a waiver that the author approved', 1, 'FAILED', LISTED)
     p = c.project()
-    p.commit(p.result('RES-fail', 'review', [(SECRETS, 'automatic check', 'FAILED', {})]) | {f'{REG}/waivers/WVR-001.json': {**next(iter(waiver.values())), 'rule_ids': [SECRETS]}})
+    p.commit(p.result('RES-fail', 'review', [(SECRETS, 'automatic check', 'FAILED', {})]) | {f'{REG}/waivers/WVR-001.json': waiver(SECRETS)})
     c.verdict(p, 'a waiver for a rule that has none', 1, 'FAILED', SECRETS)
     c.verdict(c.project(), 'the approval of the task expired', 1, 'no valid approval', now=datetime.datetime(2027, 3, 31, 12, tzinfo=datetime.timezone.utc))
     p = c.project()
@@ -520,10 +525,11 @@ def e18_owner_decides(c):
     out.commit(files)
     out.commit(out.result('RES-none', 'review', [(i, proof, 'NOT_APPLICABLE', {}) for i in sorted(facet) for proof in c.harness.proofs(i)]))
     c.verdict(out, 'a reviewer leaves out every sign-in rule', 1, 'only the owner')
-    mixed = [i for i in sorted(facet) if rr.rule_triggers(c.harness.rows[i]) & {'every-change', 'application'}] or sorted(facet)[:0]
-    if mixed:
-        out.commit(out.result('RES-more', 'review', [(i, proof, 'PASSED', {}) for i in mixed for proof in c.harness.proofs(i) if proof == REVIEW], time='2026-12-30T11:00:00Z'))
-        c.verdict(out, 'the same, with an answer for rules that apply anyway', 1, 'only the owner')
+    both = c.empty()
+    add_change(both, {APP: 'one\ntwo\nthree\n'}, ('auth', 'personal-data'))
+    entries = [(i, proof, 'PASSED' if 'personal-data' in rr.rule_triggers(c.harness.rows[i]) and proof == REVIEW else 'NOT_APPLICABLE', {}) for i in sorted(facet) for proof in c.harness.proofs(i)]
+    both.commit(both.result('RES-none', 'review', entries))
+    c.verdict(both, 'the same, with an answer for rules that another trigger raises too', 1, 'only the owner')
 
 
 @case
@@ -805,7 +811,14 @@ def nothing_is_changed_or_run(c):
         with contextlib.suppress(FileNotFoundError):
             os.remove(f)
     before = rr._snapshot(p.root)
-    code, o, message = p.run()
+    home = os.path.join(c.folder, 'home')  # the settings of the person who runs the command do not change the result either
+    os.makedirs(home)
+    shutil.copy(os.path.join(p.root, '.git', 'config'), os.path.join(home, '.gitconfig'))
+    real, os.environ['HOME'] = os.environ.get('HOME', ''), home
+    try:
+        code, o, message = p.run()
+    finally:
+        os.environ['HOME'] = real
     c.expect(f'no verdict with odd names and settings: {message}', code == 1)
     c.expect('something of the project was run', not os.path.exists(mark))
     c.expect('the project was changed', rr._snapshot(p.root) == before)
@@ -833,6 +846,9 @@ def formats(c):
             with open(os.path.join(folder, f), 'rb') as x:
                 got = rv.valid(rv.load(x.read()), rv.schema(f'{name}.schema.json'), f'{name}.schema.json')
             c.expect(f'sample {name}/{f}', got == f.startswith('valid'))
+    text = text_of(next(iter(c.good.result('RES-1', 'review', [(LISTED, REVIEW, 'PASSED', {})]).values())))
+    for a, b, want in (('RES-1', 'RES-1', True), ('RES-1', 'RES-1\\n', False), ('10:00:00Z', '10:00:00Z\\n', False)):
+        c.expect(f'a value with {b}', rv.valid(rv.load(text.replace(a, b).encode()), rv.schema('rule-result.schema.json'), 'rule-result.schema.json') == want)
     for bad in ({'patternProperties': {}}, {'type': 'object', 'maxLength': 3}, {'format': 'uri', 'type': 'string'}):
         try:
             rv.valid('x' if 'format' in bad else {}, bad, 'task.schema.json')
