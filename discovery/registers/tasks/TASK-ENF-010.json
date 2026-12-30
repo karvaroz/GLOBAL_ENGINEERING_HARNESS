@@ -1,0 +1,59 @@
+{
+  "id": "TASK-ENF-010",
+  "title": "Generate one index entry for every rule and every playbook completion criterion",
+  "objective": "A program can answer, for any rule, which version it is, when it applies, what it depends on, which step it blocks and how it is proved",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "Traceability in section 4 of the design; the verdict and later the gateway read it.",
+  "complexity": "HIGH",
+  "effort": "L",
+  "requirement_ids": [
+    "REQ-ENF-011",
+    "REQ-ENF-012"
+  ],
+  "depends_on": [
+    "TASK-ENF-009"
+  ],
+  "affected_files": [
+    "kb/tools/gen_rule_index.py",
+    "kb/policy/rule-index.json",
+    "kb/policy/playbook-criteria.csv",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "kb/00-meta/kb-conventions.md",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "gen_rule_index.py reuses the rule parser of kb_check.py and writes kb/policy/rule-index.json, sorted and without rule text: ID, document version, hash of the rule text, level, triggers, depends_on closure, cited rule IDs, workflow step from K084, mechanism with class A to D, state of the linked check, evidence, failure behaviour and exception. playbook-criteria.csv has one row for each completion criterion with the rule or record that proves it, or \"gap\". A new check fails when the index differs from a fresh generation, when a criterion has no row, and when a mandatory rule added since the base has neither a usable mechanism nor an accepted gap with approval, task and date. The generator stays separate from the policy graph of ADR-004, which later reads the index.",
+  "deliverables": [
+    "Generator with self-test",
+    "Index and criteria file",
+    "Blocking check for this knowledge base; its first run must be green"
+  ],
+  "acceptance_criteria": [
+    "The number of entries equals the rules plus the criteria counted by a second script",
+    "Changing one word of a rule changes its hash and makes the check fail until the index is regenerated",
+    "A planted new mandatory rule without a usable mechanism or accepted gap makes the check fail; with an accepted gap it passes",
+    "No ten words in a row of a rule appear in the index",
+    "For five rules chosen by the reviewer, every field agrees with the documents"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Second, independent count"
+  ],
+  "validation_command": "python3 -I kb/tools/gen_rule_index.py --check",
+  "risks": [
+    "Every change to a rule now also changes the index; the message says which command to run",
+    "The base for \"new rule\" needs git history; without it the check says NOT_RUN, not PASS"
+  ],
+  "regression_risk": "Medium: adds a blocking check to every knowledge base pull request",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)"
+}

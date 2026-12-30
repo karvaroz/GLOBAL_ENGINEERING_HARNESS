@@ -1,0 +1,61 @@
+{
+  "id": "TASK-ENF-017",
+  "title": "Record existing breaches and tell them from new ones",
+  "objective": "A project can list its old problems without letting new ones through",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "Without it no existing project can be connected.",
+  "complexity": "HIGH",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-018",
+    "REQ-ENF-020",
+    "REQ-ENF-021"
+  ],
+  "depends_on": [
+    "TASK-ENF-016"
+  ],
+  "affected_files": [
+    "kb/tools/rule_verdict.py",
+    "kb/tools/check_outputs.py",
+    "kb/tools/output-fixtures/",
+    "kb/05-playbooks/framework-bootstrap.md",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "discovery/registers/evidence/TASK-ENF-017-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "An option of rule_verdict.py proposes baseline entries from triaged results of the main branch; it writes to standard output, never into the project. The verdict reads the baseline of the main branch and compares it with the one in the change. An added entry counts only when the breach itself is confirmed on the main branch, by a check run or by a reviewer's answer, and the owner has approved it. Exposed secrets and missing authorization are refused as entries; while one is open, only the work named in section 8 passes. K080 gets the step that builds the first baseline.",
+  "deliverables": [
+    "Baseline support in the command",
+    "K080 step",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests E5, E17 and E22 give the expected result",
+    "An entry whose file exists on the main branch, but whose breach does not, is refused",
+    "Moving code without changing it keeps the match; changing the code of an entry ends it",
+    "An entry for an exposed secret or missing authorization is refused",
+    "The rate of old problems taken for new, and the reverse, is measured on at least 20 planted moves and edits and reported",
+    "A project with entries is \"not compliant\""
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Trial on a temporary copy of the starter project"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
+  "risks": [
+    "Matching by surrounding code can fail in both directions; the measured rate goes to the owner before step 4"
+  ],
+  "regression_risk": "Low while report-only",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+}

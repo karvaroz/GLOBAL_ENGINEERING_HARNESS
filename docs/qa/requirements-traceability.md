@@ -42,3 +42,41 @@ Confirmed by the owner with the design on 2026-12-29 (APR-ENF-001). Source for e
 | REQ-ENF-008 | Not planned yet | Step D |
 | REQ-ENF-009 | TASK-ENF-003 lists them; TASK-ENF-005 adds the reviewer's comparison (GOV-DOD-009) | The reviewer's checklist by rule (step D) and blocking (step F) |
 | REQ-ENF-010 | TASK-ENF-003 lists them; TASK-ENF-004 adds the rule (GOV-DOD-008); TASK-ENF-005 attaches the list to each task (GOV-DOD-009); TASK-ENF-006 warns when the list is missing or incomplete; TASK-ENF-007 removes false warnings about evidence files | Blocking when it is not complete (step F) |
+
+## Complete standards enforcement (DESIGN-ENF-002)
+
+Confirmed by the owner with the design on 2026-12-30 (APR-ENF-014). Source for every entry: the owner's directive of 2026-12-30; the Source column gives its section. Sections and tests E1 to E22 are in the [design](../design/complete-standards-enforcement.md). Kind: F functional, S security, O operational. Status: NOT_STARTED for all.
+
+| ID | Kind | The system … | Acceptance criterion | Source | Design | Tests |
+|---|---|---|---|---|---|---|
+| REQ-ENF-011 | F | has one index entry with every field of section 4 for each approved rule and each playbook completion criterion | The number of entries equals the number of rules and criteria; removing any one makes the knowledge base check fail; so does a new mandatory rule with neither a usable mechanism nor the owner's recorded acceptance | 1, 4, 7 | 4 | E1 |
+| REQ-ENF-012 | F | works out the applicable rules, with dependencies, before work and again from each pull request's diff | A new technology, module, dependency or kind of data in the diff adds its rules; none is dropped without a confirmed reason | 3, 5 | 4, 9 | E4, E6 |
+| REQ-ENF-013 | F | evaluates every applicable recommended rule and records who confirmed each deviation | An applicable SHOULD rule without a result shows as NOT_RUN; a deviation on the 20 rules that need the owner, without the owner, does not count | 8 | 5 | E11 |
+| REQ-ENF-014 | F | keeps a complete conventions record for each application, chosen from its code or its profiles | A topic without a convention, a source and a check or "review" makes the record invalid | 6 | 6 | E8, E12 |
+| REQ-ENF-015 | F | accepts "not applicable" only with a reason confirmed by someone who is not the author | Without it, the rule counts as missing; ruling out a whole sign-in or legal facet also needs the owner | 3, 4E | 3, 7 | E4, E18 |
+| REQ-ENF-016 | S | never reports a project as "fully verified" while an applicable mandatory rule is missing, unresolved, not evaluated, unsupported, failed, or without evidence or approval | Each of these cases, planted one at a time, lowers the project status and names the rule; before the gateway works for the project, the status is never given | 9 | 7 | E2, E3, E10, E15, E20 |
+| REQ-ENF-017 | S | computes the results with a command that runs no project code and changes nothing | Planted git settings and file names run nothing; the project is unchanged after a run | 9 | 7 | Self-test |
+| REQ-ENF-018 | F | separates existing breaches from new ones, and blocks new ones | An entry whose breach is not on the main branch, or that the owner has not approved, blocks the pull request; an old breach has a finding, a task and an owner role | 10 | 8 | E5 |
+| REQ-ENF-019 | S | counts a review answer only by rule ID, with a place in the code or a captured result, from someone who is not the author | Answers without these do not count; missed planted defects are reported | 4C, 11.6 | 9, 11 | E9, E13 |
+| REQ-ENF-020 | F | blocks a merge in the cases of section 7 | One planted case per row gives the stated result | 8, 11.7 | 7 | E5, E7, E8, E17, E18, E22 |
+| REQ-ENF-021 | F | gives a project a baseline before other work: at connection, or before the first implementation of a new application | A connected project without a conventions record, baseline and status can merge only work that creates them or fixes an exposed secret or missing authorization | 10 | 8, 9 | Inspection in step 4 |
+| REQ-ENF-022 | O | prints the implementation report of the directive's section 12 from the index and results | Every item of that section is present, and the totals equal the index | 12 | 2, 4 | Comparison with a second count |
+| REQ-ENF-023 | S | prevents an agent from merging without the verdict | Tests E12 and E14 are refused. Before the gateway, reports say that this is not met | 5, 11.5 | 1, 11 | E12, E14; B7, B16, B17 |
+| REQ-ENF-024 | S | keeps secrets, personal data and names of private projects out of its published outputs | A planted secret appears in no output | GOV-PRIN-017 | 7 | CHK-NO-SECRETS-IN-OUTPUTS |
+| REQ-ENF-025 | F | gives each result its scope, the application files, records and versions it relied on, and each project status a date and a "valid until" | A commit that changes only other records keeps results; a changed record or version that a result relied on makes it NOT_RUN; an application change resets the rules it raises; an expiry lowers the status without a commit | 9, 11.8 | 7 | E2, E16, E19, E21 |
+| REQ-ENF-026 | F | lists every rule without an answer by ID in the change and the project report | The list equals the applicable rules minus those with a result | 4, 7, 9 | 7 | Comparison with a second count |
+
+| ID | Planned in | Still missing after these tasks |
+|---|---|---|
+| REQ-ENF-011 | TASK-ENF-009, 010 | - |
+| REQ-ENF-012 | TASK-ENF-010, 016 | Running it before work, by a program (gateway) |
+| REQ-ENF-013 | TASK-ENF-009, 013, 015, 016 | - |
+| REQ-ENF-014 | TASK-ENF-012, 014 | Running the project's own checks (step 4) |
+| REQ-ENF-015, 016, 025 | TASK-ENF-013, 015, 016 | "Fully verified" needs the gateway |
+| REQ-ENF-017, 024, 026 | TASK-ENF-016; 011 for the gap list | - |
+| REQ-ENF-018 | TASK-ENF-013, 015, 017 | A real baseline (step 4) |
+| REQ-ENF-019 | TASK-ENF-016, partly | Planted defects for reviewers (step 5) |
+| REQ-ENF-020 | TASK-ENF-013, 016, 017 | GitHub requiring the check (step 4) |
+| REQ-ENF-021 | TASK-ENF-013, 017 | Connecting a project (step 4) |
+| REQ-ENF-022 | TASK-ENF-011 | The parts that belong to one project (step 4) |
+| REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |

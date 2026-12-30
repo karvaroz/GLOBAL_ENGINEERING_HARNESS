@@ -1,0 +1,64 @@
+{
+  "id": "TASK-ENF-012",
+  "title": "Draft the exact rule texts for conventions and internationalization",
+  "objective": "The owner can approve or reject each text before any rule changes",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "Can start now, beside the other tasks; the texts need the most of the owner's attention.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-014"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "discovery/conventions-pack.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "One proposal, with today's text and the new text side by side, for: a mandatory conventions record with the 13 topics of section 6; ARC-DES-013 and BE-ENG-002 raised to MUST for applications; a required \"Layout and conventions\" section in GOV-PROF-002; that section for Next.js, Supabase and PHP; a short internationalization standard. The profile defaults are looked up in the current official documentation and cited with version and date. Each text comes with its rule map row, its version step (MAJOR where it widens a duty), its effect on existing projects, and its evidence basis (AI-INSTR-004). It says how the rules work with CQ-QUAL-005 and CQ-QUAL-007: folder and file names only for added or moved files, the others for changed lines.",
+  "deliverables": [
+    "discovery/conventions-pack.md with one decision per text"
+  ],
+  "acceptance_criteria": [
+    "Each of the 13 topics is covered by a proposed or an existing rule, named by ID",
+    "No text prescribes one folder structure for every technology",
+    "Each profile default cites an official source with version and date, or is labelled as a proposal",
+    "Each proposed rule has a verification, a mechanism that can be used and a map row",
+    "The reviewer finds no contradiction with CQ-QUAL-005, CQ-QUAL-007 or GOV-SSOT-002",
+    "No file under kb/ changes"
+  ],
+  "tests": [
+    "Independent review of the texts"
+  ],
+  "validation_command": ".venv/bin/python -I kb/tools/kb_check.py",
+  "risks": [
+    "Conventions are partly taste; only what has a source or a stated cost becomes a MUST",
+    "ID clash with another session; check the other branches first"
+  ],
+  "regression_risk": "None: a proposal only",
+  "work_status": "IN_REVIEW",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)",
+  "approval_id": "APR-ENF-015",
+  "authors": [
+    "design session 2026-12-30 (wonderful-payne-56bc94)"
+  ],
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "independent review at f36b87e and 29e8346, 2026-12-30, recorded in discovery/conventions-pack.md section 13",
+      "environment": "local",
+      "description": "Round 1: request changes, 7 blocking and 13 non-blocking. Round 2: approve, all acceptance criteria met; 7 non-blocking points applied afterwards and not rechecked"
+    }
+  ]
+}

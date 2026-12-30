@@ -1,0 +1,82 @@
+{
+  "id": "TASK-ENF-014",
+  "title": "Apply the approved convention texts and check the conventions record",
+  "objective": "Each application can keep one conventions record, and a program says when it is incomplete",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "Step 2 of the design; needed before the first project is connected.",
+  "complexity": "HIGH",
+  "effort": "L",
+  "requirement_ids": [
+    "REQ-ENF-014"
+  ],
+  "depends_on": [
+    "TASK-ENF-009",
+    "TASK-ENF-010",
+    "TASK-ENF-012"
+  ],
+  "affected_files": [
+    "dist/adapters/",
+    "kb/01-governance/ssot-registry.md",
+    "kb/03-standards/documentation.md",
+    "kb/04-profiles/github-actions.md",
+    "kb/04-profiles/vercel.md",
+    "kb/04-profiles/claude-code.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/08-references/tooling-catalog.md",
+    "kb/03-standards/code-quality-and-maintainability.md",
+    "kb/03-standards/architecture-and-system-design.md",
+    "kb/03-standards/backend-engineering.md",
+    "kb/03-standards/internationalization.md",
+    "kb/04-profiles/_profile-template.md",
+    "kb/04-profiles/nextjs.md",
+    "kb/04-profiles/supabase-postgresql.md",
+    "kb/04-profiles/php-composer.md",
+    "kb/06-schemas/conventions.schema.json",
+    "kb/05-playbooks/framework-bootstrap.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/00-meta/catalog.json",
+    "kb/tools/check_outputs.py",
+    "kb/tools/output-fixtures/",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/policy/trigger-patterns.json",
+    "kb/policy/rule-triggers.csv",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected. The format is the one in section 9 of the approved pack. The texts are DESIGN-CONV-001, approved in APR-ENF-016; that approval does not allow this task to start.",
+  "deliverables": [
+    "Approved texts in the knowledge base",
+    "Schema with valid and invalid samples",
+    "Report-only check with planted problems"
+  ],
+  "acceptance_criteria": [
+    "The applied texts equal the approved ones, word for word",
+    "A record without one of the 13 topics, without a source, or with neither check nor \"review\" is reported",
+    "A command that the project does not define is reported",
+    "The check runs no project code",
+    "The knowledge base check passes, with a map row for each new rule"
+  ],
+  "tests": [
+    "Schema samples",
+    "Self-test with planted problems, including a linked file outside the project",
+    "Trial record for the starter project in a temporary copy"
+  ],
+  "validation_command": ".venv/bin/python -I kb/tools/kb_check.py",
+  "risks": [
+    "Many files in one pull request; split it into texts and check when it exceeds the review limit",
+    "A record may describe a wish and not the code; step 4 of the design tests that"
+  ],
+  "regression_risk": "Medium: changes standards and profiles that agents load",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)"
+}

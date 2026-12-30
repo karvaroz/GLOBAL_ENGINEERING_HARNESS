@@ -1,0 +1,56 @@
+{
+  "id": "TASK-ENF-013",
+  "title": "Draft the exact rule texts for the verdict, the baseline and deviations",
+  "objective": "The owner can approve or reject each text before any rule changes",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "The verdict cannot be built on wording that the owner has not approved.",
+  "complexity": "HIGH",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-013",
+    "REQ-ENF-015",
+    "REQ-ENF-016",
+    "REQ-ENF-018",
+    "REQ-ENF-020",
+    "REQ-ENF-021",
+    "REQ-ENF-025"
+  ],
+  "depends_on": [
+    "TASK-ENF-008"
+  ],
+  "affected_files": [
+    "discovery/verdict-pack.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "One proposal, with today's text and the new text side by side, for the table \"Rules this changes\" in section 7 of the design: GOV-DOD-007, 008 and 009 as they read after TASK-ENF-008; GOV-EXC-007; K013 (DEVIATION_RECORDED and the project status); K100 (which rules get a result, and the baseline condition); K091 links; K082 and K084 steps; and draft schemas for results and baseline. Recheck sections 5 and 7 of the design against the merged TASK-ENF-008 first, and list every difference.",
+  "deliverables": [
+    "discovery/verdict-pack.md with one decision per text",
+    "Draft schemas inside the proposal"
+  ],
+  "acceptance_criteria": [
+    "Every row of the merge table in section 7 follows from one proposed or existing text, named by ID",
+    "The owner still decides auth and legal rules in every row where GOV-DOD-007 requires it",
+    "LIGHT stays one answer by the owner",
+    "Every difference between the design and the merged TASK-ENF-008 is listed with a proposal",
+    "The pack says which tasks the texts apply to from when",
+    "No file under kb/ changes"
+  ],
+  "tests": [
+    "Independent review of the texts, general and security"
+  ],
+  "validation_command": ".venv/bin/python -I kb/tools/kb_check.py",
+  "risks": [
+    "The texts widen duties and can make small changes slower; the pack shows the effect on three past changes"
+  ],
+  "regression_risk": "None: a proposal only",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+}
