@@ -51,7 +51,7 @@
     "It does not judge whether an answer is right"
   ],
   "regression_risk": "Medium: more pull requests can be refused",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "owner": "implementing agent",
   "interface_change": "NONE",
   "design_approval_id": "APR-ENF-014",
@@ -64,19 +64,19 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at e8e0e7d",
+      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at c265059",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "check_outputs.py self-test at e8e0e7d, 2026-12-30",
+      "ref": "check_outputs.py self-test at c265059, 2026-12-30",
       "environment": "local",
       "description": "Passes, with a case for every row of section 4 of the proposal. 38 faults planted in the changed functions: all caught, among them those that the self-test of TASK-ENF-018 had missed and that can still occur"
     },
     {
       "kind": "command_output",
-      "ref": "the last 15 merges to main, each with its own rules and the check of e8e0e7d, in temporary copies, 2026-12-30",
+      "ref": "the last 15 merges to main, each with its own rules and the check of c265059, in temporary copies, 2026-12-30",
       "environment": "local",
       "description": "0 refused, 13 pass, 2 warn for tasks from before D-124"
     },
@@ -95,8 +95,8 @@
   "dod": [
     {
       "item": "U1 Acceptance criteria met with evidence",
-      "status": "NOT_MET",
-      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4 is open: step 1 has run on pull requests 28, 29 and 30; the owner decides whether they count and whether the counts are accepted. Also open, found by the author after that review: the conventions record that CQ-CONV-001 asks for before this task is approved in content (APR-ENF-025), but not in the repository yet"
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4: the owner accepted the counts (0 of the last 15 merges refused) and pull requests 28, 29 and 30 as the three real ones (APR-ENF-022, 2026-12-30). The conventions record that CQ-CONV-001 asks for is part of this change (APR-ENF-025), by the owner's word"
     },
     {
       "item": "U2 Linked (GOV-TRC-003)",
@@ -156,12 +156,14 @@
     {
       "item": "U13 Report of applicable rules attached",
       "status": "MET",
-      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at e8e0e7d. Independent AI reviewer, separate read-only session, at 01d0e22: a new run differed from the report before this one only in the folder name; the open points are confirmed. This report was made again after a correction of the opening text of the program"
+      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at c265059. Independent AI reviewer, separate read-only session, at 01d0e22: a new run differed from the report before this one only in the folder name; the open points are confirmed. This report was made again after a correction of the opening text of the program and after the conventions record was added"
     },
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",
       "status": "MET",
       "note": "check_outputs.py self-test. Criterion 4 is a condition of the process and has no test"
     }
-  ]
+  ],
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST"
 }

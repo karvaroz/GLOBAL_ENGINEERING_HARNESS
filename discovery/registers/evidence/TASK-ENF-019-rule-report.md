@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `ffa5f908ea54` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `ffa5f908ea54` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 14 changed files.
 
 ## Technologies
 
@@ -34,7 +34,7 @@ A trigger decides which rules apply.
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
-| `removal` | `.github/workflows/kb-check.yml`, `discovery/registers/evidence/TASK-ENF-018-rule-results.md`, `discovery/registers/tasks/TASK-ENF-018.json` and 6 more |
+| `removal` | `.github/workflows/kb-check.yml`, `discovery/registers/approvals/APR-ENF-022.json`, `discovery/registers/evidence/TASK-ENF-018-rule-results.md` and 7 more |
 | `significant-decision` | `discovery/decision-log.md` |
 | `several-languages` | `kb/tools/fixtures/conventions/valid-several-languages.json`:19 |
 | `money` | `docs/engineering/implementation-plan.md`, `kb/tools/check_outputs.py`:128 |
@@ -77,11 +77,14 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 7 files. A person must say which triggers they need, if any.
 
+- `discovery/registers/approvals/APR-ENF-022.json`
+- `discovery/registers/approvals/APR-ENF-025.json`
 - `discovery/registers/evidence/TASK-ENF-018-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-019-rule-report.md`
 - `discovery/registers/evidence/TASK-ENF-019-rule-results.md`
+- `docs/engineering/conventions.json`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -92,11 +95,14 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 |---|---|
 | `.github/workflows/kb-check.yml` | delivery, stack:github-actions, removal |
 | `discovery/decision-log.md` | significant-decision |
+| `discovery/registers/approvals/APR-ENF-022.json` | removal |
+| `discovery/registers/approvals/APR-ENF-025.json` | **none** |
 | `discovery/registers/evidence/TASK-ENF-018-rule-results.md` | removal |
 | `discovery/registers/evidence/TASK-ENF-019-rule-report.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-019-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-018.json` | personal-data, planning, removal |
 | `discovery/registers/tasks/TASK-ENF-019.json` | planning, removal |
+| `docs/engineering/conventions.json` | **none** |
 | `docs/engineering/implementation-plan.md` | planning, money, removal |
 | `docs/qa/requirements-traceability.md` | removal |
 | `kb/07-checks/check-catalog.md` | harness, removal |
