@@ -971,9 +971,11 @@ def r3_ends(c):
         q = p.copy(p.root + label.replace(' ', ''))
         q.commit(q.result('RES-end', 'check', [(SECRETS, 'automatic check', 'PASSED', {})], time='2026-12-30T11:00:00Z', **more))
         c.verdict(q, f'a check passes after a breach: {label}', 1, 'FAILED' if code else 'NOT_RUN')  # the second check has not run
-    c.harness.rules[SECRETS]['checks'] = linked
     q = p.copy(p.root + 'linked')
     q.commit(q.result('RES-end', 'check', [(SECRETS, 'automatic check', 'PASSED', {})], time='2026-12-30T11:00:00Z', check=path))
+    c.harness.rules[SECRETS]['checks']['CHK-TEST-RUN'] = 'listed, not built'
+    c.verdict(q, 'a second check that is not built is not waited for', 0)
+    c.harness.rules[SECRETS]['checks'] = linked
     c.verdict(q, 'the only check passes after a breach', 0)
 
 
@@ -1141,10 +1143,11 @@ def r9_dates_and_scope(c):
                          lambda: q.result('RES-b', 'review', [(feature, proof, 'DEVIATION_RECORDED', {'look_again_at': '2027-01-31', 'confirms': 'RES-a'})], scope='project', tasks=tasks)):
                 files = made()
                 for r in files.values():
-                    r.pop('task_ids', None) if not tasks else None
+                    r.pop('task_ids', None) if not tasks else r.update(task_ids=list(tasks))
                 q.commit(files)
             _, o, message = q.run(tasks=[TASK])
             c.expect(f'the record of the deviation is broken, tasks {tasks}', not any('format' in r['why'] for r in o['reasons']), o['reasons'])
+            c.expect('a deviation of a FEATURE task counts for the project', not tasks or any(x['record'] == 'RES-b' for x in o['records_not_counted']), o['records_not_counted'])
             c.expect(f'a deviation in a FEATURE counts, tasks {tasks}', o and not any(x['rule'] == feature and x['state'] == 'DEVIATION_RECORDED' for x in o['results']), message)
 
 
