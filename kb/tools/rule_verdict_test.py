@@ -505,6 +505,7 @@ def e18_owner_decides(c):
     add_change(p, {APP: 'one\ntwo\nthree\n'}, ('auth',))
     answer_all(p)
     c.verdict(p, 'the owner answered for the sign-in rules', 0)
+    c.verdict(p, 'a trigger that does not exist', 2, declared=['sign-in'])
     alone = p.copy(p.root + 'alone')
     alone.commit(alone.edit(f'{RESULTS}/RES-owner.json', lambda r: r['source'].update(kind='review', identity=REVIEWER) or r.pop('approval_id')))
     c.verdict(alone, 'a reviewer alone', 1, 'owner has not decided')
