@@ -1,6 +1,6 @@
 # TASK-ENF-009: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change moves the 62 draft rows of recommended rules into the rule map and adds a row for FE-JS-002, which is newer than the draft. It adds the columns `level`, `evidence` and `exception`, makes CHK-KB-RULE-PROOF check them, and lists recommended rules in their own section of the report. The answers are the author's proposal until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change moves the 62 draft rows of recommended rules into the rule map and adds a row for FE-JS-002, which is newer than the draft. It adds the columns `level`, `evidence` and `exception`, makes CHK-KB-RULE-PROOF check them, and lists recommended rules in their own section of the report. The independent reviewer confirmed the answers at `1d96745`.
 
 ## Report of applicable rules
 

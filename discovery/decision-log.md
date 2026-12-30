@@ -2435,5 +2435,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | TASK-ENF-012 | Its record still said IN_REVIEW, although the owner approved the texts (APR-ENF-016). A second independent reviewer checked the later edits; it is VERIFIED now. DONE needs the owner's acceptance of the task (GOV-VOC-005), which nobody recorded |
 | Sign-in and legal rules | The owner ruled them out for the pull requests of the eight tasks (APR-ENF-021) |
 | First review | At `22fa648`: changes requested. SEC-AUTHN-001, SEC-SUPA-005 and SEC-BASE-014 could be waived and now have no exception; this entry claimed a correction of TASK-ENF-012 that was not in the change. Also corrected: three rows (CICD-GHA-002, CQ-REVIEW-005, GOV-DOD-005) and two gaps in the check |
+| Second review | At `1d96745`: approve. The reviewer accepted one limit: the check does not notice when a rule that nobody may waive is set back to `waiver`, so a reviewer must compare that column with the rule text |
 | Versions | K100 2.25.0 (MINOR) |
 | Limits | GOV-DOD-005 is raised by project setup and planning; a change to a project's Definition of Done at another time is not noticed. A valid row is not a correct one: triggers and exceptions are judgement. **Nothing new is enforced on an application** |
