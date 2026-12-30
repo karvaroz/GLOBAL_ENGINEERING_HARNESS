@@ -81,13 +81,13 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-015-rule-report.md, made at f7e4f65",
+      "ref": "discovery/registers/evidence/TASK-ENF-015-rule-report.md, made at 0624070",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-015-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py, all parts, at f7e4f65, 2026-12-30",
+      "ref": "kb_check.py, all parts, at f7e4f65 (main part and changed program again at 0624070), 2026-12-30",
       "environment": "local",
       "description": "29 pass, 0 fail, 2 warnings that were there before; every self-test passes; 103 samples of the two formats and 3 of the task field judged as expected"
     },

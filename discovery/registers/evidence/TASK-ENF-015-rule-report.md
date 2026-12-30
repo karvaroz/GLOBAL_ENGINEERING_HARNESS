@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `b36585bfd0b4` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 130 changed files.
+Compared with commit `b36585bfd0b4` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 133 changed files.
 
 ## Technologies
 
@@ -78,10 +78,13 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 7 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/evidence/TASK-ENF-015-loosened-constraints.json`
+- `discovery/registers/evidence/TASK-ENF-015-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-015-rule-results.md`
+- `discovery/registers/evidence/TASK-ENF-015-static-analysis.json`
 - `discovery/verdict-pack.md`
 - `docs/qa/requirements-traceability.md`
 
@@ -94,6 +97,9 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `README.md` | removal |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/evidence/TASK-ENF-015-loosened-constraints.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-015-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-015-rule-results.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-015-static-analysis.json` | **none** |
 | `discovery/registers/tasks/TASK-ENF-015.json` | planning, removal |
 | `discovery/verdict-pack.md` | removal |
 | `docs/qa/requirements-traceability.md` | removal |
