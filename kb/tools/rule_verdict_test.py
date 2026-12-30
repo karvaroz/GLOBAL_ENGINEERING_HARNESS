@@ -271,6 +271,9 @@ def e2_deleted_or_moved_results(c):
     p.commit(p.result('RES-whole', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project'))
     c.expect('a result for the whole project does not count', LISTED not in c.verdict(p, 'whole project', 0)['project']['open_rules'])
     p.commit({f'{RESULTS}/RES-whole.json': None})
+    p.commit(p.result('RES-whole', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project', covers={'all': 'f' * 64}))
+    c.expect('a result for a state that the branch never had counts', LISTED in c.verdict(p, 'unknown state', 0)['project']['open_rules'])
+    p.commit({f'{RESULTS}/RES-whole.json': None})
     c.expect('a deleted result for the whole project still counts', LISTED in c.verdict(p, 'whole project, deleted', 0)['project']['open_rules'])
 
 
@@ -328,6 +331,50 @@ def e6_undeclared_parts(c):
 
 
 @case
+def files_and_findings(c):
+    """Results for single files, and answers about findings."""
+    p = c.project()
+    p.commit(c.without(p, DECIDED) | p.result('RES-file', 'review', [(DECIDED, REVIEW, 'PASSED', {})], covers={'files': [{'path': APP, 'sha256': p.hashes()[APP]}]}))
+    c.verdict(p, 'a result for the changed file', 0)
+    p.commit(p.edit(f'{RESULTS}/RES-file.json', lambda r: r['covers']['files'][0].update(sha256='1' * 64)))
+    c.verdict(p, 'a result for another state of the file', 1, 'NOT_RUN', DECIDED)
+    p.commit(p.edit(f'{RESULTS}/RES-file.json', lambda r: r['covers'].update(files=[{'path': 'src/other.txt', 'sha256': p.hashes()[APP]}])))
+    c.verdict(p, 'a result for another file', 1, 'NOT_RUN', DECIDED)
+
+    p = c.project()
+    review = p.files[f'{RESULTS}/RES-review.json']
+    answered = next(e for e in review['results'] if e.get('finding'))
+    finding, rule, proof = answered['finding'], answered['rule_id'], answered['proof']
+    p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(results=[e for e in r['results'] if e.get('finding') != finding])))
+    for kind, check in (('check', next(k for k in c.harness.rules[rule]['checks'])), ('author', None)):
+        q = p.copy(p.root + kind)
+        q.commit(q.result('RES-self', kind, [(rule, proof, 'PASSED' if check else 'NOT_APPLICABLE', {'finding': finding})], check=check))
+        c.verdict(q, f'a finding answered by the {kind}', 1, 'a finding has no answer')
+    fail = p.result('RES-real', 'review', [(rule, proof, 'FAILED', {'finding': finding})], time='2026-12-30T09:00:00Z')
+    p.commit(fail | p.result('RES-other', 'review', [(rule, proof, 'PASSED', {'finding': finding})], who='session other'))
+    c.verdict(p, 'one reviewer says that the finding is real', 1, 'FAILED', rule)
+    p.commit(p.result('RES-end', 'review', [(rule, proof, 'PASSED', {'finding': finding, 'ends': 'RES-real'})], who='session other'))
+    c.verdict(p, 'a real finding that was then ended', 0)
+
+    p = c.project()
+    p.commit(p.result('RES-old', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=['TASK-000']) | {f'{REG}/tasks/TASK-000.json': task(id='TASK-000', approval_id='APR-003', authors=[REVIEWER])})
+    p.commit(p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-old'})], time='2026-12-30T11:00:00Z'))
+    c.verdict(p, 'the author of the other task ends its breach', 1, 'FAILED', LISTED)
+    p = c.project()
+    p.commit({f'{REG}/findings/FND-001.json': {'id': 'FND-001'}})
+    c.verdict(p, 'a broken record of another kind', 1, 'a check that can block failed')
+    later = c.verdict(c.project(), 'the good project', 0)['due_later'][0]['rule']
+    p = c.project()
+    p.commit(p.result('RES-later', 'author', [(later, c.harness.proofs(later)[0], 'NOT_APPLICABLE', {})]))
+    c.verdict(p, 'a proposal for a rule that is due later', 1, 'unconfirmed proposal', later)
+    rule = 'CQ-CONV-002'
+    p = c.project()
+    p.commit(p.result('RES-conv', 'review', [(rule, c.harness.proofs(rule)[0], 'PASSED', {'versions': c.harness.versions(rule)})]))
+    o = c.verdict(p, 'an answer about the conventions without their version', 0)
+    c.expect('it counts', any('version of the conventions' in x['why'] for x in o['records_not_counted']))
+
+
+@case
 def e7_suppressions(c):
     for label, body in (('a silenced linter', 'const a = 1 // eslint-disable-line no-unused-vars\n'), ('a skipped test', "it.skip('adds', () => {})\n")):
         p = c.empty()
@@ -368,7 +415,7 @@ def e10_broken_harness(c):
         return r.returncode, r.stdout
     code, out = run()
     c.expect('the copy of the harness gives no verdict', code in (0, 1) and out, code)
-    for rel in ('policy/trigger-patterns.json', 'policy/rule-triggers.csv', 'policy/rule-proof-map.csv', '07-checks/check-catalog.md', '03-standards/assessment-pass-conditions.md',
+    for rel in ('policy/trigger-patterns.json', 'policy/rule-triggers.csv', 'policy/rule-proof-map.csv', 'policy/rule-index.json', '07-checks/check-catalog.md', '03-standards/assessment-pass-conditions.md',
                 '06-schemas/rule-result.schema.json', '06-schemas/baseline.schema.json', '06-schemas/common.defs.schema.json'):
         path = os.path.join(kb, rel)
         with open(path, 'rb') as f:
@@ -472,12 +519,16 @@ def e18_owner_decides(c):
     out.commit(files)
     out.commit(out.result('RES-none', 'review', [(i, proof, 'NOT_APPLICABLE', {}) for i in sorted(facet) for proof in c.harness.proofs(i)]))
     c.verdict(out, 'a reviewer leaves out every sign-in rule', 1, 'only the owner')
+    mixed = [i for i in sorted(facet) if rr.rule_triggers(c.harness.rows[i]) & {'every-change', 'application'}] or sorted(facet)[:0]
+    if mixed:
+        out.commit(out.result('RES-more', 'review', [(i, proof, 'PASSED', {}) for i in mixed for proof in c.harness.proofs(i) if proof == REVIEW], time='2026-12-30T11:00:00Z'))
+        c.verdict(out, 'the same, with an answer for rules that apply anyway', 1, 'only the owner')
 
 
 @case
 def e19_only_records_change(c):
     p = c.project()
-    p.commit({f'{REG}/notes.md': 'x\n'} | p.edit(f'{REG}/tasks/{TASK}.json', lambda t: t.update(work_status='VERIFIED', verification_outcome='VERIFIED', evidence_level='VERIFIED_LOCAL', reviewer=REVIEWER)) if False else {'docs/note.md': 'x\n'})
+    p.commit({f'{REG}/notes.md': 'x\n'} | {'docs/note.md': 'x\n'})
     c.verdict(p, 'a commit with only a document', 0)
     p.git('checkout', '-q', 'main')
     p.git('merge', '-q', '--squash', 'work')
@@ -586,6 +637,8 @@ def breaches_do_not_go_away(c):
     q = p.copy(p.root + 'noproof')
     q.commit(ends(REVIEWER, evidence=[{'kind': 'code', 'ref': 'fixed', 'environment': 'source'}]))
     c.verdict(q, 'a breach ended without evidence', 1, 'FAILED', LISTED)
+    q.commit(q.edit(f'{RESULTS}/RES-end.json', lambda r: r['results'][0].update(result='NOT_APPLICABLE', reason='x')))
+    c.verdict(q, 'a breach that does not apply, without evidence', 1, 'FAILED', LISTED)
 
 
 @case
@@ -636,6 +689,12 @@ def approval_and_review(c):
     p = c.project()
     p.commit(p.edit(f'{REG}/tasks/{TASK}.json', lambda t: t.pop('evidence')))
     c.verdict(p, 'no report of applicable rules', 1, 'report of applicable rules')
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{REG}/tasks/{TASK}.json': task(affected_files=['docs/'])})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, {APP: 'one\ntwo\nthree\n'})
+    c.verdict(p, 'a change that adds files to its own task', 1, 'adds these files to its own task', tasks=[TASK])
     for rule in ('GOV-AUTH-011', 'GOV-DOD-009'):
         p = c.project()
         p.commit(c.without(p, rule))
@@ -672,6 +731,8 @@ def connection(c):
     p.commit({path: '{"connected": 1}\n'})
     p.git('checkout', '-q', '-B', 'work')
     c.verdict(p, 'a broken baseline on the main branch', 2)
+    p.commit(c.good.edit(path, lambda b: None))
+    c.verdict(p, 'a broken baseline on the main branch, repaired by the change', 2)
     p.git('checkout', '-q', 'main')
     p.commit({path: None})
     p.git('checkout', '-q', '-B', 'work')

@@ -596,9 +596,11 @@ class Verdict:
         return b'\n'.join(x.rstrip() for x in lines[max(n - 3, 0):n + 4])
 
     def answer(self, finding):
-        """What a reviewer or the owner said about a finding: PASSED (it is none), FAILED or nothing."""
-        said = [x for x in self.entries if x.finding == finding and x.kind in ('review', 'owner') and (not x.why or x.result == 'FAILED')]
-        return 'FAILED' if any(x.result == 'FAILED' for x in said) else 'PASSED' if any(x.result == 'PASSED' for x in said) else ''
+        """What a reviewer or the owner said about a finding: PASSED (it is none), FAILED, waived, or nothing."""
+        open_ = [x for x in self.breaches if x.finding == finding]
+        if open_:
+            return 'waived' if all(x.waiver for x in open_) else 'FAILED'
+        return 'PASSED' if any(x.finding == finding and x.kind in ('review', 'owner') and x.result == 'PASSED' and not x.why for x in self.entries) else ''
 
     def checked(self, rule, proof):
         """Results of this run's own checks for one part of a rule."""
@@ -607,7 +609,8 @@ class Verdict:
         out = []
         for c in self.harness.rules[rule]['checks']:
             for s in self.live.get(c, []):
-                out.append((s if isinstance(s, str) else 'PASSED' if self.answer(s) == 'PASSED' else 'INCONCLUSIVE', c))
+                answer = s if isinstance(s, str) else self.answer(s)
+                out.append((answer or 'INCONCLUSIVE', c))
         return out
 
     # breaches
