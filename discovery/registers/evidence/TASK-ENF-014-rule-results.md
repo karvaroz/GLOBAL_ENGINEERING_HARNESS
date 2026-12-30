@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-014-rule-report.md) was made at commit `36422b0`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-014-rule-report.md) was made at commit `148b439`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation
 
@@ -22,9 +22,9 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Rule | Evidence |
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. Gitleaks on the branch: no leaks |
-| SEC-INPUT-001 | The conventions record is checked field by field against the format before use. 23 invalid samples, a topic given twice, a wrong JSON file, a file nested 200,000 levels deep and a record that is not an object are all reported, not trusted |
-| SEC-INPUT-002 | Links, the path of the record and manifests must stay inside the project after symbolic links are resolved; seven self-test cases. Command names are compared with the names in the manifests; none is run and none reaches a shell. Messages name the place of a problem, never the text of the record |
-| SEC-ERR-001 | A record that cannot be read gives WARN with the reason, never PASS. A malformed record gives FAIL. With no readable manifest the check says that it could not look up the commands |
+| SEC-INPUT-001 | Inputs: the record, the names in the project's manifests and the approval records. The record is checked field by field. Tested: 23 invalid samples, a key given twice, wrong JSON, 200,000 nested levels, a path longer than 4,096 characters, a character that no file name can hold, a `Makefile` with a line of 1.5 million characters. All are reported or passed over, not trusted, and end in seconds. Output is only the place of a problem, never the text of the record |
+| SEC-INPUT-002 | Links, the path of the record and manifests must stay inside the project after symbolic links are resolved; eight self-test cases. Static analysis at `148b439`: [one result](TASK-ENF-014-static-analysis.json), on a line older than this change, settled as no injection. Command names are compared with the names in the manifests; none is run and none reaches a shell. Messages name the place of a problem, never the text of the record |
+| SEC-ERR-001 | A record that cannot be read gives WARN with the reason, never PASS. A malformed record gives FAIL. With no readable manifest the check says that it could not look up the commands. Tested: an unexpected error in this check becomes its own FAIL with the type of the error only, and the other checks still give their results |
 | SEC-BIZ-001 | The misuse that matters is a record that is taken for proof. The PASS message says "this does not show that the code follows it"; an approval that is not found gives WARN; the check stays report-only (self-test) |
 
 ## Analysis complete, findings settled

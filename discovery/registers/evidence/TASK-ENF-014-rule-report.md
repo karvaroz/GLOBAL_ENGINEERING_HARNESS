@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `7ca1c3edeb59` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 62 changed files.
+Compared with commit `205a26197192` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 66 changed files.
 
 ## Technologies
 
@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/policy/trigger-patterns.json`:37, `kb/tools/check_outputs.py`:1515 |
+| `ui` | `kb/policy/trigger-patterns.json`:37, `kb/tools/check_outputs.py`:1529 |
 | `api` | `kb/policy/trigger-patterns.json`:64 |
-| `data` | `kb/06-schemas/conventions.schema.json`, `kb/policy/trigger-patterns.json`:90, `kb/tools/check_outputs.py`:793 and 2 more |
+| `data` | `kb/06-schemas/conventions.schema.json`, `kb/policy/trigger-patterns.json`:90, `kb/tools/check_outputs.py`:771 and 2 more |
 | `auth` | `discovery/gap-register.md`, `kb/00-meta/catalog.json`:188, `kb/policy/domains.csv` and 6 more |
 | `personal-data` | `kb/04-profiles/_profile-template.md`, `kb/04-profiles/browser-javascript.md`, `kb/04-profiles/claude-code.md` and 9 more |
 | `legal` | `kb/policy/trigger-patterns.json`:197 |
@@ -40,7 +40,7 @@ A trigger decides which rules apply.
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
-| `removal` | `README.md`, `discovery/gap-register.md`, `discovery/registers/tasks/TASK-ENF-014.json` and 23 more |
+| `removal` | `README.md`, `discovery/conventions-pack.md`, `discovery/gap-register.md` and 24 more |
 | `new-infrastructure` | `kb/policy/trigger-patterns.json`:297 |
 | `significant-decision` | `discovery/decision-log.md` |
 | `several-languages` | `kb/tools/fixtures/conventions/valid-several-languages.json`:19 |
@@ -78,9 +78,13 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 2 files. A person must say which triggers they need, if any.
+No pattern matches 6 files. A person must say which triggers they need, if any.
 
 - `README.md`
+- `discovery/conventions-pack.md`
+- `discovery/registers/evidence/TASK-ENF-014-planted-faults.json`
+- `discovery/registers/evidence/TASK-ENF-014-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-014-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-014-trial-record.md`
 
 ## Changed files and what each one raised
@@ -90,8 +94,12 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | File | Triggers |
 |---|---|
 | `README.md` | removal |
+| `discovery/conventions-pack.md` | removal |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/gap-register.md` | auth, removal |
+| `discovery/registers/evidence/TASK-ENF-014-planted-faults.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-014-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-014-rule-results.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-014-trial-record.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-014.json` | ai, planning, removal |
 | `kb/00-meta/catalog.json` | auth, ai, backend, harness |
@@ -165,7 +173,7 @@ None.
 | Trigger | In or near changed text | Found in | Marked rules |
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
-| `ui` | yes | `kb/tools/check_outputs.py`:1515 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
+| `ui` | yes | `kb/tools/check_outputs.py`:1529 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
 | `api` | no | `kb/policy/trigger-patterns.json`:64 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | yes | `kb/06-schemas/conventions.schema.json` | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `discovery/gap-register.md` | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |

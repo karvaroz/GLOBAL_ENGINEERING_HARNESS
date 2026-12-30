@@ -56,7 +56,9 @@
     "kb/tools/fixtures/conventions/",
     "discovery/gap-register.md",
     "discovery/registers/evidence/",
-    "discovery/registers/tasks/TASK-ENF-014.json"
+    "discovery/registers/tasks/TASK-ENF-014.json",
+    "discovery/registers/evidence/TASK-ENF-014-planted-faults.json",
+    "discovery/registers/evidence/TASK-ENF-014-static-analysis.json"
   ],
   "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected. The format is the one in section 9 of the approved pack. The texts are DESIGN-CONV-001, approved in APR-ENF-016; that approval does not allow this task to start.",
   "deliverables": [
@@ -95,13 +97,13 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-014-rule-report.md, made at 36422b0",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-rule-report.md, made at 148b439",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-014-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py, all parts, 2026-12-30",
+      "ref": "kb_check.py, all parts, at 148b439, 2026-12-30",
       "environment": "local",
       "description": "29 pass, 0 fail, 2 warnings that were there before; every self-test passes"
     },
@@ -109,7 +111,7 @@
       "kind": "command_output",
       "ref": "check_outputs.py, self-test of the conventions record, 2026-12-30",
       "environment": "local",
-      "description": "25 samples and 42 further cases as expected. 32 faults planted in the check: the first run missed 8; after more samples and cases all are noticed"
+      "description": "25 samples and all further cases as expected. 48 planted faults (discovery/registers/evidence/TASK-ENF-014-planted-faults.json): all are noticed"
     },
     {
       "kind": "command_output",
@@ -122,6 +124,12 @@
       "ref": "discovery/registers/evidence/TASK-ENF-014-trial-record.md",
       "environment": "local",
       "description": "Trial record for the starter in a temporary copy"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-static-analysis.json",
+      "environment": "local",
+      "description": "Semgrep at 148b439: one result on an older line, settled"
     }
   ]
 }
