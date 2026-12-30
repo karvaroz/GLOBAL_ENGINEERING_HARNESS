@@ -61,21 +61,21 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 689107e",
+      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 024ebe4",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "check_outputs.py self-test at 689107e, 2026-12-30",
+      "ref": "check_outputs.py self-test at 024ebe4, 2026-12-30",
       "environment": "local",
       "description": "Passes, with a case for every row of section 4 of the proposal. 38 faults planted in the changed functions: all caught, among them those that the self-test of TASK-ENF-018 had missed and that can still occur"
     },
     {
       "kind": "command_output",
-      "ref": "the last 14 merges to main, each with its own rules and the check of 689107e, in temporary copies, 2026-12-30",
+      "ref": "the last 15 merges to main, each with its own rules and the check of 024ebe4, in temporary copies, 2026-12-30",
       "environment": "local",
-      "description": "0 refused, 12 pass, 2 warn for tasks from before D-124"
+      "description": "0 refused, 13 pass, 2 warn for tasks from before D-124"
     },
     {
       "kind": "command_output",
@@ -93,7 +93,7 @@
     {
       "item": "U1 Acceptance criteria met with evidence",
       "status": "NOT_MET",
-      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4 is open: step 1 has run on pull requests 28, 29 and 30; the owner decides whether they count and whether the counts are accepted"
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4 is open: step 1 has run on pull requests 28, 29 and 30; the owner decides whether they count and whether the counts are accepted. Also open: the conventions record that CQ-CONV-001 asks for before this task is approved in content (APR-ENF-025), but not in the repository yet"
     },
     {
       "item": "U2 Linked (GOV-TRC-003)",
@@ -153,7 +153,7 @@
     {
       "item": "U13 Report of applicable rules attached",
       "status": "MET",
-      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 689107e. Independent AI reviewer, separate read-only session, at 06bd605: a new run differs only in the folder name; the open points are confirmed"
+      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 024ebe4. Independent AI reviewer, separate read-only session, at 06bd605: a new run differs only in the folder name; the open points are confirmed"
     },
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",

@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `b36585bfd0b4` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `ffa5f908ea54` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
 
 ## Technologies
 
@@ -129,15 +129,15 @@ None.
 
 ## Rules that apply, by area
 
-289 of 463 mandatory rules apply.
+293 of 467 mandatory rules apply.
 
 | Area | Rules | No check | Reports only | Can block |
 |---|---|---|---|---|
 | authority and approval gates | 10 | 4 | 1 | 5 |
 | classification vocabularies | 5 | 2 | 0 | 3 |
-| definition of done | 7 | 6 | 1 | 0 |
+| definition of done | 10 | 9 | 1 | 0 |
 | evidence and verification model | 13 | 7 | 0 | 6 |
-| exceptions and waivers | 3 | 1 | 1 | 1 |
+| exceptions and waivers | 4 | 2 | 1 | 1 |
 | operating principles | 17 | 10 | 4 | 3 |
 | ssot registry | 4 | 3 | 0 | 1 |
 | traceability model | 6 | 1 | 1 | 4 |
@@ -177,7 +177,7 @@ None.
 | claude code | 3 | 3 | 0 | 0 |
 | github actions | 7 | 4 | 3 | 0 |
 | php composer | 12 | 4 | 8 | 0 |
-| **All** | 289 | 212 | 42 | 35 |
+| **All** | 293 | 216 | 42 | 35 |
 
 "Can block" means that a linked check exists and can stop work. It may cover only part of its rule, and it was not run here.
 
@@ -221,6 +221,9 @@ Result of every rule: not proven here.
 | GOV-DOD-007 | every-change | independent review + executed test + owner approval | before done | no check |
 | GOV-DOD-008 | every-change | validated record + independent review | before done | no check |
 | GOV-DOD-009 | every-change | validated record + independent review | before done | reports only |
+| GOV-DOD-010 | every-change | automatic check + independent review | before done | no check |
+| GOV-DOD-011 | every-change | automatic check + independent review | before done | no check |
+| GOV-DOD-012 | every-change | automatic check + independent review | before done | no check |
 
 ### evidence and verification model
 
@@ -245,6 +248,7 @@ Result of every rule: not proven here.
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
 | GOV-EXC-001 | every-change | owner approval + validated record | before done | can block |
+| GOV-EXC-008 | every-change | automatic check + independent review + owner approval | before done | no check |
 | GOV-EXC-002 | every-change | automatic check + validated record | before done | reports only |
 | GOV-EXC-005 | every-change | automatic check | before done | no check |
 

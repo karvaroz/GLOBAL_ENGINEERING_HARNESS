@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-019-rule-report.md) was made at commit `689107e58911075e50943bcb7368be58f6a79172`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0. The earlier report was replaced after the first review.
+[The report](TASK-ENF-019-rule-report.md) was made at commit `024ebe430570c15614f3dd01dd7032b357ddc9f2`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0. It replaces two earlier ones: from before the first review, and from before main was brought in with D-137.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation --trigger bug-fix
 
