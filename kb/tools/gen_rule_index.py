@@ -469,6 +469,13 @@ def self_test(kb=os.path.dirname(HERE)):
         new_rule('gap and question together', 1, 'either a review question', 'Is every fence green?,APR-T-1,TASK-T-1,2026-12-01')
         new_rule('empty row', 1, 'either a review question', ',,,')
         new_rule('two rows', 1, 'more than one row', 'Is every fence green?,,,\nGOV-PRIN-999,Is every fence green?,,,')
+        before = {rel: text(rel) for rel in (prin, pmap, INDEX)}
+        put(prin, before[prin].replace('### GOV-PRIN-006 · SHOULD', '### GOV-PRIN-006 · MUST'))
+        put(pmap, before[pmap].replace('\nGOV-PRIN-006,SHOULD,', '\nGOV-PRIN-006,MUST,'))
+        generate()
+        expect('recommended rule made mandatory', 1, 'GOV-PRIN-006: ' + missing)
+        for rel, old in before.items():
+            put(rel, old)
         plant('mechanism for an unknown rule', MECHANISMS, '\n', '\nGOV-PRIN-998,Is it?,,,\n', 1, 'unknown rule')
         ten = ' '.join(next(r['statement'] for r in kc.parse_rules(kc.parse_front_matter(text(prin))[1]) if r['id'] == 'GOV-PRIN-002').split()[:12]).replace(',', '')
         plant('rule text copied into a data file', MECHANISMS, '\n', f'\nGOV-PRIN-002,{ten}?,,,\n', 1, 'ten words of its text')
