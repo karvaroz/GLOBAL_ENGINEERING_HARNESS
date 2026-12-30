@@ -62,7 +62,7 @@
     "A session that was open before the merge keeps the old routing"
   ],
   "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
-  "work_status": "IN_REVIEW",
+  "work_status": "BLOCKED",
   "design_approval_id": "APR-GPE-001",
   "approval_id": "APR-GPE-001",
   "owner": "implementing agent",
@@ -100,9 +100,44 @@
   ],
   "dod": [
     {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c480871: all five met"
+    },
+    {
       "item": "U2 Linked (GOV-TRC-003)",
       "status": "MET",
       "note": "REQ-GPE-001 to 003; DESIGN-GPE-001 and TASK-GPE-001 under APR-GPE-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "NOT_MET",
+      "note": "Independent AI reviewer, separate read-only session, at c480871: changes requested in the general pass (F1); security pass approves with comments"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "NOT_MET",
+      "note": "Independent AI reviewer, separate read-only session, at c480871: not verified while F1 and the auth row are open"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb_check.py: 28 pass, 0 fail, 3 warnings, run by the author and by the reviewer. Not yet run on GitHub"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c480871: no rule or file removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c480871: no rule weakened"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c480871: Gitleaks found no leaks"
     },
     {
       "item": "U9 Documentation updated",
@@ -118,6 +153,27 @@
       "item": "U11 Limitations reported",
       "status": "MET",
       "note": "Pack section 7 and the decision log: no pilot, nothing enforced by a program, the scope decision has no rule behind it"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "NOT_MET",
+      "note": "Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md. One PASSED, one BLOCKED (REQ-ENG-003), 61 NOT_APPLICABLE. The auth row waits for the owner"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at a7b3d0e; reproduced by the reviewer at c480871"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Acceptance criteria of this record; kb_check.py covers the structure, not whether the playbook works on a product"
     }
-  ]
+  ],
+  "blocker": "The owner's decision on the corrected wording after the first review (F1 to F8), and on the auth row of the results file",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-30)"
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-30)",
+  "review_outcome": "CHANGES_REQUESTED"
 }

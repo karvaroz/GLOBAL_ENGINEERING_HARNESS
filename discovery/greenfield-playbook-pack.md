@@ -97,10 +97,29 @@ The six outcomes are REQUIREMENT, DESIGN_INPUT, CONTEXT, DEFERRED, REJECTED and 
 ## 7. Not covered
 
 - **Not piloted.** The planned starter (D-65) has no remote and no vetted commit in K111, so a pilot cannot rely on it yet.
-- Nothing new is enforced by a program. The scope decision is a completion criterion without a rule behind it, and is recorded as a gap.
+- Nothing new is enforced by a program. The scope decision is a completion criterion without a rule behind it, and is recorded as a gap. (Corrected after the first review: it is mapped to REQ-ENG-005, with the confirmation itself marked as not covered. The recorded gap is the criterion about technology profiles.)
 - REQ-ENG-011 depends on a reader deciding what counts as a statement. The reviewer samples the originals; it does not prove that the register is complete.
 - The inbox gap about business analysis before design is closed only for new products.
 
 ## 8. If approved
 
 The approval has to name G1 to G6 (or a part) and an end date. Then, in this order: a task and approval record; the texts applied word for word; the two generators; the full check; a review by a session that did not write this; a pull request; and the merge, for which you are asked separately. After the merge, the global copy that every session loads is generated again.
+
+## 9. Corrections after the first review (G7)
+
+**Outcome:** waiting for the owner. Nothing of this section is applied.
+
+A reviewer who did not write the change confirmed that the approved texts were applied word for word, and asked for changes in the wording itself. **Exact text:** [review-corrections.patch](greenfield-playbook-edits/review-corrections.patch), SHA-256 `ecf4f270009461cdf5663450bad0b1a5dc25f285251cc8fcea47149f4bb06a45`, made on top of the applied texts. `kb_check.py` on the result: 28 pass, 0 fail, 3 warn, 0 info, 0 n/a.
+
+| Finding | Today | Corrected |
+|---|---|---|
+| F1, blocking | Stage 8 may ask to deploy with release gates unmet | It may not ask while a gate is unmet, unless a valid waiver covers it. The answer is recorded as an approval before anyone deploys |
+| F2 | "Start the rollback plan" reads as something the agent does | The agent tells the person the plan names and recommends; that person decides |
+| F3 | Stage 8 alone cannot meet the completion criteria | The criteria of stages that did not run are NOT_APPLICABLE with the reason; the playbook also lists the mode of existing products |
+| F4 | A row in the delivery record could pass for an approval | Each session checks the approval in the register; the owner's words alone count only for the scope decision |
+| F5 | "Read every document in full" also covered files with secrets; statements could carry names | Files with secrets are not read; personal data is replaced in the statements |
+| F6 | No playbook makes the source register for a new module | K083 step 0 calls stage 1 of K119. K083 becomes 6.0.0 instead of 5.1.0 |
+| F7 | Two files for release gates | T15 uses the project's checklist from K076 and links to it |
+| F8 | Small contradictions | Stage 6 gate named as the procedure has it; fixed technologies are asked about in stage 2; the profile check stays in K083; K084 names the deployment gate; K071 runs in its audit mode |
+
+**Recommended:** approve G7 as one decision. Without F1, the change does not pass its review.

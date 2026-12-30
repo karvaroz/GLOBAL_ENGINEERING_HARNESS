@@ -2577,7 +2577,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Item | Done |
 |---|---|
 | G1 Playbook | K119, eight stages. Stages 1, 2 and 8 are its own; the others run K070, K083, K080, K076, K077, K082 and K071 in a fixed order |
-| G2 Scope decision | The owner confirms the product definition before system design begins. No rule stands behind it: its completion criterion is recorded as a gap |
+| G2 Scope decision | The owner confirms the product definition before system design begins. Its completion criterion is mapped to REQ-ENG-005, which does not cover the scope confirmation itself. The criterion recorded as a gap is the one about technology profiles |
 | G3 Rule | REQ-ENG-011 (MUST): every statement in supplied material has one outcome. Six values in K013, `SRC-` IDs in K016. Its proof is a review question; no program checks it |
 | G4 Order | For a new product: K083 steps 0 to 2, then K080 stages A to B, then K083 steps 3 to 8 |
 | G5 Release | Stage 8 of K119 also runs alone, for a release of an existing product |

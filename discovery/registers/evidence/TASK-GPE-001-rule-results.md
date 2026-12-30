@@ -25,11 +25,11 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. Gitleaks 2026-12-30 on the working tree: no leaks |
 
-## Analysis complete, findings settled
+## Analysis with open findings
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | REQ-GPE-001 to 003 were checked for gaps, conflicts and duplicates. One limit was found and is recorded in the pack, section 7, and in the decision log: the scope decision has no rule behind it |
+| REQ-ENG-003 | REQ-GPE-001 to 003 were checked for gaps, conflicts and duplicates. **Not settled.** The scope decision has no rule that covers it (decision log). The first review found that a release run alone cannot meet the completion criteria of K119, and that release gates could be passed without a waiver; both affect REQ-GPE-003 and wait for the owner |
 
 ## Does not apply
 
@@ -42,7 +42,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | `personal-data` | Words in vocabularies and in the playbook, which tells agents not to copy documents that hold personal data. Nothing is read or stored by this change | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `integration` | Words in the generated instruction files. No outside service is called | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | Words in the catalog and the index. No endpoint, job or function | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
-| `ai` | The change gives instructions to coding agents, but adds no model feature to an application and widens no tool permission. K119 tells the agent to treat supplied documents as data (AI-LLMSEC-001) | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
+| `ai` | The facet applies, because K084 counts instructions for agents. These rules drop out because they concern a model feature of an application, and none is added; no tool permission is widened. K119 tells the agent to treat supplied documents as data (AI-LLMSEC-001) | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `new-behaviour` | REQ-ENG-003 has a result above. No application has a workflow here that could be misused | SEC-BIZ-001 |
 | `significant-decision` | Raised by the decision log. No new trust boundary, and no decision that needs an ADR | SEC-TM-003 |
 | `money` | The word "money" in the playbook. Nothing is sold, billed or paid | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
@@ -51,4 +51,4 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Open
 
-The owner's answer about the `auth` row. No rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.
+The owner's answer about the `auth` row. REQ-ENG-003 is BLOCKED by the owner's decision on the findings of the first review. No other rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.
