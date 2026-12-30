@@ -6,9 +6,9 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 7.0.0
+version: 7.0.1
 owner: kb-maintainer
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
 sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124]
@@ -160,7 +160,7 @@ Load only the rows that apply. Several usually do. A facet applies when the chan
 | `ai` | A model or agent feature; or agent instructions, skills or tool permissions | K054 |
 | `delivery` | CI, hosting, deployment or monitoring | K048, K049, K026, K047 |
 | `dependency` | A new, upgraded or removed package | K037, K087 |
-| `stack` | A technology that has a profile | The matching one: K060 Supabase/PostgreSQL, K062 GitHub Actions, K063 PHP/Composer, K064 Vercel, K065 Next.js, K113 Claude Code |
+| `stack` | A technology that has a profile | The matching one: K060 Supabase/PostgreSQL, K062 GitHub Actions, K063 PHP/Composer, K064 Vercel, K065 Next.js, K066 browser JavaScript without a framework or build step, K113 Claude Code |
 
 ### Technologies without a profile
 

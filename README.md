@@ -208,7 +208,7 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 90 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **504 approved rules: 442 MUST and 62 SHOULD**.
+The KB has 91 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **519 approved rules: 456 MUST and 63 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
@@ -216,7 +216,7 @@ The KB has 90 catalogued artifacts, each with a permanent `K###` ID in [`catalog
 | 1 Governance | `01-governance` | 8 | 87 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
 | 3 Standards | `03-standards` | 29 | 279 | Rules by engineering domain |
-| 4 Profiles | `04-profiles` | 7 | 76 | Rules by technology |
+| 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
 | 6 Schemas | `06-schemas` | 14 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
@@ -279,10 +279,10 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 
 | Class | Meaning | Rules |
 |---|---|---:|
-| `E-DET` | A machine can decide pass or fail | 90 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 209 |
-| `E-TOOL` | A tool finds candidates and a person or agent judges them | 47 |
-| `E-JUDG` | Needs expert judgment | 158 |
+| `E-DET` | A machine can decide pass or fail | 91 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 212 |
+| `E-TOOL` | A tool finds candidates and a person or agent judges them | 51 |
+| `E-JUDG` | Needs expert judgment | 165 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -745,6 +745,7 @@ A profile adds rules for one technology and may only make the general rules stri
 | [K063 PHP / Composer](kb/04-profiles/php-composer.md) | 14 |
 | [K064 Vercel](kb/04-profiles/vercel.md) | 13 |
 | [K065 Next.js](kb/04-profiles/nextjs.md) | 15 |
+| [K066 Browser JavaScript](kb/04-profiles/browser-javascript.md) | 15 |
 | [K113 Claude Code](kb/04-profiles/claude-code.md) | 5 |
 
 [K061](kb/04-profiles/_profile-template.md) is the template and has 4 rules about profiles themselves. A project on another stack still gets every general rule.
@@ -844,7 +845,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 504, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 519, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.

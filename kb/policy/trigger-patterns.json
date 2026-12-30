@@ -7,7 +7,7 @@
     "scope: project": "looks at every file of the project, not only the changed ones",
     "always, change": "raised by the run or by the kind of change, not by a pattern",
     "declared_only": "files cannot show it; the value says why",
-    "covered_by": "when that trigger is raised, its profile covers the technology, and the report asks to confirm it",
+    "covered_by": "when one of these triggers is raised, its profile covers the technology, and the report asks to confirm it",
     "weak": "says little more than the file type. Code that only weak triggers explain is listed for a person to check",
     "reads_text": "searches the content of text documents too"
   },
@@ -359,6 +359,13 @@
       ],
       "scope": "project"
     },
+    "stack:browser-js": {
+      "content": [
+        "(?-i:<script)\\b(?![^>]{0,300}([\"']\\.?/src/|/_next/))[^>]{0,300}\\.m?js\\b",
+        "(?-i:<script)\\b[^>]{0,300}>[^<]{0,300}\\b(document|window|localStorage)\\."
+      ],
+      "scope": "project"
+    },
     "stack:claude-code": {
       "paths": [
         "(^|/)\\.claude/",
@@ -574,11 +581,27 @@
       "trigger": "stack:claude-code"
     },
     {
-      "name": "JavaScript or TypeScript outside Next.js",
+      "name": "Browser JavaScript without a framework",
+      "trigger": "stack:browser-js"
+    },
+    {
+      "name": "JavaScript outside Next.js",
       "paths": [
-        "\\.([cm]?[jt]s|[jt]sx)$"
+        "\\.[cm]?js$"
       ],
-      "covered_by": "stack:nextjs"
+      "covered_by": [
+        "stack:nextjs",
+        "stack:browser-js"
+      ]
+    },
+    {
+      "name": "TypeScript or JSX outside Next.js",
+      "paths": [
+        "\\.([cm]?ts|[jt]sx)$"
+      ],
+      "covered_by": [
+        "stack:nextjs"
+      ]
     },
     {
       "name": "Python",
@@ -753,7 +776,9 @@
       "paths": [
         "\\.(sql|psql)$"
       ],
-      "covered_by": "stack:supabase"
+      "covered_by": [
+        "stack:supabase"
+      ]
     },
     {
       "name": "Java or Kotlin build (Maven, Gradle)",
@@ -766,7 +791,9 @@
       "packages": [
         "^react$"
       ],
-      "covered_by": "stack:nextjs"
+      "covered_by": [
+        "stack:nextjs"
+      ]
     },
     {
       "name": "Vue",
@@ -917,7 +944,9 @@
       "packages": [
         "^(pg|postgres|psycopg[\\w-]*|asyncpg)$"
       ],
-      "covered_by": "stack:supabase"
+      "covered_by": [
+        "stack:supabase"
+      ]
     },
     {
       "name": "DynamoDB",

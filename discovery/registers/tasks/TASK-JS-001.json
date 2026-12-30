@@ -1,0 +1,60 @@
+{
+  "id": "TASK-JS-001",
+  "title": "Technology profile for browser JavaScript without a framework",
+  "objective": "Work on pages with plain browser JavaScript has rules for that technology, and the report of applicable rules recognises it",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "An approved bug fix (TASK-VSES-03 of the volunteer application) waits for this profile",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-006"
+  ],
+  "affected_files": [
+    "README.md",
+    "discovery/browser-javascript-profile-pack.md",
+    "discovery/decision-log.md",
+    "discovery/gap-register.md",
+    "discovery/registers/approvals/APR-JS-001.json",
+    "discovery/registers/tasks/TASK-JS-001.json",
+    "discovery/registers/evidence/TASK-JS-001-rule-report.md",
+    "discovery/registers/evidence/TASK-JS-001-rule-results.md",
+    "docs/qa/requirements-traceability.md",
+    "kb/00-meta/README.md",
+    "kb/00-meta/catalog.json",
+    "kb/04-profiles/_profile-template.md",
+    "kb/04-profiles/browser-javascript.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/08-references/external-standards-map.md",
+    "kb/08-references/tooling-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-triggers.csv",
+    "kb/policy/trigger-patterns.json",
+    "kb/tools/rule_report.py"
+  ],
+  "proposed_solution": "New profile K066 with 15 rules, as in discovery/browser-javascript-profile-pack.md. New trigger stack:browser-js, raised by script tags in the project's pages. The report accepts more than one covering profile for a technology.",
+  "acceptance_criteria": [
+    "K066 holds the 15 approved rules with the approved wording",
+    "Every fact in a rule is supported by the source it names",
+    "No rule relaxes a universal rule",
+    "A project whose pages load plain scripts gets the profile; a Next.js page, a page of a build tool and server JavaScript do not raise it",
+    "TypeScript and Node.js stay reported as without a profile",
+    "Only the approved files change, besides the records of the work"
+  ],
+  "tests": [
+    "rule_report.py --self-test: eight new cases for the trigger and the covering profile",
+    "Report run on the waiting fix"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Built Next.js pages in a repository, or script tags in test files, can raise the trigger by mistake",
+    "The self-test of rule_report.py is also edited by open work on another branch"
+  ],
+  "regression_risk": "Low: the report command changes only in how it reads covering profiles",
+  "work_status": "IN_REVIEW",
+  "approval_id": "APR-JS-001",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-30 (browser-js-profile)",
+  "interface_change": "NONE"
+}

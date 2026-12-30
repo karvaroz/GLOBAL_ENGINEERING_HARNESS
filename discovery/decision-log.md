@@ -2318,3 +2318,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | It only warns. K100 lists what it cannot see. Other projects need the same step in their own workflow. Some records with a field of the wrong type stop the whole checker, as before; the workflow then says "not checked" |
 | Correction | The record of TASK-ENF-005 said that four wordings were offered and declined. Three were, with the pointer in K024. The fourth, on squash merges, was mentioned but not recommended |
 | Evidence basis (AI-INSTR-004) | `trial`: the rough version on past merges. That warnings change what agents do is unproven |
+
+## D-NEXT — Browser JavaScript profile, K066 (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** «Write a profile first», the answer of 2026-12-30 when TASK-VSES-03 of the volunteer application met a technology without a profile; [approval pack](browser-javascript-profile-pack.md), `TASK-JS-001` · **Decision:** approved in full, "Until 31 Jan 2027", recorded as APR-JS-001 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Profile | K066 with 15 rules, 14 of them mandatory, all `origin: new`: CQ-JS-001, FE-JS-001 to -004, SEC-JS-001 to -007, UX-JS-001 and -002, QA-JS-001 |
+| Scope | JavaScript that browsers run as written. TypeScript, Node.js and frameworks are left out |
+| Trigger | `stack:browser-js`, raised by script tags. "JavaScript or TypeScript outside Next.js" is now two entries, so that TypeScript keeps being reported as without a profile |
+| Report command | A technology can name more than one covering profile |
+| Checks | No new ones. The rules use checks that K100 already has |
+| Versions | K066 1.0.0; K061 1.0.3, K084 7.0.1, K111 1.10.2 and K110 1.3.1 (PATCH) |
+| Limits | Section 6 of the pack |
+| Evidence basis (AI-INSTR-004) | `observed`: a task stopped at the missing profile. That the profile improves the code agents write is unproven |
