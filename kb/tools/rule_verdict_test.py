@@ -907,12 +907,17 @@ def r1_authors_and_approvers(c):
     c.verdict(p, 'an approval that has not started', 1, 'the task has no valid approval')
     p = c.empty()
     p.git('checkout', '-q', 'main')
-    p.commit(p.result('RES-old', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(OTHER,)) | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003')})
+    p.commit(p.result('RES-old', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(OTHER,)) | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003', work_status='NOT_STARTED')})
     p.git('checkout', '-q', '-B', 'work')
     add_change(p, WORD)
     answer_all(p)
+    before = p.copy(p.root + 'before')
     p.commit(p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-old'})], who=AUTHOR, tasks=(OTHER,), time='2026-12-30T11:00:00Z'))
     c.verdict(p, 'the author ends an old breach under its old task', 1, 'FAILED', LISTED, tasks=[TASK])
+    for who, code in (('session before', 1), (REVIEWER, 0)):
+        q = before.copy(p.root + who.replace(' ', ''))
+        q.commit(q.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-old'})], who=who, time='2026-12-30T11:00:00Z'))
+        c.verdict(q, f'{who} ends an old breach', code, 'FAILED' if code else None, LISTED if code else None, tasks=[TASK])
 
 
 @case
@@ -990,6 +995,11 @@ def r4_what_a_check_can_say(c):
     p = c.project()
     p.commit({'src/key.txt': f'key = {SECRET}\n'} | c.without(p, 'GOV-PRIN-017', 'automatic check'))
     _, o, _ = p.run()
+    rule = 'GOV-TRC-001'  # not marked; its check can block, and finds nothing to look at in this project
+    c.expect(f'{rule} is marked now, so this case shows nothing', rule not in c.harness.decided and 'can block' in c.harness.rules[rule]['checks'].values())
+    q = c.project()
+    q.commit(c.without(q, rule, 'validated record'))
+    c.verdict(q, 'a rule that is decided because its check can block', 1, 'NOT_RUN', rule)
     c.expect('one of two checks passes the rule', not any(x['rule'] == 'GOV-PRIN-017' and x['proof'] == 'automatic check' and x['state'] == 'PASSED' for x in o['results']))
 
 
