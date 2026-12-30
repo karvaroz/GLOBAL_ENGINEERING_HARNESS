@@ -1,6 +1,6 @@
 # TASK-ENF-010: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a generator and its index of every rule and completion criterion, two data files, and the blocking check CHK-KB-RULE-INDEX. The answers are the author's proposal until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a generator and its index of every rule and completion criterion, two data files, and the blocking check CHK-KB-RULE-INDEX. The independent reviewer confirmed the answers at `c0117a5`.
 
 ## Report of applicable rules
 
