@@ -62,7 +62,7 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-JS-001-rule-report.md, made at 8b2f1e7f20a509f498233338a88f4738bbe14a6e",
+      "ref": "discovery/registers/evidence/TASK-JS-001-rule-report.md, made at 624038b7b8a59549d6718172c8645bd6fbef835c",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-JS-001-rule-results.md"
     }
