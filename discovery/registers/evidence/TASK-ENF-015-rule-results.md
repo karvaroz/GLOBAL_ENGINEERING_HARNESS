@@ -13,10 +13,11 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | Paths that no pattern explains | README, the pack, the requirements table and a list with the evidence. They describe the change; they need no other trigger |
-| Conventions record (CQ-CONV-001) | This repository has none yet. The owner approved one on 2026-12-30; it enters with TASK-ENF-016, the first task that adds a program. This change adds rule texts, formats and samples, and alters three lines of one program and one of its test cases, in the style that the approved record describes |
+| Conventions record (CQ-CONV-001) | This repository has none yet. The owner approved one on 2026-12-30; it enters with TASK-ENF-016, the first task that adds a program. This change adds rule texts, formats and samples, and alters five lines of one program, one of them in its self-test, in the style that the approved record describes |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE) and `delegation` (reviewer agents). `harness` was detected |
 | `removal` was detected | Lines were replaced in documents and data, as approved. No file, function, check or rule is removed |
 | `exception` and `assessment` were detected | `exception`: the texts about waivers and the samples of the baseline. No waiver is created or changed. `assessment`: the word "finding" in names of samples |
+| `several-languages` was detected | A sample record of TASK-ENF-014 lists three languages. This repository has English only |
 
 ## Passed
 
