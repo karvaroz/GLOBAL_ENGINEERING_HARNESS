@@ -1,0 +1,197 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/check_outputs.py; conventions_self_test must report each one or stop with an error",
+ "faults": [
+  {
+   "old": "if len(out) != len(pairs):",
+   "new": "if False:"
+  },
+  {
+   "old": "return isinstance(v, str) and bool(v.strip())",
+   "new": "return isinstance(v, str)"
+  },
+  {
+   "old": "(empty_ok or bool(v)) and all",
+   "new": "all"
+  },
+  {
+   "old": "out.extend(f'{where}: no {k}' for k in required if k not in item)",
+   "new": "pass"
+  },
+  {
+   "old": "if set(item) - set(required) - set(optional):",
+   "new": "if False:"
+  },
+  {
+   "old": "if not is_text(item['not_applicable']):",
+   "new": "if False:"
+  },
+  {
+   "old": "if 'paths' in item and not text_list(item['paths']):",
+   "new": "if False:"
+  },
+  {
+   "old": "(type(rec['version']) is not int or rec['version'] < 1)",
+   "new": "False"
+  },
+  {
+   "old": "if 'approval_id' in rec and not is_text(rec['approval_id']):",
+   "new": "if False:"
+  },
+  {
+   "old": "if set(topics) - set(CONVENTION_TOPICS):",
+   "new": "if False:"
+  },
+  {
+   "old": "            out.append(f'topic {t} is missing')\n",
+   "new": "            pass\n"
+  },
+  {
+   "old": "if not isinstance(entry, list) or not entry:",
+   "new": "if not isinstance(entry, list):"
+  },
+  {
+   "old": "if ('convention' in item) == ('link' in item):",
+   "new": "if ('convention' in item) and ('link' in item):"
+  },
+  {
+   "old": "if ('convention' in item) == ('link' in item):",
+   "new": "if not (('convention' in item) or ('link' in item)):"
+  },
+  {
+   "old": "if 'source' in item and item['source'] not in ('code', 'profile', 'owner'):",
+   "new": "if False:"
+  },
+  {
+   "old": "if item.get('source') == 'code' and 'evidence' not in item:",
+   "new": "if False:"
+  },
+  {
+   "old": "if k in item and not (text_list(item[k], empty_ok) and all(rx.fullmatch(x) for x in item[k])):",
+   "new": "if False:"
+  },
+  {
+   "old": "if k in item and not (isinstance(item[k], str) and rx.fullmatch(item[k])):",
+   "new": "if False:"
+  },
+  {
+   "old": "if not isinstance(locale, list) or not locale:",
+   "new": "if not isinstance(locale, list):"
+  },
+  {
+   "old": "not inside(root, i['link'].split('#')[0])",
+   "new": "not os.path.exists(os.path.join(root, i['link'].split('#')[0].replace('\\0','')))"
+  },
+  {
+   "old": "not inside(root, i['link'].split('#')[0])",
+   "new": "not inside(root, i['link'])"
+  },
+  {
+   "old": "and zone != 'user' and zone not in zones",
+   "new": "and False"
+  },
+  {
+   "old": "or '=' in left or re.match(r':{0,2}=', right)",
+   "new": "or False"
+  },
+  {
+   "old": "for where, c in wanted if c not in names]",
+   "new": "for where, c in wanted if False]"
+  },
+  {
+   "old": "            warns.append(f'{len(wanted)} command(s)",
+   "new": "            str(f'{len(wanted)} command(s)"
+  },
+  {
+   "old": "rec['approval_id'] not in approvals:",
+   "new": "False:"
+  },
+  {
+   "old": "'FAIL' if errs else 'WARN' if warns else 'PASS', f'{rel}: ' + (\n        '; '.join(found[:20]) + more if found else 'the record",
+   "new": "'WARN' if found else 'PASS', f'{rel}: ' + (\n        '; '.join(found[:20]) + more if found else 'the record"
+  },
+  {
+   "old": "except (json.JSONDecodeError, RecursionError):\n        text = None",
+   "new": "except json.JSONDecodeError:\n        text = None"
+  },
+  {
+   "old": "text = read_text(os.path.join(root, rel)) if inside(root, rel) else None\n    try",
+   "new": "text = read_text(os.path.join(root, rel))\n    try"
+  },
+  {
+   "old": "text = read_text(p) if inside(root, os.path.relpath(p, root)) else None",
+   "new": "text = read_text(p)"
+  },
+  {
+   "old": "            out.extend(f'{where}: {k} is empty' for k in ('convention', 'link', 'evidence', 'check') if k in item and not is_text(item[k]))\n",
+   "new": ""
+  },
+  {
+   "old": "        conventions_check(rep, root, conventions_record, approvals)\n",
+   "new": "        pass\n"
+  },
+  {
+   "old": "    if sum(len(x) for x in parts) > MAX_PATH:\n        return False\n    try:\n        p =",
+   "new": "    try:\n        p ="
+  },
+  {
+   "old": "    except ValueError:  # a null byte, or a character that no file name can hold\n        return False",
+   "new": "    except KeyError:\n        return False"
+  },
+  {
+   "old": "    except Exception as e:  # a report-only check never",
+   "new": "    except TypeError as e:  # a report-only check never"
+  },
+  {
+   "old": "(type(rec['version']) is not int or rec['version'] < 1)",
+   "new": "(type(rec['version']) is not int or rec['version'] < 0)"
+  },
+  {
+   "old": "'package.json', 'composer.json', 'Makefile', 'makefile', 'GNUmakefile', 'justfile'):\n            continue",
+   "new": "'package.json', 'Makefile', 'makefile', 'GNUmakefile'):\n            continue"
+  },
+  {
+   "old": "if base.endswith('.json'):",
+   "new": "if base == 'package.json':"
+  },
+  {
+   "old": "            except (ValueError, AttributeError, RecursionError):\n                continue",
+   "new": "            except (ValueError, AttributeError, RecursionError):\n                scripts = None"
+  },
+  {
+   "old": "names |= set(scripts) if isinstance(scripts, dict) else set()",
+   "new": "names |= set(scripts or ())"
+  },
+  {
+   "old": "found[:20]) + more if found else 'the record",
+   "new": "found) + more if found else 'the record"
+  },
+  {
+   "old": "more = f'; and {len(found) - 20} more' if len(found) > 20 else ''\n    rep.add(cid, 'FAIL' if errs",
+   "new": "more = ''\n    rep.add(cid, 'FAIL' if errs"
+  },
+  {
+   "old": "if 'paths' in item and not text_list(item['paths']):",
+   "new": "if 'paths' in item and 'locale' not in where and not text_list(item['paths']):"
+  },
+  {
+   "old": "return rep.add(cid, 'FAIL', f'{rel}: a key",
+   "new": "return rep.add(cid, 'WARN', f'{rel}: a key"
+  },
+  {
+   "old": "line[:1] in ('\\t', ' ', '#', '.')",
+   "new": "line[:1] in ('.',)"
+  },
+  {
+   "old": "and not re.match(r'(?:set|export)?\\s*[\\w-]+\\s*:=', line)",
+   "new": ""
+  },
+  {
+   "old": "        if alias:\n            return {alias[1]}\n",
+   "new": ""
+  },
+  {
+   "old": "re.match(r'@?([A-Za-z_]",
+   "new": "re.match(r'([A-Za-z_]"
+  }
+ ]
+}

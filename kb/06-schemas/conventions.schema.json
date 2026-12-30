@@ -236,20 +236,20 @@
         },
         "default_language": {
           "type": "string",
-          "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$"
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
         },
         "languages": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "string",
-            "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$"
+            "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
           }
         },
         "display_time_zone": {
           "description": "`user`, or a name from the IANA list",
           "type": "string",
-          "pattern": "^(user|UTC|[A-Za-z_]+(/[A-Za-z0-9_+-]+)+)$"
+          "pattern": "^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$"
         },
         "currencies": {
           "type": "array",
