@@ -60,9 +60,9 @@
   "authors": [
     "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
   ],
-  "reviewer": "independent AI reviewer in a separate read-only session (four reviews of 2026-12-30)",
+  "reviewer": "independent AI reviewer in a separate read-only session (five reviews of 2026-12-30)",
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (four reviews of 2026-12-30)"
+    "independent AI reviewer in a separate read-only session (five reviews of 2026-12-30)"
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
@@ -72,7 +72,7 @@
       "kind": "command_output",
       "ref": "independent reviews at c94a589, 0384953, ae260f4 and 392ec1d, 2026-12-30, recorded in discovery/verdict-pack.md section 15",
       "environment": "local",
-      "description": "Request changes (17 findings), request changes (10), approve, approve; each time general and security"
+      "description": "Request changes (17 findings), request changes (10), approve, approve; each time general and security. The review of the pull request at a359c28 requested one correction in D-134"
     },
     {
       "kind": "command_output",
@@ -85,7 +85,7 @@
     {
       "item": "U1 Acceptance criteria met with evidence",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at 392ec1d: all six criteria hold"
+      "note": "Independent AI reviewer, separate read-only session, at a359c28: all six criteria hold"
     },
     {
       "item": "U2 Linked (GOV-TRC-003)",
@@ -100,7 +100,7 @@
     {
       "item": "U4 Verified by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at 392ec1d"
+      "note": "Independent AI reviewer, separate read-only session, at a359c28"
     },
     {
       "item": "U5 Tests and checks pass",

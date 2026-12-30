@@ -2481,12 +2481,12 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 |---|---|
 | V1 | GOV-DOD-010: for a project connected to the harness, which result of a rule lets a change merge, and who decides. A deviation needs a confirming record of someone else |
 | V2 | GOV-DOD-011: from when to when a result counts, and what makes it NOT_RUN |
-| V3 | GOV-DOD-012: a project status that names every open rule and has an end date. "Fully verified" needs the gateway |
-| V4 | GOV-EXC-007: the owner approves the waivers and deviations it lists, in all projects, from the merge of TASK-ENF-015 |
+| V3 | GOV-DOD-012: one of three project statuses, worked out by the command, with a "valid until" date. "Fully verified" needs the gateway |
+| V4 | GOV-EXC-007: a reviewer who is not the author confirms each deviation from a recommended rule, and for 20 rules the owner too; in all projects, for deviations recorded after TASK-ENF-015 is merged |
 | V5 | GOV-EXC-008: one baseline of old breaches; a new breach stops a change |
 | V6 | The two formats, the playbook steps and the rule map rows |
 | Also approved | The line that K066 needs in its new section "Layout and conventions" (APR-ENF-024, scope TASK-ENF-014). K066 is newer than the conventions pack |
 | Effect | TASK-ENF-015, 016 and 017 may start under APR-ENF-020 |
-| Review | Independent read-only session (CQ-REVIEW-007, top tier), general and security: request changes twice, then approve twice, the last time at 392ec1d |
+| Review | Independent read-only session (CQ-REVIEW-007, top tier), general and security: request changes twice, then approve twice, the last time at 392ec1d. The review of the pull request, at a359c28, asked to correct the lines V3 and V4 of this table |
 | Evidence basis (AI-INSTR-004) | `observed` for the differences between the design and K014 4.0.0, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects, blocking modes. Until the gateway works, an agent with the owner's login can fake a record (ADR-005) |
