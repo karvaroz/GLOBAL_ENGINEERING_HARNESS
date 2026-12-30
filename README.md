@@ -482,7 +482,7 @@ Agents write one JSON file per record. By default these go under the target proj
 | [K095](kb/06-schemas/control-assessment.schema.json) | Control assessment | PASS cannot rest on documents or code alone |
 | [K096](kb/06-schemas/skill.schema.json) | Skill or playbook | Prohibited actions are declared |
 | [K116](kb/06-schemas/conventions.schema.json) | Conventions record | All 13 topics present, each with a source and a check |
-| [K117](kb/06-schemas/rule-result.schema.json) | Rule results | Scope, hashes and evidence present; the author cannot write "passed" |
+| [K117](kb/06-schemas/rule-result.schema.json) | Rule results | Scope and hashes present, evidence for passed, failed and inconclusive; the author cannot write "passed" |
 | [K118](kb/06-schemas/baseline.schema.json) | Baseline | Each known breach has a proof on the main branch, a task, a date and an approval |
 | [K097](kb/06-schemas/kb-document-and-rule.schema.json) | KB document and rule | Front matter and rule fields |
 

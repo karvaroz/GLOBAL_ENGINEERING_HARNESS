@@ -1,6 +1,6 @@
 # TASK-ENF-015: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved rule texts and adds two record formats with samples. The answers are the author's proposal until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved rule texts and adds two record formats with samples. The independent reviewer confirmed the answers at `f0ee07d`; the reason in the row about the conventions record was corrected as the reviewer asked.
 
 ## Report of applicable rules
 
@@ -13,7 +13,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | Paths that no pattern explains | README, the pack, the requirements table and a list with the evidence. They describe the change; they need no other trigger |
-| Conventions record (CQ-CONV-001) | This repository has none yet. The owner approved one on 2026-12-30; it enters with TASK-ENF-016, the first task that adds a program. This change adds rule texts, formats and samples, and alters a few lines of one program and its self-test, in the style that the approved record describes |
+| Conventions record (CQ-CONV-001) | This repository has none yet. The rule is due before work starts, and it reached the main branch (13:50) after the files of this change were written (13:15 on the same day); only one self-test case came later. The reviewer accepts this for this task only. The record that the owner approved on 2026-12-30 enters with TASK-ENF-016, before its program |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE) and `delegation` (reviewer agents). `harness` was detected |
 | `removal` was detected | Lines were replaced in documents and data, as approved. No file, function, check or rule is removed |
 | `exception` and `assessment` were detected | `exception`: the texts about waivers and the samples of the baseline. No waiver is created or changed. `assessment`: the word "finding" in names of samples |
