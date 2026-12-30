@@ -12,10 +12,19 @@
     "REQ-ENF-014"
   ],
   "depends_on": [
+    "TASK-ENF-009",
     "TASK-ENF-010",
     "TASK-ENF-012"
   ],
   "affected_files": [
+    "dist/adapters/",
+    "kb/01-governance/ssot-registry.md",
+    "kb/03-standards/documentation.md",
+    "kb/04-profiles/github-actions.md",
+    "kb/04-profiles/vercel.md",
+    "kb/04-profiles/claude-code.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/08-references/tooling-catalog.md",
     "kb/03-standards/code-quality-and-maintainability.md",
     "kb/03-standards/architecture-and-system-design.md",
     "kb/03-standards/backend-engineering.md",
@@ -40,7 +49,7 @@
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected.",
+  "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected. The format is the one in section 9 of the approved pack. The texts are DESIGN-CONV-001, approved in APR-ENF-016; that approval does not allow this task to start.",
   "deliverables": [
     "Approved texts in the knowledge base",
     "Schema with valid and invalid samples",

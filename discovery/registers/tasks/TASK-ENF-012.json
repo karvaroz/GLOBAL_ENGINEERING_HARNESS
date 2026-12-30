@@ -39,10 +39,26 @@
     "ID clash with another session; check the other branches first"
   ],
   "regression_risk": "None: a proposal only",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
   "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)",
+  "approval_id": "APR-ENF-015",
+  "authors": [
+    "design session 2026-12-30 (wonderful-payne-56bc94)"
+  ],
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "independent review at f36b87e and 29e8346, 2026-12-30, recorded in discovery/conventions-pack.md section 13",
+      "environment": "local",
+      "description": "Round 1: request changes, 7 blocking and 13 non-blocking. Round 2: approve, all acceptance criteria met; 7 non-blocking points applied afterwards and not rechecked"
+    }
+  ]
 }

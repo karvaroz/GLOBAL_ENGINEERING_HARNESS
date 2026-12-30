@@ -2336,3 +2336,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Planned | TASK-ENF-009 to TASK-ENF-017 in `discovery/registers/tasks/`. None is approved for building |
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the knowledge base at 072346c), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
+
+## D-127 — Project conventions and internationalization: texts approved, not applied (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/conventions-pack.md` at ad305bb · **Decision:** "Approve all seven", with the line "Record approval of the texts until 31 Jan 2027; apply and merge nothing", recorded as APR-ENF-016 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| C1, C7 | Each application repository keeps a conventions record with 13 topics, and new and changed code follows it: CQ-CONV-001 and CQ-CONV-002, with a format, one report-only check and playbook steps |
+| C2, C3 | ARC-DES-013 and BE-ENG-002 become MUST for applications |
+| C4, C5 | Profiles get a "Layout and conventions" section, with defaults for Next.js, Supabase and PHP that are guidance for new projects |
+| C6 | New standard K059, with UX-I18N-001 to 005 |
+| Effect when applied | 504 rules become 511: 449 MUST and 62 SHOULD |
+| Review | Independent read-only session (CQ-REVIEW-007, top tier): request changes, then approve. Seven small changes made afterwards were not rechecked; the approver was told |
+| Evidence basis (AI-INSTR-004) | `observed` for the missing rules and the starter's layout, `reported` for the effect. No trial ran |
+| Not changed | `kb/`, projects. TASK-ENF-014 applies the texts after its own approval, and after TASK-ENF-009 and 010 |
