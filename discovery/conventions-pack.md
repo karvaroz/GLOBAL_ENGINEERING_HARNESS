@@ -1,6 +1,6 @@
 # Project Conventions and Internationalization: Rule Texts (Approval Pack)
 
-**Prepared:** 2026-12-30 · **Task:** TASK-ENF-012 · **Approval to draft:** APR-ENF-015 · **Design:** DESIGN-ENF-002, section 6 and decision S3 · **Applies to:** `kb/` at 072346c · **Approver:** the KB maintainer · **Outcome:** C1 to C7 approved on 2026-12-30 ("Approve all seven") as `DESIGN-CONV-001`, until 2027-01-31 (APR-ENF-016, D-127); applied by TASK-ENF-014 (D-135)
+**Prepared:** 2026-12-30 · **Task:** TASK-ENF-012 · **Approval to draft:** APR-ENF-015 · **Design:** DESIGN-ENF-002, section 6 and decision S3 · **Applies to:** `kb/` at 072346c · **Approver:** the KB maintainer · **Outcome:** C1 to C7 approved on 2026-12-30 ("Approve all seven") as `DESIGN-CONV-001`, until 2027-01-31 (APR-ENF-016, D-127); applied by TASK-ENF-014 (D-136)
 
 Nothing in `kb/` has changed. TASK-ENF-014 applies the approved texts, word for word, and builds the check. Quoted texts below are the proposed wording; everything else explains it.
 

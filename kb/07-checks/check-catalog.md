@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.28.0
+version: 2.29.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K015, K048]
 related: [K056, K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-130, decision-log D-131, decision-log D-132, decision-log D-133, decision-log D-127]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-130, decision-log D-131, decision-log D-132, decision-log D-133, decision-log D-135, decision-log D-127]
 supersedes: []
 ---
 
@@ -31,7 +31,7 @@ Three groups:
 | B. Harness-output checks | A project's harness registers and reports | `kb/tools/check_outputs.py` (`--strict` makes FAIL exit 1) |
 | C. Project checks | A target repository | Project tooling, chosen from K111. Harness implementations: `kb/tools/check_project.py` (CHK-NEW-DEP-JUSTIFIED, CHK-SUPPRESSION-WAIVER, CHK-CI-LOCAL-PARITY, CHK-LOG-SENSITIVE) and `kb/tools/check_supabase.py` (the four Supabase checks, K060). Both read the repository only |
 
-**Mode columns:** *Before D-40* is the mode until 2026-11-17; *Mode* is the mode approved in D-40 and now in effect. Evidence for each change comes from the W6 pilot (`discovery/w6-pilot-report.md`). Blocking harness-output checks are enforced by `check_outputs.py --strict`.
+**Mode columns:** *Before D-40* is the mode until 2026-11-17; *Mode* is the mode approved in D-40 and now in effect. Evidence for each change comes from the W6 pilot (`discovery/w6-pilot-report.md`). Blocking harness-output checks are enforced by `check_outputs.py --strict`. In the harness repository, the required GitHub job runs it on every pull request (D-135). A project adds the same step to its own required job.
 
 ## A. KB checks
 
@@ -82,7 +82,7 @@ W6 pilot: 67 records, 0 FAIL, 0 false positives. Pilot 2: 175 records valid agai
 | CHK-RTM-COMPLETE | GOV-TRC-001 | Report-only | **Blocking** (D-63) | Same as above; its one FAIL (pilot 4, missing test-case records) was a true positive. Extended in D-47 to finding-driven fixes (a verified fix needs a linked test case) | — |
 | CHK-TASK-COMPLETE | PLAN-004 | Report-only | **Blocking** | — | — |
 | CHK-FINDING-DISPOSITION | GOV-TRC-002 | Report-only | **Blocking** | — | — |
-| CHK-APPROVAL-REF | GOV-AUTH-004, GOV-AUTH-012 | Report-only | **Blocking** (D-63) | Also checks BLOCKED tasks that carry an approval. Pilots 3 and 4: PASS on records as kept, 0 false positives. Since D-64 it also WARNs (report-only, never FAIL) when a task's `design_approval_id` names a missing or expired approval or one with no `DESIGN-` scope entry. It cannot tell which tasks need Gate 1: it checks only the design approvals tasks cite | — |
+| CHK-APPROVAL-REF | GOV-AUTH-004, GOV-AUTH-012 | Report-only | **Blocking** (D-63) | Also checks BLOCKED tasks that carry an approval. Pilots 3 and 4: PASS on records as kept, 0 false positives. Since D-64 it also WARNs (report-only, never FAIL) when a task's `design_approval_id` names a missing or expired approval or one with no `DESIGN-` scope entry. It cannot tell which tasks need Gate 1: it checks only the design approvals tasks cite. Since D-135, with `--diff-base`, an expired approval fails only for a task whose record is in the change; for any other task it is a WARN, so finished work does not stop later changes. A record that is not committed yet counts as in the change, unless git ignores it. Without a base, or when git cannot compare, it fails for every task. Dates are compared by calendar day, with the day of the machine that runs the check. Known limits: work whose task record is left out of the change is only warned about here, also when the change itself shortens the approval; correcting the record of an old task needs an approval that is still valid; a record that git ignores, or that is in another repository inside the project, is never in the change, so an expired approval only warns there; and a file that holds several tasks is in the change as a whole | — |
 | CHK-DIFF-IN-SCOPE | AI-ORCH-003 | Warn | Warn | Stays a warning by design (§6.2) | — |
 | CHK-NO-SECRETS-IN-OUTPUTS | GOV-PRIN-017 | Report-only | **Blocking** | — | — |
 | CHK-ASVS-LEVEL-RECORDED | SEC-TM-009 | — (new, D-60) | Report-only | The threat model (`docs/security/threat-model.md`, and since D-71 every other `docs/**/threat-model*.md`, each checked; names containing template, example or sample are skipped) names an ASVS 5.0.0 level with reason, approver and date. Blocking candidate after a pilot | — |

@@ -109,7 +109,7 @@
     {
       "item": "U4 Verified by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at 1de58dc: verified, with own runs, own planted faults and random edits in a copy"
+      "note": "Independent AI reviewer, separate read-only session, at 1de58dc: verified, with own runs. The reviewer's own planted faults and random edits in a copy were run at d0318e2, 8beea41 and 1de58dc"
     },
     {
       "item": "U5 Tests and checks pass",
