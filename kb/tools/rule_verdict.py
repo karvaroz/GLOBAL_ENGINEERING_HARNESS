@@ -174,6 +174,8 @@ class Harness:
         self.pattern_version = digest(b'\0'.join(self.file(f) for f in files))[:16]
         k100, k058 = (self.file(p).decode() for p in ('07-checks/check-catalog.md', '03-standards/assessment-pass-conditions.md'))
         self.conditions = {r[0]: digest('|'.join(r).encode())[:16] for r in gi.table(k058, '## Pass conditions', 'Rule')}
+        if gi.dump(index).encode() != self.file(gi.INDEX):
+            raise CannotFinish('the rule index is not current')
         self.catalog = {m[1]: m[0] for m in re.finditer(r'^\| (CHK-[A-Z0-9-]+) \|.*$', k100, re.M)}
         self.tools = [self.file(os.path.join('tools', n)) for n in sorted(os.listdir(HERE)) if n.endswith('.py')]
         self.expire = {c: int(n) for c, n in re.findall(r'(CHK-[A-Z0-9-]+) after (\d+) days', k100)}
@@ -227,7 +229,7 @@ class Repo:
             raise CannotFinish('the register folder must be a folder with the name "registers"')
         self.project, self.registers, self.conventions = project, registers, conventions
         self.documents = tuple({'docs/', os.path.dirname(registers) + '/'} - {'/'})
-        self.trees, self.hashes, self.data = {}, {}, {}
+        self.trees, self.hashes, self.data, self.paths = {}, {}, {}, {}
 
     def commit(self, name):
         sha = self.project.git('rev-parse', '--verify', '--quiet', name + '^{commit}')
@@ -306,6 +308,7 @@ class Repo:
                         bad.append((path, 'has the ID of another record'))
                     else:
                         out[r['id']] = r
+                        self.paths[commit, folder, r['id']] = path
             except (ValueError, RecursionError):
                 bad.append((path, 'cannot be read'))
         return out
@@ -336,7 +339,7 @@ def is_output(record):
     return isinstance(record, dict) and record.get('format') == FORMAT and set(record) == set(OUTPUT)
 
 
-OUTPUT = ('format', 'commit', 'base', 'harness', 'registers', 'connected', 'outcome', 'reasons', 'due_later', 'listed', 'warnings', 'ended_breaches', 'tasks',
+OUTPUT = ('format', 'commit', 'base', 'harness', 'registers', 'connected', 'outcome', 'reasons', 'results', 'due_later', 'listed', 'warnings', 'ended_breaches', 'tasks',
           'project', 'records_used', 'records_not_counted', 'application', 'versions')
 
 
@@ -354,6 +357,7 @@ class Entry:
         self.covers, self.finding = entry.get('covers', record['covers']), entry.get('finding')
         self.known = known  # the main branch has this record
         self.why = ''  # why it does not count
+        self.only_ends = False
 
     def paths(self):
         return None if 'all' in self.covers else {f['path'] for f in self.covers['files']}
@@ -364,6 +368,7 @@ class Verdict:
         self.now = now or datetime.datetime.now(datetime.timezone.utc)
         self.today = self.now.date().isoformat()
         self.harness, self.expiry = Harness(), []
+        self.results_of_change, self.results_of_project = {}, {}
         self.reasons, self.listed, self.later, self.warnings, self.used = [], {}, {}, [], set()
         project = rr.Project(root, base)
         self.repo = repo = Repo(project, registers, conventions)
@@ -374,9 +379,10 @@ class Verdict:
         self.dirty = self.not_committed(project)
         self.changed_tasks(tasks)
         self.count_records()
-        self.declared = self.declared_triggers(declared)
-        self.live, self.findings = {}, []
+        self.live, self.findings, self.declared = {}, [], set(declared)
         self.run_checks()
+        if self.declared - set(self.harness.triggers):
+            raise CannotFinish('an unknown trigger is declared')
         self.find_breaches()
         if base is not None:
             self.judge_change(project)
@@ -436,7 +442,7 @@ class Verdict:
 
     def file_named(self, ref):
         """(path, line) that an evidence reference names, or None when it names no file."""
-        m = re.match(r'([^\s:#(]+)(?:[:#]L?(\d+))?', str(ref).strip())
+        m = re.match(r'([^\s:#(),;]+)(?:[:#]L?(\d+))?', str(ref).strip())
         return (m[1].removeprefix('./'), int(m[2] or 0)) if m and '://' not in str(ref) and re.search(r'[/.]', m[1]) else None
 
     def shown(self, evidence, stored):
@@ -463,7 +469,7 @@ class Verdict:
         self.by = collections.defaultdict(list)
         for x in self.entries:
             x.why = self.not_counted(x)
-            if not x.why:
+            if not x.why and not x.only_ends:
                 self.by[x.rule, x.proof].append(x)
 
     def not_counted(self, x):
@@ -493,6 +499,11 @@ class Verdict:
                 same = False
             if not same:
                 return 'a record that it used is different now'
+        for other in {d.get('confirms'), d.get('ends')} & set(self.results):  # otherwise it could be rewritten after the answer
+            if not any(u['part'] == 'file' and u['path'] == self.repo.paths[self.head, 'results', other] for u in d['used']):
+                return 'it does not hold the hash of the record that it confirms or ends'
+        if x.rule.startswith('CQ-CONV-') and 'conventions' not in d['versions']:
+            return 'it does not name the version of the conventions'
         if x.time > self.now + datetime.timedelta(minutes=5):
             return 'its time is in the future'
         ends = [moment(d[k], end=True) for k in ('expires_at', 'look_again_at') if k in d]
@@ -504,6 +515,8 @@ class Verdict:
                                                   and any(self.tasks.get(t, {}).get('type') == 'FEATURE' for t in x.tasks)):
             return 'a mandatory rule has no deviation, only a waiver'
         if x.kind == 'check':
+            if x.result in ('NOT_APPLICABLE', 'DEVIATION_RECORDED', PNA):
+                return 'a check cannot say this; a reviewer has to'
             if x.proof == 'gateway control':
                 return 'the harness gateway does not exist yet'
             if x.proof in BY_CHECK and x.who not in h.rules[x.rule]['checks']:
@@ -519,8 +532,10 @@ class Verdict:
                 return 'an author gave the answer'
             if x.result == 'PASSED' and not x.finding and x.proof != {'review': 'independent review'}.get(x.kind) and not (
                     x.kind == 'owner' and x.proof in ('owner approval', 'independent review')):
-                return 'an answer does not replace this proof'
-            if x.result in ('PASSED', PNA, 'INCONCLUSIVE') and not self.shown(d['evidence'], stored=False):
+                x.only_ends = 'ends' in d  # it can say that a breach is over, but it is not the proof itself
+                if not x.only_ends:
+                    return 'an answer does not replace this proof'
+            if (x.result in ('PASSED', PNA, 'INCONCLUSIVE') or 'ends' in d) and not self.shown(d['evidence'], stored=False):
                 return 'it names no place in a file and no stored result'
             if 'confirms' in d and not any(o['rule_id'] == x.rule and o['proof'] == x.proof and o['result'] == x.result
                                            for o in self.results.get(d['confirms'], {}).get('results', [])):
@@ -537,19 +552,6 @@ class Verdict:
 
     # checks that this command runs itself
 
-    def declared_triggers(self, declared):
-        found = set(declared)
-        for t in self.change:
-            if t in self.tasks:
-                for e in self.tasks[t].get('evidence') or []:
-                    named = self.file_named(e['ref'])
-                    data = self.repo.read(self.head, named[0]) if named and named[0].endswith('.md') else None
-                    m = re.search(rb'^\*\*Declared:\*\* (.*)\.$', data, re.M) if data and data.startswith(b'# Rule report: ') else None
-                    found |= {x.decode() for x in re.findall(rb'`([a-z:-]+)`', m[1])} if m else set()
-        if found - set(self.harness.triggers):
-            raise CannotFinish('an unknown trigger is declared')
-        return sorted(found)
-
     def run_checks(self):
         """The record checks, and the checks for new suppressions and packages, on a clean copy of the commit."""
         reg = self.repo.registers
@@ -559,6 +561,8 @@ class Verdict:
             safe = {'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1'}
             os.environ.update(safe)
             try:
+                for t in self.change & set(self.tasks):  # the triggers that the attached report declares
+                    self.declared.update(*(triggers for _, _, triggers, _ in co.attached_reports(root, self.tasks[t])[0]))
                 rows = co.run(root, reg, None, self.base, None, self.today, conventions_record=self.repo.conventions).rows
                 if self.base:
                     s, m, detail = cp.check_suppressions(root, self.base, [f'{reg}/waivers'], self.today)
@@ -603,7 +607,7 @@ class Verdict:
         out = []
         for c in self.harness.rules[rule]['checks']:
             for s in self.live.get(c, []):
-                out.append(s if isinstance(s, str) else 'PASSED' if self.answer(s) == 'PASSED' else 'INCONCLUSIVE')
+                out.append((s if isinstance(s, str) else 'PASSED' if self.answer(s) == 'PASSED' else 'INCONCLUSIVE', c))
         return out
 
     # breaches
@@ -635,7 +639,7 @@ class Verdict:
         for y in self.entries:
             if y.rule != x.rule or y.finding != x.finding or y.time < x.time or y.why:
                 continue
-            if y.kind in ('review', 'owner') and y.data.get('ends') == x.id and y.result != 'FAILED' and y.who not in self.authors(x.tasks | y.tasks):
+            if y.kind in ('review', 'owner') and y.data.get('ends') == x.id and y.result in ('PASSED', 'NOT_APPLICABLE') and y.who not in self.authors(x.tasks | y.tasks):
                 return y.id
             if x.kind == y.kind == 'check' and x.who == y.who and x.proof == y.proof and y.result == 'PASSED' and all(
                     self.covers(y, p) for p in ([None] if x.paths() is None else x.paths())):
@@ -665,13 +669,13 @@ class Verdict:
         return place is not None and any(f['path'] == place and f['sha256'] == self.files.get(place, DELETED) for f in x.covers['files'])
 
     def part(self, rule, proof, place, tasks):
-        """(state, entries it rests on) of one proof of a rule for one file, or for the whole change or project (None)."""
+        """(state, entries it rests on, names of the records or checks that give the state) of one proof of a rule for one file, or for the whole change or project (None)."""
         latest = {}
         for x in sorted(self.by[rule, proof], key=lambda x: x.time):
             if x.result != 'FAILED' and not x.finding and self.covers(x, place) and (x.scope == 'project' or tasks is None or x.tasks & tasks):
                 latest[x.kind == 'author', x.kind, x.who] = x
         said = [x for k, x in latest.items() if not k[0]]
-        states = [(s, None) for s in self.checked(rule, proof)]
+        states = self.checked(rule, proof)
         for x in (x for k, x in latest.items() if k[0]):  # a proposal counts until someone else answers it
             if not any(y.kind in ('review', 'owner') and y.time >= x.time for y in said):
                 states.append(('BLOCKED' if x.result == 'BLOCKED' else 'unconfirmed ' + (PNA if x.result == PNA else 'proposal'), x))
@@ -685,9 +689,9 @@ class Verdict:
             if x.rule == rule and x.proof == proof and (x.paths() is None or place is None or place in x.paths()):
                 states.append(('waived' if x.waiver else 'FAILED', x))
         if not states:
-            return 'NOT_RUN', []
+            return 'NOT_RUN', [], []
         worst = min((s for s, _ in states), key=ORDER.index)
-        return worst, [x for _, x in states if x]
+        return worst, [x for _, x in states if isinstance(x, Entry)], sorted({x if isinstance(x, str) else x.id for s, x in states if s == worst})
 
     def merge(self, rule, proof, state):
         """'yes', 'listed' or 'no': the table of GOV-DOD-010."""
@@ -737,22 +741,23 @@ class Verdict:
         for rule, (triggers, files) in rules.items():
             if rule in OWN_RUN:
                 continue
-            found, facets = {}, triggers & set(rr.OWNER_FACETS)
+            answers, facets = set(), triggers & set(rr.OWNER_FACETS)
             for proof in self.harness.proofs(rule):
                 for place in sorted(files) or [None]:
-                    state, rests = self.part(rule, proof, place, self.change)
+                    state, rests, names = self.part(rule, proof, place, self.change)
+                    self.rest_on(self.results_of_change, rule, proof, state, names)
                     self.note(rests)
-                    found[proof, place] = state
+                    answers |= {(x.kind, x.result) for x in rests}
                     if (facets and proof == 'independent review' and self.harness.is_decided(rule, proof) and state not in ('FAILED', 'NOT_APPLICABLE')
                             and not any(x.kind == 'owner' for x in rests)):
                         state = 'owner has not decided' if ORDER.index(state) > 1 else state
                     self.file_state(rule, proof, place, state)
-            if facets & touched:
-                for f in facets & touched:
-                    na[f].append(all(s == 'NOT_APPLICABLE' for s in found.values()) and not all(
-                        any(x.kind == 'owner' for x in self.part(rule, *k, self.change)[1]) for k in found))
-        for f, left in sorted(na.items()):
-            if left and all(left):
+            for f in facets & touched:
+                na[f].append((triggers == {f}, answers))
+        for f, rows in sorted(na.items()):
+            # a result of a record check, and a rule that another trigger raises too, do not hide that the facet itself was left out
+            said = set().union(*(a for alone, a in rows if alone or not any(only for only, _ in rows)))
+            if {r for _, r in said} == {'NOT_APPLICABLE'} and any(kind != 'owner' for kind, _ in said):
                 self.stop(f'every rule of the facet {f} is left out, which only the owner can do')
         self.findings_answered()
         for x in self.breaches:  # also breaches that no part of this change shows
@@ -778,6 +783,12 @@ class Verdict:
         elif answer == 'listed' or state in (PNA, 'DEVIATION_RECORDED', 'waived', 'NOT_APPLICABLE'):
             old = self.listed.get(rule)
             self.listed[rule] = state if not old else min(old, state, key=ORDER.index)
+
+    @staticmethod
+    def rest_on(results, rule, proof, state, names):
+        """GOV-DOD-011: each result other than NOT_RUN names the records, or the checks of this run, that it comes from."""
+        old, had = results.get((rule, proof), (state, []))
+        results[rule, proof] = min(old, state, key=ORDER.index), sorted({*had, *names})
 
     def note(self, entries):
         for x in entries:
@@ -934,14 +945,16 @@ class Verdict:
                 continue
             states = []
             for proof in self.harness.proofs(rule):
-                state, rests = self.part(rule, proof, None, set())
+                state, rests, names = self.part(rule, proof, None, set())
                 here = [x for x in self.by[rule, proof] if x.scope == 'project' and 'all' in x.covers and x.covers['all'] != self.all]
                 if state == 'NOT_RUN' and here:
                     # a result for an earlier version stays current while no change raised the rule, or that change has its own result
-                    states += [self.carried(rule, proof, x, moved[x.covers['all']]) for x in here[-1:]]
+                    state, names = self.carried(rule, proof, here[-1], moved[here[-1].covers['all']])
+                    states.append(state)
                 else:
                     states.append(state)
                     self.note(rests)
+                self.rest_on(self.results_of_project, rule, proof, state, names)
             self.project_rules[rule] = min(states, key=ORDER.index)
         entries = self.baseline_entries()
         breach = any(not x.waiver for x in self.breaches) or entries or any('FAILED' in s for s in self.live.values())
@@ -980,14 +993,15 @@ class Verdict:
 
     def carried(self, rule, proof, x, moved):
         if moved is None:
-            return 'NOT_RUN'
-        states = [x.result if x.kind != 'author' else 'NOT_RUN']
+            return 'NOT_RUN', []
+        names, states = {x.id}, [x.result if x.kind != 'author' else 'NOT_RUN']
         for place in sorted(moved.get(rule, ())) or ([None] if rule in moved else []):
-            state, rests = self.part(rule, proof, place, None)
+            state, rests, more = self.part(rule, proof, place, None)
             states.append(state if state in GOOD else 'NOT_RUN')
+            names |= set(more)
             self.note(rests)
         self.note([x])
-        return min(states, key=ORDER.index)
+        return min(states, key=ORDER.index), sorted(names)
 
     # output
 
@@ -998,10 +1012,10 @@ class Verdict:
         rules = set(self.project_rules) | set(getattr(self, 'applies', {}))
         return dict(zip(OUTPUT, (
             FORMAT, self.head, self.base, self.harness.version, self.repo.registers, getattr(self, 'connected', None),
-            ('STOPPED' if self.reasons else 'MAY_MERGE') if judged else None, self.reasons if judged else [],
+            ('STOPPED' if self.reasons else 'MAY_MERGE') if judged else None, self.reasons if judged else [], rests(self.results_of_change),
             [{'rule': r, 'state': s} for r, s in sorted(self.later.items())], [{'rule': r, 'state': s} for r, s in sorted(self.listed.items())], self.warnings,
             self.ended, sorted(self.change),
-            {'status': self.status, 'date': self.today, 'valid_until': min(ends).date().isoformat() if ends else None,
+            {'status': self.status, 'results': rests(self.results_of_project), 'date': self.today, 'valid_until': min(ends).date().isoformat() if ends else None,
              'waivers': len({x.waiver for x in self.breaches if x.waiver}), 'baseline_entries': self.baseline_entries(),
              'open_breaches': sorted({x.rule for x in self.breaches if not x.waiver}), 'rules': len(self.project_rules), 'by_state': dict(sorted(states.items())),
              'open_rules': sorted(r for r, s in self.project_rules.items() if s not in GOOD), 'never_fully_verified': 'the harness gateway does not exist yet'},
@@ -1009,6 +1023,10 @@ class Verdict:
             {'all': self.all, 'changed': {p: self.files.get(p, DELETED) for p in getattr(self, 'changed', [])}},
             {'rules': {r: self.harness.versions(r) for r in sorted(rules)},
              'checks': {c: self.harness.check_version(c) for r in rules for c in self.harness.rules[r]['checks'] if c in self.harness.catalog}})))
+
+
+def rests(results):
+    return [{'rule': r, 'proof': p, 'state': s, 'from': names} for (r, p), (s, names) in sorted(results.items()) if s != 'NOT_RUN']
 
 
 def in_list(path, item):
@@ -1033,6 +1051,8 @@ def render(o):
             for x in o[key]:
                 by[x['state']].append(x['rule'])
             out += [f'### {title}', ''] + ([f"- {s}: {len(r)}: {', '.join(r)}" for s, r in sorted(by.items())] or ['None.']) + ['']
+        out += ['### What each result rests on', '', 'A check named here ran just now. Everything else is a record.', ''] + rr.table(
+            ('Rule', 'Proof', 'Result', 'From'), [(x['rule'], x['proof'], x['state'], ', '.join(map(show, x['from'][:5])) + (' and more' if len(x['from']) > 5 else '')) for x in o['results']])
     else:
         out += ['No change was judged, because `--base` was not given.', '']
     out += [f"## The project: {p['status']}", '', f"On {p['date']}. Valid until: {p['valid_until'] or 'no result with an end date'}. "
