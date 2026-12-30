@@ -1,0 +1,12 @@
+{
+  "id": "APR-GPE-002",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "DESIGN-GPE-001",
+    "TASK-GPE-001"
+  ],
+  "granted_at": "2026-12-30T16:56:27-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session 2026-12-30 (worktree heuristic-raman-f78b42). Approving words: \"Approve G7\", with the line \"Until 31 Jan 2027: I apply F1 to F8, get a new review, open the PR; no merge\", in answer to \"Do you approve the wording corrections (G7)?\". granted_at is the system clock when this record was written, because the message time was not available. It adds to APR-GPE-001: section 9 of discovery/greenfield-playbook-pack.md with discovery/greenfield-playbook-edits/review-corrections.patch (SHA-256 ecf4f270009461cdf5663450bad0b1a5dc25f285251cc8fcea47149f4bb06a45), as committed at d036548. It allows applying that patch, the two generators, the records, a new independent review, and pushing this branch to open a pull request. It does not allow the merge, and it does not rule out the auth facet.",
+  "amends": "APR-GPE-001"
+}

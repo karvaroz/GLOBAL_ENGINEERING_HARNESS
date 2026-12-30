@@ -162,6 +162,7 @@ This writes to the target project. Existing files are kept: the generated block 
 |---|---|
 | To adopt the harness properly in a project | K080, framework bootstrap |
 | A full audit of an existing codebase | "Audit this repository" (K071 plans and runs the specialist audits) |
+| A new product, from ideas and documents | K119, greenfield product engineering |
 | A design before building something new | K083, system design |
 | Approved tasks implemented | K082, with the approval ID |
 
@@ -208,16 +209,16 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 95 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **530 approved rules: 467 MUST and 63 SHOULD**.
+The KB has 96 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **531 approved rules: 468 MUST and 63 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
 | 1 Governance | `01-governance` | 8 | 91 | Rules that apply to all work |
-| 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
+| 2 Lifecycle | `02-lifecycle` | 8 | 63 | Rules for each stage of delivery |
 | 3 Standards | `03-standards` | 30 | 286 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
-| 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
+| 5 Playbooks | `05-playbooks` | 17 | 0 | Procedures that cite rules |
 | 6 Schemas | `06-schemas` | 17 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
@@ -280,7 +281,7 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 | Class | Meaning | Rules |
 |---|---|---:|
 | `E-DET` | A machine can decide pass or fail | 95 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 214 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 215 |
 | `E-TOOL` | A tool finds candidates and a person or agent judges them | 53 |
 | `E-JUDG` | Needs expert judgment | 168 |
 
@@ -406,6 +407,7 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
 | [K078](kb/05-playbooks/architecture-blueprint.md) | Architecture blueprint | Document systems, providers and costs | Mermaid diagrams and docs |
 | [K079](kb/05-playbooks/ux-audit.md) | UX/UI audit | Improve usability, consistency and accessibility | UX findings and backlog |
 | [K080](kb/05-playbooks/framework-bootstrap.md) | Framework bootstrap | Adopt the harness in a project | Adoption plan and approval request |
+| [K119](kb/05-playbooks/greenfield-product-engineering.md) | Greenfield product engineering | Take a new product from ideas and documents to a release; prepare any release | Source register, product definition, release readiness |
 | [K083](kb/05-playbooks/system-design.md) | System design | Design before building | Design record and Gate 1 request |
 | [K082](kb/05-playbooks/implementation-and-verification.md) | Implementation and verification | Build and verify approved tasks | Code, tests, run evidence, reports |
 
@@ -421,6 +423,7 @@ K084 holds the full routing. In outline:
 flowchart TB
     START{"What do you have?"}
     START -- "An existing project" --> K070["K070 Discovery"]
+    START -- "Ideas for a new product" --> K119["K119 Intake and<br/>product definition"] --> G070
     START -- "A new system or module" --> G070["K070 Discovery"]
     START -- "Someone's review" --> K075["K075 Validate it"]
     K070 --> AUD["K071 to K074, K079<br/>Audits"]
@@ -875,7 +878,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 530, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 531, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.

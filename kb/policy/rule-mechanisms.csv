@@ -8,3 +8,4 @@ GOV-DOD-010,"Does the outcome that the task states follow from the table of the 
 GOV-DOD-011,"Does each result that counts name a stored run or an answer of someone who is not an author, for the files as they are now?",,,
 GOV-DOD-012,"Is every status that this change states for a project the output of `rule_verdict.py` at the commit it names, with its date and ""valid until""?",,,
 GOV-EXC-008,"For each baseline entry that this change adds: which run or answer shows the breach on the main branch, and which approval covers the entry?",,,
+REQ-ENG-011,"Pick five passages from the originals, at least one from each class of document: is each in the source register with an outcome that fits, and does each REQUIREMENT outcome lead to a requirement that says the same? Name the file",,,

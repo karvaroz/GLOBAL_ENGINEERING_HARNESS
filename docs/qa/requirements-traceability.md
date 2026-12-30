@@ -66,7 +66,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-014). Source for e
 | REQ-ENF-025 | F | gives each result its scope, the application files, records and versions it relied on, and each project status a date and a "valid until" | A commit that changes only other records keeps results; a changed record or version that a result relied on makes it NOT_RUN; an application change resets the rules it raises; an expiry lowers the status without a commit | 9, 11.8 | 7 | E2, E16, E19, E21 |
 | REQ-ENF-026 | F | lists every rule without an answer by ID in the change and the project report | The list equals the applicable rules minus those with a result | 4, 7, 9 | 7 | Comparison with a second count |
 
-The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). TASK-ENF-015 applied them (D-137), except the K080 step, which belongs to TASK-ENF-017. TASK-ENF-016 added the command that reads them, report-only (D-139).
+The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). TASK-ENF-015 applied them (D-137), except the K080 step, which belongs to TASK-ENF-017. TASK-ENF-016 added the command that reads them, report-only (D-140).
 
 | ID | Planned in | Still missing after these tasks |
 |---|---|---|
@@ -82,3 +82,13 @@ The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). TASK
 | REQ-ENF-021 | TASK-ENF-013, 017 | Connecting a project (step 4) |
 | REQ-ENF-022 | TASK-ENF-011 (the harness's own parts) | The parts that belong to one project (016 and step 4) |
 | REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |
+
+## Greenfield Product Engineering (TASK-GPE-001)
+
+Source: the owner's request of 2026-12-30 and `discovery/greenfield-playbook-pack.md` (APR-GPE-001). None is shown to work on a real product until the pilot (G6).
+
+| ID | The harness | Accepted when | Met by |
+|---|---|---|---|
+| REQ-GPE-001 | takes a new product from raw material to a release decision through one ordered procedure, without repeating the playbooks it runs | K119 has the eight stages and the owner's five decisions; K084 routes a new product to it; CHK-KB-NO-RESTATE passes | K119, K084 |
+| REQ-GPE-002 | accounts for every statement in the supplied material | Each statement has one outcome, and only the owner defers or rejects one | REQ-ENG-011, K099 T13 |
+| REQ-GPE-003 | prepares a release, also of an existing product, with evidence for each gate | K084 routes a release request to stage 8 of K119, which ends at the owner's authorization | K119 stage 8, K099 T15 |

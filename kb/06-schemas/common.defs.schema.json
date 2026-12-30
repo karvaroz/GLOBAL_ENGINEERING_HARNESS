@@ -121,6 +121,16 @@
         "HANDED_OFF"
       ]
     },
+    "statement_outcome": {
+      "enum": [
+        "REQUIREMENT",
+        "DESIGN_INPUT",
+        "CONTEXT",
+        "DEFERRED",
+        "REJECTED",
+        "OPEN_QUESTION"
+      ]
+    },
     "coverage_status": {
       "enum": [
         "ASSESSED",

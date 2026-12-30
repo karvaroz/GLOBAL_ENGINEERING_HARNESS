@@ -1,0 +1,189 @@
+{
+  "id": "TASK-GPE-001",
+  "title": "Apply the approved Greenfield Product Engineering playbook and the texts it needs",
+  "objective": "An agent can take a new product from raw material to a release decision through one ordered procedure",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "The owner chose this workflow before adding more rules.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-GPE-001",
+    "REQ-GPE-002",
+    "REQ-GPE-003"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "kb/05-playbooks/greenfield-product-engineering.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/05-playbooks/framework-bootstrap.md",
+    "kb/05-playbooks/system-design.md",
+    "kb/02-lifecycle/requirements-engineering.md",
+    "kb/01-governance/classification-vocabularies.md",
+    "kb/01-governance/vocabularies.json",
+    "kb/01-governance/traceability-model.md",
+    "kb/01-governance/ssot-registry.md",
+    "kb/03-standards/documentation.md",
+    "kb/06-schemas/common.defs.schema.json",
+    "kb/06-schemas/report-templates.md",
+    "kb/00-meta/catalog.json",
+    "kb/00-meta/README.md",
+    "kb/policy/",
+    "dist/adapters/",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/greenfield-playbook-pack.md",
+    "discovery/greenfield-playbook-edits/",
+    "discovery/registers/approvals/APR-GPE-001.json",
+    "discovery/registers/approvals/APR-GPE-002.json",
+    "discovery/registers/approvals/APR-GPE-003.json",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-GPE-001.json"
+  ],
+  "proposed_solution": "Copy the approved playbook, apply the approved patch, and run gen_rule_index.py and gen_adapters.py. The decision number is assigned just before the merge.",
+  "deliverables": [
+    "K119 and the texts it needs in the knowledge base"
+  ],
+  "acceptance_criteria": [
+    "The applied texts equal the approved ones, word for word",
+    "The generated files match a fresh generation",
+    "The knowledge base check passes with no failure",
+    "A new product is routed to K119, and a release request to its stage 8",
+    "No rule, check or file is removed or weakened"
+  ],
+  "tests": [
+    "kb_check.py",
+    "check_outputs.py on the registers",
+    "Comparison of the applied files with the approved ones"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "No product has been built with K119 yet",
+    "A session that was open before the merge keeps the old routing",
+    "Three low points of the second review are left for the pilot (decision log)"
+  ],
+  "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
+  "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "design_approval_id": "APR-GPE-001",
+  "approval_id": "APR-GPE-001",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-30 (worktree heuristic-raman-f78b42)",
+  "authors": [
+    "implementing session 2026-12-30 (worktree heuristic-raman-f78b42)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/greenfield-playbook-pack.md, G1 to G6",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 858690c",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py at 7dde4d3, 2026-12-30",
+      "environment": "local",
+      "description": "28 pass, 0 fail, 3 warnings: design references that need review, check names to settle, and the decision number that is assigned at merge"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison with discovery/greenfield-playbook-edits/ at a7b3d0e, 2026-12-30; then review-corrections.patch, checked by its SHA-256 before it was applied",
+      "environment": "local",
+      "description": "The playbook is byte-equal; 17 of 17 patched files equal main plus the approved patch; the other changes under kb/ and dist/ are the two generators' output"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gitleaks dir . , 2026-12-30",
+      "environment": "local",
+      "description": "No leaks"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub Actions run 52848985046, at 79bbe0f, 2026-12-30",
+      "environment": "test",
+      "description": "kb-check passed on pull request 33. APR-GPE-003 (single use) is consumed by the merge of this pull request"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: all five met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-GPE-001 to 003; DESIGN-GPE-001 and TASK-GPE-001 under APR-GPE-001 and APR-GPE-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: general pass and security pass approve. The first review, at c480871, had asked for changes; all ten findings are resolved. Last commits before the merge approved at b7239d9"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: everything it can verify passes. The auth row, the one open point, was ruled out by the owner (APR-GPE-003)"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb_check.py: 28 pass, 0 fail, 3 warnings, run by the author at 7dde4d3 and by the reviewer at 1e585ef. kb-check passed on GitHub at 79bbe0f (run 52848985046)"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: no rule or file removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: no rule weakened"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: Gitleaks found no leaks"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, K000, K017, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, approval, this record, evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Pack section 7 and the decision log: no pilot, nothing enforced by a program, the scope decision has no rule behind it"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md. The reviewer confirmed the results; the owner ruled out the auth row (APR-GPE-003). PASSED: SEC-SECRETS-002. Analysis complete: REQ-ENG-003. NOT_APPLICABLE: 61"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 858690c; the one made at 7dde4d3 was reproduced by the reviewer at 1e585ef"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Acceptance criteria of this record; kb_check.py covers the structure, not whether the playbook works on a product"
+    }
+  ],
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-30)"
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-30)",
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED"
+}
