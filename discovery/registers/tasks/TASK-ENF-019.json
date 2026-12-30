@@ -61,21 +61,27 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at e479144",
+      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 689107e",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "check_outputs.py self-test at e479144, 2026-12-30",
+      "ref": "check_outputs.py self-test at 689107e, 2026-12-30",
       "environment": "local",
-      "description": "Passes, with a case for every row of section 4 of the proposal. 36 faults planted in the changed functions: all caught, among them the four that the self-test of TASK-ENF-018 had missed and that can still occur"
+      "description": "Passes, with a case for every row of section 4 of the proposal. 38 faults planted in the changed functions: all caught, among them those that the self-test of TASK-ENF-018 had missed and that can still occur"
     },
     {
       "kind": "command_output",
-      "ref": "the last 14 merges to main, each with its own rules and the check of e479144, in temporary copies, 2026-12-30",
+      "ref": "the last 14 merges to main, each with its own rules and the check of 689107e, in temporary copies, 2026-12-30",
       "environment": "local",
       "description": "0 refused, 12 pass, 2 warn for tasks from before D-124"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub Actions run 52818787194, 2026-12-30",
+      "environment": "test",
+      "description": "With an edit planted after the report, the step \"Check that the change has its report of applicable rules\" failed, the job kb-check failed and the pull request was blocked. Run 52819090811, without it, passed"
     }
   ]
 }

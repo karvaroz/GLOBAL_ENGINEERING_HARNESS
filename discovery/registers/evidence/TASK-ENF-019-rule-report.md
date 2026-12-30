@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `b36585bfd0b4` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 9 changed files.
+Compared with commit `b36585bfd0b4` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
 
 ## Technologies
 
@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1540 |
+| `ui` | `kb/tools/check_outputs.py`:1545 |
 | `data` | `kb/tools/check_outputs.py`:771 |
-| `personal-data` | `discovery/registers/tasks/TASK-ENF-018.json`:144, `kb/tools/check_outputs.py`:1766 |
+| `personal-data` | `discovery/registers/tasks/TASK-ENF-018.json`:144, `kb/tools/check_outputs.py`:1771 |
 | `backend` | `kb/tools/check_outputs.py` |
 | `delivery` | `.github/workflows/kb-check.yml` |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -77,9 +77,11 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 2 files. A person must say which triggers they need, if any.
+No pattern matches 4 files. A person must say which triggers they need, if any.
 
 - `discovery/registers/evidence/TASK-ENF-018-rule-results.md`
+- `discovery/registers/evidence/TASK-ENF-019-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-019-rule-results.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -91,6 +93,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `.github/workflows/kb-check.yml` | delivery, stack:github-actions, removal |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/evidence/TASK-ENF-018-rule-results.md` | removal |
+| `discovery/registers/evidence/TASK-ENF-019-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-019-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-018.json` | personal-data, planning, removal |
 | `discovery/registers/tasks/TASK-ENF-019.json` | planning, removal |
 | `docs/engineering/implementation-plan.md` | planning, money, removal |
@@ -111,7 +115,7 @@ None.
 | Trigger | In or near changed text | Found in | Marked rules |
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
-| `ui` | no | `kb/tools/check_outputs.py`:1540 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
+| `ui` | no | `kb/tools/check_outputs.py`:1545 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
 | `data` | yes | `kb/tools/check_outputs.py`:1360 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `personal-data` | no | `discovery/registers/tasks/TASK-ENF-018.json`:144 and 1 more | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `kb/tools/check_outputs.py` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
