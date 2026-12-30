@@ -25,11 +25,11 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. Gitleaks 2026-12-30 on the working tree: no leaks |
 
-## Analysis with open findings
+## Analysis complete, findings settled
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | REQ-GPE-001 to 003 were checked for gaps, conflicts and duplicates. **Not settled.** The scope decision has no rule that covers it (decision log). The first review found that a release run alone cannot meet the completion criteria of K119, and that release gates could be passed without a waiver; both affect REQ-GPE-003 and wait for the owner |
+| REQ-ENG-003 | REQ-GPE-001 to 003 were checked for gaps, conflicts and duplicates. The scope decision has no rule that covers it: accepted by the owner with the pack (section 7) and listed in the decision log. The first review found two faults that affect REQ-GPE-003 (a release run alone could not meet the completion criteria; gates could be passed without a waiver). Both are corrected with G7 (APR-GPE-002) |
 
 ## Does not apply
 
@@ -51,4 +51,4 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Open
 
-The owner's answer about the `auth` row. REQ-ENG-003 is BLOCKED by the owner's decision on the findings of the first review. No other rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.
+The owner's answer about the `auth` row. No rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.

@@ -107,7 +107,7 @@ The approval has to name G1 to G6 (or a part) and an end date. Then, in this ord
 
 ## 9. Corrections after the first review (G7)
 
-**Outcome:** waiting for the owner. Nothing of this section is applied.
+**Outcome:** approved on 2026-12-30 ("Approve G7"), until 2027-01-31 (APR-GPE-002); applied by TASK-GPE-001
 
 A reviewer who did not write the change confirmed that the approved texts were applied word for word, and asked for changes in the wording itself. **Exact text:** [review-corrections.patch](greenfield-playbook-edits/review-corrections.patch), SHA-256 `ecf4f270009461cdf5663450bad0b1a5dc25f285251cc8fcea47149f4bb06a45`, made on top of the applied texts. `kb_check.py` on the result: 28 pass, 0 fail, 3 warn, 0 info, 0 n/a.
 

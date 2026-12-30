@@ -37,6 +37,7 @@
     "discovery/greenfield-playbook-pack.md",
     "discovery/greenfield-playbook-edits/",
     "discovery/registers/approvals/APR-GPE-001.json",
+    "discovery/registers/approvals/APR-GPE-002.json",
     "discovery/registers/evidence/",
     "discovery/registers/tasks/TASK-GPE-001.json"
   ],
@@ -62,7 +63,7 @@
     "A session that was open before the merge keeps the old routing"
   ],
   "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
-  "work_status": "BLOCKED",
+  "work_status": "IN_PROGRESS",
   "design_approval_id": "APR-GPE-001",
   "approval_id": "APR-GPE-001",
   "owner": "implementing agent",
@@ -170,7 +171,6 @@
       "note": "Acceptance criteria of this record; kb_check.py covers the structure, not whether the playbook works on a product"
     }
   ],
-  "blocker": "The owner's decision on the corrected wording after the first review (F1 to F8), and on the auth row of the results file",
   "reviewers": [
     "independent AI reviewer in a separate read-only session (2026-12-30)"
   ],

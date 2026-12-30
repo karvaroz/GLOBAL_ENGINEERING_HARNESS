@@ -2583,7 +2583,9 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | G5 Release | Stage 8 of K119 also runs alone, for a release of an existing product |
 | G6 Pilot | On one real idea, before anything is added to K119. Not done |
 | Effect | 530 rules become 531: 468 MUST and 63 SHOULD; 96 completion criteria become 105; 96 artifacts |
+| First review | At `c480871`: texts applied word for word; changes requested in the wording, security pass approved with comments. Blocking: stage 8 could ask to deploy with release gates unmet and no waiver |
+| G7 Corrections | "Approve G7", until 2027-01-31 (APR-GPE-002): F1 to F8 of section 9 of the pack, applied word for word |
 | Evidence basis (AI-INSTR-004) | `reported`. No trial ran, so the benefit is unproven |
 | Not taken from the outside review | Its five results per rule (K013 and K117 have more exact ones), its count of 519 rules (it was 530), and its folder names where a home exists |
-| Versions | MAJOR: K020 2.0.0, K080 6.0.0, K084 10.0.0. MINOR: K013, K016, K017, K051, K083, K099. New: K119 |
+| Versions | MAJOR: K020 2.0.0, K080 6.0.0, K083 6.0.0, K084 10.0.0. MINOR: K013, K016, K017, K051, K099. New: K119 |
 | Limits | The planned starter has no vetted commit. **Nothing new is enforced by a program** |

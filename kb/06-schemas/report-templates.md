@@ -161,7 +161,7 @@ Lives in the project overview that K077 also uses (PLAN-010); K077 adds to it an
 1. Product: problem; users and what they do today; outcome that shows success; workflows; business rules; outside systems; limits; what the product will not do. Each line cites its statements or is labelled as a proposal
 2. First release: the workflows in it, and why it is the smallest useful set
 3. Open questions, with a recommendation and who answers
-4. Delivery record, one row per stage: state; outputs with their commit; gate, with the approval ID or the owner's words and date; what is open
+4. Delivery record, one row per stage: state; outputs with their commit; gate, with the approval ID (for the scope decision, which is not an approval, the owner's words and date); what is open
 5. Limitations
 
 ## T15 — Release readiness (QA-REL-001, K119)

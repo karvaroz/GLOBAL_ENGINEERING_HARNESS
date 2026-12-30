@@ -109,7 +109,7 @@ A request with several outcomes gets one route per outcome when they can land se
 |---|---|---|---|
 | INCIDENT | Production is failing now | Gather evidence read-only, then follow the project's incident procedure and K027. Route the permanent fix as its own request | Each production action (OBS-IR-003) |
 | ANSWER | A question; nothing is produced or changed | Inspect, answer with evidence | None |
-| ASSESS | An audit, investigation or research; or a goal too vague to build, such as "make it faster" | K070, then the playbook from the ASSESS table. Tasks it proposes are routed as new requests | None, except dynamic tests (GOV-AUTH-003) |
+| ASSESS | An audit, investigation or research; or a goal too vague to build, such as "make it faster" | K070, then the playbook from the ASSESS table. Tasks it proposes are routed as new requests | None, except dynamic tests (GOV-AUTH-003) and the deployment that stage 8 of K119 asks for (GOV-AUTH-006) |
 | DESIGN_FIRST | GOV-AUTH-012 or UX-UI-010 requires a design approval, or the request probably needs something that does, for example a new or changed table, API contract, role, permission or business rule, new infrastructure, a new module, or a new or redesigned screen | K070 → K083 → Gate 1 → K077 → approval → K082 | Design set; tasks; acceptance |
 | LIGHT | Every LIGHT condition below holds | The LIGHT procedure below | The exact edit; acceptance |
 | STANDARD | Anything else that changes tracked files | K070 (`targeted`) → record the request and write its task (below) → approval → K082 | Criteria and task together; acceptance |
