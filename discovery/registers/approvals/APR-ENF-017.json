@@ -1,0 +1,11 @@
+{
+  "id": "APR-ENF-017",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "DESIGN-ENF-002",
+    "TASK-ENF-012"
+  ],
+  "granted_at": "2026-12-30T09:37:46-05:00",
+  "expires_at": "2026-12-30T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree wonderful-payne-56bc94). Approving words: \"Merge 18, then 20\", with the line \"Single use, today: number both decisions, wait for passing checks, squash-merge in order\", in answer to \"Should I merge pull requests 18 and 20 now?\". granted_at is the system clock when this record was written, because the message time was not available. Single use: covers numbering the two decisions (D-126 and D-127), the squash merge of pull request 18 and then of pull request 20 into main, and the updates of branch 20 that this order needs. Allows no change under kb/ and no start of a task. The approver was told that design revision 3, the task records and the last seven changes to the convention texts were not rechecked by a reviewer."
+}
