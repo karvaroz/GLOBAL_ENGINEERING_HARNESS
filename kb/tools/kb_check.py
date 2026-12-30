@@ -1454,6 +1454,15 @@ def main():
             rep.add('CHK-KB-RULE-PROOF', 'WARN' if _notes else 'PASS', f"{len(_texts[0].splitlines()) - 1} MUST and SHOULD rules have one valid row each"
                     + (f"; check names to settle: {'; '.join(_notes)}" if _notes else ''), blocking=False)
 
+    # --- Rule index (DESIGN-ENF-002 section 4): current, complete, and no new mandatory rule without a mechanism ---
+    _gen = os.path.join(here, 'gen_rule_index.py')
+    if not os.path.exists(_gen):
+        rep.add('CHK-KB-RULE-INDEX', 'FAIL', 'gen_rule_index.py missing')
+    else:
+        _p = subprocess.run([sys.executable, '-I', _gen, '--check', '--kb', kb], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        _said = (_p.stdout.strip() or _p.stderr.strip()[-300:] or 'gen_rule_index.py gave no result')
+        rep.add('CHK-KB-RULE-INDEX', 'PASS' if _p.returncode == 0 else 'FAIL', _said)  # NOT_RUN fails too: it is not a pass
+
     # --- Decision ID placeholder (GOV-TRC-007 procedure, inbox 2026-12-22 sixth pack, G4): assigned at merge ---
     _probe = [len(PLACEHOLDER.findall(t)) for t in ('decision-log D-NEXT]', 'use `D-NEXT` here', 'D-NEXTX', '(D-NEXT, G1)')]
     _tree_err = _placeholder_tree_selftest()
@@ -1506,7 +1515,7 @@ def main():
 
     # --- Project checks self-tests (K100 group C, D-50): each project-check script must catch every planted problem ---
     _probs, _ran = [], []
-    for _name in ('check_supabase', 'check_project', 'harness_note', 'run_cleanup', 'run_session', 'rule_report', 'gen_adapters'):
+    for _name in ('check_supabase', 'check_project', 'harness_note', 'run_cleanup', 'run_session', 'rule_report', 'gen_adapters', 'gen_rule_index'):
         _sp = os.path.join(here, f'{_name}.py')
         if os.path.exists(_sp):
             _spec = _ilu.spec_from_file_location(_name, _sp)

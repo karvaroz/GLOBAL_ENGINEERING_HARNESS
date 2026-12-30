@@ -19,6 +19,7 @@
     "kb/tools/gen_rule_index.py",
     "kb/policy/rule-index.json",
     "kb/policy/playbook-criteria.csv",
+    "kb/policy/rule-mechanisms.csv",
     "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
     "kb/00-meta/kb-conventions.md",
@@ -50,10 +51,113 @@
     "The base for \"new rule\" needs git history; without it the check says NOT_RUN, not PASS"
   ],
   "regression_risk": "Medium: adds a blocking check to every knowledge base pull request",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-010-rule-report.md, made at 4b2a936",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-010-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gen_rule_index.py --self-test and --check at 4b2a936, 2026-12-30",
+      "environment": "local",
+      "description": "55 cases as expected; 519 rules and 95 criteria have a current entry. 16 faults planted in copies of the program were all noticed by the self-test"
+    },
+    {
+      "kind": "command_output",
+      "ref": "count with grep and awk over the Markdown files, without the generator, 2026-12-30",
+      "environment": "local",
+      "description": "456 MUST and 63 SHOULD headings, 95 check boxes under \"Completion criteria\" of approved playbooks: the same numbers as the index"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c0117a5: all five acceptance criteria hold. The first review, at 85ddfa5, had found criteria 3 and 5 not met; both were tested again. The second count and the five rules of criterion 5 are the reviewer's own"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020; DESIGN-ENF-002 (APR-ENF-014)"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c0117a5: general pass approve, security pass approve. The first review, at 85ddfa5, had requested changes in both"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c0117a5: verified, with own runs, 13 own planted faults and 13 faults planted in the program, of which the self-test noticed 10"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 24 at c0117a5; the reviewer ran kb_check.py: 29 pass, 0 fail, 2 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c0117a5: no function, check or rule removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c0117a5: nothing suppressed; tests were extended"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c0117a5: Gitleaks found no leaks; no machine paths in the added text"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K001, K100, README, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-132 and this record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-132, K100 and the pull request"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-010-rule-results.md. Independent AI reviewer, separate read-only session, at c0117a5: all results confirmed. PASSED: SEC-SECRETS-002, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001. Analysis complete: REQ-ENG-003, BE-ENG-001. NOT_APPLICABLE: 56; auth and legal were ruled out by the owner (APR-ENF-021). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-010-rule-report.md, made at 4b2a936. Independent AI reviewer, separate read-only session, at c0117a5: a new run differs only in the folder name; the open points are confirmed"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Self-test of gen_rule_index.py"
+    }
+  ]
 }

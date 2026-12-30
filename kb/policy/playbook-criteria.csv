@@ -1,0 +1,96 @@
+playbook,number,text_hash,starts_with,proven_by,not_covered
+K070,1,5d58ea8e6601d371,every core item in the requested,GOV-EVID-001 GOV-PRIN-002 GOV-PRIN-020,no rule asks for every core item of the playbook
+K070,2,b949e74a36d61bd8,the state of the obligations register,gap,all of it
+K070,3,11389c8955839b18,each planned addition has a reuse,GOV-PRIN-008,a recorded finding for each planned addition
+K070,4,e61459b69f175071,every requested extension block is completed,gap,all of it
+K070,5,1560a50ba410b117,no secret values appear in the,GOV-PRIN-017 CHK-NO-SECRETS-IN-OUTPUTS,
+K070,6,a77d611d922ff092,limitations section lists missing access,GOV-PRIN-020,
+K071,1,267f6d767882c1d1,all in scope areas a k,GOV-EVID-008,assessing every area; the rule covers the reason for one that is left out
+K071,2,9a3699e773303dbd,every area a k has a,gap,all of it
+K071,3,3551f010cb546348,every sub assessment the depth calls,gap,all of it
+K071,4,fabbbb0e5e678131,area a has its standards enforcement,gap,all of it
+K071,5,cd78d396f97858de,area k lists the questions for,LEGAL-OBL-002,"saying that there are no questions, or why the area was not assessed"
+K071,6,c945693b047cba2f,every finding has evidence severity and,GOV-EVID-001 CHK-SCHEMA-VALID,
+K071,7,949a670c5ee6ee85,no duplicate findings,GOV-PRIN-019,
+K071,8,6482d7268936a136,severity levels are reasonable,GOV-EVID-019 GOV-PRIN-018,
+K071,9,7d9e9cf31cb92ded,all recommendations are actionable,gap,all of it
+K071,10,81d96b12249379ed,unverified items are explicitly identified,GOV-PRIN-020 GOV-EVID-002,
+K071,11,08c91e37b1c1383e,every actionable finding has a task,GOV-TRC-002 CHK-FINDING-DISPOSITION,
+K071,12,4af094a35c4cbc0b,testing claims are backed by run,GOV-EVID-006 GOV-TRC-005 CHK-TEST-CLAIM-BACKED,
+K071,13,95bf6cb1de5f2348,production and staging results are distinguished,GOV-EVID-013,
+K071,14,f98d35d5db1ba881,no secrets appear in the report,GOV-PRIN-017 CHK-NO-SECRETS-IN-OUTPUTS,
+K072,1,6902fbaee0d6d267,every top 10 2025 category assessed,SEC-BASE-009 GOV-EVID-008,no rule names the ten categories
+K072,2,b531698758095884,every finding validated with location and,GOV-EVID-009 GOV-EVID-001 GOV-EVID-018,
+K072,3,f86568a4efa15cd3,confirmed vs unverified counts reported,gap,all of it
+K072,4,c4ea1204f3054bfe,every remediation task has the tests,SEC-BASE-006 PLAN-004,that the tests are named for each remediation task
+K073,1,68fbe43002e775b6,matrix covers every applicable wstg v4,gap,all of it
+K073,2,6241335039126873,only files supported by actual work,GOV-PRIN-020,creating only the files that rest on work done
+K073,3,01d7faaae2ef2da3,every finding has a wstg id,SEC-BASE-006 GOV-EVID-001,
+K073,4,e2c2894807042530,coverage percentage states its denominator,GOV-EVID-011,
+K074,1,bef126b427e36b99,every candidate has an outcome every,CQ-DEAD-004 GOV-EVID-018,
+K074,2,c0907894bea5830d,every retained component has a justified,CQ-DEAD-004,
+K074,3,463a54ba4388f0f7,every required workflow has a verified,CQ-DEAD-002 GOV-TRC-002,a verified connection for each required workflow
+K074,4,1428251a98ff69a7,missing interfaces and integrations are identified,CQ-DEAD-002 CQ-DEAD-001,
+K074,5,4cb60f7314d66a68,manual operations are documented,CQ-DEAD-005,manual operations other than functionality kept on purpose
+K074,6,348bded2d8dd8cea,unresolved items have an explanation and,CQ-DEAD-004,
+K075,1,b9f573995fad4a85,every in scope original finding assessed,AI-VERIFY-002 AI-VERIFY-003,
+K075,2,f98331eefbda2834,every classification has evidence,AI-VERIFY-003,
+K075,3,6c8aa201a69863d5,false positives and existing fixes documented,AI-VERIFY-003,
+K075,4,14c34708f1c4447b,additional issues investigated,AI-VERIFY-004,
+K075,5,fa7ea2b8b266c34d,root causes and solutions clearly explained,AI-VERIFY-002,that solutions are explained
+K075,6,6c47eddfeca48faa,dependencies and priorities established,GOV-VOC-003 CHK-TASK-COMPLETE,
+K075,7,227cd3a5e3ce9e2a,every actionable finding has a task,GOV-TRC-002 PLAN-004 CHK-TASK-COMPLETE,
+K075,8,4f528a6c1be093f9,traceability matrix complete,GOV-TRC-002 GOV-TRC-003,no rule asks for one complete matrix
+K075,9,4619a8b425c71966,report complete and internally consistent,gap,all of it
+K075,10,6d5311d694deccfb,no source code or configuration modified,GOV-AUTH-001 GOV-AUTH-002,
+K076,1,74a5a1b0bdde367e,final quality review passes all 10,GOV-TRC-001 REQ-AC-001 GOV-EVID-002,the other items of the ten-item review
+K076,2,f078761f29122591,unique traceable ids for every test,QA-CASE-001 GOV-TRC-007 CHK-ID-UNIQUE,
+K076,3,5ad19b0f26ec6a3f,links kept between requirements tests defects,GOV-TRC-001 GOV-TRC-005 QA-DEF-001,links to release gates
+K077,1,02bb03856f10e61a,every task is specific verifiable and,PLAN-004 GOV-TRC-003 CHK-TASK-COMPLETE,
+K077,2,40629c5a2ee2734b,critical path identified,PLAN-003,
+K077,3,d5db776efc8b88b0,delegations have no conflicting file scopes,AI-ORCH-002 PLAN-005,
+K077,4,044d9c5899af48aa,every blocker has an owner and,PLAN-006,
+K078,1,b3fe1c37734a92d5,diagrams use a legend and distinct,ARC-DES-006,
+K078,2,018a1d664af62fe7,diagrams are not overcrowded and are,ARC-DES-006,that people without technical knowledge can read them
+K078,3,62b3f1f9924f0c48,every price has a source url,INF-COST-002,
+K078,4,4464a94babca854d,no fabricated plans or capabilities,GOV-PRIN-002 INF-COST-002,
+K078,5,ed6bcda65180ed68,a reader can answer the d11,ARC-DES-004 ARC-DES-005 INF-ENV-001,"costs, the way to production and how it can grow"
+K079,1,1924d35d8ad53edf,every finding states what is wrong,UX-UI-008 UX-UI-007,
+K079,2,75bf12c18b8c9bb0,no generic recommendations such as improve,UX-UI-008,
+K079,3,5197b944c4e8694b,verified problems are separated from opportunities,GOV-EVID-002,the split between problems and opportunities
+K080,1,78f2a54fb5737241,every created or modified file has,GOV-PRIN-004 AI-CONDUCT-002,a purpose for each file
+K080,2,b2186c3aa053b7c1,every automated check has an exact,gap,all of it
+K080,3,beb536fe5f9d5309,completed work is separated from proposed,GOV-EVID-002 GOV-DOD-003,separate lists of completed and proposed work
+K080,4,cfdc4fa20f99bca0,no success is claimed without verification,GOV-EVID-006 GOV-EVID-016 CHK-TEST-CLAIM-BACKED,
+K080,5,35cf14d5a3ad907e,cost analysis distinguishes free tools usage,GOV-PRIN-021,
+K082,1,85cfdc6e70b09b02,implementer every changed file is in,AI-ORCH-003,the comparison with the conditions of the approval
+K082,2,46ac038b610e3b81,implementer each fix has a regression,QA-STRAT-007 GOV-TRC-005 CHK-TEST-CLAIM-BACKED,that the failing run is stored
+K082,3,6ae7a30b695a32c1,implementer the task is in review,GOV-VOC-005,
+K082,4,bd40e57ae6b0d8e5,implementer for an application change a,GOV-DOD-009 CHK-REPORT-ATTACHED,
+K082,5,9a30d370376d5033,implementer a ui task other than,UX-UI-016,
+K082,6,007b71a064ad8c48,verifier a ui task other than,UX-UI-013 CHK-UI-ROUND,who made or supplied the captures
+K082,7,99603baa7268cbc2,verifier each marked rule that applies,GOV-DOD-007 GOV-DOD-008,
+K082,8,3fc75d9f8b2d2a57,verifier for an application change the,GOV-DOD-009,
+K082,9,7c6a00da7e6734aa,verifier no reviewer is an author,AI-VERIFY-001 GOV-AUTH-011 CHK-VERIFIER-INDEPENDENT,
+K082,10,9181011126381107,verifier check outputs py on the,CHK-TEST-CLAIM-BACKED CHK-APPROVAL-REF CHK-VERIFIER-INDEPENDENT CHK-RTM-COMPLETE,"running the check, CHK-OWNER-REF and the explanation of report-only results"
+K082,11,84386dd7f0ddf329,verifier the task is verified blocked,GOV-VOC-005 GOV-DOD-003,
+K082,12,828409a273ea6689,both roles the run s manifest,AI-ORCH-009 AI-ORCH-010,
+K082,13,ab3d33a135f87b77,approver done only by the approver,GOV-VOC-005,
+K083,1,64e66c87b60d179a,each requirement in scope has a,REQ-ENG-005 REQ-AC-001,
+K083,2,c45aecd4f742f460,each id in requirement ids and,ARC-DES-011,saying why a requirement has no design element
+K083,3,6313d9751487991c,the arc des 011 cross check,ARC-DES-011,the check of the interface path
+K083,4,71695e1deb69559b,the capacity estimate is recorded perf,PERF-ENG-008,saying why no estimate is needed
+K083,5,31cf0ae24e468a3b,substantial interface work references directions and,UX-UI-015,
+K083,6,07b90feb941e1bf5,every value the design needs and,GOV-PRIN-002 ARC-ADR-005,one list of every missing value for the owner
+K083,7,82d3a36396a0784c,existing and proposed states are kept,ARC-DES-006,designs other than architecture
+K083,8,f80ccc6e788552af,the approval request names the design,GOV-AUTH-012,
+K084,1,14e743a965787fbc,one track is chosen and every,AI-ORCH-011,evidence for each facet
+K084,2,2156b02c6e6a56d3,before design or building each technology,GOV-DOD-009,the time: the answer is due before design; the rule asks for it at review
+K084,3,e34229e786770782,the route line is stated except,AI-ORCH-011,
+K084,4,d2f2781399620d75,every stage of the track ran,AI-ORCH-011,
+K084,5,ec7759d08d59bec4,the result was checked against the,gap,all of it
+K085,1,0f3156435725d527,every check and select entry of,GOV-COMP-001 CHK-COMP-COVERAGE,
+K085,2,6b8f44a7d1e8a0aa,every entry decided because of a,GOV-COMP-002 LEGAL-OBL-001,
+K085,3,469e1518e6d85f7e,every k095 row has method and,GOV-COMP-003,the schema does not require both fields
+K085,4,92cdfdc63dc26f6a,entries without a rule outside the,GOV-COMP-001 GOV-COMP-002,listing the entries without a rule or outside the level
+K085,5,2b340d85f074fe21,the report states its limits and,GOV-EVID-010 LEGAL-OBL-002 GOV-PRIN-020,
