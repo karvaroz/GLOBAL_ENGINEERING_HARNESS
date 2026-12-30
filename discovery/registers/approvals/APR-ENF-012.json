@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-012",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-006"
+  ],
+  "granted_at": "2026-12-30T08:25:50-05:00",
+  "expires_at": "2026-12-30T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Merge it\", with the line \"Today only: confirm no sign-in rules apply, check the last lines, then merge\", in answer to the question \"How should I finish pull request 17?\". Single use. It covers the squash-merge of pull request 17. The message with the question said that this answer also confirms three points: every changed program file needs a task in the same pull request, with a report made after the last change of the file, which is stricter than the draft approved in APR-ENF-011; the check is called CHK-REPORT-ATTACHED; and the sign-in and permission rules (trigger auth) do not apply. granted_at is the system clock when this record was written, because the message time was not available."
+}

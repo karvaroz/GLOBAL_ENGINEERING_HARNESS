@@ -1,0 +1,181 @@
+{
+  "id": "TASK-ENF-006",
+  "title": "Warn when a change to an application has no report of applicable rules",
+  "objective": "A missing, unusable or outdated report is shown on every pull request, without depending on the agent that made the change",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "GOV-DOD-009 is only an instruction. A reviewer has to notice a missing report",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-005"
+  ],
+  "affected_files": [
+    "kb/tools/check_outputs.py",
+    ".github/workflows/kb-check.yml",
+    "kb/07-checks/check-catalog.md",
+    "kb/01-governance/definition-of-done.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/policy/rule-proof-map.csv",
+    "README.md",
+    "docs/engineering/implementation-plan.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/registers/approvals/APR-ENF-011.json",
+    "discovery/registers/tasks/TASK-ENF-005.json",
+    "discovery/registers/tasks/TASK-ENF-006.json",
+    "discovery/registers/evidence/TASK-ENF-006-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-006-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-006-planted-faults.json",
+    "discovery/registers/approvals/APR-ENF-012.json"
+  ],
+  "proposed_solution": "CHK-REPORT-ATTACHED in check_outputs.py, report-only. For each task approved after D-124 that changes an application and is in review or finished, it looks for the report in the evidence of the task, and for the result of U13. With --diff-base it also requires a task in the same change for every changed application file, runs rule_report.py itself with the triggers that the attached report declares, and names each applicable rule that the attached report does not list. Each changed file is judged on its own: one task in the change needs a report that names the commit it was made at and shows the file, and the file may not have changed since. The GitHub workflow runs it on each pull request and shows the result as an annotation (--annotate). It proves presence and completeness, never that an answer is right.",
+  "acceptance_criteria": [
+    "A pull request that changes an application file gets a warning when no task in it covers the file, or only a task from before the rule does",
+    "A task in review or finished without a report gets a warning, and so does a started task whose files the pull request changes",
+    "A report that is incomplete, cut, or covers the whole project does not count",
+    "A report of another change, or from before the last edit of a file, gets a warning, and a rule that applies to the final change but is not in the report is named",
+    "A verified task needs a result for U13; NOT_APPLICABLE needs a reason",
+    "When the check cannot finish it says \"not checked\", and never passes",
+    "A correct task gets no warning, and the message says what was not judged",
+    "The result is shown on the pull request and does not block it"
+  ],
+  "tests": [
+    "check_outputs.py --self-test: one case for each criterion",
+    "The workflow run on the pull request of this task"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --self-test",
+  "risks": [
+    "False warnings: a data file that belongs to a document counts as an application file",
+    "Missed changes: every .md file counts as a document",
+    "A pull request can change the checker that runs on it"
+  ],
+  "regression_risk": "Low: one report-only check and one workflow step. The required job must still finish when the check fails to run",
+  "work_status": "VERIFIED",
+  "design_approval_id": "APR-ENF-001",
+  "approval_id": "APR-ENF-011",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "docs/design/rule-enforcement.md#9-order-of-work-proposal",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-006-rule-report.md, made at b1d42b9",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-006-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "85 faults planted in copies of the check, 2026-12-29: discovery/registers/evidence/TASK-ENF-006-planted-faults.json",
+      "environment": "local",
+      "description": "85 caught"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 17, kb-check on a48ae6f",
+      "environment": "test",
+      "description": "Before the report was attached, GitHub showed the warning \"no report of applicable rules in its evidence\", and the required job passed"
+    },
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/kb_check.py at 05f7b99, 2026-12-29",
+      "environment": "local",
+      "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 17, kb-check on 05f7b99",
+      "environment": "test",
+      "description": "All checks passed. The step showed a notice: report made for this change"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (four reviews of 2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (four reviews of 2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 05f7b99: all eight criteria met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-003, -009, -010; APR-ENF-011; DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 05f7b99: general pass approve, security pass approve. Three earlier reviews had requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 05f7b99: verified, with own runs, own planted faults and trials in a copy"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 17 at 05f7b99; the reviewer ran kb_check.py: 27 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 05f7b99: compared with main, only the new row and the totals of check_outputs.py differ"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Security pass. The new check is added as report-only; no other check changed"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks on the branch: no leaks, run by author and reviewer"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K100, K014, K082, README, plan, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, rule map, this record, approvals"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Limits in K100; decision-log rows Limits and Left open by the review"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results, reasons and evidence: discovery/registers/evidence/TASK-ENF-006-rule-results.md. Independent AI reviewer, separate read-only session, at 05f7b99: every result confirmed. PASSED: SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001, SEC-SECRETS-002, SEC-ENV-002, SEC-SUPPLY-003, SEC-BASE-015. Analysis complete: REQ-ENG-003, BE-ENG-001, OBS-MON-001. NOT_APPLICABLE, for the reasons in that file: SEC-INPUT-003, SEC-BASE-005, AI-LLMSEC-011, PLAN-007, SEC-TM-003, OBS-MON-002, SEC-BASE-002, SEC-BASE-003, SEC-BASE-013, UX-A11Y-001, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011, SEC-BASE-016, UX-UI-002, UX-UI-003, UX-UI-004, REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, LEGAL-SALE-001, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-INPUT-004, SEC-INTEG-001, SEC-INTEG-002, SEC-BASE-014, SEC-SUPPLY-001. The trigger auth was ruled out by the owner (APR-ENF-012). Not passed or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-006-rule-report.md, made at b1d42b9. Independent AI reviewer, separate read-only session, at 05f7b99: own run gives the same report; every answer confirmed. Later commits change only documents and records"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "101 cases in the self-test of check_outputs.py. The reviewer named seven missing tests (decision log)"
+    }
+  ]
+}

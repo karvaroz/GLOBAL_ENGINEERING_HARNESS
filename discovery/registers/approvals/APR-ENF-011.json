@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-011",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-006"
+  ],
+  "granted_at": "2026-12-29T18:12:47-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Build with GitHub\", with the line \"Until 31 Jan 2027: build all six parts in a new pull request; ask before merging\", in answer to \"Should I build this check?\". The six parts, as shown with the question: (1) CHK-RULE-REPORT in kb/tools/check_outputs.py; (2) automatic tests for each warning; (3) its entry in K100, the rule map and the Checks line of GOV-DOD-009, without changing the rule text; (4) a step in the GitHub workflow that shows the warnings on each pull request; (5) a line in K082: the reviewer explains each warning; (6) the correction of the record of TASK-ENF-005. The check only warns. granted_at is the system clock when this record was written, because the message time was not available. Merging needs the approver's separate word."
+}

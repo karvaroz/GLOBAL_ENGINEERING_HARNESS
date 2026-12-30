@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 3.0.1
 owner: kb-maintainer
 last_reviewed: 2026-12-29
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125]
 supersedes: []
 ---
 
@@ -198,7 +198,7 @@ When a task builds or changes an application, the report of applicable rules (`k
 - **Status:** approved
 - **Verification:** The task links a complete report with its command and commit; every open point has an answer; the reviewer's own run on the commit under review shows the same rules, or the difference is explained.
 - **Enforceability:** E-STRUCT
-- **Checks:** —
+- **Checks:** CHK-REPORT-ATTACHED
 
 ### GOV-DOD-006 · MUST
 

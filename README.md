@@ -109,7 +109,7 @@ There are three levels of control, and only the last two are automated:
 | Detection | Check scripts run over records and repositories | Reliable for what they cover, and only when they are run |
 | Blocking | `--strict` on output checks, or a failing `kb_check.py` | Stops a pipeline, if you wire it into one |
 
-In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. A ruleset on `main` requires it: changes reach `main` only through a pull request whose check passed. The other checks run when a person, an agent or a target project's pipeline runs them.
+In this repository, the `KB check` workflow runs `kb_check.py` on pull requests and on pushes to `main`. On a pull request it also shows whether the change has its report of applicable rules, which only warns. A ruleset on `main` requires the workflow: changes reach `main` only through a pull request whose check passed. The other checks run when a person, an agent or a target project's pipeline runs them.
 
 ## 3. Quick start
 
@@ -543,7 +543,7 @@ docs/
 | `CHK-OWNER-REF` | Do sidecar records point to real owner entries? |
 | `CHK-VERIFIER-INDEPENDENT` | Do author and reviewer identities differ? |
 
-Others only report, including scope of the diff, ASVS level and coverage, duplicate IDs, CWE mapping, compliance decisions and editions, and the legal obligations register (who decided, when, and overdue reviews).
+Others only report, including the report of applicable rules (is it attached, made for this change, and complete?), scope of the diff, ASVS level and coverage, duplicate IDs, CWE mapping, compliance decisions and editions, and the legal obligations register (who decided, when, and overdue reviews).
 
 ### Group C: the target repository
 
@@ -582,6 +582,12 @@ Compare a branch with its task's declared files:
 
 ```bash
 python3 -I kb/tools/check_outputs.py --root /path/to/project --diff-base main --task TASK-012 --strict
+```
+
+Check only whether a branch has its report of applicable rules, as a GitHub annotation:
+
+```bash
+python3 -I kb/tools/check_outputs.py --root /path/to/project --diff-base main --annotate CHK-REPORT-ATTACHED
 ```
 
 Check what a branch added to a repository:

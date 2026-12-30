@@ -346,6 +346,8 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
 
     guarded(rep, 'CHK-UI-DESIGN-RECORD', ui_design_check, root, recs['task'], approvals)  # D-114
     guarded(rep, 'CHK-UI-ROUND', ui_round_check, root, recs['task'])
+    guarded(rep, 'CHK-REPORT-ATTACHED', rule_report_check, root, recs['task'], approvals,
+            {rid(r): r for _, r in recs['waiver']}, reg_rel, diff_base, today)  # GOV-DOD-009
 
     # CHK-DIFF-IN-SCOPE (AI-ORCH-003; warn only)
     if not (diff_base and task_id):
@@ -1005,6 +1007,219 @@ def ui_round_check(rep, root, tasks):
     rep.add('CHK-UI-ROUND', 'FAIL' if errs else 'WARN' if warns else 'PASS', '; '.join((errs + warns)[:20]) or f'{len(done)} verified interface tasks have a passed round with captures')
 
 
+RULE_REPORT_SINCE = datetime.datetime(2026, 12, 29, 23, 8, 7, tzinfo=datetime.timezone.utc)  # GOV-DOD-009 merged (D-124)
+SUBMITTED = {'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
+RECORD_TYPES = ('.json', '.jsonl', '.csv', '.tsv', '.txt', '.log', '.xml', '.yml', '.yaml', '.html', '.pdf', '.png', '.jpg', '.jpeg', '.gif',
+                '.webp', '.svg', '.mp4', '.webm', '.har', '.zip', '.gz', '.diff', '.patch')  # records and evidence in the register folder; a program there is still a program
+REPORT_COMMIT = re.compile(r'\bmade\s+at(?:\s+commit)?:?\s+`?([0-9a-f]{7,40})\b', re.I)
+RULE_ROW = re.compile(r'^\| ([A-Z][A-Z0-9-]*-\d{3}) \|', re.M)
+
+
+def rule_report_command():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)  # -I does not add it
+    import rule_report
+    return rule_report
+
+
+def changed_files(root, *commits):
+    """Paths that differ, or None when git cannot compare. Without renames, the old path of a moved file counts too."""
+    try:
+        out = subprocess.run(['git', '-C', root, 'diff', '--name-only', '--no-renames', '-z', '--end-of-options', *commits], capture_output=True)
+    except OSError:
+        return None
+    return None if out.returncode else {p.decode('utf-8', 'surrogateescape') for p in out.stdout.split(b'\0') if p}
+
+
+def under_rule_report(task, approvals):
+    """GOV-DOD-009 covers tasks approved after it was merged. A date that is missing or unclear counts as later."""
+    try:
+        text = str(approvals[task.get('approval_id')]['granted_at']).replace('Z', '+00:00')
+        granted = datetime.datetime.fromisoformat(text)
+    except (KeyError, ValueError):
+        return True
+    if len(text) == 10:
+        granted += datetime.timedelta(days=1)
+    if granted.tzinfo is None:
+        granted = granted.replace(tzinfo=datetime.timezone.utc)
+    return granted > RULE_REPORT_SINCE
+
+
+def attached_reports(root, task):
+    """([(text, rules listed, triggers declared, commits it was made at)] of the reports that count, what is wrong when there is none)."""
+    found, wrong = [], 'no report of applicable rules in its evidence'
+    for e in task.get('evidence') or []:
+        for word in re.split(r'[\s,;`"\'()\[\]<>]+', str(e.get('ref', ''))):
+            ref = re.split('[#:]', word)[0].rstrip('.')
+            if not ref.endswith('.md') or not inside(root, ref):
+                continue
+            try:
+                with open(os.path.join(root, ref), encoding='utf-8', errors='replace') as f:
+                    text = f.read()
+            except OSError:
+                wrong = 'an attached document cannot be read'
+                continue
+            if not text.startswith('# Rule report: '):
+                continue
+            total = re.search(r'^(\d+) of \d+ mandatory rules apply\.$', text, re.M)
+            listed = set(RULE_ROW.findall(text.partition('\n## Every rule that applies\n')[2]))
+            names = re.search(r'^\*\*Declared:\*\* (.*)\.$', text, re.M)
+            if '**INCOMPLETE' in text:
+                wrong = 'the attached report is marked INCOMPLETE'
+            elif not re.search(r'^Compared with commit `', text, re.M):
+                wrong = 'the attached report covers the whole project, not the change (--base)'
+            elif not total or not names or int(total[1]) != len(listed):
+                wrong = 'the attached report was cut or changed'
+            else:
+                found.append((text, listed, re.findall(r'`([^`]+)`', names[1]),
+                              REPORT_COMMIT.findall(f"{e.get('ref', '')} {e.get('description', '')}")))
+    return found, wrong
+
+
+def report_gaps(root, report, files):
+    """{file: why the report is not current for it}. GOV-DOD-009: it is made on the last commit that changes the application."""
+    text, _, _, commits = report
+    since = [changed_files(root, c, 'HEAD') for c in commits]
+    if not since:
+        return dict.fromkeys(files, 'its evidence does not say on which commit the report was made ("made at <commit>"), needed for')
+    if None in since:
+        return dict.fromkeys(files, 'its evidence names a commit of the report that this repository does not have, needed for')
+    table = text.partition('\n## Changed files and what each one raised\n')[2].partition('\n## ')[0]
+    gaps = {f: 'the attached report does not show' for f in files if f'\n| {rule_report_command().show(f)} |' not in table}
+    gaps.update(dict.fromkeys(set.union(*since) & set(files), 'the attached report was made before the last change of'))
+    return gaps
+
+
+def rules_of_change(root, base, declared, document):
+    """(rules that apply to the change, why they could not be read). Documents and records raise no rule here, because
+    GOV-DOD-009 asks for the report on the last commit that changes the application, and they often come later."""
+    rr = rule_report_command()
+    try:
+        patterns, triggers, rules = rr.load_policy()
+        unknown = sorted(set(declared) - set(triggers))
+        if unknown:
+            return None, 'unknown trigger in the attached report: ' + ', '.join(unknown)
+        project = rr.with_time_limit(rr.TIME_LIMIT, lambda: rr.Project(root, base))
+        raised = rr.with_time_limit(rr.TIME_LIMIT, lambda: rr.detect(project, patterns, declared))[0]
+    except rr.CannotFinish as e:
+        return None, str(e)
+    except Exception as e:  # never a clean result after an unexpected error; the type only, not file contents
+        return None, f'unexpected {type(e).__name__}'
+    if project.problems:
+        return None, '; '.join(sorted(set(project.problems))[:3])
+    on = {t for t, places in raised.items() if not places or any(not document(p) for p, _ in places)} | set(declared)
+    return {r['rule_id'] for r in rules if rr.rule_triggers(r) & on}, ''
+
+
+def plain(items, k=15):
+    """Names for a message, without control characters."""
+    items = [''.join(c if c.isprintable() else '?' for c in str(x)) for x in sorted(items)]
+    return ', '.join(items[:k]) + (f' and {len(items) - k} more' if len(items) > k else '')
+
+
+def rule_report_check(rep, root, tasks, approvals, waivers, reg_rel, base, today):
+    """CHK-REPORT-ATTACHED (GOV-DOD-009), report-only: an application change has a report that was made for it and lists every
+    rule that applies. Whether the answers to the open points are right stays with the reviewer."""
+    cid = 'CHK-REPORT-ATTACHED'
+
+    def document(path):
+        path = path.lower()
+        return path.endswith('.md') or (path.startswith(reg_rel.lower().rstrip('/') + '/') and path.endswith(RECORD_TYPES))
+
+    def covers(task, path):
+        return any(path == a or fnmatch.fnmatch(path, a) or path.startswith(a.rstrip('/') + '/')
+                   for a in (x.removeprefix('./') for x in task.get('affected_files') or []))
+
+    warns, changed, here = [], [], []
+    if base:
+        paths = changed_files(root, f'{base}...HEAD')  # three dots: only what this branch changed since it parted from the base
+        if paths is None:
+            rep.add(cid, 'WARN', f'not checked: git cannot compare with {plain([base])}')
+            return
+        changed = sorted(p for p in paths if not document(p))
+        here = [r for p, r in tasks if r.get('type') != 'AUDIT' and os.path.relpath(p, root) in paths and any(covers(r, c) for c in changed)]
+        orphans = [c for c in changed if not any(covers(r, c) for r in here)]
+        if orphans:
+            warns.append(f'no task in this change covers {plain(orphans)}')
+        # every other changed file needs a task under the rule, or the message says that nothing was checked for it
+        older = [r for r in here if not under_rule_report(r, approvals)]
+        unchecked = [c for c in changed if c not in orphans and not any(covers(r, c) for r in here if not any(r is x for x in older))]
+        if unchecked:
+            by = {rid(r) for r in older if any(covers(r, c) for c in unchecked)}
+            warns.append(f'no report was checked for {plain(unchecked)}: covered only by {plain(by)}, approved before the rule')
+
+    made, other, exempt, listed, declared, settled, gaps = [], [], [], set(), [], set(), []
+    for _, r in tasks:
+        files = r.get('affected_files') or []
+        in_change = any(r is x for x in here)
+        documents = files and all(document(f) for f in files)
+        if r.get('type') == 'AUDIT' or not (in_change or (r.get('work_status') in SUBMITTED and not documents)) or not under_rule_report(r, approvals):
+            continue
+        name = plain([rid(r)])
+        mine = [c for c in changed if covers(r, c)] if in_change else []
+        u13 = next((d for d in r.get('dod') or [] if re.match(r'U13\b', str(d.get('item', '')))), {})
+        if u13.get('status') == 'NOT_APPLICABLE':
+            if str(u13.get('justification') or '').strip():
+                exempt.append(name)
+                settled.update(mine)
+            else:
+                warns.append(f'{name}: U13 is NOT_APPLICABLE without a reason')
+            continue
+        if u13.get('status') == 'WAIVED':
+            w = waivers.get(u13.get('waiver_id')) or {}
+            if 'GOV-DOD-009' in (w.get('rule_ids') or []) and str(w.get('expires_at', ''))[:10] >= today:
+                exempt.append(name)
+                settled.update(mine)
+            else:
+                warns.append(f'{name}: U13 is WAIVED without a valid waiver for GOV-DOD-009')
+            continue
+        reports, wrong = attached_reports(root, r)
+        current = []
+        for report in reports:
+            missing = report_gaps(root, report, mine)
+            gaps += [(c, name, why) for c, why in missing.items()]
+            if set(mine) - set(missing):
+                current.append(report)
+                settled |= set(mine) - set(missing)
+        for _, rules, triggers, _ in current:
+            listed |= rules
+            declared += triggers
+        if not reports:
+            warns.append(f'{name}: {wrong}')
+        else:
+            (made if current else other).append(name)
+        if r.get('work_status') in ('VERIFIED', 'DONE') and u13.get('status') != 'MET':
+            warns.append(f'{name}: verified, but U13 (open points answered) is not MET')
+
+    # one current report is enough for a file; the reasons are given only for a file that has none
+    reasons = {}
+    for c, name, why in gaps:
+        if c not in settled:
+            reasons.setdefault((name, why), set()).add(c)
+    warns += [f'{name}: {why} {plain(files)}' for (name, why), files in reasons.items()]
+    if made:
+        now, why = rules_of_change(root, base, declared, document)
+        if now is None:
+            warns.append(f'not checked against the final change: {plain([why])}')
+        elif now - listed:
+            warns.append(f'{plain(made)}: the attached report does not list {plain(now - listed)}, which apply to the final change')
+    if warns:
+        rep.add(cid, 'WARN', '; '.join(warns[:20]) + (f'; and {len(warns) - 20} more' if len(warns) > 20 else ''))
+    elif not (made or other or exempt):
+        rep.add(cid, 'N/A', 'no committed application change or submitted task that needs a report')
+    else:
+        rep.add(cid, 'PASS', (f'report made for this change: {plain(made)}. It lists every rule that applies. ' if made else '')
+                + (f'Report attached, not compared with a change: {plain(other)}. ' if other else '')
+                + (f'No report needed, by its own record: {plain(exempt)}; the reviewer confirms the reason. ' if exempt else '')
+                + 'This does not judge the answers to the open points.')
+
+
+def annotation(row):
+    """A GitHub annotation. Record text cannot start a workflow command, because line breaks are escaped."""
+    text = f"{row['status']}: {row['message']}".replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+    return f"::{'notice' if row['status'] in ('PASS', 'N/A') else 'warning'} title={row['check']}::{text}"
+
+
 def ui_self_test(base, today):
     """Plant each violation on its own and require its own message, so that no branch passes unseen."""
     problems = []
@@ -1211,6 +1426,265 @@ def legal_self_test(base, today):
     return problems
 
 
+def rule_report_self_test():
+    """GOV-DOD-009: each situation in the K100 row of CHK-REPORT-ATTACHED gives its result."""
+    for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
+        del os.environ[k]
+    cid, problems = 'CHK-REPORT-ATTACHED', []
+    if cid in BLOCKING:
+        problems.append('rule report: must stay report-only until the owner decides')
+    rr = rule_report_command()
+    with tempfile.TemporaryDirectory() as tmp:
+        td = os.path.join(os.path.realpath(tmp), 'project')
+        reg = os.path.join(td, 'docs', 'registers')
+        for d in ('tasks', 'approvals', 'waivers', 'evidence'):
+            os.makedirs(os.path.join(reg, d))
+
+        def git(*args):
+            return subprocess.run(['git', '-C', td, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *args],
+                                  check=True, capture_output=True, text=True).stdout.strip()
+
+        def write(rel, content):
+            os.makedirs(os.path.dirname(os.path.join(td, rel)), exist_ok=True)
+            with open(os.path.join(td, rel), 'w', encoding='utf-8') as f:
+                f.write(content if isinstance(content, str) else json.dumps(content))
+
+        def commit(files, remove=()):
+            for p, c in files.items():
+                write(p, c)
+            for p in remove:
+                os.remove(os.path.join(td, p))
+            git('add', '-A')
+            git('commit', '-q', '--allow-empty', '-m', 'x')
+            return git('rev-parse', 'HEAD')
+        git('init', '-q', '-b', 'main')
+        if os.path.realpath(git('rev-parse', '--show-toplevel')) != td:
+            return problems + ['rule report: git points at another repository; nothing was written']
+        approvals = {'APR-NEW': '2027-01-05T10:00:00Z', 'APR-OLD': '2026-12-29T18:08:00-05:00', 'APR-SAME-DAY': '2026-12-29'}
+        commit({'app/old.py': 'x = 1\n', **{f'docs/registers/approvals/{i}.json': {'id': i, 'granted_at': t} for i, t in approvals.items()},
+                **{f'docs/registers/waivers/{i}.json': {'id': i, 'rule_ids': [r], 'expires_at': t} for i, r, t in (
+                    ('WVR-1', 'GOV-DOD-009', '2027-01-06'), ('WVR-LATE', 'GOV-DOD-009', '2027-01-05'), ('WVR-OTHER', 'GOV-DOD-002', '2027-02-01'))}})
+        git('switch', '-q', '-c', 'work')
+        rep_path, pay = 'docs/registers/evidence/report.md', {'app/pay.py': 'def total_price(a):\n    return a\n'}
+        write('app/pay.py', pay['app/pay.py'])
+        code, good, _ = rr.report(td, 'main', ['new-behaviour'])
+        whole = rr.report(td)[1]
+        if code or not good:
+            return problems + ['rule report: the command gave no report for the test project']
+        with open(os.path.join(tmp, 'outside.md'), 'w', encoding='utf-8') as f:
+            f.write(good)
+        listed = re.findall(r'^\| ([A-Z][A-Z0-9-]*-\d{3}) \|', good, re.M)
+        one, behaviour = listed[-1], re.findall(r'^\| ([A-Z][A-Z0-9-]*-\d{3}) \| new-behaviour \|', good, re.M)[0]
+
+        def without(rule):
+            return re.sub(rf'^\| {rule} \|.*\n', '', good, flags=re.M).replace(f'\n{len(listed)} of ', f'\n{len(listed) - 1} of ')
+
+        def case(name, status, *texts, task=None, text=good, change=None, remove=(), base='main', start='main', records=None, after=None, full=False):
+            """The change, then its report and records, then later commits. '{sha}' in the evidence is the commit of the change."""
+            git('reset', '-q', '--hard', start)
+            git('clean', '-q', '-f', '-d')
+            sha = commit(pay if change is None else change, remove)
+            t = {'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'VERIFIED', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
+                 'evidence': [{'kind': 'command_output', 'ref': rep_path + ', made at {sha}'}], 'dod': [{'item': 'U13 Report attached', 'status': 'MET'}], **(task or {})}
+            fresh = rr.report(td, base or 'main', ['new-behaviour'])[1] if text == 'fresh' else text
+            files = {**({rep_path: fresh} if fresh else {}), **({} if task is False else {'docs/registers/tasks/TASK-1.json': t}), **(records or {})}
+            commit({p: json.loads(json.dumps(c).replace('{sha}', sha[:9])) for p, c in files.items()})
+            for more in after or []:  # LAST~n in a record is the commit n before the last one
+                text = json.dumps(more)
+                for n in (1, 2):
+                    text = text.replace(f'LAST~{n}', git('rev-parse', '--short=7', f'HEAD~{n - 1}'))
+                commit(json.loads(text))
+            if full:  # through the command, which also scans for secrets; the other cases call the check, to be quick
+                rows = [r for r in run(td, 'docs/registers', ['docs'], base, None, '2027-01-06').rows if r['check'] == cid]
+            else:
+                recs, rep = load_registers(reg)[0], Report()
+                guarded(rep, cid, rule_report_check, td, recs['task'], {rid(r): r for _, r in recs['approval']},
+                        {rid(r): r for _, r in recs['waiver']}, 'docs/registers', base, '2027-01-06')
+                rows = rep.rows
+            got = rows[0] if len(rows) == 1 else {'status': f'{len(rows)} rows', 'message': ''}
+            if got['status'] != status or any(x not in got['message'] for x in texts):
+                problems.append(f"rule report: {name}: expected {status} {texts}, got {got['status']}: {got['message'][:300]}")
+            return got['message']
+
+        def u13(status, **more):
+            return {'evidence': [], 'dod': [{'item': 'U13', 'status': status, **more}]}
+
+        def second(**more):
+            return {'docs/registers/tasks/TASK-2.json': {'id': 'TASK-2', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW',
+                                                        'affected_files': ['app/two.py'], 'evidence': [{'ref': rep_path + ', made at {sha}'}], **more}}
+
+        # nothing to warn about
+        case('a correct task', 'PASS', 'TASK-1', 'does not judge', 'made for this change: TASK-1.')
+        case('a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not compared with a change: TASK-2',
+                    records=second(affected_files=['app/other.py']))
+        case('through the command', 'PASS', 'TASK-1', full=True)
+        case('through the command, no report', 'WARN', 'no report', full=True, task={'evidence': []})
+        case('a correct task, no base', 'PASS', 'not compared', base=None)
+        case('only documents changed', 'N/A', change={'docs/guide.md': 'x\n', 'docs/OTHER.MD': 'x\n'}, task=False, text=None)
+        case('a task that changes only documents', 'N/A', base=None, task={'affected_files': ['docs/a.md', 'docs/registers/x.json'], 'evidence': []})
+        case('a task from before the rule, no base', 'N/A', base=None, task={'approval_id': 'APR-OLD', 'evidence': [], 'dod': []})
+        case('a task from before the rule beside the task of the change', 'PASS', 'TASK-1', records=second(approval_id='APR-OLD', affected_files=['app/pay.py'], evidence=[]))
+        case('screenshots and data after the report', 'PASS', after=[{f'docs/registers/evidence/a.{t}': 'x\n' for t in ('png', 'jsonl', 'yml', 'pdf', 'html', 'har', 'mp4')}])
+        case('an audit', 'N/A', base=None, task={'type': 'AUDIT', 'evidence': []})
+        case('not started, no base', 'N/A', base=None, task={'work_status': 'READY', 'evidence': [], 'dod': []})
+        case('not an application, with a reason', 'PASS', 'by its own record', 'TASK-1', text=None, task=u13('NOT_APPLICABLE', justification='data of a design document'))
+        case('a waiver', 'PASS', 'by its own record', text=None, task=u13('WAIVED', waiver_id='WVR-1'))
+        case('in review, U13 not filled in yet', 'PASS', task={'work_status': 'IN_REVIEW', 'dod': []})
+        for a in ('app/*.py', 'app', 'app/', './app/pay.py'):
+            case(f'affected_files {a}', 'PASS', task={'affected_files': [a]})
+        case('a path with square brackets', 'PASS', change={'app/[id]/page.tsx': 'return 1\n'}, text='fresh', task={'affected_files': ['app/[id]/page.tsx']})
+        for form in ('`%s`, made at `{sha}`', '[report](%s) made at {sha}', 'see (./%s). Made at commit {sha}', '"%s#rules" made at {sha}', 'Made at {sha}: report %s.', '%s made  at commit: {sha}', '%s:1 made at {sha}'):
+            case(f'reference {form}', 'PASS', task={'evidence': [{'ref': form % rep_path}]})
+        case('the commit in the description', 'PASS', task={'evidence': [{'ref': rep_path, 'description': 'made at {sha}'}]})
+        case('documents and records after the report', 'PASS', after=[{'docs/decision-log.md': '# Decision log\n', 'docs/registers/evidence/run.txt': 'x\n'}])
+        case('two tasks', 'PASS', 'TASK-1', 'TASK-2', change={**pay, 'app/two.py': 'x = 1\n'}, text='fresh', records=second())
+        case('two tasks, one report shorter', 'PASS', change={**pay, 'app/two.py': 'x = 1\n'}, text='fresh',  # stated in K100: the reports are joined
+             records={**second(evidence=[{'ref': 'docs/registers/evidence/short.md, made at {sha}'}]),
+                      'docs/registers/evidence/short.md': without(one).replace('| `app/pay.py` |', '| `app/two.py` |')})
+        case('two tasks that declare different triggers', 'WARN', 'not checked', 'no-such-trigger', change={**pay, 'app/two.py': 'x = 1\n'}, text=good.replace('`new-behaviour`.', '`no-such-trigger`.', 1),
+             records={**second(evidence=[{'ref': 'docs/registers/evidence/other.md, made at {sha}'}]),
+                      'docs/registers/evidence/other.md': good.replace('| `app/pay.py` |', '| `app/two.py` |')})
+        # a change that no task explains
+        case('no task record', 'WARN', 'no task', 'app/pay.py', task=False)
+        case('an unrelated task record', 'WARN', 'no task', 'app/pay.py', task={'affected_files': ['app/other.py', 'app/pa', 'ap']})
+        case('a file outside the task', 'WARN', 'no task', 'app/new.py', change={**pay, 'app/new.py': 'x = 1\n'})
+        case('an audit explains no change', 'WARN', 'no task', 'app/pay.py', task={'type': 'AUDIT'})
+        case('a program in the register folder', 'WARN', 'no task', 'docs/registers/run.py', change={'docs/registers/run.py': 'x = 1\n'}, task=False, text=None)
+        case('a removed file', 'WARN', 'no task', 'app/old.py', change={}, remove=['app/old.py'])
+        case('a moved file', 'WARN', 'no task', 'app/old.py', change={'app/pay.py': 'x = 1\n'}, remove=['app/old.py'])
+        case('many warnings', 'WARN', 'and 5 more', base=None, task=False, text=None, records={
+            f'docs/registers/tasks/T{i:02}.json': {'id': f'TASK-{i}', 'type': 'FEATURE', 'work_status': 'DONE', 'approval_id': 'APR-NEW', 'dod': [{'item': 'U13', 'status': 'MET'}],
+                                                  'affected_files': ['app/z.py']} for i in range(25)})
+        case('many files', 'WARN', 'and 5 more', change={f'app/f{i:02}.py': 'x = 1\n' for i in range(20)}, task=False, text=None)
+        git('switch', '-q', '-c', 'other', 'main')  # the base moved on: its own commits are not part of this change
+        commit({'app/other.py': 'x = 1\n'})
+        git('switch', '-q', 'work')
+        case('a base that moved on', 'PASS', 'TASK-1', base='other')
+        git('switch', '-q', '-c', 'recorded', 'main')
+        commit({'docs/registers/tasks/TASK-0.json': {'id': 'TASK-0', 'type': 'FEATURE', 'work_status': 'READY', 'affected_files': ['app/pay.py']}})
+        git('switch', '-q', 'work')
+        case('a task record that the change does not touch', 'WARN', 'no task', 'app/pay.py', base='recorded', start='recorded', task=False)
+        case('an old task beside a change it does not cover', 'WARN', 'no task', 'app/pay.py', task={'approval_id': 'APR-OLD', 'affected_files': ['app/z.py']})
+        # a report that is missing or does not count
+        for s in ('IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'):
+            case(f'no report, {s}, no base', 'WARN', 'TASK-1', 'no report', base=None, task={'work_status': s, 'evidence': []})
+        case('no report', 'WARN', 'TASK-1', 'no report', task={'evidence': []})
+        case('no report, still in progress', 'WARN', 'TASK-1', 'no report', task={'work_status': 'IN_PROGRESS', 'evidence': []})
+        case('no report, documents and an application file', 'WARN', 'no report', base=None, task={'affected_files': ['docs/a.md', 'app/pay.py'], 'evidence': []})
+        case('the file does not exist', 'WARN', 'no report', text=None)
+        case('another document', 'WARN', 'no report', text='# Something else\n')
+        case('a report outside the project', 'WARN', 'no report', task={'evidence': [{'ref': '../outside.md, made at {sha}'}]})
+        case('approval on the day of the rule, without a time', 'WARN', 'no report of applicable', task={'approval_id': 'APR-SAME-DAY', 'evidence': []})
+        case('no approval', 'WARN', 'no report of applicable', task={'approval_id': 'APR-NONE', 'evidence': []})
+        case('incomplete', 'WARN', 'INCOMPLETE', text=good.replace('**Status:', '**INCOMPLETE. Do not rely on this report.**\n\n**Status:', 1))
+        case('whole project', 'WARN', 'whole project', text=whole)
+        case('cut', 'WARN', 'cut', text=good[:len(good) * 3 // 4])
+        case('a rule removed by hand', 'WARN', 'cut', text=re.sub(rf'^\| {one} \|.*\n', '', good, flags=re.M))
+        case('one of two tasks has no report', 'WARN', 'TASK-2: no report', change={**pay, 'app/two.py': 'x = 1\n'}, text='fresh', records=second(evidence=[]))
+        # a report of another change, or from before the last edit
+        git('switch', '-q', '-c', 'merged', 'main')
+        old = commit({**pay, rep_path: good, 'docs/registers/tasks/TASK-0.json': {
+            'id': 'TASK-0', 'type': 'FEATURE', 'work_status': 'VERIFIED', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
+            'evidence': [{'ref': rep_path + ', made at ' + git('rev-parse', 'main')}], 'dod': [{'item': 'U13', 'status': 'MET'}]}})
+        git('switch', '-q', 'work')
+        later = [{'app/pay.py': 'def total_price(b):\n    return b\n'}]
+
+        def report_of_later(base):
+            """The report of the change in `later`, made on top of `base`."""
+            git('reset', '-q', '--hard', base)
+            commit(later[0])
+            return rr.report(td, base, ['new-behaviour'])[1]
+        again = {'change': later[0], 'base': 'merged', 'start': 'merged', 'text': None}
+        case('the report of an earlier task', 'WARN', 'TASK-1', 'made before', 'app/pay.py', task={'evidence': [{'ref': f'{rep_path}, made at {old}'}]}, **again)
+        done = {'id': 'TASK-0', 'type': 'FEATURE', 'work_status': 'VERIFIED', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'], 'title': 'corrected',
+                'evidence': [{'ref': f'{rep_path}, made at {old}'}], 'dod': [{'item': 'U13', 'status': 'MET'}]}
+        case('a corrected record of a finished task', 'WARN', 'TASK-0', 'made before', task=False, records={'docs/registers/tasks/TASK-0.json': done}, **again)
+        case('a corrected record of a finished task beside the task of the change', 'PASS', 'made for this change: TASK-1.', 'not compared with a change: TASK-0',
+             records={'docs/registers/tasks/TASK-0.json': done, 'docs/registers/evidence/new.md': report_of_later('merged')},
+             task={'evidence': [{'ref': 'docs/registers/evidence/new.md, made at {sha}'}]}, **again)
+        for exemption in (u13('NOT_APPLICABLE', justification='data of a design document'), u13('WAIVED', waiver_id='WVR-1')):
+            case('a corrected record of a finished task beside an exempt task', 'PASS', 'by its own record: TASK-1', 'not compared with a change: TASK-0',
+                 records={'docs/registers/tasks/TASK-0.json': done}, task=exemption, **again)
+        first = {'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'], 'evidence': [{'ref': rep_path + ', made at LAST~2'}]}
+        case('two tasks share a file, the second report is current', 'PASS', 'made for this change: TASK-2.', 'not compared with a change: TASK-1', after=later + [{
+            'docs/registers/tasks/TASK-1.json': first, 'docs/registers/evidence/new.md': report_of_later('main'),
+            'docs/registers/tasks/TASK-2.json': {**first, 'id': 'TASK-2', 'evidence': [{'ref': 'docs/registers/evidence/new.md, made at LAST~1'}]}}])
+        case('two tasks share a file, both reports are old', 'WARN', 'TASK-1: the attached report was made before', 'TASK-2: the attached report was made before', after=later + [{
+            'docs/registers/tasks/TASK-1.json': first, 'docs/registers/tasks/TASK-2.json': {**first, 'id': 'TASK-2'}}])
+        case('a report without rules', 'WARN', 'does not list', text=re.sub(r'^\| [A-Z][A-Z0-9-]*-\d{3} \|.*\n', '', good, flags=re.M).replace(f'\n{len(listed)} of ', '\n0 of '))
+        case('an edit after the report', 'WARN', 'made before', 'app/pay.py', after=[{'app/pay.py': 'def total_price(b):\n    return b\n'}])
+        case('a file added after the report', 'WARN', 'app/odd.zzz', task={'affected_files': ['app/']}, after=[{'app/odd.zzz': 'x\n'}])
+        case('a file that the report does not show', 'WARN', 'does not show', 'app/new.py', change={**pay, 'app/new.py': 'x = 1\n'}, task={'affected_files': ['app/']})
+        case('no commit', 'WARN', 'made at', task={'evidence': [{'ref': rep_path}]})
+        case('a commit without its meaning', 'WARN', 'made at', task={'evidence': [{'ref': rep_path + ' {sha}'}]})
+        case('an old report, reviewed later', 'WARN', 'made before', after=later + [{'docs/registers/tasks/TASK-1.json': {
+            'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
+            'evidence': [{'ref': rep_path + ', made at main', 'description': 'made at LAST~2. Reviewed at LAST~1'}]}}])
+        case('two commits of the report, one old', 'WARN', 'made before', after=later + [{'docs/registers/tasks/TASK-1.json': {
+            'id': 'TASK-1', 'type': 'FEATURE', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-NEW', 'affected_files': ['app/pay.py'],
+            'evidence': [{'ref': rep_path + ', made at LAST~2, then made at LAST~1'}]}}])
+        case('an unknown commit beside a known one', 'WARN', 'does not have', task={'evidence': [{'ref': rep_path + ', made at 0123456789, made at {sha}'}]})
+        case('a file named only after the table', 'WARN', 'does not show', 'app/new.py', change={**pay, 'app/new.py': 'x = 1\n'}, task={'affected_files': ['app/']},
+             text=good + '\n## Notes\n\n| `app/new.py` | none |\n')
+        case('a task from before the rule', 'WARN', 'no report was checked for app/pay.py', 'TASK-1', task={'approval_id': 'APR-OLD', 'evidence': [], 'dod': []})
+        case('a corrected older record beside the task of the change', 'WARN', 'no report was checked for app/two.py', 'TASK-2', change={**pay, 'app/two.py': 'x = 1\n'},
+                    text='fresh', records=second(approval_id='APR-OLD', evidence=[]))
+        case('an unknown commit', 'WARN', 'does not have', task={'evidence': [{'ref': rep_path + ', made at 0123456789'}]})
+        case('a rule that is not in the report', 'WARN', 'TASK-1', one, text=without(one))
+        case('a missing rule beside an older task', 'WARN', '; TASK-1: the attached report does not list ' + one, change={**pay, 'app/two.py': 'x = 1\n'},
+             text=without(one), records=second(approval_id='APR-OLD', evidence=[]))
+        case('a rule of a declared trigger that is not in the report', 'WARN', behaviour, text=without(behaviour))
+        said = case('a trigger that came later', 'WARN', 'does not list', after=[{'supabase/migrations/001_a.sql': 'drop table a;\n'}], task={'affected_files': ['app/pay.py', 'supabase/']})
+        if 'no task' in said:
+            problems.append('rule report: a folder in affected_files does not cover its files')
+        case('an unknown trigger in the report', 'WARN', 'not checked', text=good.replace('`new-behaviour`.', '`no-such-trigger`.', 1))
+        case('a file that cannot be read', 'WARN', 'not checked', change={**pay, 'package.json': '{'}, task={'affected_files': ['app/pay.py', 'package.json']})
+        case('an unknown base', 'WARN', 'not checked', base='no-such-branch')
+        case('a base that looks like an option', 'WARN', 'not checked', base='--output=planted')
+        if any(n.startswith('planted') for n in os.listdir(td)):
+            problems.append('rule report: a base name was read as a git option')
+        # the check itself cannot finish
+        real_open, real_run, real_detect = open, subprocess.run, rr.detect
+
+        def no_report(path, *a, **k):
+            if str(path).endswith('report.md') and 'w' not in a:
+                raise PermissionError(path)
+            return real_open(path, *a, **k)
+
+        def no_git(args, *a, **k):
+            if args[0] == 'git' and '--no-renames' in args:
+                raise FileNotFoundError('git')
+            return real_run(args, *a, **k)
+        try:
+            globals()['open'] = no_report
+            case('a report that cannot be opened', 'WARN', 'TASK-1', 'cannot be read')
+            del globals()['open']
+            subprocess.run = no_git
+            case('git is not installed', 'WARN', 'not checked')
+            subprocess.run = real_run
+            rr.detect = lambda *_: 1 / 0
+            case('an unexpected error', 'WARN', 'not checked', 'ZeroDivisionError')
+        finally:
+            globals().pop('open', None)
+            subprocess.run, rr.detect = real_run, real_detect
+        # the reviewer's confirmation
+        for s in ('VERIFIED', 'DONE'):
+            case(f'{s} without U13', 'WARN', 'U13', task={'work_status': s, 'dod': []})
+        case('verified, U13 not met', 'WARN', 'U13', task={'dod': [{'item': 'U13', 'status': 'NOT_MET'}]})
+        case('not applicable without a reason', 'WARN', 'U13', 'reason', task=u13('NOT_APPLICABLE', justification=' '))
+        for w in ('WVR-9', 'WVR-LATE', 'WVR-OTHER'):
+            case(f'waiver {w}', 'WARN', 'U13', 'waiver', task=u13('WAIVED', waiver_id=w))
+        case('a malformed record', 'FAIL', 'malformed', 'TASK-1', task={'dod': 5})
+        said = case('control characters', 'WARN', 'TASK-1', task={'id': 'TASK-1\n::error::x', 'evidence': []})
+        if '\n' in said:
+            problems.append('rule report: a record can start a new line in the output')
+    if annotation({'check': 'A', 'status': 'WARN', 'message': '1%\r\n::error::x'}) != '::warning title=A::WARN: 1%25%0D%0A::error::x':
+        problems.append('annotation: line breaks are not escaped')
+    if [annotation({'check': 'A', 'status': s, 'message': ''}).split(' ')[0] for s in ('PASS', 'N/A', 'FAIL')] != ['::notice', '::notice', '::warning']:
+        problems.append('annotation: a report-only result must be a notice or a warning')
+    return problems
+
+
 def design_approval_warnings(tasks, approvals, today):
     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
@@ -1240,6 +1714,7 @@ def self_test():
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
     problems += ui_self_test(base, today)  # D-114
     problems += legal_self_test(base, today)  # D-118
+    problems += rule_report_self_test()  # GOV-DOD-009
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')
@@ -1445,6 +1920,7 @@ def main():
     ap.add_argument('--strict', action='store_true', help='exit 1 if a blocking check (K100, D-40) fails')
     ap.add_argument('--strict-all', action='store_true', help='exit 1 if any check fails, including report-only ones')
     ap.add_argument('--json')
+    ap.add_argument('--annotate', metavar='CHECK', help='print only the result of this check, as a GitHub annotation')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     if a.self_test:
@@ -1454,7 +1930,13 @@ def main():
         print('self-test: ' + ('FAIL' if problems else 'PASS'))
         return 1 if problems else 0
     rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today, a.legal_register)
-    rep.print()
+    if a.annotate:
+        rows = [r for r in rep.rows if r['check'] == a.annotate]
+        if not rows:
+            ap.error(f'{a.annotate} gave no result')
+        print('\n'.join(annotation(r) for r in rows))
+    else:
+        rep.print()
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:
             json.dump(rep.rows, f, indent=2)

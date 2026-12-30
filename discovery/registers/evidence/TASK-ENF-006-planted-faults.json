@@ -1,0 +1,345 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/check_outputs.py: the text \"old\" is replaced by \"new\", and rule_report_self_test() must then report a problem or stop.",
+ "faults": [
+  {
+   "old": "path = path.lower()\n        return path.endswith('.md')",
+   "new": "return path.endswith('.md')"
+  },
+  {
+   "old": "return path.endswith('.md') or",
+   "new": "return path.endswith(('.md', '.py')) or"
+  },
+  {
+   "old": "and path.endswith(RECORD_TYPES))",
+   "new": ")"
+  },
+  {
+   "old": "f'{base}...HEAD')",
+   "new": "f'{base}..HEAD')"
+  },
+  {
+   "old": "'--no-renames', ",
+   "new": ""
+  },
+  {
+   "old": "'--end-of-options', ",
+   "new": ""
+  },
+  {
+   "old": "    except OSError:\n        return None\n    return None if out.returncode",
+   "new": "    except ZeroDivisionError:\n        return None\n    return None if out.returncode"
+  },
+  {
+   "old": "return None if out.returncode else {",
+   "new": "return {"
+  },
+  {
+   "old": "if r.get('type') != 'AUDIT' and os.path",
+   "new": "if os.path"
+  },
+  {
+   "old": "and os.path.relpath(p, root) in paths and any",
+   "new": "and any"
+  },
+  {
+   "old": "any(path == a or fnmatch",
+   "new": "any(fnmatch"
+  },
+  {
+   "old": "fnmatch.fnmatch(path, a) or path.startswith",
+   "new": "path.startswith"
+  },
+  {
+   "old": "path.startswith(a.rstrip('/') + '/')\n",
+   "new": "False\n"
+  },
+  {
+   "old": "path.startswith(a.rstrip('/') + '/')\n",
+   "new": "path.startswith(a)\n"
+  },
+  {
+   "old": "x.removeprefix('./')",
+   "new": "x"
+  },
+  {
+   "old": "        if orphans:\n",
+   "new": "        if False:\n"
+  },
+  {
+   "old": "if r.get('type') == 'AUDIT' or not",
+   "new": "if not"
+  },
+  {
+   "old": "not (in_change or (r.get('work_status') in SUBMITTED and not documents))",
+   "new": "not (r.get('work_status') in SUBMITTED and not documents)"
+  },
+  {
+   "old": "files and all(document(f) for f in files)",
+   "new": "False"
+  },
+  {
+   "old": "files and all(document",
+   "new": "files and any(document"
+  },
+  {
+   "old": " or not under_rule_report(r, approvals):",
+   "new": ":"
+  },
+  {
+   "old": "SUBMITTED = {'IN_REVIEW', ",
+   "new": "SUBMITTED = {"
+  },
+  {
+   "old": "SUBMITTED = {'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', ",
+   "new": "SUBMITTED = {'IN_REVIEW', "
+  },
+  {
+   "old": "'VERIFIED', 'DONE'}\nRECORD_TYPES",
+   "new": "'VERIFIED'}\nRECORD_TYPES"
+  },
+  {
+   "old": "            if str(u13.get('justification') or '').strip():",
+   "new": "            if True:"
+  },
+  {
+   "old": "if 'GOV-DOD-009' in (w.get('rule_ids') or []) and ",
+   "new": "if w and "
+  },
+  {
+   "old": " and str(w.get('expires_at', ''))[:10] >= today",
+   "new": ""
+  },
+  {
+   "old": "in ('VERIFIED', 'DONE') and u13",
+   "new": "in ('DONE',) and u13"
+  },
+  {
+   "old": "in ('VERIFIED', 'DONE') and u13",
+   "new": "in ('VERIFIED',) and u13"
+  },
+  {
+   "old": "and u13.get('status') != 'MET':",
+   "new": "and not u13:"
+  },
+  {
+   "old": "or not inside(root, ref):",
+   "new": "or not os.path.isfile(os.path.join(root, ref)):"
+  },
+  {
+   "old": "if not text.startswith('# Rule report: '):",
+   "new": "if False:"
+  },
+  {
+   "old": "re.split('[#:]', word)[0]",
+   "new": "word"
+  },
+  {
+   "old": "[0].rstrip('.')",
+   "new": "[0]"
+  },
+  {
+   "old": "[\\s,;`\"\\'()\\[\\]<>]+",
+   "new": "[\\s,;]+"
+  },
+  {
+   "old": "                wrong = 'an attached document cannot be read'\n",
+   "new": ""
+  },
+  {
+   "old": "if '**INCOMPLETE' in text:",
+   "new": "if False:"
+  },
+  {
+   "old": "elif not re.search(r'^Compared with commit `', text, re.M):",
+   "new": "elif False:"
+  },
+  {
+   "old": "or int(total[1]) != len(listed):",
+   "new": "or False:"
+  },
+  {
+   "old": "{e.get('ref', '')} {e.get('description', '')}",
+   "new": "{e.get('ref', '')}"
+  },
+  {
+   "old": "{7,40})\\b', re.I)",
+   "new": "{8,40})\\b', re.I)"
+  },
+  {
+   "old": ".partition('\\n## ')[0]",
+   "new": ""
+  },
+  {
+   "old": "        if unchecked:\n",
+   "new": "        if False:\n"
+  },
+  {
+   "old": "covers(r, c) for r in here if not any(r is x for x in older)",
+   "new": "covers(r, c) for r in here"
+  },
+  {
+   "old": "[:10] >= today",
+   "new": "[:10] > today"
+  },
+  {
+   "old": "f'; and {len(warns) - 20} more'",
+   "new": "''"
+  },
+  {
+   "old": "'.png', ",
+   "new": ""
+  },
+  {
+   "old": "        elif now - listed:",
+   "new": "        elif False:"
+  },
+  {
+   "old": "{plain(made)}: the attached",
+   "new": "{plain(rid(r) for r in here)}: the attached"
+  },
+  {
+   "old": "    if project.problems:\n        return None",
+   "new": "    if False:\n        return None"
+  },
+  {
+   "old": "        if unknown:\n            return None",
+   "new": "        if False:\n            return None"
+  },
+  {
+   "old": "any(not document(p) for p, _ in places)",
+   "new": "True"
+  },
+  {
+   "old": "| set(declared)\n    return {r['rule_id']",
+   "new": "\n    return {r['rule_id']"
+  },
+  {
+   "old": "        return None, f'unexpected {type(e).__name__}'",
+   "new": "        return set(), ''"
+  },
+  {
+   "old": "        if now is None:\n            warns.append(f'not checked against the final change: {plain([why])}')",
+   "new": "        if now is None:\n            pass"
+  },
+  {
+   "old": "c if c.isprintable() else '?'",
+   "new": "c"
+  },
+  {
+   "old": " and {len(items) - k} more' if len(items) > k else '')\n\n\ndef rule_report_check",
+   "new": "' if len(items) > k else '')\n\n\ndef rule_report_check"
+  },
+  {
+   "old": ".replace('\\n', '%0A')",
+   "new": ""
+  },
+  {
+   "old": "    except (KeyError, ValueError):\n        return True",
+   "new": "    except (KeyError, ValueError):\n        return False"
+  },
+  {
+   "old": "granted += datetime.timedelta(days=1)",
+   "new": "pass"
+  },
+  {
+   "old": "    guarded(rep, 'CHK-REPORT-ATTACHED'",
+   "new": "    0 and guarded(rep, 'CHK-REPORT-ATTACHED'"
+  },
+  {
+   "old": "if granted.tzinfo is None:",
+   "new": "if False:"
+  },
+  {
+   "old": "    if warns:\n        rep.add(cid, 'WARN', '; '.join(warns[:20])",
+   "new": "    if False:\n        rep.add(cid, 'WARN', '; '.join(warns[:20])"
+  },
+  {
+   "old": "    if not since:\n",
+   "new": "    if False:\n"
+  },
+  {
+   "old": "    if None in since:\n",
+   "new": "    if False:\n"
+  },
+  {
+   "old": "set.union(*since) & set(files), 'the attached",
+   "new": "set() & set(files), 'the attached"
+  },
+  {
+   "old": "set.union(*since) & set(files), 'the attached",
+   "new": "set.intersection(*since) & set(files), 'the attached"
+  },
+  {
+   "old": "\\bmade\\s+at(?:\\s+commit)?:?\\s+`?([0-9a-f]",
+   "new": "\\b([0-9a-f]"
+  },
+  {
+   "old": "            declared += triggers\n",
+   "new": "            declared = triggers\n"
+  },
+  {
+   "old": "            listed |= rules\n",
+   "new": "            listed = rules\n"
+  },
+  {
+   "old": "(made if current else other)",
+   "new": "made"
+  },
+  {
+   "old": "(made if current else other)",
+   "new": "other"
+  },
+  {
+   "old": "' not in table}",
+   "new": "' not in ''}"
+  },
+  {
+   "old": "' not in table}",
+   "new": "' in ''}"
+  },
+  {
+   "old": "            gaps += [(c, name, why) for c, why in missing.items()]\n",
+   "new": ""
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": ""
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "                settled |= set(mine)\n"
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "                settled |= set(changed)\n"
+  },
+  {
+   "old": "            if set(mine) - set(missing):\n",
+   "new": "            if True:\n"
+  },
+  {
+   "old": "        if c not in settled:\n",
+   "new": "        if True:\n"
+  },
+  {
+   "old": "        if c not in settled:\n",
+   "new": "        if False:\n"
+  },
+  {
+   "old": "    if made:\n        now",
+   "new": "    if listed:\n        now"
+  },
+  {
+   "old": "        if not reports:\n",
+   "new": "        if not reports and not settled:\n"
+  },
+  {
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is NOT",
+   "new": "                exempt.append(name)\n            else:\n                warns.append(f'{name}: U13 is NOT"
+  },
+  {
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is WAIVED",
+   "new": "                exempt.append(name)\n            else:\n                warns.append(f'{name}: U13 is WAIVED"
+  }
+ ]
+}
