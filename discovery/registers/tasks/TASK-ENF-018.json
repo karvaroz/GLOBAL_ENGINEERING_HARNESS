@@ -136,7 +136,7 @@
     {
       "item": "U7 Nothing suppressed or weakened",
       "status": "MET",
-      "note": "An expired approval outside the change now warns instead of failing: the approved decision B1. Every other failure stays. Both reviews found nothing else weakened"
+      "note": "An expired approval outside the change now warns instead of failing: the approved decision B1. Every other failure stays. Also, an expired approval in a record that git ignores only warned at this commit; TASK-ENF-019 corrects that. Both reviews found nothing else weakened"
     },
     {
       "item": "U8 No secrets or personal data",

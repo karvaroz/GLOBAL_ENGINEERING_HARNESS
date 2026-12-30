@@ -64,7 +64,7 @@ GitHub's documentation confirms one assumption that was open when the design was
 | after TASK-ENF-006 | [TASK-ENF-007](../../discovery/registers/tasks/TASK-ENF-007.json) Fewer false warnings, and a line for outdated project instructions (approved until 2027-01-31, [APR-ENF-013](../../discovery/registers/approvals/APR-ENF-013.json)) | `check_outputs.py`, `rule_report.py`, `gen_adapters.py`, K100 | S |
 | after TASK-ENF-007 | [TASK-ENF-008](../../discovery/registers/tasks/TASK-ENF-008.json) A results sheet in the report, and shorter lists (approved until 2027-01-31, [APR-ENF-013](../../discovery/registers/approvals/APR-ENF-013.json)) | `rule_report.py`, K014, K082, K099, K100 | M |
 | after TASK-ENF-010 | [TASK-ENF-018](../../discovery/registers/tasks/TASK-ENF-018.json) Failing record checks stop a merge here (step C; approved until 2027-01-31, [APR-ENF-022](../../discovery/registers/approvals/APR-ENF-022.json)) | `check_outputs.py`, GitHub workflow, K100 | S |
-| after TASK-ENF-018 | [TASK-ENF-019](../../discovery/registers/tasks/TASK-ENF-019.json) A missing or outdated report stops a merge here (step C; same approval) | `check_outputs.py`, GitHub workflow, K100, K082, rule map | M |
+| after TASK-ENF-018 | [TASK-ENF-019](../../discovery/registers/tasks/TASK-ENF-019.json) A missing or outdated report stops a merge here (step C; same approval) | `check_outputs.py`, GitHub workflow, K100 | M |
 
 TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so they run one after the other, in that order. TASK-ENF-002 comes before TASK-ENF-004, which edits its proposal. Each is one pull request. No dates are set.
 

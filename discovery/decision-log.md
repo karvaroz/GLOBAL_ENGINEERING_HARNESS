@@ -2529,3 +2529,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | MAJOR: K030 4.0.0, K031 3.0.0, K055 4.0.0, K061 2.0.0, K080 5.0.0, K082 10.0.0, K084 8.0.0. MINOR: K017, K051, K060, K062 to K066, K100, K113. New: K059, K116 |
 | What follows for this repository | It has no conventions record, and the check now warns about that. By K082 step 1, the next task of the type FEATURE or REFACTOR that changes an application stops until the owner has approved a record. TASK-ENF-015, 016, 017 and 019 are FEATURE tasks. TASK-ENF-015 mainly applies texts and formats that the owner approved; its reviewer says whether the rule applies to it |
 | Limits | The check sees whether the record is complete, not whether it is true or whether the code follows it. CHK-DEP-BOUNDARIES is not built. **Nothing new is enforced on an application** |
+
+## D-NEXT — A missing or outdated report of applicable rules stops a merge in this repository (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-019` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022). Work began with the owner's words "GO AHEAD WITH STEP 2", on top of D-136.
+
+| Item | Done |
+|---|---|
+| GitHub | The required job `kb-check` asks for CHK-REPORT-ATTACHED by name with `--strict`, without `continue-on-error`. A failure, a crash or the time limit fails the job. No GitHub setting changed |
+| What fails | A changed application file without a started task in the change; a report that is missing, incomplete, cut, outdated or without its commit; a rule that applies but is not in the report; a finished task without its answered open points; a comparison that is not possible |
+| What only warns | The same faults in a finished task whose record is not in the change, and files covered only by tasks from before D-124 |
+| Planned tasks | A task that has not started needs no report and covers no file. This was the cause of the one false alarm in the proposal |
+| Other projects | Nothing changes: `--strict` alone never fails for this check. K100 keeps it report-only for them, so the rule map keeps its state |
+| Left from TASK-ENF-018 | A task record that git ignores, or that is outside the repository, now counts as in the change. The four planted faults that its self-test had missed are caught, or can no longer occur. Two sentences in its records are corrected |
+| Measured | The last 14 merges to main, each with the rules it had: 0 refused, 12 pass, 2 warn for tasks from before D-124 |
+| Condition | The switch is merged only after three real pull requests with step 1 and the owner's acceptance of these counts |
+| Versions | K100 2.30.0 (MINOR) |
+| Limits | It does not see FAILED, NOT_RUN or unanswered rules (TASK-ENF-015 and 016), and it does not judge an answer. A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005). When main gains a rule that applies to an open pull request, that pull request must make its report again. **Nothing new is enforced on an application** |

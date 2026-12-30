@@ -34,14 +34,14 @@ Confirmed by the owner with the design on 2026-12-29 (APR-ENF-001). Source for e
 |---|---|---|
 | REQ-ENF-001 | TASK-ENF-001 | - |
 | REQ-ENF-002 | TASK-ENF-001 | - |
-| REQ-ENF-003 | TASK-ENF-003, partly; TASK-ENF-005 adds the rule to run it on the final diff (GOV-DOD-009); TASK-ENF-006 warns when that was not done | Running it before work, and blocking by a program (step F) |
-| REQ-ENF-004 | TASK-ENF-004 adds the rule (GOV-DOD-008); TASK-ENF-018 stops a merge in this repository when a blocking record check fails | Blocking for a rule without proof, reason or waiver (step F) |
+| REQ-ENF-003 | TASK-ENF-003, partly; TASK-ENF-005 adds the rule to run it on the final diff (GOV-DOD-009); TASK-ENF-006 warns when that was not done; TASK-ENF-019 stops the merge in this repository | Running it before work, and blocking in a project (step F) |
+| REQ-ENF-004 | TASK-ENF-004 adds the rule (GOV-DOD-008); TASK-ENF-018 stops a merge in this repository when a blocking record check fails; TASK-ENF-019 does so when the report of applicable rules is missing or outdated | Blocking for a rule without proof, reason or waiver (step F) |
 | REQ-ENF-005 | Not planned yet | Step D |
 | REQ-ENF-006 | TASK-ENF-003 names the technology; TASK-ENF-004 adds the rule (K084 step 4); TASK-JS-001 adds the profile for browser JavaScript | Blocking by a program (step F) |
 | REQ-ENF-007 | TASK-ENF-004 adds the rule (GOV-DOD-008); TASK-ENF-003, partly | A status that can change needs stored results (step C) |
 | REQ-ENF-008 | Not planned yet | Step D |
 | REQ-ENF-009 | TASK-ENF-003 lists them; TASK-ENF-005 adds the reviewer's comparison (GOV-DOD-009) | The reviewer's checklist by rule (step D) and blocking (step F) |
-| REQ-ENF-010 | TASK-ENF-003 lists them; TASK-ENF-004 adds the rule (GOV-DOD-008); TASK-ENF-005 attaches the list to each task (GOV-DOD-009); TASK-ENF-006 warns when the list is missing or incomplete; TASK-ENF-007 removes false warnings about evidence files; TASK-ENF-008 gives one row for each trigger to answer | Blocking when it is not complete (step F) |
+| REQ-ENF-010 | TASK-ENF-003 lists them; TASK-ENF-004 adds the rule (GOV-DOD-008); TASK-ENF-005 attaches the list to each task (GOV-DOD-009); TASK-ENF-006 warns when the list is missing or incomplete; TASK-ENF-007 removes false warnings about evidence files; TASK-ENF-008 gives one row for each trigger to answer; TASK-ENF-019 stops a merge in this repository when the list is not complete | Blocking in a project (step F) |
 
 ## Complete standards enforcement (DESIGN-ENF-002)
 
