@@ -442,7 +442,7 @@ class Verdict:
     def before(self, commit, folder, stem):
         bad = []
         out = self.repo.records(commit, folder, stem, bad)
-        if commit != self.head and folder == 'results':
+        if commit != self.head and folder in ('results', 'tasks'):  # one can hold a breach, the other the name of an author
             self.bad_before.update((path, why) for path, why in bad)
         return out
 
@@ -450,6 +450,8 @@ class Verdict:
         old = self.old.get('results', {})
         new = [r for i, r in self.results.items() if old.get(i) != r] if self.base else []
         self.change = {t for r in new if r['scope'] == 'change' for t in r['task_ids']} | set(named)
+        # also a task whose record the change adds or alters, though no result names it: its authors are authors of the change
+        self.near = self.change | ({i for i, t in self.tasks.items() if self.old['tasks'].get(i) != t} if self.base else set())
 
     def authors(self, tasks):
         """Everyone whom any version of these tasks, in the change or on the main branch, names as an author, and who proposed results for them."""
@@ -458,14 +460,14 @@ class Verdict:
             if r['id'] in tasks:
                 found |= {name_of(x) for x in [*(r.get('authors') or []), *str(r.get('author') or '').split(',')] if name_of(x)}
         for r in self.seen:
-            if r['source']['kind'] == 'author' and (r['scope'] == 'project' or set(r['task_ids']) & set(tasks)):
+            if r['source']['kind'] == 'author' and set(r.get('task_ids', ())) & set(tasks):
                 found.add(name_of(r['source']['identity']))
         return found
 
     def approval(self, name, scope):
         """A valid approval, or None. It has to be in force now, to name what it is used for, and to come from someone who is no author of it."""
         a = self.approvals.get(name)
-        if not a or not name_of(a['approver']) or not set(scope) & set(a['scope']) or name_of(a['approver']) in self.authors(set(scope) | self.change):
+        if not a or not name_of(a['approver']) or not set(scope) & set(a['scope']) or name_of(a['approver']) in self.authors(set(scope) | self.near):
             return None
         start, end = moment(a['granted_at']), moment(a['expires_at'], end=True)
         return a if start and end and start <= self.now <= end else None
@@ -499,6 +501,7 @@ class Verdict:
     def count_records(self):
         """Say for each entry why it does not count, if so (GOV-DOD-011)."""
         old = self.old.get('results', {})
+        self.proposed = {(name_of(r['source']['identity']), e['rule_id'], e['proof']) for r in self.seen if r['source']['kind'] == 'author' for e in r['results']}
         self.entries = [Entry(r, e, old.get(i) == r) for i, r in self.results.items() for e in r['results']]
         self.by = collections.defaultdict(list)
         for x in self.entries:
@@ -560,7 +563,7 @@ class Verdict:
                 return 'it names no stored run, or does not hold its hash'
         elif x.kind in ('review', 'owner'):
             tasks = x.tasks if x.known and x.tasks else x.tasks | self.change  # what the main branch has was answered before this change had an author
-            if x.who in self.authors(tasks):
+            if x.who in self.authors(x.tasks if x.known and x.tasks else x.tasks | self.near) or (x.who, x.rule, x.proof) in self.proposed:
                 return 'an author gave the answer'
             if any(not self.authors({t}) for t in tasks):
                 return 'a task names no author, so nobody can say who is independent'
@@ -683,7 +686,8 @@ class Verdict:
                 # on the main branch the fix was confirmed for the files of that time; in a change, for the files as they are now
                 if all(y.paths() is None or p in y.paths() for p in files) if y.known else all(self.covers(y, p) for p in files):
                     return y.id
-                if x.paths() is None and y.paths() and self.only_one(x) and (y.known or all(self.covers(y, p) for p in y.paths())):
+                changed = {p for p in self.repo.project.changed or () if self.repo.application(p)}
+                if x.paths() is None and y.paths() and self.only_one(x) and (y.known or changed <= set(y.paths()) and all(self.covers(y, p) for p in y.paths())):
                     return y.id
             if x.kind == y.kind == 'check' and x.who == y.who and y.result == 'PASSED' and all(self.covers(y, p) for p in files):
                 return y.id
@@ -701,7 +705,7 @@ class Verdict:
             return ''
         for i, w in self.waivers.items():
             start, end = moment(w['granted_at']), moment(w['expires_at'], end=True)
-            if x.rule in w['rule_ids'] and start and end and start <= self.now <= end and name_of(w['approver']) not in self.authors(x.tasks | self.change):
+            if x.rule in w['rule_ids'] and start and end and start <= self.now <= end and name_of(w['approver']) not in self.authors(x.tasks | self.near):
                 paths = x.paths()
                 if x.id in w['scope'] or x.tasks and x.tasks <= set(w['scope']) or paths and all(any(in_list(p, s) for s in w['scope']) for p in paths):
                     return i
@@ -716,12 +720,16 @@ class Verdict:
             return x.covers['all'] == self.all
         return place is not None and any(f['path'] == place and f['sha256'] == self.files.get(place, DELETED) for f in x.covers['files'])
 
+    def by_author(self, x):
+        """Whether an answer that the main branch already had is by someone who is an author of this change."""
+        return x.kind != 'author' and x.who in self.authors(self.near)
+
     def part(self, rule, proof, place, tasks):
         """(state, entries it rests on, names of the records or checks that give the state) of one proof of a rule for one file, or for the whole change or project (None)."""
         latest = {}
         for x in sorted(self.by[rule, proof], key=lambda x: x.time):
             if x.result != 'FAILED' and not x.finding and self.covers(x, place) and (x.scope == 'project' or tasks is None or x.tasks & tasks):
-                if tasks and x.who in self.authors(tasks) and x.kind != 'author':
+                if tasks and self.by_author(x):
                     continue  # an answer from before the change, by someone who is now its author
                 if tasks and x.result == 'DEVIATION_RECORDED' and 'FEATURE' in self.harness.rules[rule]['exception'] and any(self.tasks.get(t, {}).get('type') == 'FEATURE' for t in tasks):
                     continue
@@ -787,8 +795,8 @@ class Verdict:
         for path, why in self.bad:
             self.stop(f'a record {why}', files=[path])
         for path, why in sorted(self.bad_before.items()):
-            if not any(x.rule == 'GOV-DOD-011' and x.kind == 'review' and x.result == 'PASSED' and not x.why and any(u['path'] == path and u['part'] == 'file' for u in x.data['used']) for x in self.entries):
-                self.stop(f'a result record that {why} in an earlier commit or on the main branch, and no reviewer has compared it', 'GOV-DOD-011', files=[path])
+            if not any(x.rule == 'GOV-DOD-011' and x.kind == 'review' and x.result == 'PASSED' and not x.why and not self.by_author(x) and any(u['path'] == path and u['part'] == 'file' for u in x.data['used']) for x in self.entries):
+                self.stop(f'a result or task record that {why} in an earlier commit or on the main branch, and no reviewer has compared it', 'GOV-DOD-011', files=[path])
         for m in sorted(self.missing):
             self.stop('a record or a stored result that this record names is missing', record=m)
         for t in sorted(self.change & set(self.tasks)):
@@ -867,8 +875,8 @@ class Verdict:
             place = str(finding if isinstance(finding, str) else finding['place'])
             path = place.rpartition(':')[0] or place
             path = path if path in self.repo.tree(self.head) else ''  # what a record says is not printed
-            if x and x.known and path not in self.changed:
-                continue  # it was there before, and the change does not alter its file
+            if x and x.known and not any(re.search(rf'(?<![\w-]){re.escape(p)}(?![\w-]|[./]\w)', place) for p in self.changed):
+                continue  # it was there before, and the change does not alter, move or delete its file
             if not self.answer(finding):
                 self.stop('a finding has no answer', record=finding if isinstance(finding, str) else f"{finding['check']} {finding['context_hash']}",
                           files=[place] if path and re.fullmatch(r'(?::\d+)?', place[len(path):]) else [], record_of=x and x.id)
@@ -876,7 +884,7 @@ class Verdict:
     def baseline_was_lost(self, commit):
         path = f'{self.repo.registers}/{BASELINE}'
         if self.repo.read(commit, path) is None and (self.repo.project.git('rev-list', '-1', '--full-history', commit, '--', path) or '').strip():
-            raise CannotFinish('the main branch had a baseline file and lost it; the owner has to restore it')
+            raise CannotFinish('the history of the main branch has a baseline file that is gone; the owner has to restore it')
 
     def connection(self):
         """GOV-DOD-010, "Connected", and GOV-EXC-008, "Before other work". The main branch decides, not the change."""
@@ -959,7 +967,7 @@ class Verdict:
                 wider.append(p)
         if left:
             self.stop('no approved task lists these files', 'GOV-AUTH-004', files=left)
-        if wider and not any(x.kind in ('review', 'owner') and x.rule == 'GOV-AUTH-011' and x.result == 'PASSED' and x.tasks & self.change
+        if wider and not any(x.kind in ('review', 'owner') and x.rule == 'GOV-AUTH-011' and x.result == 'PASSED' and x.tasks & self.change and not self.by_author(x)
                              for x in self.by['GOV-AUTH-011', 'independent review']):
             self.stop('the change adds these files to its own task, and no reviewer has answered', 'GOV-AUTH-004', files=wider)
         if wider:
@@ -984,7 +992,7 @@ class Verdict:
                 self.stop('no independent review with the outcome APPROVE', 'GOV-AUTH-011', record=t)
         for rule, why in (('GOV-AUTH-011', 'the independent review does not cover the files as they are now'),
                           ('GOV-DOD-009', 'no reviewer has confirmed the answers to the open points for the files as they are now')):
-            left = [p for p in changed if not any(x.kind == 'review' and x.result == 'PASSED' and x.tasks & self.change and self.covers(x, p)
+            left = [p for p in changed if not any(x.kind == 'review' and x.result == 'PASSED' and x.tasks & self.change and self.covers(x, p) and not self.by_author(x)
                                                   for x in self.by[rule, 'independent review'])]
             if left:
                 self.stop(why, rule, 'independent review', left)
@@ -1019,8 +1027,10 @@ class Verdict:
                 here = [x for x in self.by[rule, proof] if x.scope == 'project' and 'all' in x.covers and x.covers['all'] != self.all]
                 if state == 'NOT_RUN' and here:
                     # a result for an earlier version stays current while no change raised the rule, or that change has its own result
-                    last = max(x.time for x in here)
-                    found = [(self.carried(rule, proof, x, moved[x.covers['all']]), x) for x in here if x.time == last]
+                    version = max(here, key=lambda x: x.time).covers['all']
+                    here = [x for x in here if x.covers['all'] == version]
+                    last = {(x.kind, x.who): x.time for x in sorted(here, key=lambda x: x.time)}  # of each person the last answer, and of these the worst
+                    found = [(self.carried(rule, proof, x, moved[version]), x) for x in here if x.time == last[x.kind, x.who]]
                     (state, names), _ = min(found, key=lambda f: ORDER.index(f[0][0]))
                     states.append(state)
                 else:

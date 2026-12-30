@@ -160,7 +160,7 @@ def answer_all(p):
             by.setdefault(('review', None), []).append((rule, proof, 'PROOF_NOT_AVAILABLE', {}))
     review = by.setdefault(('review', None), [])
     for r in o['reasons']:
-        if r['why'] == 'a finding has no answer':
+        if r['why'] == 'a finding has no answer' and ' in ' not in r['record']:  # one of a stored record stays open
             check, h = r['record'].split()
             rule = next(i for i, x in sorted(p.harness.rules.items()) if check in x['checks'])
             review.append((rule, p.harness.proofs(rule)[0], 'PASSED', {'finding': {'check': check, 'place': (r['files'] or ['records'])[0], 'context_hash': h}}))
@@ -173,7 +173,7 @@ def answer_all(p):
 
 # ---------- the cases ----------
 
-DECIDED, LISTED, SOFT, SOFT_OWNER = 'GOV-SSOT-002', 'GOV-PRIN-008', 'CQ-DEBT-003', 'SEC-LOG-003'  # each with one proof: independent review. DECIDED is only listed today
+DECIDED, LISTED, SOFT = 'GOV-SSOT-002', 'GOV-PRIN-008', 'CQ-DEBT-003'  # each with one proof: independent review. DECIDED is only listed today
 SECRETS, REVIEW, RESULTS = 'SEC-SECRETS-002', 'independent review', f'{REG}/results'
 CASES = []
 
@@ -1062,8 +1062,8 @@ def r6_lost_history(c):
     p.git('commit', '-q', '-m', 'merge')
     p.files.pop(path)
     p.git('checkout', '-q', '-B', 'work')
-    c.verdict(p, 'a merge commit dropped the baseline', 2, 'the main branch had a baseline file and lost it; the owner has to restore it')
-    c.verdict(p, 'the same for the status', 2, 'the main branch had a baseline file and lost it; the owner has to restore it', base=None)
+    c.verdict(p, 'a merge commit dropped the baseline', 2, 'the history of the main branch has a baseline file that is gone; the owner has to restore it')
+    c.verdict(p, 'the same for the status', 2, 'the history of the main branch has a baseline file that is gone; the owner has to restore it', base=None)
     folder = p.root + '-shallow'
     subprocess.run(['git', 'clone', '-q', '--depth', '1', 'file://' + c.good.root, folder], check=True, capture_output=True)
     code, o, message = rv.verdict(folder, None, now=NOW)
@@ -1233,6 +1233,206 @@ def r12_status_without_authors(c):
     answer_all(p)
     o = c.verdict(p, 'an older answer of the author', 0)
     c.expect('it counts for the change', not any(x['rule'] == soft and x['state'] == 'DEVIATION_RECORDED' for x in o['results']))
+
+
+# ---------- faults that the second independent review found ----------
+
+def on_main(c, files, *more):
+    """The connected project with more on its main branch, and on its work branch a good change of one word."""
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit(files(p) if callable(files) else files)
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, *more or (WORD,))
+    answer_all(p)
+    return p
+
+
+def end(p, rule=LISTED, proof=REVIEW, record='RES-fail', **more):
+    fields = {k: more.pop(k) for k in ('covers', 'used') if k in more}
+    return p.result('RES-end', 'review', [(rule, proof, 'PASSED', {'ends': record, **fields})], time='2026-12-30T11:00:00Z', **more)
+
+
+@case
+def s1_another_task(c):
+    """The authors of a task whose record the change adds are authors of the change, also when no result and no option names that task."""
+    second = task(id=OTHER, title='Another task', authors=['session second'], approval_id='APR-003', reviewers=[REVIEWER], review_outcome='APPROVE', affected_files=['src/', 'docs/'])
+    not_covered = 'the independent review does not cover the files as they are now'
+    for where in ('in the change', 'on the main branch'):
+        p = c.project() if where == 'in the change' else on_main(c, {f'{REG}/tasks/{OTHER}.json': {**second, 'work_status': 'NOT_STARTED'}})
+        if where == 'in the change':
+            p.commit({f'{REG}/tasks/{OTHER}.json': {**second, 'evidence': p.files[f'{REG}/tasks/{TASK}.json']['evidence']}})
+        p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(task_ids=[OTHER], source={'kind': 'review', 'identity': AUTHOR})))
+        c.verdict(p, f'the author answers under a task {where}', 1, not_covered)
+        p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(source={'kind': 'review', 'identity': REVIEWER})) | p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(OTHER,)))
+        p.commit(end(p, who=AUTHOR, tasks=(OTHER,)))
+        c.verdict(p, f'the author ends a breach under a task {where}', 1, 'FAILED', LISTED)
+    p = c.project()
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{RESULTS}/RES-review.json': c.good.files[f'{RESULTS}/RES-review.json'] | {'task_ids': [OTHER], 'source': {'kind': 'review', 'identity': AUTHOR}}, f'{REG}/tasks/{OTHER}.json': {**second, 'work_status': 'NOT_STARTED', 'affected_files': ['lib/']}})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, {APP: 'one\ntwo\nthree\n'})
+    c.verdict(p, 'the main branch already has a review by the author', 1, not_covered, tasks=[TASK, OTHER])
+    c.verdict(p, 'the same answer for the file list', 1, 'the change adds these files to its own task, and no reviewer has answered', tasks=[TASK, OTHER])
+    for field in ('authors', 'author'):
+        p = c.empty()
+        add_change(p, WORD, **({'authors': [AUTHOR]} if field == 'authors' else {'authors': ['session other'], 'author': AUTHOR}))
+        answer_all(p)
+        p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r['source'].update(identity=AUTHOR)))
+        c.verdict(p, f'the author reviews, and the task record names them in the field {field}', 1, not_covered)
+    p = c.empty()
+    add_change(p, WORD)
+    text = text_of(p.files[f'{REG}/tasks/{TASK}.json'])
+    p.commit({f'{REG}/tasks/{TASK}.json': text.replace('{', '{"note": 1,', 1)})
+    p.commit({f'{REG}/tasks/{TASK}.json': text.replace(AUTHOR, 'session else')})
+    answer_all(p)
+    c.verdict(p, 'an author is named only in an older record that does not follow its format', 1, 'no reviewer has compared it')
+
+
+@case
+def s2_findings_of_the_main_branch(c):
+    """An open finding of the main branch needs an answer when the change alters, moves or deletes its file."""
+    def finding(p, place):
+        return p.result('RES-found', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {'finding': {'check': 'CHK-SECRETS-TREE', 'place': place, 'context_hash': 'a' * 64}})], check='CHK-SECRETS-TREE',
+                        scope='project', time='2026-12-30T09:00:00Z')
+    here = {'src/x.txt': 'x\ny\n'}
+    changes = {'altered': {'src/x.txt': 'x\nz\n'}, 'renamed': {'src/x.txt': None, 'src/y.txt': 'x\ny\n'}, 'deleted': {'src/x.txt': None}, 'left alone': WORD}
+    for place in ('src/x.txt:1', 'src/x.txt:1:5', './src/x.txt (line 1)'):
+        for label, files in changes.items():
+            p = on_main(c, lambda p: here | finding(p, place), files)
+            c.verdict(p, f'a finding at {place}, and the file is {label}', *(0,) if label == 'left alone' else (1, 'a finding has no answer'))
+    p = on_main(c, lambda p: {**here, 'src/x.txt.old': 'x\n'} | finding(p, 'src/x.txt.old:1'), changes['altered'])
+    c.verdict(p, 'a finding in a file whose name only begins the same', 0)
+
+
+@case
+def s3_own_proposals(c):
+    """Nobody confirms their own proposal, and a proposal does not make its author an author of every later change."""
+    soft = next(i for i, r in sorted(c.harness.rules.items()) if r['level'] == 'SHOULD' and r['exception'].startswith('deviation') and 'owner' not in r['exception'] and c.harness.proofs(i) == [REVIEW])
+
+    def with_deviation(who):
+        p = c.project()
+        more = {'look_again_at': '2027-01-31'}
+        for name, kind, by, extra, time in (('RES-a', 'author', 'session other', {}, '09'), ('RES-b', 'review', who, {'confirms': 'RES-a'}, '10')):
+            files = p.result(name, kind, [(soft, REVIEW, 'DEVIATION_RECORDED', more | extra)], scope='project', who=by, time=f'2026-12-30T{time}:00:00Z')
+            p.commit(files)
+        _, o, _ = p.run()
+        return [x['why'] for x in o['records_not_counted'] if x['record'] == 'RES-b']
+    c.expect('a person confirms their own proposal', with_deviation('Session Other') == ['an author gave the answer'], with_deviation('Session Other'))
+    c.expect('another person cannot confirm it', with_deviation('session third') == [], with_deviation('session third'))
+    p = c.project()
+    p.commit(p.result('RES-a', 'author', [('DB-ENG-001', REVIEW, 'NOT_APPLICABLE', {})], scope='project', who=REVIEWER, time='2026-12-30T09:00:00Z'))
+    c.verdict(p, 'the reviewer once proposed a result for another rule of the project', 0)
+
+
+@case
+def s4_what_an_answer_is_about(c):
+    p = on_main(c, {'src/old.txt': 'x\n'}, {'src/old.txt': None, 'src/b.txt': 'b\n'})
+    c.verdict(p, 'a file is deleted, and the answers are about the files after it', 0)
+    was = {'files': [{'path': 'src/old.txt', 'sha256': files_hash('x\n')}, {'path': 'src/b.txt', 'sha256': files_hash('b\n')}]}
+    p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(covers=was)))
+    c.verdict(p, 'the review is about the file before it was deleted', 1, 'the independent review does not cover the files as they are now')
+    p = c.project()
+    p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(task_ids=[TASK, 'TASK-404'])))
+    c.verdict(p, 'an answer names a task that is missing', 1, 'a record or a stored result that this record names is missing', tasks=[TASK])
+    p = c.project()
+    p.commit({'docs/runs/empty.txt': ' \n'} | c.without(p, SECRETS, 'automatic check'))
+    p.commit(p.result('RES-run', 'check', [(SECRETS, 'automatic check', 'PASSED', {'evidence': [{'kind': 'command_output', 'ref': 'docs/runs/empty.txt', 'environment': 'local'}],
+                                                                                  'used': [{'path': 'docs/runs/empty.txt', 'part': 'file', 'sha256': files_hash(' \n')}]})], check='CHK-SECRETS-TREE'))
+    c.verdict(p, 'a stored run without content', 1, 'NOT_RUN', SECRETS)
+    p = two_tasks(c)
+    p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(task_ids=[TASK, OTHER])) | p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(TASK, OTHER)))
+    for scope, code in (([TASK], 1), ([TASK, OTHER], 0)):
+        p.commit({f'{REG}/waivers/WVR-001.json': {**waiver(LISTED), 'scope': scope}})
+        c.verdict(p, f'a waiver for {scope} and a breach of two tasks', code, 'FAILED' if code else None, LISTED if code else None)
+
+
+@case
+def s5_ends_for_a_part(c):
+    """The end of a breach is for the files that it names."""
+    two = {APP: 'one\ntwo\nthree\n', 'src/b.txt': 'b\n'}
+    p = c.empty()
+    add_change(p, two)
+    answer_all(p)
+    p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})]))
+    one, both = ({'files': [{'path': f, 'sha256': files_hash(two[f])} for f in names]} for names in ([APP], [APP, 'src/b.txt']))
+    p.commit(end(p, covers=one))
+    c.verdict(p, 'a breach of the whole change, ended for one of its files', 1, 'FAILED', LISTED)
+    p.commit(end(p, covers=both))
+    c.verdict(p, 'ended for all its files', 0)
+
+    def old(p):
+        p.commit(two | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003', work_status='NOT_STARTED')})
+        p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(OTHER,), covers=both))
+        return end(p, covers=one, tasks=(OTHER,))
+    c.verdict(on_main(c, old, {'src/c.txt': 'c\n'}), 'the main branch has the end for one of two files', 1, 'FAILED', LISTED)
+    rule = next(i for i, r in sorted(c.harness.rules.items()) if r['exception'] == 'none' and c.harness.proofs(i)[0] == REVIEW)
+
+    def exposed(p, ended=True):
+        p.commit({f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003', work_status='NOT_STARTED')})
+        p.commit(p.result('RES-fail', 'review', [(rule, REVIEW, 'FAILED', {})], tasks=(OTHER,)))
+        return end(p, rule, tasks=(OTHER,)) if ended else {}
+    c.verdict(on_main(c, exposed), 'an exposure that was ended on the main branch', 0)
+    c.verdict(on_main(c, lambda p: exposed(p, False)), 'an exposure that is open', 1, 'a secret is exposed or authorization is missing, and this change is other work')
+
+
+@case
+def s6_broken_history(c):
+    """A record that could not be read is cleared only by a reviewer who names it, and the project has no status until then."""
+    def broken(p):
+        whole = p.result('RES-odd', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project')
+        p.commit({f'{RESULTS}/RES-odd.json': text_of(whole[f'{RESULTS}/RES-odd.json'])[:90]})
+        return {}
+    p = on_main(c, broken)
+    good = text_of(p.result('RES-odd', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project')[f'{RESULTS}/RES-odd.json'])
+    p.commit({f'{RESULTS}/RES-odd.json': good})
+    p.commit(p.result('RES-other', 'review', [('GOV-DOD-011', REVIEW, 'PASSED', {})]))
+    o = c.verdict(p, 'a reviewer answers, but does not name the repaired record', 1, 'no reviewer has compared it')
+    c.expect('the project has a status in spite of it', o['project']['status'] is None, o['project']['status'])
+    def compared(p):
+        p.commit({f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003', work_status='NOT_STARTED')} | p.result('RES-odd', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project'))
+        return p.result('RES-compared', 'review', [('GOV-DOD-011', REVIEW, 'PASSED', {'used': [{'path': f'{RESULTS}/RES-odd.json', 'part': 'file', 'sha256': files_hash(text_of(p.made['RES-odd']))}]})], who=AUTHOR, tasks=(OTHER,))
+    p = on_main(c, compared)
+    good = p.files[f'{RESULTS}/RES-odd.json']
+    p.commit({f'{RESULTS}/RES-odd.json': '{'})
+    p.commit({f'{RESULTS}/RES-odd.json': good})
+    c.verdict(p, 'only the author compared the record, before the change', 1, 'no reviewer has compared it')
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{RESULTS}/{SECRET}.json': '{'})
+    code, _, message = p.run(base=None)
+    c.expect('a file name that looks like a secret is in an error message', code == 2 and SECRET not in message and 'hidden' in message, (code, message))
+    p, limit = c.project(), rv.HISTORY
+    p.commit({})
+    try:
+        rv.HISTORY = 1, 10
+        c.verdict(p, 'more commits than the command looks at', 2, 'the change has more than 1 commits')
+    finally:
+        rv.HISTORY = limit
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{REG}/tasks/{TASK}.json': task()} | {k: v for n, who, result, hour in (('RES-1', 'session one', 'INCONCLUSIVE', 8), ('RES-2', 'session two', 'PASSED', 10))
+                                                     for k, v in p.result(n, 'review', [(LISTED, REVIEW, result, {})], scope='project', who=who, time=f'2026-12-30T{hour:02}:00:00Z').items()})
+    for files in ({}, WORD):
+        p.commit(files)
+        if files:
+            p.commit(p.result('RES-new', 'review', [(LISTED, REVIEW, 'PASSED', {})]))
+        code, o, message = p.run(base=None)
+        c.expect(f'the worst of two answers does not count, after a change of {len(files)} files', code == 3 and LISTED in o['project']['open_rules'], message)
+
+
+@case
+def s7_answers_for_two_versions(c):
+    """The status of the project rests on the answers for the last version that anyone looked at."""
+    sql, rule = 'supabase/migrations/1_orders.sql', 'DB-ENG-001'
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    for name, who, result, hour, text in (('RES-zz', 'session one', 'INCONCLUSIVE', 8, 'id int'), ('RES-aa', 'session two', 'PASSED', 10, 'id int, paid int')):
+        p.commit({sql: f'create table orders ({text});\n'})
+        p.commit(p.result(name, 'review', [(rule, REVIEW, result, {})], scope='project', who=who, time=f'2026-12-30T{hour:02}:00:00Z'))
+    p.commit({'src/c.txt': 'c\n'})
+    code, o, message = p.run(base=None)
+    c.expect('the answer for the older version still counts', code == 3 and rule not in o['project']['open_rules'], message)
 
 
 def run_case(n, folder, only=None):
