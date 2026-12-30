@@ -1769,6 +1769,7 @@ def approval_self_test():
                 ('valid', 'APR-NOW', 'APR-NOW', 'HEAD~1', 'PASS', []),
                 ('expired outside the change', 'APR-PAST', 'APR-NOW', 'HEAD~1', 'WARN', ['TASK-OLD: approval APR-PAST expired', 'not in this change']),
                 ('expired in the change', 'APR-NOW', 'APR-PAST', 'HEAD~1', 'FAIL', ['TASK-NEW: approval APR-PAST expired']),
+                ('expired in and outside the change', 'APR-PAST', 'APR-PAST', 'HEAD~1', 'FAIL', ['TASK-NEW: approval APR-PAST expired']),
                 ('missing outside the change', None, 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: VERIFIED without approval_id']),
                 ('unknown outside the change', 'APR-X', 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: approval APR-X not found']),
                 ('not named, outside the change', 'APR-OTHER', 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: not in the scope of APR-OTHER']),
