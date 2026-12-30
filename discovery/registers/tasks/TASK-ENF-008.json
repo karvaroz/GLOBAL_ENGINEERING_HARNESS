@@ -1,0 +1,57 @@
+{
+  "id": "TASK-ENF-008",
+  "title": "A results sheet in the report, and shorter lists of rules that do not apply",
+  "objective": "An author answers one row for each trigger, instead of one reason for each rule, and lists the results once",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "In the trial, 43 and 39 marked rules per change needed a result, 38 for a wording fix",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-007"
+  ],
+  "affected_files": [
+    "kb/tools/rule_report.py",
+    "kb/01-governance/definition-of-done.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/06-schemas/report-templates.md",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "README.md",
+    "docs/engineering/implementation-plan.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/registers/tasks/TASK-ENF-008.json"
+  ],
+  "proposed_solution": "Fix 2 of discovery/report-fixes-pack.md, with the two rule texts as approved.",
+  "acceptance_criteria": [
+    "The report has one row for each raised trigger with its marked rules, where it was found, and whether that is in changed text or only in text the change does not touch",
+    "The report lists the marked rules whose trigger was not raised",
+    "No rule is removed from the report because of where a word was found",
+    "GOV-DOD-007 and GOV-DOD-008 have the approved texts, and U12, K082 and K099 match"
+  ],
+  "tests": [
+    "rule_report.py self-test"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_report.py --self-test",
+  "risks": [
+    "A reason shared by a whole row can hide a rule that does apply"
+  ],
+  "regression_risk": "Medium: two rule texts change",
+  "work_status": "READY",
+  "design_approval_id": "APR-ENF-001",
+  "approval_id": "APR-ENF-013",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/report-fixes-pack.md"
+}

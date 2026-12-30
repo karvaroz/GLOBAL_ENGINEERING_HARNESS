@@ -1,0 +1,69 @@
+{
+  "id": "TASK-ENF-007",
+  "title": "Fewer false warnings about reports, and a line for outdated project instructions",
+  "objective": "The check of GOV-DOD-009 warns only about real gaps, and the owner sees when the harness rules in a project are outdated",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "In a trial on 24 past changes, 9 had evidence files that counted as an application, and one project had instructions that were six weeks old",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-009",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-006"
+  ],
+  "affected_files": [
+    "kb/tools/project_common.py",
+    "kb/tools/check_outputs.py",
+    "kb/tools/rule_report.py",
+    "kb/tools/gen_adapters.py",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "docs/engineering/implementation-plan.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/report-fixes-pack.md",
+    "discovery/registers/approvals/APR-ENF-013.json",
+    "discovery/registers/tasks/TASK-ENF-007.json",
+    "discovery/registers/tasks/TASK-ENF-008.json",
+    "discovery/registers/evidence/TASK-ENF-007-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-007-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-007-planted-faults.json"
+  ],
+  "proposed_solution": "Fix 1 of discovery/report-fixes-pack.md: one shared list of evidence file types; under the top-level docs/ folder they count as documents for CHK-REPORT-ATTACHED and for the report, and the report reads data in docs/registers/ as records. Fix 3: gen_adapters.py --stale DIR compares the rules of a generated block with the current ones and tests the paths it names; it prints one line or nothing and writes nothing. Also what the review of D-125 left open: the wording about reports that are not current, and the missing tests.",
+  "acceptance_criteria": [
+    "Pictures, video, .pdf, .txt, .log, .csv, .tsv and .har under the top-level docs/ folder need no task and no report",
+    "Programs, .html, .yml and .json under docs/, and evidence types outside it, still count as an application",
+    "Words in docs/registers/ data and in those files raise no trigger by content, except triggers that read text documents",
+    "--stale prints one line when a rule is missing, changed or removed, or a path does not exist, and nothing when the block is current or absent",
+    "--stale writes nothing, and never prints free text from the project",
+    "A report that is out of date is not described as \"not compared\"",
+    "The seven faults that the review of D-125 planted are caught",
+    "The 24 changes of the trial, run again, give the effect stated in the proposal, or the difference is reported"
+  ],
+  "tests": [
+    "check_outputs.py, rule_report.py and gen_adapters.py self-tests",
+    "The 24 past changes of the trial, in temporary copies"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "A picture or text file that a website publishes from docs/ is missed",
+    "--stale compares rules and paths, not the other text of the block"
+  ],
+  "regression_risk": "Low: report-only checks and one new read-only option",
+  "work_status": "IN_PROGRESS",
+  "design_approval_id": "APR-ENF-001",
+  "approval_id": "APR-ENF-013",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/report-fixes-pack.md"
+}

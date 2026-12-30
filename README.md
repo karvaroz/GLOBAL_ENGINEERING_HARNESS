@@ -654,6 +654,14 @@ python3 -I kb/tools/gen_adapters.py --out dist/adapters
 python3 -I kb/tools/gen_adapters.py --check dist/adapters
 ```
 
+To see whether the rules in another project's `AGENTS.md` are outdated:
+
+```bash
+python3 -I kb/tools/gen_adapters.py --stale /path/to/project
+```
+
+It prints one line when rules are missing, changed or removed, or when a harness file they name does not exist. It prints nothing when they are current or the project has no generated block. It changes nothing.
+
 ### Global install
 
 To apply the harness to every project on a machine, write one `AGENTS.md` with absolute KB paths:
@@ -668,7 +676,7 @@ Then import it from your user-level `~/.claude/CLAUDE.md`:
 @~/.claude/engineering-harness/AGENTS.md
 ```
 
-A Claude Code `SessionStart` hook can run the generator, so each session begins with current rules, and then `harness_note.py status` for the inbox reminder. That hook and the user-level files are machine configuration and are **not** in this repository.
+A Claude Code `SessionStart` hook can run the generator, so each session begins with current rules, then `gen_adapters.py --stale` for the project of the session, and then `harness_note.py status` for the inbox reminder. That hook and the user-level files are machine configuration and are **not** in this repository.
 
 ## 14. Agent security, cleanup and spend
 

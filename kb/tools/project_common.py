@@ -8,6 +8,17 @@ import os, re, subprocess
 
 MAX_BYTES = 2_000_000
 SKIP_DIRS = {'.git', 'node_modules', 'vendor'}
+# What people keep as proof. Under docs/ it is a document. Programs, .html, .yml and .json there are not:
+# a documentation website may use them. In a register folder, data files are records too.
+EVIDENCE_TYPES = ('.txt', '.log', '.csv', '.tsv', '.pdf', '.har', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.mp4', '.webm')
+RECORD_TYPES = (*EVIDENCE_TYPES, '.json', '.jsonl', '.xml', '.yml', '.yaml', '.html', '.zip', '.gz', '.diff', '.patch')
+
+
+def is_record(path, registers='docs/registers'):
+    """Evidence under the top-level docs/ folder, or a data file in the register folder."""
+    path = path.lower()
+    return (path.startswith('docs/') and path.endswith(EVIDENCE_TYPES)) or (
+        path.startswith(registers.lower().rstrip('/') + '/') and path.endswith(RECORD_TYPES))
 
 # High-signal secret patterns (no generic entropy rules). The private-key header is split so this file
 # never contains the literal string.

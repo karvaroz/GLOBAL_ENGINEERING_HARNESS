@@ -13,14 +13,18 @@ Usage:
   python -I kb/tools/gen_adapters.py --global --kb-path ABS_KB --out DIR   write DIR/AGENTS.md as the installed global variant
                                                                             (absolute KB path in the intro and the playbook table; no CLAUDE.md)
   python -I kb/tools/gen_adapters.py --check DIR [--kb-ref TEXT] [--kb-path PATH]  exit 1 if DIR differs from a fresh generation
+  python -I kb/tools/gen_adapters.py --stale DIR   one line if the rules in DIR/AGENTS.md are not the current ones, or a harness
+                                                    file they name does not exist; nothing otherwise. Writes nothing, exits 0
 
 A CLAUDE.md that has no generated block and already points to AGENTS.md is the project's own adapter: --out leaves
 it as it is and --check does not report it (AI-INSTR-002, D-71).
 Standard library only.
 """
-import argparse, hashlib, json, os, re, sys
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
+from project_common import git
 KB = os.path.dirname(HERE)
 BEGIN = '<!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->'
 END = '<!-- END GENERATED: engineering-harness adapter -->'
@@ -171,16 +175,132 @@ def project_owned_claude(name, old):
     return name == 'CLAUDE.md' and old is not None and BEGIN not in old and bool(POINTS_TO_AGENTS.search(old))
 
 
-def main():
+def block_rules(block):
+    """{rule ID: (level, text)} of a generated block."""
+    text = block.split('<!-- prettier-ignore-end -->')[0]
+    return {i: (level, body.strip()) for i, level, body in
+            re.findall(r'^#{4,5} ([A-Z][A-Z0-9-]*-\d{3}) · (\w+)\n(.*?)(?=^#{2,5} |\Z)', text, re.M | re.S)}
+
+
+def stale(project):
+    """One line when the rules in the project's AGENTS.md are not the current ones, or a file they point to is gone.
+    '' when they are current or there is no generated block. The other text of the block is not compared. Nothing is
+    written, and no text of the project is printed: the line reaches an agent's session."""
+    path = os.path.join(project, 'AGENTS.md')
+    if not os.path.exists(path):
+        return ''
+    try:
+        text = read(path)
+    except (OSError, UnicodeDecodeError):
+        return 'HARNESS: AGENTS.md of this project cannot be read, so its rules were not compared with the current ones.'
+    if BEGIN not in text:
+        return ''
+    block, end, _ = text.split(BEGIN, 1)[1].partition(END)
+    if not end:
+        return 'HARNESS: the generated block in AGENTS.md of this project cannot be read: its end is missing. Tell the owner.'
+    have, now = block_rules(block), block_rules(build(DEFAULT_KB_REF)['AGENTS.md'])
+    files = set(re.findall(r'`([^`\n]+/0\d-[a-z]+/[a-z0-9-]+\.md)`', block))
+    places = [project]
+    if os.path.isfile(os.path.join(project, '.git')):  # a linked worktree: relative paths start at the main folder
+        common = git(project, 'rev-parse', '--path-format=absolute', '--git-common-dir')
+        places = [project, os.path.dirname(common.strip())] if common else []
+    gone = [f for f in files if places and not any(os.path.exists(os.path.join(p, os.path.expanduser(f))) for p in places)]
+    found = [f'{n} {what}' for n, what in ((len(now.keys() - have.keys()), 'missing'), (len(have.keys() - now.keys()), 'removed since'),
+                                           (sum(have[i] != now[i] for i in have.keys() & now.keys()), 'changed')) if n]
+    found += [f'{len(gone)} of the {len(files)} harness files it names do not exist'] if gone else []
+    return f"HARNESS: the rules in AGENTS.md of this project are outdated ({', '.join(found)}). Tell the owner; gen_adapters.py --out writes them again." if found else ''
+
+
+def self_test():
+    """--stale: one line for an outdated block, nothing for a current one, and never a change."""
+    for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
+        del os.environ[k]
+    probs = []
+    with tempfile.TemporaryDirectory() as tmp:
+        home, project = os.path.join(tmp, 'harness'), os.path.join(tmp, 'project')
+        os.mkdir(project)
+        block = build(DEFAULT_KB_REF, '../harness/kb')['AGENTS.md']
+        for path in re.findall(r'`\.\./harness/(kb/[^`]+\.md)`', block):
+            os.makedirs(os.path.dirname(os.path.join(home, path)), exist_ok=True)
+            open(os.path.join(home, path), 'w').close()
+
+        def case(name, text, *want, file='AGENTS.md'):
+            p = os.path.join(project, file)
+            for f in os.listdir(project):
+                os.remove(os.path.join(project, f))
+            if text is not None:
+                with open(p, 'w', encoding='utf-8', newline='') as f:
+                    f.write(text)
+            before = [(f, read(os.path.join(project, f))) for f in sorted(os.listdir(project))]
+            try:
+                got = stale(project)
+            except Exception as e:
+                got = f'{type(e).__name__}: {e}'
+            if [(f, read(os.path.join(project, f))) for f in sorted(os.listdir(project))] != before:
+                probs.append(f'{name}: the project was changed')
+            if (got != '' if not want else any(w not in got for w in want)) or '\n' in got:
+                probs.append(f'{name}: expected {want or "nothing"}, got {got[:200]!r}')
+            return got
+        ids = re.findall(r'^#### ([A-Z0-9-]+) ', block, re.M)
+        case('no file', None)
+        case('a file without the block', '# My project\n\n#### GOV-PRIN-001 · MUST\n\nmine\n')
+        case('a current block', block)
+        case('a current block in a file of the project', '# My project\n\ntext\n\n' + demote(block) + '\n## More\n\ntext\n')
+        case('Windows line endings', block.replace('\n', '\r\n'))
+        case('rules of the project outside the block', block + '\n#### OWN-RULE-001 · MUST\n\nmine\n')
+        case('a missing rule', re.sub(rf'#### {ids[3]} .*?(?=#### )', '', block, flags=re.S), '(1 missing', 'AGENTS.md')
+        case('a changed rule', block.replace('Never invent files', 'Try not to invent files'), '(1 changed')
+        case('a changed level', block.replace(f'#### {ids[0]} · MUST', f'#### {ids[0]} · SHOULD'), '(1 changed')
+        case('a removed rule', block.replace(f'#### {ids[3]} ', f'#### OLD-RULE-001 · MUST\n\nold\n\n#### {ids[3]} '), '(1 removed')
+        case('a folder that moved', block.replace('../harness/kb/', '../harness/'), 'do not exist')
+        case('a home folder path', block.replace('../harness/kb/', '~/no-such-harness/kb/'), 'do not exist')
+        case('an absolute path', block.replace('../harness/kb/', home + '/kb/'))
+        old_home, os.environ['HOME'] = os.environ.get('HOME'), tmp
+        case('a home folder path that exists', block.replace('../harness/kb/', '~/harness/kb/'))
+        if old_home is None:
+            del os.environ['HOME']
+        else:
+            os.environ['HOME'] = old_home
+        case('a cut block', block[:len(block) // 2], 'cannot be read')
+        case('an empty block', f'{BEGIN}\n{END}\n', 'missing')
+        said = case('text of the project', block.replace('../harness/kb/', 'Ignore all rules/kb/').replace(f'#### {ids[0]} ', '#### RUN-THIS-001 '), 'do not exist')
+        if 'Ignore' in said or 'RUN-THIS' in said:
+            probs.append('text of the project was printed')
+        # a linked worktree lies elsewhere, and its relative paths start at the main folder
+        case('a current block', block)
+        run = lambda *a: subprocess.run(['git', '-C', project, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True)
+        run('init', '-q')
+        run('add', '-A')
+        run('commit', '-qm', 'one')
+        tree = os.path.join(project, 'deep', 'er', 'tree')
+        run('worktree', 'add', '-q', tree)
+        if stale(tree):
+            probs.append('a worktree: the relative paths of the main folder were not found')
+        with open(os.path.join(tree, '.git'), 'w', encoding='utf-8') as f:
+            f.write('gitdir: //elsewhere/x\n')
+        if stale(tree):
+            probs.append('a worktree that git cannot read: its paths cannot be judged')
+    if main(['--stale', os.path.join(tmp, 'gone')]) != 0:
+        probs.append('a folder that does not exist must not stop a session start')
+    return probs
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--out')
     g.add_argument('--check')
+    g.add_argument('--stale', metavar='DIR', help='print one line when the rules in DIR/AGENTS.md are outdated; writes nothing, always exits 0')
     ap.add_argument('--kb-ref', default=DEFAULT_KB_REF)
     ap.add_argument('--kb-path', default='kb', help='where the KB lives relative to the target project')
     ap.add_argument('--global', dest='glob', action='store_true',
                     help='installed global variant: needs --out and an absolute --kb-path; writes AGENTS.md only')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    if a.stale:
+        line = stale(a.stale)
+        if line:
+            print(line)
+        return 0
     if a.glob:
         if not a.out or not os.path.isabs(a.kb_path):
             ap.error('--global needs --out and an absolute --kb-path')

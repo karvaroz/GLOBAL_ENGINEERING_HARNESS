@@ -2318,3 +2318,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | It only warns. K100 lists what it cannot see. Other projects need the same step in their own workflow. Some records with a field of the wrong type stop the whole checker, as before; the workflow then says "not checked" |
 | Correction | The record of TASK-ENF-005 said that four wordings were offered and declined. Three were, with the pointer in K024. The fourth, on squash merges, was mentioned but not recommended |
 | Evidence basis (AI-INSTR-004) | `trial`: the rough version on past merges. That warnings change what agents do is unproven |
+
+## D-NEXT — Fewer false warnings about reports, and a line for outdated project instructions (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-007` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fixes 1 and 3. Fix 2 gets its own entry (TASK-ENF-008).
+
+| Item | Done |
+|---|---|
+| Evidence files | Pictures, video, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv` and `.har` under the top-level `docs/` folder count as documents, for the check and for the report. The list is in one place, `project_common.py` |
+| Records | The report reads data files in `docs/registers/` as records. Their words raise only the triggers that read text documents |
+| Outdated instructions | `gen_adapters.py --stale DIR` compares the rules in a project's `AGENTS.md` with the current ones and tests the harness files it names. It prints one line or nothing, never text of the project, and writes nothing |
+| Session start | One command added to the owner's user-level settings after this merge. It is outside this repository |
+| Left open by D-125 | The message says "not current, or not compared with a change". The missing tests are added |
+| Added while building | In a linked worktree, relative paths are judged from the main folder, and not at all when git cannot read the worktree. Without this, every worktree gave a false line |
+| Trial after building | The 24 changes, run again in temporary copies: the rule lists equal those of the proposal. Three differ from D-125, most in a deployment change (30 to 17 marked rules). On the project with task records, "no task covers" stays on the 6 changes with a real gap |
+| Tests | Self-tests of the three programs. 134 faults planted in copies, all caught: 54 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
+| Versions | K100 2.23.0 (MINOR) |
+| Limits | A picture or text file that a website publishes from `docs/` is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
+| Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |
