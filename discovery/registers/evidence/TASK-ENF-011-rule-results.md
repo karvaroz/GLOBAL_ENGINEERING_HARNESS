@@ -1,6 +1,6 @@
 # TASK-ENF-011: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a report to the index generator, a data file with the domain of each document, a register of bypass test runs, and the first run. The answers are the author's proposal until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a report to the index generator, a data file with the domain of each document, a register of bypass test runs, and the first run. The independent reviewer confirmed the answers at `bf4e062`.
 
 ## Report of applicable rules
 
@@ -24,7 +24,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | SEC-INPUT-001 | Each row of the domains file and of the bypass runs is checked: known document or test, one row each for domains, a real date that is not in the future, a commit, a known result and an existing evidence file. Self-test: eight wrong runs, a missing, a double, a misspelled and an unknown domain |
 | SEC-INPUT-002 | The path of an evidence file must stay inside the repository; one that leaves it is refused (self-test). No command is built from a cell, and text from a record cannot leave its table cell (self-test) |
 | SEC-ERR-001 | When a waiver, a run or the table of tests cannot be read, no report is printed; the reason is shown and the exit code is 1, or 2 for a missing source. The self-test covers wrong runs and an unreadable waiver |
-| SEC-BIZ-001 | The misuse that matters is a report that claims more than is true. The first review found one wrong number (69 instead of 65). Self-test: each number in the text is counted a second time, domains add up to the total, a test that has not run says so, the latest run counts, an expired waiver is marked, and with no enforced area the report says that no rule is enforced |
+| SEC-BIZ-001 | The misuse that matters is a report that claims more than is true. The first review found one wrong number (69 instead of 65). Self-test: the numbers in sections 3 to 7 and 9 are counted a second time, domains add up to the total, a test that has not run says so, the latest run counts, an expired waiver is marked, and with no enforced area the report says that no rule is enforced |
 
 ## Analysis complete, findings settled
 

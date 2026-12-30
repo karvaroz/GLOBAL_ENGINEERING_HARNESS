@@ -52,7 +52,7 @@
     "Numbers may be read as proof of quality; the first line of the report says what they do not show"
   ],
   "regression_risk": "Low: read-only output",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
   "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
@@ -92,6 +92,85 @@
       "ref": "discovery/registers/evidence/TASK-ENF-011-bypass-E1.md",
       "environment": "local",
       "description": "Bypass test E1 at 90cda85: four attempts, all stopped"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at bf4e062: all five acceptance criteria tested and met. The first review, at 8bcd070, had found a wrong number in the report"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020; DESIGN-ENF-002 (APR-ENF-014)"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at bf4e062: general pass approve, security pass approve. The first review, at 8bcd070, had requested changes in the general pass"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at bf4e062: verified, with own runs, an own count from the Markdown and CSV files, and 24 faults planted in the report code, of which the self-test noticed 19"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 25 at bf4e062; the reviewer ran kb_check.py: 29 pass, 0 fail, 2 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at bf4e062: no function, check or rule removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at bf4e062: nothing suppressed or weakened; checks became stricter"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at bf4e062: Gitleaks found no leaks; no machine paths in the changes"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K100, README, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-133, this record and bypass-test-runs.csv"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-133, K100 and the pull request. The reviewer found the sentence about the second count too strong; it is corrected"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-011-rule-results.md. Independent AI reviewer, separate read-only session, at bf4e062: all results confirmed: five PASSED, two analyses complete, 56 NOT_APPLICABLE; auth and legal were ruled out by the owner (APR-ENF-021). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-011-rule-report.md, made at 1e31f02. Independent AI reviewer, separate read-only session, at bf4e062: a new run is identical and the open points are answered"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Self-test of gen_rule_index.py"
     }
   ]
 }
