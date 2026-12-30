@@ -6,12 +6,12 @@ domains: [CQ, SEC, QA, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-30
 depends_on: [K061, K031, K033, K035, K036, K037, K038, K045]
 related: [K062, K111, K047, K048]
-sources: [D06 §5, D08 §8, D09 §2, discovery/w6-pilot-report.md, php.net, getcomposer.org, php-fig.org]
+sources: [D06 §5, D08 §8, D09 §2, discovery/w6-pilot-report.md, php.net, getcomposer.org, php-fig.org, decision-log D-127]
 supersedes: []
 ---
 
@@ -48,6 +48,7 @@ The sources name only PHPStan, PHP_CodeSniffer, Composer Audit and "Composer fil
 | Section | Content |
 |---|---|
 | Recommended architecture | Framework-specific, so left to framework profiles. Framework-neutral guidance: autoload with Composer (PSR-4), keep the web server's document root to a public directory that contains only entry points and assets, and keep configuration and secrets outside it. |
+| Layout and conventions | The table "Layout and conventions" below: defaults for new projects. An existing project keeps its own (CQ-CONV-001). |
 | Coding standards | CQ-PHP-001, CQ-PHP-002. |
 | Security requirements | SEC-PHP-001 … SEC-PHP-010. |
 | Testing strategy | QA-PHP-001; the universal test levels and coverage rules of K045 apply unchanged. |
@@ -55,6 +56,24 @@ The sources name only PHPStan, PHP_CodeSniffer, Composer Audit and "Composer fil
 | Recommended tooling | The table below; licences verified 2026-11-17 and mirrored in K111. |
 | Automated checks | CHK-LINT-FORMAT-TYPES (CQ-PHP-001, CQ-PHP-002), CHK-LOCKFILE (SEC-PHP-001), CHK-DEPS-VULN (SEC-PHP-002), CHK-SAST-NEW (Semgrep CE covers PHP), CHK-TESTS-CRITICAL and CHK-COVERAGE-REPORT (QA-PHP-001). Modes as in K100. |
 | Compatibility requirements | INF-PHP-001. Supported branches on 2026-11-17 (php.net): 8.2 security fixes only until 31 Dec 2026; 8.3 security fixes only until 31 Dec 2027; 8.4 active until 31 Dec 2026, security until 31 Dec 2028; 8.5 active until 31 Dec 2027, security until 31 Dec 2029. |
+
+### Layout and conventions
+
+Labels: **Fixed** = the technology requires it. **Official** = its documentation recommends it. **Proposed** = our choice; the documentation leaves it open. Sources were read on 2026-12-30.
+
+The PHP-FIG pages show no date; only PER shows a version.
+
+| Topic | Default | Label |
+|---|---|---|
+| 1 Folders and files | Namespaces match folders and class names match file names, including upper and lower case ([PSR-4](https://www.php-fig.org/psr/psr-4/)). Each class has its own file ([PSR-1](https://www.php-fig.org/psr/psr-1/)) | Required by the standard, when a project adopts it |
+| | Code in `src/`, tests in `tests/`, web entry points in `public/` | Proposed. A framework's own layout wins |
+| 2 Naming | Classes in PascalCase, methods in camelCase, class constants in UPPER_CASE (PSR-1). [PER Coding Style 3.1](https://www.php-fig.org/per/coding-style/) requires PSR-1 and adds PascalCase for enum cases | Required by the standard, when a project adopts it |
+| 5, 6 Layers and imports | No default layers. Checked with Deptrac, where the PHP version allows it | Proposed |
+| 8 Logging | A logger with the PSR-3 interface. [PSR-3](https://www.php-fig.org/psr/psr-3/) does not define an output format; OBS-MON-008 does | Proposed |
+| 10 Type safety | The PHPStan or Psalm level of CQ-PHP-001 is written in the record | Same as CQ-PHP-001 |
+| 11 Tests | `tests/` mirrors `src/`; the class is named `<Class>Test` | Proposed |
+
+Topics that a profile does not list get: "No default: the owner decides, or another profile covers it."
 
 ### Recommended tooling
 

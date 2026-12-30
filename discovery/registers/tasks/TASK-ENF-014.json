@@ -47,7 +47,19 @@
     "README.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "kb/04-profiles/browser-javascript.md",
+    "kb/policy/domains.csv",
+    "kb/policy/rule-mechanisms.csv",
+    "kb/tools/kb_check.py",
+    "kb/tools/gen_rule_index.py",
+    "kb/tools/fixtures/conventions/",
+    "discovery/gap-register.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-014.json",
+    "discovery/registers/evidence/TASK-ENF-014-planted-faults.json",
+    "discovery/registers/evidence/TASK-ENF-014-static-analysis.json",
+    "discovery/conventions-pack.md"
   ],
   "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected. The format is the one in section 9 of the approved pack. The texts are DESIGN-CONV-001, approved in APR-ENF-016; that approval does not allow this task to start.",
   "deliverables": [
@@ -73,10 +85,131 @@
     "A record may describe a wish and not the code; step 4 of the design tests that"
   ],
   "regression_risk": "Medium: changes standards and profiles that agents load",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-rule-report.md, made at 148b439",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-014-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at 148b439, 2026-12-30",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings that were there before; every self-test passes"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py, self-test of the conventions record, 2026-12-30",
+      "environment": "local",
+      "description": "25 samples and all further cases as expected. 48 planted faults (discovery/registers/evidence/TASK-ENF-014-planted-faults.json): all are noticed"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of discovery/conventions-pack.md with kb/, 2026-12-30",
+      "environment": "local",
+      "description": "58 text parts compared, none missing"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-trial-record.md",
+      "environment": "local",
+      "description": "Trial record for the starter in a temporary copy"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-static-analysis.json",
+      "environment": "local",
+      "description": "Semgrep at 148b439: one result on an older line, settled"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1319fa7: all five acceptance criteria met with evidence"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020, 016, 021 and 024; DESIGN-ENF-002 (APR-ENF-014); D-136"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1319fa7: general pass approve, security pass approve. The first review, at bbb6fec, had requested changes in both passes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1319fa7: verified with own runs and odd inputs of up to 1.9 MB; all 48 stored planted faults are noticed. Of 18 further faults of the reviewer, the self-test noticed 7"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 28 at 1319fa7; the reviewer ran kb_check.py: 29 pass, 0 fail, 2 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1319fa7: nothing lost, also in the merge of main"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1319fa7: no suppression and no weakened test"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1319fa7: no secrets; Gitleaks found no leaks"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K100, README, requirements table, gap register"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-136, this record and the evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-136, K100 and the pull request, with the consequence for this repository"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-014-rule-results.md. Independent AI reviewer, separate read-only session, at 1319fa7: all results confirmed: five PASSED, two analyses complete, 56 NOT_APPLICABLE; auth and legal were ruled out by the owner (APR-ENF-021). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-014-rule-report.md, made at 148b439. Independent AI reviewer, separate read-only session, at 1319fa7: a new run is identical apart from the folder name, and the open points are answered"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Self-test of the conventions check in check_outputs.py"
+    }
+  ]
 }

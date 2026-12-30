@@ -225,7 +225,7 @@ def conditional_context_problems(did, body, known):
 
 def unreachable_standards(entries, bodies):
     """Approved lifecycle documents and standards (layers 2 and 3) that no playbook loads, through its
-    depends_on closure or a Conditional context row. entries: {id: (path, status, scope, depends_on)}.
+    depends_on closure, a Conditional context row or a facet of K084. entries: {id: (path, status, scope, depends_on)}.
     Technology profiles are selected from the detected stack (GOV-PROF-001), so they are not checked. K080 is no
     route: it loads almost every standard in order to adopt it."""
     seen = set()
@@ -238,7 +238,8 @@ def unreachable_standards(entries, bodies):
             if k not in seen:
                 seen.add(k)
                 todo += entries.get(k, ('', '', '', []))[3]
-        m = re.search(r'^## Conditional context[ \t]*\n(.*?)(?=^## |\Z)', bodies.get(path, ''), re.S | re.M)
+        heading = '### Facets' if did == 'K084' else '## Conditional context'  # K082 sends the reader to the facets of K084
+        m = re.search('^' + heading + r'[ \t]*\n(.*?)(?=^##|\Z)', bodies.get(path, ''), re.S | re.M)
         for row in (m.group(1).splitlines() if m else []):
             cells = row.strip().strip('|').split('|')
             if row.lstrip().startswith('|') and len(cells) > 1:
@@ -1348,12 +1349,15 @@ def main():
               'K201': ('02-lifecycle/c.md', 'approved', 'universal', []), 'K202': ('03-standards/d.md', 'approved', 'universal', []),
               'K203': ('03-standards/e.md', 'approved', 'universal', []), 'K204': ('03-standards/f.md', 'draft', 'universal', []),
               'K205': ('03-standards/g.md', 'approved', 'universal', []), 'K206': ('03-standards/h.md', 'approved', 'universal', []),
-              'K080': ('05-playbooks/k080.md', 'approved', 'universal', ['K206'])}
-        _b = {'05-playbooks/a.md': '## Conditional context\n\n| Condition | Documents or sections |\n|---|---|\n| x, as in K205 | K202 |\n'}
+              'K080': ('05-playbooks/k080.md', 'approved', 'universal', ['K206']),
+              'K084': ('05-playbooks/k084.md', 'approved', 'universal', []), 'K207': ('03-standards/i.md', 'approved', 'universal', []),
+              'K208': ('03-standards/j.md', 'approved', 'universal', [])}
+        _b = {'05-playbooks/a.md': '## Conditional context\n\n| Condition | Documents or sections |\n|---|---|\n| x, as in K205 | K202 |\n',
+              '05-playbooks/k084.md': '### Facets\n\n| Facet | Load |\n|---|---|\n| `ui` | K207 |\n\n### Other\n\n| a | K208 |\n'}
         reach = unreachable_standards({k: (d['path'], doc_fm.get(k, {}).get('status'), doc_fm.get(k, {}).get('scope'), doc_fm.get(k, {}).get('depends_on', []))
                                        for k, d in docs.items()}, bodies)
-        if unreachable_standards(_e, _b) != ['K203', 'K205', 'K206']:
-            rep.add('CHK-KB-REACHABLE', 'FAIL', 'self-test: the planted unreachable standards (none, Condition column only, K080 only) were not exactly the ones reported')
+        if unreachable_standards(_e, _b) != ['K203', 'K205', 'K206', 'K208']:
+            rep.add('CHK-KB-REACHABLE', 'FAIL', 'self-test: the planted unreachable standards (none, Condition column only, K080 only, outside the facets of K084) were not exactly the ones reported')
         else:
             rep.add('CHK-KB-REACHABLE', 'FAIL' if reach else 'PASS', f"no playbook loads {', '.join(reach)}" if reach else 'every approved lifecycle document and standard is loaded by a playbook')
         rep.add('CHK-KB-PLAYBOOK-CONSISTENCY', 'FAIL' if perr else 'PASS', '; '.join(perr) or f"{len(playbooks)} playbooks: skill outputs and depends_on consistent")

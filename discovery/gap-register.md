@@ -51,12 +51,12 @@
 |---|---|---|
 | GAP-UXSPEC UX/UI specifications | K043, K044 (WCAG 2.2 A/AA checklist, D-59); UX-UI-010 and the K099 T9 interface-specification template (D-64) | Microcopy and error-message standard, token specification (naming and tiers; a single machine-readable source is UX-DS-003, D-73), component acceptance checklist, usability-testing method; accessibility testing method (manual procedure and assistive technologies) |
 | GAP-TEST Test strategy | K045 (flaky tests: QA-STRAT-010, D-58) | Test-data management and test-environment strategy; coverage numbers stay project-set by design (D-26, D-56) |
+| GAP-I18N Internationalisation | K059, UX-I18N-001 to 005 (D-136) | Tests of translations are written by each project; no shared key comparison |
 
 ## Open
 
 | Gap | Note |
 |---|---|
-| GAP-I18N Internationalisation | Not covered. Left open by design until a project serves more than one locale or time zone (D-56): no source content, and no pilot needed it |
 | GAP-LEGALREF Legal references | K115 covers Colombia only and lists four points it could not establish; other countries get a reference when a project needs one (D-116) |
 | GAP-OPSREVIEW Production operations review | No playbook for a read-only review of live runtime behaviour (call or chat transcripts, logs): handling of real user data read into agent context (PRIV-DATA rules) and mapping findings to deployed versions. K070 and K071 assess a codebase, not runtime behaviour. Opened from two harness notes (2026-11-30, 2026-12-03), D-71 |
 

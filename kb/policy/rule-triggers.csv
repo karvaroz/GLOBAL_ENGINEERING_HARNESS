@@ -29,6 +29,7 @@ new-system-or-module,A new application or a new top-level module,New project or 
 new-infrastructure,"A queue, cache, CDN, server or service is added",Infrastructure and container files in the diff; reviewer
 significant-decision,ARC-ADR-001 lists the decision,Reviewer compares the diff with ARC-ADR-001
 substantial-ui,UX-UI-010 defines it,Task field interface_change; reviewer
+several-languages,The application offers more than one language,"Languages in the conventions record, or folders and files of translations"
 file-upload,The app receives files,Upload handlers or storage policies in the diff; reviewer
 money,The app stores or moves monetary value,Payment libraries or money fields in the diff; reviewer
 paid-service,Something with a price is added,Declared; reviewer

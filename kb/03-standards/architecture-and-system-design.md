@@ -6,12 +6,12 @@ domains: [ARC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.1.0
+version: 4.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: [K010, K012, K023]
 related: [K039, K046, K049, K052, K078, K031, K114]
-sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85, decision-log D-112]
+sources: [C080, C081, C082, C083, C084, C085, C086, C087, C088, D10 §2, D10 §16, D10 §17, D11 §2, D11 §3, D11 §9, D11 §10, D03 §4, D05 §8, decision-log D-85, decision-log D-112, decision-log D-127]
 supersedes: []
 ---
 
@@ -192,17 +192,17 @@ A write that must change more than one data store or service consistently states
 - **Checks:** —
 - **Note:** K114 entry `consistency/distributed-transactions` lists the options. Approved by Karina Vargas Rios on 2026-12-22 (D-85, "Approve as recommended").
 
-### ARC-DES-013 · SHOULD
+### ARC-DES-013 · MUST
 
-Record the project's intended modules. For each one, state its responsibility, where its code lives, the role that owns it, and which other modules it may depend on. The allowed dependencies contain no cycles.
+Record the application's intended modules. For each one, state its responsibility, where its code lives, the role that owns it, and which other modules it may depend on. The allowed dependencies contain no cycles. The conventions record links to this record, which exists from the same moment (CQ-CONV-001).
 
-An existing project starts from the boundaries its code already follows. Each departure from the record is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). A project with a single module marks this NOT_APPLICABLE.
+An existing project starts from the boundaries its code already follows. Each departure that existed when the record was made is fixed, accepted in the record with its reason, or entered as technical debt (CQ-DEBT-001). A change adds no new departure: it is fixed, or the record is changed first with the owner's approval. Where the stack has a tool for it, check the code against the record automatically, starting report-only (CICD-PIPE-005). An application with a single module marks this NOT_APPLICABLE.
 
 - **Concepts:** C080
-- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-112
+- **Sources:** D10§2; ARC-DES-001; ARC-DES-002; decision-log D-112; decision-log D-127
 - **Origin:** new
 - **Status:** approved
 - **Verification:** The record exists; the actual imports between modules are compared with it, and every departure has one of the three outcomes.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-DEP-BOUNDARIES
-- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
+- **Note:** Approved by the KB maintainer on 2026-12-24 (D-112). Mandatory since 2026-12-30 (D-127, conventions pack).

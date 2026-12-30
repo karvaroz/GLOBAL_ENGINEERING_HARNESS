@@ -6,12 +6,12 @@ domains: [CICD]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-30
 depends_on: [K048, K061, K037]
 related: [K111, K011]
-sources: [D06 §8, D03 §7, decision-log D-14 D-15]
+sources: [D06 §8, D03 §7, decision-log D-14 D-15, decision-log D-127]
 supersedes: []
 ---
 
@@ -41,6 +41,7 @@ A profile may only make rules stricter. It never relaxes a universal MUST (GOV-P
 | Section | Content |
 |---|---|
 | Recommended architecture | NOT_APPLICABLE: a CI platform has no application architecture. |
+| Layout and conventions | NOT_APPLICABLE: GitHub fixes the workflow folder, and the rules of this profile cover the content of the files. |
 | Coding standards | NOT_APPLICABLE: workflow files follow the project's existing formatting; no GitHub-specific conventions are defined by the sources. |
 | Security requirements | CICD-GHA-002, CICD-GHA-003, CICD-GHA-004. |
 | Testing strategy | CICD-GHA-001 runs the project's tests (K045) on pull requests; no further GitHub-specific testing rules. |

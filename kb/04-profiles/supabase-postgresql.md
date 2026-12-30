@@ -6,12 +6,12 @@ domains: [SEC, DB, QA, INF]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.2
+version: 1.1.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-30
 depends_on: [K061, K032, K033, K034, K035, K036, K037, K041, K045, K055]
 related: [K062, K063, K111, K026, K046, K065]
-sources: [C135, D06 §6, D09 §2, D08 §4, discovery/pilot-3-report.md, supabase.com/docs, postgresql.org/docs, postgresql.org/support/versioning]
+sources: [C135, D06 §6, D09 §2, D08 §4, discovery/pilot-3-report.md, supabase.com/docs, postgresql.org/docs, postgresql.org/support/versioning, decision-log D-127]
 supersedes: []
 ---
 
@@ -49,6 +49,7 @@ The sources ask only to evaluate seven Supabase items: row-level security on eve
 | Section | Content |
 |---|---|
 | Recommended architecture | Keep tables that clients must not reach in a schema that is not exposed through the Data API. Put privileged functions in a non-exposed schema too. Route operations that need the secret key through server code or an Edge Function, never through the client. Keep the schema, grants, policies and storage policies in migration files (DB-SUPA-002). |
+| Layout and conventions | The table "Layout and conventions" below: defaults for new projects. An existing project keeps its own (CQ-CONV-001). |
 | Coding standards | SQL in migrations schema-qualifies object names in privileged functions (SEC-SUPA-005). Application-language rules come from that language's profile. For API-ENG-005 (D-64), the migrations are the source of truth for the database contract: generate the application's database types with `supabase gen types` and add a CI step that regenerates them and fails on a difference (guidance, not a rule of this profile). |
 | Security requirements | SEC-SUPA-001 … SEC-SUPA-013. |
 | Testing strategy | QA-SUPA-001. Database tests run with `supabase test db` (pgTAP) against the local stack started by `supabase start`; they need the Supabase CLI and a container runtime, so they are dynamic tests in the sense of GOV-AUTH-001 and run only where approved. |
@@ -56,6 +57,24 @@ The sources ask only to evaluate seven Supabase items: row-level security on eve
 | Recommended tooling | The table below; licences verified 2026-11-18 and mirrored in K111. |
 | Automated checks | CHK-RLS-ENABLED (SEC-SUPA-001), CHK-SECDEF-INVENTORY (SEC-SUPA-005), CHK-SERVICE-KEY-CLIENT (SEC-SUPA-007) and CHK-SUPA-ADVISORS (SEC-SUPA-011) run with `python -I kb/tools/check_supabase.py --root REPO [--advisors-json FILE] [--build-dir DIR]`; it reads the repository only. CHK-MIGRATION-REVERSIBLE (DB-SUPA-002, review item), CHK-TESTS-CRITICAL (QA-SUPA-001). All report-only (K100). |
 | Compatibility requirements | INF-SUPA-001. PostgreSQL majors supported on 2026-11-18 (postgresql.org): 15 until 11 Nov 2027, 16 until 9 Nov 2028, 17 until 8 Nov 2029, 18 until 14 Nov 2030; 14 reached end of life on 12 Nov 2026. Supabase's hosted platform runs Postgres 17 (self-hosted default since 17 Jun 2026); it publishes no end date for its Postgres 15 projects. Legacy `anon` and `service_role` keys are being deprecated "by the end of 2026" (no exact date published). |
+
+### Layout and conventions
+
+Labels: **Fixed** = the technology requires it. **Official** = its documentation recommends it. **Proposed** = our choice; the documentation leaves it open. Sources were read on 2026-12-30.
+
+The Supabase pages show no version or date.
+
+| Topic | Default | Label |
+|---|---|---|
+| 1 Folders and files | `supabase/migrations/<timestamp>_<name>.sql`, created with `supabase migration new` ([migrations](https://supabase.com/docs/guides/deployment/database-migrations)); `supabase/functions/<name>/index.ts` ([functions](https://supabase.com/docs/guides/functions/quickstart)); `supabase/seed.sql` | Fixed by the tool |
+| | Migration names in snake_case that say what changes, for example `add_orders_status` | Proposed; the examples in the documentation do this |
+| 2 Naming | Table names in lower case with underscores ([tables](https://supabase.com/docs/guides/database/tables)) | Official |
+| | Columns in the same style; tables in the plural; `<table>_<columns>_idx` for indexes. The project's own list is the DB-ENG-005 record | Proposed |
+| 5 Layer boundaries | The schema, grants and policies change only through migrations; never directly in the remote database (same migrations page) | Official; DB-SUPA-002 |
+| 10 Type safety | Database types are generated into one file, which nobody edits | Proposed; follows this profile's guidance for API-ENG-005 |
+| 11 Tests | Database tests in `supabase/tests/database/`, as `name.test.sql`, run with `supabase test db` ([testing](https://supabase.com/docs/guides/database/testing)) | Official folder; the file name is Proposed |
+
+Topics that a profile does not list get: "No default: the owner decides, or another profile covers it."
 
 ### Recommended tooling
 

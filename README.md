@@ -208,17 +208,17 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 91 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **519 approved rules: 456 MUST and 63 SHOULD**.
+The KB has 93 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **526 approved rules: 463 MUST and 63 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
 | 1 Governance | `01-governance` | 8 | 87 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
-| 3 Standards | `03-standards` | 29 | 279 | Rules by engineering domain |
+| 3 Standards | `03-standards` | 30 | 286 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
-| 6 Schemas | `06-schemas` | 14 | 0 | Record formats and templates |
+| 6 Schemas | `06-schemas` | 15 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
 
@@ -246,7 +246,7 @@ That dependency set varies a lot. Discovery (K070) pulls in 6 documents, impleme
 | Backend, API and data | [K055](kb/03-standards/backend-engineering.md), [K040](kb/03-standards/api-engineering.md), [K041](kb/03-standards/database-engineering.md), [K050](kb/03-standards/privacy-and-data-protection.md) privacy |
 | Standards compliance and AI governance | [K057](kb/03-standards/standards-compliance-and-ai-governance.md) |
 | Legal and compliance | [K056](kb/03-standards/legal-and-regulatory-compliance.md), [K050](kb/03-standards/privacy-and-data-protection.md) privacy |
-| Frontend and UX | [K042](kb/03-standards/frontend-engineering.md), [K043](kb/03-standards/ux-ui-and-design-system.md), [K044](kb/03-standards/accessibility.md) |
+| Frontend and UX | [K042](kb/03-standards/frontend-engineering.md), [K043](kb/03-standards/ux-ui-and-design-system.md), [K044](kb/03-standards/accessibility.md), [K059](kb/03-standards/internationalization.md) internationalization |
 | Testing | [K045](kb/03-standards/testing-and-quality-assurance.md), [K058](kb/03-standards/assessment-pass-conditions.md) |
 | Delivery and operations | [K048](kb/03-standards/ci-cd-and-automation.md) CI/CD, [K026](kb/02-lifecycle/release-deployment-and-rollback.md) release, [K027](kb/02-lifecycle/incident-response.md) incidents, [K046](kb/03-standards/performance-and-scalability.md) performance, [K047](kb/03-standards/observability-and-monitoring.md) observability, [K049](kb/03-standards/environments-and-infrastructure.md) environments, [K052](kb/03-standards/cost-and-provider-management.md) cost |
 | Documentation | [K051](kb/03-standards/documentation.md) |
@@ -280,9 +280,9 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 | Class | Meaning | Rules |
 |---|---|---:|
 | `E-DET` | A machine can decide pass or fail | 91 |
-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 212 |
-| `E-TOOL` | A tool finds candidates and a person or agent judges them | 51 |
-| `E-JUDG` | Needs expert judgment | 165 |
+| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 214 |
+| `E-TOOL` | A tool finds candidates and a person or agent judges them | 53 |
+| `E-JUDG` | Needs expert judgment | 168 |
 
 The class describes what is *possible*. A rule classed `E-DET` may still have no script today; its `Checks` line shows whether one exists.
 
@@ -481,6 +481,7 @@ Agents write one JSON file per record. By default these go under the target proj
 | [K094](kb/06-schemas/trace-link.schema.json) | Trace link | Valid link type |
 | [K095](kb/06-schemas/control-assessment.schema.json) | Control assessment | PASS cannot rest on documents or code alone |
 | [K096](kb/06-schemas/skill.schema.json) | Skill or playbook | Prohibited actions are declared |
+| [K116](kb/06-schemas/conventions.schema.json) | Conventions record | All 13 topics present, each with a source and a check |
 | [K097](kb/06-schemas/kb-document-and-rule.schema.json) | KB document and rule | Front matter and rule fields |
 
 [`common.defs.schema.json`](kb/06-schemas/common.defs.schema.json) holds the shared enumerations. [K098](kb/06-schemas/adr.template.md) is the decision record template, and [K099](kb/06-schemas/report-templates.md) holds the report templates:
@@ -863,7 +864,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 519, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 526, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.

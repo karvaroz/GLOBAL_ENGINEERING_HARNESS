@@ -6,12 +6,12 @@ domains: [CQ, CQ-DEAD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: [K010, K012, K013, K111]
 related: [K024, K030, K048, K062, K071, K074]
-sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-112]
+sources: [C090, C093, C094, C095, C101, C103, C104, D06 §5, D10 §3, D03 §4, D12 §3A, D01 §1, D01 §3, D01 §6, D01 §7, decision-log D-15 (revised), decision-log D-112, decision-log D-127]
 supersedes: []
 ---
 
@@ -146,6 +146,45 @@ Report a structural problem (size, complexity, nesting, naming, duplication, abs
 - **Checks:** CHK-DUPLICATION, CHK-COMPLEXITY
 - **Note:** Approved by the KB maintainer on 2026-12-24 (D-112).
 
+### CQ-CONV-001 · MUST
+
+Each repository that holds an application (GOV-DOD-007) keeps one conventions record, by default `docs/engineering/conventions.json` (format: `conventions.schema.json`). It has one entry for each topic of the table "Convention topics" below. An entry states:
+
+- the convention, in words that let a reader say whether a file follows it;
+- the paths it covers;
+- its source: the existing code, a profile or the owner;
+- how it is checked: a command that the project defines, or "review" when no tool can check it.
+
+Where another document of the project already holds the convention, or another rule asks for one, the entry links to it and does not repeat it (GOV-SSOT-001, GOV-SSOT-002). A topic that does not apply, to the repository or to some of its paths, is marked NOT_APPLICABLE with a reason. Several topics may share one reason.
+
+In an existing project, the record describes what most of the code already does, with evidence. Where the code has no main pattern, the owner chooses. In a new project, a topic starts from the default of the technology's profile, and the owner may choose otherwise. Where there is no profile, or it has no default, the owner chooses. The owner approves the record, and later each change to it.
+
+A new project has the record before the first task that adds application code. An existing project has it when it is connected to the harness (K080), or, if it already is, before its next FEATURE or REFACTOR task.
+
+- **Concepts:** C091
+- **Sources:** docs/design/complete-standards-enforcement.md §6; D06§5; D10§3
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The record validates, has all topics, its links and commands exist, and the owner's approval is recorded. In an existing project, the reviewer compares three entries with the code.
+- **Enforceability:** E-STRUCT
+- **Checks:** CHK-CONVENTIONS-RECORD
+- **Note:** Approved by the KB maintainer on 2026-12-30 (D-127, conventions pack).
+
+### CQ-CONV-002 · MUST
+
+New and changed code follows the project's conventions record. Conventions for folders and file names apply to files that the change adds or moves. All others apply to the lines that the change adds or alters. A change is not required to move, rename or restyle anything else; doing so needs its own reason (CQ-QUAL-007) and approval.
+
+When a change cannot follow a convention, the record is corrected first, with the owner's approval, or the departure is covered by a waiver (K015). The author does not decide this alone. Where another rule accepts a recorded reason for a deviation (for example DB-ENG-005), the owner's approval is still needed.
+
+- **Concepts:** C091
+- **Sources:** docs/design/complete-standards-enforcement.md §6; CQ-QUAL-005; CQ-QUAL-007
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The commands named in the record pass for the change. For each entry checked by "review", the reviewer names the convention and says whether the changed files follow it.
+- **Enforceability:** E-TOOL
+- **Checks:** CHK-LINT-FORMAT-TYPES, CHK-DEP-BOUNDARIES
+- **Note:** Approved by the KB maintainer on 2026-12-30 (D-127, conventions pack).
+
 ### CQ-DEAD-001 · MUST
 
 Never assume that code without an apparent caller is unnecessary. It may point to missing functionality, an unfinished workflow, a missing interface or integration, or an undocumented operational process. Establish why it is unused before deciding what to do with it.
@@ -257,3 +296,23 @@ Review the debt register on a cadence the project records (for example at each m
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 - **Note:** GAP-DEBT (W7). The cadence is set by the project. Approved by Karina Vargas Rios on 2026-11-17 (D-41, W7 batch 2 approval pack).
+
+## Convention topics
+
+The conventions record has one entry for each topic (CQ-CONV-001).
+
+| # | Topic | The entry answers | Rule that already covers part of it |
+|---|---|---|---|
+| 1 | Folders and files | Which top-level folders exist and what belongs in each; how files are named | - |
+| 2 | Naming | How code elements, endpoints, tables and columns are named; which language names, comments and documents use | API-ENG-002, DB-ENG-005 |
+| 3 | Module responsibilities | Where the list of modules is | ARC-DES-013 |
+| 4 | Component organization | Where shared and feature components live, and when one becomes shared | FE-ENG-001, FE-ENG-002 |
+| 5 | Layer boundaries | Which layer may use which; what never reaches the client | ARC-DES-013 and the profile |
+| 6 | Imports and module dependencies | How imports are written; which are forbidden; no cycles | ARC-DES-013 |
+| 7 | Error handling | Where the strategy is | BE-ENG-002, API-ENG-002 |
+| 8 | Logging | Which logger and format; which fields never appear | SEC-LOG-001, OBS-MON-008 |
+| 9 | Configuration | Where settings are read and checked; how a new one is added | SEC-ENV-002, SEC-SECRETS-001 |
+| 10 | Type safety | How strict the type checker is, and which escapes need a reason | CQ-QUAL-002 |
+| 11 | Tests | Where each kind of test lives and how it is named | QA-STRAT-001 |
+| 12 | Documentation | Where documents live, and which code needs comments | DOC-ENG-001 |
+| 13 | Dependency declarations | Which package manager, how versions are written, where the reasons are recorded | SEC-SUPPLY-005, SEC-SUPPLY-006 |

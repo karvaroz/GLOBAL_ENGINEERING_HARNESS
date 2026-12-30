@@ -5,13 +5,14 @@ against the KB rules. Report-only by default (CICD-PIPE-005). --strict exits 1 w
 (K100, D-40) fails; --strict-all exits 1 on any FAIL.
 
   python -I kb/tools/check_outputs.py --root PROJECT [--registers docs/registers] [--outputs docs]
-         [--diff-base REF --task TASK-ID] [--legal-register PATH] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
+         [--diff-base REF --task TASK-ID] [--legal-register PATH]
+         [--conventions-record PATH] [--today YYYY-MM-DD] [--strict | --strict-all] [--json FILE]
   python -I kb/tools/check_outputs.py --self-test
 
 Standard library only. CHK-SCHEMA-VALID uses jsonschema when installed (kb/tools/requirements-dev.txt),
 otherwise reports N/A; the other checks need no dependency.
 """
-import argparse, datetime, fnmatch, glob, json, os, re, shutil, subprocess, sys, tempfile, functools
+import argparse, datetime, fnmatch, glob, json, os, re, shutil, subprocess, sys, tempfile, functools, zoneinfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KB = os.path.dirname(HERE)
@@ -33,7 +34,7 @@ BLOCKING = {'CHK-SCHEMA-VALID', 'CHK-VOCAB-VALID', 'CHK-EVIDENCE-REQUIRED', 'CHK
 ACTIVE = {'IN_PROGRESS', 'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 REVIEWED = {'IMPLEMENTED_UNVERIFIED', 'VERIFIED', 'DONE'}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling helper; -I does not add it
-from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog, is_record, read_text
+from project_common import SECRET_PATTERNS as _SHARED_PATTERNS, compliance_catalog, is_record, read_text, tracked_files
 SECRET_PATTERNS = [rx for _, rx in _SHARED_PATTERNS]  # fallback when gitleaks is not installed; one shared list (D-69)
 
 
@@ -108,7 +109,8 @@ def short(p, root):
     return os.path.relpath(p, root)
 
 
-def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
+def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None,
+        conventions_record='docs/engineering/conventions.json'):
     rep = Report()
     reg = os.path.join(root, reg_rel)
     if not os.path.isdir(reg):
@@ -431,6 +433,10 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
     waiver_due_check(rep, recs, today)
     compliance_checks(rep, recs, today)
     legal_register_check(rep, root, legal_register or os.path.join(reg_rel, 'legal-obligations.md'), today)
+    try:
+        conventions_check(rep, root, conventions_record, approvals)
+    except Exception as e:  # a report-only check never takes the other results away; the type only, not the content
+        rep.add('CHK-CONVENTIONS-RECORD', 'FAIL', f'the check stopped with an unexpected {type(e).__name__}')
     return rep
 
 
@@ -862,10 +868,19 @@ def interface_specs(root):
     return out
 
 
+MAX_PATH = 4096
+
+
 def inside(root, *parts):
-    """True for an existing file that stays in the project after links and `..` are resolved."""
-    p = os.path.realpath(os.path.join(root, *parts))
-    return p.startswith(os.path.realpath(root) + os.sep) and os.path.isfile(p)
+    """True for an existing file that stays in the project after links and `..` are resolved. A name that no file can have is
+    no file; resolving a very long one would take minutes."""
+    if sum(len(x) for x in parts) > MAX_PATH:
+        return False
+    try:
+        p = os.path.realpath(os.path.join(root, *parts))
+        return p.startswith(os.path.realpath(root) + os.sep) and os.path.isfile(p)
+    except ValueError:  # a null byte, or a character that no file name can hold
+        return False
 
 
 def spec_problems(root, path, text, known):
@@ -884,6 +899,199 @@ def spec_problems(root, path, text, known):
 
 def is_score(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and v in (1, 2, 3, 4, 5)
+
+
+CONVENTION_TOPICS = ('folders', 'naming', 'modules', 'components', 'layers', 'imports', 'errors', 'logging', 'configuration', 'types',
+                     'tests', 'documentation', 'dependencies')
+TIME_ZONE = re.compile(r'[A-Za-z][A-Za-z0-9_+-]*(?:/[A-Za-z0-9_+-]+)*')
+LANGUAGE = re.compile(r'[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*')
+
+
+def one_of_each_key(pairs):
+    """json keeps the last of two equal keys; here a repeated topic is an error."""
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError('a key is given twice')
+    return out
+
+
+def is_text(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def text_list(v, empty_ok=False):
+    return isinstance(v, list) and (empty_ok or bool(v)) and all(is_text(x) for x in v)
+
+
+def convention_problems(rec):
+    """What breaks conventions.schema.json (K116), named by place and never by content. The self-test runs the schema's samples
+    through this too, so the two agree on those. Beyond them this is stricter: it refuses `1.0` as a version and a code that ends
+    with a line break, which some schema programs accept."""
+    if not isinstance(rec, dict):
+        return ['the record is not an object']
+    out = []
+
+    def fields(where, item, required, optional=()):
+        out.extend(f'{where}: no {k}' for k in required if k not in item)
+        if set(item) - set(required) - set(optional):
+            out.append(f'{where}: a field that the format does not have')
+
+    def reason(where, item):
+        if not is_text(item['not_applicable']):
+            out.append(f'{where}: NOT_APPLICABLE without a reason')
+
+    def paths(where, item):
+        if 'paths' in item and not text_list(item['paths']):
+            out.append(f'{where}: paths is not a list of patterns')
+
+    fields('record', rec, ('version', 'approval_id', 'topics', 'locale'))
+    if 'version' in rec and (type(rec['version']) is not int or rec['version'] < 1):
+        out.append('version is not a whole number from 1')
+    if 'approval_id' in rec and not is_text(rec['approval_id']):
+        out.append('approval_id is empty')
+    topics = rec.get('topics', {})
+    if not isinstance(topics, dict):
+        out.append('topics is not an object')
+        topics = dict.fromkeys(CONVENTION_TOPICS, {'not_applicable': 'reported above'})
+    if set(topics) - set(CONVENTION_TOPICS):
+        out.append('topics: a topic that K031 does not have')
+    for t in CONVENTION_TOPICS:
+        if t not in topics:
+            out.append(f'topic {t} is missing')
+            continue
+        entry = topics[t]
+        if isinstance(entry, dict):
+            fields(t, entry, ('not_applicable',))
+            if 'not_applicable' in entry:
+                reason(t, entry)
+            continue
+        if not isinstance(entry, list) or not entry:
+            out.append(f'{t}: neither a list of conventions nor NOT_APPLICABLE with a reason')
+            continue
+        for n, item in enumerate(entry, 1):
+            where = f'{t}, item {n}'
+            if not isinstance(item, dict):
+                out.append(f'{where}: not an object')
+                continue
+            paths(where, item)
+            if 'not_applicable' in item:
+                fields(where, item, ('paths', 'not_applicable'))
+                reason(where, item)
+                continue
+            fields(where, item, ('paths', 'source', 'check'), ('convention', 'link', 'evidence'))
+            if ('convention' in item) == ('link' in item):
+                out.append(f'{where}: needs exactly one of convention and link')
+            out.extend(f'{where}: {k} is empty' for k in ('convention', 'link', 'evidence', 'check') if k in item and not is_text(item[k]))
+            if 'source' in item and item['source'] not in ('code', 'profile', 'owner'):
+                out.append(f'{where}: source is not code, profile or owner')
+            if item.get('source') == 'code' and 'evidence' not in item:
+                out.append(f'{where}: source is the code, without evidence')
+    locale = rec.get('locale', [{'paths': ['x'], 'not_applicable': 'reported above'}])
+    if not isinstance(locale, list) or not locale:
+        out.append('locale is not a list with an entry')
+        locale = []
+    for n, item in enumerate(locale, 1):
+        where = f'locale, item {n}'
+        if not isinstance(item, dict):
+            out.append(f'{where}: not an object')
+            continue
+        paths(where, item)
+        if 'not_applicable' in item:
+            fields(where, item, ('paths', 'not_applicable'))
+            reason(where, item)
+            continue
+        fields(where, item, ('paths', 'default_language', 'languages', 'display_time_zone', 'currencies'))
+        for k, rx, empty_ok in (('languages', LANGUAGE, False), ('currencies', re.compile('[A-Z]{3}'), True)):
+            if k in item and not (text_list(item[k], empty_ok) and all(rx.fullmatch(x) for x in item[k])):
+                out.append(f'{where}: {k} is not a list of codes')
+        for k, rx in (('default_language', LANGUAGE), ('display_time_zone', TIME_ZONE)):
+            if k in item and not (isinstance(item[k], str) and rx.fullmatch(item[k])):
+                out.append(f'{where}: {k} is not a valid name')
+    return out
+
+
+def command_names(line, just):
+    """The targets that one line of a Makefile defines, or the recipe or alias of a justfile. A line that sets a variable defines none."""
+    if just:
+        alias = re.match(r'alias\s+([\w-]+)\s*:=', line)
+        if alias:
+            return {alias[1]}
+        recipe = re.match(r'@?([A-Za-z_][\w-]*)(?=[\s:])', line)
+        return {recipe[1]} if recipe and ':' in line and not re.match(r'(?:set|export)?\s*[\w-]+\s*:=', line) else set()
+    left, colon, right = line.partition(':')
+    if not colon or line[:1] in ('\t', ' ', '#', '.') or '=' in left or re.match(r':{0,2}=', right):
+        return set()
+    return {x for x in left.split() if re.fullmatch(r'[\w./-]+', x)}
+
+
+def project_commands(root):
+    """Names of the commands that the project's manifests define, and how many manifests were read. Nothing is run."""
+    names, read = set(), 0
+    for p in tracked_files(root)[0]:
+        base = os.path.basename(p)
+        if base not in ('package.json', 'composer.json', 'Makefile', 'makefile', 'GNUmakefile', 'justfile'):
+            continue
+        text = read_text(p) if inside(root, os.path.relpath(p, root)) else None
+        if text is None:
+            continue
+        if base.endswith('.json'):
+            try:
+                scripts = json.loads(text).get('scripts')
+            except (ValueError, AttributeError, RecursionError):
+                continue
+            names |= set(scripts) if isinstance(scripts, dict) else set()
+        else:
+            for line in text.splitlines():
+                names |= command_names(line, base == 'justfile')
+        read += 1
+    return names, read
+
+
+def conventions_check(rep, root, rel, approvals):
+    """CHK-CONVENTIONS-RECORD (CQ-CONV-001, UX-I18N-001; D-127), report-only: the record has every topic in the format, its links
+    lead to files of the project, and its commands are defined. It runs no command and cannot tell whether the code follows the record."""
+    cid = 'CHK-CONVENTIONS-RECORD'
+    if not os.path.lexists(os.path.join(root, rel)):
+        return rep.add(cid, 'WARN', f'no conventions record at {rel}; CQ-CONV-001 asks for one in a repository that holds an application '
+                                    '(--conventions-record names another path)')
+    text = read_text(os.path.join(root, rel)) if inside(root, rel) else None
+    try:
+        rec = json.loads(text, object_pairs_hook=one_of_each_key) if text is not None else None
+    except (json.JSONDecodeError, RecursionError):
+        text = None
+    except ValueError:
+        return rep.add(cid, 'FAIL', f'{rel}: a key is given twice, or a number is too long')
+    if text is None:
+        return rep.add(cid, 'WARN', f'{rel}: could not be read (not a file of the project, not valid JSON, or too large); '
+                                    'CQ-CONV-001 asks for a record')
+    errs, warns = convention_problems(rec), []
+    rec = rec if isinstance(rec, dict) else {}
+    topics = rec.get('topics') if isinstance(rec.get('topics'), dict) else {}
+    items = [(f'{t}, item {n}', i) for t in CONVENTION_TOPICS if isinstance(topics.get(t), list)
+             for n, i in enumerate(topics[t], 1) if isinstance(i, dict) and 'not_applicable' not in i]
+    for where, i in items:
+        if is_text(i.get('link')) and not inside(root, i['link'].split('#')[0]):
+            errs.append(f'{where}: the linked document is not a file of the project')
+    zones = zoneinfo.available_timezones()
+    for n, i in enumerate(rec['locale'] if isinstance(rec.get('locale'), list) else [], 1):
+        zone = i.get('display_time_zone') if isinstance(i, dict) else None
+        if zones and is_text(zone) and TIME_ZONE.fullmatch(zone) and zone != 'user' and zone not in zones:
+            errs.append(f'locale, item {n}: the time zone is not in the IANA list')
+    if not zones:
+        warns.append('time zone names not looked up: this machine has no list of them')
+    wanted = [(where, i['check']) for where, i in items if is_text(i.get('check')) and i['check'] != 'review']
+    if wanted:
+        names, read = project_commands(root)
+        if read:
+            errs += [f'{where}: check names a command that no manifest of the project defines' for where, c in wanted if c not in names]
+        else:
+            warns.append(f'{len(wanted)} command(s) not looked up: no package.json, composer.json, Makefile or justfile could be read')
+    if is_text(rec.get('approval_id')) and rec['approval_id'] not in approvals:
+        warns.append('its approval is not among the approval records read here; look it up by hand')
+    found = errs + warns
+    more = f'; and {len(found) - 20} more' if len(found) > 20 else ''
+    rep.add(cid, 'FAIL' if errs else 'WARN' if warns else 'PASS', f'{rel}: ' + (
+        '; '.join(found[:20]) + more if found else 'the record is complete; this does not show that the code follows it'))
 
 
 def guarded(rep, cid, check, root, tasks, *rest):
@@ -1405,6 +1613,130 @@ def legal_self_test(base, today):
     return problems
 
 
+def conventions_self_test(base, today):
+    """D-127: the good record passes, each planted problem is reported, and the check agrees with the schema's own samples."""
+    cid, good, problems = 'CHK-CONVENTIONS-RECORD', os.path.join(base, 'good'), []
+    rel = 'docs/engineering/conventions.json'
+    samples = os.path.join(HERE, 'fixtures', 'conventions')
+    for fn in sorted(os.listdir(samples)):
+        found = convention_problems(load_json(os.path.join(samples, fn)))
+        if bool(found) != fn.startswith('invalid'):
+            problems.append(f'conventions: sample {fn}: the check and the schema disagree ({"; ".join(found)[:120]})')
+    text = read_text(os.path.join(good, rel))
+
+    def change(*path, value=None, drop=False):
+        """The good record with one place changed, as text."""
+        rec = json.loads(text)
+        at = rec
+        for k in path[:-1]:
+            at = at[k]
+        if drop:
+            del at[path[-1]]
+        else:
+            at[path[-1]] = value
+        return json.dumps(rec)
+
+    tests = ('topics', 'tests', 0)
+    cases = [('good record', text, 'PASS', 'does not show that the code follows it'),
+             ('not JSON', '{', 'WARN', 'could not be read'),
+             ('a topic given twice', text.replace('"topics": {', '"topics": {"tests": [], ', 1), 'FAIL', 'given twice'),
+             ('nested too deep', '[' * 200000, 'WARN', 'could not be read'),
+             ('not an object', '[]', 'FAIL', 'not an object'),
+             ('no source', change(*tests, 'source', drop=True), 'FAIL', 'tests, item 1: no source'),
+             ('neither check nor review', change(*tests, 'check', drop=True), 'FAIL', 'tests, item 1: no check'),
+             ('code without evidence', change(*tests, 'evidence', drop=True), 'FAIL', 'without evidence'),
+             ('text and link', change(*tests, 'link', value='docs/backlog.md'), 'FAIL', 'exactly one'),
+             ('undefined command', change(*tests, 'check', value='no-such-command'), 'FAIL', 'no manifest of the project defines'),
+             ('defined command', change(*tests, 'check', value='lint'), 'PASS', ''),
+             ('a target of the Makefile', change(*tests, 'check', value='check-tests'), 'PASS', ''),
+             ('a variable of the Makefile', change(*tests, 'check', value='FLAGS'), 'FAIL', 'no manifest'),
+             ('missing link', change('topics', 'errors', 0, 'link', value='docs/none.md'), 'FAIL', 'errors, item 1: the linked document'),
+             ('link outside the project', change('topics', 'errors', 0, 'link', value='../bad/docs/backlog.md'), 'FAIL', 'linked document'),
+             ('absolute link', change('topics', 'errors', 0, 'link', value=os.path.abspath(__file__)), 'FAIL', 'linked document'),
+             ('link through a symbolic link', change('topics', 'errors', 0, 'link', value='docs/outside.md'), 'FAIL', 'linked document'),
+             ('link with a null byte', change('topics', 'errors', 0, 'link', value='docs/\0'), 'FAIL', 'linked document'),
+             ('link with a character that no file name can hold', change('topics', 'errors', 0, 'link', value='docs/\ud800'), 'FAIL', 'linked document'),
+             ('a very long link', change('topics', 'errors', 0, 'link', value='./' * 3000 + 'docs/backlog.md'), 'FAIL', 'linked document'),
+             ('version 0', change('version', value=0), 'FAIL', 'version is not a whole number'),
+             ('paths of the locale is text', change('locale', 0, 'paths', value='src'), 'FAIL', 'locale, item 1: paths'),
+             ('languages in other valid forms', change('locale', 0, 'languages', value=['en-us', 'ca-valencia', 'zh-Hant-TW']), 'PASS', ''),
+             ('a time zone without a slash', change('locale', 0, 'display_time_zone', value='EST5EDT'), 'PASS', ''),
+             ('more than 20 problems', change('topics', value=dict.fromkeys('abcdefghijklmnopqrstuvwxyz')).replace('"locale": [', '"locale": [' + '1, ' * 9), 'FAIL', '; and '),
+             ('link to a heading', change('topics', 'errors', 0, 'link', value='docs/backlog.md#x'), 'PASS', ''),
+             ('unknown time zone', change('locale', 0, 'display_time_zone', value='Europe/Nowhere'), 'FAIL', 'IANA'),
+             ('unknown approval', change('approval_id', value='APR-NONE-001'), 'WARN', 'not among the approval records'),
+             ('topics is a list', change('topics', value=[]), 'FAIL', 'topics is not an object'),
+             ('locale is text', change('locale', value='en'), 'FAIL', 'locale is not a list')]
+    cases += [(f'no topic {t}', change('topics', t, drop=True), 'FAIL', f'topic {t} is missing') for t in CONVENTION_TOPICS]
+
+    def result(root, *path):
+        rep = Report()
+        approvals = {rid(r): r for _, r in load_registers(os.path.join(root, 'docs/registers'))[0]['approval']}
+        conventions_check(rep, root, *(path or (rel,)), approvals)
+        return rep.rows[-1]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = os.path.join(tmp, 'p')
+        shutil.copytree(good, root)
+        os.symlink(os.path.abspath(__file__), os.path.join(root, 'docs/outside.md'))
+        for name, content, status, part in cases:
+            with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
+                f.write(content)
+            row = result(root)
+            if row['status'] != status or part not in row['message'] or row['message'].count('; ') > 20:
+                problems.append(f"conventions, {name}: {row['status']} {row['message'][:160]}")
+        with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
+            f.write(text)
+        os.rename(os.path.join(root, rel), os.path.join(root, 'docs/rules.json'))
+        shutil.copy(os.path.join(root, 'docs/rules.json'), tmp)
+        for name, path, status in (('no record', rel, 'WARN'), ('record kept elsewhere', 'docs/rules.json', 'PASS'),
+                                   ('record outside the project', '../rules.json', 'WARN'), ('a folder', 'docs', 'WARN')):
+            if (row := result(root, path))['status'] != status:
+                problems.append(f"conventions, {name}: {row['status']} {row['message'][:160]}")
+        with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
+            f.write(re.sub(r'"check": "[^"]+"', '"check": "verify"', text))
+        kept = {fn: read_text(os.path.join(root, fn)) for fn in ('package.json', 'Makefile')}
+        # each kind of manifest alone: what defines the command `verify`, and what only looks like it
+        for fn, content, status in (
+                ('composer.json', '{"scripts": {"verify": "x"}}', 'PASS'), ('composer.json', '{"scripts": ["verify"]}', 'FAIL'), ('package.json', '{', 'WARN'),
+                ('package.json', '["verify"]', 'WARN'), ('Makefile', 'lint verify: a\n', 'PASS'), ('Makefile', 'verify:: a\n', 'PASS'), ('Makefile', 'verify: A = 1\n', 'PASS'),
+                ('Makefile', 'verify ::= x\n', 'FAIL'), ('Makefile', 'verify := x\n', 'FAIL'), ('Makefile', 'A = verify:\n', 'FAIL'), ('Makefile', '\techo verify:\n', 'FAIL'),
+                ('Makefile', '# verify: a\n', 'FAIL'), ('Makefile', 'a' * 1_500_000 + '\nverify:\n', 'PASS'), ('Makefile', 'verify ' * 200_000 + '\n', 'FAIL'),
+                ('GNUmakefile', 'verify:\n', 'PASS'), ('makefile', 'verify:\n', 'PASS'), ('justfile', '@verify:\n', 'PASS'), ('justfile', "verify target='all':\n", 'PASS'),
+                ('justfile', 'alias verify := lint\n', 'PASS'), ('justfile', 'verify := "a:b"\n', 'FAIL'), ('justfile', 'export verify := "a:b"\n', 'FAIL'), ('justfile', '_a:\n  verify:\n', 'FAIL')):
+            for old in ('package.json', 'composer.json', 'Makefile', 'makefile', 'GNUmakefile', 'justfile'):
+                if os.path.lexists(os.path.join(root, old)):
+                    os.remove(os.path.join(root, old))
+            with open(os.path.join(root, fn), 'w', encoding='utf-8') as f:
+                f.write(content)
+            if (row := result(root))['status'] != status:
+                problems.append(f"conventions, {fn} {content[:30]!r}: {row['status']} {row['message'][:160]}")
+        os.remove(os.path.join(root, fn))
+        os.remove(os.path.join(root, rel))
+        for fn, content in kept.items():
+            with open(os.path.join(root, fn), 'w', encoding='utf-8') as f:
+                f.write(content)
+        for fn in ('package.json', 'Makefile'):
+            os.rename(os.path.join(root, fn), os.path.join(tmp, fn))
+            os.symlink(os.path.join(tmp, fn), os.path.join(root, fn))  # a manifest outside the project is not read
+        row = result(root, 'docs/rules.json')
+        if row['status'] != 'WARN' or 'not looked up' not in row['message']:
+            problems.append(f"conventions, no manifest: {row['status']} {row['message'][:160]}")
+    if [r['status'] for r in run(good, 'docs/registers', ['docs'], None, None, today).rows if r['check'] == cid] != ['PASS']:
+        problems.append('conventions: the whole run does not report the good record')
+    real = globals()['convention_problems']
+    try:
+        globals()['convention_problems'] = lambda rec: {}['x']
+        rows = run(good, 'docs/registers', ['docs'], None, None, today).rows
+    finally:
+        globals()['convention_problems'] = real
+    if len(rows) < 10 or [r['status'] for r in rows if r['check'] == cid] != ['FAIL']:
+        problems.append('conventions: an unexpected error takes the other results away')
+    if cid in BLOCKING:
+        problems.append(f'conventions: {cid} must stay report-only until a pilot')
+    return problems
+
+
 def rule_report_self_test():
     """GOV-DOD-009: each situation in the K100 row of CHK-REPORT-ATTACHED gives its result."""
     for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
@@ -1858,6 +2190,7 @@ def self_test():
     problems = [f"good: {r['check']} {r['status']}: {r['message'][:120]}" for r in good.rows if r['status'] == 'FAIL']
     problems += ui_self_test(base, today)  # D-114
     problems += legal_self_test(base, today)  # D-118
+    problems += conventions_self_test(base, today)  # D-127
     problems += rule_report_self_test()  # GOV-DOD-009
     problems += approval_self_test()  # GOV-AUTH-004
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
@@ -2061,6 +2394,7 @@ def main():
     ap.add_argument('--diff-base')
     ap.add_argument('--task')
     ap.add_argument('--legal-register', help='obligations register kept elsewhere, relative to --root or absolute (default: legal-obligations.md in --registers)')
+    ap.add_argument('--conventions-record', default='docs/engineering/conventions.json', help='conventions record kept elsewhere, relative to --root')
     ap.add_argument('--today', default=datetime.date.today().isoformat())
     ap.add_argument('--strict', action='store_true', help='exit 1 if a blocking check (K100, D-40) fails')
     ap.add_argument('--strict-all', action='store_true', help='exit 1 if any check fails, including report-only ones')
@@ -2074,7 +2408,7 @@ def main():
             print(p)
         print('self-test: ' + ('FAIL' if problems else 'PASS'))
         return 1 if problems else 0
-    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today, a.legal_register)
+    rep = run(os.path.abspath(a.root), a.registers, a.outputs, a.diff_base, a.task, a.today, a.legal_register, a.conventions_record)
     if a.annotate:
         rows = [r for r in rep.rows if r['check'] == a.annotate]
         if not rows:

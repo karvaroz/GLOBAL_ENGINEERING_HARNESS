@@ -335,8 +335,8 @@ def mechanism_problems(index, old, given, approvals, tasks, today):
                 late = None
             if late is not False:
                 errs.append(f"{rid}: the date of the accepted gap is {'over' if late else 'not a date'}")
-        elif not m['review_question'].strip().endswith('?') or len(m['review_question'].split()) < 4 or 'independent review' not in [rule['proof'], *rule['also_needs']]:
-            errs.append(f'{rid}: a review question has at least four words, ends with "?" and belongs to a rule whose proof includes an independent review')
+        elif not re.search(r'\?( Name the file)?$', m['review_question'].strip()) or len(m['review_question'].split()) < 4 or 'independent review' not in [rule['proof'], *rule['also_needs']]:
+            errs.append(f'{rid}: a review question has at least four words, ends with "?" (or "? Name the file") and belongs to a rule whose proof includes an independent review')
     for rid in sorted(i for i, r in index['rules'].items() if r['level'] == 'MUST' and i not in old):
         if index['rules'][rid]['catalog_state'] not in WORKING and rid not in seen:
             errs.append(f'{rid}: new mandatory rule without a working check that K100 links to it, a review question or an accepted gap; add a row to rule-mechanisms.csv')
@@ -689,6 +689,8 @@ def self_test(kb=os.path.dirname(HERE)):
         new_rule('new rule with a check that only ever reports', 1, missing, linked='CHK-SECREQ-COVERAGE')
         new_rule('new rule with a working check', 0, '1 new', linked='CHK-ID-UNIQUE')
         new_rule('new rule with a review question', 0, '1 new', 'Is every fence green?,,,')
+        new_rule('question that asks for the file', 0, '1 new', 'Is every fence green? Name the file,,,')
+        new_rule('question followed by something else', 1, 'ends with "?"', 'Is every fence green? Later perhaps,,,')
         new_rule('question that asks nothing', 1, 'at least four words', '?,,,')
         new_rule('question without a question mark', 1, 'ends with "?"', 'Look at the fence,,,')
         new_rule('question for a rule that nobody reviews', 1, 'includes an independent review', 'Is every fence green?,,,', proof='validated record', evidence='record')

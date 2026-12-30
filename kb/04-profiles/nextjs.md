@@ -6,12 +6,12 @@ domains: [FE, SEC, QA]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-30
 depends_on: [K061, K042, K040, K031, K032, K033, K034, K035, K036, K037, K045]
 related: [K064, K060, K083, K062, K111, K100]
-sources: [C132, C125, C116, C117, C118, C133, D06 §5, D10 §2, discovery/pilot-3-report.md, nextjs.org/docs, nextjs.org/blog, github.com/vercel/next.js/security/advisories]
+sources: [C132, C125, C116, C117, C118, C133, D06 §5, D10 §2, discovery/pilot-3-report.md, nextjs.org/docs, nextjs.org/blog, github.com/vercel/next.js/security/advisories, decision-log D-127]
 supersedes: []
 ---
 
@@ -49,6 +49,7 @@ Facts about Next.js were verified on 2026-11-18 against nextjs.org, github.com/v
 | Section | Content |
 |---|---|
 | Recommended architecture | Server Components by default; `"use client"` only at the leaves that need state, effects or browser APIs (FE-NEXT-001). In a new project, a `server-only` data access layer that authorizes and returns minimal DTOs (FE-NEXT-002). Route Handlers and Server Actions are listed in the API contract (K083) and each checks access itself (SEC-NEXT-001). `proxy.ts` is a convenience layer, never the only check (SEC-NEXT-005). |
+| Layout and conventions | The table "Layout and conventions" below: defaults for new projects. An existing project keeps its own (CQ-CONV-001). |
 | Coding standards | TypeScript strict, `next typegen` then `tsc --noEmit`, ESLint CLI with `eslint-config-next` (`core-web-vitals` and `typescript` flat configs) plus `react/no-danger` (FE-NEXT-003, SEC-NEXT-008; D-66 O3: no `eslint-plugin-security`, since Semgrep covers SAST). Prettier is guidance, not a rule (D-66 O7). Node.js ≥ 20.9.0 (Node 26, 24 and 22 on Vercel, D-65); TypeScript ≥ 5.1, and TypeScript 7 with the TypeScript 6 API aliased for linting. |
 | Security requirements | SEC-NEXT-001 … SEC-NEXT-011. |
 | Testing strategy | QA-NEXT-001: unit tests for the data access layer, Server Actions and Route Handlers with a real session supplied by the test; Playwright against `next build` and `next start` for async Server Components and journeys; a two-user test for caching (SEC-NEXT-006). Parallel local dev servers (D-77, G10d): cookies are not isolated by port, so servers on different `localhost` ports share auth sessions; give each session its own host name (for example `NAME.localhost`) and allow it as a dev origin in local configuration only. |
@@ -56,6 +57,28 @@ Facts about Next.js were verified on 2026-11-18 against nextjs.org, github.com/v
 | Recommended tooling | The table below; licences verified 2026-11-18, mirrored in K111. `NEXT_TELEMETRY_DISABLED=1` in CI (nextjs.org/telemetry). |
 | Automated checks | Existing: CHK-BUILD, CHK-LINT-FORMAT-TYPES, CHK-SUPPRESSION-WAIVER, CHK-VERCEL-PUBLIC-ENV and CHK-SERVICE-KEY-CLIENT (SEC-NEXT-003; D-66 O2: no new `NEXT_PUBLIC_` check), CHK-SEC-HEADERS, CHK-DEPS-VULN, CHK-LOCKFILE, CHK-SAST-NEW, CHK-TESTS-CRITICAL. Proposed: CHK-NEXT-SERVER-BOUNDARY, CHK-NEXT-CONFIG, CHK-NEXT-ENDPOINTS. All report-only (K100, CICD-PIPE-005). |
 | Compatibility requirements | Next.js 16.x (Active LTS) and 15.x (Maintenance LTS with security releases until 31 Jan 2027), per nextjs.org/support-policy on 2026-11-18 (SEC-NEXT-010). Cache Components become the default in Next.js 17; `create-next-app` enables them since 16.4. |
+
+### Layout and conventions
+
+Labels: **Fixed** = the technology requires it. **Official** = its documentation recommends it. **Proposed** = our choice; the documentation leaves it open. Sources were read on 2026-12-30.
+
+Next.js "is unopinionated about how you organize and colocate your project files" and asks to "be consistent across the project" ([project structure](https://nextjs.org/docs/app/getting-started/project-structure), page of 2026-07-21). The proposed layout is the one that the harness starter already uses.
+
+| Topic | Default | Label |
+|---|---|---|
+| 1 Folders and files | Code in `src/`; `public/`, configuration files and `.env*` stay at the root ([src folder](https://nextjs.org/docs/app/api-reference/file-conventions/src-folder), 2025-10-17) | Proposed; what stays at the root is Fixed |
+| | `src/app/`: routes and the files Next.js names (`page`, `layout`, `route`, `error` and so on) | Fixed |
+| | `src/server/`: code that must never reach the browser. `src/lib/`: code that both sides may use. `src/components/`: shared components. `src/types/`: generated types | Proposed |
+| | File names in lower-kebab case, except names that Next.js fixes | Proposed |
+| 2 Naming | Components and types in PascalCase; functions and variables in camelCase | Proposed |
+| 4 Component organization | A component used by one route stays beside it, in a private folder such as `_components`. It moves to `src/components/` when a second route uses it | Proposed; private folders are a Next.js feature |
+| 5 Layer boundaries | `src/server/` files import `server-only`. Client files never import from `src/server/` | FE-NEXT-001, FE-NEXT-002 |
+| 6 Imports | Alias `@/*` for `src/*` across folders; relative paths within a folder. Checked with `import/no-restricted-paths` and `import/no-cycle`, or dependency-cruiser (K111) | Proposed; `@/*` is the default alias of `create-next-app` ([installation](https://nextjs.org/docs/app/getting-started/installation), 2026-12-04) |
+| 9 Configuration | Two modules read and check the environment: a `server-only` one for server variables (for example `src/server/env.ts`), and one for `NEXT_PUBLIC_` variables (`src/lib/env.ts`). No other file reads `process.env` for application settings | Proposed; keeps FE-NEXT-001 and tightens SEC-NEXT-004 |
+| 10 Type safety | Same as FE-NEXT-003, plus `noUncheckedIndexedAccess` | Proposed |
+| 11 Tests | Unit tests beside the file, as `name.test.ts`; end-to-end tests in `tests/e2e/`, as `name.spec.ts` | Proposed |
+
+Topics that a profile does not list get: "No default: the owner decides, or another profile covers it."
 
 ### Recommended tooling
 

@@ -6,12 +6,12 @@ domains: [CQ, FE, SEC, UX, QA]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K061, K031, K033, K035, K037, K042, K043, K044, K045]
 related: [K063, K065, K100, K110, K111]
-sources: [D06 §5, D10 §2, decision-log D-129, discovery/browser-javascript-profile-pack.md, developer.mozilla.org, eslint.org, w3.org/WAI/ARIA/apg, OWASP/CheatSheetSeries commit 9b44ea2]
+sources: [D06 §5, D10 §2, decision-log D-129, discovery/browser-javascript-profile-pack.md, developer.mozilla.org, eslint.org, w3.org/WAI/ARIA/apg, OWASP/CheatSheetSeries commit 9b44ea2, decision-log D-134]
 supersedes: []
 ---
 
@@ -51,6 +51,7 @@ Facts were checked on 2026-12-30 against the pages that each rule names. OWASP p
 | Section | Content |
 |---|---|
 | Recommended architecture | One shared place each for the request function, the escape function, windows, and the end of the session. In an existing project, use the ones it has. Guidance for a new project: native modules (`<script type="module">`) need no build step, are always strict and share no global names. Give each script and style address a version that changes with its content, so that a page never mixes files of two releases. |
+| Layout and conventions | No default: browsers fix no layout, and this profile sets none. The owner decides each topic in the conventions record; an existing project records what its code already does (CQ-CONV-001). |
 | Coding standards | CQ-JS-001, FE-JS-001 to FE-JS-004. Formatting with Prettier is guidance. Type checking (CQ-QUAL-002): plain JavaScript has no type checker of its own; `tsc --allowJs --checkJs --noEmit` checks it through JSDoc comments and ships nothing. The project records whether it uses it. |
 | Security requirements | SEC-JS-001 to SEC-JS-007. |
 | Testing strategy | QA-JS-001. |
