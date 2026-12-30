@@ -1,0 +1,772 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools; the self-tests of the file must fail. file: program name in kb/tools",
+ "carried_over_from_TASK-ENF-006": [
+  {
+   "old": "f'{base}...HEAD')",
+   "new": "f'{base}..HEAD')",
+   "file": "check_outputs"
+  },
+  {
+   "old": "'--no-renames', ",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "'--end-of-options', ",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    except OSError:\n        return None\n    return None if out.returncode",
+   "new": "    except ZeroDivisionError:\n        return None\n    return None if out.returncode",
+   "file": "check_outputs"
+  },
+  {
+   "old": "return None if out.returncode else {",
+   "new": "return {",
+   "file": "check_outputs"
+  },
+  {
+   "old": "if r.get('type') != 'AUDIT' and os.path",
+   "new": "if os.path",
+   "file": "check_outputs"
+  },
+  {
+   "old": "and os.path.relpath(p, root) in paths and any",
+   "new": "and any",
+   "file": "check_outputs"
+  },
+  {
+   "old": "any(path == a or fnmatch",
+   "new": "any(fnmatch",
+   "file": "check_outputs"
+  },
+  {
+   "old": "fnmatch.fnmatch(path, a) or path.startswith",
+   "new": "path.startswith",
+   "file": "check_outputs"
+  },
+  {
+   "old": "path.startswith(a.rstrip('/') + '/')\n",
+   "new": "False\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "path.startswith(a.rstrip('/') + '/')\n",
+   "new": "path.startswith(a)\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "x.removeprefix('./')",
+   "new": "x",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if orphans:\n",
+   "new": "        if False:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "if r.get('type') == 'AUDIT' or not",
+   "new": "if not",
+   "file": "check_outputs"
+  },
+  {
+   "old": "not (in_change or (r.get('work_status') in SUBMITTED and not documents))",
+   "new": "not (r.get('work_status') in SUBMITTED and not documents)",
+   "file": "check_outputs"
+  },
+  {
+   "old": "files and all(document(f) for f in files)",
+   "new": "False",
+   "file": "check_outputs"
+  },
+  {
+   "old": "files and all(document",
+   "new": "files and any(document",
+   "file": "check_outputs"
+  },
+  {
+   "old": " or not under_rule_report(r, approvals):",
+   "new": ":",
+   "file": "check_outputs"
+  },
+  {
+   "old": "SUBMITTED = {'IN_REVIEW', ",
+   "new": "SUBMITTED = {",
+   "file": "check_outputs"
+  },
+  {
+   "old": "SUBMITTED = {'IN_REVIEW', 'IMPLEMENTED_UNVERIFIED', ",
+   "new": "SUBMITTED = {'IN_REVIEW', ",
+   "file": "check_outputs"
+  },
+  {
+   "old": "            if str(u13.get('justification') or '').strip():",
+   "new": "            if True:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "if 'GOV-DOD-009' in (w.get('rule_ids') or []) and ",
+   "new": "if w and ",
+   "file": "check_outputs"
+  },
+  {
+   "old": " and str(w.get('expires_at', ''))[:10] >= today",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "in ('VERIFIED', 'DONE') and u13",
+   "new": "in ('DONE',) and u13",
+   "file": "check_outputs"
+  },
+  {
+   "old": "in ('VERIFIED', 'DONE') and u13",
+   "new": "in ('VERIFIED',) and u13",
+   "file": "check_outputs"
+  },
+  {
+   "old": "and u13.get('status') != 'MET':",
+   "new": "and not u13:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "or not inside(root, ref):",
+   "new": "or not os.path.isfile(os.path.join(root, ref)):",
+   "file": "check_outputs"
+  },
+  {
+   "old": "if not text.startswith('# Rule report: '):",
+   "new": "if False:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "re.split('[#:]', word)[0]",
+   "new": "word",
+   "file": "check_outputs"
+  },
+  {
+   "old": "[0].rstrip('.')",
+   "new": "[0]",
+   "file": "check_outputs"
+  },
+  {
+   "old": "[\\s,;`\"\\'()\\[\\]<>]+",
+   "new": "[\\s,;]+",
+   "file": "check_outputs"
+  },
+  {
+   "old": "                wrong = 'an attached document cannot be read'\n",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "if '**INCOMPLETE' in text:",
+   "new": "if False:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "elif not re.search(r'^Compared with commit `', text, re.M):",
+   "new": "elif False:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "or int(total[1]) != len(listed):",
+   "new": "or False:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "{e.get('ref', '')} {e.get('description', '')}",
+   "new": "{e.get('ref', '')}",
+   "file": "check_outputs"
+  },
+  {
+   "old": "{7,40})\\b', re.I)",
+   "new": "{8,40})\\b', re.I)",
+   "file": "check_outputs"
+  },
+  {
+   "old": ".partition('\\n## ')[0]",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if unchecked:\n",
+   "new": "        if False:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "covers(r, c) for r in here if not any(r is x for x in older)",
+   "new": "covers(r, c) for r in here",
+   "file": "check_outputs"
+  },
+  {
+   "old": "[:10] >= today",
+   "new": "[:10] > today",
+   "file": "check_outputs"
+  },
+  {
+   "old": "f'; and {len(warns) - 20} more'",
+   "new": "''",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        elif now - listed:",
+   "new": "        elif False:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "{plain(made)}: the attached",
+   "new": "{plain(rid(r) for r in here)}: the attached",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    if project.problems:\n        return None",
+   "new": "    if False:\n        return None",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if unknown:\n            return None",
+   "new": "        if False:\n            return None",
+   "file": "check_outputs"
+  },
+  {
+   "old": "any(not document(p) for p, _ in places)",
+   "new": "True",
+   "file": "check_outputs"
+  },
+  {
+   "old": "| set(declared)\n    return {r['rule_id']",
+   "new": "\n    return {r['rule_id']",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        return None, f'unexpected {type(e).__name__}'",
+   "new": "        return set(), ''",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if now is None:\n            warns.append(f'not checked against the final change: {plain([why])}')",
+   "new": "        if now is None:\n            pass",
+   "file": "check_outputs"
+  },
+  {
+   "old": "c if c.isprintable() else '?'",
+   "new": "c",
+   "file": "check_outputs"
+  },
+  {
+   "old": " and {len(items) - k} more' if len(items) > k else '')\n\n\ndef rule_report_check",
+   "new": "' if len(items) > k else '')\n\n\ndef rule_report_check",
+   "file": "check_outputs"
+  },
+  {
+   "old": ".replace('\\n', '%0A')",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    except (KeyError, ValueError):\n        return True",
+   "new": "    except (KeyError, ValueError):\n        return False",
+   "file": "check_outputs"
+  },
+  {
+   "old": "granted += datetime.timedelta(days=1)",
+   "new": "pass",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    guarded(rep, 'CHK-REPORT-ATTACHED'",
+   "new": "    0 and guarded(rep, 'CHK-REPORT-ATTACHED'",
+   "file": "check_outputs"
+  },
+  {
+   "old": "if granted.tzinfo is None:",
+   "new": "if False:",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    if warns:\n        rep.add(cid, 'WARN', '; '.join(warns[:20])",
+   "new": "    if False:\n        rep.add(cid, 'WARN', '; '.join(warns[:20])",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    if not since:\n",
+   "new": "    if False:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    if None in since:\n",
+   "new": "    if False:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "set.union(*since) & set(files), 'the attached",
+   "new": "set() & set(files), 'the attached",
+   "file": "check_outputs"
+  },
+  {
+   "old": "set.union(*since) & set(files), 'the attached",
+   "new": "set.intersection(*since) & set(files), 'the attached",
+   "file": "check_outputs"
+  },
+  {
+   "old": "\\bmade\\s+at(?:\\s+commit)?:?\\s+`?([0-9a-f]",
+   "new": "\\b([0-9a-f]",
+   "file": "check_outputs"
+  },
+  {
+   "old": "            declared += triggers\n",
+   "new": "            declared = triggers\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "            listed |= rules\n",
+   "new": "            listed = rules\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "(made if current else other)",
+   "new": "made",
+   "file": "check_outputs"
+  },
+  {
+   "old": "(made if current else other)",
+   "new": "other",
+   "file": "check_outputs"
+  },
+  {
+   "old": "' not in table}",
+   "new": "' not in ''}",
+   "file": "check_outputs"
+  },
+  {
+   "old": "' not in table}",
+   "new": "' in ''}",
+   "file": "check_outputs"
+  },
+  {
+   "old": "            gaps += [(c, name, why) for c, why in missing.items()]\n",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "",
+   "file": "check_outputs"
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "                settled |= set(mine)\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "                settled |= set(mine) - set(missing)\n",
+   "new": "                settled |= set(changed)\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "            if set(mine) - set(missing):\n",
+   "new": "            if True:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if c not in settled:\n",
+   "new": "        if True:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if c not in settled:\n",
+   "new": "        if False:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "    if made:\n        now",
+   "new": "    if listed:\n        now",
+   "file": "check_outputs"
+  },
+  {
+   "old": "        if not reports:\n",
+   "new": "        if not reports and not settled:\n",
+   "file": "check_outputs"
+  },
+  {
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is NOT",
+   "new": "                exempt.append(name)\n            else:\n                warns.append(f'{name}: U13 is NOT",
+   "file": "check_outputs"
+  },
+  {
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is WAIVED",
+   "new": "                exempt.append(name)\n            else:\n                warns.append(f'{name}: U13 is WAIVED",
+   "file": "check_outputs"
+  }
+ ],
+ "new": [
+  {
+   "file": "check_outputs",
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is NOT",
+   "new": "                exempt.append(name)\n                settled.update(changed)\n            else:\n                warns.append(f'{name}: U13 is NOT"
+  },
+  {
+   "file": "check_outputs",
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is WAIVED",
+   "new": "                exempt.append(name)\n                settled.update(changed)\n            else:\n                warns.append(f'{name}: U13 is WAIVED"
+  },
+  {
+   "file": "check_outputs",
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is NOT",
+   "new": "                exempt.append(name)\n                settled = set(mine)\n            else:\n                warns.append(f'{name}: U13 is NOT"
+  },
+  {
+   "file": "check_outputs",
+   "old": "                exempt.append(name)\n                settled.update(mine)\n            else:\n                warns.append(f'{name}: U13 is WAIVED",
+   "new": "                exempt.append(name)\n                settled = set(mine)\n            else:\n                warns.append(f'{name}: U13 is WAIVED"
+  },
+  {
+   "file": "check_outputs",
+   "old": "report_gaps(root, report, mine)",
+   "new": "report_gaps(root, report, changed)"
+  },
+  {
+   "file": "check_outputs",
+   "old": "mine = [c for c in changed if covers(r, c)] if in_change else []",
+   "new": "mine = [c for c in changed if covers(r, c)]"
+  },
+  {
+   "file": "check_outputs",
+   "old": "in_change = any(r is x for x in here)",
+   "new": "in_change = True"
+  },
+  {
+   "file": "check_outputs",
+   "old": "settled |= set(mine) - set(missing)",
+   "new": "settled = set(mine) - set(missing)"
+  },
+  {
+   "file": "check_outputs",
+   "old": "for _, rules, triggers, _ in current:",
+   "new": "for _, rules, triggers, _ in reports:"
+  },
+  {
+   "file": "check_outputs",
+   "old": "REPORT_COMMIT = re.compile(r'\\bmade\\s+at",
+   "new": "REPORT_COMMIT = re.compile(r'\\b(?:made\\s+)?at"
+  },
+  {
+   "file": "check_outputs",
+   "old": "REPORT_COMMIT = re.compile(r'\\bmade\\s+at",
+   "new": "REPORT_COMMIT = re.compile(r'\\b\\w+\\s+at"
+  },
+  {
+   "file": "check_outputs",
+   "old": "but not current, or not compared",
+   "new": "but not compared"
+  },
+  {
+   "file": "check_outputs",
+   "old": " or is_record(path, reg_rel)",
+   "new": ""
+  },
+  {
+   "file": "check_outputs",
+   "old": "path.lower().endswith('.md') or is_rec",
+   "new": "path.endswith('.md') or is_rec"
+  },
+  {
+   "file": "check_outputs",
+   "old": "path.lower().endswith('.md') or is_rec",
+   "new": "is_rec"
+  },
+  {
+   "file": "rule_report",
+   "old": " or is_record(rel)\n",
+   "new": "\n"
+  },
+  {
+   "file": "project_common",
+   "old": "    path = path.lower()\n    return (path.st",
+   "new": "    return (path.st"
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith('docs/') and",
+   "new": "'docs/' in path and"
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith('docs/') and",
+   "new": "path.startswith('docs') and"
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith('docs/') and",
+   "new": "True and"
+  },
+  {
+   "file": "project_common",
+   "old": " and path.endswith(RECORD_TYPES))",
+   "new": ")"
+  },
+  {
+   "file": "project_common",
+   "old": "registers.lower().rstrip('/') + '/'",
+   "new": "registers.lower().rstrip('/')"
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith(registers.lower().rstrip('/') + '/')",
+   "new": "(registers.lower().rstrip('/') + '/') in path"
+  },
+  {
+   "file": "project_common",
+   "old": "'.log', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.csv', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.tsv', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.pdf', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.har', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.png', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.svg', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "'.mp4', ",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "('.txt', ",
+   "new": "("
+  },
+  {
+   "file": "project_common",
+   "old": "EVIDENCE_TYPES = (",
+   "new": "EVIDENCE_TYPES = ('.html', "
+  },
+  {
+   "file": "project_common",
+   "old": "EVIDENCE_TYPES = (",
+   "new": "EVIDENCE_TYPES = ('.yml', '.json', "
+  },
+  {
+   "file": "gen_adapters",
+   "old": "'^#{4,5} ([A-Z]",
+   "new": "'^#{4} ([A-Z]"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "i: (level, body.strip())",
+   "new": "i: (0, body.strip())"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "i: (level, body.strip())",
+   "new": "i: (level, 0)"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "    if not os.path.exists(path):\n        return ''\n    try",
+   "new": "    try"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "    if BEGIN not in text:\n        return ''\n    block",
+   "new": "    block"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "    if not end:\n",
+   "new": "    if False:\n"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "text.split(BEGIN, 1)[1].partition(END)",
+   "new": "text.replace(END, '').partition(chr(0))[0], 1, 0"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "len(now.keys() - have.keys())",
+   "new": "0"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "len(have.keys() - now.keys())",
+   "new": "0"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "sum(have[i] != now[i] for i in have.keys() & now.keys())",
+   "new": "0"
+  },
+  {
+   "file": "gen_adapters",
+   "old": " if gone else []",
+   "new": ""
+  },
+  {
+   "file": "gen_adapters",
+   "old": "f\"HARNESS: the rules in AGENTS.md of",
+   "new": "f\"HARNESS {sorted(gone)}: the rules in AGENTS.md of"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "f\"HARNESS: the rules in AGENTS.md of",
+   "new": "f\"HARNESS {sorted(have.keys() - now.keys())}: the rules in AGENTS.md of"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "        places = [project, os.path.dirname(common.strip())] if common else []\n",
+   "new": "        pass\n"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "os.path.dirname(common.strip())] if common else []",
+   "new": "os.path.dirname((common or '').strip())]"
+  },
+  {
+   "file": "project_common",
+   "old": " and not BUILD_FILES.search(path)",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "requirements|constraints",
+   "new": "constraints"
+  },
+  {
+   "file": "project_common",
+   "old": "|cmakelists",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "(?:^|/)(?:req",
+   "new": "^(?:req"
+  },
+  {
+   "file": "project_common",
+   "old": "(path.startswith('docs/') and path.endswith(EVIDENCE_TYPES) and",
+   "new": "(path.startswith('docs/') and"
+  },
+  {
+   "file": "project_common",
+   "old": "(path.startswith('docs/') and path.endswith(EVIDENCE_TYPES) and",
+   "new": "(path.startswith('docs/') and path.endswith(RECORD_TYPES) and"
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith('docs/') and path.endswith(EV",
+   "new": "'docs/' in path and path.endswith(EV"
+  },
+  {
+   "file": "project_common",
+   "old": ", '.webm')",
+   "new": ")"
+  },
+  {
+   "file": "project_common",
+   "old": "EVIDENCE_TYPES = (",
+   "new": "EVIDENCE_TYPES = ('.css', "
+  },
+  {
+   "file": "project_common",
+   "old": "EVIDENCE_TYPES = (",
+   "new": "EVIDENCE_TYPES = ('.xml', "
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith(registers.lower()",
+   "new": "path.startswith('docs/registers'.lower()"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "        if not os.path.isfile(path):  # a device or a pipe has no end\n            raise OSError(path)\n",
+   "new": ""
+  },
+  {
+   "file": "gen_adapters",
+   "old": "        if len(text) > MAX_BYTES:\n            raise OSError(path)\n",
+   "new": ""
+  },
+  {
+   "file": "gen_adapters",
+   "old": "(OSError, UnicodeDecodeError):\n        return 'HARNESS",
+   "new": "OSError:\n        return 'HARNESS"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "(places or os.path.isabs(full[f]))",
+   "new": "places"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "(places or os.path.isabs(full[f]))",
+   "new": "True"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "a.stale is not None",
+   "new": "a.stale"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "except (Exception, SystemExit) as e",
+   "new": "except Exception as e"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "            print(line)\n        return 0\n    if a.glob",
+   "new": "            pass\n        return 0\n    if a.glob"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "text.split(BEGIN, 1)[1].partition(END)",
+   "new": "text.rsplit(BEGIN, 1)[1].partition(END)"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "{len(gone)} of the {len(files)}",
+   "new": "{len(files)} of the {len(gone)}"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "os.path.expanduser(f) for f in files}",
+   "new": "f for f in files}"
+  },
+  {
+   "file": "gen_adapters",
+   "old": " if gone else []\n",
+   "new": "\n"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "for p in places or [project])]",
+   "new": "for p in places)]"
+  }
+ ]
+}

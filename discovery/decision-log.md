@@ -2351,3 +2351,27 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only session (CQ-REVIEW-007, top tier): request changes, then approve. Seven small changes made afterwards were not rechecked; the approver was told |
 | Evidence basis (AI-INSTR-004) | `observed` for the missing rules and the starter's layout, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects. TASK-ENF-014 applies the texts after its own approval, and after TASK-ENF-009 and 010 |
+
+## D-128 — Fewer false warnings about reports, and a line for outdated project instructions (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-007` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fixes 1 and 3. Fix 2 gets its own entry (TASK-ENF-008).
+
+| Item | Done |
+|---|---|
+| Evidence files | Pictures, video, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv` and `.har` under the top-level `docs/` folder count as documents, for the check and for the report. The list is in one place, `project_common.py`. `requirements*.txt`, `constraints*.txt` and `CMakeLists.txt` stay application files, because programs are built from them |
+| Records | The report reads data files in `docs/registers/` as records. Their words raise only the triggers that read text documents |
+| Outdated instructions | `gen_adapters.py --stale DIR` compares the rules in a project's `AGENTS.md` with the current ones and tests the harness files it names. It prints one line or nothing, never text of the project, and writes nothing |
+| Session start | One command added to the owner's user-level settings after this merge. It is outside this repository |
+| Left open by D-125 | The message says "not current, or not compared with a change". The missing tests are added |
+| Added while building | In a linked worktree, relative paths are judged from the main folder, and not at all when git cannot read the worktree. Without this, every worktree gave a false line. A file that is not a regular text file of at most 2 million characters, or any error, gives a line that says the rules were not compared |
+| First review | At `a5b3ca2`: changes requested, general and security. (1) `docs/requirements.txt` and `docs/CMakeLists.txt` counted as documents, beyond the stated limit. (2) The results named a test for an unreadable file that did not exist. (3) `--stale` read a device without end and stopped on a control character in a path. All corrected, with tests |
+| Second review | At `7a4a453`: approve, general and security |
+| Third review | At `f176ab5`, after merging D-126 and D-127: approve, general and security |
+| Merge | "Merge it", APR-ENF-018, single use, 2026-12-30. It also confirms that `auth` does not apply |
+| Left open by the review | None delays the merge. (1) `docs/dev-requirements.txt` and `docs/requirements/base.txt` still count as documents; the limit in K100 covers them. (2) The help text of `--stale` does not name the lines it prints when it cannot compare. (3) Three missing tests: the error line shows only the type of the error, the read itself is limited, and the start of the names of build files. The code is right |
+| Trial after building | The 24 changes, run again in temporary copies: the rule lists equal those of the proposal. Three differ from D-125, most in a deployment change (30 to 17 marked rules). On the project with task records, "no task covers" stays on the 6 changes with a real gap |
+| Tests | Self-tests of the three programs. 153 faults planted in copies, all caught: 73 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
+| Versions | K100 2.23.0 (MINOR) |
+| Known false warning | CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes |
+| Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
+| Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |

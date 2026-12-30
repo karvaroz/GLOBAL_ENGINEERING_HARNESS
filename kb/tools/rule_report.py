@@ -26,7 +26,7 @@ import argparse, collections, csv, functools, hashlib, json, os, re, shutil, sig
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
 from check_project import is_manifest, manifest_deps
-from project_common import MAX_BYTES, SKIP_DIRS, lineno
+from project_common import MAX_BYTES, SKIP_DIRS, is_record, lineno
 
 POLICY = os.path.join(os.path.dirname(HERE), 'policy')
 STATES = {'no check': 'no check', 'listed, not built': 'no check', 'reports only': 'reports only',
@@ -451,7 +451,7 @@ def detect(project, patterns, declared):
     raised, used, unknown, unexplained = (collections.defaultdict(list) for _ in range(4))
     for rel in sorted(set(project.files) | subject):
         f = project.read(rel)
-        f['document'] = f['type'] in documents or os.path.basename(rel) in locks
+        f['document'] = f['type'] in documents or os.path.basename(rel) in locks or is_record(rel)
         explained = set()
         for name, m in matchers.items():
             if rel not in subject and name not in wide:
@@ -738,6 +738,13 @@ def self_test():
         # an undeclared upload handler
         r = repo('upload', app, {'src/app/api/avatar/route.ts': 'export async function POST(r: Request) {\n  const d = await r.formData()\n}\n'})
         check('upload: file-upload not raised', 'file-upload' in raised(go(r, name='upload')))
+        # evidence and records: their words raise nothing, unless a trigger reads text documents
+        word = 'the password was changed\n'
+        proof = {f'docs/runs/1.{x}': word for x in ('txt', 'har', 'svg')} | {'docs/registers/tasks/T.json': word, 'docs/registers/a/b.yml': word}
+        check('evidence raised auth', 'auth' not in raised(go(repo('evidence', app, proof), name='evidence')))
+        for i, p in enumerate(('docs/site.yml', 'docs/a.json', 'docs/registers/run.py', 'web/docs/a.har', 'docs/a.html', 'x/docs/registers/T.json')):
+            check(f'{p} did not raise auth', 'auth' in raised(go(repo(f'no-evidence-{i}', app, {p: word}), name=p)))
+        check('a record no longer raises legal', 'legal' in raised(go(repo('legal-record', app, {'docs/registers/a.json': 'our privacy policy\n'}), name='legal-record')))
         # work that is not committed, and a path nothing explains
         r = repo('open', app, {'notes.txt': 'other\n'})
         write(r, {'zzz/strange.qqq': 'x\n', 'supabase/migrations/2.sql': 'select 1;\n'})

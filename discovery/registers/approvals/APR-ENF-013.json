@@ -1,0 +1,11 @@
+{
+  "id": "APR-ENF-013",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-007",
+    "TASK-ENF-008"
+  ],
+  "granted_at": "2026-12-30T08:58:09-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Approve all three\", with the line \"Both rule texts and the added command; two pull requests, and I ask before each merge\", in answer to \"Which fixes do you approve, until 31 Jan 2027?\". It covers discovery/report-fixes-pack.md as shown with the question: fixes 1 and 3 with what the review of D-125 left open (TASK-ENF-007), and fix 2 with the two rule texts as written there (TASK-ENF-008). It includes one added command in the user-level Claude Code settings of the owner's machine, which runs the check of fix 3 at session start. granted_at is the system clock when this record was written, because the message time was not available. Merging each pull request needs the approver's separate word."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-018",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-007"
+  ],
+  "granted_at": "2026-12-30T09:54:12-05:00",
+  "expires_at": "2026-12-30T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Merge it\", with the line \"Today only: confirm no sign-in rules apply, assign D-128, recheck, merge, add the command\", in answer to the question \"Should I merge pull request 19 today and confirm that it changes no sign-in?\". Single use. It covers the squash-merge of pull request 19, and then one added command in the user-level Claude Code settings of the owner's machine. It confirms that the sign-in and permission rules (trigger auth) do not apply. granted_at is the system clock when this record was written, because the message time was not available."
+}
