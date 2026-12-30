@@ -2295,7 +2295,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | An instruction: the reviewer can find a missing report, but no program checks for one. Agents that see only `AGENTS.md` do not see this rule, because K014 is not in the adapters |
 | Evidence basis (AI-INSTR-004) | `observed`: the command exists and nothing asks an agent to run it (D-123, Limits). That attached reports change behaviour is unproven. No trial ran |
 
-## D-NEXT — Warn when a change to an application has no report of applicable rules (2026-12-29)
+## D-125 — Warn when a change to an application has no report of applicable rules (2026-12-29)
 
 **Decided by:** Karina Vargas Rios · **Input:** the limit of D-124 (no program checks for a report), a draft of the check and a trial on the last 16 merges, `TASK-ENF-006` · **Decision:** "Build with GitHub", with the line "Until 31 Jan 2027: build all six parts in a new pull request; ask before merging", recorded as APR-ENF-011 under GOV-AUTH-014.
 
@@ -2312,6 +2312,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Second review | At `f4969b2`: changes requested. An old report passed when its evidence also named a later commit, and a corrected record from before the rule hid a changed file. Corrected |
 | Third review | At `df6605f`: changes requested. Correcting the record of a finished task in the same pull request gave a false warning, because every task needed a current report for a shared file. A report edited by hand to list no rules passed. Corrected |
 | Fourth review | At `05f7b99`: approve, general and security. All eight criteria met |
+| Merge | "Merge it", APR-ENF-012, single use, 2026-12-30. It also confirms the stricter demand on each changed file, the name of the check, and that `auth` does not apply |
 | Left open by the review | None delays the merge. (1) Beside an exempt task, an outdated report is listed as "not compared with a change", although it was compared; the wording should say "not current, or not compared". (2) Seven faults planted by the reviewer were not caught; the code is right, only tests are missing. The most useful one: an exempt task and an outdated task that cover different files |
 | Versions | K100 2.22.0 (MINOR); K014 3.0.1 (PATCH, only the Checks field); K082 8.0.0 (MAJOR: a verifier step widened) |
 | Limits | It only warns. K100 lists what it cannot see. Other projects need the same step in their own workflow. Some records with a field of the wrong type stop the whole checker, as before; the workflow then says "not checked" |

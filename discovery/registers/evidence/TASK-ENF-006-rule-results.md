@@ -1,6 +1,6 @@
 # TASK-ENF-006: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-The change is one check in `kb/tools/check_outputs.py` (CHK-REPORT-ATTACHED), one step in the GitHub workflow, and texts. The answers are the author's proposal. A reviewer who is not the author confirms or rejects each one, and the review entry in the task record names the commit. "Self-test" means `python3 -I kb/tools/check_outputs.py --self-test`, which `kb-check` runs on every commit.
+The change is one check in `kb/tools/check_outputs.py` (CHK-REPORT-ATTACHED), one step in the GitHub workflow, and texts. The answers are the author's proposal. An independent reviewer confirmed every answer and result at `05f7b99` (fourth review). The records of the merge decision came later. "Self-test" means `python3 -I kb/tools/check_outputs.py --self-test`, which `kb-check` runs on every commit.
 
 ## Report of applicable rules
 
@@ -12,7 +12,7 @@ The change is one check in `kb/tools/check_outputs.py` (CHK-REPORT-ATTACHED), on
 |---|---|
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
-| `README.md`, `APR-ENF-011.json` and `requirements-traceability.md` match no pattern | Descriptions of the check, one approval record and table rows. They need no other trigger |
+| `README.md`, `APR-ENF-011.json` and `requirements-traceability.md` match no pattern. So does `APR-ENF-012.json`, added after the report | Descriptions of the check, approval records and table rows. They need no other trigger |
 | The report and this file match no pattern | Records. They need no other trigger. The list of planted faults matches patterns only because it quotes program text |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (K082 is a playbook that agents follow), `delegation` (the reviewer is a separate agent). The change corrects a sentence in a record, which is not a `bug-fix` of a program |
 
@@ -51,6 +51,6 @@ Earlier reports, made at `a08ae3e`, `e80e80d` and `259cbf2`, were replaced after
 | UX-A11Y-001, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011, SEC-BASE-016, UX-UI-002, UX-UI-003, UX-UI-004 | NOT_APPLICABLE | Raised only by words: `ui`, `data`, `personal-data` and `money` by older lines and test data in `check_outputs.py` and by the plan, `auth` by rule names in the rule map. The change adds no screen, database, personal data, payment, sign-in or permission |
 | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, LEGAL-SALE-001, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-INPUT-004, SEC-INTEG-001, SEC-INTEG-002, SEC-BASE-014, SEC-SUPPLY-001 | NOT_APPLICABLE | Their triggers were not raised |
 
-For `auth`, only the owner can rule out the facet (GOV-DOD-007). The owner is asked to confirm it with the merge.
+For `auth`, only the owner can rule out the facet (GOV-DOD-007). The owner did so with the merge (APR-ENF-012).
 
 No rule has the result PROOF_NOT_AVAILABLE, and none is due at a later step.
