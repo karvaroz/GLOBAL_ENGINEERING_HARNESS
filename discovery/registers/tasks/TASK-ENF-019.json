@@ -61,19 +61,19 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 024ebe4",
+      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at e8e0e7d",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "check_outputs.py self-test at 024ebe4, 2026-12-30",
+      "ref": "check_outputs.py self-test at e8e0e7d, 2026-12-30",
       "environment": "local",
       "description": "Passes, with a case for every row of section 4 of the proposal. 38 faults planted in the changed functions: all caught, among them those that the self-test of TASK-ENF-018 had missed and that can still occur"
     },
     {
       "kind": "command_output",
-      "ref": "the last 15 merges to main, each with its own rules and the check of 024ebe4, in temporary copies, 2026-12-30",
+      "ref": "the last 15 merges to main, each with its own rules and the check of e8e0e7d, in temporary copies, 2026-12-30",
       "environment": "local",
       "description": "0 refused, 13 pass, 2 warn for tasks from before D-124"
     },
@@ -84,16 +84,16 @@
       "description": "With an edit planted after the report, the step \"Check that the change has its report of applicable rules\" failed, the job kb-check failed and the pull request was blocked. Run 52819090811, without it, passed"
     }
   ],
-  "reviewer": "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)",
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)"
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
   ],
   "review_outcome": "APPROVE",
   "dod": [
     {
       "item": "U1 Acceptance criteria met with evidence",
       "status": "NOT_MET",
-      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4 is open: step 1 has run on pull requests 28, 29 and 30; the owner decides whether they count and whether the counts are accepted. Also open: the conventions record that CQ-CONV-001 asks for before this task is approved in content (APR-ENF-025), but not in the repository yet"
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4 is open: step 1 has run on pull requests 28, 29 and 30; the owner decides whether they count and whether the counts are accepted. Also open, found by the author after that review: the conventions record that CQ-CONV-001 asks for before this task is approved in content (APR-ENF-025), but not in the repository yet"
     },
     {
       "item": "U2 Linked (GOV-TRC-003)",
@@ -103,7 +103,7 @@
     {
       "item": "U3 Reviewed by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at 06bd605: general pass approve, security pass approve. The first review, at e6ccd4e, had requested changes in the general pass"
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605 and, for the parts that D-137 changed, at 01d0e22: general pass approve, security pass approve. The first review, at e6ccd4e, had requested changes in the general pass"
     },
     {
       "item": "U4 Verified by someone else",
@@ -153,7 +153,7 @@
     {
       "item": "U13 Report of applicable rules attached",
       "status": "MET",
-      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at 024ebe4. Independent AI reviewer, separate read-only session, at 06bd605: a new run differs only in the folder name; the open points are confirmed"
+      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at e8e0e7d. Independent AI reviewer, separate read-only session, at 01d0e22: a new run differed from the report before this one only in the folder name; the open points are confirmed. This report was made again after a correction of the opening text of the program"
     },
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",

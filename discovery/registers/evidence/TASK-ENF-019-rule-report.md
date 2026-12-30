@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1545 |
-| `data` | `kb/tools/check_outputs.py`:771 |
-| `personal-data` | `discovery/registers/tasks/TASK-ENF-018.json`:144, `kb/tools/check_outputs.py`:1771 |
+| `ui` | `kb/tools/check_outputs.py`:1547 |
+| `data` | `kb/tools/check_outputs.py`:773 |
+| `personal-data` | `discovery/registers/tasks/TASK-ENF-018.json`:144, `kb/tools/check_outputs.py`:1773 |
 | `backend` | `kb/tools/check_outputs.py` |
 | `delivery` | `.github/workflows/kb-check.yml` |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -37,7 +37,7 @@ A trigger decides which rules apply.
 | `removal` | `.github/workflows/kb-check.yml`, `discovery/registers/evidence/TASK-ENF-018-rule-results.md`, `discovery/registers/tasks/TASK-ENF-018.json` and 6 more |
 | `significant-decision` | `discovery/decision-log.md` |
 | `several-languages` | `kb/tools/fixtures/conventions/valid-several-languages.json`:19 |
-| `money` | `docs/engineering/implementation-plan.md`, `kb/tools/check_outputs.py`:126 |
+| `money` | `docs/engineering/implementation-plan.md`, `kb/tools/check_outputs.py`:128 |
 | `planning` | `discovery/registers/tasks/TASK-ENF-018.json`, `discovery/registers/tasks/TASK-ENF-019.json`, `docs/engineering/implementation-plan.md` |
 | `harness` | `kb/07-checks/check-catalog.md`, `kb/tools/check_outputs.py` |
 
@@ -115,9 +115,9 @@ None.
 | Trigger | In or near changed text | Found in | Marked rules |
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
-| `ui` | no | `kb/tools/check_outputs.py`:1545 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
-| `data` | yes | `kb/tools/check_outputs.py`:1360 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `personal-data` | no | `discovery/registers/tasks/TASK-ENF-018.json`:144 and 1 more | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `ui` | yes | `kb/tools/check_outputs.py`:1547 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
+| `data` | yes | `kb/tools/check_outputs.py`:773 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
+| `personal-data` | yes | `kb/tools/check_outputs.py`:1773 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `kb/tools/check_outputs.py` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `delivery` | yes | `.github/workflows/kb-check.yml` | OBS-MON-001, OBS-MON-002, SEC-ENV-002, SEC-BASE-002, SEC-BASE-003, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
