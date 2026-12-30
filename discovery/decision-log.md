@@ -2375,3 +2375,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Known false warning | CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes |
 | Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |
+
+## D-129 — Browser JavaScript profile, K066 (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** «Write a profile first», the answer of 2026-12-30 when TASK-VSES-03 of the volunteer application met a technology without a profile; [approval pack](browser-javascript-profile-pack.md), `TASK-JS-001` · **Decision:** approved in full, "Until 31 Jan 2027", recorded as APR-JS-001 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Profile | K066 with 15 rules, 14 of them mandatory, all `origin: new`: CQ-JS-001, FE-JS-001 to -004, SEC-JS-001 to -007, UX-JS-001 and -002, QA-JS-001 |
+| Scope | JavaScript that browsers run as written. TypeScript, Node.js and frameworks are left out |
+| Trigger | `stack:browser-js`, raised by script tags. "JavaScript or TypeScript outside Next.js" is now two entries, so that TypeScript keeps being reported as without a profile |
+| Report command | A technology can name more than one covering profile |
+| Checks | No new ones. The rules use checks that K100 already has |
+| Versions | K066 1.0.0; K061 1.0.3, K084 7.0.1, K111 1.10.2 and K110 1.3.1 (PATCH) |
+| Review | First review at `0d9c170`: security approved, changes requested. FE-JS-003 could not be met on a page with a copied library, and the trigger missed pages with inline modules and some PHP templates. Followed literally, CQ-JS-001 gave false errors, confirmed by a run of ESLint. Four planted faults were not caught. All corrected: "Apply corrections", APR-JS-002 |
+| Second review | At `5610468`: security approved, all six findings resolved, 17 planted faults caught. Changes requested for one limit that the pack did not name: component files of Vue, Svelte and Astro can raise the trigger. Named now, with other missed pages. No rule or pattern changed |
+| Third review | At `73f1099`: approve, general and security. All six criteria met |
+| Fourth review | At `ec5d25d`, after D-126 to D-128 were brought in: approve, general and security |
+| `auth` and `legal` | Ruled out by the owner on 2026-12-30: "They don't apply". The report raises them by words only |
+| Limits | Section 6 of the pack |
+| Evidence basis (AI-INSTR-004) | `observed`: a task stopped at the missing profile. That the profile improves the code agents write is unproven |
