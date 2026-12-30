@@ -1323,6 +1323,10 @@ def s3_own_proposals(c):
     p = c.project()
     p.commit(p.result('RES-a', 'author', [('DB-ENG-001', REVIEW, 'NOT_APPLICABLE', {})], scope='project', who=REVIEWER, time='2026-12-30T09:00:00Z'))
     c.verdict(p, 'the reviewer once proposed a result for another rule of the project', 0)
+    p = c.project()
+    p.commit(p.result('RES-one', 'owner', [('DB-ENG-001', REVIEW, 'NOT_APPLICABLE', {})], scope='project'))
+    o = c.verdict(p, 'an answer of the owner for the project, under the approval of this task', 0)
+    c.expect('it does not count', not any(x['record'] == 'RES-one' for x in o['records_not_counted']), o['records_not_counted'])
 
 
 @case
@@ -1366,6 +1370,12 @@ def s5_ends_for_a_part(c):
         p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(OTHER,), covers=both))
         return end(p, covers=one, tasks=(OTHER,))
     c.verdict(on_main(c, old, {'src/c.txt': 'c\n'}), 'the main branch has the end for one of two files', 1, 'FAILED', LISTED)
+
+    def unclear(p):
+        p.commit(two | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003', work_status='NOT_STARTED')})
+        p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {}), (LISTED, REVIEW, 'FAILED', {'covers': one})], tasks=(OTHER,)))
+        return end(p, covers=one, tasks=(OTHER,))
+    c.verdict(on_main(c, unclear, {'src/c.txt': 'c\n'}), 'two breaches in one record, and an end for one file', 1, 'FAILED', LISTED)
     rule = next(i for i, r in sorted(c.harness.rules.items()) if r['exception'] == 'none' and c.harness.proofs(i)[0] == REVIEW)
 
     def exposed(p, ended=True):
@@ -1373,6 +1383,11 @@ def s5_ends_for_a_part(c):
         p.commit(p.result('RES-fail', 'review', [(rule, REVIEW, 'FAILED', {})], tasks=(OTHER,)))
         return end(p, rule, tasks=(OTHER,)) if ended else {}
     c.verdict(on_main(c, exposed), 'an exposure that was ended on the main branch', 0)
+    old_file = {'files': [{'path': APP, 'sha256': files_hash('one\ntwo\n')}]}
+    p = on_main(c, lambda p: exposed(p, False) or p.result('RES-fail', 'review', [(rule, REVIEW, 'FAILED', {'covers': old_file})], tasks=(OTHER,)), {**WORD, 'src/c.txt': 'c\n'})
+    for label, files, code in (('and other files with it', WORD, 1), ('and nothing else', {**WORD, 'src/c.txt': 'c\n'}, 0)):
+        p.commit(end(p, rule, covers={'files': [{'path': f, 'sha256': files_hash(t)} for f, t in files.items()]}))
+        c.verdict(p, f'the change fixes an exposure {label}', code, 'a secret is exposed or authorization is missing, and this change is other work' if code else None)
     c.verdict(on_main(c, lambda p: exposed(p, False)), 'an exposure that is open', 1, 'a secret is exposed or authorization is missing, and this change is other work')
 
 
