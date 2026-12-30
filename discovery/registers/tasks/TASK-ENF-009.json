@@ -24,7 +24,13 @@
     "README.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "docs/design/complete-standards-enforcement.md",
+    "discovery/registers/tasks/TASK-ENF-009.json",
+    "discovery/registers/tasks/TASK-ENF-012.json",
+    "discovery/registers/approvals/APR-ENF-020.json",
+    "discovery/registers/evidence/TASK-ENF-009-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-009-rule-results.md"
   ],
   "proposed_solution": "Move the draft rows of should-rule-map-draft.csv into rule-proof-map.csv and leave a pointer in the design. Add three columns: level, evidence (tool run, test run, record, review answer, approval) and exception (waiver; owner only; none; for recommended rules, who confirms a deviation). CHK-KB-RULE-PROOF then requires one row for every approved MUST and SHOULD rule, with a level equal to the rule text. exception is \"none\" for the rules that GOV-EXC-005 covers. rule_report.py lists recommended rules in a separate section, so that its mandatory totals stay the same. The moved draft file is a design draft of this design set, not a function of the harness.",
   "deliverables": [
@@ -49,10 +55,28 @@
     "The evidence and exception of 442 rules are judgement; most follow from the proof kind and the reviewer samples the rest"
   ],
   "regression_risk": "Medium: changes a blocking check and a file that rule_report.py reads",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-009-rule-report.md, made at b0bc7b8",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-009-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "self-tests of kb_check.py and rule_report.py at b0bc7b8, 2026-12-30",
+      "environment": "local",
+      "description": "59 planted problems in the rule map, 15 of them new, all caught; the mandatory rules that rule_report.py lists for this repository are the same before and after"
+    }
+  ]
 }

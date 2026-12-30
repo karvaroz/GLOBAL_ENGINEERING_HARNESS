@@ -2419,3 +2419,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | K014 4.0.0 and K082 9.0.0 (MAJOR: who may rule out a facet, and what the verifier checks, changed); K099 1.7.4 (PATCH); K100 2.24.0 (MINOR) |
 | Limits | A shared reason can hide a rule that does apply; the reviewer looks for that. A change can affect code far from its own lines; the rule text and the report say that the row then counts as touched. Lines are compared, so code that moves past an unchanged sign-in line gives "no"; the reviewer looks for that |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That authors answer better by row is unproven |
+
+## D-131 — Recommended rules in the rule map, with evidence and exceptions for every rule (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** DESIGN-ENF-002 section 5 (APR-ENF-014), `TASK-ENF-009` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Rule map | 519 rows: 456 mandatory and 63 recommended rules. 62 rows come from the draft of the design; FE-JS-002 (D-129) is newer and got its row here. The draft file is gone, and the design points to the map |
+| New columns | `level`, equal to the rule text. `evidence`: what the proofs of the rule leave behind. `exception`: who may allow a departure |
+| `evidence` | Follows from the proof: automatic check and gateway control leave a tool run, an executed test a test run, a validated record a record, a review an answer, the owner an approval. The check fails when one is missing |
+| `exception` (Judgement) | 34 mandatory rules: `none`, because a breach is itself an exposed secret or missing authorization (GOV-EXC-005). 57: `owner only`, because the owner's approval is part of the proof, or because the rule applies through `auth` or `legal` and its proof includes a review (as in GOV-DOD-007). 365: `waiver`. Recommended rules: 42 reviewer, 20 reviewer and owner, and QA-STRAT-008 needs a waiver on a FEATURE task |
+| CHK-KB-RULE-PROOF | One row for each approved rule of both levels. 59 planted problems, 15 of them new |
+| Report | `rule_report.py` lists recommended rules in their own section. The mandatory lists and numbers of this repository did not change |
+| TASK-ENF-012 | Its record still said IN_REVIEW, although the owner approved the texts (APR-ENF-016). It is VERIFIED now. DONE needs the owner's acceptance of the task (GOV-VOC-005), which nobody recorded |
+| Versions | K100 2.25.0 (MINOR) |
+| Limits | A valid row is not a correct one: triggers and exceptions are judgement. **Nothing new is enforced on an application** |
