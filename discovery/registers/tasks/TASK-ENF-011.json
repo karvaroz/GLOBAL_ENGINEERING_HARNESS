@@ -26,7 +26,9 @@
     "README.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "discovery/registers/evidence/TASK-ENF-011-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-011-rule-results.md"
   ],
   "proposed_solution": "An option --report of gen_rule_index.py prints the items of section 12 of the directive from the index: totals, classes A to D, state of each linked check, rules without a mechanism, waivers in the register, coverage by domain, and the bypass tests with the date of their last run or \"not run\". domains.csv assigns each document to one domain, taken from the table in the design. Items that need a project, such as applicable rules and technical debt, are marked \"per project\" and come from the verdict.",
   "deliverables": [
@@ -59,5 +61,37 @@
   "approval_id": "APR-ENF-020",
   "authors": [
     "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-011-rule-report.md, made at ba0c6b5",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-011-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-011-coverage-report.md, printed at ba0c6b5",
+      "environment": "local",
+      "description": "First enforcement report: 0 of 52 areas enforced; 325 mandatory rules without a working check; 1 of 22 bypass tests run"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gen_rule_index.py --self-test at ba0c6b5, 2026-12-30",
+      "environment": "local",
+      "description": "Every case as expected. 6 faults planted in the report code: 4 were noticed at first, and all 6 after two more cases"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison with the table of the design at 072346c, 2026-12-30",
+      "environment": "local",
+      "description": "The domains and the report code give the same 24 rows and 9 columns as the design"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-011-bypass-E1.md",
+      "environment": "local",
+      "description": "Bypass test E1 at 90cda85: four attempts, all stopped"
+    }
   ]
 }
