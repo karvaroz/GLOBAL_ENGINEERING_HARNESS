@@ -4,7 +4,7 @@ The change is one document (K066), its entries in the rule files, a small change
 
 ## Report of applicable rules
 
-[The report](TASK-JS-001-rule-report.md) was made at commit `624038b7b8a59549d6718172c8645bd6fbef835c`, with no uncommitted files, with this command. It finished with exit code 0.
+[The report](TASK-JS-001-rule-report.md) was made at commit `1fd5c061953cdd797df439878fe20c2bdabcf714`, with no uncommitted files, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger harness --trigger new-behaviour --trigger ai --trigger delegation
 

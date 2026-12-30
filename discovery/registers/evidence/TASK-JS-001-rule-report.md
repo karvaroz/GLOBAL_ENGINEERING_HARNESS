@@ -31,12 +31,12 @@ A trigger decides which rules apply.
 | `data` | `kb/policy/trigger-patterns.json`:90, `kb/tools/rule_report.py`:144 |
 | `auth` | `discovery/gap-register.md`, `kb/00-meta/catalog.json`:188, `kb/policy/rule-proof-map.csv` and 3 more |
 | `personal-data` | `discovery/browser-javascript-profile-pack.md`, `kb/04-profiles/_profile-template.md`, `kb/04-profiles/browser-javascript.md` and 2 more |
-| `legal` | `kb/policy/trigger-patterns.json`:197, `kb/tools/rule_report.py`:832 |
+| `legal` | `kb/policy/trigger-patterns.json`:197, `kb/tools/rule_report.py`:831 |
 | `integration` | `kb/policy/trigger-patterns.json`:46, `kb/tools/rule_report.py`:642 |
 | `backend` | `kb/00-meta/catalog.json`:20, `kb/tools/rule_report.py` |
 | `ai` | `kb/00-meta/catalog.json`:724, `kb/policy/trigger-patterns.json`:267, `kb/tools/rule_report.py`:637 |
 | `delivery` | `kb/policy/trigger-patterns.json`:297 |
-| `dependency` | `kb/tools/rule_report.py`:749 |
+| `dependency` | `kb/tools/rule_report.py`:748 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
@@ -45,7 +45,7 @@ A trigger decides which rules apply.
 | `significant-decision` | `discovery/decision-log.md` |
 | `file-upload` | `kb/policy/trigger-patterns.json`:431, `kb/tools/rule_report.py`:643 |
 | `money` | `kb/policy/trigger-patterns.json`:194, `kb/tools/rule_report.py`:582 |
-| `exception` | `kb/policy/trigger-patterns.json`:479, `kb/tools/rule_report.py`:834 |
+| `exception` | `kb/policy/trigger-patterns.json`:479, `kb/tools/rule_report.py`:833 |
 | `dynamic-test` | `kb/policy/trigger-patterns.json`:492 |
 | `planning` | `discovery/registers/tasks/TASK-JS-001.json` |
 | `harness` | `kb/00-meta/README.md`, `kb/00-meta/catalog.json`, `kb/04-profiles/_profile-template.md` and 8 more |
