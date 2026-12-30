@@ -1,0 +1,56 @@
+{
+  "id": "TASK-ENF-011",
+  "title": "Print the enforcement report that the directive asks for",
+  "objective": "The owner sees in one command how many rules are enforced, by class and by domain, and what is missing",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "Shows progress honestly after each later step.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-022",
+    "REQ-ENF-026"
+  ],
+  "depends_on": [
+    "TASK-ENF-010"
+  ],
+  "affected_files": [
+    "kb/tools/gen_rule_index.py",
+    "kb/policy/domains.csv",
+    "discovery/registers/evidence/TASK-ENF-011-coverage-report.md",
+    "kb/tools/kb_check.py",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "An option --report of gen_rule_index.py prints the items of section 12 of the directive from the index: totals, classes A to D, state of each linked check, rules without a mechanism, waivers in the register, coverage by domain, and the bypass tests with the date of their last run or \"not run\". domains.csv assigns each document to one domain, taken from the table in the design. Items that need a project, such as applicable rules and technical debt, are marked \"per project\" and come from the verdict.",
+  "deliverables": [
+    "Report option",
+    "domains.csv",
+    "First report stored as evidence"
+  ],
+  "acceptance_criteria": [
+    "Every item of section 12 of the directive appears, or is marked \"per project\"",
+    "The totals equal the index",
+    "A document without a domain makes the self-test fail",
+    "A check that only reports is never counted as enforced",
+    "A bypass test that has not run is shown as not run"
+  ],
+  "tests": [
+    "Self-test",
+    "Comparison with the table in the design at the same commit"
+  ],
+  "validation_command": "python3 -I kb/tools/gen_rule_index.py --report",
+  "risks": [
+    "Numbers may be read as proof of quality; the first line of the report says what they do not show"
+  ],
+  "regression_risk": "Low: read-only output",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)"
+}

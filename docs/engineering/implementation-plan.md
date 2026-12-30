@@ -71,3 +71,54 @@ TASK-ENF-001, TASK-ENF-004 and TASK-ENF-003 change some of the same files, so th
 | The report is mistaken for enforcement | Medium | High | It says "partly enforced" and lists what is missing | Correct the wording; nothing depends on it |
 | The new check stops unrelated rule work | Medium | Low | Its message says which field to fill in | Add the row, or revert the check |
 | The 43 pass conditions turn out vague | Medium | Medium | Drafted and reviewed before any rule changes | Leave those rules as assessments |
+
+# Implementation Plan: Complete Standards Enforcement
+
+**Design approved** on 2026-12-30 for `DESIGN-ENF-002`, until 2027-01-31 ([APR-ENF-014](../../discovery/registers/approvals/APR-ENF-014.json)): the [design](../design/complete-standards-enforcement.md) revision 3, decisions S1 to S5, REQ-ENF-011 to 026, the [threat model](../security/threat-model-standards-enforcement.md) with ASVS L2, and [ADR-005](../architecture/decisions/ADR-005-where-the-verdict-counts.md).
+
+**No task below is approved for building.** Steps 4 to 8 of the design are not planned yet.
+
+| Task | What changes | Step | Effort | After | Kind |
+|---|---|---|---|---|---|
+| [TASK-ENF-009](../../discovery/registers/tasks/TASK-ENF-009.json) Recommended rules in the map | Rule map, `kb_check.py`, `rule_report.py` | 1 | M | 008 | Sequential |
+| [TASK-ENF-010](../../discovery/registers/tasks/TASK-ENF-010.json) Index of every rule and criterion | One generator, one blocking knowledge base check | 1 | L | 009 | Sequential |
+| [TASK-ENF-011](../../discovery/registers/tasks/TASK-ENF-011.json) Enforcement report | One option, one data file | 1 | S | 010 | Sequential |
+| [TASK-ENF-012](../../discovery/registers/tasks/TASK-ENF-012.json) Draft convention and internationalization texts | One proposal; no rule | 2 | M | - | **Parallel** |
+| [TASK-ENF-013](../../discovery/registers/tasks/TASK-ENF-013.json) Draft verdict and baseline texts | One proposal; no rule | 3 | M | 008 | **Parallel** with 009 to 012 |
+| [TASK-ENF-014](../../discovery/registers/tasks/TASK-ENF-014.json) Apply convention texts, check the record | Standards, profiles, schema, report-only check | 2 | L | 010, 012 and approval of its texts | Sequential |
+| [TASK-ENF-015](../../discovery/registers/tasks/TASK-ENF-015.json) Apply verdict texts and formats | Completion rules, two schemas | 3 | M | 010, 013, 014 and approval of its texts | Sequential |
+| [TASK-ENF-016](../../discovery/registers/tasks/TASK-ENF-016.json) Compute change result and project status | One report-only command | 3 | L | 015 | Sequential |
+| [TASK-ENF-017](../../discovery/registers/tasks/TASK-ENF-017.json) Baseline | The same command, K080 step | 3 | M | 016 | Sequential |
+
+**Critical path:** 008, 009, 010, 014, 015, 016, 017. TASK-ENF-012 and 013 decide how fast it goes, because their texts need the owner's approval. TASK-ENF-011 is off the path.
+
+**Shared files.** 009, 010, 014 and 015 all change the rule map, `kb_check.py` or K100, so they never run at the same time. Drafts 012 and 013 write only their own proposal. Every task also adds to the plan, the requirements and the decision log; that is merged by hand.
+
+**Smallest useful result:** 009 to 011. Every rule is then accounted for, no new mandatory rule gets in without a mechanism, and the report shows the gaps.
+
+| Milestone | Tasks | Done when |
+|---|---|---|
+| Everything accounted for | 009, 010, 011 | The report's totals equal the index, and removing any entry fails the check |
+| Conventions defined | 012, 014 | The approved texts are in the knowledge base, and a trial record for the starter is complete |
+| Verdict available | 013, 015, 016, 017 | The bypass tests named in the tasks have run, with their results stored |
+
+For each, all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it. **After these milestones nothing blocks an application yet**: that starts with step 4.
+
+| Needed | For | Who | Can work go on without it? |
+|---|---|---|---|
+| TASK-ENF-007 and 008 merged | 009, 013 | The session that builds them | Yes: 012 |
+| Approval to build each task | All | Owner | No |
+| Approval of the rule texts | 014, 015 | Owner | Yes: 009 to 011 |
+| Gateway decisions D1, D9, D10 | Gateway phase 1, which decision S5 starts beside step 1 | Owner | Yes: all tasks here |
+| GitHub repository for the starter, and whether its plan can block merges | Step 4 | Owner | Yes: all tasks here |
+
+| Risk | Likelihood | Impact | Mitigation | If it happens |
+|---|---|---|---|---|
+| The verdict says that something passes when it does not | Medium | High | Report-only; planted faults; a reviewer who looks for that first | Keep it report-only; correct and repeat the tests |
+| New duties make small changes slow | High | Medium | Drafts show the effect on past changes; LIGHT stays short | Narrow the decided rules, with the owner's approval |
+| Two sessions edit the same files | High | Medium | The order above; look at the other branches before each start | Merge one, then redo the other on top |
+| The report is mistaken for enforcement | Medium | High | It says "partly enforced" and what is missing | Correct the wording |
+| A trigger is too narrow and hides a rule | Medium | High | Row-by-row review in 009 | Add the trigger and check past changes again |
+| The approval expires before the work is done | Medium | Low | Milestones can stop after each task | Ask for a new date |
+
+No cost beyond model use, no new dependency, no personal data and no outside service are planned.
