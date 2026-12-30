@@ -1095,10 +1095,7 @@ def main():
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     if a.self_test:
-        from rule_verdict_test import self_test
-        probs = self_test()
-        print('\n'.join(probs) or 'self-test: every case behaved as expected')
-        return 1 if probs else 0
+        return subprocess.call([sys.executable, '-I', os.path.join(HERE, 'rule_verdict_test.py')])
     if not a.repository:
         ap.error('name the repository')
     code, o, message = verdict(a.repository, a.base, declared=a.trigger, registers=a.registers.rstrip('/'), conventions=a.conventions_record, tasks=a.task)

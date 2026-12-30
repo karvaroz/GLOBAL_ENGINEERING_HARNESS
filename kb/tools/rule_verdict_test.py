@@ -885,4 +885,8 @@ def self_test(only=None):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 1:
+        found = self_test()
+        print('\n'.join(found) or 'self-test: every case behaved as expected')
+        sys.exit(1 if found else 0)
     print(json.dumps(run_case((int(sys.argv[1]), int(sys.argv[2])), sys.argv[3], sys.argv[4:])))
