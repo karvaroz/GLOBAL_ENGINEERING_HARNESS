@@ -571,7 +571,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`check_supabase.py`](kb/tools/check_supabase.py) | Static Supabase checks | Only the `--json` file you name |
 | [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory and recommended rules that apply to a project or a change, and which have a check | No |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
-| [`gen_rule_index.py`](kb/tools/gen_rule_index.py) | Generate the index of every rule and completion criterion, or check it | `kb/policy/rule-index.json`; nothing with `--check` |
+| [`gen_rule_index.py`](kb/tools/gen_rule_index.py) | Generate the index of every rule and completion criterion, check it, or report how the rules are proved | `kb/policy/rule-index.json`; nothing with `--check` or `--report` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
 | [`run_session.py`](kb/tools/run_session.py) | Run and record a headless Claude Code session | Yes, to `--notes` |
 | [`run_cleanup.py`](kb/tools/run_cleanup.py) | Track and remove a run's temporary resources | Removes only with `--apply` |
@@ -607,6 +607,14 @@ python3 -I kb/tools/rule_report.py /path/to/project --base main --trigger new-be
 ```
 
 `rule_report.py` finds triggers from the changed files. Declare the ones that files cannot show, such as `bug-fix`, with `--trigger`. With `--base`, its section "Marked rules" has one row for each trigger to answer, and says whether the change touches the text that raised it. Without `--base` it looks at the whole project. `--base` takes a branch, `HEAD` or a commit ID, with `~` or `^` if needed. In a clone without a local `main`, use `origin/main`. Write a tag in full, such as `refs/tags/v1`. It reads no test results, so it never says that a rule is satisfied and its status is always "partly enforced". Check its lists of triggers not raised and paths not explained, because a pattern can miss something.
+
+See how the rules are proved, by class and by domain, and what is missing:
+
+```bash
+python3 -I kb/tools/gen_rule_index.py --report
+```
+
+The report counts rules and checks of the harness. It says nothing about whether a project meets a rule.
 
 Preview a recorded session without starting it:
 
@@ -820,7 +828,7 @@ The placeholder exists because parallel branches would otherwise claim the same 
 | To add | Also do |
 |---|---|
 | A rule | Use the next free ID in its one home document; include every field. It also needs a row in `kb/policy/rule-proof-map.csv`; a mandatory one also needs what K001 section 3.2 lists. Then run `gen_rule_index.py` |
-| A document | Register its `K###` in `catalog.json` |
+| A document | Register its `K###` in `catalog.json`. A document with rules also needs its domain in `kb/policy/domains.csv` |
 | A profile or playbook | Start from K061 or K081 |
 | An allowed value | Update `vocabularies.json`, the K013 text and `common.defs.schema.json` together |
 | A schema constraint | Add a valid fixture and an invalid one that breaks only that constraint |

@@ -18,8 +18,11 @@
   "affected_files": [
     "kb/tools/gen_rule_index.py",
     "kb/policy/domains.csv",
+    "kb/policy/rule-index.json",
+    "kb/07-checks/check-catalog.md",
+    "discovery/registers/evidence/bypass-test-runs.csv",
+    "discovery/registers/evidence/TASK-ENF-011-bypass-E1.md",
     "discovery/registers/evidence/TASK-ENF-011-coverage-report.md",
-    "kb/tools/kb_check.py",
     "README.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
@@ -47,10 +50,14 @@
     "Numbers may be read as proof of quality; the first line of the report says what they do not show"
   ],
   "regression_risk": "Low: read-only output",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ]
 }
