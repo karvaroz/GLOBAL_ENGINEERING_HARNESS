@@ -532,6 +532,9 @@ def report_cases(copy, root, today, text, put, problems):
         said, errs = printed(bad)
         if not errs or '0 of 2 have been run' not in said:
             problems.append(f'report: a run with {name} was accepted')
+    here('discovery/registers/waivers/w2.json', '{"id": "WVR-T-2"}')
+    if not printed(good)[1]:
+        problems.append('report: a waiver without its fields was passed over')
 
 
 def self_test(kb=os.path.dirname(HERE)):
@@ -698,6 +701,7 @@ def self_test(kb=os.path.dirname(HERE)):
         plant('rule text copied into a data file', MECHANISMS, '\n', f'\nGOV-PRIN-002,{ten}?,,,\n', 1, 'ten words of its text')
         report_cases(copy, root, today, text, put, problems)
         plant('document without a domain', DOMAINS, '\nK010,', '\nK998,', 1, 'K010: no domain')
+        plant('domain of an unknown document', DOMAINS, '\nK010,', '\nK998,Nowhere\nK010,', 1, 'K998: row in domains.csv')
         plant('document with two domains', DOMAINS, '\nK010,', '\nK011,Twice\nK010,', 1, 'K011: more than one row')
         os.remove(os.path.join(copy, INDEX))
         expect('index missing', 2, 'NOT_RUN')
