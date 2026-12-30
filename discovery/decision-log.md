@@ -2334,5 +2334,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Trial after building | The 24 changes, run again in temporary copies: the rule lists equal those of the proposal. Three differ from D-125, most in a deployment change (30 to 17 marked rules). On the project with task records, "no task covers" stays on the 6 changes with a real gap |
 | Tests | Self-tests of the three programs. 134 faults planted in copies, all caught: 54 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
 | Versions | K100 2.23.0 (MINOR) |
+| Known false warning | CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes |
 | Limits | A picture or text file that a website publishes from `docs/` is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |

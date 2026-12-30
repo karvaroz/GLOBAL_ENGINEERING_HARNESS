@@ -46,4 +46,8 @@ The change is one shared list of evidence file types, one new read-only option o
 
 For `auth`, only the owner can rule out the facet (GOV-DOD-007). The owner is asked to confirm it with the merge.
 
+## Warning explained
+
+CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes.
+
 No rule has the result PROOF_NOT_AVAILABLE, and none is due at a later step.
