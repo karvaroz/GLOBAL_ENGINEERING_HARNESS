@@ -85,7 +85,7 @@
     },
     {
       "kind": "command_output",
-      "ref": "rule_verdict.py --self-test, at 342169e, 2026-12-30",
+      "ref": "rule_verdict.py --self-test, at 7ef5827, 2026-12-30",
       "environment": "local",
       "description": "Every case behaved as expected"
     },
@@ -103,7 +103,7 @@
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py, all parts, at 342169e, 2026-12-30",
+      "ref": "kb_check.py, all parts, at 7ef5827, 2026-12-30",
       "environment": "local",
       "description": "29 pass, 0 fail, 2 warnings that were there before"
     },
@@ -111,7 +111,7 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-016-static-analysis.json",
       "environment": "local",
-      "description": "Semgrep at 342169e: three results, all settled"
+      "description": "Semgrep at 7ef5827: three results, all settled"
     }
   ]
 }
