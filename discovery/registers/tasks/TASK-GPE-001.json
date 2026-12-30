@@ -78,7 +78,7 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 7dde4d3",
+      "ref": "discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 858690c",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-GPE-001-rule-results.md"
     },
@@ -171,7 +171,7 @@
     {
       "item": "U13 Report of applicable rules attached",
       "status": "MET",
-      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 7dde4d3; reproduced by the reviewer at 1e585ef"
+      "note": "Report: discovery/registers/evidence/TASK-GPE-001-rule-report.md, made at 858690c; the one made at 7dde4d3 was reproduced by the reviewer at 1e585ef"
     },
     {
       "item": "FEATURE extra: documented criteria and automated tests for them",

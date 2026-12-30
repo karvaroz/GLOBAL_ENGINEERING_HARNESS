@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-GPE-001-rule-report.md) was made at commit `7dde4d3`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-GPE-001-rule-report.md) was made at commit `858690c`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base refs/remotes/origin/main --trigger new-behaviour --trigger delegation
 
