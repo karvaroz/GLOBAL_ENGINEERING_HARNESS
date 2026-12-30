@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.0
+version: 1.4.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010]
 related: [K051]
-sources: [C021, decision-log D-08 D-09, decision-log D-116, decision-log D-117, decision-log D-127]
+sources: [C021, decision-log D-08 D-09, decision-log D-116, decision-log D-117, decision-log D-127, decision-log D-139]
 supersedes: []
 ---
 
@@ -29,6 +29,8 @@ This document resolves CF-09. The sources make four competing SSOT claims: D05 �
 | Project architecture, diagrams, ADRs | `docs/architecture/` (ADRs in `docs/architecture/decisions/`) | D11 §14 blueprint as "SINGLE SOURCE OF TRUTH" |
 | Work status and tasks | `docs/registers/` task register / backlog | D10 §11 "single source of truth for engineering progress" |
 | Findings (all domains) | `docs/registers/` findings register | — |
+| Material supplied for a new product, and what became of each statement | `docs/input/`, `docs/engineering/source-register.md` (REQ-ENG-011) | — |
+| Product definition and state of its delivery | `docs/engineering/project-overview.md` (K119) | — |
 | Requirements and traceability | `docs/qa/` traceability and requirement records | D07 §13 |
 | Risks, dependencies, technical debt, decision index | `docs/registers/` | D02 §11 |
 | Waivers | `docs/registers/waivers.md` | D05 §13 |

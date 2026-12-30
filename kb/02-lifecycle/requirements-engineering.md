@@ -6,12 +6,12 @@ domains: [REQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-30
 depends_on: [K012, K013, K016]
 related: [K021, K022, K023, K039, K045, K076, K077, K093]
-sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, D07 §4, D08 §3 A06, D13 §3, discovery/missing-coverage.md GAP-REQ, discovery/missing-coverage.md GAP-STORY]
+sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, D07 §4, D08 §3 A06, D13 §3, discovery/missing-coverage.md GAP-REQ, discovery/missing-coverage.md GAP-STORY, decision-log D-139]
 supersedes: []
 ---
 
@@ -168,3 +168,16 @@ Write a security requirement as a property of the system, in the form "The syste
 - **Enforceability:** E-JUDG
 - **Checks:** —
 - **Note:** Complements REQ-ENG-006 (statement quality). Also keeps CC BY-SA 4.0 text out of project records (D4). Approved by Karina Vargas Rios on 2026-11-18 (D-60, GAP-SECREQ approval pack).
+
+### REQ-ENG-011 · MUST
+
+When a new product or module is specified from supplied material (ideas, notes, documents, sketches, spreadsheets), keep a source register. It lists each document once, with an ID `SRC-<nnn>`, its location, the date received and a hash of the original, or the reason it could not be read. It lists each statement in the material that says what the product must do, be or avoid, or that limits it, with an ID `SRC-<nnn>-S<nn>` and its place in the document. Each statement has exactly one outcome (K013 `statement_outcome`) before the design is approved. Only the owner decides that a statement is DEFERRED or REJECTED. A requirement names the statements it comes from in `source_ref`.
+
+- **Concepts:** C271
+- **Sources:** discovery/greenfield-playbook-pack.md; decision-log D-139
+- **Origin:** new
+- **Status:** approved
+- **Verification:** The source register has an outcome for every statement; a reviewer who did not write it picks passages from the originals and finds each one in the register, and follows REQUIREMENT outcomes to the requirement.
+- **Enforceability:** E-STRUCT
+- **Checks:** —
+- **Note:** Approved by the KB maintainer (D-139).

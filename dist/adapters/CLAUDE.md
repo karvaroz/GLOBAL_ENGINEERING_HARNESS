@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 00734fc2f22100f5 -->
+<!-- fingerprint: adbd58a36f5fb2b7 -->
 
 # Claude Code adapter
 

@@ -95,3 +95,12 @@ K085,2,6b8f44a7d1e8a0aa,every entry decided because of a,GOV-COMP-002 LEGAL-OBL-
 K085,3,469e1518e6d85f7e,every k095 row has method and,GOV-COMP-003,the schema does not require both fields
 K085,4,92cdfdc63dc26f6a,entries without a rule outside the,GOV-COMP-001 GOV-COMP-002,listing the entries without a rule or outside the level
 K085,5,2b340d85f074fe21,the report states its limits and,GOV-EVID-010 LEGAL-OBL-002 GOV-PRIN-020,
+K119,1,67d60893300a3da0,every supplied document is in the,REQ-ENG-001 REQ-ENG-011,
+K119,2,8406082874229856,every statement in the source register,REQ-ENG-011,
+K119,3,72e3d2b74612f534,the owner confirmed the product definition,REQ-ENG-005,the scope confirmation itself
+K119,4,12fddfd041bf879a,each technology of the chosen stack,gap,all of it
+K119,5,23f853020f02e526,the design the tasks and the,GOV-AUTH-012 GOV-AUTH-004 GOV-AUTH-006,
+K119,6,dc9a6539ef152cf8,every task of the release is,REL-DEPLOY-001,
+K119,7,f6cc59e4ee94f5a1,the product as a whole was,AI-VERIFY-001 GOV-TRC-002,an assessment of the product as a whole
+K119,8,3caa847c46fe9933,each release gate has a result,QA-REL-001,
+K119,9,5be5772c510f0f3f,the coverage chain shows for each,GOV-TRC-001 GOV-TRC-003 REQ-ENG-011,one table that shows the whole chain

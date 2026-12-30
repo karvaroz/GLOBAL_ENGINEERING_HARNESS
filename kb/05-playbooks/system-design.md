@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 5.0.0
+version: 6.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K093, K099]
 related: [K077, K078, K080, K082, K084, K088, K114, K049, K052, K055]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114, decision-log D-139]
 supersedes: []
 ---
 
@@ -105,11 +105,13 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ## Procedure
 
+For a new product, K119 runs steps 0 to 2 first, then has the profiles and standards chosen, and then runs steps 3 to 8. Otherwise work through them without that interruption; the profile check of K084 step 4 still applies.
+
 Work through the steps in this order: each step uses the ones before it (D-64). Security, UX and performance are cross-cutting: at every step, note what they require of that step, not only at their own step.
 
 | Step | Work | Output (template) |
 |---|---|---|
-| 0 | **Requirements.** Take them from the request and the project's documents (REQ-ENG-005), with measurable acceptance criteria (REQ-AC-001) and the roles, edge cases, failures and exclusions. Label what you propose yourself. Ask now only about an open question that would change the design; list the rest for step 8. Skip this step when approved requirements cover the scope. | K093 records in `docs/qa/requirements-traceability.md` |
+| 0 | **Requirements.** For a new module specified from supplied documents, first make the source register (REQ-ENG-011) with stage 1 of K119, and give each statement its outcome here. Take the requirements from the request and the project's documents (REQ-ENG-005), with measurable acceptance criteria (REQ-AC-001) and the roles, edge cases, failures and exclusions. Label what you propose yourself. Ask now only about an open question that would change the design; list the rest for step 8. Skip this step when approved requirements cover the scope. | K093 records in `docs/qa/requirements-traceability.md` |
 | 1 | **Domain model.** Entities, their relationships and owners, business rules, workflows and state transitions (each state, what moves it, who may move it), edge cases and failure scenarios (REQ-AC-006). | `docs/design/domain-model.md` (K099 T6) |
 | 2 | **Architecture.** Style and boundaries (frontend, backend, services, modules and their dependencies), integrations, and the performance and scale assumptions the requirements set (K046), with the capacity estimate (PERF-ENG-008) recorded in a "Capacity estimate" section of `docs/design/domain-model.md` before the ADRs that depend on it. Where the requirements say nothing about load, record that as an outstanding question (REQ-ENG-007); do not invent a load target, and label any assumed input `ASSUMPTION` (PERF-ENG-008). Where BE-ENG-006 applies, state the behaviour above capacity in the same section. Record each significant decision as an ADR (ARC-ADR-001); where a decision matches a K114 entry, the ADR names the entry and the options it rejected. A write that spans several stores or services names its consistency mechanism (ARC-DES-012). In brownfield-feature mode, start from the existing architecture (K078) and keep its stack unless ARC-DES-010 is met. | ADRs in `docs/architecture/decisions/` (K098) |
 | 3 | **Data model.** Tables or collections with keys, constraints, indexes and the trigger for each index, audit fields, retention (PRIV-DATA-002) and the access rule for each table, following the project's database conventions (DB-ENG-005, DB-ENG-006). Name the migration and rollback approach (REL-DEPLOY-005). | `docs/design/data-model.md` (K099 T7) |
