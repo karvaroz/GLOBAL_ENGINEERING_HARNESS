@@ -1,6 +1,6 @@
 # Proposal: fewer false warnings, shorter lists, and a warning for outdated instructions
 
-**Prepared:** 2026-12-30 · **Applies to:** `main` at 072346c (D-125) · **Status:** approved on 2026-12-30 (APR-ENF-013); built as TASK-ENF-007 and TASK-ENF-008 · **Decision ID:** D-128 for fixes 1 and 3; fix 2 gets its own
+**Prepared:** 2026-12-30 · **Applies to:** `main` at 072346c (D-125) · **Status:** approved on 2026-12-30 (APR-ENF-013); built as TASK-ENF-007 and TASK-ENF-008 · **Decision ID:** D-128 for fixes 1 and 3; D-130 for fix 2
 
 ## Why
 

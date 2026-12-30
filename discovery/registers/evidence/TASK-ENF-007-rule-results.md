@@ -1,6 +1,6 @@
 # TASK-ENF-007: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-The change is one shared list of evidence file types, one new read-only option of `gen_adapters.py`, one corrected message, tests and texts. The answers are the author's proposal. An independent reviewer confirmed them at `7a4a453` (second review). The records of the merge decision came later. "Self-test" means the self-tests of `check_outputs.py`, `rule_report.py` and `gen_adapters.py`, which `kb-check` runs on every commit.
+The change is one shared list of evidence file types, one new read-only option of `gen_adapters.py`, one corrected message, tests and texts. The answers are the author's proposal. An independent reviewer confirmed them at `7a4a453` (second review), except that nobody but the author ran Gitleaks (SEC-SECRETS-002). The records of the merge decision came later. "Self-test" means the self-tests of `check_outputs.py`, `rule_report.py` and `gen_adapters.py`, which `kb-check` runs on every commit.
 
 ## Report of applicable rules
 

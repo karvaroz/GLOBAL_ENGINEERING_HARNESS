@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-019",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-008"
+  ],
+  "granted_at": "2026-12-30T11:07:20-05:00",
+  "expires_at": "2026-12-30T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Merge it\", with the line \"Today only: rules don't apply, assign D-130, recheck last lines, squash-merge\", in answer to the question \"Merge pull request 22, confirming that sign-in and legal rules don't apply to it?\". Single use. It covers the squash-merge of pull request 22. It confirms that the rules of the triggers auth and legal do not apply to that pull request. granted_at is the system clock when this record was written, because the message time was not available."
+}

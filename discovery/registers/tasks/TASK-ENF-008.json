@@ -22,14 +22,22 @@
     "kb/05-playbooks/implementation-and-verification.md",
     "kb/06-schemas/report-templates.md",
     "kb/07-checks/check-catalog.md",
-    "kb/policy/rule-proof-map.csv",
     "README.md",
     "docs/engineering/implementation-plan.md",
     "docs/qa/requirements-traceability.md",
     "discovery/decision-log.md",
-    "discovery/registers/tasks/TASK-ENF-008.json"
+    "discovery/registers/tasks/TASK-ENF-008.json",
+    "kb/tools/gen_adapters.py",
+    "kb/tools/check_outputs.py",
+    "discovery/registers/tasks/TASK-ENF-007.json",
+    "discovery/registers/evidence/TASK-ENF-007-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-008-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-008-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-008-planted-faults.json",
+    "discovery/registers/approvals/APR-ENF-019.json",
+    "discovery/report-fixes-pack.md"
   ],
-  "proposed_solution": "Fix 2 of discovery/report-fixes-pack.md, with the two rule texts as approved.",
+  "proposed_solution": "Fix 2 of discovery/report-fixes-pack.md. The two rule texts are used word for word, with no difference from the pack. The pack left the wording of U12, both Verification lines, K082 and K099 open (\"change to match\"); the decision log lists these places. Also what the review of TASK-ENF-007 left open: three tests, one help text, two sentences in its record.",
   "acceptance_criteria": [
     "The report has one row for each raised trigger with its marked rules, where it was found, and whether that is in changed text or only in text the change does not touch",
     "The report lists the marked rules whose trigger was not raised",
@@ -37,14 +45,15 @@
     "GOV-DOD-007 and GOV-DOD-008 have the approved texts, and U12, K082 and K099 match"
   ],
   "tests": [
-    "rule_report.py self-test"
+    "rule_report.py, gen_adapters.py and check_outputs.py self-tests",
+    "The 24 past changes of the trial, in temporary copies"
   ],
-  "validation_command": "python3 -I kb/tools/rule_report.py --self-test",
+  "validation_command": "python3 -I kb/tools/kb_check.py",
   "risks": [
     "A reason shared by a whole row can hide a rule that does apply"
   ],
   "regression_risk": "Medium: two rule texts change",
-  "work_status": "READY",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-001",
   "approval_id": "APR-ENF-013",
   "owner": "implementing agent",
@@ -53,5 +62,104 @@
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
   "interface_change": "NONE",
-  "request_ref": "discovery/report-fixes-pack.md"
+  "request_ref": "discovery/report-fixes-pack.md",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-008-rule-report.md, made at cc2f9ec",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-008-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "48 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-008-planted-faults.json",
+      "environment": "local",
+      "description": "48 caught; the 153 of TASK-ENF-007 were run again, all caught"
+    },
+    {
+      "kind": "command_output",
+      "ref": "24 past changes of two projects, run again in temporary copies, 2026-12-30",
+      "environment": "local",
+      "description": "The same rules as the report of main at 72494dc on every change; 10.9 and 9.5 rows on average instead of 43 and 38 marked rules"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "The first review found criterion 1 not met: a wrong \"no\" for text that cannot be read exactly. The reviewer confirmed the fix at 8beea41 and found criteria 2 to 4 met. For criterion 3 the reviewer read the code and ran the self-test; the 24 past changes were run by the author only, because the projects are private"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-013; DESIGN-ENF-001"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1de58dc: general pass approve, security pass approve; also at 8beea41. The first review, at d0318e2, had requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1de58dc: verified, with own runs, own planted faults and random edits in a copy"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 22 at 1de58dc; the reviewer ran kb_check.py: 27 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1de58dc: nothing of D-129 or of this task lost in the merge. No rule leaves the report"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Review: no relaxation beyond the approved texts of GOV-DOD-007 and GOV-DOD-008"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks on the branch: no leaks, run by the author and by the reviewer"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K014, K082, K099, K100, README, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, approvals"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Decision-log row Limits; K100"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-008-rule-results.md. Independent AI reviewer, separate read-only session, at 1de58dc: all 63 marked rules are answered once. PASSED: SEC-SECRETS-002, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001. Analysis complete: REQ-ENG-003, BE-ENG-001. NOT_APPLICABLE: 56; auth and legal were ruled out by the owner (APR-ENF-019). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-008-rule-report.md, made at cc2f9ec. Independent AI reviewer, separate read-only session, at 1de58dc: a new run differs only in folder and branch names. No program changed since"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Self-tests of rule_report.py, gen_adapters.py and check_outputs.py"
+    }
+  ]
 }

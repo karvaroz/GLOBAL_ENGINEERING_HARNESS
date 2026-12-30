@@ -1,0 +1,10 @@
+{
+  "id": "APR-JS-001",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-JS-001"
+  ],
+  "granted_at": "2026-12-30T09:25:12-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-30 (worktree browser-js-profile). Approving words: \"Until 31 Jan 2027\", in answer to \"Do you approve the K066 rules and file changes, and until when?\". Shown with the question: the approval pack, the full text of the profile and the exact edits to existing files; and that the approval covers a new branch, a commit, its records and an independent review. granted_at is the system clock when work under the approval started, because the message time was not available. Push, pull request and merge each need the approver's separate word."
+}

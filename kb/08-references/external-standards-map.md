@@ -6,9 +6,9 @@ domains: [SEC, UX-A11Y, GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.0
+version: 1.3.1
 owner: kb-maintainer
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 depends_on: []
 related: [K032, K044, K057, K072, K073, K085, K086]
 sources: [decision-log D-17, outdated-content.md §6, wstg v4.2 checklist/checklist.json, decision-log D-82, decision-log D-84, OWASP/Top10 commit 3a31f35, OWASP/CheatSheetSeries commit 9b44ea2, decision-log D-117]
@@ -687,4 +687,4 @@ D06 §2 names a "Secure SDLC" without a framework (OUT-10). No external SDLC fra
 | SEC-SUPPLY-005 | Software_Supply_Chain_Security |
 | SEC-SUPPLY-007 | Dependency_Graph_SBOM |
 | AI-LLMSEC-001…010 (K054) | AI_Agent_Security, LLM_Prompt_Injection_Prevention, MCP_Security, Secure_Coding_with_AI |
-| Profiles | K065 Next.js: Nextjs_Security, React_Security, Nodejs_Security, NPM_Security · K063 PHP/Composer: PHP_Configuration, Laravel, Symfony · K062 GitHub Actions: GitHub_Actions_Security · K060 Supabase/PostgreSQL: Database_Security |
+| Profiles | K065 Next.js: Nextjs_Security, React_Security, Nodejs_Security, NPM_Security · K066 browser JavaScript: DOM_based_XSS_Prevention, Cross_Site_Scripting_Prevention, Content_Security_Policy, Cross-Site_Request_Forgery_Prevention, HTML5_Security, Session_Management, Third_Party_Javascript_Management, Unvalidated_Redirects_and_Forwards · K063 PHP/Composer: PHP_Configuration, Laravel, Symfony · K062 GitHub Actions: GitHub_Actions_Security · K060 Supabase/PostgreSQL: Database_Security |

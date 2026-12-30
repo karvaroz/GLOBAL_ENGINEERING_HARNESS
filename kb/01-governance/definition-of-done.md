@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.1
+version: 4.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130]
 supersedes: []
 ---
 
@@ -23,7 +23,7 @@ D05 names a Definition of Done twice (§4 #22, §11 "Establish a clear Definitio
 
 The work-status lifecycle (GOV-VOC-005) already says **when** a task may move to VERIFIED and DONE. This document says **what must be true** first: a universal checklist for every task, plus extra items per `task_type` (K013).
 
-Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-124).
+Rules 001 to 006 are `origin: new` and were approved by Karina Vargas Rios on 2026-11-17 (D-34). GOV-DOD-007 and GOV-DOD-008 are `origin: decision` and were approved on 2026-12-29 (D-122), and GOV-DOD-009 on the same day (D-124). The wording of GOV-DOD-007 (rules left out) and GOV-DOD-008 (where results are listed) was changed on 2026-12-30 (D-130).
 
 ## How the checklist relates to other rules
 
@@ -44,7 +44,7 @@ Most checklist items are not new obligations. They point to the rule that alread
 | U9 | Documentation updated in the same change | GOV-SSOT-003 |
 | U10 | Registers updated in place (findings, decisions, waivers, debt) | GOV-PRIN-019 |
 | U11 | Limitations and unverified items are reported | GOV-PRIN-020 |
-| U12 | Application changes: each marked rule has a result that lets the task advance, or is due at a later step. The item's note lists by ID every rule whose result is not PASSED, with the reason, and every rule due later | GOV-DOD-007, GOV-DOD-008 |
+| U12 | Application changes: each marked rule has a result that lets the task advance, or is due at a later step. The item's note links the results file, lists by ID every rule that is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later, and says how many are NOT_APPLICABLE | GOV-DOD-007, GOV-DOD-008 |
 | U13 | Application changes: a complete report of applicable rules is attached, and its open points are answered | GOV-DOD-009 |
 
 ### Extra items per task type
@@ -138,7 +138,7 @@ An application is anything that runs or is delivered: a program, script, functio
 - **Condition.** For a "result must pass" rule, the pass condition that K058 states is true for everything the change adds, alters or newly exposes, or whose behaviour, protection or truth it can affect. For a new application, it is true for the whole application.
 - **Evidence.** It is recorded by rule ID and commit (GOV-EVID-001), and a reviewer who is not the author confirms it (GOV-AUTH-011).
 - **Owner.** When a rule applies through the `auth` or `legal` facet (K084) and its proof includes a review, the reviewer reports and the owner decides, once for the whole group. This holds for PROOF_NOT_AVAILABLE too.
-- **Rules left out.** Each marked rule that is left out or NOT_APPLICABLE is listed with its reason, and a reviewer who is not the author confirms it (GOV-EVID-008). Rules left out because the same trigger was not raised may share one reason. Only the owner rules out a whole facet that was declared or that the diff touches. When it is unclear whether a rule applies, it applies.
+- **Rules left out.** Each marked rule that is left out or NOT_APPLICABLE is listed with its reason, and a reviewer who is not the author confirms it (GOV-EVID-008). Rules left out because the same trigger was not raised, or does not apply although it was raised, may share one reason. Only the owner rules out the `auth` or `legal` facet when it was declared or when the diff touches it. The diff does not touch a facet that the report finds only in text that the change leaves as it was, unless the change affects its behaviour or protection. A reviewer who is not the author confirms every other facet that is ruled out. When it is unclear whether a rule applies, it applies.
 - **Breach.** A condition that is not true is a breach. It is fixed, or covered by a waiver where K015 allows one.
 
 A pass condition never narrows its rule: where the rule text asks for more, the rule text decides. GOV-DOD-008 says what each result means for the task.
@@ -149,7 +149,7 @@ In an audit or other read-only work, the literal reading of these rules stays: t
 - **Sources:** docs/design/rule-enforcement.md §7; discovery/rule-enforcement-pack.md; decision-log D-120
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** The task or its report gives, for each marked rule, the result with its evidence, the later step at which it is due, or the reason why it was left out; the reviewer compares the list with the rule map and the diff.
+- **Verification:** The task or its report gives, for each marked rule, the result with its evidence, the later step at which it is due, or the reason why it was left out; the reviewer compares the list with the rule map, the section "Marked rules" of the report (GOV-DOD-009) and the diff.
 - **Enforceability:** E-JUDG
 - **Checks:** —
 
@@ -168,7 +168,7 @@ Each rule in the scope that K100 states gets one `rule_result` (K013) when it ap
 - A rule can have several parts. Its result is that of its worst part, in this order: FAILED; then NOT_RUN, BLOCKED or INCONCLUSIVE; then PROOF_NOT_AVAILABLE; then PASSED. A NOT_APPLICABLE part is left out of this order and listed. Every part that is not PASSED is named.
 - A result that is due at a later step does not stop the task from being VERIFIED. The task, its report and the pull request list the rule by ID as due at that step, never as passed. A breach that is already known is FAILED now, also when the result is due later, and it stops the task.
 - "No" holds until the cause is resolved, or a waiver that K015 allows covers the rule. When the reviewer's answer is that the rule is not met, the result is FAILED.
-- Every result other than PASSED is listed by rule ID in the task, its report and the pull request before the merge is decided. NOT_APPLICABLE and PROOF_NOT_AVAILABLE are listed with their reason.
+- Every result other than PASSED is listed by rule ID, with its reason, in one results file, before the merge is decided. The task and the pull request link to that file. They also list by ID every rule that is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later, and say how many are NOT_APPLICABLE.
 - PROOF_NOT_AVAILABLE is never counted, shown or summarized as passed, met or verified. A test that the task could write and run now is not unavailable: it is NOT_RUN.
 - For a rule that GOV-DOD-007 does not cover, a REPORTING area shows NOT_RUN, BLOCKED and INCONCLUSIVE without stopping the task. The other rows apply.
 - REPORTING relaxes nothing. A check that K100 lists as blocking, the project's own merge gate and every human approval gate keep blocking.
@@ -178,7 +178,7 @@ Each rule in the scope that K100 states gets one `rule_result` (K013) when it ap
 - **Sources:** docs/design/rule-enforcement.md §6 and §9; discovery/rule-enforcement-pack.md; decision-log D-120
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** The rule IDs whose result is not PASSED or is due later are the same in the task, the report and the pull request, and no summary counts them as passed; K100 gives the state of each area.
+- **Verification:** One results file lists every rule whose result is not PASSED, with its reason; the task and the pull request link it, list the same open rule IDs and the same number of NOT_APPLICABLE rules, and no summary counts them as passed; K100 gives the state of each area.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
 
