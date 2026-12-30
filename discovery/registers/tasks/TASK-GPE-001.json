@@ -122,7 +122,7 @@
     {
       "item": "U3 Reviewed by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: general pass and security pass approve. The first review, at c480871, had asked for changes; all ten findings are resolved"
+      "note": "Independent AI reviewer, separate read-only session, at 1e585ef: general pass and security pass approve. The first review, at c480871, had asked for changes; all ten findings are resolved. Last commits before the merge approved at b7239d9"
     },
     {
       "item": "U4 Verified by someone else",
@@ -184,5 +184,6 @@
     "independent AI reviewer in a separate read-only session (2026-12-30)"
   ],
   "reviewer": "independent AI reviewer in a separate read-only session (2026-12-30)",
-  "review_outcome": "APPROVE"
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED"
 }
