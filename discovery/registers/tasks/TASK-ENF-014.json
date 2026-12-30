@@ -12,10 +12,18 @@
     "REQ-ENF-014"
   ],
   "depends_on": [
+    "TASK-ENF-009",
     "TASK-ENF-010",
     "TASK-ENF-012"
   ],
   "affected_files": [
+    "kb/01-governance/ssot-registry.md",
+    "kb/03-standards/documentation.md",
+    "kb/04-profiles/github-actions.md",
+    "kb/04-profiles/vercel.md",
+    "kb/04-profiles/claude-code.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/08-references/tooling-catalog.md",
     "kb/03-standards/code-quality-and-maintainability.md",
     "kb/03-standards/architecture-and-system-design.md",
     "kb/03-standards/backend-engineering.md",

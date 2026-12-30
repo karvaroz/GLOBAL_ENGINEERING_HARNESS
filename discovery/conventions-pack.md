@@ -16,7 +16,10 @@ Nothing in `kb/` has changed. TASK-ENF-014 applies the approved texts, word for 
 | C6 | An internationalization standard (K059: UX-I18N-001 to 005) | Three new MUST rules, two SHOULD | Approve |
 | C7 | Format of the record, one report-only check, and the steps in the playbooks that use them | Playbook steps, one schema, one check | Approve; C1 needs it |
 
-C2, C3, C4 and C6 can be approved or rejected alone. C5 needs C4.
+**What depends on what:** C1 and C7 go together. C2, C3, C4 and C6 build on C1, and each can be rejected without affecting the others. C5 needs C4.
+
+- If C1 is rejected, C2 and C3 lose their sentence about the conventions record, and C4 to C7 come back as a new draft.
+- If C6 is rejected, the K059 entries, the `locale` field and the `several-languages` trigger are dropped.
 
 **Count if all are approved:** 504 rules become 511: 442 MUST become 449, and 62 SHOULD stay 62 (two leave, two arrive).
 
@@ -26,7 +29,8 @@ C2, C3, C4 and C6 can be approved or rejected alone. C5 needs C4.
 - **Existing project:** the record describes what most of its code already does. Nothing is moved or renamed. Old code that differs is not a breach; only new and changed code is checked.
 - **Small fix in old code:** only the changed lines count. It never forces a move or a rename.
 - **When it starts:** at connection to the harness (K080). A project that is already connected needs the record before its next FEATURE or REFACTOR task. A defect or security fix never waits for it.
-- **Small repository:** a topic that does not apply takes one line with its reason. A repository without an application needs no record.
+- **Small repository:** it needs a record too, because GOV-DOD-007 counts scripts, workflows and configuration as applications. Topics that do not apply are marked so, and may share one reason. A repository with documents only needs no record.
+- **This harness repository** needs one as well, for `kb/tools/`. It can link to K001 for names and layout.
 
 ## 3. C1: the conventions record
 
@@ -41,11 +45,11 @@ C2, C3, C4 and C6 can be approved or rejected alone. C5 needs C4.
 > - its source: the existing code, a profile or the owner;
 > - how it is checked: a command that the project defines, or "review" when no tool can check it.
 >
-> Where another document of the project already holds the convention, or another rule asks for one, the entry links to it and does not repeat it (GOV-SSOT-001, GOV-SSOT-002). A topic that does not apply is marked NOT_APPLICABLE with a reason.
+> Where another document of the project already holds the convention, or another rule asks for one, the entry links to it and does not repeat it (GOV-SSOT-001, GOV-SSOT-002). A topic that does not apply, to the repository or to some of its paths, is marked NOT_APPLICABLE with a reason. Several topics may share one reason.
 >
-> In an existing project, the record describes what most of the code already does, with evidence. Where the code has no main pattern, the owner chooses. In a new project, a topic starts from the default of the technology's profile, and the owner may choose otherwise. The owner approves the record, and later each change to it.
+> In an existing project, the record describes what most of the code already does, with evidence. Where the code has no main pattern, the owner chooses. In a new project, a topic starts from the default of the technology's profile, and the owner may choose otherwise. Where there is no profile, or it has no default, the owner chooses. The owner approves the record, and later each change to it.
 >
-> A new project has the record before its first implementation task. An existing project has it when it is connected to the harness (K080), or, if it already is, before its next FEATURE or REFACTOR task.
+> A new project has the record before the first task that adds application code. An existing project has it when it is connected to the harness (K080), or, if it already is, before its next FEATURE or REFACTOR task.
 >
 > - **Concepts:** C091
 > - **Sources:** docs/design/complete-standards-enforcement.md §6; D06§5; D10§3
@@ -54,12 +58,13 @@ C2, C3, C4 and C6 can be approved or rejected alone. C5 needs C4.
 > - **Verification:** The record validates, has all topics, its links and commands exist, and the owner's approval is recorded. In an existing project, the reviewer compares three entries with the code.
 > - **Enforceability:** E-STRUCT
 > - **Checks:** CHK-CONVENTIONS-RECORD
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 > ### CQ-CONV-002 · MUST
 >
 > New and changed code follows the project's conventions record. Conventions for folders and file names apply to files that the change adds or moves. All others apply to the lines that the change adds or alters. A change is not required to move, rename or restyle anything else; doing so needs its own reason (CQ-QUAL-007) and approval.
 >
-> When a change cannot follow a convention, the record is corrected first, with the owner's approval, or the departure is covered by a waiver (K015). The author does not decide this alone.
+> When a change cannot follow a convention, the record is corrected first, with the owner's approval, or the departure is covered by a waiver (K015). The author does not decide this alone. Where another rule accepts a recorded reason for a deviation (for example DB-ENG-005), the owner's approval is still needed.
 >
 > - **Concepts:** C091
 > - **Sources:** docs/design/complete-standards-enforcement.md §6; CQ-QUAL-005; CQ-QUAL-007
@@ -68,6 +73,7 @@ C2, C3, C4 and C6 can be approved or rejected alone. C5 needs C4.
 > - **Verification:** The commands named in the record pass for the change. For each entry checked by "review", the reviewer names the convention and says whether the changed files follow it.
 > - **Enforceability:** E-TOOL
 > - **Checks:** CHK-LINT-FORMAT-TYPES, CHK-DEP-BOUNDARIES
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 ### Convention topics (table in K031, binding through CQ-CONV-001)
 
@@ -106,9 +112,9 @@ Why: without this record, "wrong folder" and "forbidden import" have nothing to 
 | Today | Proposed |
 |---|---|
 | SHOULD | **MUST** |
-| "Define one error-handling strategy for the backend and follow it everywhere: how errors are classified (for example invalid input, failed dependency, internal fault), what each class returns to the caller, and what is logged." | "Define one error-handling strategy for the backend: how errors are classified (for example invalid input, failed dependency, internal fault), what each class returns to the caller, and what is logged. **New and changed code follows it. An existing backend starts from what most of its code does; older code that differs is listed as technical debt (CQ-DEBT-001). The conventions record links to the strategy, which exists from the same moment (CQ-CONV-001). A project without a backend marks this rule NOT_APPLICABLE.**" |
+| "Define one error-handling strategy for the backend and follow it everywhere: how errors are classified (for example invalid input, failed dependency, internal fault), what each class returns to the caller, and what is logged." | "Define one error-handling strategy for the backend: how errors are classified (for example invalid input, failed dependency, internal fault), what each class returns to the caller, and what is logged. **New and changed code follows it. An existing backend starts from what most of its code does; older code known to differ is listed as technical debt (CQ-DEBT-001). The conventions record links to the strategy, which exists from the same moment (CQ-CONV-001). A project without a backend marks this rule NOT_APPLICABLE.**" |
 
-"Follow it everywhere" is replaced on purpose: as a MUST, it would put every existing backend in breach on the first day.
+"Follow it everywhere" is replaced on purpose: as a MUST, it would put every existing backend in breach on the first day. The rule does not ask for a search through all old code.
 
 ## 6. C4: GOV-PROF-002 (K061, MAJOR)
 
@@ -146,7 +152,7 @@ Next.js "is unopinionated about how you organize and colocate your project files
 | 4 Component organization | A component used by one route stays beside it, in a private folder such as `_components`. It moves to `src/components/` when a second route uses it | Proposed; private folders are a Next.js feature |
 | 5 Layer boundaries | `src/server/` files import `server-only`. Client files never import from `src/server/` | FE-NEXT-001, FE-NEXT-002 |
 | 6 Imports | Alias `@/*` for `src/*` across folders; relative paths within a folder. Checked with `import/no-restricted-paths` and `import/no-cycle`, or dependency-cruiser (K111) | Proposed; `@/*` is the default alias of `create-next-app` ([installation](https://nextjs.org/docs/app/getting-started/installation), 2026-12-04) |
-| 9 Configuration | One module reads and checks the environment; no other file reads `process.env` for application settings | Proposed; tightens SEC-NEXT-004 |
+| 9 Configuration | Two modules read and check the environment: a `server-only` one for server variables (for example `src/server/env.ts`), and one for `NEXT_PUBLIC_` variables (`src/lib/env.ts`). No other file reads `process.env` for application settings | Proposed; keeps FE-NEXT-001 and tightens SEC-NEXT-004 |
 | 10 Type safety | Same as FE-NEXT-003, plus `noUncheckedIndexedAccess` | Proposed |
 | 11 Tests | Unit tests beside the file, as `name.test.ts`; end-to-end tests in `tests/e2e/`, as `name.spec.ts` | Proposed |
 
@@ -166,11 +172,13 @@ The Supabase pages show no version or date.
 
 ### PHP / Composer (K063)
 
+The PHP-FIG pages show no date; only PER shows a version.
+
 | Topic | Default | Label |
 |---|---|---|
 | 1 Folders and files | Namespaces match folders and class names match file names, including upper and lower case ([PSR-4](https://www.php-fig.org/psr/psr-4/)). Each class has its own file ([PSR-1](https://www.php-fig.org/psr/psr-1/)) | Required by the standard, when a project adopts it |
 | | Code in `src/`, tests in `tests/`, web entry points in `public/` | Proposed. A framework's own layout wins |
-| 2 Naming | Classes in PascalCase, methods in camelCase, class constants in UPPER_CASE (PSR-1 and [PER Coding Style 3.1](https://www.php-fig.org/per/coding-style/)) | Required by the standard, when a project adopts it |
+| 2 Naming | Classes in PascalCase, methods in camelCase, class constants in UPPER_CASE (PSR-1). [PER Coding Style 3.1](https://www.php-fig.org/per/coding-style/) requires PSR-1 and adds PascalCase for enum cases | Required by the standard, when a project adopts it |
 | 5, 6 Layers and imports | No default layers. Checked with Deptrac, where the PHP version allows it | Proposed |
 | 8 Logging | A logger with the PSR-3 interface. [PSR-3](https://www.php-fig.org/psr/psr-3/) does not define an output format; OBS-MON-008 does | Proposed |
 | 10 Type safety | The PHPStan or Psalm level of CQ-PHP-001 is written in the record | Same as CQ-PHP-001 |
@@ -186,28 +194,48 @@ The Supabase pages show no version or date.
 
 > ### UX-I18N-001 · MUST
 >
-> Record which languages the application's users are offered, which one is the default, and which time zone and currencies it uses to display values. The owner decides them; one language is a valid answer. An agent does not assume them from the language of the code, the request or the user. The conventions record holds them. An application that shows nothing to people marks this rule NOT_APPLICABLE.
+> Record which languages the application's users are offered, which one is the default, and which time zone and currencies it uses to display values. The owner decides them; one language is a valid answer. An agent does not assume them from the language of the code, the request or the user. The conventions record holds them, separately for each application in the repository where they differ, and they are due when CQ-CONV-001 asks for that record. An application that shows nothing to people marks this rule NOT_APPLICABLE.
 >
+> - **Concepts:** —
+> - **Sources:** docs/design/complete-standards-enforcement.md §6
+> - **Origin:** new
+> - **Status:** approved
 > - **Verification:** The `locale` part of the conventions record is filled in and approved by the owner.
-> - **Enforceability:** E-STRUCT · **Checks:** CHK-CONVENTIONS-RECORD
+> - **Enforceability:** E-STRUCT
+> - **Checks:** CHK-CONVENTIONS-RECORD
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 > ### UX-I18N-002 · MUST
 >
 > Store a moment in time so that it means the same everywhere: in UTC, or with its offset. When the original time zone matters later, store its name too. A date without a time (for example a birthday or a due date) is stored as a date. A future local appointment is stored as local time with its time zone name. Text that shows a time makes its time zone clear when readers may be in different zones.
 >
+> This applies to what a change adds or alters. Known older cases that differ are recorded as technical debt (CQ-DEBT-001); this rule alone does not require changing them.
+>
+> - **Concepts:** —
+> - **Sources:** docs/design/complete-standards-enforcement.md §6; PostgreSQL 19 documentation, date and time types
+> - **Origin:** new
+> - **Status:** approved
 > - **Verification:** Review of new or changed date and time fields. A test stores a value, and reads and shows it with the server set to another time zone.
-> - **Enforceability:** E-JUDG · **Checks:** -
+> - **Enforceability:** E-JUDG
+> - **Checks:** —
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 > ### UX-I18N-003 · SHOULD
 >
 > Format dates, times, numbers, amounts and plurals for the reader's language with the platform's own functions, not with hand-written patterns.
 >
-> - **Verification:** Search the change for hand-written date, number or currency formatting in user-facing code.
-> - **Enforceability:** E-JUDG · **Checks:** -
+> - **Concepts:** —
+> - **Sources:** docs/design/complete-standards-enforcement.md §6; MDN, Intl
+> - **Origin:** new
+> - **Status:** approved
+> - **Verification:** Search the change for hand-written date, number or currency formatting in user-facing code, including e-mails and documents that a backend produces.
+> - **Enforceability:** E-JUDG
+> - **Checks:** —
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 > ### UX-I18N-004 · MUST
 >
-> When the recorded languages are more than one:
+> When the recorded languages of an application are more than one:
 >
 > - text shown to users is kept apart from the code, under a key;
 > - a message is translated as a whole, with named placeholders. It is never built by joining translated pieces;
@@ -215,19 +243,29 @@ The Supabase pages show no version or date.
 > - a change that adds or alters text does so in every recorded language, or lists the missing ones in its task;
 > - a missing translation shows the text of the default language, never a key or an empty space, and is reported to the developers.
 >
-> With one recorded language this rule is NOT_APPLICABLE.
+> This applies to what a change adds or alters. Known older cases that differ are recorded as technical debt (CQ-DEBT-001); this rule alone does not require changing them. With one recorded language this rule is NOT_APPLICABLE.
 >
+> - **Concepts:** —
+> - **Sources:** docs/design/complete-standards-enforcement.md §6; W3C, composite messages; Unicode CLDR, plural rules
+> - **Origin:** new
+> - **Status:** approved
 > - **Verification:** A comparison of keys and placeholders between languages finds no unlisted gap. A test removes one translation and sees the default text. The reviewer looks for joined messages.
-> - **Enforceability:** E-TOOL · **Checks:** -
+> - **Enforceability:** E-TOOL
+> - **Checks:** —
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 > ### UX-I18N-005 · SHOULD
 >
-> When the recorded languages are more than one, check the changed screens with the longest translation, and in right-to-left order when a recorded language is written that way. Text can wrap and containers can grow.
+> When the recorded languages of an application are more than one, check the changed screens with the longest translation, and in right-to-left order when a recorded language is written that way. Text can wrap and containers can grow.
 >
+> - **Concepts:** —
+> - **Sources:** docs/design/complete-standards-enforcement.md §6; W3C, text size in translation
+> - **Origin:** new
+> - **Status:** approved
 > - **Verification:** Screens captured in the longest language, and in one right-to-left language where recorded.
-> - **Enforceability:** E-JUDG · **Checks:** -
-
-All five: **Concepts** C181 · **Origin** new · **Status** approved · **Sources** docs/design/complete-standards-enforcement.md §6 and the pages below.
+> - **Enforceability:** E-JUDG
+> - **Checks:** —
+> - **Note:** Approved by the KB maintainer on *date* (*decision ID*, conventions pack).
 
 | Rule | Source, read 2026-12-30 | What it says |
 |---|---|---|
@@ -252,9 +290,9 @@ One JSON file, because a program has to read it. Fields:
 | `version` | Whole number, raised with each approved change | Yes |
 | `approval_id` | The approval record or register entry of this version | Yes |
 | `topics` | Exactly one entry for each of the 13 keys `folders`, `naming`, `modules`, `components`, `layers`, `imports`, `errors`, `logging`, `configuration`, `types`, `tests`, `documentation`, `dependencies` | Yes |
-| `locale` | `default_language` and `languages` (BCP 47 codes), `display_time_zone` (name from the IANA list, or `user`), `currencies` (ISO 4217); or `not_applicable` with a reason | Yes |
+| `locale` | A list with one entry for each application, or group of applications with the same answers. Each has `paths` and either `default_language`, `languages` (BCP 47 codes), `display_time_zone` (name from the IANA list, or `user`) and `currencies` (ISO 4217), or `not_applicable` with a reason | Yes |
 
-A topic holds a list of conventions, or `not_applicable` with a reason:
+A topic holds `not_applicable` with a reason, or a list. An item of the list is `paths` with `not_applicable` and a reason, or a convention:
 
 | Field | Content | Required |
 |---|---|---|
@@ -268,7 +306,9 @@ A topic holds a list of conventions, or `not_applicable` with a reason:
 {
   "version": 1,
   "approval_id": "APR-EXAMPLE-001",
-  "locale": { "default_language": "en", "languages": ["en"], "display_time_zone": "user", "currencies": [] },
+  "locale": [
+    { "paths": ["src/**"], "default_language": "en", "languages": ["en"], "display_time_zone": "user", "currencies": [] }
+  ],
   "topics": {
     "tests": [
       { "convention": "Unit tests sit beside the file they test, as name.test.ts",
@@ -280,6 +320,8 @@ A topic holds a list of conventions, or `not_applicable` with a reason:
 ```
 
 The example shows two topics; a real record has all 13.
+
+The approval must be valid on the day the version is approved. When it expires later, the record stays in force.
 
 ### Check: `CHK-CONVENTIONS-RECORD` in `check_outputs.py`, report-only
 
@@ -301,13 +343,15 @@ K100 lists it (MINOR). As a report-only check it blocks nothing (CICD-PIPE-005).
 | Document | Text | Version |
 |---|---|---|
 | K080, stage A | Add: "Look for the conventions that the code already follows, for each topic of K031, with evidence." | MAJOR |
-| K080, stage B | Add: "Draft the conventions record (CQ-CONV-001)." | |
+| K080, stage B | Add: "Draft the conventions record (CQ-CONV-001) as part of the approval request, not as a separate file." | |
 | K080, stage C, item K | Add: "Include the drafted conventions record; the owner approves it with the request." | |
 | K080, stage D | Add: "Add the approved conventions record." | |
 | K082, implementer step 1 | Add: "Read the project's conventions record. When a FEATURE or REFACTOR task finds none, stop and propose the task that creates it (CQ-CONV-001)." | MAJOR |
 | K082, verifier step 2 | Add: "Answer the conventions that the record marks `review` for the changed files (CQ-CONV-002)." | |
 | K084, facet `ui` | "K043, K044" becomes "K043, K044, **K059**" | MAJOR |
 | K084, facet `data` | "K041, K034" becomes "K041, K034; **also K059 for dates and times**" | |
+| K084, facet `api` | "K040, K035" becomes "K040, K035; **also K059 for dates and times**" | |
+| K084, facet `backend` | "K055, K038" becomes "K055, K038; **also K059 for dates, times and text sent to people**" | |
 
 LIGHT does not change: such an edit alters no behaviour, and the owner sees the whole diff.
 
@@ -315,23 +359,26 @@ LIGHT does not change: such an edit alters no behaviour, and the owner sees the 
 
 | Rule | Applies when | Main proof | Also needs | Blocks | Today | Checks |
 |---|---|---|---|---|---|---|
-| CQ-CONV-001 | `project-setup` or `new-behaviour` or `refactor` | Validated record | Owner approval | Before work starts | Reports only, once built | CHK-CONVENTIONS-RECORD |
-| CQ-CONV-002 | `every-change` | Automatic check | Independent review | Before done | Follows project CI | CHK-LINT-FORMAT-TYPES, CHK-DEP-BOUNDARIES |
-| ARC-DES-013 | `every-change` | Automatic check | Validated record | Before done | Follows project CI | CHK-DEP-BOUNDARIES |
+| CQ-CONV-001 | `project-setup` or `new-behaviour` or `refactor` | Validated record | Owner approval | Before work starts | Listed, not built | CHK-CONVENTIONS-RECORD |
+| CQ-CONV-002 | `every-change` | Automatic check | Independent review | Before done | Follows project CI for the first check; the second is listed, not built | CHK-LINT-FORMAT-TYPES, CHK-DEP-BOUNDARIES |
+| ARC-DES-013 | `every-change` | Automatic check | Validated record, independent review | Before done | Listed, not built | CHK-DEP-BOUNDARIES |
 | BE-ENG-002 | `backend` or `api` | Independent review | Validated record | Before done | No check | - |
-| UX-I18N-001 | `ui` | Validated record | Owner approval | Before work starts | Reports only, once built | CHK-CONVENTIONS-RECORD |
+| UX-I18N-001 | `project-setup` or `new-behaviour` or `refactor` | Validated record | Owner approval | Before work starts | Listed, not built | CHK-CONVENTIONS-RECORD |
 | UX-I18N-002 | `data` or `ui` or `api` or `backend` | Independent review | Executed test | Before done | No check | - |
-| UX-I18N-003 | `ui` | Independent review | - | Before done | No check | - |
+| UX-I18N-003 | `ui` or `backend` | Independent review | - | Before done | No check | - |
 | UX-I18N-004 | `several-languages` | Executed test | Independent review | Before done | No check | - |
 | UX-I18N-005 | `several-languages` | Independent review | - | Before done | No check | - |
 
-**New trigger `several-languages`:** the conventions record lists more than one language, or the project has folders or files of translations (`locales`, `i18n`, `messages`, `lang`). When there is no record, it is raised by the folders alone. GOV-PROF-002 keeps its row.
+When TASK-ENF-014 has built CHK-CONVENTIONS-RECORD, its two rows change to "reports only". K100 also adds CQ-CONV-002 to the rows of its two checks.
+
+**New trigger `several-languages`:** the conventions record lists more than one language, or the project has folders or files of translations: `locale`, `locales`, `_locales`, `i18n`, `lang`, `messages`, `translations`, `values-xx`, `.po`, `.arb`, `.resx` or `.strings`. When there is no record, it is raised by the files alone. `messages` also matches chat features; the report then asks for confirmation. GOV-PROF-002 keeps its row.
 
 **Questions the reviewer answers** where no check exists, so that no new mandatory rule enters without a usable mechanism:
 
 | Rule | Question |
 |---|---|
 | CQ-CONV-002 | For each `review` entry that covers a changed file: does it follow it? Name the file |
+| ARC-DES-013 | Does the change add an import between modules that the module record does not allow, a cycle, or code outside every recorded module? Name the file |
 | BE-ENG-002 | Which class of the strategy does each new or changed error path belong to, and does it return and log what that class says? |
 | UX-I18N-002 | For each new or changed date or time field: is it a moment, a date or a local appointment, and does its type fit? |
 | UX-I18N-004 | Are there joined messages, or new texts missing in a recorded language? |
@@ -348,4 +395,21 @@ UX-I18N-004 needs an executed test, which the project writes. Until a shared key
 
 ## 12. What happens after approval
 
-TASK-ENF-014 needs its own approval, and TASK-ENF-010 and 009 first. It changes K017, K030, K031, K051, K055, K060 to K065, K080, K082, K084, K100 and K113, adds K059 and the schema, regenerates the agent files and updates the rule map and `README.md`. K030, K031, K055, K061, K080, K082 and K084 get MAJOR versions. K062, K064 and K113 get a MINOR one.
+TASK-ENF-014 applies the texts. It needs its own approval, and TASK-ENF-009 and 010 first.
+
+| Change | Files |
+|---|---|
+| MAJOR | K030, K031, K055, K061, K080, K082, K084 |
+| MINOR | K017, K051, K060, K062, K063, K064, K065, K100, K113 |
+| PATCH, if the Deptrac version is confirmed | K111 |
+| New | K059, `conventions.schema.json` |
+| Data and tools | `catalog.json`, rule map, `rule-triggers.csv`, `trigger-patterns.json`, rule index, `check_outputs.py` with its samples |
+| Regenerated or updated | Agent files, `README.md` |
+
+The task's file list and dependencies were completed together with this pack. If its pull request exceeds the review limit, the texts and the check go in two.
+
+## 13. Review record
+
+| Round | Reviewer | Result |
+|---|---|---|
+| 1, 2026-12-30, at f36b87e | Independent read-only agent session, top tier (CQ-REVIEW-007) | Request changes: 7 blocking, 13 non-blocking. All are applied in this revision |
