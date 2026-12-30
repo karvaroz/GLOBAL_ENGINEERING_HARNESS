@@ -1,0 +1,53 @@
+kb_doc,domain
+K020,Requirements engineering
+K021,Requirements engineering
+K023,Architecture and decisions
+K030,Architecture and decisions
+K031,"Code quality, maintainability and debt"
+K037,Dependencies and supply chain
+K040,API
+K055,Backend
+K041,Database
+K060,Database
+K042,Frontend
+K065,Frontend
+K066,Frontend
+K043,"UI, UX and design system"
+K044,Accessibility
+K033,Authentication and authorization
+K034,Authentication and authorization
+K032,Other security
+K035,Other security
+K036,Other security
+K038,Other security
+K039,Other security
+K050,Privacy and legal
+K056,Privacy and legal
+K046,Performance and scalability
+K045,Testing and QA
+K026,"CI/CD, infrastructure and release"
+K048,"CI/CD, infrastructure and release"
+K049,"CI/CD, infrastructure and release"
+K062,"CI/CD, infrastructure and release"
+K064,"CI/CD, infrastructure and release"
+K027,Observability and incidents
+K047,Observability and incidents
+K051,Documentation
+K053,AI agents
+K054,AI agents
+K113,AI agents
+K010,Governance and evidence
+K011,Governance and evidence
+K012,Governance and evidence
+K013,Governance and evidence
+K014,Governance and evidence
+K015,Governance and evidence
+K016,Governance and evidence
+K017,Governance and evidence
+K022,"Planning, review and verification"
+K024,"Planning, review and verification"
+K025,"Planning, review and verification"
+K052,Cost and external standards
+K057,Cost and external standards
+K063,PHP
+K061,Profile rules

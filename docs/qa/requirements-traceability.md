@@ -78,5 +78,5 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-014). Source for e
 | REQ-ENF-019 | TASK-ENF-016, partly | Planted defects for reviewers (step 5) |
 | REQ-ENF-020 | TASK-ENF-013, 016, 017 | GitHub requiring the check (step 4) |
 | REQ-ENF-021 | TASK-ENF-013, 017 | Connecting a project (step 4) |
-| REQ-ENF-022 | TASK-ENF-011 | The parts that belong to one project (step 4) |
+| REQ-ENF-022 | TASK-ENF-011 (the harness's own parts) | The parts that belong to one project (016 and step 4) |
 | REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |

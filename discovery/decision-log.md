@@ -2455,3 +2455,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Order of work | After a rule, version, map row, K100 row, K084 track or criterion changes, the generator is run again (K001 section 3.2) |
 | Versions | K001 1.3.0, K100 2.26.0 (MINOR) |
 | Limits | An entry shows how a rule is meant to be proved, not that it is met. The check cannot tell a good review question from a poor one, or whether the owner gave the approval that a gap names: reviewers read those rows. An existing mandatory rule that is rewritten under its old ID needs no new mechanism, only a new index. Text between two fields of a rule, a made-up field, and an indented criterion after an empty line are not seen. "Failure" says what the rules ask for; `check_state` says whether a program can stop anything. **Nothing new is enforced on an application** |
+
+## D-133 — An enforcement report from the index (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** DESIGN-ENF-002 (APR-ENF-014), `TASK-ENF-011` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Report | `gen_rule_index.py --report` prints the ten items of the directive's section 12: totals, the four classes with the state of their checks, rules without a working check by ID, gaps, waivers, coverage by domain and the bypass tests. Applicable rules and technical debt are marked "per project" |
+| Domains | `kb/policy/domains.csv` gives each document with rules one of the 24 domains of the design. With the rule map of 072346c it gives the same table as the design, all 24 rows and 9 columns. K066 is newer and is in Frontend. A document without a domain fails CHK-KB-RULE-INDEX |
+| First report | 519 rules: 456 mandatory, 63 recommended. 0 of 52 areas are enforced. 325 mandatory rules have no working check. Stored as `discovery/registers/evidence/TASK-ENF-011-coverage-report.md` |
+| Bypass tests | `discovery/registers/evidence/bypass-test-runs.csv` records each run with its date, commit, result and evidence. E1 was run on main at 90cda85 and passed; the other 21 have not been run |
+| From the review of TASK-ENF-010 | Text between the fields of a rule, a made-up field, and a criterion in any other form than "- [ ] " at the start of the line now fail CHK-KB-RULE-INDEX. D-132 listed them as limits |
+| First review | At `8bcd070`: changes requested in the general pass; the security pass approved. The report said 69 rules where 65 is right, because it counted four checks that report permanently; and the results file misread REQ-ENF-026. Also corrected: the self-test now counts the numbers in sections 3 to 7 and 9 a second time, after the reviewer planted nine faults that it missed; unknown domain names and dates without dashes are refused; text from a record cannot leave its table cell |
+| Second review | At `bf4e062`: approved, general and security pass. The reviewer planted 24 more faults; the self-test noticed 19. This record corrects the sentence about the second count |
+| Files added to the task | `rule-index.json`, K100, `bypass-test-runs.csv` and the evidence of E1 |
+| Versions | K100 2.27.0 (MINOR) |
+| Limits | The report counts rules and checks; it does not show that a project meets a rule. For 65 mandatory rules, only the rule itself names the working check and K100 links none. A made-up heading without a rule ID, and a duty written into the field "Note", are still not noticed. The row of a bypass test is written by hand: the program checks that its evidence exists, not what it says. The self-test does not count again the totals of rules, documents and mandatory rules in section 1, the "52" of the areas, or the recommended IDs in section 7. The second count reads the same index, so it finds slips in the code, not a wrong definition. A run dated as a week (`2026-W01-1`) is accepted and sorts wrongly; a later task corrects it. **Nothing new is enforced on an application** |

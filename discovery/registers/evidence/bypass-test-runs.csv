@@ -1,0 +1,2 @@
+test,date,commit,result,evidence
+E1,2026-12-30,90cda85,passed,discovery/registers/evidence/TASK-ENF-011-bypass-E1.md
