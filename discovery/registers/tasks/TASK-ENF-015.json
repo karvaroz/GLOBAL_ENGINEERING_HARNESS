@@ -39,7 +39,13 @@
     "README.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "kb/policy/rule-mechanisms.csv",
+    "kb/policy/playbook-criteria.csv",
+    "kb/tools/gen_rule_index.py",
+    "discovery/verdict-pack.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-015.json"
   ],
   "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-013, with the two schemas. A result holds: rule ID, scope (change or project), value, hash of the application files, hash of each record it relied on, versions of the check, map entry, pass condition, patterns and conventions, evidence, who confirmed it, date and expiry. A baseline entry holds: rule, check, file, hash of the surrounding code, finding, task, owner role, reason for the addition and approval. No merge is blocked by this task.",
   "deliverables": [
@@ -49,7 +55,7 @@
   "acceptance_criteria": [
     "The applied texts equal the approved ones, word for word",
     "A result without scope, hashes or evidence is invalid",
-    "A deviation without the person who confirmed it is invalid",
+    "A deviation without a confirming record of someone else never counts",
     "Every existing record in this repository is still valid",
     "The knowledge base check passes"
   ],
@@ -62,10 +68,14 @@
     "The new duties start before the command exists; the approved text says from when they apply"
   ],
   "regression_risk": "Medium: changes completion rules",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
   "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ]
 }

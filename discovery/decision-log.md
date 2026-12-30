@@ -2528,3 +2528,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | MAJOR: K030 4.0.0, K031 3.0.0, K055 4.0.0, K061 2.0.0, K080 5.0.0, K082 10.0.0, K084 8.0.0. MINOR: K017, K051, K060, K062 to K066, K100, K113. New: K059, K116 |
 | What follows for this repository | It has no conventions record, and the check now warns about that. By K082 step 1, the next task of the type FEATURE or REFACTOR that changes an application stops until the owner has approved a record. That includes TASK-ENF-016 and 017 |
 | Limits | The check sees whether the record is complete, not whether it is true or whether the code follows it. CHK-DEP-BOUNDARIES is not built. **Nothing new is enforced on an application** |
+
+## D-137 — Verdict, baseline and deviations: texts and formats applied (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/verdict-pack.md` (APR-ENF-023, D-134), `TASK-ENF-015` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Texts | V1 to V6 applied word for word, except the K080 step, which TASK-ENF-017 applies. New rules: GOV-DOD-010, 011 and 012, GOV-EXC-008. GOV-EXC-007 is stricter **in every project**: from today, somebody other than the author confirms each deviation from a recommended rule, and for 20 rules the owner too |
+| Effect | 526 rules become 530: 467 MUST and 63 SHOULD; 95 completion criteria become 96 |
+| Formats | `rule-result.schema.json` (K117) and `baseline.schema.json` (K118), with 103 samples; `verdict` is an optional field of a task (K091) |
+| How far the samples go | 163 constraints of the two formats were loosened one at a time: the samples notice 114. The other 49 are types and forms that another constraint also covers, or that no sample tests |
+| Left to the command | A format cannot see everything: that a stated identity is true, that a day exists in its month, and that a rule outside the 37 needs no "not exposed" answer. TASK-ENF-016 and 017 check the last two; the first needs the gateway |
+| Changed criterion | The task said "A deviation without the person who confirmed it is invalid". The approved V1 says that a deviation counts only with a confirming record of someone else. An author's proposal is therefore a valid record that does not count |
+| Tool adjusted | `gen_rule_index.py` finds the table of area states by its first two headers, because K100 has a second table that starts with "Area" |
+| Versions | MAJOR: K014, K015, K082, K084. MINOR: K013, K091, K099, K100. New: K117, K118 |
+| Limits | No project is connected, and no program reads these records yet. **Nothing new is enforced** |
