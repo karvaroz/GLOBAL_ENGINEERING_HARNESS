@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-011-rule-report.md) was made at commit `ba0c6b54e0d67ef57c5e7576718dd4cb717d5897`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-011-rule-report.md) was made at commit `1e31f02d75a685bf05bfe6211886fcb98b7efc33`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0. The earlier report was replaced after the first review.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation
 
@@ -21,16 +21,16 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Rule | Evidence |
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. Gitleaks on the branch: no leaks |
-| SEC-INPUT-001 | Each row of the domains file and of the bypass runs is checked: known document or test, one row each for domains, a real date that is not in the future, a commit, a known result and an existing evidence file. Self-test: seven wrong runs, a missing, a double and an unknown domain |
-| SEC-INPUT-002 | The path of an evidence file must stay inside the repository; one that leaves it is refused (self-test). No command is built from a cell, and "|" is escaped in the tables |
+| SEC-INPUT-001 | Each row of the domains file and of the bypass runs is checked: known document or test, one row each for domains, a real date that is not in the future, a commit, a known result and an existing evidence file. Self-test: eight wrong runs, a missing, a double, a misspelled and an unknown domain |
+| SEC-INPUT-002 | The path of an evidence file must stay inside the repository; one that leaves it is refused (self-test). No command is built from a cell, and text from a record cannot leave its table cell (self-test) |
 | SEC-ERR-001 | When a waiver, a run or the table of tests cannot be read, no report is printed; the reason is shown and the exit code is 1, or 2 for a missing source. The self-test covers wrong runs and an unreadable waiver |
-| SEC-BIZ-001 | The misuse that matters is a report that claims more than is true. Self-test: totals equal the index, domains add up to the total, a test that has not run says so, the latest run counts, an expired waiver is marked, and with no enforced area the report says that no rule is enforced |
+| SEC-BIZ-001 | The misuse that matters is a report that claims more than is true. The first review found one wrong number (69 instead of 65). Self-test: each number in the text is counted a second time, domains add up to the total, a test that has not run says so, the latest run counts, an expired waiver is marked, and with no enforced area the report says that no rule is enforced |
 
 ## Analysis complete, findings settled
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | REQ-ENF-022 is covered for the harness's own parts; the parts of a project are TASK-ENF-016 and step 4. REQ-ENF-026 is covered for the register of runs; the other 21 tests belong to later tasks |
+| REQ-ENG-003 | REQ-ENF-022 is covered for the harness's own parts; the parts of a project are TASK-ENF-016 and step 4. REQ-ENF-026 is covered for the gap list: the report names every rule without a working check by ID. The list of rules without an answer, for a change and a project, is TASK-ENF-016 |
 | BE-ENG-001 | One process with no cache on disk, queue, retry or network. The report takes under a second |
 
 ## Does not apply

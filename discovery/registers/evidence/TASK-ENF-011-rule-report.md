@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `90cda854fde9` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `90cda854fde9` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 13 changed files.
 
 ## Technologies
 
@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `data` | `kb/tools/gen_rule_index.py`:183 |
-| `auth` | `kb/policy/domains.csv`, `kb/policy/rule-index.json` |
-| `personal-data` | `kb/tools/gen_rule_index.py`:591 |
+| `data` | `kb/tools/gen_rule_index.py`:190 |
+| `auth` | `kb/policy/domains.csv`, `kb/policy/rule-index.json`, `kb/tools/gen_rule_index.py`:32 |
+| `personal-data` | `kb/tools/gen_rule_index.py`:622 |
 | `backend` | `kb/policy/rule-index.json`:14, `kb/tools/gen_rule_index.py` |
 | `ai` | `kb/policy/rule-index.json`:65 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -36,7 +36,7 @@ A trigger decides which rules apply.
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
 | `removal` | `README.md`, `discovery/registers/tasks/TASK-ENF-011.json`, `docs/qa/requirements-traceability.md` and 3 more |
 | `significant-decision` | `discovery/decision-log.md` |
-| `money` | `discovery/registers/tasks/TASK-ENF-011.json`:31, `kb/tools/gen_rule_index.py`:462 |
+| `money` | `discovery/registers/tasks/TASK-ENF-011.json`:33, `kb/tools/gen_rule_index.py`:472 |
 | `planning` | `discovery/registers/tasks/TASK-ENF-011.json` |
 | `harness` | `kb/07-checks/check-catalog.md`, `kb/policy/domains.csv`, `kb/policy/rule-index.json` and 1 more |
 
@@ -77,11 +77,13 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 5 files. A person must say which triggers they need, if any.
+No pattern matches 7 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/evidence/TASK-ENF-011-bypass-E1.md`
 - `discovery/registers/evidence/TASK-ENF-011-coverage-report.md`
+- `discovery/registers/evidence/TASK-ENF-011-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-011-rule-results.md`
 - `discovery/registers/evidence/bypass-test-runs.csv`
 - `docs/qa/requirements-traceability.md`
 
@@ -95,13 +97,15 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/evidence/TASK-ENF-011-bypass-E1.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-011-coverage-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-011-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-011-rule-results.md` | **none** |
 | `discovery/registers/evidence/bypass-test-runs.csv` | **none** |
 | `discovery/registers/tasks/TASK-ENF-011.json` | money, planning, removal |
 | `docs/qa/requirements-traceability.md` | removal |
 | `kb/07-checks/check-catalog.md` | harness, removal |
 | `kb/policy/domains.csv` | harness, auth |
 | `kb/policy/rule-index.json` | harness, auth, backend, ai, removal |
-| `kb/tools/gen_rule_index.py` | money, harness, backend, data, personal-data, removal |
+| `kb/tools/gen_rule_index.py` | money, harness, auth, backend, data, personal-data, removal |
 
 ## Files not fully read
 
@@ -116,14 +120,14 @@ None.
 | Trigger | In or near changed text | Found in | Marked rules |
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
-| `data` | no | `kb/tools/gen_rule_index.py`:183 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
+| `data` | no | `kb/tools/gen_rule_index.py`:190 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `kb/policy/domains.csv` | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
-| `personal-data` | no | `kb/tools/gen_rule_index.py`:591 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `personal-data` | no | `kb/tools/gen_rule_index.py`:622 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `kb/policy/rule-index.json`:14 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | yes | `kb/policy/rule-index.json`:65 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
-| `money` | yes | `kb/tools/gen_rule_index.py`:462 | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
+| `money` | yes | `discovery/registers/tasks/TASK-ENF-011.json`:33 | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
 | `planning` | yes | `discovery/registers/tasks/TASK-ENF-011.json` | PLAN-007 |
 
 **Trigger not raised.** These 30 do not apply, for that reason: REL-DEPLOY-003, UX-A11Y-001, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, FE-ENG-001, LEGAL-SALE-001, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-INPUT-004, SEC-CLIENT-001, SEC-INTEG-001, SEC-INTEG-002, SEC-ENV-002, SEC-BASE-002, SEC-BASE-003, SEC-BASE-013, SEC-BASE-014, SEC-BASE-015, SEC-SUPPLY-001, SEC-SUPPLY-003, UX-UI-002, UX-UI-003, UX-UI-004.

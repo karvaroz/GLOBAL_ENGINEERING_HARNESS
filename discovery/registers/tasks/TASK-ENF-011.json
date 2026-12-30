@@ -65,21 +65,21 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-011-rule-report.md, made at ba0c6b5",
+      "ref": "discovery/registers/evidence/TASK-ENF-011-rule-report.md, made at 1e31f02",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-011-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-011-coverage-report.md, printed at ba0c6b5",
+      "ref": "discovery/registers/evidence/TASK-ENF-011-coverage-report.md, printed at 1e31f02",
       "environment": "local",
       "description": "First enforcement report: 0 of 52 areas enforced; 325 mandatory rules without a working check; 1 of 22 bypass tests run"
     },
     {
       "kind": "command_output",
-      "ref": "gen_rule_index.py --self-test at ba0c6b5, 2026-12-30",
+      "ref": "gen_rule_index.py --self-test at 1e31f02, 2026-12-30",
       "environment": "local",
-      "description": "Every case as expected. 6 faults planted in the report code: 4 were noticed at first, and all 6 after two more cases"
+      "description": "Every case as expected. 16 faults planted in the report code were all noticed, most of them only after cases were added; 9 of them were found by the reviewer"
     },
     {
       "kind": "command_output",
