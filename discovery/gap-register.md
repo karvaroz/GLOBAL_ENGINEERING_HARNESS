@@ -43,7 +43,7 @@
 | GAP-API API contracts | The project records its own conventions (API-ENG-001, K040); a framework profile may prescribe defaults |
 | GAP-PRIV Privacy | Impact assessments are regime-specific; K050's regulatory mapping routes them to the project. Consent, data-subject requests and transfers were reopened and are covered by PRIV-DATA-007 to -010 (D-116) |
 | GAP-BE Backend | The sources forbid inventing timeout, retry and cache values (D07 §9); they are project-set, informed by K046, and a profile may record a platform's documented limits |
-| GAP-CODE Coding conventions | Per technology profile (D-14, K061): K062, K063, K060, K064 and K065 exist; TypeScript conventions for Next.js are in K065 FE-NEXT-003 (D-66); Deno stays in the profile backlog |
+| GAP-CODE Coding conventions | Per technology profile (D-14, K061): K062, K063, K060, K064, K065 and K066 exist; TypeScript conventions for Next.js are in K065 FE-NEXT-003 (D-66); Deno stays in the profile backlog |
 
 ## Partly open
 

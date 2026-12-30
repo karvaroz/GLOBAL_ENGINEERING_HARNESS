@@ -6,11 +6,11 @@ domains: [CQ, SEC, CICD, OBS]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.10.1
+version: 1.10.2
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: []
-related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K110]
+related: [K031, K032, K037, K047, K048, K060, K062, K063, K064, K066, K110]
 sources: [C091, C092, C142, C220, D03 §7, D06 §5, D06 §6, D06 §10, D08 §8, D09 §5, D10 §3, discovery/duplicate-analysis.md CL-07, decision-log D-15 (revised), decision-log D-28, decision-log D-81, discovery/outdated-content.md §6.2, decision-log D-84, decision-log D-112, decision-log D-115]
 supersedes: []
 ---
@@ -40,7 +40,10 @@ This is a reference. It contains no rules. Choosing and adding a tool is governe
 | Capability | Tool | Stack | Default | Licence / cost | Source |
 |---|---|---|---|---|---|
 | Type checking | TypeScript compiler (`tsc`) | TypeScript | Candidate; strict for Next.js (K065 FE-NEXT-003) | Apache-2.0, free (verified 2026-11-18, npm registry) | D06 §5; K065 |
-| Lint | ESLint | JavaScript, TypeScript | Candidate | MIT, free (verified 2026-11-18, npm registry) | D06 §5; K065 |
+| Lint | ESLint | JavaScript, TypeScript | Candidate; default for browser JavaScript, with `@eslint/js` (K066 CQ-JS-001) | MIT, free (verified 2026-12-30, npm registry) | D06 §5; K065; K066 |
+| Lint: names that browsers define | `globals` | Browser JavaScript | Researched (K066) | MIT, free (verified 2026-12-30, npm registry) | K066 |
+| Lint: HTML written from data | `eslint-plugin-no-unsanitized` | Browser JavaScript | Researched, optional (K066) | MPL-2.0, free (verified 2026-12-30, npm registry) | K066 |
+| HTML sanitizer | DOMPurify | Browser JavaScript | Researched (K066 SEC-JS-001); only where users' HTML is shown | MPL-2.0 or Apache-2.0, free (verified 2026-12-30, npm registry) | K066 |
 | Lint (Next.js) | `eslint-config-next` (`core-web-vitals` and `typescript` flat configs) plus `react/no-danger` | Next.js | Default for Next.js (K065 FE-NEXT-003, SEC-NEXT-008; D-66 O3: no `eslint-plugin-security`) | MIT, free (verified 2026-11-18, npm registry; 16.4.6) | K065 |
 | Server/client boundary | `server-only`, `client-only` | Next.js | Default for Next.js (K065 FE-NEXT-001) | MIT, free (verified 2026-11-18, npm registry) | K065 |
 | Static analysis | PHPStan | PHP | Candidate (K063) | MIT, free (verified 2026-11-17) | D06 §5 |
@@ -141,6 +144,7 @@ The rules require these capabilities to be evaluated; the sources name no tool f
 | Performance and load testing | QA-NFR-001 | Apache JMeter | Any; Java runtime | Researched | Apache-2.0, free | github.com/apache/jmeter |
 | Performance and load testing | QA-NFR-001 | Locust | Any; Python test scripts | Researched | MIT, free | github.com/locustio/locust |
 | Accessibility testing (automated subset of WCAG) | UX-A11Y-001 | axe-core | Web | Researched | MPL-2.0, free. Paid products (axe DevTools) exist; not needed | github.com/dequelabs/axe-core; deque.com/axe/devtools |
+| Accessibility testing in Playwright | UX-A11Y-001 | `@axe-core/playwright` | Web; Node 22.12+ | Researched (K066 QA-JS-001) | MPL-2.0, free (verified 2026-12-30, npm registry) | K066; playwright.dev/docs/accessibility-testing |
 | Accessibility testing (automated subset of WCAG) | UX-A11Y-001 | Pa11y | Web; Node.js | Researched | LGPL-3.0, free | github.com/pa11y/pa11y |
 | Accessibility testing (automated subset of WCAG) | UX-A11Y-001 | Lighthouse | Web; Chrome | Researched | Apache-2.0, free | github.com/GoogleChrome/lighthouse |
 | Licence auditing | SEC-SUPPLY-004 | Trivy (licence scanner) | Any | Candidate (already listed under Security) | Apache-2.0, free; licence scanning documented | github.com/aquasecurity/trivy; trivy.dev docs "License" |

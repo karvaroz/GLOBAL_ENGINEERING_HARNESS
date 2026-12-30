@@ -2376,6 +2376,26 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |
 
+## D-129 — Browser JavaScript profile, K066 (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** «Write a profile first», the answer of 2026-12-30 when TASK-VSES-03 of the volunteer application met a technology without a profile; [approval pack](browser-javascript-profile-pack.md), `TASK-JS-001` · **Decision:** approved in full, "Until 31 Jan 2027", recorded as APR-JS-001 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| Profile | K066 with 15 rules, 14 of them mandatory, all `origin: new`: CQ-JS-001, FE-JS-001 to -004, SEC-JS-001 to -007, UX-JS-001 and -002, QA-JS-001 |
+| Scope | JavaScript that browsers run as written. TypeScript, Node.js and frameworks are left out |
+| Trigger | `stack:browser-js`, raised by script tags. "JavaScript or TypeScript outside Next.js" is now two entries, so that TypeScript keeps being reported as without a profile |
+| Report command | A technology can name more than one covering profile |
+| Checks | No new ones. The rules use checks that K100 already has |
+| Versions | K066 1.0.0; K061 1.0.3, K084 7.0.1, K111 1.10.2 and K110 1.3.1 (PATCH) |
+| Review | First review at `0d9c170`: security approved, changes requested. FE-JS-003 could not be met on a page with a copied library, and the trigger missed pages with inline modules and some PHP templates. Followed literally, CQ-JS-001 gave false errors, confirmed by a run of ESLint. Four planted faults were not caught. All corrected: "Apply corrections", APR-JS-002 |
+| Second review | At `5610468`: security approved, all six findings resolved, 17 planted faults caught. Changes requested for one limit that the pack did not name: component files of Vue, Svelte and Astro can raise the trigger. Named now, with other missed pages. No rule or pattern changed |
+| Third review | At `73f1099`: approve, general and security. All six criteria met |
+| Fourth review | At `ec5d25d`, after D-126 to D-128 were brought in: approve, general and security |
+| `auth` and `legal` | Ruled out by the owner on 2026-12-30: "They don't apply". The report raises them by words only |
+| Limits | Section 6 of the pack |
+| Evidence basis (AI-INSTR-004) | `observed`: a task stopped at the missing profile. That the profile improves the code agents write is unproven |
+
 ## D-NEXT — One row for each trigger to answer, and results listed once (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-008` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fix 2; D-128 covers fixes 1 and 3.
@@ -2390,8 +2410,9 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Trial | The 24 changes, run again in temporary copies: the rule lists are the same as before, so no rule was lost. 10.9 and 9.5 rows on average, against 43 and 38 marked rules. `auth` was raised in 21 changes, in 6 of them only by untouched text |
 | Difference from the proposal | It said 22 and 7 for `auth`. One change no longer raises it, because D-128 reads its records as documents |
 | From D-128 | The three missing tests and the help text of `--stale` are done. Two imprecise sentences in the record of TASK-ENF-007 are corrected |
-| Tests | Self-tests of the three programs. 44 faults planted in copies, all caught; the list is in `TASK-ENF-008-planted-faults.json` |
+| Tests | Self-tests of the three programs. 48 faults planted in copies, all caught; the list is in `TASK-ENF-008-planted-faults.json` |
 | First review | At `d0318e2`: changes requested, general and security. In a file that is not UTF-8, a changed sign-in line could look unchanged, so the row said "no". Also corrected: a new file mode with an edit elsewhere, slow comparison of many equal lines, two missing tests |
+| Second review | At `8beea41`: approve, general and security. Its four missing tests were added, and one sentence of K100 corrected, when D-129 was brought in |
 | Older wording | `docs/design/rule-enforcement.md` and `docs/design/harness-gateway.md` still say that only the owner rules out a facet. They are approved designs and record what was decided then; GOV-DOD-007 decides now |
 | Versions | K014 4.0.0 and K082 9.0.0 (MAJOR: who may rule out a facet, and what the verifier checks, changed); K099 1.7.4 (PATCH); K100 2.24.0 (MINOR) |
 | Limits | A shared reason can hide a rule that does apply; the reviewer looks for that. A change can affect code far from its own lines; the rule text and the report say that the row then counts as touched. Lines are compared, so code that moves past an unchanged sign-in line gives "no"; the reviewer looks for that |

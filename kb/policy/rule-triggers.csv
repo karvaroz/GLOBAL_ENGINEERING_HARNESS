@@ -19,6 +19,7 @@ stack:php,The project uses it,Manifest
 stack:supabase,The project uses it,Configuration folder or manifest
 stack:vercel,The project uses it,Hosting configuration or project record
 stack:github-actions,The project uses it,Workflow folder
+stack:browser-js,"Pages load JavaScript of the project, with no framework and no build step",Script tags of pages
 stack:claude-code,The project uses it,Agent settings and instruction files
 new-behaviour,Users can do something they could not do before,Task type FEATURE; reviewer
 bug-fix,The task corrects a defect,Task type BUGFIX or SECURITY_FIX; reviewer

@@ -220,6 +220,26 @@
    "file": "rule_report",
    "old": "NEAR = 3 ",
    "new": "NEAR = 1 "
+  },
+  {
+   "file": "rule_report",
+   "old": "any('\\ufffd' in t for t in f['texts'])",
+   "new": "'\\ufffd' in f['texts'][0]"
+  },
+  {
+   "file": "rule_report",
+   "old": "any('\\ufffd' in t for t in f['texts'])",
+   "new": "'\\ufffd' in was"
+  },
+  {
+   "file": "rule_report",
+   "old": "was if len({m for m, _ in stored}) == 1 else None",
+   "new": "was if len({m for v in (self.before, self.head) for m, _ in v.get(rel, [])}) == 1 else None"
+  },
+  {
+   "file": "rule_report",
+   "old": "parts = [(0, len(a), 0, len(b))]",
+   "new": "parts = [(0, len(a), 0, 0)]"
   }
  ]
 }

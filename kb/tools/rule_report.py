@@ -86,8 +86,8 @@ def policy_problems(patterns, triggers, rules):
     probs += [f'{t}: patterns for an unknown trigger' for t in sorted(set(pats) - set(triggers))]
     entries = list(pats.items()) + [(x['name'], x) for x in patterns['technologies']]
     for name, e in entries:
-        for k in ('trigger', 'covered_by'):
-            if e.get(k) and e[k] not in triggers:
+        for k, names in (('trigger', [e['trigger']] if e.get('trigger') else []), ('covered_by', e.get('covered_by', []))):
+            if set(names) - set(triggers):
                 probs.append(f'{name}: {k} names an unknown trigger')
         if not (KINDS | {'always', 'change', 'declared_only', 'trigger'}) & {k for k in e if e[k]}:
             probs.append(f'{name}: no patterns and not marked declared only')
@@ -537,7 +537,7 @@ def detect(project, patterns, declared):
             by_file[rel].append(n)
     on = set(raised) | set(declared)
     missing = {t['name']: used[t['name']] for t, _ in techs if used.get(t['name'])}
-    covered = {t['name']: t['covered_by'] for t, _ in techs if t.get('covered_by') in on}
+    covered = {t['name']: [c for c in t['covered_by'] if c in on] for t, _ in techs if on & set(t.get('covered_by', []))}
     known = {t['name']: raised.get(t['trigger'], []) for t in patterns['technologies'] if t.get('trigger') in on}
     return raised, known, missing, covered, unexplained, by_file, dict(unknown), touched
 
@@ -584,7 +584,7 @@ def render(project, patterns, triggers, rules, declared):
         out += [f'Whole project: {count(len(project.files), "file")} (list from {project.source}).', '']
 
     out += ['## Technologies', '']
-    rows = [(n, 'yes', places(v) or 'declared') for n, v in known.items()] + [(n, f'covered by `{covered[n]}`; confirm' if n in covered else '**no**', places([(p, '') for p in v])) for n, v in found.items()]
+    rows = [(n, 'yes', places(v) or 'declared') for n, v in known.items()] + [(n, f"covered by {', '.join(f'`{c}`' for c in covered[n])}; confirm" if n in covered else '**no**', places([(p, '') for p in v])) for n, v in found.items()]
     rows += [(f'Unknown file type {show("." + t)}', '**not known**', places([(p, '') for p in v])) for t, v in sorted(unknown.items())]
     out += table(('Technology', 'Profile', 'Found in'), rows) if rows else ['None found.', '']
 
@@ -803,8 +803,28 @@ def self_test():
         for x in rules:
             if 'data' in rule_triggers(x) and f"| {x['rule_id']} |" not in text:
                 probs.append(f"migration: data rule {x['rule_id']} missing")
-        check('Next.js needs no profile', 'No technology without a profile' in text and 'JavaScript or TypeScript outside Next.js | covered by `stack:nextjs`; confirm' in text)
+        check('Next.js needs no profile', 'No technology without a profile' in text and 'TypeScript or JSX outside Next.js | covered by `stack:nextjs`; confirm' in text)
         check('a rule without a matching trigger was listed', '| INC-' not in text and 'SEC-PHP' not in text)
+        # pages that load plain scripts have a profile; a framework's own pages and server code do not raise it
+        tag = '<' + 'script'  # split, so that this file does not raise the trigger in its own repository
+        page = f'<!doctype html>\n{tag} src="assets/js/core.js?v=1" defer></script>\n'
+        text = go(repo('plain-js', {'index.html': page, 'assets/js/core.js': "'use strict';\n"}, {'assets/js/core.js': "'use strict';\nvar A = 1;\n"}), name='plain JavaScript')
+        check('plain JavaScript: profile not applied', 'stack:browser-js' in raised(text) and '| SEC-JS-001 |' in text and 'No technology without a profile' in text
+              and 'JavaScript outside Next.js | covered by `stack:browser-js`; confirm' in text)
+        for i, (body, want) in enumerate(((tag + '>\ndocument.title = "a"\n</script>', True), (tag + ' type="module" src="app.mjs"></script>', True),
+                                          (tag + ' type="module">\nimport "./app.js"\n</script>', True), (tag + ' src="<?= $this->url("js/app.js") ?>"></script>', True),
+                                          (tag + '>\nfor (var i = 0; i < 3; i++) document.title += i\n</script>', True), (tag.upper() + ' src="app.js"></SCRIPT>', True),
+                                          (tag + '>fetch("/a")</script>', True), (tag + '>\nimport a from "./a.vue"\n</script>', False),
+                                          (tag + ' type="module" src="/src/main.js"></script>', False), ('<Script src="https://a.example/b.js" />', False),
+                                          (tag + ' src="/_next/static/chunks/a.js" async></script>', False), (tag + ' type="application/ld+json">{}</script>', False))):
+            text = go(repo(f'script-tag-{i}', {'a.html': '<p>\n'}, {'a.html': body + '\n'}), name=body)
+            check(f'{body[:40]!r}: browser JavaScript {"not " if want else ""}raised', ('stack:browser-js' in raised(text)) == want)
+        text = go(repo('node', {'server.js': 'one()\n'}, {'server.js': 'two()\n'}), name='server JavaScript')
+        check('server JavaScript counted as covered', re.search(r'without a profile: [^\n]*JavaScript outside Next.js', text))
+        text = go(repo('plain-ts', {'index.html': page, 'a.ts': 'one()\n'}, {'a.ts': 'two()\n'}), name='TypeScript beside plain JavaScript')
+        check('TypeScript counted as covered by the browser JavaScript profile', 'stack:browser-js' in raised(text) and re.search(r'without a profile: [^\n]*TypeScript or JSX', text))
+        text = go(repo('both', {**app, 'public/index.html': page, 'public/a.js': 'one()\n'}, {'public/a.js': 'two()\n'}), name='Next.js beside plain JavaScript')
+        check('only one covering profile shown', 'covered by `stack:nextjs`, `stack:browser-js`; confirm' in text)
         # an undeclared upload handler
         r = repo('upload', app, {'src/app/api/avatar/route.ts': 'export async function POST(r: Request) {\n  const d = await r.formData()\n}\n'})
         check('upload: file-upload not raised', 'file-upload' in raised(go(r, name='upload')))
@@ -847,6 +867,8 @@ def self_test():
         r = repo('near-long', {**app, 'src/lib/x.ts': '\n'.join(long[:1200] + [guard] + long[1200:])},
                  {'src/lib/x.ts': '\n'.join([f'{x} + 1' if i < 1100 or i > 1300 else x for i, x in enumerate(long[:1200] + [guard] + long[1200:])])})
         check('a large change must count as touching', sheet(go(r, name='large change'))[0]['auth'][0].startswith('yes'))
+        r = repo('near-long-new', {**app, 'src/lib/x.ts': '\n'.join(long)}, {'src/lib/x.ts': '\n'.join([f'{x} + 1' for x in long[:1200]] + [guard] + [f'{x} + 1' for x in long[1200:]])})
+        check('a large change must count in the new text', sheet(go(r, name='large new text'))[0]['auth'][0].startswith('yes'))
         # what cannot be compared counts as changed: a new mode, a new file, a deleted file, a file that was no text before
         r = repo('near-mode', near)
         os.chmod(os.path.join(r, 'src/lib/x.ts'), 0o700)
@@ -863,6 +885,11 @@ def self_test():
         os.chmod(os.path.join(r, 'src/lib/x.ts'), 0o700)
         run_git(r, 'commit', '-qam', 'three')
         check('a new file mode with an edit must count as touching', sheet(go(r, 'HEAD~2', name='mode and edit'))[0]['auth'][0].startswith('yes'))
+        r = repo('near-mode-index', near, {'src/lib/x.ts': edited(20)})
+        run_git(r, 'update-index', '--chmod=+x', 'src/lib/x.ts')
+        check('a new file mode in the index only must count as touching', sheet(go(r, name='mode in the index'))[0]['auth'][0].startswith('yes'))
+        for name, was, versions in (('the old version', 'a\ufffd', ['ab', 'a\ufffd']), ('the version on disk', 'ab', ['a\ufffd', 'ab'])):
+            check(f'unreadable letters in {name} only must count as changed', compare({'was': was, 'texts': versions, 'current': True}) == [])
         # a match over several lines that ends next to the change
         spread = '\n'.join([*rest[:8], '@POST("items")', *['@Headers("A: b")'] * 5, 'suspend fun a()', *rest[8:]]) + '\n'
         r = repo('near-spread', {**app, 'app/x.kt': spread}, {'app/x.kt': edited(18, text=spread)})
@@ -1268,6 +1295,7 @@ def self_test():
             'patterns for an unknown trigger': lambda p, t: p['triggers'].update(nope={'paths': ['x']}),
             'broken pattern': lambda p, t: p['triggers'].update(money={'paths': ['(']}),
             'unknown kind of change': lambda p, t: p['triggers'].update(money={'change': 'x'}),
+            'unknown covering profile beside a known one': lambda p, t: p['technologies'].append({'name': 'x', 'paths': ['x'], 'covered_by': ['stack:nextjs', 'nope']}),
             'new trigger': lambda p, t: t.update(brandnew='x')}.items():
         p, tr = json.loads(json.dumps(patterns)), dict(triggers)
         change(p, tr)
