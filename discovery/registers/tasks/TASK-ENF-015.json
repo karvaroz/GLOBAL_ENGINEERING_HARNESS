@@ -116,9 +116,9 @@
       "description": "Semgrep at f7e4f65: one result on an older line, settled"
     }
   ],
-  "reviewer": "independent AI reviewer in a separate read-only session (reviews of 2026-12-30 at f0ee07d and c2f3e06, and a last look at the records)",
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (reviews of 2026-12-30 at f0ee07d and c2f3e06, and a last look at the records)"
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
