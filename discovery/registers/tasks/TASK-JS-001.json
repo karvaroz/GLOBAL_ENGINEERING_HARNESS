@@ -56,5 +56,13 @@
   "approval_id": "APR-JS-001",
   "owner": "implementing agent",
   "author": "implementing session 2026-12-30 (browser-js-profile)",
-  "interface_change": "NONE"
+  "interface_change": "NONE",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-JS-001-rule-report.md, made at 8b2f1e7f20a509f498233338a88f4738bbe14a6e",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-JS-001-rule-results.md"
+    }
+  ]
 }
