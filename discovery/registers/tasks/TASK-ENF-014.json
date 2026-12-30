@@ -17,6 +17,7 @@
     "TASK-ENF-012"
   ],
   "affected_files": [
+    "dist/adapters/",
     "kb/01-governance/ssot-registry.md",
     "kb/03-standards/documentation.md",
     "kb/04-profiles/github-actions.md",
@@ -48,7 +49,7 @@
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected.",
+  "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected. The format is the one in section 9 of the approved pack.",
   "deliverables": [
     "Approved texts in the knowledge base",
     "Schema with valid and invalid samples",

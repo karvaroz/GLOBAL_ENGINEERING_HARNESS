@@ -16,9 +16,9 @@ Nothing in `kb/` has changed. TASK-ENF-014 applies the approved texts, word for 
 | C6 | An internationalization standard (K059: UX-I18N-001 to 005) | Three new MUST rules, two SHOULD | Approve |
 | C7 | Format of the record, one report-only check, and the steps in the playbooks that use them | Playbook steps, one schema, one check | Approve; C1 needs it |
 
-**What depends on what:** C1 and C7 go together. C2, C3, C4 and C6 build on C1, and each can be rejected without affecting the others. C5 needs C4.
+**What depends on what:** C1 and C7 go together. C2, C3, C4 and C6 build on C1, and each can be rejected without affecting the others, except that C5 needs C4.
 
-- If C1 is rejected, C2 and C3 lose their sentence about the conventions record, and C4 to C7 come back as a new draft.
+- If C1 is rejected, C2 to C7 come back as a new draft, because C2 and C3 take their start date from the conventions record.
 - If C6 is rejected, the K059 entries, the `locale` field and the `several-languages` trigger are dropped.
 
 **Count if all are approved:** 504 rules become 511: 442 MUST become 449, and 62 SHOULD stay 62 (two leave, two arrive).
@@ -241,6 +241,7 @@ The PHP-FIG pages show no date; only PER shows a version.
 > - a message is translated as a whole, with named placeholders. It is never built by joining translated pieces;
 > - plural forms use the plural categories of each language, not only "one" and "many";
 > - a change that adds or alters text does so in every recorded language, or lists the missing ones in its task;
+> - a change that adds a language lists in its task the existing texts that are not yet translated or are still in the code;
 > - a missing translation shows the text of the default language, never a key or an empty space, and is reported to the developers.
 >
 > This applies to what a change adds or alters. Known older cases that differ are recorded as technical debt (CQ-DEBT-001); this rule alone does not require changing them. With one recorded language this rule is NOT_APPLICABLE.
@@ -360,7 +361,7 @@ LIGHT does not change: such an edit alters no behaviour, and the owner sees the 
 | Rule | Applies when | Main proof | Also needs | Blocks | Today | Checks |
 |---|---|---|---|---|---|---|
 | CQ-CONV-001 | `project-setup` or `new-behaviour` or `refactor` | Validated record | Owner approval | Before work starts | Listed, not built | CHK-CONVENTIONS-RECORD |
-| CQ-CONV-002 | `every-change` | Automatic check | Independent review | Before done | Follows project CI for the first check; the second is listed, not built | CHK-LINT-FORMAT-TYPES, CHK-DEP-BOUNDARIES |
+| CQ-CONV-002 | `every-change` | Automatic check | Independent review | Before done | Follows project CI | CHK-LINT-FORMAT-TYPES, CHK-DEP-BOUNDARIES |
 | ARC-DES-013 | `every-change` | Automatic check | Validated record, independent review | Before done | Listed, not built | CHK-DEP-BOUNDARIES |
 | BE-ENG-002 | `backend` or `api` | Independent review | Validated record | Before done | No check | - |
 | UX-I18N-001 | `project-setup` or `new-behaviour` or `refactor` | Validated record | Owner approval | Before work starts | Listed, not built | CHK-CONVENTIONS-RECORD |
@@ -368,6 +369,8 @@ LIGHT does not change: such an edit alters no behaviour, and the owner sees the 
 | UX-I18N-003 | `ui` or `backend` | Independent review | - | Before done | No check | - |
 | UX-I18N-004 | `several-languages` | Executed test | Independent review | Before done | No check | - |
 | UX-I18N-005 | `several-languages` | Independent review | - | Before done | No check | - |
+
+CHK-DEP-BOUNDARIES, the second check of CQ-CONV-002, is not built. TASK-ENF-014 also fills the columns that TASK-ENF-009 adds; for UX-I18N-003 and 005 the reviewer confirms a deviation.
 
 When TASK-ENF-014 has built CHK-CONVENTIONS-RECORD, its two rows change to "reports only". K100 also adds CQ-CONV-002 to the rows of its two checks.
 
@@ -404,7 +407,7 @@ TASK-ENF-014 applies the texts. It needs its own approval, and TASK-ENF-009 and 
 | PATCH, if the Deptrac version is confirmed | K111 |
 | New | K059, `conventions.schema.json` |
 | Data and tools | `catalog.json`, rule map, `rule-triggers.csv`, `trigger-patterns.json`, rule index, `check_outputs.py` with its samples |
-| Regenerated or updated | Agent files, `README.md` |
+| Regenerated or updated | `dist/adapters/`, `README.md` |
 
 The task's file list and dependencies were completed together with this pack. If its pull request exceeds the review limit, the texts and the check go in two.
 
@@ -413,3 +416,4 @@ The task's file list and dependencies were completed together with this pack. If
 | Round | Reviewer | Result |
 |---|---|---|
 | 1, 2026-12-30, at f36b87e | Independent read-only agent session, top tier (CQ-REVIEW-007) | Request changes: 7 blocking, 13 non-blocking. All are applied in this revision |
+| 2, 2026-12-30, at 29e8346 | The same reviewer | Approve: all earlier findings resolved; 7 new non-blocking points. They are applied since and were not rechecked |
