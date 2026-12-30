@@ -29,7 +29,7 @@
     "None known: no program acts on this sentence"
   ],
   "regression_risk": "None",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "owner": "implementing agent",
   "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
   "authors": [
@@ -48,14 +48,78 @@
   ],
   "dod": [
     {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: all three met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "request_ref; APR-ENF-026"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: general pass approve, security pass approve"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: compared the old and the new record and ran the record checks"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 31 at 86f275b (run 52828473357)"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: no program acts on the sentence"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "No check, test or rule changes"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: none beyond the approver's name in the approval"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "The record is the documentation"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "This record and APR-ENF-026"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "TASK-ENF-011-bypass-E1.md has a capital after its ID and does not fit the sentence literally; it is not renamed"
+    },
+    {
       "item": "U12 Marked rules have a result",
       "status": "NOT_APPLICABLE",
-      "justification": "No application changes: the record is a document in data form"
+      "justification": "No application changes: the record is a document in data form",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: reason confirmed"
     },
     {
       "item": "U13 Report of applicable rules attached",
       "status": "NOT_APPLICABLE",
-      "justification": "No application changes: the record is a document in data form, one sentence of it for people changes, and no program acts on that sentence"
+      "justification": "No application changes: the record is a document in data form, one sentence of it for people changes, and no program acts on that sentence",
+      "note": "Independent AI reviewer, separate read-only session, at 86f275b: reason confirmed"
     }
-  ]
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL"
 }
