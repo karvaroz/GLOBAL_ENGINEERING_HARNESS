@@ -68,10 +68,10 @@
     "The new duties start before the command exists; the approved text says from when they apply"
   ],
   "regression_risk": "Medium: changes completion rules",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
   "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)",
   "approval_id": "APR-ENF-020",
@@ -81,7 +81,7 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-015-rule-report.md, made at 0624070",
+      "ref": "discovery/registers/evidence/TASK-ENF-015-rule-report.md, made at 8f6b1f3",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-015-rule-results.md"
     },
@@ -107,13 +107,92 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-015-loosened-constraints.json",
       "environment": "local",
-      "description": "163 constraints loosened one at a time; the samples notice 114; the other 49 are listed"
+      "description": "162 constraints loosened one at a time; the samples notice 114; the other 48 are listed"
     },
     {
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-015-static-analysis.json",
       "environment": "local",
       "description": "Semgrep at f7e4f65: one result on an older line, settled"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at f0ee07d: all five acceptance criteria checked with own runs"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020, 021 and 023; DESIGN-ENF-002 (APR-ENF-014); D-137"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session: general and security pass approve at f0ee07d. At c2f3e06 the security pass approved, and the general pass asked only for a change of the pull request text"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at f0ee07d: verified: every quoted text of the pack compared with the knowledge base in both directions, about 50 planted records, four planted faults in the changed program, all noticed"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 29 at f0ee07d; the reviewer ran kb_check.py: 29 pass, 0 fail, 2 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at f0ee07d: no rule, file or check removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at f0ee07d: no suppression and no weakened test. The size of the pull request (CQ-REVIEW-005) deviates from the recommended limit, because texts, formats and samples refer to each other; the reviewer confirmed that"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at f0ee07d: Gitleaks found no leaks; no personal data"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K014 and the README, corrected after the review; requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-137, corrected after the review; this record; evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-137 names the limits that the reviewer found missing"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-015-rule-results.md. Independent AI reviewer, separate read-only session, at f0ee07d: all results confirmed: five PASSED, two analyses complete, 56 NOT_APPLICABLE; auth and legal were ruled out by the owner (APR-ENF-021). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-015-rule-report.md. Independent AI reviewer, separate read-only session, at f0ee07d: complete and reproduced; the reason given for the conventions record was corrected"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Samples of the two formats and of the task field, checked by kb_check.py"
     }
   ]
 }

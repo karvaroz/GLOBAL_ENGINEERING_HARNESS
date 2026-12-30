@@ -1,4 +1,4 @@
-# Rule report: `enf-009-rule-map-bc8c01`
+# Rule report: `c15`
 
 **Status: partly enforced.** This report shows which mandatory and recommended rules apply. It reads no results, so every rule below is not proven here.
 
@@ -28,9 +28,9 @@ A trigger decides which rules apply.
 | `every-change` | any changed file |
 | `assessment` | `kb/tools/fixtures/baseline/invalid-entry-without-finding.json`, `kb/tools/fixtures/rule-result/invalid-finding-without-check.json`, `kb/tools/fixtures/rule-result/invalid-finding-without-context-hash.json` and 2 more |
 | `data` | `kb/06-schemas/baseline.schema.json`, `kb/06-schemas/common.defs.schema.json`, `kb/06-schemas/report-templates.md` and 3 more |
-| `auth` | `kb/00-meta/catalog.json`:188, `kb/06-schemas/baseline.schema.json`:225, `kb/06-schemas/common.defs.schema.json`:383 and 12 more |
+| `auth` | `kb/00-meta/catalog.json`:188, `kb/06-schemas/baseline.schema.json`:221, `kb/06-schemas/common.defs.schema.json`:383 and 12 more |
 | `personal-data` | `kb/01-governance/vocabularies.json`:373, `kb/06-schemas/common.defs.schema.json`:300, `kb/tools/gen_rule_index.py`:622 |
-| `backend` | `kb/00-meta/catalog.json`:20, `kb/06-schemas/baseline.schema.json`:85, `kb/06-schemas/rule-result.schema.json`:353 and 31 more |
+| `backend` | `kb/00-meta/catalog.json`:20, `kb/06-schemas/baseline.schema.json`:81, `kb/06-schemas/rule-result.schema.json`:353 and 31 more |
 | `ai` | `kb/00-meta/catalog.json`:756, `kb/policy/rule-index.json`:66 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
@@ -243,7 +243,7 @@ None.
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
 | `assessment` | yes | `kb/tools/fixtures/baseline/invalid-entry-without-finding.json` | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, SEC-BASE-011 |
 | `data` | yes | `kb/06-schemas/baseline.schema.json` | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | yes; only the owner can rule it out | `kb/06-schemas/baseline.schema.json`:225 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | yes; only the owner can rule it out | `kb/06-schemas/baseline.schema.json`:221 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | no | `kb/01-governance/vocabularies.json`:373 and 2 more | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `kb/00-meta/catalog.json`:708 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | no | `kb/00-meta/catalog.json`:756 and 1 more | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
