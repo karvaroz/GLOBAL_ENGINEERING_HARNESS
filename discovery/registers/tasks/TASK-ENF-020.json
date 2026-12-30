@@ -1,0 +1,61 @@
+{
+  "id": "TASK-ENF-020",
+  "title": "The conventions record allows a record ID at the start of a document name",
+  "objective": "The convention for document names matches the evidence files that exist",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P3",
+  "priority_rationale": "Found in the review of TASK-ENF-019: the record contradicts the names in use",
+  "complexity": "LOW",
+  "effort": "S",
+  "depends_on": [],
+  "affected_files": [
+    "docs/engineering/conventions.json",
+    "discovery/registers/approvals/APR-ENF-026.json",
+    "discovery/registers/tasks/TASK-ENF-020.json"
+  ],
+  "proposed_solution": "One sentence in the topic \"folders\", and the number of the approval, exactly as APR-ENF-026 quotes them.",
+  "acceptance_criteria": [
+    "The sentence is the one quoted in APR-ENF-026",
+    "Only that sentence and approval_id change in the record",
+    "The record still validates"
+  ],
+  "tests": [
+    "CHK-CONVENTIONS-RECORD",
+    "kb-check on GitHub"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --registers discovery/registers --strict --diff-base origin/main",
+  "risks": [
+    "None known: no program acts on this sentence"
+  ],
+  "regression_risk": "None",
+  "work_status": "IN_REVIEW",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "interface_change": "NONE",
+  "approval_id": "APR-ENF-026",
+  "request_ref": "harness inbox note 20261230-145305-b03833e1",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py --registers discovery/registers --strict --diff-base origin/main, 2026-12-30",
+      "environment": "local",
+      "description": "Exit code 0; CHK-CONVENTIONS-RECORD passes"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "NOT_APPLICABLE",
+      "justification": "No application changes: the record is a document in data form"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "NOT_APPLICABLE",
+      "justification": "No application changes: the record is a document in data form, one sentence of it for people changes, and no program acts on that sentence"
+    }
+  ]
+}

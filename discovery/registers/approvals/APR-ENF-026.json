@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-026",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-020"
+  ],
+  "granted_at": "2026-12-30T14:55:50-05:00",
+  "expires_at": "2026-12-30T23:59:59-05:00",
+  "conditions": "Single use. Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04), from the approver's answer in this session. The question said: \"In docs/engineering/conventions.json, topic 'folders', the sentence 'Documents are named in lower case with hyphens' would become 'Documents are named in lower case with hyphens; a name may start with the ID of its record, for example TASK-ENF-019-rule-report.md'. The record's approval number changes to the new approval. Nothing else in it changes.\" It was answered \"Approve and merge today (Recommended)\", an option that said \"Single use, valid today only. I make this one change in its own pull request, have it checked independently, and merge it when GitHub's checks pass.\" The rest of the conventions record stays as approved in APR-ENF-025. granted_at is the system clock shortly after the answer, because the message time was not available. Used up by the merge of the pull request of TASK-ENF-020. Not covered: any other change to the record."
+}
