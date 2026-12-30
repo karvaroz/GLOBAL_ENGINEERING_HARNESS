@@ -2319,7 +2319,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Correction | The record of TASK-ENF-005 said that four wordings were offered and declined. Three were, with the pointer in K024. The fourth, on squash merges, was mentioned but not recommended |
 | Evidence basis (AI-INSTR-004) | `trial`: the rough version on past merges. That warnings change what agents do is unproven |
 
-## D-NEXT — Complete standards enforcement: design approved, steps 1 to 3 planned (2026-12-30)
+## D-126 — Complete standards enforcement: design approved, steps 1 to 3 planned (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** the owner's directive of 2026-12-30, `docs/design/complete-standards-enforcement.md` revision 3 · **Decision:** "Approve all five", with the line "Until 31 Jan 2027: accept S1 to S5 and ASVS L2; plan steps 1 to 3 only, build nothing", recorded as APR-ENF-014 under GOV-AUTH-014.
 
