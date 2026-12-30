@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `072346c93b92` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 21 changed files.
+Compared with commit `c8b7f3e9cda6` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 21 changed files.
 
 ## Technologies
 
@@ -31,7 +31,7 @@ A trigger decides which rules apply.
 | `data` | `kb/policy/trigger-patterns.json`:90, `kb/tools/rule_report.py`:144 |
 | `auth` | `discovery/gap-register.md`, `kb/00-meta/catalog.json`:188, `kb/policy/rule-proof-map.csv` and 3 more |
 | `personal-data` | `discovery/browser-javascript-profile-pack.md`, `kb/04-profiles/_profile-template.md`, `kb/04-profiles/browser-javascript.md` and 2 more |
-| `legal` | `kb/policy/trigger-patterns.json`:197, `kb/tools/rule_report.py`:831 |
+| `legal` | `kb/policy/trigger-patterns.json`:197, `kb/tools/rule_report.py`:767 |
 | `integration` | `kb/policy/trigger-patterns.json`:46, `kb/tools/rule_report.py`:642 |
 | `backend` | `kb/00-meta/catalog.json`:20, `kb/tools/rule_report.py` |
 | `ai` | `kb/00-meta/catalog.json`:724, `kb/policy/trigger-patterns.json`:267, `kb/tools/rule_report.py`:637 |
@@ -45,7 +45,7 @@ A trigger decides which rules apply.
 | `significant-decision` | `discovery/decision-log.md` |
 | `file-upload` | `kb/policy/trigger-patterns.json`:431, `kb/tools/rule_report.py`:643 |
 | `money` | `kb/policy/trigger-patterns.json`:194, `kb/tools/rule_report.py`:582 |
-| `exception` | `kb/policy/trigger-patterns.json`:479, `kb/tools/rule_report.py`:833 |
+| `exception` | `kb/policy/trigger-patterns.json`:479, `kb/tools/rule_report.py`:840 |
 | `dynamic-test` | `kb/policy/trigger-patterns.json`:492 |
 | `planning` | `discovery/registers/tasks/TASK-JS-001.json` |
 | `harness` | `kb/00-meta/README.md`, `kb/00-meta/catalog.json`, `kb/04-profiles/_profile-template.md` and 8 more |
