@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-025",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-016"
+  ],
+  "granted_at": "2026-12-30T13:45:05-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-30 (worktree enf-009-rule-map-bc8c01), from the approver's answer in this session. Allows adding this repository's conventions record as docs/engineering/conventions.json (CQ-CONV-001). The question began: \"This repository needs a conventions record before I can build the verdict command (task 016): once task 014 is merged, its new rule stops new features here until you have approved one.\" It showed the content of the record topic by topic, with the user interface and type checking as not applicable, and said that all 11 conventions are checked by a reviewer and not by a program. It was answered \"Approve (Recommended)\", an option that said \"I add the record as described, valid until 31 Jan 2027 like the other approvals. It changes no program and blocks nothing by itself.\" granted_at is the system clock shortly after the answer, because the message time was not available. Not covered: any later change to the record."
+}

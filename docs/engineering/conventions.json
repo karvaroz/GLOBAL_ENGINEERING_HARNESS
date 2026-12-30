@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "approval_id": "APR-ENF-025",
+  "locale": [
+    { "paths": ["**"], "default_language": "en", "languages": ["en"], "display_time_zone": "user", "currencies": [] }
+  ],
+  "topics": {
+    "folders": [
+      { "convention": "kb/ holds the rules (one numbered folder for each layer), kb/policy/ the tables that programs read, kb/tools/ the programs, discovery/ decisions, proposals and registers, docs/ requirements, designs, threat models and plans, dist/ only generated files, archive/ old sources that nobody changes. Documents are named in lower case with hyphens, Python files in lower case with underscores",
+        "paths": ["**"], "source": "code", "evidence": "README.md, table of folders; 11 of 11 programs in kb/tools/", "check": "review" }
+    ],
+    "naming": [
+      { "convention": "Python functions and variables in snake_case, constants in UPPER_CASE, classes in CapWords. Names, comments and documents in English. A check is named CHK-AREA-SUBJECT, a rule AREA-TOPIC-000",
+        "paths": ["kb/tools/**"], "source": "code", "evidence": "No function with a capital letter in kb/tools/*.py", "check": "review" }
+    ],
+    "modules": [
+      { "convention": "Each program in kb/tools/ does one job, and its first text says what it checks, what it cannot see, and its exit codes. project_common.py holds what several project checks share",
+        "paths": ["kb/tools/**"], "source": "code", "evidence": "The first lines of kb/tools/*.py", "check": "review" }
+    ],
+    "components": { "not_applicable": "The repository has no user interface" },
+    "layers": [
+      { "convention": "A document depends only on documents of its own layer or a lower one. Programs read kb/ and never write to a project that they check",
+        "paths": ["kb/**"], "source": "code", "evidence": "CHK-KB-LAYER-DIRECTION in kb_check.py; self-tests that compare the project before and after", "check": "review" }
+    ],
+    "imports": [
+      { "convention": "Only the Python standard library and files of kb/tools/. jsonschema is a development tool: where it is missing, the check that uses it says so. No cycles between programs. Programs run with python3 -I",
+        "paths": ["kb/tools/**"], "source": "code", "evidence": "Import lines of kb/tools/*.py", "check": "review" }
+    ],
+    "errors": [
+      { "convention": "What cannot be read or is unknown is reported and never counts as passed. A program that cannot finish ends with its own exit code and names the type of the error, not the content of a file",
+        "paths": ["kb/tools/**"], "source": "code", "evidence": "rule_report.py, report(); gen_rule_index.py, NotRun", "check": "review" }
+    ],
+    "logging": [
+      { "convention": "No logger: results go to standard output, problems to standard error. Output has IDs, paths and numbers, never secret values",
+        "paths": ["kb/tools/**"], "source": "code", "evidence": "No import of logging in kb/tools/*.py", "check": "review" }
+    ],
+    "configuration": [
+      { "convention": "Settings are command-line options with safe defaults, or tables in kb/policy/. No secret and no settings file with one",
+        "paths": ["kb/tools/**", "kb/policy/**"], "source": "code", "evidence": "argparse in every program that takes options", "check": "review" }
+    ],
+    "types": { "not_applicable": "No type checker is used; Python has no profile here and only the general rules hold (D-123)" },
+    "tests": [
+      { "convention": "Each program has a self-test, started with --self-test or by kb_check.py, that plants faults and expects each to be noticed. Samples of a record format are in kb/tools/fixtures/ with the name of the format; names start with valid or invalid",
+        "paths": ["kb/tools/**"], "source": "code", "evidence": "CHK-KB-PROJECT-CHECKS and CHK-KB-SCHEMA-SAMPLES in kb_check.py", "check": "review" }
+    ],
+    "documentation": [
+      { "convention": "README.md at the top is the entry. A decision goes to discovery/decision-log.md, a design to docs/design/, an architecture decision to docs/architecture/decisions/. Code comments give the reason or the decision number, not what the line does",
+        "paths": ["**"], "source": "code", "evidence": "README.md; docs/architecture/decisions/ADR-001 to 005", "check": "review" }
+    ],
+    "dependencies": [
+      { "convention": "Development tools are pinned to one exact version in kb/tools/requirements-dev.txt. The reason for each new dependency is a record in discovery/registers/dependencies/",
+        "paths": ["kb/tools/requirements-dev.txt"], "source": "code", "evidence": "5 of 5 lines have an exact version", "check": "review" }
+    ]
+  }
+}

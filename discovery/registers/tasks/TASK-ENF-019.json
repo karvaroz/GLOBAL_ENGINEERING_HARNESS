@@ -27,7 +27,10 @@
     "discovery/registers/tasks/TASK-ENF-018.json",
     "discovery/registers/evidence/TASK-ENF-018-rule-results.md",
     "discovery/registers/evidence/TASK-ENF-019-rule-report.md",
-    "discovery/registers/evidence/TASK-ENF-019-rule-results.md"
+    "discovery/registers/evidence/TASK-ENF-019-rule-results.md",
+    "docs/engineering/conventions.json",
+    "discovery/registers/approvals/APR-ENF-022.json",
+    "discovery/registers/approvals/APR-ENF-025.json"
   ],
   "proposed_solution": "F2, F3 and step 2 of the proposal. A task that has not started needs no report and covers no file. A check that cannot finish fails. The warnings of CHK-REPORT-ATTACHED become failures, except for a finished task whose record is not in the change and for files covered only by tasks from before the rule. The workflow asks for the check by name with --strict; --strict alone does not include it, so other projects see no change. K082 and the rule map stay as they are, because the check remains report-only for projects.",
   "acceptance_criteria": [
