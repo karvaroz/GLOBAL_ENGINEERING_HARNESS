@@ -44,10 +44,10 @@
     "It does not judge whether an answer is right"
   ],
   "regression_risk": "Medium: more pull requests can be refused",
-  "work_status": "IN_PROGRESS",
+  "work_status": "NOT_STARTED",
   "owner": "implementing agent",
   "interface_change": "NONE",
   "design_approval_id": "APR-ENF-014",
-  "approval_id": "APR-ENF-999",
+  "approval_id": "APR-ENF-022",
   "request_ref": "discovery/blocking-merges-pack.md"
 }
