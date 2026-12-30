@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `c8b7f3e9cda6` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
+Compared with commit `72494dc95792` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
 
 ## Technologies
 
@@ -31,10 +31,11 @@ A trigger decides which rules apply.
 | `data` | `kb/06-schemas/report-templates.md`, `kb/tools/check_outputs.py`:790, `kb/tools/gen_adapters.py`:183 and 1 more |
 | `auth` | `kb/tools/rule_report.py`:38 |
 | `personal-data` | `kb/tools/check_outputs.py`:1441, `kb/tools/gen_adapters.py`:324, `kb/tools/rule_report.py`:49 |
-| `legal` | `discovery/registers/evidence/TASK-ENF-008-rule-results.md`:46, `kb/tools/rule_report.py`:817 |
+| `legal` | `discovery/registers/evidence/TASK-ENF-008-rule-results.md`:48, `kb/tools/rule_report.py`:837 |
 | `integration` | `kb/tools/gen_adapters.py`, `kb/tools/rule_report.py`:712 |
 | `backend` | `kb/tools/check_outputs.py`, `kb/tools/gen_adapters.py`, `kb/tools/rule_report.py` |
 | `ai` | `kb/tools/rule_report.py`:707 |
+| `dependency` | `kb/tools/rule_report.py`:818 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
@@ -43,7 +44,7 @@ A trigger decides which rules apply.
 | `significant-decision` | `discovery/decision-log.md` |
 | `file-upload` | `kb/tools/rule_report.py`:713 |
 | `money` | `kb/tools/check_outputs.py`:124, `kb/tools/rule_report.py`:652 |
-| `exception` | `kb/tools/rule_report.py`:980 |
+| `exception` | `kb/tools/rule_report.py`:1007 |
 | `planning` | `discovery/registers/tasks/TASK-ENF-007.json`, `discovery/registers/tasks/TASK-ENF-008.json` |
 | `harness` | `kb/01-governance/definition-of-done.md`, `kb/05-playbooks/implementation-and-verification.md`, `kb/06-schemas/report-templates.md` and 4 more |
 
@@ -54,10 +55,10 @@ A trigger decides which rules apply.
 | `assessment` | The run is an audit or produces a report of findings | No file matched |
 | `performance` | K084 facet | No file matched |
 | `delivery` | K084 facet | No file matched |
-| `dependency` | K084 facet | No file matched |
 | `stack:nextjs` | The project uses it | No file matched |
 | `stack:supabase` | The project uses it | No file matched |
 | `stack:vercel` | The project uses it | No file matched |
+| `stack:browser-js` | Pages load JavaScript of the project, with no framework and no build step | No file matched |
 | `bug-fix` | The task corrects a defect | Task type BUGFIX or SECURITY_FIX |
 | `refactor` | Structure changes and behaviour does not | Task type REFACTOR |
 | `new-system-or-module` | A new application or a new top-level module | Not seen in the change |
@@ -105,7 +106,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `kb/07-checks/check-catalog.md` | harness, removal |
 | `kb/tools/check_outputs.py` | harness, data, ui, personal-data, backend, removal, money |
 | `kb/tools/gen_adapters.py` | harness, data, personal-data, backend, removal, integration |
-| `kb/tools/rule_report.py` | legal, harness, data, ui, personal-data, backend, removal, money, integration, api, auth, ai, new-infrastructure, file-upload, exception |
+| `kb/tools/rule_report.py` | legal, harness, data, ui, personal-data, backend, removal, money, integration, api, auth, ai, dependency, new-infrastructure, file-upload, exception |
 
 ## Files not fully read
 
@@ -113,7 +114,7 @@ None.
 
 ## Marked rules
 
-45 of 63 marked rules apply. When this work builds or changes an application, each one needs a result (GOV-DOD-007). Answer row by row: "does not apply, because ...", or a result for each rule in it. A rule that is in several rows is left out only when none of them applies.
+46 of 63 marked rules apply. When this work builds or changes an application, each one needs a result (GOV-DOD-007). Answer row by row: "does not apply, because ...", or a result for each rule in it. A rule that is in several rows is left out only when none of them applies.
 
 "No" means that the words are only in text more than 3 lines away from any change. The change can still affect its behaviour or protection; then the row counts as touched.
 
@@ -121,25 +122,26 @@ None.
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
 | `ui` | no | `kb/tools/check_outputs.py`:1339 and 1 more | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
-| `api` | yes | `kb/tools/rule_report.py`:867 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
+| `api` | yes | `kb/tools/rule_report.py`:894 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | yes | `kb/06-schemas/report-templates.md` | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | yes; only the owner can rule it out | `kb/tools/rule_report.py`:824 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | yes; only the owner can rule it out | `kb/tools/rule_report.py`:844 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | yes | `kb/tools/rule_report.py`:49 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
-| `legal` | yes; only the owner can rule it out | `discovery/registers/evidence/TASK-ENF-008-rule-results.md`:46 | LEGAL-DOC-001, LEGAL-SALE-001 |
+| `legal` | yes; only the owner can rule it out | `discovery/registers/evidence/TASK-ENF-008-rule-results.md`:48 | LEGAL-DOC-001, LEGAL-SALE-001 |
 | `integration` | yes | `kb/tools/gen_adapters.py` | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | yes | `kb/tools/check_outputs.py` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | declared | `kb/tools/rule_report.py`:707 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
+| `dependency` | no | `kb/tools/rule_report.py`:818 | SEC-SUPPLY-001 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
 | `file-upload` | no | `kb/tools/rule_report.py`:713 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-004 |
 | `money` | no | `kb/tools/check_outputs.py`:124 and 1 more | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
 | `planning` | yes | `discovery/registers/tasks/TASK-ENF-007.json` | PLAN-007 |
 
-**Trigger not raised.** These 18 do not apply, for that reason: REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-001, SEC-SUPPLY-003.
+**Trigger not raised.** These 17 do not apply, for that reason: REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-003.
 
 ## Rules that apply, by area
 
-286 of 442 mandatory rules apply.
+293 of 456 mandatory rules apply.
 
 | Area | Rules | No check | Reports only | Can block |
 |---|---|---|---|---|
@@ -148,7 +150,7 @@ None.
 | definition of done | 6 | 5 | 1 | 0 |
 | evidence and verification model | 13 | 7 | 0 | 6 |
 | exceptions and waivers | 6 | 1 | 3 | 2 |
-| operating principles | 17 | 10 | 4 | 3 |
+| operating principles | 18 | 10 | 5 | 3 |
 | ssot registry | 4 | 3 | 0 | 1 |
 | traceability model | 6 | 1 | 1 | 4 |
 | acceptance criteria and edge cases | 4 | 4 | 0 | 0 |
@@ -178,6 +180,7 @@ None.
 | logging errors and abuse resistance | 7 | 6 | 1 | 0 |
 | secrets cryptography and environments | 4 | 2 | 2 | 0 |
 | security baseline | 6 | 5 | 1 | 0 |
+| supply chain security | 6 | 0 | 6 | 0 |
 | threat modeling | 8 | 6 | 1 | 1 |
 | standards compliance and ai governance | 2 | 2 | 0 | 0 |
 | testing and quality assurance | 16 | 11 | 3 | 2 |
@@ -186,7 +189,7 @@ None.
 | claude code | 3 | 3 | 0 | 0 |
 | github actions | 7 | 4 | 3 | 0 |
 | php composer | 12 | 4 | 8 | 0 |
-| **All** | 286 | 214 | 37 | 35 |
+| **All** | 293 | 214 | 44 | 35 |
 
 "Can block" means that a linked check exists and can stop work. It may cover only part of its rule, and it was not run here.
 
@@ -266,6 +269,7 @@ Result of every rule: not proven here.
 | GOV-PRIN-002 | every-run | automatic check + independent review | before done | can block |
 | GOV-PRIN-003 | every-change | executed test + independent review | before done | reports only: the project's own CI |
 | GOV-PRIN-004 | every-change | gateway control + validated record | during the run | can block |
+| GOV-PRIN-005 | dependency | automatic check + validated record | before done | reports only |
 | GOV-PRIN-007 | every-change | independent review + validated record | before done | no check |
 | GOV-PRIN-008 | every-change | independent review | before done | no check |
 | GOV-PRIN-009 | every-change | independent review + validated record | before design approval | no check |
@@ -589,6 +593,17 @@ Result of every rule: not proven here.
 | SEC-BASE-011 | api, data, auth, money | independent review + validated record (analysis complete, findings settled) | before done | no check |
 | SEC-BASE-014 | api | executed test + independent review (result must pass) | before done | no check |
 | SEC-BASE-016 | api, auth, integration, money | independent review (analysis complete, findings settled) | before design approval | no check |
+
+### supply chain security
+
+| Rule | Raised by | Proof needed | Due | Linked check |
+|---|---|---|---|---|
+| SEC-SUPPLY-001 | dependency | automatic check + independent review (result must pass) | before done | reports only |
+| SEC-SUPPLY-002 | dependency | automatic check | before done | reports only |
+| SEC-SUPPLY-005 | dependency | automatic check | before done | reports only |
+| SEC-SUPPLY-006 | dependency | validated record + independent review | before done | reports only |
+| SEC-SUPPLY-009 | dependency | validated record + automatic check | on a schedule | reports only |
+| SEC-SUPPLY-010 | dependency | automatic check + owner approval | before done | reports only |
 
 ### threat modeling
 

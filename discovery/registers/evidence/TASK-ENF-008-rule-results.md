@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-008-rule-report.md) was made at commit `190b2f87c5f9be005f485931c1a3eb45cc33962d`, with no uncommitted files, with this command. It finished with exit code 0.
+[The report](TASK-ENF-008-rule-report.md) was made at commit `cc2f9ec2068c000fe1ed22f672a51781207766a8`, with no uncommitted files, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger harness --trigger delegation --trigger new-behaviour --trigger ai
 
@@ -15,7 +15,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Paths that no pattern explains | Descriptions of the change, records and the list of planted faults. They need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (agents follow K082 and read the report), `delegation` (the reviewer is a separate agent) |
 
-An earlier report, made at `f343ed1`, was replaced after the first review, because the program changed.
+Earlier reports, made at `f343ed1` and `190b2f8`, were replaced, because the program changed: after the first review, and when D-129 was brought in with the tests of the second review.
 
 ## Passed
 
@@ -36,7 +36,7 @@ An earlier report, made at `f343ed1`, was replaced after the first review, becau
 
 ## Does not apply
 
-38 rules, by the row of the report that raised them. A rule in several rows is left out for every one of them.
+39 rules, by the row of the report that raised them. A rule in several rows is left out for every one of them.
 
 | Row | Reason | Rules left out |
 |---|---|---|
@@ -49,11 +49,12 @@ An earlier report, made at `f343ed1`, was replaced after the first review, becau
 | `integration` | Raised because the programs start git, a local command. No connected service | SEC-INPUT-003, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | BE-ENG-001 and the input, error and misuse rules have a result above. The others need an endpoint, a session or a cache, and there is none | SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-003, SEC-BASE-005 |
 | `ai` | The input rules have a result above. The change adds no language-model feature to an application | AI-LLMSEC-011, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
+| `dependency` | No package or downloaded file is added. The words are in test data | SEC-SUPPLY-001 |
 | `significant-decision` | SEC-TM-003: the report reads the same files as before, and shows only file names, line numbers and rule IDs. No new trust boundary | SEC-TM-003 |
 | `file-upload` | No upload. The words are in test data | SEC-INPUT-004 |
 | `money` | No payment or price. The words are in test data | SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
 | `planning` | PLAN-007: records of existing tasks. The change makes no new plan | PLAN-007 |
-| Trigger not raised | That is the reason | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-001, SEC-SUPPLY-003 |
+| Trigger not raised | That is the reason | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-003 |
 
 ## Open
 

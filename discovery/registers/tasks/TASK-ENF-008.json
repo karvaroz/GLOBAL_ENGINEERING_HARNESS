@@ -64,21 +64,21 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-008-rule-report.md, made at 190b2f8",
+      "ref": "discovery/registers/evidence/TASK-ENF-008-rule-report.md, made at cc2f9ec",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-008-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "44 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-008-planted-faults.json",
+      "ref": "48 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-008-planted-faults.json",
       "environment": "local",
-      "description": "44 caught; the 153 of TASK-ENF-007 were run again, all caught"
+      "description": "48 caught; the 153 of TASK-ENF-007 were run again, all caught"
     },
     {
       "kind": "command_output",
       "ref": "24 past changes of two projects, run again in temporary copies, 2026-12-30",
       "environment": "local",
-      "description": "The same rules as before on every change; 10.9 and 9.5 rows on average instead of 43 and 38 marked rules"
+      "description": "The same rules as the report of main at 72494dc on every change; 10.9 and 9.5 rows on average instead of 43 and 38 marked rules"
     }
   ]
 }
