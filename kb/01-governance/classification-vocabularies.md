@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.4.0
+version: 3.5.0
 owner: kb-maintainer
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117, decision-log D-122]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117, decision-log D-122, decision-log D-134]
 supersedes: []
 ---
 
@@ -85,19 +85,22 @@ See K012 for the definitions and the minimum evidence each claim needs.
 
 NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 
-## Rule result and area state — D-120
+## Rule result, area state and project status — D-120, D-134
 
 `rule_result` is the result of one rule for one task (GOV-DOD-008). It is not a control verdict (K012) and not a test result.
 
 | Value | Meaning |
 |---|---|
 | PASSED | The proof ran on the reviewed commit and shows that the rule is met. A first run counts |
-| FAILED | The rule is not met. This is a known breach: it is fixed, or covered by a waiver (GOV-EXC-001) |
+| FAILED | The rule is not met. This is a known breach: it is fixed, or covered by a waiver (GOV-EXC-001). In a connected project also: a recommended rule applies, is not followed, and no deviation is proposed |
 | BLOCKED | The proof exists but is temporarily stopped, for example because a recorded value or a decision is missing. The blocker is named |
 | INCONCLUSIVE | The proof ran, but its result is ambiguous |
 | NOT_RUN | The proof exists or could be written now, and has not run on this commit |
 | NOT_APPLICABLE | The rule does not apply to this change. The reason is given (GOV-EVID-008) |
 | PROOF_NOT_AVAILABLE | No proof can be produced yet: the check or test does not exist and the task cannot supply it, or no authorized environment exists (GOV-AUTH-003). Nobody has shown whether the rule is met. Never counted as passed |
+| DEVIATION_RECORDED | Connected projects only: a recommended rule applies and was not followed, and the reason is recorded. It counts only when confirmed (GOV-EXC-007), and never as passed |
+
+In a connected project, 'on the reviewed commit' and 'on this commit' mean that the result counts for that commit under GOV-DOD-011.
 
 `area_state` is the state of one area. K100 defines an area and records its state.
 
@@ -105,6 +108,14 @@ NOT_RUN, PASSED, FAILED, BLOCKED, INCONCLUSIVE.
 |---|---|
 | REPORTING | Not every rule of the area has a working proof. Missing proofs are listed. What already blocks keeps blocking |
 | ENFORCED | Every rule of the area has a working proof. PROOF_NOT_AVAILABLE no longer lets a task advance |
+
+`project_status` is the status of one connected project (GOV-DOD-012). `kb/tools/rule_verdict.py` works it out.
+
+| Value | Meaning |
+|---|---|
+| NOT_COMPLIANT | At least one known breach has no valid waiver |
+| PARTLY_ENFORCED | No such breach is known, but something is missing, out of date or cannot be checked |
+| FULLY_VERIFIED | Every rule that applies to the whole project has a current result, and the gateway guards every merge |
 
 ## Edit effect (harness changes) — D-79
 

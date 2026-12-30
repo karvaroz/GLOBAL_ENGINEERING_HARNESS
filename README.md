@@ -208,17 +208,17 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 93 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **526 approved rules: 463 MUST and 63 SHOULD**.
+The KB has 95 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **530 approved rules: 467 MUST and 63 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
 | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
-| 1 Governance | `01-governance` | 8 | 87 | Rules that apply to all work |
+| 1 Governance | `01-governance` | 8 | 91 | Rules that apply to all work |
 | 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
 | 3 Standards | `03-standards` | 30 | 286 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
-| 6 Schemas | `06-schemas` | 15 | 0 | Record formats and templates |
+| 6 Schemas | `06-schemas` | 17 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
 
@@ -279,7 +279,7 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
 
 | Class | Meaning | Rules |
 |---|---|---:|
-| `E-DET` | A machine can decide pass or fail | 91 |
+| `E-DET` | A machine can decide pass or fail | 95 |
 | `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 214 |
 | `E-TOOL` | A tool finds candidates and a person or agent judges them | 53 |
 | `E-JUDG` | Needs expert judgment | 168 |
@@ -482,6 +482,8 @@ Agents write one JSON file per record. By default these go under the target proj
 | [K095](kb/06-schemas/control-assessment.schema.json) | Control assessment | PASS cannot rest on documents or code alone |
 | [K096](kb/06-schemas/skill.schema.json) | Skill or playbook | Prohibited actions are declared |
 | [K116](kb/06-schemas/conventions.schema.json) | Conventions record | All 13 topics present, each with a source and a check |
+| [K117](kb/06-schemas/rule-result.schema.json) | Rule results | Scope, hashes and evidence present; the author cannot write "passed" |
+| [K118](kb/06-schemas/baseline.schema.json) | Baseline | Each known breach has a proof on the main branch, a task, a date and an approval |
 | [K097](kb/06-schemas/kb-document-and-rule.schema.json) | KB document and rule | Front matter and rule fields |
 
 [`common.defs.schema.json`](kb/06-schemas/common.defs.schema.json) holds the shared enumerations. [K098](kb/06-schemas/adr.template.md) is the decision record template, and [K099](kb/06-schemas/report-templates.md) holds the report templates:
@@ -864,7 +866,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
 ## 19. Known limits
 
 - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
-- **Most rules are not fully machine-decidable.** Of the 526, fewer than one in five is classed `E-DET`.
+- **Most rules are not fully machine-decidable.** Of the 530, fewer than one in five is classed `E-DET`.
 - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
 - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
 - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.

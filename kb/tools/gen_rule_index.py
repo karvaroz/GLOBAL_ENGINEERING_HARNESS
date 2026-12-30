@@ -97,15 +97,15 @@ def documents(kb):
     return out
 
 
-def table(body, heading, first):
-    """Rows, as lists of cells, of the table under a heading whose first header cell is `first`."""
+def table(body, heading, *first):
+    """Rows, as lists of cells, of the table under a heading whose first header cells are `first`."""
     part = re.split(r'^#{2,3} ', body.partition(heading + '\n')[2], maxsplit=1, flags=re.M)[0]
     found, on = [], False
     for line in part.splitlines():
         cells = [c.strip() for c in re.split(r'(?<!\\)\|', line)[1:-1]] if line.startswith('|') else None
         if cells is None:
             on = False
-        elif cells[0] == first:
+        elif cells[:len(first)] == list(first):
             on = True
         elif on and not set(''.join(cells)) <= set('-: '):
             found.append(cells)
@@ -123,7 +123,7 @@ def closure(ids, docs):
 
 
 def area_states(k100, errs):
-    found = {r[0].strip('` '): r[1] for r in table(k100, '## Area states (GOV-DOD-008)', 'Area')}
+    found = {r[0].strip('` '): r[1] for r in table(k100, '## Area states (GOV-DOD-008)', 'Area', 'State')}
     if 'Every area' not in found or set(found.values()) - {'REPORTING', 'ENFORCED'}:
         errs.append('K100: the table of area states cannot be read')
     return found
@@ -638,7 +638,7 @@ def self_test(kb=os.path.dirname(HERE)):
         plant('entry removed by hand', INDEX, '"GOV-PRIN-001": {', '"GOV-PRIN-000": {', 1, 'out of date')
         plant('rule without a row in the map', pmap, '\nGOV-PRIN-002,', '\nGOV-PRIN-998,', 1, 'GOV-PRIN-002: no usable row')
         play = '05-playbooks/implementation-and-verification.md'
-        plant('new criterion', play, '\n- [ ] Approver: ', '\n- [ ] A planted criterion\n- [ ] Approver: ', 1, 'K082-14: criterion without a row')
+        plant('new criterion', play, '\n- [ ] Approver: ', '\n- [ ] A planted criterion\n- [ ] Approver: ', 1, 'K082-15: criterion without a row')
         plant('changed criterion', play, '- [ ] Implementer: every changed file', '- [ ] Implementer: each changed file', 1, 'K082-1: the criterion changed')
         plant('criterion row removed', CRITERIA, '\nK082,1,', '\nK082,99,', 1, 'K082-1: criterion without a row')
         plant('criterion proven by an unknown rule', CRITERIA, 'GOV-PRIN-008', 'GOV-PRIN-998', 1, 'neither "gap" nor known')

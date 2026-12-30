@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "baseline.schema.json",
+  "title": "Baseline of a connected project (K118)",
+  "description": "The connection date, the first project status and the known breaches of the main branch (GOV-EXC-008). An entry is not a waiver and excuses nothing.",
+  "x-kb-id": "K118",
+  "x-sources": [
+    "discovery/verdict-pack.md §9",
+    "decision-log D-134"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "connected",
+    "entries"
+  ],
+  "properties": {
+    "connected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "approval_id"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/day"
+        },
+        "approval_id": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "baseline_approval_id": {
+      "$ref": "#/$defs/text"
+    },
+    "first_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "commit",
+        "date",
+        "output"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "common.defs.schema.json#/$defs/project_status"
+        },
+        "commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "date": {
+          "$ref": "#/$defs/day"
+        },
+        "output": {
+          "$ref": "#/$defs/path"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!(.*/)?\\.\\.(/|$))\\S(.*\\S)?$",
+      "description": "Path from the top of the repository"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rule_id",
+        "found_by",
+        "place",
+        "finding_id",
+        "task_id",
+        "owner_role",
+        "fix_by",
+        "case",
+        "confirmed",
+        "approval_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BSL-[0-9]+$"
+        },
+        "rule_id": {
+          "$ref": "common.defs.schema.json#/$defs/rule_id"
+        },
+        "found_by": {
+          "oneOf": [
+            {
+              "const": "review"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "check",
+                "version"
+              ],
+              "properties": {
+                "check": {
+                  "type": "string",
+                  "pattern": "^CHK-[A-Z0-9-]+$"
+                },
+                "version": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          ]
+        },
+        "place": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "context_hash"
+              ],
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/path"
+                },
+                "context_hash": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "SHA-256 of the lines of the breach with the three lines before and after, white space at the line ends left out"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "project"
+              ],
+              "properties": {
+                "project": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "description": "What is missing, or is not in a file. Protects nothing when the change is about it; a reviewer decides that"
+                }
+              }
+            }
+          ]
+        },
+        "finding_id": {
+          "$ref": "#/$defs/text"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^TASK-[A-Za-z0-9-]+$"
+        },
+        "owner_role": {
+          "$ref": "#/$defs/text"
+        },
+        "fix_by": {
+          "$ref": "#/$defs/day"
+        },
+        "case": {
+          "enum": [
+            "first-baseline",
+            "check-started",
+            "already-on-main",
+            "rule-changed"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "How the breach got there"
+        },
+        "confirmed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commit",
+            "result_id"
+          ],
+          "properties": {
+            "commit": {
+              "$ref": "#/$defs/commit"
+            },
+            "result_id": {
+              "type": "string",
+              "pattern": "^RES-[A-Za-z0-9][A-Za-z0-9-]*$"
+            }
+          }
+        },
+        "not_exposed": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^RES-[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "description": "The reviewer's and the owner's answers that the breach exposes no secret and leaves no authorization missing. Needed when the rule map says `none` for the rule"
+        },
+        "approval_id": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "if": {
+        "properties": {
+          "case": {
+            "enum": [
+              "already-on-main"
+            ]
+          }
+        },
+        "required": [
+          "case"
+        ]
+      },
+      "then": {
+        "required": [
+          "origin"
+        ]
+      }
+    }
+  }
+}

@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 8.0.0
+version: 9.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127, decision-log D-134]
 supersedes: []
 ---
 
@@ -203,7 +203,7 @@ When it is unclear whether something counts, it counts.
 4. **Edit**, run the project's checks that cover the changed files, store their output as `evidence`, list the results of the marked rules (GOV-DOD-007), attach the report of applicable rules when the edit changes an application (GOV-DOD-009), fill the `dod` checklist as far as the author can (GOV-DOD-002), and set IN_REVIEW.
 5. **Show the diff** and the check results, and stop. The approver is both reviewer and verifier (GOV-AUTH-011, AI-VERIFY-001): they compare the diff and the results with the edit they approved, and answer. The agent never decides this itself. After a clear yes, record what the approver decided: `reviewer`, `review_outcome`, `verification_outcome`, `evidence_level`, `accepted_by` and the `dod` items for review and verification (U3, U4), moving the task through the GOV-VOC-005 states to DONE. Otherwise it returns to IN_PROGRESS with the reason.
 
-**Marked rules in LIGHT.** They apply when the edit changes an application. Automatic proofs run as usual. The approver's answer to the diff also answers the marked rules that need a review, and confirms the list of rules left out. A marked rule that only a test can show is NOT_APPLICABLE, because behaviour does not change.
+**Marked rules in LIGHT.** They apply when the edit changes an application. Automatic proofs run as usual. The approver's answer to the diff also answers the marked rules that need a review, and confirms the list of rules left out. In a connected project, the same answer also covers the other decided parts that need a review, the deviations and the findings of checks that only report. Each is shown by its ID before the approver answers. Listed parts that were not shown stay NOT_RUN. A marked rule that only a test can show is NOT_APPLICABLE, because behaviour does not change.
 
 **Report of applicable rules in LIGHT.** The approver, or a read-only session that is not the author's, runs it again and compares the two before the approver answers. The approver's answer also confirms the answers to the open points (GOV-DOD-009).
 

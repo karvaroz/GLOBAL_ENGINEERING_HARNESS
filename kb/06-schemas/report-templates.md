@@ -74,7 +74,7 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 5. Commands executed
 6. Tests performed
 7. Results and evidence (evidence references), including a control-assessment table (K095) for verified controls (D06 §14), and for an application change a link to the report of applicable rules with the answers to its open points (GOV-DOD-009)
-8. Outstanding risks; for an application change, the results file, the ID of every rule that is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later, and the number that are NOT_APPLICABLE (GOV-DOD-008); or "none"
+8. Outstanding risks; for an application change, the results file, the ID of every rule that is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later, and the number that are NOT_APPLICABLE (GOV-DOD-008); or "none"; in a connected project also DEVIATION_RECORDED, and the outcome of `rule_verdict.py`
 9. Remaining tasks
 10. Recommended next steps
 

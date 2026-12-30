@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.28.0
+version: 2.29.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K015, K048]
 related: [K056, K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-130, decision-log D-131, decision-log D-132, decision-log D-133, decision-log D-127]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-130, decision-log D-131, decision-log D-132, decision-log D-133, decision-log D-127, decision-log D-134]
 supersedes: []
 ---
 
@@ -160,7 +160,15 @@ An area is the group of mandatory rules that share one home document, for exampl
 |---|---|---|
 | Every area | REPORTING | D-120 |
 
-**Rules that get a `rule_result` today:** the rules that GOV-DOD-007 covers. For the other mandatory rules, the task attaches the report of applicable rules (GOV-DOD-009). The owner decides when they get results too, and the change is recorded here.
+**Rules that get a `rule_result` today:** the rules that GOV-DOD-007 covers. For the other mandatory rules, the task attaches the report of applicable rules (GOV-DOD-009). The owner decides when they get results too, and the change is recorded here. In a connected project, every applicable rule gets a result (GOV-DOD-010).
+
+**Decided areas in connected projects.** The owner adds whole areas here, one by one. An area then includes the recommended rules of its document. The change is recorded here and in the decision log.
+
+| Area | Decided since | Decision |
+|---|---|---|
+| None yet | - | - |
+
+**Results that depend on outside data** expire in a connected project: CHK-DEPS-VULN after 7 days. A check that is added later and uses such data gets its time here.
 
 **Working proof.** This is only the bar for ENFORCED. It does not decide a `rule_result`. A proof works when all of these are true:
 
@@ -183,4 +191,4 @@ Only the owner returns an area to REPORTING, with a recorded decision. A proof t
 1. It has run report-only on real outputs, and every result was triaged (TP / FP / UNCLEAR).
 2. Its false-positive rate is recorded with counts (GOV-EVID-011) and accepted by a named human.
 3. The change of mode is recorded here and in the decision log.
-4. Existing violations are fixed or covered by waivers (K015) before the switch, so the first blocking run is green.
+4. Existing violations are fixed or covered by waivers (K015) before the switch, so the first blocking run is green. In a connected project they may instead be in the approved baseline (GOV-EXC-008); the check then blocks only new ones.

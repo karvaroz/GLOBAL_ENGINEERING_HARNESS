@@ -88,13 +88,21 @@
         "INCONCLUSIVE",
         "NOT_RUN",
         "NOT_APPLICABLE",
-        "PROOF_NOT_AVAILABLE"
+        "PROOF_NOT_AVAILABLE",
+        "DEVIATION_RECORDED"
       ]
     },
     "area_state": {
       "enum": [
         "REPORTING",
         "ENFORCED"
+      ]
+    },
+    "project_status": {
+      "enum": [
+        "NOT_COMPLIANT",
+        "PARTLY_ENFORCED",
+        "FULLY_VERIFIED"
       ]
     },
     "edit_effect": {
