@@ -91,5 +91,37 @@
   "approval_id": "APR-ENF-020",
   "authors": [
     "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-rule-report.md, made at 36422b0",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-014-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, 2026-12-30",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings that were there before; every self-test passes"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py, self-test of the conventions record, 2026-12-30",
+      "environment": "local",
+      "description": "25 samples and 42 further cases as expected. 32 faults planted in the check: the first run missed 8; after more samples and cases all are noticed"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of discovery/conventions-pack.md with kb/, 2026-12-30",
+      "environment": "local",
+      "description": "58 text parts compared, none missing"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-014-trial-record.md",
+      "environment": "local",
+      "description": "Trial record for the starter in a temporary copy"
+    }
   ]
 }
