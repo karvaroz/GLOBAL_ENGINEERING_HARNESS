@@ -36,7 +36,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
 | W7 batch 2 | Technical debt, supply chain and dependency-update rules | Approved 2026-11-17 (D-41). W7 exit criterion met; 4 gaps accepted as open (D-42). |
 | W8 | Archive the 13 source prompts unchanged | Done 2026-11-17 (D-42): `archive/sources/`, 13 / 13 hashes match. Human review of playbooks against sources signed off 2026-11-17 (D-43): 0 Lost, 19 Changed; follow-ups applied (D-44). |
 | Pilots 2 and 3 | Two more real repositories (anonymized) | Done 2026-11-17 and 2026-11-18: `discovery/pilot-2-report.md`, `discovery/pilot-3-report.md`; follow-ups applied (D-47, D-49). Q2 still open |
-| Profiles | PHP / Composer K063, Supabase / PostgreSQL K060, Vercel K064, Next.js K065, browser JavaScript K066 | Written and all rules approved (D-46: 14 rules; D-50: 17 rules; D-57: 13 rules; D-66: 15 rules; D-NEXT: 15 rules) |
+| Profiles | PHP / Composer K063, Supabase / PostgreSQL K060, Vercel K064, Next.js K065, browser JavaScript K066 | Written and all rules approved (D-46: 14 rules; D-50: 17 rules; D-57: 13 rules; D-66: 15 rules; D-129: 15 rules) |
 | Implementation | Implementation and verification playbook K082; dependency record schema K087 | Approved (D-48, D-51) |
 | Project checks | `kb/tools/check_project.py`, `kb/tools/check_supabase.py` (K100 group C) | Built 2026-11-18, report-only; self-tests wired into kb_check |
 | Design-first lifecycle | Design approval GOV-AUTH-012 (Gate 1), System Design playbook K083, `docs/design/` homes and templates (K099 T6–T9), ARC-DES-011, API-ENG-005, DB-ENG-006, UX-UI-010 | Approved 2026-11-18 (D-64) |

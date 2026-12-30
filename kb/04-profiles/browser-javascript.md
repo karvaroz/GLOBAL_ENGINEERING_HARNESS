@@ -11,7 +11,7 @@ owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K061, K031, K033, K035, K037, K042, K043, K044, K045]
 related: [K063, K065, K100, K110, K111]
-sources: [D06 §5, D10 §2, decision-log D-NEXT, discovery/browser-javascript-profile-pack.md, developer.mozilla.org, eslint.org, w3.org/WAI/ARIA/apg, OWASP/CheatSheetSeries commit 9b44ea2]
+sources: [D06 §5, D10 §2, decision-log D-129, discovery/browser-javascript-profile-pack.md, developer.mozilla.org, eslint.org, w3.org/WAI/ARIA/apg, OWASP/CheatSheetSeries commit 9b44ea2]
 supersedes: []
 ---
 
@@ -85,7 +85,7 @@ Run ESLint locally and in CI, on a release line that still gets fixes, from a co
 - **Verification:** Committed configuration; CI step; the suppressions file in the diff has no new entries.
 - **Enforceability:** E-DET
 - **Checks:** CHK-LINT-FORMAT-TYPES, CHK-SUPPRESSION-WAIVER
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### FE-JS-001 · MUST
 
@@ -98,7 +98,7 @@ Run ESLint locally and in CI, on a release line that still gets fixes, from a co
 - **Verification:** Search for `fetch(` outside the shared function, for `catch` handlers that do nothing, and for promises without a handler; tests with a server error and no connection (QA-JS-001).
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### FE-JS-002 · SHOULD
 
@@ -111,7 +111,7 @@ Give each request a time limit, for example with `AbortSignal.timeout()`, and te
 - **Verification:** The time limit in the shared request function; a test with a server that does not answer.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### FE-JS-003 · MUST
 
@@ -124,7 +124,7 @@ Classic scripts of a page share one set of global names. Each of the project's o
 - **Verification:** List of top-level names per file, with no name twice; lint result; the script list of the page.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-LINT-FORMAT-TYPES
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### FE-JS-004 · MUST
 
@@ -137,7 +137,7 @@ Without a build step, browsers run the code exactly as written, and one unknown 
 - **Verification:** The recorded target; new features in the diff against it.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-001 · MUST
 
@@ -150,7 +150,7 @@ Put data into the page as text: with `textContent`, `value`, or `setAttribute()`
 - **Verification:** Review of each value inserted through `innerHTML`, `outerHTML`, `insertAdjacentHTML()` and similar; a test with hostile text (QA-JS-001).
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-SAST-NEW
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-002 · MUST
 
@@ -163,7 +163,7 @@ Escaping does not make an address safe. Before a value from data becomes a link,
 - **Verification:** Review of each `href`, `src`, `action`, `location` and `window.open()` that takes data; a test with a `javascript:` address.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-SAST-NEW
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-003 · MUST
 
@@ -176,7 +176,7 @@ Serve every page with an enforced Content-Security-Policy, not only a report-onl
 - **Verification:** The header configuration and the headers of a running environment (GOV-AUTH-003); no policy violation in the browser tests.
 - **Enforceability:** E-TOOL
 - **Checks:** CHK-SEC-HEADERS
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-004 · MUST
 
@@ -189,7 +189,7 @@ Package scanners do not see a library that was copied into the project. Keep a r
 - **Verification:** The records against the third-party files and script tags; the hash of each file matches.
 - **Enforceability:** E-STRUCT
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-005 · MUST
 
@@ -202,7 +202,7 @@ When a cookie carries the session, no request that changes data uses GET, and th
 - **Verification:** The shared request function; a test in which the server refuses a changing request without the proof.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-006 · MUST
 
@@ -215,7 +215,7 @@ Never keep a session ID, token, password or other credential in `localStorage`, 
 - **Verification:** Search for the storage functions, with the content of each entry.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### SEC-JS-007 · MUST
 
@@ -228,7 +228,7 @@ Signing out first asks the server to end the session. The page says that the ses
 - **Verification:** Tests: sign-out that works, that fails, and with a session already closed; then Back, and another user on the same tab. Review that each file with user data takes part.
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-TESTS-CRITICAL
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### UX-JS-001 · MUST
 
@@ -241,7 +241,7 @@ A window that blocks the rest of the page is a `<dialog>` opened with `showModal
 - **Verification:** Keyboard test of each window: open, move, Escape, close, focus.
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-A11Y-AUTO
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### UX-JS-002 · MUST
 
@@ -254,7 +254,7 @@ Replacing the HTML of an area removes the element that has focus. When a script 
 - **Verification:** Keyboard test: `document.activeElement` after each repaint; review of live regions.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).
 
 ### QA-JS-001 · MUST
 
@@ -267,4 +267,4 @@ Test each changed screen in a real browser, against the application served with 
 - **Verification:** Test cases per changed screen, and the run at the commit under review.
 - **Enforceability:** E-STRUCT
 - **Checks:** CHK-A11Y-AUTO, CHK-TESTS-CRITICAL
-- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-NEXT, browser JavaScript profile pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-12-30 (D-129, browser JavaScript profile pack).

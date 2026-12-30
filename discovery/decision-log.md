@@ -2376,7 +2376,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |
 
-## D-NEXT — Browser JavaScript profile, K066 (2026-12-30)
+## D-129 — Browser JavaScript profile, K066 (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** «Write a profile first», the answer of 2026-12-30 when TASK-VSES-03 of the volunteer application met a technology without a profile; [approval pack](browser-javascript-profile-pack.md), `TASK-JS-001` · **Decision:** approved in full, "Until 31 Jan 2027", recorded as APR-JS-001 under GOV-AUTH-014.
 
@@ -2391,6 +2391,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | First review at `0d9c170`: security approved, changes requested. FE-JS-003 could not be met on a page with a copied library, and the trigger missed pages with inline modules and some PHP templates. Followed literally, CQ-JS-001 gave false errors, confirmed by a run of ESLint. Four planted faults were not caught. All corrected: "Apply corrections", APR-JS-002 |
 | Second review | At `5610468`: security approved, all six findings resolved, 17 planted faults caught. Changes requested for one limit that the pack did not name: component files of Vue, Svelte and Astro can raise the trigger. Named now, with other missed pages. No rule or pattern changed |
 | Third review | At `73f1099`: approve, general and security. All six criteria met |
-| Open for the owner | That `auth` and `legal` do not apply: the report raises them by words only |
+| Fourth review | At `ec5d25d`, after D-126 to D-128 were brought in: approve, general and security |
+| `auth` and `legal` | Ruled out by the owner on 2026-12-30: "They don't apply". The report raises them by words only |
 | Limits | Section 6 of the pack |
 | Evidence basis (AI-INSTR-004) | `observed`: a task stopped at the missing profile. That the profile improves the code agents write is unproven |

@@ -1,6 +1,6 @@
 # TASK-JS-001: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-The change is one document (K066), its entries in the rule files, a small change in how `kb/tools/rule_report.py` reads covering profiles, and lists and counts. An independent reviewer, in a separate read-only session, confirmed every answer at `73f1099` (third review), except that `auth` and `legal` wait for the owner. The records of that review came later.
+The change is one document (K066), its entries in the rule files, a small change in how `kb/tools/rule_report.py` reads covering profiles, and lists and counts. An independent reviewer, in a separate read-only session, confirmed every answer at `73f1099` (third review), and again at `ec5d25d` (fourth review). The records of these reviews and of the owner's answer came later.
 
 ## Report of applicable rules
 
@@ -45,6 +45,6 @@ The change is one document (K066), its entries in the rule files, a small change
 | UX-A11Y-001, DB-ENG-001, DB-ENG-002, FE-ENG-001, LEGAL-DOC-001, LEGAL-SALE-001, OBS-MON-001, OBS-MON-002, PRIV-DATA-001, SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-004, SEC-CLIENT-001, SEC-LOG-002, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-ENV-002, SEC-CRYPTO-001, SEC-BASE-002, SEC-BASE-003, SEC-BASE-004, SEC-BASE-005, SEC-BASE-011, SEC-BASE-013, SEC-BASE-014, SEC-BASE-015, SEC-BASE-016, SEC-SUPPLY-001, SEC-SUPPLY-003, UX-UI-002, UX-UI-003, UX-UI-004 | NOT_APPLICABLE | Raised only by words: the pattern file, the rule map, the profile and the test data of the report command name these subjects. The change adds no screen, server, database, personal data, payment, sign-in, permission, workflow or package |
 | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006 | NOT_APPLICABLE | Their triggers were not raised |
 
-The report raises `auth` and `legal` by words only. Only the owner can rule out these two facets (GOV-DOD-007), so that answer is asked for with the merge.
+The report raises `auth` and `legal` by words only. Only the owner can rule out these two facets (GOV-DOD-007). The owner did so on 2026-12-30: "They don't apply", in answer to "Do you confirm that the sign-in and legal rules don't apply to this change?".
 
 No rule has the result PROOF_NOT_AVAILABLE, and none is due at a later step.
