@@ -1,6 +1,6 @@
 # TASK-ENF-014: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved rule texts, and adds a record format, a report-only check with samples, and a trigger. The answers are the author's proposal until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved rule texts, and adds a record format, a report-only check with samples, and a trigger. The independent reviewer confirmed the answers at `1319fa7`.
 
 ## Report of applicable rules
 
