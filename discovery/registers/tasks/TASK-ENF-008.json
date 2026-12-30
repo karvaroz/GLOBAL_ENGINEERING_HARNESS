@@ -64,15 +64,15 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-008-rule-report.md, made at f343ed1",
+      "ref": "discovery/registers/evidence/TASK-ENF-008-rule-report.md, made at 190b2f8",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-008-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "37 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-008-planted-faults.json",
+      "ref": "44 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-008-planted-faults.json",
       "environment": "local",
-      "description": "37 caught; the 153 of TASK-ENF-007 were run again, all caught"
+      "description": "44 caught; the 153 of TASK-ENF-007 were run again, all caught"
     },
     {
       "kind": "command_output",

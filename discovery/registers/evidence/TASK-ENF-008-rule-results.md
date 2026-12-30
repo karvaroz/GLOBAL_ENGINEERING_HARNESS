@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-008-rule-report.md) was made at commit `f343ed1f7b8ab38820efe0979373b60c2899f2b5`, with no uncommitted files, with this command. It finished with exit code 0.
+[The report](TASK-ENF-008-rule-report.md) was made at commit `190b2f87c5f9be005f485931c1a3eb45cc33962d`, with no uncommitted files, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger harness --trigger delegation --trigger new-behaviour --trigger ai
 
@@ -15,21 +15,23 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Paths that no pattern explains | Descriptions of the change, records and the list of planted faults. They need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (agents follow K082 and read the report), `delegation` (the reviewer is a separate agent) |
 
+An earlier report, made at `f343ed1`, was replaced after the first review, because the program changed.
+
 ## Passed
 
 | Rule | Evidence |
 |---|---|
 | SEC-SECRETS-002 | Gitleaks on the branch: no leaks |
-| SEC-INPUT-001 | The section reads the same project files as before. File names go through the same function that removes characters that could change the table. Self-test: contents never appear in the report. Hard cases of 1 MB were compared in under 3 seconds, and the time limit of the command stays |
+| SEC-INPUT-001 | The section reads the same project files as before. File names go through the same function that removes characters that could change the table. Self-test: contents never appear in the report. The number of lines and of equal pairs that are compared is limited (self-test: 20,000 equal lines); above it the text counts as changed. The time limit of the command stays |
 | SEC-INPUT-002 | No new command, query or path is built from project text |
-| SEC-ERR-001 | What cannot be compared counts as changed, never as untouched. Self-test: new, deleted and binary versions, a new file mode, versions stored in HEAD or the index only, and changes that are too large to compare line by line. A changed file that was not fully read is named in the section |
-| SEC-BIZ-001 | A wrong "no" would let a sign-in or legal rule be ruled out without the owner. Self-test: a removed check, a line next to the change, a second match far from the first, a declared trigger, a second file. No rule leaves the report because of a "no": on 24 past changes the lists stayed the same |
+| SEC-ERR-001 | What cannot be compared counts as changed, never as untouched. Self-test: new, deleted and binary versions, text that is not UTF-8, a new file mode, versions stored in HEAD or the index only, and changes that are too large to compare line by line. A changed file that was not fully read is named in the section |
+| SEC-BIZ-001 | A wrong "no" would let a sign-in or legal rule be ruled out without the owner. The first review found one, in a file that is not UTF-8; it is fixed. Self-test: that case, a removed check, a line next to the change, a second match far from the first, a declared trigger, a second file. No rule leaves the report because of a "no": on 24 past changes the lists stayed the same |
 
 ## Analysis complete, findings settled
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | REQ-ENF-009 and REQ-ENF-010 stay covered only in part, as the requirements table says. One defect was found while building: counting lines again for each match would have been slow on large files. Fixed |
+| REQ-ENG-003 | REQ-ENF-009 and REQ-ENF-010 stay covered only in part, as the requirements table says. One defect was found while building: counting lines again for each match would have been slow on large files. Fixed. The first review found the wrong "no" and a slow comparison; both are fixed and tested |
 | BE-ENG-001 | One process, with no cache, queue, retry or network. The 24 past changes took 0 to 11 seconds each |
 
 ## Does not apply

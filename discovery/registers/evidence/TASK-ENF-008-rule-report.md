@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `c8b7f3e9cda6` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 14 changed files.
+Compared with commit `c8b7f3e9cda6` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
 
 ## Technologies
 
@@ -26,24 +26,24 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1339, `kb/tools/rule_report.py`:703 |
-| `api` | `kb/tools/rule_report.py`:708 |
+| `ui` | `kb/tools/check_outputs.py`:1339, `kb/tools/rule_report.py`:705 |
+| `api` | `kb/tools/rule_report.py`:710 |
 | `data` | `kb/06-schemas/report-templates.md`, `kb/tools/check_outputs.py`:790, `kb/tools/gen_adapters.py`:183 and 1 more |
 | `auth` | `kb/tools/rule_report.py`:38 |
 | `personal-data` | `kb/tools/check_outputs.py`:1441, `kb/tools/gen_adapters.py`:324, `kb/tools/rule_report.py`:49 |
-| `legal` | `kb/tools/rule_report.py`:815 |
-| `integration` | `kb/tools/gen_adapters.py`, `kb/tools/rule_report.py`:710 |
+| `legal` | `discovery/registers/evidence/TASK-ENF-008-rule-results.md`:46, `kb/tools/rule_report.py`:817 |
+| `integration` | `kb/tools/gen_adapters.py`, `kb/tools/rule_report.py`:712 |
 | `backend` | `kb/tools/check_outputs.py`, `kb/tools/gen_adapters.py`, `kb/tools/rule_report.py` |
-| `ai` | `kb/tools/rule_report.py`:705 |
+| `ai` | `kb/tools/rule_report.py`:707 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
 | `removal` | `README.md`, `discovery/registers/evidence/TASK-ENF-007-rule-results.md`, `discovery/registers/tasks/TASK-ENF-007.json` and 11 more |
-| `new-infrastructure` | `kb/tools/rule_report.py`:713 |
+| `new-infrastructure` | `kb/tools/rule_report.py`:715 |
 | `significant-decision` | `discovery/decision-log.md` |
-| `file-upload` | `kb/tools/rule_report.py`:711 |
-| `money` | `kb/tools/check_outputs.py`:124, `kb/tools/rule_report.py`:650 |
-| `exception` | `kb/tools/rule_report.py`:960 |
+| `file-upload` | `kb/tools/rule_report.py`:713 |
+| `money` | `kb/tools/check_outputs.py`:124, `kb/tools/rule_report.py`:652 |
+| `exception` | `kb/tools/rule_report.py`:980 |
 | `planning` | `discovery/registers/tasks/TASK-ENF-007.json`, `discovery/registers/tasks/TASK-ENF-008.json` |
 | `harness` | `kb/01-governance/definition-of-done.md`, `kb/05-playbooks/implementation-and-verification.md`, `kb/06-schemas/report-templates.md` and 4 more |
 
@@ -76,11 +76,12 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 5 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/evidence/TASK-ENF-007-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-008-planted-faults.json`
+- `discovery/registers/evidence/TASK-ENF-008-rule-report.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -93,6 +94,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/evidence/TASK-ENF-007-rule-results.md` | removal |
 | `discovery/registers/evidence/TASK-ENF-008-planted-faults.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-008-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-008-rule-results.md` | legal |
 | `discovery/registers/tasks/TASK-ENF-007.json` | planning, removal |
 | `discovery/registers/tasks/TASK-ENF-008.json` | planning, removal |
 | `docs/qa/requirements-traceability.md` | removal |
@@ -102,7 +105,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `kb/07-checks/check-catalog.md` | harness, removal |
 | `kb/tools/check_outputs.py` | harness, data, ui, personal-data, backend, removal, money |
 | `kb/tools/gen_adapters.py` | harness, data, personal-data, backend, removal, integration |
-| `kb/tools/rule_report.py` | harness, data, ui, personal-data, backend, removal, money, integration, api, auth, legal, ai, new-infrastructure, file-upload, exception |
+| `kb/tools/rule_report.py` | legal, harness, data, ui, personal-data, backend, removal, money, integration, api, auth, ai, new-infrastructure, file-upload, exception |
 
 ## Files not fully read
 
@@ -118,17 +121,17 @@ None.
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
 | `ui` | no | `kb/tools/check_outputs.py`:1339 and 1 more | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
-| `api` | no | `kb/tools/rule_report.py`:708 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
+| `api` | yes | `kb/tools/rule_report.py`:867 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | yes | `kb/06-schemas/report-templates.md` | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | yes; only the owner can rule it out | `kb/tools/rule_report.py`:822 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | yes; only the owner can rule it out | `kb/tools/rule_report.py`:824 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | yes | `kb/tools/rule_report.py`:49 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
-| `legal` | yes; only the owner can rule it out | `kb/tools/rule_report.py`:815 | LEGAL-DOC-001, LEGAL-SALE-001 |
+| `legal` | yes; only the owner can rule it out | `discovery/registers/evidence/TASK-ENF-008-rule-results.md`:46 | LEGAL-DOC-001, LEGAL-SALE-001 |
 | `integration` | yes | `kb/tools/gen_adapters.py` | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | yes | `kb/tools/check_outputs.py` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
-| `ai` | declared | `kb/tools/rule_report.py`:705 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
+| `ai` | declared | `kb/tools/rule_report.py`:707 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
-| `file-upload` | no | `kb/tools/rule_report.py`:711 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-004 |
+| `file-upload` | no | `kb/tools/rule_report.py`:713 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-004 |
 | `money` | no | `kb/tools/check_outputs.py`:124 and 1 more | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
 | `planning` | yes | `discovery/registers/tasks/TASK-ENF-007.json` | PLAN-007 |
 
