@@ -2491,7 +2491,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the differences between the design and K014 4.0.0, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects, blocking modes. Until the gateway works, an agent with the owner's login can fake a record (ADR-005) |
 
-## D-NEXT — Failing record checks stop a merge in this repository (2026-12-30)
+## D-135 — Failing record checks stop a merge in this repository (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-018` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022).
 
