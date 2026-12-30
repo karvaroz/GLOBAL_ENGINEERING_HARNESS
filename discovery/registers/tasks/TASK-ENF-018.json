@@ -1,0 +1,177 @@
+{
+  "id": "TASK-ENF-018",
+  "title": "Failing record checks stop a merge in this repository",
+  "objective": "A pull request whose harness records break a blocking check cannot be merged, and an old approval that expired does not stop unrelated work",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "K100 calls these checks blocking, but GitHub did not run them as a condition for merging. Switched on without the fix, they would refuse every pull request from 2027-02-01",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-004",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-010"
+  ],
+  "affected_files": [
+    "kb/tools/check_outputs.py",
+    ".github/workflows/kb-check.yml",
+    "kb/07-checks/check-catalog.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/blocking-merges-pack.md",
+    "discovery/registers/approvals/APR-ENF-022.json",
+    "discovery/registers/tasks/TASK-ENF-018.json",
+    "discovery/registers/tasks/TASK-ENF-019.json",
+    "discovery/registers/tasks/TASK-ENF-008.json",
+    "discovery/registers/evidence/TASK-ENF-018-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-018-rule-results.md"
+  ],
+  "proposed_solution": "F1 of the proposal: with --diff-base, CHK-APPROVAL-REF fails for an expired approval only when the record of the task is in the change; for other tasks it warns. A missing approval, or one that does not name the task, still fails for every task. When git cannot compare, every task is judged as before. The required job kb-check runs check_outputs.py --strict on pull requests, without continue-on-error.",
+  "acceptance_criteria": [
+    "With --diff-base, a task in the change with an expired approval fails",
+    "With --diff-base, a task outside the change with an expired approval warns, and names the task",
+    "A missing approval, or one that does not name the task, fails in and outside the change",
+    "Without --diff-base, or when git cannot compare, the result is as before",
+    "Once merged, the records of this repository pass --strict --diff-base for 2027-02-01. A change that itself contains the record of a task with an expired approval still fails, this one included",
+    "On GitHub, a pull request with a planted broken record fails the job kb-check, and the same pull request without it passes",
+    "The report check still only warns"
+  ],
+  "tests": [
+    "check_outputs.py self-test",
+    "Red first: the self-test fails when an expired approval outside the change still fails",
+    "The ten changes of the proposal, run again",
+    "A run on GitHub with a planted broken record in the pull request of this task, which is then removed"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --registers discovery/registers --strict --diff-base origin/main",
+  "risks": [
+    "A pull request can change the check or the workflow that judges it (ADR-005); the reviewer looks for it",
+    "Editing the record of an old task after its approval expired is refused until the owner extends the approval",
+    "A defect in a record check stops merges; its correction can still be merged, because a pull request runs its own version"
+  ],
+  "regression_risk": "Medium: more pull requests can be refused",
+  "work_status": "VERIFIED",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "owner": "implementing agent",
+  "interface_change": "NONE",
+  "design_approval_id": "APR-ENF-014",
+  "approval_id": "APR-ENF-022",
+  "request_ref": "discovery/blocking-merges-pack.md",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-018-rule-report.md, made at 54ac6fa",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-018-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py self-test at 54ac6fa, 2026-12-30",
+      "environment": "local",
+      "description": "Passes. With the old expiry comparison it fails, naming the case \"expired outside the change\". 27 faults planted in the changed functions: all caught"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py --registers discovery/registers --strict --diff-base HEAD --today 2027-02-01 at ebb0eed, 2026-12-30",
+      "environment": "local",
+      "description": "The state after merging: exit code 0, CHK-APPROVAL-REF warns. With --diff-base origin/main it fails on this branch, as designed, because the records of TASK-ENF-008 and TASK-ENF-018 are in the change"
+    },
+    {
+      "kind": "command_output",
+      "ref": "the last twelve merges to main, run again with --strict and the check of 54ac6fa in temporary copies, 2026-12-30",
+      "environment": "local",
+      "description": "None would be stopped"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub Actions run 52805676123, 2026-12-30",
+      "environment": "test",
+      "description": "With a planted record the step \"Check the harness records\" failed, the job kb-check failed and the pull request was blocked"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at afc50e2: all seven criteria met. The first review, at a24ee55, had found criterion 5 not met as written; its text and evidence were corrected"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-022; DESIGN-ENF-002 (APR-ENF-014)"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at afc50e2: general pass approve, security pass approve. The first review had requested changes in the general pass"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at afc50e2: verified, with own runs, 23 own scenarios and 25 own planted faults, of which the self-test noticed 21"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 26 at afc50e2; the reviewer ran kb_check.py: 28 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at afc50e2: no regression found in the shared code"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "An expired approval outside the change now warns instead of failing: the approved decision B1. Every other failure stays. Both reviews found nothing else weakened"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at afc50e2: Gitleaks found no leaks; no machine paths or email addresses in the added lines"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K100, plan, requirements table, proposal"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, APR-ENF-022"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "K100, decision log and the pull request"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-018-rule-results.md. The reviewer confirmed all results. PASSED: SEC-SECRETS-002, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001, SEC-SUPPLY-003. Analysis complete: REQ-ENG-003, BE-ENG-001. NOT_APPLICABLE: 55. FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-018-rule-report.md, made at 54ac6fa. Independent AI reviewer, separate read-only session, at afc50e2: a new run differs only in the folder name; the open points are confirmed"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "check_outputs.py self-test"
+    }
+  ]
+}

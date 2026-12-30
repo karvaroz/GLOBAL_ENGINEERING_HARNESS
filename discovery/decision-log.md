@@ -2490,3 +2490,19 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only session (CQ-REVIEW-007, top tier), general and security: request changes twice, then approve twice, the last time at 392ec1d. The review of the pull request, at a359c28, asked to correct the lines V3 and V4 of this table |
 | Evidence basis (AI-INSTR-004) | `observed` for the differences between the design and K014 4.0.0, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects, blocking modes. Until the gateway works, an agent with the owner's login can fake a record (ADR-005) |
+
+## D-135 — Failing record checks stop a merge in this repository (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-018` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022).
+
+| Item | Done |
+|---|---|
+| GitHub | The required job `kb-check` runs `check_outputs.py --strict` on each pull request. K100 already called these checks blocking; GitHub only showed the report check, as a warning. No GitHub setting changed |
+| Defect fixed first | CHK-APPROVAL-REF compared every approval with today. From 2027-02-01 it would have refused every pull request, because of tasks that were merged long before. With `--diff-base`, an expired approval now fails only for a task whose record is in the change; for others it warns. A missing approval, or one that does not name the task, still fails for every task |
+| Measured | The last nine merges and pull request 24: the record checks would have stopped none |
+| Not changed | CHK-REPORT-ATTACHED still only warns. TASK-ENF-019 changes that, after at least three real pull requests with this step and the owner's acceptance of the new counts |
+| Correction | TASK-ENF-008, item U4, now names the commits at which its reviewer ran the planted faults |
+| First review | At `a24ee55`: changes requested; the security pass approved. The evidence for 2027-02-01 was not true on this branch, whose own records are in the change. Also corrected: a record that is not committed yet counts as in the change; git settings and variables no longer turn a failure into a warning; a list that is cut says so, and old approvals come last in it; five planted faults that the self-test had missed are now caught; and one sentence in section 1 of the proposal said that GitHub showed all record checks as a warning, which it did not |
+| Second review | At `afc50e2`: approved, general and security pass. Left for TASK-ENF-019: records that git ignores, and four planted faults that the self-test misses |
+| Versions | K100 2.28.0 (MINOR) |
+| Limits | A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005): this stops mistakes, not a determined bypass. Work whose task record is left out of the change gets only a warning. Correcting the record of an old task needs an approval that is still valid. **Nothing new is enforced on an application** |

@@ -1,0 +1,11 @@
+{
+  "id": "APR-ENF-022",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-018",
+    "TASK-ENF-019"
+  ],
+  "granted_at": "2026-12-30T12:40:13-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-29 (worktree brave-maxwell-c83e04). Approving words: \"Build both steps\", with the line \"Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge\", in answer to \"Which part of the blocking plan should I build?\". It covers discovery/blocking-merges-pack.md as shown with the question: decision B1 (TASK-ENF-018), decision B2 (TASK-ENF-019), decision B3 (the triage of section 2 is accepted; the owner is asked again with new counts before the report check starts to block) and decision B4 (failed and unanswered rules stay with TASK-ENF-015 and 016). TASK-ENF-019 may switch the check to blocking only after step 1 has run on at least three real pull requests. granted_at is the system clock when this record was written, because the message time was not available. Merging each pull request needs the approver's separate word. Not covered: any rule text, GitHub settings, another project, a waiver. Separate word for the first merge, transcribed at 2026-12-30T13:28:58-05:00 by the system clock: \"Merge it\", in answer to \"Merge step 1 (pull request 26) into main?\". It covers assigning the decision number, a check of the lines added since the review, the squash-merge of pull request 26 when its checks pass, and updating the owner's main folder; it is used up by that merge. The merge of TASK-ENF-019 needs its own word."
+}

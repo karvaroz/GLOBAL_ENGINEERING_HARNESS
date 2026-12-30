@@ -318,32 +318,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None):
                     errs.append(f'{rid(r)}: unknown tasks {missing}')
         rep.add('CHK-FINDING-DISPOSITION', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} findings have a task or disposition')
 
-    # CHK-APPROVAL-REF (GOV-AUTH-004)
-    active = [(p, r) for p, r in recs['task'] if r.get('type') != 'AUDIT' and
-              (r.get('work_status') in ACTIVE or (r.get('work_status') == 'BLOCKED' and r.get('approval_id')))]  # D-49 A4
-    if not active:
-        warns = design_approval_warnings(recs['task'], approvals, today)
-        if warns:
-            rep.add('CHK-APPROVAL-REF', 'WARN', '; '.join(warns[:20]))
-        else:
-            rep.add('CHK-APPROVAL-REF', 'N/A', 'no task past READY that needs approval')
-    else:
-        errs = []
-        for p, r in active:
-            a = approvals.get(r.get('approval_id', ''))
-            if not r.get('approval_id'):
-                errs.append(f'{rid(r)}: {r["work_status"]} without approval_id')
-            elif not a:
-                errs.append(f'{rid(r)}: approval {r["approval_id"]} not found')
-            else:
-                if rid(r) not in (a.get('scope') or []):
-                    errs.append(f'{rid(r)}: not in the scope of {r["approval_id"]}')
-                if str(a.get('expires_at', '9999'))[:10] < today:
-                    errs.append(f'{rid(r)}: approval {r["approval_id"]} expired {a.get("expires_at")}')
-        warns = design_approval_warnings(recs['task'], approvals, today)
-        msg = '; '.join((errs or warns)[:20]) or f'{len(active)} active tasks reference valid approvals'
-        rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else ('WARN' if warns else 'PASS'), msg)
-
+    guarded(rep, 'CHK-APPROVAL-REF', approval_check, root, recs['task'], approvals, diff_base, today)  # GOV-AUTH-004
     guarded(rep, 'CHK-UI-DESIGN-RECORD', ui_design_check, root, recs['task'], approvals)  # D-114
     guarded(rep, 'CHK-UI-ROUND', ui_round_check, root, recs['task'])
     guarded(rep, 'CHK-REPORT-ATTACHED', rule_report_check, root, recs['task'], approvals,
@@ -1020,13 +995,20 @@ def rule_report_command():
     return rule_report
 
 
-def changed_files(root, *commits):
-    """Paths that differ, or None when git cannot compare. Without renames, the old path of a moved file counts too."""
+def git_output(root, *args):
+    """What git prints about the repository that holds root, or None when it fails. Under a hook, GIT_DIR and the like name another place."""
+    env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_PREFIX')}
     try:
-        out = subprocess.run(['git', '-C', root, 'diff', '--name-only', '--no-renames', '-z', '--end-of-options', *commits], capture_output=True)
+        out = subprocess.run(['git', '--no-optional-locks', '-C', root, *args], capture_output=True, env=env)
     except OSError:
         return None
-    return None if out.returncode else {p.decode('utf-8', 'surrogateescape') for p in out.stdout.split(b'\0') if p}
+    return None if out.returncode else out.stdout.decode('utf-8', 'surrogateescape')
+
+
+def changed_files(root, *commits):
+    """Paths that differ, from the top of the repository, or None when git cannot compare. Without renames, the old path of a moved file counts too."""
+    out = git_output(root, 'diff', '--name-only', '--no-renames', '--no-relative', '-z', '--end-of-options', *commits)
+    return None if out is None else {p for p in out.split('\0') if p}
 
 
 def under_rule_report(task, approvals):
@@ -1711,6 +1693,48 @@ def rule_report_self_test():
     return problems
 
 
+def approval_check(rep, root, tasks, approvals, base, today):
+    """CHK-APPROVAL-REF (GOV-AUTH-004): work past READY has an approval that names it and is unexpired.
+    With a base, an expired approval fails only for a task whose record is in the change: other work may have been
+    finished long before the approval ran out, and must not stop this change."""
+    cid = 'CHK-APPROVAL-REF'
+    active = [(p, r) for p, r in tasks if r.get('type') != 'AUDIT' and
+              (r.get('work_status') in ACTIVE or (r.get('work_status') == 'BLOCKED' and r.get('approval_id')))]  # D-49 A4
+    in_change = records_in_change(root, base) if base else None  # None: nothing to compare, so every task is judged
+    errs, past = [], []
+    for p, r in active:
+        a = approvals.get(r.get('approval_id', ''))
+        if not r.get('approval_id'):
+            errs.append(f'{rid(r)}: {r["work_status"]} without approval_id')
+        elif not a:
+            errs.append(f'{rid(r)}: approval {r["approval_id"]} not found')
+        else:
+            if rid(r) not in (a.get('scope') or []):
+                errs.append(f'{rid(r)}: not in the scope of {r["approval_id"]}')
+            if str(a.get('expires_at', '9999'))[:10] < today:
+                old = in_change is not None and os.path.realpath(p) not in in_change
+                (past if old else errs).append(f'{rid(r)}: approval {r["approval_id"]} expired {a.get("expires_at")}'
+                                               + (' (its record is not in this change)' if old else ''))
+    warns = design_approval_warnings(tasks, approvals, today) + past
+    if not active and not warns:
+        rep.add(cid, 'N/A', 'no task past READY that needs approval')
+        return
+    rep.add(cid, 'FAIL' if errs else ('WARN' if warns else 'PASS'),
+            '; '.join((errs or warns)[:20]) + (f'; and {len(errs or warns) - 20} more' if len(errs or warns) > 20 else '')
+            or f'{len(active)} active tasks reference valid approvals')
+
+
+def records_in_change(root, base):
+    """Full paths of the files changed since this branch parted from the base, uncommitted ones too, or None when git cannot compare."""
+    changed = changed_files(root, f'{base}...HEAD')
+    pending = git_output(root, 'status', '--porcelain', '-z', '-uall', '--no-renames')
+    top = git_output(root, 'rev-parse', '--show-toplevel')  # git names files from there
+    if changed is None or pending is None or top is None:
+        return None
+    changed |= {line[3:] for line in pending.split('\0') if line}
+    return {os.path.realpath(os.path.join(top.removesuffix('\n'), c)) for c in changed}
+
+
 def design_approval_warnings(tasks, approvals, today):
     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
@@ -1730,6 +1754,100 @@ def design_approval_warnings(tasks, approvals, today):
     return warns
 
 
+def approval_self_test():
+    """GOV-AUTH-004: an expired approval fails for a task in the change and warns for any other; the rest fails for both."""
+    problems = []
+    with tempfile.TemporaryDirectory() as tmp:
+        proj = os.path.join(tmp, 'sub')  # git names files from the top of the repository, not from the project
+        reg = os.path.join(proj, 'docs', 'registers')
+        os.makedirs(os.path.join(reg, 'tasks'))
+        approvals = {i: {'id': i, 'scope': ['TASK-OLD', 'TASK-NEW'], 'expires_at': end}
+                     for i, end in (('APR-PAST', '2026-11-16T23:59:59-05:00'), ('APR-NOW', '2026-11-17'))}
+        approvals['APR-OTHER'] = {'id': 'APR-OTHER', 'scope': ['TASK-X'], 'expires_at': '2026-12-31'}
+
+        def git(*args):
+            subprocess.run(['git', '-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *args], check=True, capture_output=True)
+
+        def commit(i, approval, status='VERIFIED'):
+            with open(os.path.join(reg, 'tasks', f'{i}.json'), 'w', encoding='utf-8') as f:
+                json.dump({'id': i, 'work_status': status, **({'approval_id': approval} if approval else {})}, f)
+            git('add', '-A')
+            git('commit', '-q', '--allow-empty', '-m', i)
+
+        def case(name, want, *texts, base='HEAD~1', tasks=None, reg=reg):
+            rep = Report()
+            guarded(rep, 'CHK-APPROVAL-REF', approval_check, proj, load_registers(reg)[0]['task'] if tasks is None else tasks, approvals, base, '2026-11-17')
+            got = rep.rows[0]
+            if got['status'] != want or any(x not in got['message'] for x in texts):
+                problems.append(f"approval: {name}: expected {want} {texts}, got {got['status']}: {got['message']}")
+
+        git('init', '-q')
+        for name, old, new, base, want, texts in (
+                ('valid', 'APR-NOW', 'APR-NOW', 'HEAD~1', 'PASS', []),
+                ('expired outside the change', 'APR-PAST', 'APR-NOW', 'HEAD~1', 'WARN', ['TASK-OLD: approval APR-PAST expired', 'not in this change']),
+                ('expired in the change', 'APR-NOW', 'APR-PAST', 'HEAD~1', 'FAIL', ['TASK-NEW: approval APR-PAST expired']),
+                ('expired in and outside the change', 'APR-PAST', 'APR-PAST', 'HEAD~1', 'FAIL', ['TASK-NEW: approval APR-PAST expired']),
+                ('missing outside the change', None, 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: VERIFIED without approval_id']),
+                ('unknown outside the change', 'APR-X', 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: approval APR-X not found']),
+                ('not named, outside the change', 'APR-OTHER', 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: not in the scope of APR-OTHER']),
+                ('missing in the change', 'APR-NOW', None, 'HEAD~1', 'FAIL', ['TASK-NEW: VERIFIED without approval_id']),
+                ('no base', 'APR-PAST', 'APR-NOW', None, 'FAIL', ['TASK-OLD: approval APR-PAST expired']),
+                ('a base git does not know', 'APR-PAST', 'APR-NOW', 'no-such-branch', 'FAIL', ['TASK-OLD: approval APR-PAST expired'])):
+            commit('TASK-NEW', 'APR-NOW')
+            commit('TASK-OLD', old)
+            commit('TASK-NEW', new, 'VERIFIED')
+            if new == 'APR-NOW':  # the record must differ from the one before, or it is not in the change
+                commit('TASK-NEW', new, 'DONE')
+            case(name, want, *texts, base=base)
+
+        # TASK-NEW has an expired approval and is in the change; whatever git is told, that must fail
+        failing = 'TASK-NEW: approval APR-PAST expired'
+        commit('TASK-OLD', 'APR-NOW')
+        commit('TASK-NEW', 'APR-PAST', 'BLOCKED')
+        case('a blocked task in the change', 'FAIL', failing)
+        link = os.path.join(tmp, 'link')
+        os.symlink(reg, link)
+        case('registers behind a link', 'FAIL', failing, reg=link)
+        git('config', 'diff.relative', 'true')
+        case('git set to relative paths', 'FAIL', failing)
+        os.environ['GIT_DIR'] = os.path.join(tmp, '.git')
+        try:
+            case('under a hook', 'FAIL', failing)
+            case('under a hook, nothing in the change', 'WARN', 'not in this change', base='HEAD')
+        finally:
+            del os.environ['GIT_DIR']
+        real = globals()['git_output']
+        for part in ('status', 'rev-parse'):
+            globals()['git_output'] = lambda root, *a: None if a[0] == part else real(root, *a)
+            try:
+                case(f'git {part} fails', 'FAIL', failing, base='HEAD')
+            finally:
+                globals()['git_output'] = real
+        case('nothing in the change', 'WARN', 'TASK-NEW', 'not in this change', base='HEAD')
+        with open(os.path.join(reg, 'tasks', 'TASK-OLD.json'), 'w', encoding='utf-8') as f:
+            json.dump({'id': 'TASK-OLD', 'work_status': 'DONE', 'approval_id': 'APR-PAST'}, f)
+        case('an edit that is not committed', 'FAIL', 'TASK-OLD: approval APR-PAST expired', base='HEAD')
+        shutil.copy(os.path.join(reg, 'tasks', 'TASK-OLD.json'), os.path.join(reg, 'tasks', 'TASK-ADDED.json'))
+        git('checkout', '-q', '--', '.')
+        case('a new record that is not committed', 'FAIL', 'TASK-OLD: approval APR-PAST expired', base='HEAD')
+        git('clean', '-q', '-f')
+        # another branch changed the record of TASK-NEW after this one parted from it
+        git('switch', '-q', '-c', 'other')
+        commit('TASK-NEW', 'APR-PAST', 'DONE')
+        git('switch', '-q', '-c', 'work', 'HEAD~1')
+        commit('TASK-OLD', 'APR-NOW', 'DONE')
+        case('the base moved on', 'WARN', 'TASK-NEW', 'not in this change', base='other')
+
+        # the message
+        many = [(f'x/{n}.json', {'id': f'TASK-{n}', 'work_status': 'DONE', 'approval_id': 'APR-ALL'}) for n in range(25)]
+        approvals['APR-ALL'] = {'id': 'APR-ALL', 'scope': [r['id'] for _, r in many], 'expires_at': '2026-11-01'}
+        many[24][1]['design_approval_id'] = 'APR-GONE'
+        case('a long list', 'WARN', 'design approval APR-GONE not found', 'and 6 more', tasks=many, base='HEAD')
+        case('a design approval of a task that has not started', 'WARN', 'APR-GONE', tasks=[('x.json', {'id': 'TASK-1', 'work_status': 'READY', 'design_approval_id': 'APR-GONE'})])
+        case('nothing started', 'N/A', tasks=[('x.json', {'id': 'TASK-1', 'work_status': 'READY'})])
+    return problems
+
+
 def self_test():
     """Good fixture must have no FAIL; the bad fixture must FAIL every check it targets."""
     for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
@@ -1741,6 +1859,7 @@ def self_test():
     problems += ui_self_test(base, today)  # D-114
     problems += legal_self_test(base, today)  # D-118
     problems += rule_report_self_test()  # GOV-DOD-009
+    problems += approval_self_test()  # GOV-AUTH-004
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')
