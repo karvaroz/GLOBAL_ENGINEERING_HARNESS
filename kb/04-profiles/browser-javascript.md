@@ -76,7 +76,7 @@ All are free, and only DOMPurify is shipped to users.
 
 ### CQ-JS-001 · MUST
 
-Run ESLint locally and in CI, on a release line that still gets fixes, from a committed configuration that starts from the `@eslint/js` recommended rules. For classic scripts, set `sourceType: 'script'` and declare the browser's names and the top-level names of the project's own files, so that `no-undef` reports only names that nothing defines. Set `no-eval`, `no-implied-eval`, `no-new-func` and `no-script-url` to error. Findings that exist when ESLint arrives go into its suppressions file, which may only shrink. Any other disabled rule follows GOV-EXC-002.
+Run ESLint locally and in CI, on a release line that still gets fixes, from a committed configuration that starts from the `@eslint/js` recommended rules. For classic scripts, set `sourceType: 'script'` and declare the browser's names and, for each file, the names it uses from other files, so that `no-undef` reports only names that nothing defines. Do not declare a name for the file that defines it: ESLint would report it as a duplicate. Mark a name that only other files use with an `/* exported */` comment. Set `no-eval`, `no-implied-eval`, `no-new-func` and `no-script-url` to error. Findings that exist when ESLint arrives go into its suppressions file, which may only shrink. Any other disabled rule follows GOV-EXC-002.
 
 - **Concepts:** —
 - **Sources:** D06§5; CQ-QUAL-002; CQ-QUAL-005; GOV-EXC-002; eslint.org/docs/latest/use/configure/language-options; eslint.org/docs/latest/use/suppressions; eslint.org/version-support (checked 2026-12-30)
@@ -115,7 +115,7 @@ Give each request a time limit, for example with `AbortSignal.timeout()`, and te
 
 ### FE-JS-003 · MUST
 
-Classic scripts of a page share one set of global names. Each file starts with `'use strict'`. Each top-level name is declared in exactly one file and is not one that the browser already uses. The page lists the files in the order they need each other, and none of them is `async`. Code that runs while a file loads uses only names from files before it.
+Classic scripts of a page share one set of global names. Each of the project's own files starts with `'use strict'`. Each top-level name is declared in exactly one file and is not one that the browser already uses. The page lists the files in the order they need each other. A file is `async` only if it needs no other file and no other file needs it. Code that runs while a file loads uses only names from files before it.
 
 - **Concepts:** —
 - **Sources:** CQ-QUAL-002; developer.mozilla.org/docs/Web/JavaScript/Reference/Strict_mode; developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/let; developer.mozilla.org/docs/Web/HTML/Reference/Elements/script; developer.mozilla.org/docs/Web/JavaScript/Guide/Modules (checked 2026-12-30)

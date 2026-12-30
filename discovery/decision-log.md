@@ -2331,5 +2331,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Report command | A technology can name more than one covering profile |
 | Checks | No new ones. The rules use checks that K100 already has |
 | Versions | K066 1.0.0; K061 1.0.3, K084 7.0.1, K111 1.10.2 and K110 1.3.1 (PATCH) |
+| Review | First review at `0d9c170`: security approved, changes requested. FE-JS-003 could not be met on a page with a copied library, and the trigger missed pages with inline modules and some PHP templates. Followed literally, CQ-JS-001 gave false errors, confirmed by a run of ESLint. Four planted faults were not caught. All corrected: "Apply corrections", APR-JS-002 |
 | Limits | Section 6 of the pack |
 | Evidence basis (AI-INSTR-004) | `observed`: a task stopped at the missing profile. That the profile improves the code agents write is unproven |

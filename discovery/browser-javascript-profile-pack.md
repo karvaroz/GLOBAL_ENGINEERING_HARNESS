@@ -1,6 +1,6 @@
 # Browser JavaScript Profile (Approval Pack)
 
-**Prepared:** 2026-12-30 · **Applies to:** `main` at 072346c (D-125) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** approved in full on 2026-12-30, until 2027-01-31 (APR-JS-001)
+**Prepared:** 2026-12-30 · **Applies to:** `main` at 072346c (D-125) · **Decision ID if approved:** assigned at merge (GOV-TRC-007) · **Approver:** the KB maintainer · **Outcome:** approved in full on 2026-12-30, until 2027-01-31 (APR-JS-001); corrections after the first review approved the same day (APR-JS-002)
 
 When this pack was written, nothing in the repository had changed.
 
@@ -63,7 +63,10 @@ Records of the work are added too: this pack, the decision-log entry, the task, 
 
 ## 6. Limits
 
-- A project that commits the built output of a static Next.js site can be recognised as browser JavaScript by mistake. One such project was found in the trial. The agent then marks the profile as not applicable, with that reason.
+- A project that commits built files, such as a static Next.js site or a `dist` folder, or whose page loads a bundle, can be recognised as browser JavaScript by mistake. One such project was found in the trial. The agent then marks the profile as not applicable, with that reason.
+- Some pages are missed. A page that loads its files from `/src/` looks like a page of a build tool; the report then asks about JavaScript without a profile. A page whose only code is in event attributes, or in an inline script that uses none of the common browser names, is not noticed at all. The agent then declares `stack:browser-js` from the "Not raised" table.
+- Node.js has no pattern of its own. Beside a page with plain scripts, the report shows server JavaScript as "covered by `stack:browser-js`; confirm". The agent has to answer that it is not.
+- The check for suppressions does not know ESLint's suppressions file, so a reviewer looks at it (CQ-JS-001, Verification).
 - Test files that contain script tags as hostile text can cause the same.
 - Not verified, so no rule demands it: whether a test tool reports unhandled promise failures by itself, and how each browser treats `no-store` with the Back button.
 - A warning of the KB check that never blocks, on rules whose checks K100 does not list back, grows from 79 to 87 rules. The other profiles have the same difference, so K100 is not changed here.

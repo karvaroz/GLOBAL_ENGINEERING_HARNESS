@@ -11,12 +11,14 @@
   "requirement_ids": [
     "REQ-ENF-006"
   ],
+  "depends_on": [],
   "affected_files": [
     "README.md",
     "discovery/browser-javascript-profile-pack.md",
     "discovery/decision-log.md",
     "discovery/gap-register.md",
     "discovery/registers/approvals/APR-JS-001.json",
+    "discovery/registers/approvals/APR-JS-002.json",
     "discovery/registers/tasks/TASK-JS-001.json",
     "discovery/registers/evidence/TASK-JS-001-rule-report.md",
     "discovery/registers/evidence/TASK-JS-001-rule-results.md",
@@ -38,12 +40,12 @@
     "K066 holds the 15 approved rules with the approved wording",
     "Every fact in a rule is supported by the source it names",
     "No rule relaxes a universal rule",
-    "A project whose pages load plain scripts gets the profile; a Next.js page, a page of a build tool and server JavaScript do not raise it",
-    "TypeScript and Node.js stay reported as without a profile",
+    "A project whose pages load plain scripts gets the profile; a Next.js page, a page of a build tool that loads from /src/ and a project with only server JavaScript do not raise it. The pack names the cases that are missed or raised by mistake",
+    "TypeScript stays reported as without a profile, also beside a page with plain scripts. Server JavaScript does too, unless the project also has such a page; the report then asks to confirm",
     "Only the approved files change, besides the records of the work"
   ],
   "tests": [
-    "rule_report.py --self-test: eight new cases for the trigger and the covering profile",
+    "rule_report.py --self-test: cases for the trigger, the covering profiles and TypeScript",
     "Report run on the waiting fix"
   ],
   "validation_command": "python3 -I kb/tools/kb_check.py",

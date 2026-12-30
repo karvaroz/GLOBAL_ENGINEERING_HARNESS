@@ -361,8 +361,9 @@
     },
     "stack:browser-js": {
       "content": [
-        "(?-i:<script)\\b(?![^>]{0,300}([\"']\\.?/src/|/_next/))[^>]{0,300}\\.m?js\\b",
-        "(?-i:<script)\\b[^>]{0,300}>[^<]{0,300}\\b(document|window|localStorage)\\."
+        "(?-i:<script|<SCRIPT)\\b(?![^>]{0,300}([\\\"']\\.?/src/|/_next/))(?:[^>]|[-?]>){0,300}\\.m?js\\b",
+        "(?-i:<script|<SCRIPT)\\b[^>]{0,300}>(?:[^<]|<(?!/script)){0,300}\\b((document|window|localStorage)\\.|(fetch|addEventListener)\\()",
+        "(?-i:<script|<SCRIPT)\\b[^>]{0,200}\\btype=[\\\"']?module\\b[^>]{0,100}>\\s{0,100}import\\b"
       ],
       "scope": "project"
     },

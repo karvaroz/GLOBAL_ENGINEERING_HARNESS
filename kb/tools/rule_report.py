@@ -742,12 +742,20 @@ def self_test():
         check('plain JavaScript: profile not applied', 'stack:browser-js' in raised(text) and '| SEC-JS-001 |' in text and 'No technology without a profile' in text
               and 'JavaScript outside Next.js | covered by `stack:browser-js`; confirm' in text)
         for i, (body, want) in enumerate(((tag + '>\ndocument.title = "a"\n</script>', True), (tag + ' type="module" src="app.mjs"></script>', True),
+                                          (tag + ' type="module">\nimport "./app.js"\n</script>', True), (tag + ' src="<?= $this->url("js/app.js") ?>"></script>', True),
+                                          (tag + '>\nfor (var i = 0; i < 3; i++) document.title += i\n</script>', True), (tag.upper() + ' src="app.js"></SCRIPT>', True),
+                                          (tag + '>fetch("/a")</script>', True), (tag + '>\nimport a from "./a.vue"\n</script>', False),
+                                         
                                           (tag + ' type="module" src="/src/main.js"></script>', False), ('<Script src="https://a.example/b.js" />', False),
                                           (tag + ' src="/_next/static/chunks/a.js" async></script>', False), (tag + ' type="application/ld+json">{}</script>', False))):
             text = go(repo(f'script-tag-{i}', {'a.html': '<p>\n'}, {'a.html': body + '\n'}), name=body)
             check(f'{body[:40]!r}: browser JavaScript {"not " if want else ""}raised', ('stack:browser-js' in raised(text)) == want)
         text = go(repo('node', {'server.js': 'one()\n'}, {'server.js': 'two()\n'}), name='server JavaScript')
         check('server JavaScript counted as covered', re.search(r'without a profile: [^\n]*JavaScript outside Next.js', text))
+        text = go(repo('plain-ts', {'index.html': page, 'a.ts': 'one()\n'}, {'a.ts': 'two()\n'}), name='TypeScript beside plain JavaScript')
+        check('TypeScript counted as covered by the browser JavaScript profile', 'stack:browser-js' in raised(text) and re.search(r'without a profile: [^\n]*TypeScript or JSX', text))
+        text = go(repo('both', {**app, 'public/index.html': page, 'public/a.js': 'one()\n'}, {'public/a.js': 'two()\n'}), name='Next.js beside plain JavaScript')
+        check('only one covering profile shown', 'covered by `stack:nextjs`, `stack:browser-js`; confirm' in text)
         # an undeclared upload handler
         r = repo('upload', app, {'src/app/api/avatar/route.ts': 'export async function POST(r: Request) {\n  const d = await r.formData()\n}\n'})
         check('upload: file-upload not raised', 'file-upload' in raised(go(r, name='upload')))
@@ -1114,6 +1122,7 @@ def self_test():
             'patterns for an unknown trigger': lambda p, t: p['triggers'].update(nope={'paths': ['x']}),
             'broken pattern': lambda p, t: p['triggers'].update(money={'paths': ['(']}),
             'unknown kind of change': lambda p, t: p['triggers'].update(money={'change': 'x'}),
+            'unknown covering profile beside a known one': lambda p, t: p['technologies'].append({'name': 'x', 'paths': ['x'], 'covered_by': ['stack:nextjs', 'nope']}),
             'new trigger': lambda p, t: t.update(brandnew='x')}.items():
         p, tr = json.loads(json.dumps(patterns)), dict(triggers)
         change(p, tr)

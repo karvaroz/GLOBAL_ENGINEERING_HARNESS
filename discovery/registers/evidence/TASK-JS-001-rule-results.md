@@ -12,7 +12,7 @@ The change is one document (K066), its entries in the rule files, a small change
 |---|---|
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
-| `README.md`, `APR-JS-001.json` and `requirements-traceability.md` match no pattern | Counts, an approval record and a table row. They need no other trigger |
+| `README.md`, `APR-JS-001.json`, `APR-JS-002.json` and `requirements-traceability.md` match no pattern | Counts, approval records and a table row. They need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (agents follow the profile and K084), `delegation` (the reviewer is a separate agent) |
 | `stack:browser-js` not raised | Right: this repository has no web page |
 | `removal` | Lines were replaced. No rule, file or check was removed |
@@ -24,7 +24,7 @@ The change is one document (K066), its entries in the rule files, a small change
 | SEC-INPUT-001 | PASSED | The new trigger patterns read files of a project as text. Every repetition in them is bounded to 300 characters. Names in the report still go through the same `show` and `places` functions. A policy file whose `covered_by` names an unknown trigger is refused, as before |
 | SEC-INPUT-002 | PASSED | The changed lines start no program and build no path or HTML. The new self-test cases use the existing helper |
 | SEC-ERR-001 | PASSED | The change adds no error handling and removes none. The self-test passes, including its cases for broken policy files |
-| SEC-BIZ-001 | PASSED | The way to get less than the right rules: a page that the pattern misses. The report then says "JavaScript outside Next.js" has no profile, and the owner is asked (self-test: server JavaScript). `covered_by` still asks the reader to confirm |
+| SEC-BIZ-001 | PASSED | The way to get less than the right rules: a page that the pattern misses. When the page loads script files, the report then says that JavaScript has no profile, and the owner is asked (self-test: server JavaScript). A page with only event attributes or unusual inline code is not noticed; the pack names this limit, and the "Not raised" table is where the agent declares it. `covered_by` still asks the reader to confirm |
 | SEC-SECRETS-002 | PASSED | Gitleaks on the branch: no leaks |
 
 ## Analysis complete, findings settled
