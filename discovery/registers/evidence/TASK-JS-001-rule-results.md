@@ -13,6 +13,7 @@ The change is one document (K066), its entries in the rule files, a small change
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | `README.md`, `APR-JS-001.json`, `APR-JS-002.json` and `requirements-traceability.md` match no pattern | Counts, approval records and a table row. They need no other trigger |
+| The earlier report and this file match no pattern | Records. They need no other trigger |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `ai` (agents follow the profile and K084), `delegation` (the reviewer is a separate agent) |
 | `stack:browser-js` not raised | Right: this repository has no web page |
 | `removal` | Lines were replaced. No rule, file or check was removed |
