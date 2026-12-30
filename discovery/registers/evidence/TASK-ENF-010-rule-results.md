@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-010-rule-report.md) was made at commit `4f7a7faff8a38dcbd95ffa00d16b6f315af5b738`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-010-rule-report.md) was made at commit `4b2a9364c8807f477f0d3f6c0e5948262cf3700b`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0. The earlier report was replaced after the first review.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation
 
@@ -21,10 +21,10 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Rule | Evidence |
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. Gitleaks on the branch: no leaks |
-| SEC-INPUT-001 | Each cell of the two new files is compared with known rules, checks, approvals, tasks and a real date. A repeated, unknown or incomplete row fails. The CSV reader is the one of the rule map, with its size limit. Self-test: 40 cases |
+| SEC-INPUT-001 | Each cell of the two new files is compared with known rules, checks, approvals, tasks and a real date. A repeated, unknown or incomplete row fails. The CSV reader is the one of the rule map, with its size limit. Self-test: 55 cases |
 | SEC-INPUT-002 | git is started from a list of arguments, without a shell; a base that starts with "-" is refused, and file names come from git itself. No path or command is built from a cell |
-| SEC-ERR-001 | What cannot be read, git history included, gives NOT_RUN and exit code 2, and `kb_check.py` counts that as failed. A problem that was already found is still shown. Self-test: four cases |
-| SEC-BIZ-001 | The misuse that matters is a new mandatory rule that enters without a mechanism. Cases: a recommended rule made mandatory, a check that is not built or may never block, a question for a rule nobody reviews, and a gap without an approval, a task or a date that is not over |
+| SEC-ERR-001 | What cannot be read, git history included, gives NOT_RUN and exit code 2, and `kb_check.py` counts that as failed. A problem that was already found is still shown. Self-test: seven cases |
+| SEC-BIZ-001 | The misuse that matters is a new mandatory rule that enters without a mechanism. The first review found one way: a rule that names an existing check itself. Now only a check that K100 links to the rule counts. Cases: that one, a recommended rule made mandatory, a check that is not built or may never block, a question that asks nothing or belongs to a rule nobody reviews, and a gap without a task or date, or without an approval that names the rule and lasts as long |
 
 ## Analysis complete, findings settled
 

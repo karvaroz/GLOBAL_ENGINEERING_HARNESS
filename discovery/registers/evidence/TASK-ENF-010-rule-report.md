@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `2dd753d54b7a` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `2dd753d54b7a` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 13 changed files.
 
 ## Technologies
 
@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `data` | `kb/tools/gen_rule_index.py`:162, `kb/tools/kb_check.py`:174 |
+| `data` | `kb/tools/gen_rule_index.py`:165, `kb/tools/kb_check.py`:174 |
 | `auth` | `kb/policy/playbook-criteria.csv`, `kb/policy/rule-index.json`, `kb/policy/rule-mechanisms.csv` |
-| `personal-data` | `kb/tools/gen_rule_index.py`:412, `kb/tools/kb_check.py`:359 |
+| `personal-data` | `kb/tools/gen_rule_index.py`:425, `kb/tools/kb_check.py`:359 |
 | `backend` | `kb/policy/rule-index.json`:14, `kb/tools/gen_rule_index.py`, `kb/tools/kb_check.py` |
 | `ai` | `kb/policy/rule-index.json`:65 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -77,9 +77,11 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 2 files. A person must say which triggers they need, if any.
+No pattern matches 4 files. A person must say which triggers they need, if any.
 
 - `README.md`
+- `discovery/registers/evidence/TASK-ENF-010-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-010-rule-results.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -90,6 +92,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 |---|---|
 | `README.md` | removal |
 | `discovery/decision-log.md` | significant-decision |
+| `discovery/registers/evidence/TASK-ENF-010-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-010-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-010.json` | planning, removal |
 | `docs/qa/requirements-traceability.md` | removal |
 | `kb/00-meta/kb-conventions.md` | harness, removal |
@@ -113,9 +117,9 @@ None.
 | Trigger | In or near changed text | Found in | Marked rules |
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
-| `data` | yes | `kb/tools/gen_rule_index.py`:162 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
+| `data` | yes | `kb/tools/gen_rule_index.py`:165 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `kb/policy/playbook-criteria.csv` | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
-| `personal-data` | yes | `kb/tools/gen_rule_index.py`:412 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `personal-data` | yes | `kb/tools/gen_rule_index.py`:425 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `kb/policy/rule-index.json`:14 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | yes | `kb/policy/rule-index.json`:65 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |

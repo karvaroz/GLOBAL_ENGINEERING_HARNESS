@@ -64,15 +64,15 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-010-rule-report.md, made at 4f7a7fa",
+      "ref": "discovery/registers/evidence/TASK-ENF-010-rule-report.md, made at 4b2a936",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-010-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "gen_rule_index.py --self-test and --check at 4f7a7fa, 2026-12-30",
+      "ref": "gen_rule_index.py --self-test and --check at 4b2a936, 2026-12-30",
       "environment": "local",
-      "description": "40 cases as expected, planted faults included; 519 rules and 95 criteria have a current entry"
+      "description": "55 cases as expected; 519 rules and 95 criteria have a current entry. 16 faults planted in copies of the program were all noticed by the self-test"
     },
     {
       "kind": "command_output",
