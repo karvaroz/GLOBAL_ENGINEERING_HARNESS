@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `d91c8b20f7a0` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `d91c8b20f7a0` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
 
 ## Technologies
 
@@ -39,12 +39,13 @@ A trigger decides which rules apply.
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
-| `removal` | `docs/design/should-rule-map-draft.csv`, `README.md`, `docs/design/complete-standards-enforcement.md` and 7 more |
+| `removal` | `docs/design/should-rule-map-draft.csv`, `README.md`, `discovery/registers/tasks/TASK-ENF-009.json` and 9 more |
 | `new-infrastructure` | `kb/tools/rule_report.py`:727 |
+| `significant-decision` | `discovery/decision-log.md` |
 | `file-upload` | `kb/tools/rule_report.py`:725 |
-| `money` | `docs/engineering/implementation-plan.md`, `kb/tools/rule_report.py`:656 |
+| `money` | `discovery/registers/tasks/TASK-ENF-009.json`:35, `docs/engineering/implementation-plan.md`, `kb/tools/rule_report.py`:656 |
 | `exception` | `kb/tools/rule_report.py`:1027 |
-| `planning` | `docs/engineering/implementation-plan.md` |
+| `planning` | `discovery/registers/tasks/TASK-ENF-009.json`, `discovery/registers/tasks/TASK-ENF-012.json`, `docs/engineering/implementation-plan.md` |
 | `harness` | `kb/07-checks/check-catalog.md`, `kb/policy/rule-proof-map.csv`, `kb/tools/kb_check.py` and 1 more |
 
 **Not raised.** Confirm that each one really does not apply. If one does, run the report again with `--trigger`.
@@ -61,7 +62,6 @@ A trigger decides which rules apply.
 | `bug-fix` | The task corrects a defect | Task type BUGFIX or SECURITY_FIX |
 | `refactor` | Structure changes and behaviour does not | Task type REFACTOR |
 | `new-system-or-module` | A new application or a new top-level module | Not seen in the change |
-| `significant-decision` | ARC-ADR-001 lists the decision | No file matched |
 | `substantial-ui` | UX-UI-010 defines it | Task field interface_change |
 | `paid-service` | Something with a price is added | Files do not show prices |
 | `delegation` | The run starts another agent | Whether the run starts another agent is known only to the run |
@@ -78,11 +78,13 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 6 files. A person must say which triggers they need, if any.
+No pattern matches 8 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/approvals/APR-ENF-020.json`
+- `discovery/registers/approvals/APR-ENF-021.json`
 - `discovery/registers/evidence/TASK-ENF-009-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-009-rule-results.md`
 - `docs/design/complete-standards-enforcement.md`
 - `docs/design/should-rule-map-draft.csv`
 - `docs/qa/requirements-traceability.md`
@@ -94,8 +96,13 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | File | Triggers |
 |---|---|
 | `README.md` | removal |
+| `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/approvals/APR-ENF-020.json` | **none** |
+| `discovery/registers/approvals/APR-ENF-021.json` | **none** |
 | `discovery/registers/evidence/TASK-ENF-009-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-009-rule-results.md` | **none** |
+| `discovery/registers/tasks/TASK-ENF-009.json` | money, planning, removal |
+| `discovery/registers/tasks/TASK-ENF-012.json` | planning, removal |
 | `docs/design/complete-standards-enforcement.md` | removal |
 | `docs/design/should-rule-map-draft.csv` | removal |
 | `docs/engineering/implementation-plan.md` | money, planning, removal |
@@ -129,15 +136,16 @@ None.
 | `ai` | no | `kb/tools/rule_report.py`:719 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `dependency` | no | `kb/tools/rule_report.py`:838 | SEC-SUPPLY-001 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
+| `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
 | `file-upload` | no | `kb/tools/rule_report.py`:725 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-004 |
-| `money` | yes | `docs/engineering/implementation-plan.md` | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
-| `planning` | yes | `docs/engineering/implementation-plan.md` | PLAN-007 |
+| `money` | yes | `discovery/registers/tasks/TASK-ENF-009.json`:35 | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
+| `planning` | yes | `discovery/registers/tasks/TASK-ENF-009.json` | PLAN-007 |
 
 **Trigger not raised.** These 17 do not apply, for that reason: REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, OBS-MON-001, OBS-MON-002, PERF-ENG-002, PERF-ENG-003, PERF-ENG-006, SEC-ENV-002, SEC-BASE-002, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-003.
 
 ## Rules that apply, by area
 
-285 of 456 mandatory rules apply.
+288 of 456 mandatory rules apply.
 
 | Area | Rules | No check | Reports only | Can block |
 |---|---|---|---|---|
@@ -150,7 +158,7 @@ None.
 | ssot registry | 4 | 3 | 0 | 1 |
 | traceability model | 6 | 1 | 1 | 4 |
 | acceptance criteria and edge cases | 4 | 4 | 0 | 0 |
-| architecture decision records | 1 | 1 | 0 | 0 |
+| architecture decision records | 4 | 4 | 0 | 0 |
 | code review | 8 | 7 | 0 | 1 |
 | independent verification | 2 | 1 | 0 | 1 |
 | planning and work breakdown | 10 | 9 | 0 | 1 |
@@ -185,7 +193,7 @@ None.
 | claude code | 3 | 3 | 0 | 0 |
 | github actions | 7 | 4 | 3 | 0 |
 | php composer | 12 | 4 | 8 | 0 |
-| **All** | 285 | 206 | 44 | 35 |
+| **All** | 288 | 209 | 44 | 35 |
 
 "Can block" means that a linked check exists and can stop work. It may cover only part of its rule, and it was not run here.
 
@@ -203,7 +211,7 @@ Result of every rule: not proven here.
 | GOV-AUTH-008 | api, data, auth, new-behaviour, money | automatic check + owner approval | before done | no check |
 | GOV-AUTH-010 | every-run | gateway control + validated record | before work starts | no check |
 | GOV-AUTH-011 | every-change | gateway control + independent review | before done | can block |
-| GOV-AUTH-012 | api, data, auth | owner approval + validated record | before design approval | can block |
+| GOV-AUTH-012 | api, data, auth, significant-decision | owner approval + validated record | before design approval | can block |
 | GOV-AUTH-013 | every-change | validated record | before work starts | can block |
 | GOV-AUTH-014 | every-change | owner approval + gateway control | before work starts | no check |
 
@@ -313,6 +321,9 @@ Result of every rule: not proven here.
 
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
+| ARC-ADR-001 | significant-decision | independent review | before design approval | no check |
+| ARC-ADR-002 | significant-decision | validated record + independent review | before design approval | no check |
+| ARC-ADR-003 | significant-decision | owner approval + validated record | before design approval | no check |
 | ARC-ADR-004 | every-change | independent review | before done | no check |
 
 ### code review
@@ -433,7 +444,7 @@ Result of every rule: not proven here.
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
 | ARC-DES-003 | new-infrastructure | validated record + independent review | before design approval | no check |
-| ARC-DES-011 | api, data, auth | validated record + independent review | before design approval | no check |
+| ARC-DES-011 | api, data, auth, significant-decision | validated record + independent review | before design approval | no check |
 | ARC-DES-012 | data, integration, backend, money | independent review + validated record | before design approval | no check |
 
 ### backend engineering
@@ -597,13 +608,13 @@ Result of every rule: not proven here.
 
 | Rule | Raised by | Proof needed | Due | Linked check |
 |---|---|---|---|---|
-| SEC-TM-001 | api, auth, personal-data, integration, ai | independent review + validated record | before design approval | no check |
-| SEC-TM-002 | api, auth, personal-data, integration, ai | validated record + independent review | before design approval | no check |
-| SEC-TM-003 | api, auth, personal-data, integration, ai | independent review (analysis complete, findings settled) | before design approval | no check |
-| SEC-TM-004 | api, auth, personal-data, integration, ai | validated record + owner approval | before design approval | no check |
-| SEC-TM-005 | api, auth, personal-data, integration, ai | executed test + validated record | before done | no check |
-| SEC-TM-006 | api, auth, personal-data, integration, ai | independent review + validated record | before design approval | no check |
-| SEC-TM-009 | api, auth, personal-data, integration, ai | owner approval + validated record | before design approval | reports only |
+| SEC-TM-001 | api, auth, personal-data, integration, ai, significant-decision | independent review + validated record | before design approval | no check |
+| SEC-TM-002 | api, auth, personal-data, integration, ai, significant-decision | validated record + independent review | before design approval | no check |
+| SEC-TM-003 | api, auth, personal-data, integration, ai, significant-decision | independent review (analysis complete, findings settled) | before design approval | no check |
+| SEC-TM-004 | api, auth, personal-data, integration, ai, significant-decision | validated record + owner approval | before design approval | no check |
+| SEC-TM-005 | api, auth, personal-data, integration, ai, significant-decision | executed test + validated record | before done | no check |
+| SEC-TM-006 | api, auth, personal-data, integration, ai, significant-decision | independent review + validated record | before design approval | no check |
+| SEC-TM-009 | api, auth, personal-data, integration, ai, significant-decision | owner approval + validated record | before design approval | reports only |
 | SEC-TM-010 | api, auth, personal-data, ai, file-upload | validated record + independent review | before design approval | can block |
 
 ### standards compliance and ai governance
@@ -700,19 +711,20 @@ Result of every rule: not proven here.
 
 ## Recommended rules that apply
 
-49 of 63 recommended rules apply. They are not in the numbers above. Result of every rule: not proven here. When one is not followed, record why (GOV-EXC-007).
+50 of 63 recommended rules apply. They are not in the numbers above. Result of every rule: not proven here. When one is not followed, record why (GOV-EXC-007).
 
 | Area | Rule | Raised by | Proof needed | Due | Linked check | Who confirms a deviation |
 |---|---|---|---|---|---|---|
 | authority and approval gates | GOV-AUTH-015 | ai, stack:claude-code, harness | independent review | before done | no check | reviewer |
+| definition of done | GOV-DOD-005 | planning | independent review | before done | no check | reviewer |
 | exceptions and waivers | GOV-EXC-007 | every-change | validated record + independent review | before done | no check | reviewer |
 | operating principles | GOV-PRIN-006 | integration, dependency, new-infrastructure | independent review | before done | no check | reviewer |
 | operating principles | GOV-PRIN-016 | every-change | independent review | before done | no check | reviewer |
 | traceability model | GOV-TRC-006 | new-behaviour | validated record | before done | no check | reviewer |
 | acceptance criteria and edge cases | REQ-AC-004 | new-behaviour, planning | independent review | before work starts | no check | reviewer |
 | acceptance criteria and edge cases | REQ-AC-006 | new-behaviour | independent review | before work starts | no check | reviewer |
-| architecture decision records | ARC-ADR-005 | planning | validated record | before design approval | no check | reviewer |
-| code review | CQ-REVIEW-005 | every-change | automatic check | before done | no check | reviewer |
+| architecture decision records | ARC-ADR-005 | significant-decision, planning | validated record | before design approval | no check | reviewer |
+| code review | CQ-REVIEW-005 | every-change | automatic check + independent review | before done | no check | reviewer |
 | planning and work breakdown | PLAN-010 | planning | independent review | before a report is accepted | no check | reviewer |
 | requirements engineering | REQ-ENG-006 | new-behaviour, planning | independent review | before work starts | no check | reviewer |
 | requirements engineering | REQ-ENG-009 | new-behaviour | validated record + independent review | before work starts | can block | reviewer |
@@ -739,10 +751,10 @@ Result of every rule: not proven here.
 | privacy and data protection | PRIV-DATA-010 | ui, personal-data, legal, integration, dependency | executed test + validated record | before done | no check | reviewer and owner |
 | secrets cryptography and environments | SEC-SECRETS-003 | integration, new-infrastructure | independent review | before design approval | no check | reviewer and owner |
 | supply chain security | SEC-SUPPLY-004 | dependency | automatic check | before done | reports only | reviewer and owner |
-| threat modeling | SEC-TM-007 | api, auth, personal-data, integration, ai | validated record | before design approval | no check | reviewer and owner |
-| threat modeling | SEC-TM-008 | api, auth, personal-data, integration, ai | validated record | before design approval | no check | reviewer and owner |
+| threat modeling | SEC-TM-007 | api, auth, personal-data, integration, ai, significant-decision | validated record | before design approval | no check | reviewer and owner |
+| threat modeling | SEC-TM-008 | api, auth, personal-data, integration, ai, significant-decision | validated record | before design approval | no check | reviewer and owner |
 | threat modeling | SEC-TM-011 | api, auth, personal-data, ai, file-upload | validated record | before release | reports only | reviewer and owner |
-| threat modeling | SEC-TM-012 | api, auth, personal-data, integration, ai | validated record | before design approval | no check | reviewer and owner |
+| threat modeling | SEC-TM-012 | api, auth, personal-data, integration, ai, significant-decision | validated record | before design approval | no check | reviewer and owner |
 | standards compliance and ai governance | AI-GOV-003 | ai | executed test + validated record | before release | no check | reviewer and owner |
 | testing and quality assurance | QA-STRAT-008 | new-behaviour | validated record + executed test | before done | can block | reviewer; waiver for a FEATURE task |
 | testing and quality assurance | QA-STRAT-013 | every-change | independent review | before done | no check | reviewer |

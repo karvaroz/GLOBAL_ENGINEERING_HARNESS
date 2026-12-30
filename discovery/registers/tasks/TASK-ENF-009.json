@@ -29,6 +29,7 @@
     "discovery/registers/tasks/TASK-ENF-009.json",
     "discovery/registers/tasks/TASK-ENF-012.json",
     "discovery/registers/approvals/APR-ENF-020.json",
+    "discovery/registers/approvals/APR-ENF-021.json",
     "discovery/registers/evidence/TASK-ENF-009-rule-report.md",
     "discovery/registers/evidence/TASK-ENF-009-rule-results.md"
   ],
@@ -68,15 +69,15 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-009-rule-report.md, made at b0bc7b8",
+      "ref": "discovery/registers/evidence/TASK-ENF-009-rule-report.md, made at 8791b3a",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-009-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "self-tests of kb_check.py and rule_report.py at b0bc7b8, 2026-12-30",
+      "ref": "self-tests of kb_check.py and rule_report.py at 8791b3a, 2026-12-30",
       "environment": "local",
-      "description": "59 planted problems in the rule map, 15 of them new, all caught; the mandatory rules that rule_report.py lists for this repository are the same before and after"
+      "description": "61 planted problems in the rule map, 17 more than before, all caught; the mandatory rules that rule_report.py lists for this repository are the same before and after"
     }
   ]
 }
