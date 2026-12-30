@@ -26,10 +26,10 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1337 |
-| `data` | `kb/tools/check_outputs.py`:790 |
+| `ui` | `kb/tools/check_outputs.py`:1342 |
+| `data` | `discovery/registers/evidence/TASK-ENF-006-planted-faults.json`:337, `kb/tools/check_outputs.py`:790 |
 | `auth` | `kb/policy/rule-proof-map.csv` |
-| `personal-data` | `kb/tools/check_outputs.py`:1439 |
+| `personal-data` | `kb/tools/check_outputs.py`:1444 |
 | `backend` | `kb/tools/check_outputs.py` |
 | `delivery` | `.github/workflows/kb-check.yml` |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -93,7 +93,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `README.md` | removal |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/approvals/APR-ENF-011.json` | **none** |
-| `discovery/registers/evidence/TASK-ENF-006-planted-faults.json` | money |
+| `discovery/registers/evidence/TASK-ENF-006-planted-faults.json` | data, money |
 | `discovery/registers/evidence/TASK-ENF-006-rule-report.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-006-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-005.json` | planning, removal |
@@ -104,7 +104,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `kb/05-playbooks/implementation-and-verification.md` | harness, removal |
 | `kb/07-checks/check-catalog.md` | harness, removal |
 | `kb/policy/rule-proof-map.csv` | harness, auth, removal |
-| `kb/tools/check_outputs.py` | money, harness, ui, data, personal-data, backend, removal |
+| `kb/tools/check_outputs.py` | data, money, harness, ui, personal-data, backend, removal |
 
 ## Files not fully read
 

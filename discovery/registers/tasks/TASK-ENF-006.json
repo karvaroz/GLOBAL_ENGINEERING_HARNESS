@@ -69,15 +69,15 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-006-rule-report.md, made at 259cbf2",
+      "ref": "discovery/registers/evidence/TASK-ENF-006-rule-report.md, made at b1d42b9",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-006-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "74 faults planted in copies of the check, 2026-12-29: discovery/registers/evidence/TASK-ENF-006-planted-faults.json",
+      "ref": "85 faults planted in copies of the check, 2026-12-29: discovery/registers/evidence/TASK-ENF-006-planted-faults.json",
       "environment": "local",
-      "description": "74 caught"
+      "description": "85 caught"
     },
     {
       "kind": "command_output",
