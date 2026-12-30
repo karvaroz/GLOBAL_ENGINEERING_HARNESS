@@ -5,7 +5,7 @@ K070,3,11389c8955839b18,each planned addition has a reuse,GOV-PRIN-008,a recorde
 K070,4,e61459b69f175071,every requested extension block is completed,gap,all of it
 K070,5,1560a50ba410b117,no secret values appear in the,GOV-PRIN-017 CHK-NO-SECRETS-IN-OUTPUTS,
 K070,6,a77d611d922ff092,limitations section lists missing access,GOV-PRIN-020,
-K071,1,267f6d767882c1d1,all in scope areas a k,gap,all of it
+K071,1,267f6d767882c1d1,all in scope areas a k,GOV-EVID-008,assessing every area; the rule covers the reason for one that is left out
 K071,2,9a3699e773303dbd,every area a k has a,gap,all of it
 K071,3,3551f010cb546348,every sub assessment the depth calls,gap,all of it
 K071,4,fabbbb0e5e678131,area a has its standards enforcement,gap,all of it
@@ -22,7 +22,7 @@ K071,14,f98d35d5db1ba881,no secrets appear in the report,GOV-PRIN-017 CHK-NO-SEC
 K072,1,6902fbaee0d6d267,every top 10 2025 category assessed,SEC-BASE-009 GOV-EVID-008,no rule names the ten categories
 K072,2,b531698758095884,every finding validated with location and,GOV-EVID-009 GOV-EVID-001 GOV-EVID-018,
 K072,3,f86568a4efa15cd3,confirmed vs unverified counts reported,gap,all of it
-K072,4,c4ea1204f3054bfe,every remediation task has the tests,SEC-BASE-006,
+K072,4,c4ea1204f3054bfe,every remediation task has the tests,SEC-BASE-006 PLAN-004,that the tests are named for each remediation task
 K073,1,68fbe43002e775b6,matrix covers every applicable wstg v4,gap,all of it
 K073,2,6241335039126873,only files supported by actual work,GOV-PRIN-020,creating only the files that rest on work done
 K073,3,01d7faaae2ef2da3,every finding has a wstg id,SEC-BASE-006 GOV-EVID-001,
@@ -63,7 +63,7 @@ K080,2,b2186c3aa053b7c1,every automated check has an exact,gap,all of it
 K080,3,beb536fe5f9d5309,completed work is separated from proposed,GOV-EVID-002 GOV-DOD-003,separate lists of completed and proposed work
 K080,4,cfdc4fa20f99bca0,no success is claimed without verification,GOV-EVID-006 GOV-EVID-016 CHK-TEST-CLAIM-BACKED,
 K080,5,35cf14d5a3ad907e,cost analysis distinguishes free tools usage,GOV-PRIN-021,
-K082,1,85cfdc6e70b09b02,implementer every changed file is in,gap,all of it
+K082,1,85cfdc6e70b09b02,implementer every changed file is in,AI-ORCH-003,the comparison with the conditions of the approval
 K082,2,46ac038b610e3b81,implementer each fix has a regression,QA-STRAT-007 GOV-TRC-005 CHK-TEST-CLAIM-BACKED,that the failing run is stored
 K082,3,6ae7a30b695a32c1,implementer the task is in review,GOV-VOC-005,
 K082,4,bd40e57ae6b0d8e5,implementer for an application change a,GOV-DOD-009 CHK-REPORT-ATTACHED,
@@ -85,7 +85,7 @@ K083,6,07b90feb941e1bf5,every value the design needs and,GOV-PRIN-002 ARC-ADR-00
 K083,7,82d3a36396a0784c,existing and proposed states are kept,ARC-DES-006,designs other than architecture
 K083,8,f80ccc6e788552af,the approval request names the design,GOV-AUTH-012,
 K084,1,14e743a965787fbc,one track is chosen and every,AI-ORCH-011,evidence for each facet
-K084,2,2156b02c6e6a56d3,before design or building each technology,gap,all of it
+K084,2,2156b02c6e6a56d3,before design or building each technology,GOV-DOD-009,the time: the answer is due before design; the rule asks for it at review
 K084,3,e34229e786770782,the route line is stated except,AI-ORCH-011,
 K084,4,d2f2781399620d75,every stage of the track ran,AI-ORCH-011,
 K084,5,ec7759d08d59bec4,the result was checked against the,gap,all of it

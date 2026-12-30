@@ -519,7 +519,7 @@ docs/
 
 - **Structure:** valid JSON and front matter, catalog matches disk, layer direction, no cycles.
 - **Rules:** unique IDs, required fields, recorded sources, links that resolve, no restated text, and one row in the [rule map](kb/policy/rule-proof-map.csv) for each mandatory and recommended rule. The map says which proof and evidence each rule needs, and who may allow an exception. It does not enforce the rules.
-- **Index:** [one generated entry](kb/policy/rule-index.json) for each of these rules and each completion criterion of a playbook, always current. A new mandatory rule needs a working check, a review question or a gap that the owner accepted.
+- **Index:** [one generated entry](kb/policy/rule-index.json) for each of these rules and each completion criterion of a playbook, always current. A new mandatory rule needs a working check that K100 links to it, a review question or a gap that the owner accepted.
 - **Schemas:** 32 valid fixtures must pass and 55 invalid ones must be *rejected*.
 - **External data:** ASVS IDs and levels, and pinned versions.
 - **Provenance:** archived prompts match their SHA-256, and sampled source content still exists.

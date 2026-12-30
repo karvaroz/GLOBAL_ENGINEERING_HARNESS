@@ -109,9 +109,9 @@ A rule may refer to a table that says exactly what it asks for, in its own docum
 
 A new mandatory rule, or a recommended one that becomes mandatory, comes with one of these:
 
-- a check in K100 that is built and linked to it;
+- a check that K100 links to the rule, that is built and that is not report-only for good (naming a check in the rule's own Checks field is not enough);
 - a question in `kb/policy/rule-mechanisms.csv` that a reviewer can answer now, when its proof includes an independent review;
-- the owner's recorded acceptance of the gap, in the same file, with the approval, a task and a date.
+- the owner's recorded acceptance of the gap, in the same file, with an approval that names the rule in its scope, a task, and a date within that approval.
 
 A new or changed completion criterion gets its row in `kb/policy/playbook-criteria.csv`: the rules or checks that prove it, or `gap`, and what they leave open.
 

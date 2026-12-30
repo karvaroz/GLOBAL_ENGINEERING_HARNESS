@@ -68,7 +68,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-014). Source for e
 
 | ID | Planned in | Still missing after these tasks |
 |---|---|---|
-| REQ-ENF-011 | TASK-ENF-009 (map rows for every rule), 010 (index, criteria) | Rules or checks for the 14 completion criteria that are gaps |
+| REQ-ENF-011 | TASK-ENF-009 (map rows for every rule), 010 (index, criteria) | Rules or checks for the 11 completion criteria that are gaps |
 | REQ-ENF-012 | TASK-ENF-010 (the data), 016 | The verdict (016); running it before work, by a program (gateway) |
 | REQ-ENF-013 | TASK-ENF-009 (rows, and who confirms a deviation), 013, 015, 016 | Results for recommended rules (015, 016) |
 | REQ-ENF-014 | TASK-ENF-012, 014 | Running the project's own checks (step 4) |
