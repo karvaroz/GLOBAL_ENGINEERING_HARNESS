@@ -1667,12 +1667,14 @@ def conventions_self_test(base, today):
         with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
             f.write(text)
         os.rename(os.path.join(root, rel), os.path.join(root, 'docs/rules.json'))
+        shutil.copy(os.path.join(root, 'docs/rules.json'), tmp)
         for name, path, status in (('no record', rel, 'WARN'), ('record kept elsewhere', 'docs/rules.json', 'PASS'),
                                    ('record outside the project', '../rules.json', 'WARN'), ('a folder', 'docs', 'WARN')):
             if (row := result(root, path))['status'] != status:
                 problems.append(f"conventions, {name}: {row['status']} {row['message'][:160]}")
         for fn in ('package.json', 'Makefile'):
-            os.remove(os.path.join(root, fn))
+            os.rename(os.path.join(root, fn), os.path.join(tmp, fn))
+            os.symlink(os.path.join(tmp, fn), os.path.join(root, fn))  # a manifest outside the project is not read
         row = result(root, 'docs/rules.json')
         if row['status'] != 'WARN' or 'not looked up' not in row['message']:
             problems.append(f"conventions, no manifest: {row['status']} {row['message'][:160]}")
