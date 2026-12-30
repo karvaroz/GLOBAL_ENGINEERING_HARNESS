@@ -91,7 +91,7 @@
     {
       "kind": "command_output",
       "ref": "GitHub Actions run 52805676123, 2026-12-30",
-      "environment": "ci",
+      "environment": "test",
       "description": "With a planted record the step \"Check the harness records\" failed, the job kb-check failed and the pull request was blocked"
     }
   ]
