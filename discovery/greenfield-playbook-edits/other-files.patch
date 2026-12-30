@@ -1,0 +1,500 @@
+diff --git a/README.md b/README.md
+index 60eca8d..cd69ba6 100644
+--- a/README.md
++++ b/README.md
+@@ -162,6 +162,7 @@ This writes to the target project. Existing files are kept: the generated block
+ |---|---|
+ | To adopt the harness properly in a project | K080, framework bootstrap |
+ | A full audit of an existing codebase | "Audit this repository" (K071 plans and runs the specialist audits) |
++| A new product, from ideas and documents | K119, greenfield product engineering |
+ | A design before building something new | K083, system design |
+ | Approved tasks implemented | K082, with the approval ID |
+ 
+@@ -208,16 +209,16 @@ To load the rules in *every* project instead, see [the global install](#global-i
+ 
+ ## 5. Knowledge base architecture
+ 
+-The KB has 95 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **530 approved rules: 467 MUST and 63 SHOULD**.
++The KB has 96 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **531 approved rules: 468 MUST and 63 SHOULD**.
+ 
+ | Layer | Folder | Artifacts | Rules | Holds |
+ |---|---|---:|---:|---|
+ | 0 Meta | `00-meta` | 2 | 0 | Index and authoring conventions |
+ | 1 Governance | `01-governance` | 8 | 91 | Rules that apply to all work |
+-| 2 Lifecycle | `02-lifecycle` | 8 | 62 | Rules for each stage of delivery |
++| 2 Lifecycle | `02-lifecycle` | 8 | 63 | Rules for each stage of delivery |
+ | 3 Standards | `03-standards` | 30 | 286 | Rules by engineering domain |
+ | 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
+-| 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
++| 5 Playbooks | `05-playbooks` | 17 | 0 | Procedures that cite rules |
+ | 6 Schemas | `06-schemas` | 17 | 0 | Record formats and templates |
+ | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
+ | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
+@@ -280,7 +281,7 @@ Every rule has the same shape, defined in [K001](kb/00-meta/kb-conventions.md) a
+ | Class | Meaning | Rules |
+ |---|---|---:|
+ | `E-DET` | A machine can decide pass or fail | 95 |
+-| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 214 |
++| `E-STRUCT` | A machine can confirm that an artifact exists and has the right shape, not that it is correct | 215 |
+ | `E-TOOL` | A tool finds candidates and a person or agent judges them | 53 |
+ | `E-JUDG` | Needs expert judgment | 168 |
+ 
+@@ -406,6 +407,7 @@ A playbook is a procedure for one kind of work. It states its parameters, govern
+ | [K078](kb/05-playbooks/architecture-blueprint.md) | Architecture blueprint | Document systems, providers and costs | Mermaid diagrams and docs |
+ | [K079](kb/05-playbooks/ux-audit.md) | UX/UI audit | Improve usability, consistency and accessibility | UX findings and backlog |
+ | [K080](kb/05-playbooks/framework-bootstrap.md) | Framework bootstrap | Adopt the harness in a project | Adoption plan and approval request |
++| [K119](kb/05-playbooks/greenfield-product-engineering.md) | Greenfield product engineering | Take a new product from ideas and documents to a release; prepare any release | Source register, product definition, release readiness |
+ | [K083](kb/05-playbooks/system-design.md) | System design | Design before building | Design record and Gate 1 request |
+ | [K082](kb/05-playbooks/implementation-and-verification.md) | Implementation and verification | Build and verify approved tasks | Code, tests, run evidence, reports |
+ 
+@@ -421,6 +423,7 @@ K084 holds the full routing. In outline:
+ flowchart TB
+     START{"What do you have?"}
+     START -- "An existing project" --> K070["K070 Discovery"]
++    START -- "Ideas for a new product" --> K119["K119 Intake and<br/>product definition"] --> G070
+     START -- "A new system or module" --> G070["K070 Discovery"]
+     START -- "Someone's review" --> K075["K075 Validate it"]
+     K070 --> AUD["K071 to K074, K079<br/>Audits"]
+@@ -866,7 +869,7 @@ The `v1.0.0` tag marks a release, and documents have moved on individually since
+ ## 19. Known limits
+ 
+ - **Rules do not enforce themselves.** An agent can ignore an instruction. Checks catch only what they cover, after the fact.
+-- **Most rules are not fully machine-decidable.** Of the 530, fewer than one in five is classed `E-DET`.
++- **Most rules are not fully machine-decidable.** Of the 531, fewer than one in five is classed `E-DET`.
+ - **Independence is checked by label.** `CHK-VERIFIER-INDEPENDENT` compares recorded identities and cannot prove who did the work.
+ - **Real-world evidence is limited:** four pilots on three repositories. Several checks lack enough results to judge their false-positive rate.
+ - **Static Supabase analysis has blind spots**, including SQL inside `DO` blocks, functions and dynamic statements.
+diff --git a/kb/00-meta/README.md b/kb/00-meta/README.md
+index f9ed8e8..832de93 100755
+--- a/kb/00-meta/README.md
++++ b/kb/00-meta/README.md
+@@ -44,6 +44,7 @@ This knowledge base is the canonical, agent-agnostic source for the Global Engin
+ | Work routing | Routing playbook K084, AI-ORCH-011, intake steps in "How agents load context" | Approved (D-109) |
+ | Legal and compliance | Standard K056, Colombia reference K115, PRIV-DATA-007 to -010, audit area K, `legal` facet, release gate | Approved (D-116) |
+ | Standards compliance | Compliance catalog (K110), K057, K085, K086 | Approved (D-117) |
++| Greenfield product engineering | Playbook K119, REQ-ENG-011, templates T13 to T15 (K099) | Approved (D-NEXT); no pilot has run |
+ | Learning loop | harness_note.py, harness-review skill | Approved and built 2026-11-19 (D-68) |
+ 
+ `00-meta/catalog.json` lists every canonical artifact with its path, layer and status (`written`, `planned`, `planned-gap`, `deferred`).
+diff --git a/kb/00-meta/catalog.json b/kb/00-meta/catalog.json
+index 5dcf888..8f83099 100755
+--- a/kb/00-meta/catalog.json
++++ b/kb/00-meta/catalog.json
+@@ -709,6 +709,14 @@
+       "title": "Rule results schema",
+       "status": "written"
+     },
++    {
++      "id": "K119",
++      "layer": "playbook",
++      "layer_order": 5,
++      "path": "05-playbooks/greenfield-product-engineering.md",
++      "title": "Greenfield product engineering",
++      "status": "written"
++    },
+     {
+       "id": "K118",
+       "layer": "schema",
+diff --git a/kb/01-governance/classification-vocabularies.md b/kb/01-governance/classification-vocabularies.md
+index 0ef5317..f8d0c1f 100755
+--- a/kb/01-governance/classification-vocabularies.md
++++ b/kb/01-governance/classification-vocabularies.md
+@@ -6,12 +6,12 @@ domains: [GOV]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 3.5.0
++version: 3.6.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-30
+ depends_on: [K001]
+ related: [K012, K090, K091, K093, K095]
+-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117, decision-log D-122, decision-log D-134]
++sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117, decision-log D-122, decision-log D-134, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -177,6 +177,19 @@ One value per candidate in a candidate log (K099 T11).
+ | OUT_OF_SCOPE | Not assessed: excluded by the assessment's declared scope, or outside the focus it declares (for K075, in neither `focus_areas` nor `exclusions`) (GOV-PRIN-014). Same meaning as `validation_status` OUT_OF_SCOPE (D-93). | The exclusion, or the declared focus the candidate falls outside |
+ | HANDED_OFF | Left for another playbook to assess | The receiving playbook |
+ 
++## Statement outcome (REQ-ENG-011) — D-NEXT
++
++One value per statement in a source register (K099 T13). The source classes and UNREAD in that template describe documents, not statements.
++
++| Value | Meaning | What the row gives |
++|---|---|---|
++| REQUIREMENT | It became one or more requirements, or repeats one that exists | The requirement IDs (K093) |
++| DESIGN_INPUT | It proposes how to build something: an option for the design, not a decision | The design record or ADR that considered it |
++| CONTEXT | Background that asks for nothing | Where the product definition uses it, or "not used" |
++| DEFERRED | Wanted, but not in this release | The owner's decision |
++| REJECTED | Not wanted, or replaced by a statement that contradicts it | The owner's decision, and the other statement if there is one |
++| OPEN_QUESTION | Nobody has decided yet | The question and who answers it |
++
+ ## Coverage status (audit areas) — D-107
+ 
+ One value per row of an audit's coverage table (K099 T2 item 14), and one per compliance entry (K086). It says how much was examined, never how good the result is: an area can be ASSESSED and have many findings, and ASSESSED with no findings does not mean the area is sound (GOV-EVID-010).
+diff --git a/kb/01-governance/ssot-registry.md b/kb/01-governance/ssot-registry.md
+index 51af418..3fbc125 100755
+--- a/kb/01-governance/ssot-registry.md
++++ b/kb/01-governance/ssot-registry.md
+@@ -6,12 +6,12 @@ domains: [GOV, DOC]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 1.3.0
++version: 1.4.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-30
+ depends_on: [K010]
+ related: [K051]
+-sources: [C021, decision-log D-08 D-09, decision-log D-116, decision-log D-117, decision-log D-127]
++sources: [C021, decision-log D-08 D-09, decision-log D-116, decision-log D-117, decision-log D-127, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -29,6 +29,8 @@ This document resolves CF-09. The sources make four competing SSOT claims: D05 
+ | Project architecture, diagrams, ADRs | `docs/architecture/` (ADRs in `docs/architecture/decisions/`) | D11 §14 blueprint as "SINGLE SOURCE OF TRUTH" |
+ | Work status and tasks | `docs/registers/` task register / backlog | D10 §11 "single source of truth for engineering progress" |
+ | Findings (all domains) | `docs/registers/` findings register | — |
++| Material supplied for a new product, and what became of each statement | `docs/input/`, `docs/engineering/source-register.md` (REQ-ENG-011) | — |
++| Product definition and state of its delivery | `docs/engineering/project-overview.md` (K119) | — |
+ | Requirements and traceability | `docs/qa/` traceability and requirement records | D07 §13 |
+ | Risks, dependencies, technical debt, decision index | `docs/registers/` | D02 §11 |
+ | Waivers | `docs/registers/waivers.md` | D05 §13 |
+diff --git a/kb/01-governance/traceability-model.md b/kb/01-governance/traceability-model.md
+index 9310ccb..85a43a3 100755
+--- a/kb/01-governance/traceability-model.md
++++ b/kb/01-governance/traceability-model.md
+@@ -6,12 +6,12 @@ domains: [GOV, REQ, QA]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 3.0.0
++version: 3.1.0
+ owner: kb-maintainer
+-last_reviewed: 2026-12-24
++last_reviewed: 2026-12-30
+ depends_on: [K013]
+ related: [K020, K022, K045, K094]
+-sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-109]
++sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-109, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -36,6 +36,7 @@ Each node is identified by its ID prefix:
+ 
+ | Node | ID prefix |
+ |---|---|
++| Source document, and statement in it | `SRC-`, `SRC-<nnn>-S<nn>` (REQ-ENG-011) |
+ | Requirement | `REQ-` |
+ | Acceptance criterion | `AC-` |
+ | Component | `CMP-` |
+@@ -63,7 +64,7 @@ Values come from `vocabularies.json` → `trace_link_type`.
+ | EVIDENCES | test run or evidence → test case, control or task |
+ | ADDRESSES | task → finding |
+ | DEPENDS_ON / BLOCKS | task ↔ task |
+-| DERIVED_FROM | requirement or test → source document or threat |
++| DERIVED_FROM | requirement or test → source document, source statement or threat |
+ | SUPERSEDES | any → same type |
+ | PART_OF | task → milestone; acceptance criterion → requirement |
+ | RELEASED_IN | task → release |
+diff --git a/kb/01-governance/vocabularies.json b/kb/01-governance/vocabularies.json
+index 4eb8cfc..d68566c 100755
+--- a/kb/01-governance/vocabularies.json
++++ b/kb/01-governance/vocabularies.json
+@@ -152,6 +152,19 @@
+       "source": "GOV-EVID-018",
+       "decision": "D-89"
+     },
++    "statement_outcome": {
++      "values": [
++        "REQUIREMENT",
++        "DESIGN_INPUT",
++        "CONTEXT",
++        "DEFERRED",
++        "REJECTED",
++        "OPEN_QUESTION"
++      ],
++      "applies_to": "statement in supplied material (source register, K099 T13)",
++      "source": "REQ-ENG-011",
++      "decision": "D-NEXT"
++    },
+     "coverage_status": {
+       "values": [
+         "ASSESSED",
+diff --git a/kb/02-lifecycle/requirements-engineering.md b/kb/02-lifecycle/requirements-engineering.md
+index bff3cc1..17f41ca 100644
+--- a/kb/02-lifecycle/requirements-engineering.md
++++ b/kb/02-lifecycle/requirements-engineering.md
+@@ -6,12 +6,12 @@ domains: [REQ]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 1.2.0
++version: 2.0.0
+ owner: kb-maintainer
+-last_reviewed: 2026-11-18
++last_reviewed: 2026-12-30
+ depends_on: [K012, K013, K016]
+ related: [K021, K022, K023, K039, K045, K076, K077, K093]
+-sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, D07 §4, D08 §3 A06, D13 §3, discovery/missing-coverage.md GAP-REQ, discovery/missing-coverage.md GAP-STORY]
++sources: [C271, C272, D02 §2, D02 OPERATING PRINCIPLES, D07 §1, D07 §2, D07 §4, D08 §3 A06, D13 §3, discovery/missing-coverage.md GAP-REQ, discovery/missing-coverage.md GAP-STORY, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -168,3 +168,16 @@ Write a security requirement as a property of the system, in the form "The syste
+ - **Enforceability:** E-JUDG
+ - **Checks:** —
+ - **Note:** Complements REQ-ENG-006 (statement quality). Also keeps CC BY-SA 4.0 text out of project records (D4). Approved by Karina Vargas Rios on 2026-11-18 (D-60, GAP-SECREQ approval pack).
++
++### REQ-ENG-011 · MUST
++
++When a new product or module is specified from supplied material (ideas, notes, documents, sketches, spreadsheets), keep a source register. It lists each document once, with an ID `SRC-<nnn>`, its location, the date received and a hash of the original, or the reason it could not be read. It lists each statement in the material that says what the product must do, be or avoid, or that limits it, with an ID `SRC-<nnn>-S<nn>` and its place in the document. Each statement has exactly one outcome (K013 `statement_outcome`) before the design is approved. Only the owner decides that a statement is DEFERRED or REJECTED. A requirement names the statements it comes from in `source_ref`.
++
++- **Concepts:** C271
++- **Sources:** discovery/greenfield-playbook-pack.md; decision-log D-NEXT
++- **Origin:** new
++- **Status:** approved
++- **Verification:** The source register has an outcome for every statement; a reviewer who did not write it picks passages from the originals and finds each one in the register, and follows REQUIREMENT outcomes to the requirement.
++- **Enforceability:** E-STRUCT
++- **Checks:** —
++- **Note:** Approved by the KB maintainer (D-NEXT).
+diff --git a/kb/03-standards/documentation.md b/kb/03-standards/documentation.md
+index b28635e..66bde10 100644
+--- a/kb/03-standards/documentation.md
++++ b/kb/03-standards/documentation.md
+@@ -6,12 +6,12 @@ domains: [DOC]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 2.4.0
++version: 2.5.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-30
+ depends_on: [K013, K015, K017]
+ related: [K001, K014, K023, K024, K026, K045, K098, K099]
+-sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-127]
++sources: [C057, C059, C280, C290, C291, D05 §4, D05 §11, D05 §12, D06 §4, D10 §11, D10 §12, decision-log D-08 D-09 D-64, decision-log D-112, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-127, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -47,7 +47,8 @@ Unless the project already has its own conventions (GOV-SSOT-002), harness outpu
+ 
+ ```
+ docs/
+-  engineering/   discovery report, inventory, standards adoption record, implementation plan, conventions
++  input/         documents supplied for a new product, unchanged (K119)
++  engineering/   source register, project overview, discovery report, inventory, standards adoption record, implementation plan, conventions
+   architecture/  blueprint, diagrams/, decisions/ (ADRs)
+   design/        domain-model, data-model, api-contract (or an OpenAPI file), interface-spec, mockups/ (K083)
+   security/      audit, owasp-mapping, controls, remediation-plan, wstg/ (matrix + numbered reports)
+diff --git a/kb/05-playbooks/framework-bootstrap.md b/kb/05-playbooks/framework-bootstrap.md
+index 401134e..95f56f6 100755
+--- a/kb/05-playbooks/framework-bootstrap.md
++++ b/kb/05-playbooks/framework-bootstrap.md
+@@ -6,12 +6,12 @@ domains: [GOV, AI, CICD]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 5.0.0
++version: 6.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-30
+ depends_on: [K070, K010, K011, K012, K013, K015, K016, K017, K022, K045, K048, K053, K061, K062, K071, K072, K073, K079, K078, K110, K111]
+ related: [K077, K100]
+-sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107, decision-log D-108, decision-log D-118, decision-log D-127]
++sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107, decision-log D-108, decision-log D-118, decision-log D-127, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -97,7 +97,7 @@ Stages follow D05 §15 and GOV-AUTH-010:
+ |---|---|---|
+ | A | Discovery | K070 with the `framework` extension. Record the existing standards, tools and conventions. Look for the conventions that the code already follows, for each topic of K031, with evidence. |
+ | A2 | Assessment | For an existing application, run K071 (it runs K072, K074 and, where there is an interface, K079 itself; use `audit_depth: deep`, which adds K073, where test-level security assurance is needed) and K078 (existing architecture). In greenfield mode there is no code to audit: skip both and record why. The rules of K045 and the traceability model (K016) shape the testing baseline. |
+-| B | Design | Map the KB to the project. For each standard (every document in `kb/03-standards/`), mark it MANDATORY, RECOMMENDED, OPTIONAL or NOT_APPLICABLE (K013 `applicability`). Select profiles (K062 if GitHub Actions; others as written). Select tools from K111 (the free default, D-15). Propose the output layout (D-08), respecting existing owners. Draft the conventions record (CQ-CONV-001) as part of the approval request, not as a separate file. |
++| B | Design | In greenfield mode, start after K083 step 2 has proposed the architecture (K119 stage 3), and take the stack from it. Map the KB to the project. For each standard (every document in `kb/03-standards/`), mark it MANDATORY, RECOMMENDED, OPTIONAL or NOT_APPLICABLE (K013 `applicability`). Select profiles (K062 if GitHub Actions; others as written). Select tools from K111 (the free default, D-15). Propose the output layout (D-08), respecting existing owners. Draft the conventions record (CQ-CONV-001) as part of the approval request, not as a separate file. |
+ | C | Approval request | Present items **A–L** (below). Write K091 tasks for every stage D–H action, and request an approval scoped to those task IDs (K088). **This playbook ends here (D-20).** |
+ | D | Foundation *(implementation stage, after approval)* | Generate `AGENTS.md` and the `CLAUDE.md` adapter (D-06) with `kb/tools/gen_adapters.py`, which takes its rules from K010, K011, K053 and K054. Create the registers (K017). Record the standards-adoption decisions. Add the approved conventions record. |
+ | E | Automation *(implementation stage)* | Add local scripts and CI workflows that run the same checks (K048, K062), in **report-only** mode first. Where the project keeps JSON registers, CI also runs `check_outputs.py` from a pinned KB commit. For each check, the check list (CICD-PIPE-006) records where it runs, its mode and how it can be bypassed. |
+diff --git a/kb/05-playbooks/system-design.md b/kb/05-playbooks/system-design.md
+index f5daae2..9e1bfd5 100644
+--- a/kb/05-playbooks/system-design.md
++++ b/kb/05-playbooks/system-design.md
+@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
+ scope: universal
+ modes: [greenfield, brownfield-feature]
+ status: approved
+-version: 5.0.0
++version: 5.1.0
+ owner: kb-maintainer
+-last_reviewed: 2026-12-24
++last_reviewed: 2026-12-30
+ depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K093, K099]
+ related: [K077, K078, K080, K082, K084, K088, K114, K049, K052, K055]
+-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114]
++sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -105,6 +105,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
+ 
+ ## Procedure
+ 
++For a new product, K119 runs steps 0 to 2 first, then has the profiles and standards chosen, and then runs steps 3 to 8. Otherwise nothing interrupts the steps.
++
+ Work through the steps in this order: each step uses the ones before it (D-64). Security, UX and performance are cross-cutting: at every step, note what they require of that step, not only at their own step.
+ 
+ | Step | Work | Output (template) |
+diff --git a/kb/05-playbooks/work-routing.md b/kb/05-playbooks/work-routing.md
+index e4b3583..0843a52 100644
+--- a/kb/05-playbooks/work-routing.md
++++ b/kb/05-playbooks/work-routing.md
+@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 9.0.0
++version: 10.0.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-30
+ depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
+-related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
+-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127, decision-log D-134]
++related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085, K119]
++sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127, decision-log D-134, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -114,7 +114,9 @@ A request with several outcomes gets one route per outcome when they can land se
+ | LIGHT | Every LIGHT condition below holds | The LIGHT procedure below | The exact edit; acceptance |
+ | STANDARD | Anything else that changes tracked files | K070 (`targeted`) → record the request and write its task (below) → approval → K082 | Criteria and task together; acceptance |
+ 
+-A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091). On every track, whoever writes a task that touches an interface sets `interface_change`; a SUBSTANTIAL one also cites `design_approval_id`.
++**New product.** When the product does not exist yet and the user brings ideas or documents for it, the track is DESIGN_FIRST and K119 runs it: K119 places K070, K083, K080, K076, K077, K082 and K071 in order and adds the stages before design and after the build.
++
++An existing project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091). On every track, whoever writes a task that touches an interface sets `interface_change`; a SUBSTANTIAL one also cites `design_approval_id`.
+ 
+ **Interface work.** UX-UI-010 defines substantial interface work, which is DESIGN_FIRST even when no data, contract or permission changes; K083 then follows its interface path. When the interface already exists, K079 runs before K083, limited to the screens in question, unless a current audit covers them. K083 takes over what K079 found instead of repeating it, and K079 then asks for no implementation approval: that request comes from K083. Every other interface change is STANDARD, or LIGHT for static text.
+ 
+@@ -140,6 +142,7 @@ Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it
+ | An audit of one subject with no row here (code quality, data, functionality or business logic, tests, delivery, frontend, documentation) | K071, limited with `focus_areas` |
+ | A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007). K070 is not needed |
+ | Technical research or a choice between options | K070 (`targeted`), then an ADR with status Proposed (K023, K098) |
++| Whether built work is ready to release, or a request to release or deploy it | K119 with `start_at` 8. The deployment itself needs its own authorization (GOV-AUTH-006) |
+ | Any other investigation | K070 (`targeted`); record what it shows as findings (K090) |
+ 
+ ### Facets
+diff --git a/kb/06-schemas/common.defs.schema.json b/kb/06-schemas/common.defs.schema.json
+index 8ccd326..9fe735d 100755
+--- a/kb/06-schemas/common.defs.schema.json
++++ b/kb/06-schemas/common.defs.schema.json
+@@ -121,6 +121,16 @@
+         "HANDED_OFF"
+       ]
+     },
++    "statement_outcome": {
++      "enum": [
++        "REQUIREMENT",
++        "DESIGN_INPUT",
++        "CONTEXT",
++        "DEFERRED",
++        "REJECTED",
++        "OPEN_QUESTION"
++      ]
++    },
+     "coverage_status": {
+       "enum": [
+         "ASSESSED",
+diff --git a/kb/06-schemas/report-templates.md b/kb/06-schemas/report-templates.md
+index 0308758..895aa07 100755
+--- a/kb/06-schemas/report-templates.md
++++ b/kb/06-schemas/report-templates.md
+@@ -6,12 +6,12 @@ domains: [GOV, DOC]
+ scope: universal
+ modes: [greenfield, brownfield-feature, brownfield-audit]
+ status: approved
+-version: 1.7.4
++version: 1.8.0
+ owner: kb-maintainer
+ last_reviewed: 2026-12-30
+ depends_on: [K012, K013]
+ related: [K095, K070, K071]
+-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-130]
++sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-130, decision-log D-NEXT]
+ supersedes: []
+ ---
+ 
+@@ -146,6 +146,34 @@ The report opens with this statement: "This report shows evidence and gaps. It i
+ 10. What a person or a lawyer must decide: the question, who answers it and the evidence they need; organisation-level parts
+ 11. Sources, the candidate log (T11) and limitations, including reports reused and the evidence re-verified
+ 
++## T13 — Source register (REQ-ENG-011, K119)
++
++1. Documents, one row each: `SRC-` ID; title; class (business, requirements, technical, interface, existing code); location; date received; SHA-256; read how (program, by eye) or UNREAD with the reason; authoritative for which subject, if the owner said so
++2. Statements, one row each: ID; place in the document (page, heading, cell or image area); the statement; outcome (K013 `statement_outcome`); reference that the outcome requires
++3. Contradictions: the statements involved, the decision, who made it and when
++4. Counts: documents read of documents supplied; statements by outcome, with the total (GOV-EVID-011)
++5. Limitations
++
++## T14 — Product definition and delivery record (K119)
++
++Lives in the project overview that K077 also uses (PLAN-010); K077 adds to it and does not start another.
++
++1. Product: problem; users and what they do today; outcome that shows success; workflows; business rules; outside systems; limits; what the product will not do. Each line cites its statements or is labelled as a proposal
++2. First release: the workflows in it, and why it is the smallest useful set
++3. Open questions, with a recommendation and who answers
++4. Delivery record, one row per stage: state; outputs with their commit; gate, with the approval ID or the owner's words and date; what is open
++5. Limitations
++
++## T15 — Release readiness (QA-REL-001, K119)
++
++1. Release: version, commit, environment, tasks included
++2. Gates, one row each: gate; result (K013 `verdict`); evidence and where it was obtained; what is missing
++3. Coverage chain, one row per statement in the release: statement; requirement; design element; tasks; test cases; runs; state. State how many of how many are complete (GOV-EVID-011). A broken chain is listed as broken, not left out
++4. Known limitations and open risks, and waivers with their expiry
++5. Rollback plan, or a link to the release record that holds it
++6. Recommendation, and the exact authorization asked for
++7. After the deployment: what was checked, by whom, when, and the result
++
+ ## Design records (K083, D-64)
+ 
+ T6–T9 are the design-record templates of K083. They live in `docs/design/` (DOC-ENG-001). Each one:
+diff --git a/kb/policy/playbook-criteria.csv b/kb/policy/playbook-criteria.csv
+index 1a96b9c..d9d01bc 100644
+--- a/kb/policy/playbook-criteria.csv
++++ b/kb/policy/playbook-criteria.csv
+@@ -95,3 +95,12 @@ K085,2,6b8f44a7d1e8a0aa,every entry decided because of a,GOV-COMP-002 LEGAL-OBL-
+ K085,3,469e1518e6d85f7e,every k095 row has method and,GOV-COMP-003,the schema does not require both fields
+ K085,4,92cdfdc63dc26f6a,entries without a rule outside the,GOV-COMP-001 GOV-COMP-002,listing the entries without a rule or outside the level
+ K085,5,2b340d85f074fe21,the report states its limits and,GOV-EVID-010 LEGAL-OBL-002 GOV-PRIN-020,
++K119,1,67d60893300a3da0,every supplied document is in the,REQ-ENG-001 REQ-ENG-011,
++K119,2,8406082874229856,every statement in the source register,REQ-ENG-011,
++K119,3,72e3d2b74612f534,the owner confirmed the product definition,REQ-ENG-005,the scope confirmation itself
++K119,4,12fddfd041bf879a,each technology of the chosen stack,gap,all of it
++K119,5,23f853020f02e526,the design the tasks and the,GOV-AUTH-012 GOV-AUTH-004 GOV-AUTH-006,
++K119,6,dc9a6539ef152cf8,every task of the release is,REL-DEPLOY-001,
++K119,7,f6cc59e4ee94f5a1,the product as a whole was,AI-VERIFY-001 GOV-TRC-002,an assessment of the product as a whole
++K119,8,3caa847c46fe9933,each release gate has a result,QA-REL-001,
++K119,9,5be5772c510f0f3f,the coverage chain shows for each,GOV-TRC-001 GOV-TRC-003 REQ-ENG-011,one table that shows the whole chain
+diff --git a/kb/policy/rule-mechanisms.csv b/kb/policy/rule-mechanisms.csv
+index 3b7b73c..aec32f8 100644
+--- a/kb/policy/rule-mechanisms.csv
++++ b/kb/policy/rule-mechanisms.csv
+@@ -8,3 +8,4 @@ GOV-DOD-010,"Does the outcome that the task states follow from the table of the
+ GOV-DOD-011,"Does each result that counts name a stored run or an answer of someone who is not an author, for the files as they are now?",,,
+ GOV-DOD-012,"Is every status that this change states for a project the output of `rule_verdict.py` at the commit it names, with its date and ""valid until""?",,,
+ GOV-EXC-008,"For each baseline entry that this change adds: which run or answer shows the breach on the main branch, and which approval covers the entry?",,,
++REQ-ENG-011,"Pick five passages from the originals, at least one from each class of document: is each in the source register with an outcome that fits, and does each REQUIREMENT outcome lead to a requirement that says the same? Name the file",,,
+diff --git a/kb/policy/rule-proof-map.csv b/kb/policy/rule-proof-map.csv
+index 8e7bb23..b4a6d62 100644
+--- a/kb/policy/rule-proof-map.csv
++++ b/kb/policy/rule-proof-map.csv
+@@ -149,6 +149,7 @@ REQ-ENG-004,MUST,K020,requirements-engineering,new-behaviour,independent review,
+ REQ-ENG-005,MUST,K020,requirements-engineering,new-behaviour,owner approval,validated record,approval + record,before work starts,owner only,no check,,add an owner gate,
+ REQ-ENG-007,MUST,K020,requirements-engineering,new-behaviour,validated record,,record,before work starts,waiver,no check,,define required fields and validate,
+ REQ-ENG-008,MUST,K020,requirements-engineering,new-behaviour,validated record,,record,before done,waiver,no check,,define required fields and validate,
++REQ-ENG-011,MUST,K020,requirements-engineering,new-system-or-module,validated record,independent review,record + review answer,before design approval,waiver,no check,,define required fields and validate,
+ REQ-ENG-006,SHOULD,K020,requirements-engineering,new-behaviour or planning,independent review,,review answer,before work starts,deviation: reviewer,no check,,add to the reviewer checklist,
+ REQ-ENG-009,SHOULD,K020,requirements-engineering,new-behaviour,validated record,independent review,record + review answer,before work starts,deviation: reviewer,can block,CHK-SCHEMA-VALID,run it at the gate,
+ REQ-ENG-010,SHOULD,K020,requirements-engineering,new-behaviour or new-system-or-module or auth or api or file-upload or personal-data or ai,independent review,,review answer,before work starts,deviation: reviewer and owner,no check,,add to the reviewer checklist,
