@@ -36,11 +36,11 @@ The other rules in the column "Rules that stop" had an answer in the older form.
 
 **Report-only.** Nothing requires this result yet, and it can be gone around until the harness gateway works. It rests on records that whoever can write to the project can make up.
 
-Commit `342169e25a40`, harness version `4af667b383532407`, registers in `discovery/registers`.
+Commit `39c95562e8a1`, harness version `7da119ad3ac7a36b`, registers in `discovery/registers`.
 
 #### This change: STOPPED
 
-Compared with `0303f51d4c9f`. Tasks: TASK-ENF-016.
+Compared with `80d01902ceb2`. Tasks: TASK-ENF-016.
 
 **This project is not connected**, so GOV-DOD-008 decides about the merge. This is what the verdict would be if it were connected.
 
@@ -112,7 +112,7 @@ Stopped for 67 reasons:
 | NOT_RUN | SEC-BASE-014 | independent review | `kb/tools/rule_verdict_test.py` | - |
 | no reviewer has reported | SEC-BASE-016 | independent review | `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv`, `kb/tools/rule_verdict.py` and 1 more | - |
 | no reviewer has reported | SEC-TM-003 | independent review | `kb/01-governance/definition-of-done.md`, `kb/07-checks/check-catalog.md`, `kb/policy/rule-index.json` and 4 more | - |
-| a finding has no answer | - | - | - | `CHK-REPORT-ATTACHED c9a5e01346ff6e2c6f9c537dfdbf64cbe7de0d45e959fe4e33dfa70cb488dda4` |
+| a finding has no answer | - | - | - | `CHK-REPORT-ATTACHED 1ee605489cb9e8090a9d8190fbe96d1fe05c89ec26ae95b96aec4fd6f550e06f` |
 | a finding has no answer | - | - | - | `CHK-SECREQ-COVERAGE 8305825d4adb8684996eacf97765f2bec54d5c98c9c91b0d5810f873b87d6c86` |
 | a finding has no answer | - | - | - | `CHK-LEGAL-REGISTER 7f67300c7074789029fe145ed11cbb02801e88ad77db5fa5586c23c0b64b82a9` |
 
