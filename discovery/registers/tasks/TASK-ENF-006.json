@@ -84,6 +84,25 @@
       "ref": "pull request 17, kb-check on a48ae6f",
       "environment": "test",
       "description": "Before the report was attached, GitHub showed the warning \"no report of applicable rules in its evidence\", and the required job passed"
+    },
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/kb_check.py at 05f7b99, 2026-12-29",
+      "environment": "local",
+      "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    },
+    {
+      "kind": "command_output",
+      "ref": "pull request 17, kb-check on 05f7b99",
+      "environment": "test",
+      "description": "All checks passed. The step showed a notice: report made for this change"
     }
-  ]
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (four reviews of 2026-12-29)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (four reviews of 2026-12-29)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST"
 }
