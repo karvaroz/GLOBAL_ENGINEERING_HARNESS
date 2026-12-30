@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-023",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-014"
+  ],
+  "granted_at": "2026-12-30T12:45:16-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-30 (worktree enf-009-rule-map-bc8c01), from the approver's answers in this session. Allows TASK-ENF-014 to add this entry \"Layout and conventions\" to K066, which was written after the convention texts were approved (APR-ENF-016): \"No default: browsers fix no layout, and this profile sets none. The owner decides each topic in the conventions record; an existing project records what its code already does (CQ-CONV-001).\" The question was answered \"Approve (Recommended)\"; the date was answered \"31 Jan 2027 (Recommended)\". granted_at is the system clock when this record was written, because the message time was not available. Not covered: any other text."
+}

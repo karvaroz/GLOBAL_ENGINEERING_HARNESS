@@ -1,6 +1,6 @@
 # Verdict, Project Status, Deviations and Baseline: Rule Texts (Approval Pack)
 
-**Prepared:** 2026-12-30 · **Task:** TASK-ENF-013 · **Approval to draft:** APR-ENF-020 · **Design:** DESIGN-ENF-002, sections 5, 7 and 8 · **Applies to:** `kb/` at 90cda85 · **Approver:** the KB maintainer · **Outcome:** waiting for the owner
+**Prepared:** 2026-12-30 · **Task:** TASK-ENF-013 · **Approval to draft:** APR-ENF-020 · **Design:** DESIGN-ENF-002, sections 5, 7 and 8 · **Applies to:** `kb/` at 90cda85 · **Approver:** the KB maintainer · **Outcome:** all six decisions approved on 2026-12-30, until 2027-01-31 (APR-ENF-022, DESIGN-VERDICT-001)
 
 Nothing in `kb/` has changed. TASK-ENF-015 applies the approved texts, word for word; TASK-ENF-016 and 017 build the command that follows them. Quoted texts are the proposed wording; everything else explains it.
 
@@ -437,3 +437,4 @@ The approval of these texts gets its own record. TASK-ENF-015 applies V1 to V6 e
 | 1, 2026-12-30, at c94a589 | Independent read-only agent session, top tier (CQ-REVIEW-007) | Request changes, general and security: 17 blocking findings. All are worked in here. The main change: connected projects get rules of their own, and GOV-DOD-007 and 008 keep their duties for every other project |
 | 2, 2026-12-30, at 0384953 | The same reviewer | Request changes, general and security: 10 blocking sentences, no earlier finding left open. All are worked in here |
 | 3, 2026-12-30, at ae260f4 | The same reviewer | Approve, general and security: all earlier findings closed. Three non-blocking points, worked in since |
+| 4, 2026-12-30, at 392ec1d | The same reviewer | Approve, general and security: the three changed points are sound. For TASK-ENF-016: exempt a file from the approval only when it is in the results folder and valid, or is the command's stored output; count a fix's own tests and records as part of the fix |
