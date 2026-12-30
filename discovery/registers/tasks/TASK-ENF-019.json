@@ -48,7 +48,7 @@
     "It does not judge whether an answer is right"
   ],
   "regression_risk": "Medium: more pull requests can be refused",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "owner": "implementing agent",
   "interface_change": "NONE",
   "design_approval_id": "APR-ENF-014",
@@ -57,5 +57,25 @@
   "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
   "authors": [
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at e479144",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py self-test at e479144, 2026-12-30",
+      "environment": "local",
+      "description": "Passes, with a case for every row of section 4 of the proposal. 36 faults planted in the changed functions: all caught, among them the four that the self-test of TASK-ENF-018 had missed and that can still occur"
+    },
+    {
+      "kind": "command_output",
+      "ref": "the last 14 merges to main, each with its own rules and the check of e479144, in temporary copies, 2026-12-30",
+      "environment": "local",
+      "description": "0 refused, 12 pass, 2 warn for tasks from before D-124"
+    }
   ]
 }
