@@ -33,14 +33,12 @@ jobs:
         run: |
           .venv/bin/python -I kb/tools/check_outputs.py --registers discovery/registers --strict \
             --diff-base "refs/remotes/origin/$BASE_BRANCH"
-      - name: Show whether the change has its report of applicable rules
-        # Report-only (K100, CHK-REPORT-ATTACHED): it shows a notice or a warning and never fails the job.
+      - name: Check that the change has its report of applicable rules
+        # Report-only in K100 for other projects. Asked for by name with --strict, a failure, a crash or the time limit fails the job here.
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        continue-on-error: true
         timeout-minutes: 3
         env:
           BASE_BRANCH: ${{ github.base_ref }}
         run: |
-          .venv/bin/python -I kb/tools/check_outputs.py --registers discovery/registers \
-            --diff-base "refs/remotes/origin/$BASE_BRANCH" --annotate CHK-REPORT-ATTACHED ||
-            echo "::warning title=CHK-REPORT-ATTACHED::not checked: the check could not run"
+          .venv/bin/python -I kb/tools/check_outputs.py --registers discovery/registers --strict \
+            --diff-base "refs/remotes/origin/$BASE_BRANCH" --annotate CHK-REPORT-ATTACHED

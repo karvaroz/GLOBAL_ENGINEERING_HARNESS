@@ -20,13 +20,19 @@
     "kb/tools/check_outputs.py",
     ".github/workflows/kb-check.yml",
     "kb/07-checks/check-catalog.md",
-    "kb/policy/rule-proof-map.csv",
-    "kb/policy/rule-index.json",
-    "kb/05-playbooks/implementation-and-verification.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/registers/tasks/TASK-ENF-019.json",
+    "discovery/registers/tasks/TASK-ENF-018.json",
+    "discovery/registers/evidence/TASK-ENF-018-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-019-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-019-rule-results.md",
+    "docs/engineering/conventions.json",
+    "discovery/registers/approvals/APR-ENF-022.json",
+    "discovery/registers/approvals/APR-ENF-025.json"
   ],
-  "proposed_solution": "F2, F3 and step 2 of the proposal: a task that has not started needs no report and covers no file; a check that cannot finish fails; CHK-REPORT-ATTACHED becomes blocking.",
+  "proposed_solution": "F2, F3 and step 2 of the proposal. A task that has not started needs no report and covers no file. A check that cannot finish fails. The warnings of CHK-REPORT-ATTACHED become failures, except for a finished task whose record is not in the change and for files covered only by tasks from before the rule. The workflow asks for the check by name with --strict; --strict alone does not include it, so other projects see no change. K082 and the rule map stay as they are, because the check remains report-only for projects.",
   "acceptance_criteria": [
     "Every row of section 4 of the proposal gives the result of its Step 2 column",
     "A planned task in the change gives no failure, and does not cover a changed application file",
@@ -45,10 +51,119 @@
     "It does not judge whether an answer is right"
   ],
   "regression_risk": "Medium: more pull requests can be refused",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "owner": "implementing agent",
   "interface_change": "NONE",
   "design_approval_id": "APR-ENF-014",
   "approval_id": "APR-ENF-022",
-  "request_ref": "discovery/blocking-merges-pack.md"
+  "request_ref": "discovery/blocking-merges-pack.md",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at c265059",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py self-test at c265059, 2026-12-30",
+      "environment": "local",
+      "description": "Passes, with a case for every row of section 4 of the proposal. 38 faults planted in the changed functions: all caught, among them those that the self-test of TASK-ENF-018 had missed and that can still occur"
+    },
+    {
+      "kind": "command_output",
+      "ref": "the last 15 merges to main, each with its own rules and the check of c265059, in temporary copies, 2026-12-30",
+      "environment": "local",
+      "description": "0 refused, 13 pass, 2 warn for tasks from before D-124"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub Actions run 52818787194, 2026-12-30",
+      "environment": "test",
+      "description": "With an edit planted after the report, the step \"Check that the change has its report of applicable rules\" failed, the job kb-check failed and the pull request was blocked. Run 52819090811, without it, passed"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: criteria 1, 2, 3, 5 and 6 met. Criterion 4: the owner accepted the counts (0 of the last 15 merges refused) and pull requests 28, 29 and 30 as the three real ones (APR-ENF-022, 2026-12-30). The conventions record that CQ-CONV-001 asks for is part of this change (APR-ENF-025), by the owner's word"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-022; DESIGN-ENF-002 (APR-ENF-014)"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605 and, for the parts that D-137 changed, at 01d0e22: general pass approve, security pass approve. The first review, at e6ccd4e, had requested changes in the general pass"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: verified with own runs. 33 own planted faults in the first review, 31 caught, one without effect, one real miss that has a case now; 7 more in the second, all caught. The last 14 merges repeated: 0 refused, 12 pass, 2 warn"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 30 at 06bd605 (run 52821741372); the reviewer ran both self-tests of the changed checks"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: the remaining warnings are disclosed"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 06bd605: Gitleaks found no leaks"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K100, plan, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, this record, the corrected records of TASK-ENF-018"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "K100, decision log and the pull request. Not tested: a real time limit on GitHub, and a changed base branch"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-019-rule-results.md. The reviewer confirmed all results; for SEC-INPUT-002 the Semgrep run is the author's. PASSED: SEC-SECRETS-002, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-BIZ-001, SEC-SUPPLY-003. Analysis complete: REQ-ENG-003, BE-ENG-001. NOT_APPLICABLE: 55. FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-019-rule-report.md, made at c265059. Independent AI reviewer, separate read-only session, at 01d0e22: a new run differed from the report before this one only in the folder name; the open points are confirmed. This report was made again after a correction of the opening text of the program and after the conventions record was added"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "check_outputs.py self-test. Criterion 4 is a condition of the process and has no test"
+    }
+  ],
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST"
 }
