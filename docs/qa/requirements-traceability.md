@@ -82,3 +82,13 @@ The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). TASK
 | REQ-ENF-021 | TASK-ENF-013, 017 | Connecting a project (step 4) |
 | REQ-ENF-022 | TASK-ENF-011 (the harness's own parts) | The parts that belong to one project (016 and step 4) |
 | REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |
+
+## Greenfield Product Engineering (TASK-GPE-001)
+
+Source: the owner's request of 2026-12-30 and `discovery/greenfield-playbook-pack.md` (APR-GPE-001). None is shown to work on a real product until the pilot (G6).
+
+| ID | The harness | Accepted when | Met by |
+|---|---|---|---|
+| REQ-GPE-001 | takes a new product from raw material to a release decision through one ordered procedure, without repeating the playbooks it runs | K119 has the eight stages and the owner's five decisions; K084 routes a new product to it; CHK-KB-NO-RESTATE passes | K119, K084 |
+| REQ-GPE-002 | accounts for every statement in the supplied material | Each statement has one outcome, and only the owner defers or rejects one | REQ-ENG-011, K099 T13 |
+| REQ-GPE-003 | prepares a release, also of an existing product, with evidence for each gate | K084 routes a release request to stage 8 of K119, which ends at the owner's authorization | K119 stage 8, K099 T15 |

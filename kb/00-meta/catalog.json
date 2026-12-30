@@ -710,6 +710,14 @@
       "status": "written"
     },
     {
+      "id": "K119",
+      "layer": "playbook",
+      "layer_order": 5,
+      "path": "05-playbooks/greenfield-product-engineering.md",
+      "title": "Greenfield product engineering",
+      "status": "written"
+    },
+    {
       "id": "K118",
       "layer": "schema",
       "layer_order": 6,

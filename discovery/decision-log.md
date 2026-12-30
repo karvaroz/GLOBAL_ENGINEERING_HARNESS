@@ -2569,3 +2569,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Conventions record | CQ-CONV-001 asks for this repository's record before this FEATURE task (D-136). The owner approved its content as APR-ENF-025 before the work began, but for TASK-ENF-016, and the file was not on main. The author and both reviews missed this; it was found when D-137 was brought in. By the owner's word it is added here, `docs/engineering/conventions.json`, as approved and unchanged. TASK-ENF-016 has the same file on its branch |
 | Versions | K100 2.31.0 (MINOR) |
 | Limits | It does not see FAILED, NOT_RUN or unanswered rules (TASK-ENF-015 and 016), and it does not judge an answer. A new application file that is added to a started task approved before D-124 gets only a warning, because GOV-DOD-009 does not cover those tasks. When the base branch of a pull request is changed, GitHub does not run the job again by itself (as before; not tested). A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005). When main gains a rule that applies to an open pull request, that pull request must make its report again. **Nothing new is enforced on an application** |
+
+## D-NEXT — Greenfield Product Engineering: a playbook from raw material to release (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/greenfield-playbook-pack.md` (DESIGN-GPE-001), `TASK-GPE-001` · **Decision:** "Approve all six", G1 to G6, until 2027-01-31 (APR-GPE-001). The merge is asked separately.
+
+| Item | Done |
+|---|---|
+| G1 Playbook | K119, eight stages. Stages 1, 2 and 8 are its own; the others run K070, K083, K080, K076, K077, K082 and K071 in a fixed order |
+| G2 Scope decision | The owner confirms the product definition before system design begins. No rule stands behind it: its completion criterion is recorded as a gap |
+| G3 Rule | REQ-ENG-011 (MUST): every statement in supplied material has one outcome. Six values in K013, `SRC-` IDs in K016. Its proof is a review question; no program checks it |
+| G4 Order | For a new product: K083 steps 0 to 2, then K080 stages A to B, then K083 steps 3 to 8 |
+| G5 Release | Stage 8 of K119 also runs alone, for a release of an existing product |
+| G6 Pilot | On one real idea, before anything is added to K119. Not done |
+| Effect | 530 rules become 531: 468 MUST and 63 SHOULD; 96 completion criteria become 105; 96 artifacts |
+| Evidence basis (AI-INSTR-004) | `reported`. No trial ran, so the benefit is unproven |
+| Not taken from the outside review | Its five results per rule (K013 and K117 have more exact ones), its count of 519 rules (it was 530), and its folder names where a home exists |
+| Versions | MAJOR: K020 2.0.0, K080 6.0.0, K084 10.0.0. MINOR: K013, K016, K017, K051, K083, K099. New: K119 |
+| Limits | The planned starter has no vetted commit. **Nothing new is enforced by a program** |

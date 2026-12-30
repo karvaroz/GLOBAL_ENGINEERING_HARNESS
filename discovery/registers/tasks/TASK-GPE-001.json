@@ -1,0 +1,75 @@
+{
+  "id": "TASK-GPE-001",
+  "title": "Apply the approved Greenfield Product Engineering playbook and the texts it needs",
+  "objective": "An agent can take a new product from raw material to a release decision through one ordered procedure",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "The owner chose this workflow before adding more rules.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-GPE-001",
+    "REQ-GPE-002",
+    "REQ-GPE-003"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "kb/05-playbooks/greenfield-product-engineering.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/05-playbooks/framework-bootstrap.md",
+    "kb/05-playbooks/system-design.md",
+    "kb/02-lifecycle/requirements-engineering.md",
+    "kb/01-governance/classification-vocabularies.md",
+    "kb/01-governance/vocabularies.json",
+    "kb/01-governance/traceability-model.md",
+    "kb/01-governance/ssot-registry.md",
+    "kb/03-standards/documentation.md",
+    "kb/06-schemas/common.defs.schema.json",
+    "kb/06-schemas/report-templates.md",
+    "kb/00-meta/catalog.json",
+    "kb/00-meta/README.md",
+    "kb/policy/",
+    "dist/adapters/",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/decision-log.md",
+    "discovery/greenfield-playbook-pack.md",
+    "discovery/greenfield-playbook-edits/",
+    "discovery/registers/approvals/APR-GPE-001.json",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-GPE-001.json"
+  ],
+  "proposed_solution": "Copy the approved playbook, apply the approved patch, and run gen_rule_index.py and gen_adapters.py. The decision number is assigned just before the merge.",
+  "deliverables": [
+    "K119 and the texts it needs in the knowledge base"
+  ],
+  "acceptance_criteria": [
+    "The applied texts equal the approved ones, word for word",
+    "The generated files match a fresh generation",
+    "The knowledge base check passes with no failure",
+    "A new product is routed to K119, and a release request to its stage 8",
+    "No rule, check or file is removed or weakened"
+  ],
+  "tests": [
+    "kb_check.py",
+    "check_outputs.py on the registers",
+    "Comparison of the applied files with the approved ones"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "No product has been built with K119 yet",
+    "A session that was open before the merge keeps the old routing"
+  ],
+  "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
+  "work_status": "IN_PROGRESS",
+  "design_approval_id": "APR-GPE-001",
+  "approval_id": "APR-GPE-001",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-30 (worktree heuristic-raman-f78b42)",
+  "authors": [
+    "implementing session 2026-12-30 (worktree heuristic-raman-f78b42)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/greenfield-playbook-pack.md, G1 to G6"
+}

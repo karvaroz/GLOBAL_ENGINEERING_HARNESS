@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 9.0.0
+version: 10.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
-related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127, decision-log D-134]
+related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085, K119]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127, decision-log D-134, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -114,7 +114,9 @@ A request with several outcomes gets one route per outcome when they can land se
 | LIGHT | Every LIGHT condition below holds | The LIGHT procedure below | The exact edit; acceptance |
 | STANDARD | Anything else that changes tracked files | K070 (`targeted`) → record the request and write its task (below) → approval → K082 | Criteria and task together; acceptance |
 
-A project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091). On every track, whoever writes a task that touches an interface sets `interface_change`; a SUBSTANTIAL one also cites `design_approval_id`.
+**New product.** When the product does not exist yet and the user brings ideas or documents for it, the track is DESIGN_FIRST and K119 runs it: K119 places K070, K083, K080, K076, K077, K082 and K071 in order and adds the stages before design and after the build.
+
+An existing project adopting the harness starts with K080. K077 is skipped when the work is a single task; the approval request then carries that task (K091). On every track, whoever writes a task that touches an interface sets `interface_change`; a SUBSTANTIAL one also cites `design_approval_id`.
 
 **Interface work.** UX-UI-010 defines substantial interface work, which is DESIGN_FIRST even when no data, contract or permission changes; K083 then follows its interface path. When the interface already exists, K079 runs before K083, limited to the screens in question, unless a current audit covers them. K083 takes over what K079 found instead of repeating it, and K079 then asks for no implementation approval: that request comes from K083. Every other interface change is STANDARD, or LIGHT for static text.
 
@@ -140,6 +142,7 @@ Limit the playbook to the subject the user asked about (GOV-PRIN-014). Where it 
 | An audit of one subject with no row here (code quality, data, functionality or business logic, tests, delivery, frontend, documentation) | K071, limited with `focus_areas` |
 | A change to review, such as a diff or pull request | K024, in a session that did not write it (CQ-REVIEW-007). K070 is not needed |
 | Technical research or a choice between options | K070 (`targeted`), then an ADR with status Proposed (K023, K098) |
+| Whether built work is ready to release, or a request to release or deploy it | K119 with `start_at` 8. The deployment itself needs its own authorization (GOV-AUTH-006) |
 | Any other investigation | K070 (`targeted`); record what it shows as findings (K090) |
 
 ### Facets

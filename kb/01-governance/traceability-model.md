@@ -6,12 +6,12 @@ domains: [GOV, REQ, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 3.1.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: [K013]
 related: [K020, K022, K045, K094]
-sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-109]
+sources: [C058, C202, C292, D04 §8, D05 §9, D06 §7, D07 §2, D10 §11, D02 §10, decision-log D-87, decision-log D-109, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -36,6 +36,7 @@ Each node is identified by its ID prefix:
 
 | Node | ID prefix |
 |---|---|
+| Source document, and statement in it | `SRC-`, `SRC-<nnn>-S<nn>` (REQ-ENG-011) |
 | Requirement | `REQ-` |
 | Acceptance criterion | `AC-` |
 | Component | `CMP-` |
@@ -63,7 +64,7 @@ Values come from `vocabularies.json` → `trace_link_type`.
 | EVIDENCES | test run or evidence → test case, control or task |
 | ADDRESSES | task → finding |
 | DEPENDS_ON / BLOCKS | task ↔ task |
-| DERIVED_FROM | requirement or test → source document or threat |
+| DERIVED_FROM | requirement or test → source document, source statement or threat |
 | SUPERSEDES | any → same type |
 | PART_OF | task → milestone; acceptance criterion → requirement |
 | RELEASED_IN | task → release |

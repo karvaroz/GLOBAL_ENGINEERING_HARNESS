@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.7.4
+version: 1.8.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-130]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-130, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -145,6 +145,34 @@ The report opens with this statement: "This report shows evidence and gaps. It i
 9. Remediation: links to the tasks (K091)
 10. What a person or a lawyer must decide: the question, who answers it and the evidence they need; organisation-level parts
 11. Sources, the candidate log (T11) and limitations, including reports reused and the evidence re-verified
+
+## T13 — Source register (REQ-ENG-011, K119)
+
+1. Documents, one row each: `SRC-` ID; title; class (business, requirements, technical, interface, existing code); location; date received; SHA-256; read how (program, by eye) or UNREAD with the reason; authoritative for which subject, if the owner said so
+2. Statements, one row each: ID; place in the document (page, heading, cell or image area); the statement; outcome (K013 `statement_outcome`); reference that the outcome requires
+3. Contradictions: the statements involved, the decision, who made it and when
+4. Counts: documents read of documents supplied; statements by outcome, with the total (GOV-EVID-011)
+5. Limitations
+
+## T14 — Product definition and delivery record (K119)
+
+Lives in the project overview that K077 also uses (PLAN-010); K077 adds to it and does not start another.
+
+1. Product: problem; users and what they do today; outcome that shows success; workflows; business rules; outside systems; limits; what the product will not do. Each line cites its statements or is labelled as a proposal
+2. First release: the workflows in it, and why it is the smallest useful set
+3. Open questions, with a recommendation and who answers
+4. Delivery record, one row per stage: state; outputs with their commit; gate, with the approval ID or the owner's words and date; what is open
+5. Limitations
+
+## T15 — Release readiness (QA-REL-001, K119)
+
+1. Release: version, commit, environment, tasks included
+2. Gates, one row each: gate; result (K013 `verdict`); evidence and where it was obtained; what is missing
+3. Coverage chain, one row per statement in the release: statement; requirement; design element; tasks; test cases; runs; state. State how many of how many are complete (GOV-EVID-011). A broken chain is listed as broken, not left out
+4. Known limitations and open risks, and waivers with their expiry
+5. Rollback plan, or a link to the release record that holds it
+6. Recommendation, and the exact authorization asked for
+7. After the deployment: what was checked, by whom, when, and the result
 
 ## Design records (K083, D-64)
 

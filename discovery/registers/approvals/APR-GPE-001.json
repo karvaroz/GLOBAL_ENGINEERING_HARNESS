@@ -1,0 +1,11 @@
+{
+  "id": "APR-GPE-001",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "DESIGN-GPE-001",
+    "TASK-GPE-001"
+  ],
+  "granted_at": "2026-12-30T16:43:35-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session 2026-12-30 (worktree heuristic-raman-f78b42). Approving words: \"Approve all six\", with the line \"G1 to G6 until 31 Jan 2027: I apply the texts on this branch; merge asked separately\", in answer to \"Which of G1 to G6 do you approve?\". granted_at is the system clock shortly after the answer, because the message time was not available. DESIGN-GPE-001 is discovery/greenfield-playbook-pack.md with its two attached texts (SHA-256 9e1913da16d4cdac5f424a46e26724e8c3d70db98257a542b421ffbb80c82ad3 and 41542e5a9c1e2f5b2b3fcb486653cdb1070169e16fa18e34227bdfc27f03987d), as committed at 9ad9b15. It allows applying these texts, the two generators, the records of section 8 of the pack, an independent review and a pull request. It does not allow the merge, a change of the approved texts, or a change outside this repository."
+}

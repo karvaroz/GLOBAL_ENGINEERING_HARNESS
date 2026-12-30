@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.5.0
+version: 3.6.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K001]
 related: [K012, K090, K091, K093, K095]
-sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117, decision-log D-122, decision-log D-134]
+sources: [C040–C052, C061, decision-log D-01 D-02 D-03 D-05, decision-log D-79, decision-log D-89, decision-log D-107, decision-log D-116, decision-log D-117, decision-log D-122, decision-log D-134, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -176,6 +176,19 @@ One value per candidate in a candidate log (K099 T11).
 | RULED_OUT | A named control prevents it on every path that can reach it | The control, its location (file and line, or the observed behaviour) and the path evidence |
 | OUT_OF_SCOPE | Not assessed: excluded by the assessment's declared scope, or outside the focus it declares (for K075, in neither `focus_areas` nor `exclusions`) (GOV-PRIN-014). Same meaning as `validation_status` OUT_OF_SCOPE (D-93). | The exclusion, or the declared focus the candidate falls outside |
 | HANDED_OFF | Left for another playbook to assess | The receiving playbook |
+
+## Statement outcome (REQ-ENG-011) — D-NEXT
+
+One value per statement in a source register (K099 T13). The source classes and UNREAD in that template describe documents, not statements.
+
+| Value | Meaning | What the row gives |
+|---|---|---|
+| REQUIREMENT | It became one or more requirements, or repeats one that exists | The requirement IDs (K093) |
+| DESIGN_INPUT | It proposes how to build something: an option for the design, not a decision | The design record or ADR that considered it |
+| CONTEXT | Background that asks for nothing | Where the product definition uses it, or "not used" |
+| DEFERRED | Wanted, but not in this release | The owner's decision |
+| REJECTED | Not wanted, or replaced by a statement that contradicts it | The owner's decision, and the other statement if there is one |
+| OPEN_QUESTION | Nobody has decided yet | The question and who answers it |
 
 ## Coverage status (audit areas) — D-107
 

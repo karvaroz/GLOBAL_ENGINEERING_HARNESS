@@ -1,5 +1,5 @@
 <!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->
-<!-- fingerprint: 00734fc2f22100f5 -->
+<!-- fingerprint: 72ef0c982c902a1b -->
 <!-- prettier-ignore-start -->
 
 # Engineering rules for coding agents
@@ -47,6 +47,7 @@ Start with K084: it chooses the playbooks for the request and their order. Load 
 | K083 | `kb/05-playbooks/system-design.md` | After K070 discovery, before K077 planning, whenever GOV-AUTH-012 or UX-UI-010 requires a design approval. It starts by writing any requirements (K020, K021) that do not exist yet. Smaller changes do not need this playbook. |
 | K084 | `kb/05-playbooks/work-routing.md` | First, for every request, before any other playbook. Again whenever the work reveals something the route did not cover. It also holds the short procedure for small changes (LIGHT). |
 | K085 | `kb/05-playbooks/standards-compliance-assessment.md` | When the user asks which external standards apply to a project, or whether it meets an ISO or NIST standard, or several standards at once, with or without laws. For laws only, use K071 limited to area K. For OWASP alone, use K072. |
+| K119 | `kb/05-playbooks/greenfield-product-engineering.md` | When the user brings ideas or documents for a product that does not exist yet and wants it specified, built, or both. Stage 8 also runs alone, to prepare a release of an existing product. Not for a feature of an existing product, and not when existing code will be kept as the base: K084 routes those. |
 
 ## Rules
 

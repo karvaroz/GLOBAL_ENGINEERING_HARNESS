@@ -6,12 +6,12 @@ domains: [ARC, DB, API, UX]
 scope: universal
 modes: [greenfield, brownfield-feature]
 status: approved
-version: 5.0.0
+version: 5.1.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: [K070, K010, K011, K012, K013, K016, K017, K020, K021, K023, K030, K039, K040, K041, K043, K044, K046, K050, K051, K093, K099]
 related: [K077, K078, K080, K082, K084, K088, K114, K049, K052, K055]
-sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114]
+sources: [owner's proposal Global Software Engineering Lifecycle 2026-11-18, discovery/design-first-lifecycle-pack.md P2, decision-log D-64, decision-log D-78, decision-log D-85, decision-log D-104, decision-log D-105, decision-log D-109, decision-log D-114, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -104,6 +104,8 @@ This playbook applies the rules below. Their text lives only in the referenced s
 - Printing or copying secrets or personal data (GOV-PRIN-017)
 
 ## Procedure
+
+For a new product, K119 runs steps 0 to 2 first, then has the profiles and standards chosen, and then runs steps 3 to 8. Otherwise nothing interrupts the steps.
 
 Work through the steps in this order: each step uses the ones before it (D-64). Security, UX and performance are cross-cutting: at every step, note what they require of that step, not only at their own step.
 

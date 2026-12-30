@@ -152,6 +152,19 @@
       "source": "GOV-EVID-018",
       "decision": "D-89"
     },
+    "statement_outcome": {
+      "values": [
+        "REQUIREMENT",
+        "DESIGN_INPUT",
+        "CONTEXT",
+        "DEFERRED",
+        "REJECTED",
+        "OPEN_QUESTION"
+      ],
+      "applies_to": "statement in supplied material (source register, K099 T13)",
+      "source": "REQ-ENG-011",
+      "decision": "D-NEXT"
+    },
     "coverage_status": {
       "values": [
         "ASSESSED",
