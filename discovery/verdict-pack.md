@@ -76,7 +76,7 @@ The design was written before D-130. Each difference, with the proposal:
 > - **Findings of a check that only reports.** For each finding that is new, or that is in a file that the change adds or alters and has no answer yet, a reviewer who is not the author says whether it is a breach. A breach is FAILED. Until each has an answer, the change is not merged.
 > - **Work that may go first.** Work that GOV-EXC-008 allows before other work, or while a secret is exposed or authorization is missing, is stopped by breaches that the change itself adds, and not by the old ones.
 > - **When it is due.** Results due before work starts, before design approval, during the run or before done are needed for the merge. So are those due before a report is accepted, when the change contains that report. Results due before a release, on a schedule or before an incident closes are listed as due later. A known breach stops the merge whenever it is due. The same table decides whether a later step, for example a release, may happen, with the results due at that step.
-> - **Also needed for a merge:** a valid approval that covers every changed file (GOV-AUTH-004); an independent review with the outcome APPROVE that covers the application files as they are now (GOV-AUTH-011, CQ-REVIEW-008); and an answer to every open point of the report of applicable rules (GOV-DOD-009).
+> - **Also needed for a merge:** a valid approval that covers every changed file, apart from the result records of GOV-DOD-011 (GOV-AUTH-004); an independent review with the outcome APPROVE that covers the application files as they are now (GOV-AUTH-011, CQ-REVIEW-008); and an answer to every open point of the report of applicable rules (GOV-DOD-009).
 > - **Lists.** DEVIATION_RECORDED is listed by rule ID like the other results of GOV-DOD-008. Listed parts without an answer may be given as a number with a link.
 >
 > - **Concepts:** C063
@@ -239,7 +239,7 @@ Seven days is our proposal: it matches the weekly run in section 9 of the design
 > - **What it does not do.** It is not a waiver and excuses nothing. The project stays NOT_COMPLIANT until every entry is fixed or waived. When a change alters the code of an entry, that entry no longer protects it.
 > - **Working it off.** Each entry has a finding, a task, an owner role and a date by which it is to be fixed. An entry past that date is shown as overdue with every status.
 > - **Leaving.** An entry leaves when its breach is fixed, and the fix is confirmed as for any finding (GOV-EVID-006).
-> - **Never in a baseline:** an exposed secret or missing authorization (GOV-EXC-005). A breach of a rule whose `exception` in the rule map is `none` counts as one, unless a reviewer who is not the author has recorded why it exposes no secret and leaves no authorization missing, and the owner has confirmed it. While such a breach is open, only work that fixes it, or that creates what "Before other work" names, may be merged.
+> - **Never in a baseline:** an exposed secret or missing authorization (GOV-EXC-005). A breach of a rule whose `exception` in the rule map is `none` counts as one, unless a reviewer who is not the author has recorded why it exposes no secret and leaves no authorization missing, and the owner has confirmed it. While such a breach is open, only work that does nothing else than fix it, or create what "Before other work" names, may be merged. This also holds for tasks that finish under GOV-DOD-008.
 >
 > - **Concepts:** C062
 > - **Sources:** docs/design/complete-standards-enforcement.md §8; CICD-GHA-008; discovery/verdict-pack.md
@@ -436,3 +436,4 @@ The approval of these texts gets its own record. TASK-ENF-015 applies V1 to V6 e
 |---|---|---|
 | 1, 2026-12-30, at c94a589 | Independent read-only agent session, top tier (CQ-REVIEW-007) | Request changes, general and security: 17 blocking findings. All are worked in here. The main change: connected projects get rules of their own, and GOV-DOD-007 and 008 keep their duties for every other project |
 | 2, 2026-12-30, at 0384953 | The same reviewer | Request changes, general and security: 10 blocking sentences, no earlier finding left open. All are worked in here |
+| 3, 2026-12-30, at ae260f4 | The same reviewer | Approve, general and security: all earlier findings closed. Three non-blocking points, worked in since |
