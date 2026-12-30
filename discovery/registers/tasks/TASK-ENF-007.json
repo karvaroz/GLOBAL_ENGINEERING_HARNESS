@@ -56,7 +56,7 @@
     "--stale compares rules and paths, not the other text of the block"
   ],
   "regression_risk": "Low: report-only checks and one new read-only option",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-001",
   "approval_id": "APR-ENF-013",
   "owner": "implementing agent",
@@ -65,5 +65,25 @@
     "implementing session 2026-12-29 (brave-maxwell-c83e04)"
   ],
   "interface_change": "NONE",
-  "request_ref": "discovery/report-fixes-pack.md"
+  "request_ref": "discovery/report-fixes-pack.md",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-007-rule-report.md, made at a47e293",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-ENF-007-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "134 faults planted in copies of the programs, 2026-12-30: discovery/registers/evidence/TASK-ENF-007-planted-faults.json",
+      "environment": "local",
+      "description": "134 caught"
+    },
+    {
+      "kind": "command_output",
+      "ref": "24 past changes of two projects, run again in temporary copies, 2026-12-30",
+      "environment": "local",
+      "description": "Rule lists equal those of the proposal; \"no task covers\" stays only on the 6 changes with a real gap in the project with task records"
+    }
+  ]
 }
