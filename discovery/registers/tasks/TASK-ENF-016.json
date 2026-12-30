@@ -1,0 +1,73 @@
+{
+  "id": "TASK-ENF-016",
+  "title": "Compute the change result and the project status",
+  "objective": "For any change and any project, a program says what is met, what is missing and whether the change may merge",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "The core of the design.",
+  "complexity": "HIGH",
+  "effort": "L",
+  "requirement_ids": [
+    "REQ-ENF-012",
+    "REQ-ENF-013",
+    "REQ-ENF-015",
+    "REQ-ENF-016",
+    "REQ-ENF-017",
+    "REQ-ENF-019",
+    "REQ-ENF-020",
+    "REQ-ENF-024",
+    "REQ-ENF-025",
+    "REQ-ENF-026"
+  ],
+  "depends_on": [
+    "TASK-ENF-015"
+  ],
+  "affected_files": [
+    "kb/tools/rule_verdict.py",
+    "kb/tools/project_common.py",
+    "kb/tools/rule_report.py",
+    "kb/tools/check_outputs.py",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "discovery/registers/evidence/TASK-ENF-016-planted-faults.json",
+    "discovery/registers/evidence/TASK-ENF-016-example-verdict.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "A read-only command: rule_verdict.py <repository> [--base <ref>] [--json]. It takes the applicable rules from rule_report.py and valid records from check_outputs.py, reads stored results, answers, approvals and waivers, and gives each rule one result by the tables in section 7. It prints the change result, the project status with its date and \"valid until\", and every rule without an answer by ID. Each unknown, unreadable or outdated input becomes \"missing\". It runs no project code, uses no network and prints paths and IDs only. Until the gateway works it can never print \"fully verified\". It is report-only: the exit code says whether the change would pass, and nothing requires it yet. Without the baseline of TASK-ENF-017, every known breach counts as new or unlisted.",
+  "deliverables": [
+    "Command with self-test",
+    "K100 row, report-only",
+    "Example on this repository",
+    "List of planted faults and whether each was caught"
+  ],
+  "acceptance_criteria": [
+    "Tests E2, E3, E4, E6, E7, E9, E10, E11, E15, E16, E18, E19, E20, E21 and E22 of the design give the expected result; E7 as far as the waiver check covers it",
+    "One planted case for each row of the merge table gives the stated result, except the two baseline rows",
+    "Each error, such as a missing policy file, broken record or unknown value, planted one at a time, never gives a better status",
+    "\"Fully verified\" cannot be produced",
+    "The project is identical before and after, and planted git settings and file names run nothing",
+    "A planted secret appears in no output",
+    "A run on this repository takes less than a minute"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Independent reviewer plants own faults, general and security pass",
+    "Trial on past changes, with every false block listed"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
+  "risks": [
+    "A wrong pass is worse than no command; the review looks for that first",
+    "Large: split into status and merge decision if it exceeds the review limit"
+  ],
+  "regression_risk": "Low while report-only: a new command",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+}

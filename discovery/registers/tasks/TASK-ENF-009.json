@@ -1,0 +1,58 @@
+{
+  "id": "TASK-ENF-009",
+  "title": "Put the 62 recommended rules in the rule map, with evidence and exceptions for every rule",
+  "objective": "Every approved rule, mandatory or recommended, has one row that says when it applies, how it is proved, with what evidence, and who may allow an exception",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "Everything else in the design reads this map.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-011",
+    "REQ-ENF-013"
+  ],
+  "depends_on": [
+    "TASK-ENF-008"
+  ],
+  "affected_files": [
+    "kb/policy/rule-proof-map.csv",
+    "docs/design/should-rule-map-draft.csv",
+    "kb/tools/kb_check.py",
+    "kb/tools/rule_report.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Move the draft rows of should-rule-map-draft.csv into rule-proof-map.csv and leave a pointer in the design. Add three columns: level, evidence (tool run, test run, record, review answer, approval) and exception (waiver; owner only; none; for recommended rules, who confirms a deviation). CHK-KB-RULE-PROOF then requires one row for every approved MUST and SHOULD rule, with a level equal to the rule text. exception is \"none\" for the rules that GOV-EXC-005 covers. rule_report.py lists recommended rules in a separate section, so that its mandatory totals stay the same. The moved draft file is a design draft of this design set, not a function of the harness.",
+  "deliverables": [
+    "Rule map with 504 rows, or the number of approved rules at that time",
+    "CHK-KB-RULE-PROOF extended, with planted problems",
+    "Report with a section for recommended rules"
+  ],
+  "acceptance_criteria": [
+    "Every approved rule has exactly one row, and its level equals the rule text",
+    "Removing the row of a recommended rule makes the check fail",
+    "An unknown value in any new column makes the check fail",
+    "The mandatory rules listed by rule_report.py for this repository are the same before and after",
+    "An independent reviewer reads all 62 recommended rows and the new columns; corrections are recorded"
+  ],
+  "tests": [
+    "Self-test with a planted problem for each new condition",
+    "Comparison of the mandatory list before and after"
+  ],
+  "validation_command": ".venv/bin/python -I kb/tools/kb_check.py",
+  "risks": [
+    "A trigger that is too narrow hides a rule; the reviewer reads each row",
+    "The evidence and exception of 442 rules are judgement; most follow from the proof kind and the reviewer samples the rest"
+  ],
+  "regression_risk": "Medium: changes a blocking check and a file that rule_report.py reads",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 1)"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "TASK-ENF-015",
+  "title": "Apply the approved texts and formats for the verdict, the baseline and deviations",
+  "objective": "The rules and formats that the verdict command follows are in the knowledge base",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "The command must follow approved rules, not the other way round.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-013",
+    "REQ-ENF-015",
+    "REQ-ENF-018",
+    "REQ-ENF-025"
+  ],
+  "depends_on": [
+    "TASK-ENF-010",
+    "TASK-ENF-013",
+    "TASK-ENF-014"
+  ],
+  "affected_files": [
+    "kb/01-governance/definition-of-done.md",
+    "kb/01-governance/exceptions-and-waivers.md",
+    "kb/01-governance/classification-vocabularies.md",
+    "kb/01-governance/vocabularies.json",
+    "kb/06-schemas/common.defs.schema.json",
+    "kb/06-schemas/task.schema.json",
+    "kb/06-schemas/rule-result.schema.json",
+    "kb/06-schemas/baseline.schema.json",
+    "kb/06-schemas/report-templates.md",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "kb/05-playbooks/work-routing.md",
+    "kb/00-meta/catalog.json",
+    "kb/tools/fixtures/",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-013, with the two schemas. A result holds: rule ID, scope (change or project), value, hash of the application files, hash of each record it relied on, versions of the check, map entry, pass condition, patterns and conventions, evidence, who confirmed it, date and expiry. A baseline entry holds: rule, check, file, hash of the surrounding code, finding, task, owner role, reason for the addition and approval. No merge is blocked by this task.",
+  "deliverables": [
+    "Approved texts in the knowledge base",
+    "Two schemas with valid and invalid samples"
+  ],
+  "acceptance_criteria": [
+    "The applied texts equal the approved ones, word for word",
+    "A result without scope, hashes or evidence is invalid",
+    "A deviation without the person who confirmed it is invalid",
+    "Every existing record in this repository is still valid",
+    "The knowledge base check passes"
+  ],
+  "tests": [
+    "Schema samples",
+    "check_outputs.py on the existing registers before and after"
+  ],
+  "validation_command": ".venv/bin/python -I kb/tools/kb_check.py",
+  "risks": [
+    "The new duties start before the command exists; the approved text says from when they apply"
+  ],
+  "regression_risk": "Medium: changes completion rules",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-014",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+}

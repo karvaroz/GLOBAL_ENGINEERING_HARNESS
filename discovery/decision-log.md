@@ -2318,3 +2318,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limits | It only warns. K100 lists what it cannot see. Other projects need the same step in their own workflow. Some records with a field of the wrong type stop the whole checker, as before; the workflow then says "not checked" |
 | Correction | The record of TASK-ENF-005 said that four wordings were offered and declined. Three were, with the pointer in K024. The fourth, on squash merges, was mentioned but not recommended |
 | Evidence basis (AI-INSTR-004) | `trial`: the rough version on past merges. That warnings change what agents do is unproven |
+
+## D-NEXT — Complete standards enforcement: design approved, steps 1 to 3 planned (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** the owner's directive of 2026-12-30, `docs/design/complete-standards-enforcement.md` revision 3 · **Decision:** "Approve all five", with the line "Until 31 Jan 2027: accept S1 to S5 and ASVS L2; plan steps 1 to 3 only, build nothing", recorded as APR-ENF-014 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| S1 | New breaches of any rule block a merge, and so do missing answers for the 63 marked rules. Other rules are listed and join area by area. Softer than the directive's text; the approver was told |
+| S2 | A deviation from a recommended rule is confirmed by the reviewer, and also by the owner for 20 higher-risk rules |
+| S3 | A mandatory conventions record; ARC-DES-013 and BE-ENG-002 become MUST for applications. Takes effect only when the exact texts are approved |
+| S4 | First application: the Next.js and Supabase starter |
+| S5 | The gateway's phase 1 starts beside step 1. Not planned here: it needs decisions D1, D9 and D10 |
+| Findings | 319 of 442 mandatory rules have no working check; the 62 recommended rules were not mapped; no area is enforced; no rule covers folder structure or internationalization |
+| Limit | Agents can bypass every check until the gateway works, because they use the owner's login and a pull request can change its own workflow (ADR-005) |
+| Review | Independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times, 26 and 11 findings. Revision 3 applies them and was not rechecked; the approver was told |
+| Planned | TASK-ENF-009 to TASK-ENF-017 in `discovery/registers/tasks/`. None is approved for building |
+| Evidence basis (AI-INSTR-004) | `observed` for the counts (read in the knowledge base at 072346c), `reported` for the effect. No trial ran |
+| Not changed | `kb/`, check modes, GitHub settings, projects |
