@@ -47,7 +47,16 @@
     "README.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "kb/04-profiles/browser-javascript.md",
+    "kb/policy/domains.csv",
+    "kb/policy/rule-mechanisms.csv",
+    "kb/tools/kb_check.py",
+    "kb/tools/gen_rule_index.py",
+    "kb/tools/fixtures/conventions/",
+    "discovery/gap-register.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-014.json"
   ],
   "proposed_solution": "Apply the texts exactly as approved after TASK-ENF-012. Add the schema: for each topic the convention, the paths, the source (code, profile, owner), the check command or \"review\", and a link where another document owns the topic. A report-only check in check_outputs.py reads the record: every topic present, every linked file exists, every command is defined in the project. It does not run the commands. K080 creates the record when a project is connected. The format is the one in section 9 of the approved pack. The texts are DESIGN-CONV-001, approved in APR-ENF-016; that approval does not allow this task to start.",
   "deliverables": [
@@ -73,10 +82,14 @@
     "A record may describe a wish and not the code; step 4 of the design tests that"
   ],
   "regression_risk": "Medium: changes standards and profiles that agents load",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 2)",
+  "approval_id": "APR-ENF-020",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ]
 }

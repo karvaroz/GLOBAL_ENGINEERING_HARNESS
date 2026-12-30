@@ -2490,3 +2490,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent read-only session (CQ-REVIEW-007, top tier), general and security: request changes twice, then approve twice, the last time at 392ec1d. The review of the pull request, at a359c28, asked to correct the lines V3 and V4 of this table |
 | Evidence basis (AI-INSTR-004) | `observed` for the differences between the design and K014 4.0.0, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects, blocking modes. Until the gateway works, an agent with the owner's login can fake a record (ADR-005) |
+
+## D-135 — Project conventions and internationalization: texts applied, with a check of the record (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/conventions-pack.md` at ad305bb (APR-ENF-016), the K066 line (APR-ENF-024), `TASK-ENF-014` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Texts | C1 to C7 applied word for word; a program compared all 58 text parts of the pack with the knowledge base. New rules: CQ-CONV-001 and 002, UX-I18N-001 to 005. ARC-DES-013 and BE-ENG-002 are now MUST |
+| Effect | 519 rules become 526: 463 MUST and 63 SHOULD. D-127 counted 511, before the profile K066 with its 15 rules |
+| Format | `conventions.schema.json` (K116), with 25 samples that the schema and the check must judge alike |
+| Check | CHK-CONVENTIONS-RECORD in `check_outputs.py`, report-only. It runs no command of the project. Where the project has no `package.json`, `composer.json`, `Makefile` or `justfile`, it warns that it could not look up the commands |
+| Rule map | Rows as in section 10 of the pack. CQ-CONV-001 and UX-I18N-001 have the exception "owner only", because the owner's approval is part of their proof. The five review questions are in `rule-mechanisms.csv` |
+| Trigger | `several-languages`, from the record or from folders and files of translations |
+| Trial | A record for the starter, in a temporary copy: `discovery/registers/evidence/TASK-ENF-014-trial-record.md`. 15 of its 18 conventions can only be checked by a reviewer |
+| Two tools adjusted | A review question may end with "Name the file" after its question mark, as the approved questions do. CHK-KB-REACHABLE also follows the facets of K084, where the approved text loads K059. Both have their own test cases |
+| One pull request | The pack planned two if the review limit is passed. That is not possible: CHK-KB-RULE-INDEX refuses a new mandatory rule without its check |
+| Files added to the task | K066, `domains.csv`, `rule-mechanisms.csv`, `kb_check.py`, `gen_rule_index.py`, `kb/tools/fixtures/conventions/`, the gap register and the evidence |
+| K111 | Not changed: Packagist shows that Deptrac 4.7.3 (2026-12-02) needs PHP 8.2 or newer, as K111 says |
+| Versions | MAJOR: K030 4.0.0, K031 3.0.0, K055 4.0.0, K061 2.0.0, K080 5.0.0, K082 10.0.0, K084 8.0.0. MINOR: K017, K051, K060, K062 to K066, K100, K113. New: K059, K116 |
+| Limits | The check sees whether the record is complete, not whether it is true or whether the code follows it. CHK-DEP-BOUNDARIES is not built. **Nothing new is enforced on an application** |
