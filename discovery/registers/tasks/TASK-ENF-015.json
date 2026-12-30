@@ -77,5 +77,43 @@
   "approval_id": "APR-ENF-020",
   "authors": [
     "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-015-rule-report.md, made at f7e4f65",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-015-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at f7e4f65, 2026-12-30",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings that were there before; every self-test passes; 103 samples of the two formats and 3 of the task field judged as expected"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of discovery/verdict-pack.md with kb/, 2026-12-30",
+      "environment": "local",
+      "description": "28 texts compared, none missing"
+    },
+    {
+      "kind": "command_output",
+      "ref": "check_outputs.py --registers discovery/registers --strict, 2026-12-30",
+      "environment": "local",
+      "description": "0 fail: every record of this repository is still valid"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-015-loosened-constraints.json",
+      "environment": "local",
+      "description": "163 constraints loosened one at a time; the samples notice 114; the other 49 are listed"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-015-static-analysis.json",
+      "environment": "local",
+      "description": "Semgrep at f7e4f65: one result on an older line, settled"
+    }
   ]
 }
