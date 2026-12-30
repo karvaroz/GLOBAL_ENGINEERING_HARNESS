@@ -1,6 +1,6 @@
 # Verdict, Project Status, Deviations and Baseline: Rule Texts (Approval Pack)
 
-**Prepared:** 2026-12-30 · **Task:** TASK-ENF-013 · **Approval to draft:** APR-ENF-020 · **Design:** DESIGN-ENF-002, sections 5, 7 and 8 · **Applies to:** `kb/` at 90cda85 · **Approver:** the KB maintainer · **Outcome:** all six decisions approved on 2026-12-30, until 2027-01-31 (APR-ENF-022, DESIGN-VERDICT-001)
+**Prepared:** 2026-12-30 · **Task:** TASK-ENF-013 · **Approval to draft:** APR-ENF-020 · **Design:** DESIGN-ENF-002, sections 5, 7 and 8 · **Applies to:** `kb/` at 90cda85 · **Approver:** the KB maintainer · **Outcome:** all six decisions approved on 2026-12-30, until 2027-01-31 (APR-ENF-023, DESIGN-VERDICT-001)
 
 Nothing in `kb/` has changed. TASK-ENF-015 applies the approved texts, word for word; TASK-ENF-016 and 017 build the command that follows them. Quoted texts are the proposed wording; everything else explains it.
 
