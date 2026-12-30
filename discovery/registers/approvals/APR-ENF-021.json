@@ -1,0 +1,17 @@
+{
+  "id": "APR-ENF-021",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-009",
+    "TASK-ENF-010",
+    "TASK-ENF-011",
+    "TASK-ENF-013",
+    "TASK-ENF-014",
+    "TASK-ENF-015",
+    "TASK-ENF-016",
+    "TASK-ENF-017"
+  ],
+  "granted_at": "2026-12-30T11:35:57-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-30 (worktree enf-009-rule-map-bc8c01). Approving words: \"Yes, for all eight (Recommended)\", with the line \"Until 31 Jan 2027. The independent reviewer still confirms for each pull request that it contains no real sign-in, session, permission or legal text.\", in answer to \"Can I record that the sign-in (auth) and legal rules don't apply to the pull requests of TASK-ENF-009, 010, 011 and 013 to 017?\". granted_at is the system clock when this record was written, because the message time was not available. It is the owner's decision under GOV-DOD-007 that the facets auth and legal do not apply to these pull requests. It allows no building, merge or rule change. A task that adds a sign-in, session, permission or published legal text is asked about separately."
+}

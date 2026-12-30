@@ -27,7 +27,7 @@ GOV-DOD-006,MUST,K014,definition-of-done,milestone,validated record,owner approv
 GOV-DOD-007,MUST,K014,definition-of-done,every-change,independent review,executed test + owner approval,review answer + test run + approval,before done,owner only,no check,,add to the reviewer checklist,
 GOV-DOD-008,MUST,K014,definition-of-done,every-change,validated record,independent review,record + review answer,before done,waiver,no check,,define required fields and validate,
 GOV-DOD-009,MUST,K014,definition-of-done,every-change,validated record,independent review,record + review answer,before done,waiver,reports only,CHK-REPORT-ATTACHED,"triage results, then make it block",
-GOV-DOD-005,SHOULD,K014,definition-of-done,project-setup,independent review,,review answer,before done,deviation: reviewer,no check,,add to the reviewer checklist,
+GOV-DOD-005,SHOULD,K014,definition-of-done,project-setup or planning,independent review,,review answer,before done,deviation: reviewer,no check,,add to the reviewer checklist,
 GOV-EVID-001,MUST,K012,evidence-and-verification-model,every-run,validated record,independent review,record + review answer,before done,waiver,can block,CHK-EVIDENCE-REQUIRED CHK-SCHEMA-VALID,run it at the gate,
 GOV-EVID-002,MUST,K012,evidence-and-verification-model,every-run,validated record,independent review,record + review answer,before done,waiver,no check,,define required fields and validate,
 GOV-EVID-003,MUST,K012,evidence-and-verification-model,every-change,executed test,validated record,test run + record,before done,waiver,can block,CHK-EVIDENCE-REQUIRED,define the test; verifier runs it,
@@ -106,7 +106,7 @@ CQ-REVIEW-007,MUST,K024,code-review,every-change,gateway control,,tool run,befor
 CQ-REVIEW-008,MUST,K024,code-review,every-change,gateway control,,tool run,before done,waiver,no check,,build into the gateway,
 CQ-REVIEW-009,MUST,K024,code-review,every-change,gateway control,,tool run,before done,waiver,no check,,build into the gateway,
 CQ-REVIEW-010,MUST,K024,code-review,ci-outage,owner approval,validated record,approval + record,before done,owner only,no check,,add an owner gate,
-CQ-REVIEW-005,SHOULD,K024,code-review,every-change,automatic check,,tool run,before done,deviation: reviewer,no check,,build the check,
+CQ-REVIEW-005,SHOULD,K024,code-review,every-change,automatic check,independent review,tool run + review answer,before done,deviation: reviewer,no check,,build the check,
 OBS-IR-001,MUST,K027,incident-response,release,validated record,independent review,record + review answer,before release,waiver,no check,,define required fields and validate,
 OBS-IR-002,MUST,K027,incident-response,incident,validated record,,record,before an incident closes,waiver,no check,,define required fields and validate,
 OBS-IR-003,MUST,K027,incident-response,incident,owner approval,validated record,approval + record,before an incident closes,owner only,no check,,add an owner gate,
@@ -308,7 +308,7 @@ PRIV-DATA-009,MUST,K050,privacy-and-data-protection,personal-data,validated reco
 PRIV-DATA-004,SHOULD,K050,privacy-and-data-protection,personal-data or data,validated record,,record,before done,deviation: reviewer and owner,no check,,define required fields and validate,
 PRIV-DATA-005,SHOULD,K050,privacy-and-data-protection,personal-data or data or ui,independent review,,review answer,before done,deviation: reviewer and owner,no check,,add to the reviewer checklist,
 PRIV-DATA-010,SHOULD,K050,privacy-and-data-protection,personal-data or legal or ui or integration or dependency,executed test,validated record,test run + record,before done,deviation: reviewer and owner,no check,,define the test; verifier runs it,
-SEC-AUTHN-001,MUST,K033,authentication-and-sessions,auth or api or data or backend,executed test,automatic check,test run + tool run,before done,waiver,no check,,define the test; verifier runs it,result must pass
+SEC-AUTHN-001,MUST,K033,authentication-and-sessions,auth or api or data or backend,executed test,automatic check,test run + tool run,before done,none,no check,,define the test; verifier runs it,result must pass
 SEC-AUTHN-002,MUST,K033,authentication-and-sessions,auth,executed test,,test run,before done,waiver,no check,,define the test; verifier runs it,result must pass
 SEC-AUTHN-003,MUST,K033,authentication-and-sessions,auth,executed test,independent review,test run + review answer,before done,owner only,no check,,define the test; verifier runs it,result must pass
 SEC-AUTHN-004,MUST,K033,authentication-and-sessions,auth,executed test,,test run,before done,waiver,no check,,define the test; verifier runs it,result must pass
@@ -351,7 +351,7 @@ SEC-BASE-010,MUST,K032,security-baseline,assessment,validated record,independent
 SEC-BASE-011,MUST,K032,security-baseline,assessment or auth or api or data or money,independent review,validated record,review answer + record,before done,owner only,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 SEC-BASE-012,MUST,K032,security-baseline,assessment,validated record,independent review,record + review answer,before a report is accepted,waiver,no check,,define required fields and validate,
 SEC-BASE-013,MUST,K032,security-baseline,delivery,independent review,,review answer,before done,waiver,no check,,add to the reviewer checklist,result must pass
-SEC-BASE-014,MUST,K032,security-baseline,api,executed test,independent review,test run + review answer,before done,waiver,no check,,define the test; verifier runs it,result must pass
+SEC-BASE-014,MUST,K032,security-baseline,api,executed test,independent review,test run + review answer,before done,none,no check,,define the test; verifier runs it,result must pass
 SEC-BASE-015,MUST,K032,security-baseline,delivery,executed test,,test run,before release,waiver,no check,,define the test; verifier runs it,result must pass
 SEC-BASE-016,MUST,K032,security-baseline,new-system-or-module or auth or api or integration or money,independent review,,review answer,before design approval,owner only,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 SEC-SUPPLY-001,MUST,K037,supply-chain-security,dependency or new-system-or-module or release,automatic check,independent review,tool run + review answer,before done,waiver,reports only,CHK-DEPS-VULN CHK-LOCKFILE,"triage results, then make it block",result must pass
@@ -437,7 +437,7 @@ AI-CLAUDE-004,MUST,K113,claude-code,stack:claude-code,validated record,,record,o
 AI-CLAUDE-003,SHOULD,K113,claude-code,stack:claude-code,automatic check,,tool run,before done,deviation: reviewer,no check,,build the check,
 AI-CLAUDE-005,SHOULD,K113,claude-code,stack:claude-code or delegation,validated record,,record,before done,deviation: reviewer,no check,,define required fields and validate,
 CICD-GHA-001,MUST,K062,github-actions,stack:github-actions,automatic check,,tool run,before done,waiver,no check,,build the check,
-CICD-GHA-002,MUST,K062,github-actions,stack:github-actions,automatic check,,tool run,before done,waiver,reports only,CHK-NO-PROD-AUTODEPLOY,"triage results, then make it block",
+CICD-GHA-002,MUST,K062,github-actions,stack:github-actions,automatic check,,tool run,before done,owner only,reports only,CHK-NO-PROD-AUTODEPLOY,"triage results, then make it block",
 CICD-GHA-003,MUST,K062,github-actions,stack:github-actions,automatic check,,tool run,before done,waiver,"listed, not built",CHK-GHA-PINNED-ACTIONS,build the check,
 CICD-GHA-004,MUST,K062,github-actions,stack:github-actions,automatic check,,tool run,before done,none,no check,,build the check,
 CICD-GHA-006,MUST,K062,github-actions,stack:github-actions,automatic check,,tool run,before done,waiver,no check,,build the check,
@@ -492,7 +492,7 @@ SEC-SUPA-001,MUST,K060,supabase-postgresql,stack:supabase,automatic check,,tool 
 SEC-SUPA-002,MUST,K060,supabase-postgresql,stack:supabase,executed test,automatic check,test run + tool run,before done,none,reports only,CHK-SUPA-ADVISORS,define the test; verifier runs it,
 SEC-SUPA-003,MUST,K060,supabase-postgresql,stack:supabase,automatic check,independent review,tool run + review answer,before done,none,reports only,CHK-SUPA-ADVISORS,"triage results, then make it block",
 SEC-SUPA-004,MUST,K060,supabase-postgresql,stack:supabase,automatic check,,tool run,before done,none,reports only,CHK-SUPA-ADVISORS,"triage results, then make it block",
-SEC-SUPA-005,MUST,K060,supabase-postgresql,stack:supabase,automatic check,independent review,tool run + review answer,before done,waiver,reports only,CHK-SECDEF-INVENTORY CHK-SUPA-ADVISORS,"triage results, then make it block",
+SEC-SUPA-005,MUST,K060,supabase-postgresql,stack:supabase,automatic check,independent review,tool run + review answer,before done,none,reports only,CHK-SECDEF-INVENTORY CHK-SUPA-ADVISORS,"triage results, then make it block",
 SEC-SUPA-006,MUST,K060,supabase-postgresql,stack:supabase,automatic check,executed test,tool run + test run,before done,none,reports only,CHK-SUPA-ADVISORS,"triage results, then make it block",
 SEC-SUPA-007,MUST,K060,supabase-postgresql,stack:supabase,automatic check,,tool run,before done,none,reports only,CHK-SERVICE-KEY-CLIENT,"triage results, then make it block",
 SEC-SUPA-008,MUST,K060,supabase-postgresql,stack:supabase,independent review,executed test,review answer + test run,before done,none,no check,,add to the reviewer checklist,

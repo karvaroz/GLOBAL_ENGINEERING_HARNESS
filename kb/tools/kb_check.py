@@ -597,13 +597,13 @@ def rule_proof_problems(map_text, trigger_text, rules, approved, k100_text, sett
         more = row['also_needs'].split(' + ') if row['also_needs'] else []
         if set(more) - set(MAP_PROOFS) or len({row['proof'], *more}) != len(more) + 1:
             errs.append(f"{rid}: also_needs {row['also_needs']!r} has an unknown or repeated proof")
-        evidence = row['evidence'].split(' + ')
-        if set(evidence) - set(MAP_PROOFS.values()) or len(set(evidence)) != len(evidence):
-            errs.append(f"{rid}: evidence {row['evidence']!r} has an unknown, empty or repeated value")
-        lacking = {MAP_PROOFS[x] for x in [row['proof'], *more] if x in MAP_PROOFS} - set(evidence)
-        errs += [f"{rid}: evidence lacks {x!r}, which its proof leaves behind" for x in sorted(lacking)]
+        leaves = ' + '.join(dict.fromkeys(MAP_PROOFS[x] for x in [row['proof'], *more] if x in MAP_PROOFS))
+        if row['evidence'] != leaves:
+            errs.append(f"{rid}: evidence is {row['evidence']!r}, expected {leaves!r}, what its proofs leave behind")
         if row['exception'] not in MAP_EXCEPTIONS[rule['level']]:
             errs.append(f"{rid}: exception {row['exception']!r} is not one for a {rule['level']} rule")
+        if row['exception'] == 'waiver' and 'owner approval' in (row['proof'], *more):
+            errs.append(f"{rid}: exception 'waiver', but the owner's approval is part of the proof; use 'owner only' or 'none'")
         if rule['level'] == 'SHOULD' and row['assess_rule_when_building']:
             errs.append(f'{rid}: assess_rule_when_building is for mandatory rules only (GOV-DOD-007)')
         when = row['applies_when'].split(' or ')
@@ -681,8 +681,10 @@ def _rule_proof_selftest():
         'unknown evidence': (run(edit(0, ',tool run,', ',a promise,')), 'GOV-X-001: evidence'),
         'empty evidence': (run(edit(3, ',review answer,', ',,')), 'GOV-X-004: evidence'),
         'repeated evidence': (run(edit(0, 'tool run', 'tool run + tool run')), 'GOV-X-001: evidence'),
-        'evidence that its proof does not leave': (run(edit(0, 'tool run', 'record')), "GOV-X-001: evidence lacks 'tool run'"),
-        'evidence of the second proof missing': (run(edit(1, 'tool run + review answer', 'tool run')), "GOV-X-002: evidence lacks 'review answer'"),
+        'evidence that its proof does not leave': (run(edit(0, 'tool run', 'record')), 'GOV-X-001: evidence'),
+        'evidence of the second proof missing': (run(edit(1, 'tool run + review answer', 'tool run')), 'GOV-X-002: evidence'),
+        'more evidence than its proofs leave': (run(edit(0, 'tool run', 'tool run + approval')), 'GOV-X-001: evidence'),
+        'waiver without the owner whose approval is the proof': (run(edit(4, 'owner only', 'waiver')), "GOV-X-005: exception 'waiver'"),
         'unknown exception': (run(edit(0, 'waiver', 'ask a friend')), 'GOV-X-001: exception'),
         'empty exception': (run(edit(0, 'waiver', '')), 'GOV-X-001: exception'),
         'deviation for a MUST rule': (run(edit(0, 'waiver', 'deviation: reviewer')), 'GOV-X-001: exception'),

@@ -2428,10 +2428,12 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 |---|---|
 | Rule map | 519 rows: 456 mandatory and 63 recommended rules. 62 rows come from the draft of the design; FE-JS-002 (D-129) is newer and got its row here. The draft file is gone, and the design points to the map |
 | New columns | `level`, equal to the rule text. `evidence`: what the proofs of the rule leave behind. `exception`: who may allow a departure |
-| `evidence` | Follows from the proof: automatic check and gateway control leave a tool run, an executed test a test run, a validated record a record, a review an answer, the owner an approval. The check fails when one is missing |
-| `exception` (Judgement) | 34 mandatory rules: `none`, because a breach is itself an exposed secret or missing authorization (GOV-EXC-005). 57: `owner only`, because the owner's approval is part of the proof, or because the rule applies through `auth` or `legal` and its proof includes a review (as in GOV-DOD-007). 365: `waiver`. Recommended rules: 42 reviewer, 20 reviewer and owner, and QA-STRAT-008 needs a waiver on a FEATURE task |
-| CHK-KB-RULE-PROOF | One row for each approved rule of both levels. 59 planted problems, 15 of them new |
+| `evidence` | Follows from the proof: automatic check and gateway control leave a tool run, an executed test a test run, a validated record a record, a review an answer, the owner an approval. The check fails when it differs |
+| `exception` (Judgement) | 37 mandatory rules: `none`, because a breach is itself an exposed secret or missing authorization (GOV-EXC-005). 58: `owner only`, because the owner's approval is part of the proof or of the rule it carries out (CICD-GHA-002), or because the rule applies through `auth` or `legal` and its proof includes a review (as in GOV-DOD-007). 361: `waiver`. Recommended rules: 42 reviewer, 20 reviewer and owner, and QA-STRAT-008 needs a waiver on a FEATURE task |
+| CHK-KB-RULE-PROOF | One row for each approved rule of both levels. 61 planted problems, 17 more than before |
 | Report | `rule_report.py` lists recommended rules in their own section. The mandatory lists and numbers of this repository did not change |
-| TASK-ENF-012 | Its record still said IN_REVIEW, although the owner approved the texts (APR-ENF-016). It is VERIFIED now. DONE needs the owner's acceptance of the task (GOV-VOC-005), which nobody recorded |
+| TASK-ENF-012 | Its record still said IN_REVIEW, although the owner approved the texts (APR-ENF-016). A second independent reviewer checked the later edits; it is VERIFIED now. DONE needs the owner's acceptance of the task (GOV-VOC-005), which nobody recorded |
+| Sign-in and legal rules | The owner ruled them out for the pull requests of the eight tasks (APR-ENF-021) |
+| First review | At `22fa648`: changes requested. SEC-AUTHN-001, SEC-SUPA-005 and SEC-BASE-014 could be waived and now have no exception; this entry claimed a correction of TASK-ENF-012 that was not in the change. Also corrected: three rows (CICD-GHA-002, CQ-REVIEW-005, GOV-DOD-005) and two gaps in the check |
 | Versions | K100 2.25.0 (MINOR) |
-| Limits | A valid row is not a correct one: triggers and exceptions are judgement. **Nothing new is enforced on an application** |
+| Limits | GOV-DOD-005 is raised by project setup and planning; a change to a project's Definition of Done at another time is not noticed. A valid row is not a correct one: triggers and exceptions are judgement. **Nothing new is enforced on an application** |
