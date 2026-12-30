@@ -60,5 +60,25 @@
   "approval_id": "APR-ENF-020",
   "authors": [
     "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-010-rule-report.md, made at 4f7a7fa",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-010-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "gen_rule_index.py --self-test and --check at 4f7a7fa, 2026-12-30",
+      "environment": "local",
+      "description": "40 cases as expected, planted faults included; 519 rules and 95 criteria have a current entry"
+    },
+    {
+      "kind": "command_output",
+      "ref": "count with grep and awk over the Markdown files, without the generator, 2026-12-30",
+      "environment": "local",
+      "description": "456 MUST and 63 SHOULD headings, 95 check boxes under \"Completion criteria\" of approved playbooks: the same numbers as the index"
+    }
   ]
 }
