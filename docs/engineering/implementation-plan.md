@@ -108,7 +108,7 @@ For each, all acceptance criteria are met with recorded evidence, a session that
 |---|---|---|---|
 | TASK-ENF-007 and 008 merged | 009, 013 | The session that builds them | Yes: 012 |
 | Approval to build each task | All | Owner | No |
-| Approval of the rule texts | 014, 015 | Owner | Yes: 009 to 011 |
+| Approval of the rule texts | 014: given on 2026-12-30 ([APR-ENF-016](../../discovery/registers/approvals/APR-ENF-016.json)). 015: open | Owner | Yes: 009 to 011 |
 | Gateway decisions D1, D9, D10 | Gateway phase 1, which decision S5 starts beside step 1 | Owner | Yes: all tasks here |
 | GitHub repository for the starter, and whether its plan can block merges | Step 4 | Owner | Yes: all tasks here |
 
