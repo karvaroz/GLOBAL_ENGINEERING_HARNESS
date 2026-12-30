@@ -644,6 +644,7 @@ def self_test(kb=os.path.dirname(HERE)):
         plant('criterion proven by an unknown rule', CRITERIA, 'GOV-PRIN-008', 'GOV-PRIN-998', 1, 'neither "gap" nor known')
         plant('gap and rule together', CRITERIA, ',gap,', ',gap GOV-PRIN-008,', 1, 'neither "gap" nor known')
         plant('area state unreadable', '07-checks/check-catalog.md', '| REPORTING |', '| MAYBE |', 1, 'area states')
+        plant('area states without their headings', '07-checks/check-catalog.md', '| Area | State |', '| Area | Now |', 1, 'area states')
         plant('ticked criterion', play, '- [ ] Approver: ', '- [x] Approver: ', 1, 'holds only')
         plant('wrong first words of a criterion', CRITERIA, 'implementer every changed file is in', 'implementer every other file', 1, 'K082-1: the criterion changed')
         plant('two rows for a criterion', CRITERIA, '\nK082,2,', '\nK082,1,', 1, 'K082-1: more than one row')

@@ -13,7 +13,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Python has no profile | The owner's answer of 2026-12-29 holds for this repository: general rules only (D-123) |
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | Paths that no pattern explains | README, the pack, the requirements table and a list with the evidence. They describe the change; they need no other trigger |
-| Conventions record (CQ-CONV-001) | This repository has none yet. The owner approved one on 2026-12-30; it enters with TASK-ENF-016, the first task that adds a program. This change adds rule texts, formats and samples, and alters five lines of one program, one of them in its self-test, in the style that the approved record describes |
+| Conventions record (CQ-CONV-001) | This repository has none yet. The owner approved one on 2026-12-30; it enters with TASK-ENF-016, the first task that adds a program. This change adds rule texts, formats and samples, and alters a few lines of one program and its self-test, in the style that the approved record describes |
 | Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE) and `delegation` (reviewer agents). `harness` was detected |
 | `removal` was detected | Lines were replaced in documents and data, as approved. No file, function, check or rule is removed |
 | `exception` and `assessment` were detected | `exception`: the texts about waivers and the samples of the baseline. No waiver is created or changed. `assessment`: the word "finding" in names of samples |
@@ -25,8 +25,8 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. Gitleaks on the branch: no leaks |
 | SEC-INPUT-001 | The two formats refuse values outside their type, form or list of values: 103 sample files, valid and invalid, judged as expected by `kb_check.py`. No program reads such a record yet; TASK-ENF-016 checks each record again when it reads one |
-| SEC-INPUT-002 | The formats refuse paths that leave the project (samples `invalid-path-outside`, `invalid-file-outside`). The one program that changes, `gen_rule_index.py`, reads tables of the knowledge base; no input reaches a query, command or page. Static analysis at `f7e4f65`: [the result](TASK-ENF-015-static-analysis.json) |
-| SEC-ERR-001 | The changed table reader of `gen_rule_index.py` stops with NOT_RUN when the table is missing or has other headings; its self-test covers this |
+| SEC-INPUT-002 | The formats refuse paths that leave the project (samples `invalid-path-outside`, `invalid-file-outside`). The one program that changes, `gen_rule_index.py`, reads tables of the knowledge base; no input reaches a query, command or page. Static analysis at `f7e4f65`: [the result](TASK-ENF-015-static-analysis.json); since then only one self-test case was added |
+| SEC-ERR-001 | The changed table reader of `gen_rule_index.py` reports an error, and the check fails, when the table has other headings or an unknown state; its self-test plants both |
 | SEC-BIZ-001 | The misuse that matters is an author who confirms their own work. The formats refuse "passed", "failed", a confirmation and the end of a breach from the author, and an owner's answer without an approval (samples). They cannot see whether a stated identity is true; that needs the gateway (ADR-005) |
 
 ## Analysis complete, findings settled
