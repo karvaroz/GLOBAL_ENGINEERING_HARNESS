@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "approval_id": "APR-001",
+  "topics": {
+    "folders": [{"convention": "src/ holds the code, one file for each responsibility; file names are lower case", "paths": ["src/**"], "source": "owner", "check": "review"}],
+    "naming": [{"convention": "Functions are camelCase; names and comments are in English", "paths": ["src/**"], "source": "owner", "check": "lint"}],
+    "modules": {"not_applicable": " "},
+    "components": {"not_applicable": "No user interface"},
+    "layers": {"not_applicable": "One module"},
+    "imports": {"not_applicable": "One module"},
+    "errors": [{"link": "docs/backlog.md", "paths": ["src/**"], "source": "owner", "check": "review"}],
+    "logging": [{"convention": "No logger yet; code writes nothing to standard output", "paths": ["src/**"], "source": "owner", "check": "review"}],
+    "configuration": [{"convention": "Settings are read in src/config.php only", "paths": ["src/**"], "source": "owner", "check": "review"}],
+    "types": [{"convention": "Every file declares strict types", "paths": ["src/**"], "source": "owner", "check": "lint"}],
+    "tests": [{"convention": "Tests sit in tests/, as NameTest.php", "paths": ["src/**"], "source": "code", "evidence": "All 2 tests under tests/", "check": "check-tests"}, {"paths": ["docs/**"], "not_applicable": "No code"}],
+    "documentation": [{"convention": "Documents live in docs/", "paths": ["src/**"], "source": "owner", "check": "review"}],
+    "dependencies": [{"convention": "Exact versions, in composer.json", "paths": ["src/**"], "source": "owner", "check": "review"}]
+  },
+  "locale": [{"paths": ["src/**"], "default_language": "en", "languages": ["en"], "display_time_zone": "UTC", "currencies": []}]
+}

@@ -208,7 +208,7 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 92 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **526 approved rules: 463 MUST and 63 SHOULD**.
+The KB has 93 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **526 approved rules: 463 MUST and 63 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
@@ -218,7 +218,7 @@ The KB has 92 catalogued artifacts, each with a permanent `K###` ID in [`catalog
 | 3 Standards | `03-standards` | 30 | 286 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 16 | 0 | Procedures that cite rules |
-| 6 Schemas | `06-schemas` | 14 | 0 | Record formats and templates |
+| 6 Schemas | `06-schemas` | 15 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
 
@@ -481,6 +481,7 @@ Agents write one JSON file per record. By default these go under the target proj
 | [K094](kb/06-schemas/trace-link.schema.json) | Trace link | Valid link type |
 | [K095](kb/06-schemas/control-assessment.schema.json) | Control assessment | PASS cannot rest on documents or code alone |
 | [K096](kb/06-schemas/skill.schema.json) | Skill or playbook | Prohibited actions are declared |
+| [K116](kb/06-schemas/conventions.schema.json) | Conventions record | All 13 topics present, each with a source and a check |
 | [K097](kb/06-schemas/kb-document-and-rule.schema.json) | KB document and rule | Front matter and rule fields |
 
 [`common.defs.schema.json`](kb/06-schemas/common.defs.schema.json) holds the shared enumerations. [K098](kb/06-schemas/adr.template.md) is the decision record template, and [K099](kb/06-schemas/report-templates.md) holds the report templates:

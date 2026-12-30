@@ -689,6 +689,8 @@ def self_test(kb=os.path.dirname(HERE)):
         new_rule('new rule with a check that only ever reports', 1, missing, linked='CHK-SECREQ-COVERAGE')
         new_rule('new rule with a working check', 0, '1 new', linked='CHK-ID-UNIQUE')
         new_rule('new rule with a review question', 0, '1 new', 'Is every fence green?,,,')
+        new_rule('question that asks for the file', 0, '1 new', 'Is every fence green? Name the file,,,')
+        new_rule('question followed by something else', 1, 'ends with "?"', 'Is every fence green? Later perhaps,,,')
         new_rule('question that asks nothing', 1, 'at least four words', '?,,,')
         new_rule('question without a question mark', 1, 'ends with "?"', 'Look at the fence,,,')
         new_rule('question for a rule that nobody reviews', 1, 'includes an independent review', 'Is every fence green?,,,', proof='validated record', evidence='record')
