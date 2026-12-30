@@ -320,32 +320,7 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None,
                     errs.append(f'{rid(r)}: unknown tasks {missing}')
         rep.add('CHK-FINDING-DISPOSITION', 'FAIL' if errs else 'PASS', '; '.join(errs[:20]) or f'{len(items)} findings have a task or disposition')
 
-    # CHK-APPROVAL-REF (GOV-AUTH-004)
-    active = [(p, r) for p, r in recs['task'] if r.get('type') != 'AUDIT' and
-              (r.get('work_status') in ACTIVE or (r.get('work_status') == 'BLOCKED' and r.get('approval_id')))]  # D-49 A4
-    if not active:
-        warns = design_approval_warnings(recs['task'], approvals, today)
-        if warns:
-            rep.add('CHK-APPROVAL-REF', 'WARN', '; '.join(warns[:20]))
-        else:
-            rep.add('CHK-APPROVAL-REF', 'N/A', 'no task past READY that needs approval')
-    else:
-        errs = []
-        for p, r in active:
-            a = approvals.get(r.get('approval_id', ''))
-            if not r.get('approval_id'):
-                errs.append(f'{rid(r)}: {r["work_status"]} without approval_id')
-            elif not a:
-                errs.append(f'{rid(r)}: approval {r["approval_id"]} not found')
-            else:
-                if rid(r) not in (a.get('scope') or []):
-                    errs.append(f'{rid(r)}: not in the scope of {r["approval_id"]}')
-                if str(a.get('expires_at', '9999'))[:10] < today:
-                    errs.append(f'{rid(r)}: approval {r["approval_id"]} expired {a.get("expires_at")}')
-        warns = design_approval_warnings(recs['task'], approvals, today)
-        msg = '; '.join((errs or warns)[:20]) or f'{len(active)} active tasks reference valid approvals'
-        rep.add('CHK-APPROVAL-REF', 'FAIL' if errs else ('WARN' if warns else 'PASS'), msg)
-
+    guarded(rep, 'CHK-APPROVAL-REF', approval_check, root, recs['task'], approvals, diff_base, today)  # GOV-AUTH-004
     guarded(rep, 'CHK-UI-DESIGN-RECORD', ui_design_check, root, recs['task'], approvals)  # D-114
     guarded(rep, 'CHK-UI-ROUND', ui_round_check, root, recs['task'])
     guarded(rep, 'CHK-REPORT-ATTACHED', rule_report_check, root, recs['task'], approvals,
@@ -458,7 +433,10 @@ def run(root, reg_rel, outputs, diff_base, task_id, today, legal_register=None,
     waiver_due_check(rep, recs, today)
     compliance_checks(rep, recs, today)
     legal_register_check(rep, root, legal_register or os.path.join(reg_rel, 'legal-obligations.md'), today)
-    conventions_check(rep, root, conventions_record, approvals)
+    try:
+        conventions_check(rep, root, conventions_record, approvals)
+    except Exception as e:  # a report-only check never takes the other results away; the type only, not the content
+        rep.add('CHK-CONVENTIONS-RECORD', 'FAIL', f'the check stopped with an unexpected {type(e).__name__}')
     return rep
 
 
@@ -890,10 +868,19 @@ def interface_specs(root):
     return out
 
 
+MAX_PATH = 4096
+
+
 def inside(root, *parts):
-    """True for an existing file that stays in the project after links and `..` are resolved."""
-    p = os.path.realpath(os.path.join(root, *parts))
-    return p.startswith(os.path.realpath(root) + os.sep) and os.path.isfile(p)
+    """True for an existing file that stays in the project after links and `..` are resolved. A name that no file can have is
+    no file; resolving a very long one would take minutes."""
+    if sum(len(x) for x in parts) > MAX_PATH:
+        return False
+    try:
+        p = os.path.realpath(os.path.join(root, *parts))
+        return p.startswith(os.path.realpath(root) + os.sep) and os.path.isfile(p)
+    except ValueError:  # a null byte, or a character that no file name can hold
+        return False
 
 
 def spec_problems(root, path, text, known):
@@ -916,8 +903,8 @@ def is_score(v):
 
 CONVENTION_TOPICS = ('folders', 'naming', 'modules', 'components', 'layers', 'imports', 'errors', 'logging', 'configuration', 'types',
                      'tests', 'documentation', 'dependencies')
-TIME_ZONE = re.compile(r'(?:user|UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)')
-LANGUAGE = re.compile(r'[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?')
+TIME_ZONE = re.compile(r'[A-Za-z][A-Za-z0-9_+-]*(?:/[A-Za-z0-9_+-]+)*')
+LANGUAGE = re.compile(r'[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*')
 
 
 def one_of_each_key(pairs):
@@ -938,7 +925,8 @@ def text_list(v, empty_ok=False):
 
 def convention_problems(rec):
     """What breaks conventions.schema.json (K116), named by place and never by content. The self-test runs the schema's samples
-    through this too, so the two cannot drift apart without a failure."""
+    through this too, so the two agree on those. Beyond them this is stricter: it refuses `1.0` as a version and a code that ends
+    with a line break, which some schema programs accept."""
     if not isinstance(rec, dict):
         return ['the record is not an object']
     out = []
@@ -1022,6 +1010,20 @@ def convention_problems(rec):
     return out
 
 
+def command_names(line, just):
+    """The targets that one line of a Makefile defines, or the recipe or alias of a justfile. A line that sets a variable defines none."""
+    if just:
+        alias = re.match(r'alias\s+([\w-]+)\s*:=', line)
+        if alias:
+            return {alias[1]}
+        recipe = re.match(r'@?([A-Za-z_][\w-]*)(?=[\s:])', line)
+        return {recipe[1]} if recipe and ':' in line and not re.match(r'(?:set|export)?\s*[\w-]+\s*:=', line) else set()
+    left, colon, right = line.partition(':')
+    if not colon or line[:1] in ('\t', ' ', '#', '.') or '=' in left or re.match(r':{0,2}=', right):
+        return set()
+    return {x for x in left.split() if re.fullmatch(r'[\w./-]+', x)}
+
+
 def project_commands(root):
     """Names of the commands that the project's manifests define, and how many manifests were read. Nothing is run."""
     names, read = set(), 0
@@ -1039,7 +1041,8 @@ def project_commands(root):
                 continue
             names |= set(scripts) if isinstance(scripts, dict) else set()
         else:
-            names |= set(re.findall(r'^([A-Za-z0-9][\w.-]*)[^\n:=]*:(?!=)', text, re.M))
+            for line in text.splitlines():
+                names |= command_names(line, base == 'justfile')
         read += 1
     return names, read
 
@@ -1054,10 +1057,12 @@ def conventions_check(rep, root, rel, approvals):
     text = read_text(os.path.join(root, rel)) if inside(root, rel) else None
     try:
         rec = json.loads(text, object_pairs_hook=one_of_each_key) if text is not None else None
-    except (ValueError, RecursionError):
+    except (json.JSONDecodeError, RecursionError):
         text = None
+    except ValueError:
+        return rep.add(cid, 'FAIL', f'{rel}: a key is given twice, or a number is too long')
     if text is None:
-        return rep.add(cid, 'WARN', f'{rel}: could not be read (not a file of the project, not valid JSON, a key given twice, or too large); '
+        return rep.add(cid, 'WARN', f'{rel}: could not be read (not a file of the project, not valid JSON, or too large); '
                                     'CQ-CONV-001 asks for a record')
     errs, warns = convention_problems(rec), []
     rec = rec if isinstance(rec, dict) else {}
@@ -1065,13 +1070,15 @@ def conventions_check(rep, root, rel, approvals):
     items = [(f'{t}, item {n}', i) for t in CONVENTION_TOPICS if isinstance(topics.get(t), list)
              for n, i in enumerate(topics[t], 1) if isinstance(i, dict) and 'not_applicable' not in i]
     for where, i in items:
-        if is_text(i.get('link')) and ('\0' in i['link'] or not inside(root, i['link'].split('#')[0])):
+        if is_text(i.get('link')) and not inside(root, i['link'].split('#')[0]):
             errs.append(f'{where}: the linked document is not a file of the project')
     zones = zoneinfo.available_timezones()
     for n, i in enumerate(rec['locale'] if isinstance(rec.get('locale'), list) else [], 1):
         zone = i.get('display_time_zone') if isinstance(i, dict) else None
         if zones and is_text(zone) and TIME_ZONE.fullmatch(zone) and zone != 'user' and zone not in zones:
             errs.append(f'locale, item {n}: the time zone is not in the IANA list')
+    if not zones:
+        warns.append('time zone names not looked up: this machine has no list of them')
     wanted = [(where, i['check']) for where, i in items if is_text(i.get('check')) and i['check'] != 'review']
     if wanted:
         names, read = project_commands(root)
@@ -1196,13 +1203,20 @@ def rule_report_command():
     return rule_report
 
 
-def changed_files(root, *commits):
-    """Paths that differ, or None when git cannot compare. Without renames, the old path of a moved file counts too."""
+def git_output(root, *args):
+    """What git prints about the repository that holds root, or None when it fails. Under a hook, GIT_DIR and the like name another place."""
+    env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_PREFIX')}
     try:
-        out = subprocess.run(['git', '-C', root, 'diff', '--name-only', '--no-renames', '-z', '--end-of-options', *commits], capture_output=True)
+        out = subprocess.run(['git', '--no-optional-locks', '-C', root, *args], capture_output=True, env=env)
     except OSError:
         return None
-    return None if out.returncode else {p.decode('utf-8', 'surrogateescape') for p in out.stdout.split(b'\0') if p}
+    return None if out.returncode else out.stdout.decode('utf-8', 'surrogateescape')
+
+
+def changed_files(root, *commits):
+    """Paths that differ, from the top of the repository, or None when git cannot compare. Without renames, the old path of a moved file counts too."""
+    out = git_output(root, 'diff', '--name-only', '--no-renames', '--no-relative', '-z', '--end-of-options', *commits)
+    return None if out is None else {p for p in out.split('\0') if p}
 
 
 def under_rule_report(task, approvals):
@@ -1625,7 +1639,7 @@ def conventions_self_test(base, today):
     tests = ('topics', 'tests', 0)
     cases = [('good record', text, 'PASS', 'does not show that the code follows it'),
              ('not JSON', '{', 'WARN', 'could not be read'),
-             ('a topic given twice', text.replace('"topics": {', '"topics": {"tests": [], ', 1), 'WARN', 'given twice'),
+             ('a topic given twice', text.replace('"topics": {', '"topics": {"tests": [], ', 1), 'FAIL', 'given twice'),
              ('nested too deep', '[' * 200000, 'WARN', 'could not be read'),
              ('not an object', '[]', 'FAIL', 'not an object'),
              ('no source', change(*tests, 'source', drop=True), 'FAIL', 'tests, item 1: no source'),
@@ -1641,6 +1655,13 @@ def conventions_self_test(base, today):
              ('absolute link', change('topics', 'errors', 0, 'link', value=os.path.abspath(__file__)), 'FAIL', 'linked document'),
              ('link through a symbolic link', change('topics', 'errors', 0, 'link', value='docs/outside.md'), 'FAIL', 'linked document'),
              ('link with a null byte', change('topics', 'errors', 0, 'link', value='docs/\0'), 'FAIL', 'linked document'),
+             ('link with a character that no file name can hold', change('topics', 'errors', 0, 'link', value='docs/\ud800'), 'FAIL', 'linked document'),
+             ('a very long link', change('topics', 'errors', 0, 'link', value='./' * 3000 + 'docs/backlog.md'), 'FAIL', 'linked document'),
+             ('version 0', change('version', value=0), 'FAIL', 'version is not a whole number'),
+             ('paths of the locale is text', change('locale', 0, 'paths', value='src'), 'FAIL', 'locale, item 1: paths'),
+             ('languages in other valid forms', change('locale', 0, 'languages', value=['en-us', 'ca-valencia', 'zh-Hant-TW']), 'PASS', ''),
+             ('a time zone without a slash', change('locale', 0, 'display_time_zone', value='EST5EDT'), 'PASS', ''),
+             ('more than 20 problems', change('topics', value=dict.fromkeys('abcdefghijklmnopqrstuvwxyz')).replace('"locale": [', '"locale": [' + '1, ' * 9), 'FAIL', '; and '),
              ('link to a heading', change('topics', 'errors', 0, 'link', value='docs/backlog.md#x'), 'PASS', ''),
              ('unknown time zone', change('locale', 0, 'display_time_zone', value='Europe/Nowhere'), 'FAIL', 'IANA'),
              ('unknown approval', change('approval_id', value='APR-NONE-001'), 'WARN', 'not among the approval records'),
@@ -1662,7 +1683,7 @@ def conventions_self_test(base, today):
             with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
                 f.write(content)
             row = result(root)
-            if row['status'] != status or part not in row['message']:
+            if row['status'] != status or part not in row['message'] or row['message'].count('; ') > 20:
                 problems.append(f"conventions, {name}: {row['status']} {row['message'][:160]}")
         with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
             f.write(text)
@@ -1672,6 +1693,29 @@ def conventions_self_test(base, today):
                                    ('record outside the project', '../rules.json', 'WARN'), ('a folder', 'docs', 'WARN')):
             if (row := result(root, path))['status'] != status:
                 problems.append(f"conventions, {name}: {row['status']} {row['message'][:160]}")
+        with open(os.path.join(root, rel), 'w', encoding='utf-8') as f:
+            f.write(re.sub(r'"check": "[^"]+"', '"check": "verify"', text))
+        kept = {fn: read_text(os.path.join(root, fn)) for fn in ('package.json', 'Makefile')}
+        # each kind of manifest alone: what defines the command `verify`, and what only looks like it
+        for fn, content, status in (
+                ('composer.json', '{"scripts": {"verify": "x"}}', 'PASS'), ('composer.json', '{"scripts": ["verify"]}', 'FAIL'), ('package.json', '{', 'WARN'),
+                ('package.json', '["verify"]', 'WARN'), ('Makefile', 'lint verify: a\n', 'PASS'), ('Makefile', 'verify:: a\n', 'PASS'), ('Makefile', 'verify: A = 1\n', 'PASS'),
+                ('Makefile', 'verify ::= x\n', 'FAIL'), ('Makefile', 'verify := x\n', 'FAIL'), ('Makefile', 'A = verify:\n', 'FAIL'), ('Makefile', '\techo verify:\n', 'FAIL'),
+                ('Makefile', '# verify: a\n', 'FAIL'), ('Makefile', 'a' * 1_500_000 + '\nverify:\n', 'PASS'), ('Makefile', 'verify ' * 200_000 + '\n', 'FAIL'),
+                ('GNUmakefile', 'verify:\n', 'PASS'), ('makefile', 'verify:\n', 'PASS'), ('justfile', '@verify:\n', 'PASS'), ('justfile', "verify target='all':\n", 'PASS'),
+                ('justfile', 'alias verify := lint\n', 'PASS'), ('justfile', 'verify := "a:b"\n', 'FAIL'), ('justfile', 'export verify := "a:b"\n', 'FAIL'), ('justfile', '_a:\n  verify:\n', 'FAIL')):
+            for old in ('package.json', 'composer.json', 'Makefile', 'makefile', 'GNUmakefile', 'justfile'):
+                if os.path.lexists(os.path.join(root, old)):
+                    os.remove(os.path.join(root, old))
+            with open(os.path.join(root, fn), 'w', encoding='utf-8') as f:
+                f.write(content)
+            if (row := result(root))['status'] != status:
+                problems.append(f"conventions, {fn} {content[:30]!r}: {row['status']} {row['message'][:160]}")
+        os.remove(os.path.join(root, fn))
+        os.remove(os.path.join(root, rel))
+        for fn, content in kept.items():
+            with open(os.path.join(root, fn), 'w', encoding='utf-8') as f:
+                f.write(content)
         for fn in ('package.json', 'Makefile'):
             os.rename(os.path.join(root, fn), os.path.join(tmp, fn))
             os.symlink(os.path.join(tmp, fn), os.path.join(root, fn))  # a manifest outside the project is not read
@@ -1680,6 +1724,14 @@ def conventions_self_test(base, today):
             problems.append(f"conventions, no manifest: {row['status']} {row['message'][:160]}")
     if [r['status'] for r in run(good, 'docs/registers', ['docs'], None, None, today).rows if r['check'] == cid] != ['PASS']:
         problems.append('conventions: the whole run does not report the good record')
+    real = globals()['convention_problems']
+    try:
+        globals()['convention_problems'] = lambda rec: {}['x']
+        rows = run(good, 'docs/registers', ['docs'], None, None, today).rows
+    finally:
+        globals()['convention_problems'] = real
+    if len(rows) < 10 or [r['status'] for r in rows if r['check'] == cid] != ['FAIL']:
+        problems.append('conventions: an unexpected error takes the other results away')
     if cid in BLOCKING:
         problems.append(f'conventions: {cid} must stay report-only until a pilot')
     return problems
@@ -1973,6 +2025,48 @@ def rule_report_self_test():
     return problems
 
 
+def approval_check(rep, root, tasks, approvals, base, today):
+    """CHK-APPROVAL-REF (GOV-AUTH-004): work past READY has an approval that names it and is unexpired.
+    With a base, an expired approval fails only for a task whose record is in the change: other work may have been
+    finished long before the approval ran out, and must not stop this change."""
+    cid = 'CHK-APPROVAL-REF'
+    active = [(p, r) for p, r in tasks if r.get('type') != 'AUDIT' and
+              (r.get('work_status') in ACTIVE or (r.get('work_status') == 'BLOCKED' and r.get('approval_id')))]  # D-49 A4
+    in_change = records_in_change(root, base) if base else None  # None: nothing to compare, so every task is judged
+    errs, past = [], []
+    for p, r in active:
+        a = approvals.get(r.get('approval_id', ''))
+        if not r.get('approval_id'):
+            errs.append(f'{rid(r)}: {r["work_status"]} without approval_id')
+        elif not a:
+            errs.append(f'{rid(r)}: approval {r["approval_id"]} not found')
+        else:
+            if rid(r) not in (a.get('scope') or []):
+                errs.append(f'{rid(r)}: not in the scope of {r["approval_id"]}')
+            if str(a.get('expires_at', '9999'))[:10] < today:
+                old = in_change is not None and os.path.realpath(p) not in in_change
+                (past if old else errs).append(f'{rid(r)}: approval {r["approval_id"]} expired {a.get("expires_at")}'
+                                               + (' (its record is not in this change)' if old else ''))
+    warns = design_approval_warnings(tasks, approvals, today) + past
+    if not active and not warns:
+        rep.add(cid, 'N/A', 'no task past READY that needs approval')
+        return
+    rep.add(cid, 'FAIL' if errs else ('WARN' if warns else 'PASS'),
+            '; '.join((errs or warns)[:20]) + (f'; and {len(errs or warns) - 20} more' if len(errs or warns) > 20 else '')
+            or f'{len(active)} active tasks reference valid approvals')
+
+
+def records_in_change(root, base):
+    """Full paths of the files changed since this branch parted from the base, uncommitted ones too, or None when git cannot compare."""
+    changed = changed_files(root, f'{base}...HEAD')
+    pending = git_output(root, 'status', '--porcelain', '-z', '-uall', '--no-renames')
+    top = git_output(root, 'rev-parse', '--show-toplevel')  # git names files from there
+    if changed is None or pending is None or top is None:
+        return None
+    changed |= {line[3:] for line in pending.split('\0') if line}
+    return {os.path.realpath(os.path.join(top.removesuffix('\n'), c)) for c in changed}
+
+
 def design_approval_warnings(tasks, approvals, today):
     """GOV-AUTH-012 (D-64), report-only: a cited design approval must exist, be unexpired and approve a DESIGN- set.
     It cannot tell which tasks need Gate 1; it checks only the design approvals tasks cite."""
@@ -1992,6 +2086,100 @@ def design_approval_warnings(tasks, approvals, today):
     return warns
 
 
+def approval_self_test():
+    """GOV-AUTH-004: an expired approval fails for a task in the change and warns for any other; the rest fails for both."""
+    problems = []
+    with tempfile.TemporaryDirectory() as tmp:
+        proj = os.path.join(tmp, 'sub')  # git names files from the top of the repository, not from the project
+        reg = os.path.join(proj, 'docs', 'registers')
+        os.makedirs(os.path.join(reg, 'tasks'))
+        approvals = {i: {'id': i, 'scope': ['TASK-OLD', 'TASK-NEW'], 'expires_at': end}
+                     for i, end in (('APR-PAST', '2026-11-16T23:59:59-05:00'), ('APR-NOW', '2026-11-17'))}
+        approvals['APR-OTHER'] = {'id': 'APR-OTHER', 'scope': ['TASK-X'], 'expires_at': '2026-12-31'}
+
+        def git(*args):
+            subprocess.run(['git', '-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *args], check=True, capture_output=True)
+
+        def commit(i, approval, status='VERIFIED'):
+            with open(os.path.join(reg, 'tasks', f'{i}.json'), 'w', encoding='utf-8') as f:
+                json.dump({'id': i, 'work_status': status, **({'approval_id': approval} if approval else {})}, f)
+            git('add', '-A')
+            git('commit', '-q', '--allow-empty', '-m', i)
+
+        def case(name, want, *texts, base='HEAD~1', tasks=None, reg=reg):
+            rep = Report()
+            guarded(rep, 'CHK-APPROVAL-REF', approval_check, proj, load_registers(reg)[0]['task'] if tasks is None else tasks, approvals, base, '2026-11-17')
+            got = rep.rows[0]
+            if got['status'] != want or any(x not in got['message'] for x in texts):
+                problems.append(f"approval: {name}: expected {want} {texts}, got {got['status']}: {got['message']}")
+
+        git('init', '-q')
+        for name, old, new, base, want, texts in (
+                ('valid', 'APR-NOW', 'APR-NOW', 'HEAD~1', 'PASS', []),
+                ('expired outside the change', 'APR-PAST', 'APR-NOW', 'HEAD~1', 'WARN', ['TASK-OLD: approval APR-PAST expired', 'not in this change']),
+                ('expired in the change', 'APR-NOW', 'APR-PAST', 'HEAD~1', 'FAIL', ['TASK-NEW: approval APR-PAST expired']),
+                ('expired in and outside the change', 'APR-PAST', 'APR-PAST', 'HEAD~1', 'FAIL', ['TASK-NEW: approval APR-PAST expired']),
+                ('missing outside the change', None, 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: VERIFIED without approval_id']),
+                ('unknown outside the change', 'APR-X', 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: approval APR-X not found']),
+                ('not named, outside the change', 'APR-OTHER', 'APR-NOW', 'HEAD~1', 'FAIL', ['TASK-OLD: not in the scope of APR-OTHER']),
+                ('missing in the change', 'APR-NOW', None, 'HEAD~1', 'FAIL', ['TASK-NEW: VERIFIED without approval_id']),
+                ('no base', 'APR-PAST', 'APR-NOW', None, 'FAIL', ['TASK-OLD: approval APR-PAST expired']),
+                ('a base git does not know', 'APR-PAST', 'APR-NOW', 'no-such-branch', 'FAIL', ['TASK-OLD: approval APR-PAST expired'])):
+            commit('TASK-NEW', 'APR-NOW')
+            commit('TASK-OLD', old)
+            commit('TASK-NEW', new, 'VERIFIED')
+            if new == 'APR-NOW':  # the record must differ from the one before, or it is not in the change
+                commit('TASK-NEW', new, 'DONE')
+            case(name, want, *texts, base=base)
+
+        # TASK-NEW has an expired approval and is in the change; whatever git is told, that must fail
+        failing = 'TASK-NEW: approval APR-PAST expired'
+        commit('TASK-OLD', 'APR-NOW')
+        commit('TASK-NEW', 'APR-PAST', 'BLOCKED')
+        case('a blocked task in the change', 'FAIL', failing)
+        link = os.path.join(tmp, 'link')
+        os.symlink(reg, link)
+        case('registers behind a link', 'FAIL', failing, reg=link)
+        git('config', 'diff.relative', 'true')
+        case('git set to relative paths', 'FAIL', failing)
+        os.environ['GIT_DIR'] = os.path.join(tmp, '.git')
+        try:
+            case('under a hook', 'FAIL', failing)
+            case('under a hook, nothing in the change', 'WARN', 'not in this change', base='HEAD')
+        finally:
+            del os.environ['GIT_DIR']
+        real = globals()['git_output']
+        for part in ('status', 'rev-parse'):
+            globals()['git_output'] = lambda root, *a: None if a[0] == part else real(root, *a)
+            try:
+                case(f'git {part} fails', 'FAIL', failing, base='HEAD')
+            finally:
+                globals()['git_output'] = real
+        case('nothing in the change', 'WARN', 'TASK-NEW', 'not in this change', base='HEAD')
+        with open(os.path.join(reg, 'tasks', 'TASK-OLD.json'), 'w', encoding='utf-8') as f:
+            json.dump({'id': 'TASK-OLD', 'work_status': 'DONE', 'approval_id': 'APR-PAST'}, f)
+        case('an edit that is not committed', 'FAIL', 'TASK-OLD: approval APR-PAST expired', base='HEAD')
+        shutil.copy(os.path.join(reg, 'tasks', 'TASK-OLD.json'), os.path.join(reg, 'tasks', 'TASK-ADDED.json'))
+        git('checkout', '-q', '--', '.')
+        case('a new record that is not committed', 'FAIL', 'TASK-OLD: approval APR-PAST expired', base='HEAD')
+        git('clean', '-q', '-f')
+        # another branch changed the record of TASK-NEW after this one parted from it
+        git('switch', '-q', '-c', 'other')
+        commit('TASK-NEW', 'APR-PAST', 'DONE')
+        git('switch', '-q', '-c', 'work', 'HEAD~1')
+        commit('TASK-OLD', 'APR-NOW', 'DONE')
+        case('the base moved on', 'WARN', 'TASK-NEW', 'not in this change', base='other')
+
+        # the message
+        many = [(f'x/{n}.json', {'id': f'TASK-{n}', 'work_status': 'DONE', 'approval_id': 'APR-ALL'}) for n in range(25)]
+        approvals['APR-ALL'] = {'id': 'APR-ALL', 'scope': [r['id'] for _, r in many], 'expires_at': '2026-11-01'}
+        many[24][1]['design_approval_id'] = 'APR-GONE'
+        case('a long list', 'WARN', 'design approval APR-GONE not found', 'and 6 more', tasks=many, base='HEAD')
+        case('a design approval of a task that has not started', 'WARN', 'APR-GONE', tasks=[('x.json', {'id': 'TASK-1', 'work_status': 'READY', 'design_approval_id': 'APR-GONE'})])
+        case('nothing started', 'N/A', tasks=[('x.json', {'id': 'TASK-1', 'work_status': 'READY'})])
+    return problems
+
+
 def self_test():
     """Good fixture must have no FAIL; the bad fixture must FAIL every check it targets."""
     for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
@@ -2004,6 +2192,7 @@ def self_test():
     problems += legal_self_test(base, today)  # D-118
     problems += conventions_self_test(base, today)  # D-127
     problems += rule_report_self_test()  # GOV-DOD-009
+    problems += approval_self_test()  # GOV-AUTH-004
     for cid in ('CHK-ASVS-LEVEL-RECORDED', 'CHK-SECREQ-ASVS-REF', 'CHK-SECREQ-COVERAGE'):  # D-60
         if not any(r['check'] == cid and r['status'] == 'PASS' for r in good.rows):
             problems.append(f'good: {cid} did not PASS')

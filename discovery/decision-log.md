@@ -2491,7 +2491,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the differences between the design and K014 4.0.0, `reported` for the effect. No trial ran |
 | Not changed | `kb/`, projects, blocking modes. Until the gateway works, an agent with the owner's login can fake a record (ADR-005) |
 
-## D-135 — Project conventions and internationalization: texts applied, with a check of the record (2026-12-30)
+## D-135 — Failing record checks stop a merge in this repository (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-018` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022).
+
+| Item | Done |
+|---|---|
+| GitHub | The required job `kb-check` runs `check_outputs.py --strict` on each pull request. K100 already called these checks blocking; GitHub only showed the report check, as a warning. No GitHub setting changed |
+| Defect fixed first | CHK-APPROVAL-REF compared every approval with today. From 2027-02-01 it would have refused every pull request, because of tasks that were merged long before. With `--diff-base`, an expired approval now fails only for a task whose record is in the change; for others it warns. A missing approval, or one that does not name the task, still fails for every task |
+| Measured | The last nine merges and pull request 24: the record checks would have stopped none |
+| Not changed | CHK-REPORT-ATTACHED still only warns. TASK-ENF-019 changes that, after at least three real pull requests with this step and the owner's acceptance of the new counts |
+| Correction | TASK-ENF-008, item U4, now names the commits at which its reviewer ran the planted faults |
+| First review | At `a24ee55`: changes requested; the security pass approved. The evidence for 2027-02-01 was not true on this branch, whose own records are in the change. Also corrected: a record that is not committed yet counts as in the change; git settings and variables no longer turn a failure into a warning; a list that is cut says so, and old approvals come last in it; five planted faults that the self-test had missed are now caught; and one sentence in section 1 of the proposal said that GitHub showed all record checks as a warning, which it did not |
+| Second review | At `afc50e2`: approved, general and security pass. Left for TASK-ENF-019: records that git ignores, and four planted faults that the self-test misses |
+| Versions | K100 2.28.0 (MINOR) |
+| Limits | A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005): this stops mistakes, not a determined bypass. Work whose task record is left out of the change gets only a warning. Correcting the record of an old task needs an approval that is still valid. **Nothing new is enforced on an application** |
+
+## D-136 — Project conventions and internationalization: texts applied, with a check of the record (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/conventions-pack.md` at ad305bb (APR-ENF-016), the K066 line (APR-ENF-024), `TASK-ENF-014` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
 
@@ -2503,10 +2519,12 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Check | CHK-CONVENTIONS-RECORD in `check_outputs.py`, report-only. It runs no command of the project. Where the project has no `package.json`, `composer.json`, `Makefile` or `justfile`, it warns that it could not look up the commands |
 | Rule map | Rows as in section 10 of the pack. CQ-CONV-001 and UX-I18N-001 have the exception "owner only", because the owner's approval is part of their proof. The five review questions are in `rule-mechanisms.csv` |
 | Trigger | `several-languages`, from the record or from folders and files of translations |
-| Trial | A record for the starter, in a temporary copy: `discovery/registers/evidence/TASK-ENF-014-trial-record.md`. 15 of its 18 conventions can only be checked by a reviewer |
-| Two tools adjusted | A review question may end with "Name the file" after its question mark, as the approved questions do. CHK-KB-REACHABLE also follows the facets of K084, where the approved text loads K059. Both have their own test cases |
-| One pull request | The pack planned two if the review limit is passed. That is not possible: CHK-KB-RULE-INDEX refuses a new mandatory rule without its check |
+| Trial | A record for the starter, in a temporary copy: `discovery/registers/evidence/TASK-ENF-014-trial-record.md`. 15 of its 18 conventions are marked for a reviewer, because the starter has no command for them |
+| Two tools adjusted | A review question may end with "Name the file" after its question mark, as the approved questions do. For K084, CHK-KB-REACHABLE reads the facets instead of a Conditional context section, because the approved text loads K059 there. Both have their own test cases |
+| One pull request | The pack planned two, texts first and then the check, if the review limit is passed. Those two cannot be merged one after the other: CHK-KB-RULE-INDEX refuses a new mandatory rule without its check. A split by decision was not tried; the reviewer accepted one pull request |
 | Files added to the task | K066, `domains.csv`, `rule-mechanisms.csv`, `kb_check.py`, `gen_rule_index.py`, `kb/tools/fixtures/conventions/`, the gap register and the evidence |
 | K111 | Not changed: Packagist shows that Deptrac 4.7.3 (2026-12-02) needs PHP 8.2 or newer, as K111 says |
+| First review | At `bbb6fec`: changes requested, general and security pass; the applied texts were confirmed as equal. One value in a record stopped the whole program, and a long line or link kept it busy for minutes. Both are corrected, with tests. Also corrected: targets and recipes that were wrongly reported as undefined, a key given twice is now FAIL, valid time zone names and language codes that were refused, more forms of translation files for the trigger, and three results that were called PASSED without the static analysis that K058 asks for. The list of 48 planted faults is stored with the evidence; the self-test notices all |
 | Versions | MAJOR: K030 4.0.0, K031 3.0.0, K055 4.0.0, K061 2.0.0, K080 5.0.0, K082 10.0.0, K084 8.0.0. MINOR: K017, K051, K060, K062 to K066, K100, K113. New: K059, K116 |
+| What follows for this repository | It has no conventions record, and the check now warns about that. By K082 step 1, the next task of the type FEATURE or REFACTOR that changes an application stops until the owner has approved a record. That includes TASK-ENF-016 and 017 |
 | Limits | The check sees whether the record is complete, not whether it is true or whether the code follows it. CHK-DEP-BOUNDARIES is not built. **Nothing new is enforced on an application** |
