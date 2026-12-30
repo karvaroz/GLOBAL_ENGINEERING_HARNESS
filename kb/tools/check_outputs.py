@@ -1916,6 +1916,10 @@ def rule_report_self_test():
         case('a finished task without a report, not in the change', 'WARN', 'TASK-0: no report', **beside)
         case('the same, and a fault in the change', 'FAIL', 'TASK-1: no report', 'TASK-0: no report', task={'evidence': []}, **beside)
         case('a finished task without a report, only documents changed', 'WARN', 'TASK-0: no report', change={'docs/guide.md': 'x\n'}, text=None, task=False, **beside)
+        git('switch', '-q', '-c', 'many-finished', 'main')
+        commit({f'docs/registers/tasks/OLD-{i:02}.json': {**bare, 'id': f'OLD-{i:02}'} for i in range(25)})
+        git('switch', '-q', 'work')
+        case('a fault in the change comes before many old ones', 'FAIL', 'TASK-1: no report', 'and 31 more', task={'evidence': []}, base='many-finished', start='many-finished')
         # the command stops the job only when it is asked for this check by name
         for name, flags, want, level in (('by name', ['--strict', '--annotate', cid], 1, '::error '), ('without --strict', ['--annotate', cid], 0, '::warning ')):
             for status, task in (('FAIL', {'evidence': []}), ('PASS', None)):
