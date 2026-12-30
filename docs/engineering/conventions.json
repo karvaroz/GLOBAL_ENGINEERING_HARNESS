@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "approval_id": "APR-ENF-025",
+  "approval_id": "APR-ENF-026",
   "locale": [
     { "paths": ["**"], "default_language": "en", "languages": ["en"], "display_time_zone": "user", "currencies": [] }
   ],
   "topics": {
     "folders": [
-      { "convention": "kb/ holds the rules (one numbered folder for each layer), kb/policy/ the tables that programs read, kb/tools/ the programs, discovery/ decisions, proposals and registers, docs/ requirements, designs, threat models and plans, dist/ only generated files, archive/ old sources that nobody changes. Documents are named in lower case with hyphens, Python files in lower case with underscores",
+      { "convention": "kb/ holds the rules (one numbered folder for each layer), kb/policy/ the tables that programs read, kb/tools/ the programs, discovery/ decisions, proposals and registers, docs/ requirements, designs, threat models and plans, dist/ only generated files, archive/ old sources that nobody changes. Documents are named in lower case with hyphens; a name may start with the ID of its record, for example TASK-ENF-019-rule-report.md, Python files in lower case with underscores",
         "paths": ["**"], "source": "code", "evidence": "README.md, table of folders; 11 of 11 programs in kb/tools/", "check": "review" }
     ],
     "naming": [
