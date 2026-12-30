@@ -10,6 +10,7 @@ import rule_verdict as rv
 
 NOW = datetime.datetime(2026, 12, 30, 12, tzinfo=datetime.timezone.utc)
 REG, APP, TASK = 'docs/registers', 'src/words.txt', 'TASK-001'
+RUN = 'docs/runs/run.txt'
 AUTHOR, REVIEWER, OWNER = 'session author', 'session reviewer', 'Owner One'
 SECRET = 'AKIA' + 'Q7W3E9R5T1Y8U2I4'  # made up; in parts, so that no scanner takes this file for a leak
 
@@ -76,11 +77,13 @@ class Project:
             out['approval_id'] = approval
         for rule, proof, result, more in entries:
             e = {'rule_id': rule, 'proof': proof, 'result': result, 'versions': h.versions(rule) | ({'conventions': files_hash(self.files[rv.CONVENTIONS])} if rule.startswith('CQ-CONV-') else {}) | ({'check': h.check_version(check)} if kind == 'check' and check in h.catalog else {}), 'used': [],
-                 'evidence': [{'kind': 'code', 'ref': f'{APP}:1', 'environment': 'source'}] if kind != 'check' else [{'kind': 'command_output', 'ref': 'docs/runs/run.txt', 'environment': 'local'}]}
+                 'evidence': [{'kind': 'code', 'ref': f'{APP}:1', 'environment': 'source'}] if kind != 'check' else [{'kind': 'command_output', 'ref': RUN, 'environment': 'local'}]}
             if result != 'PASSED':
                 e['reason'] = 'a reason'
             for other in {more.get('confirms'), more.get('ends')} & set(self.made):
                 e['used'] = [{'path': f'{REG}/results/{other}.json', 'part': 'file', 'sha256': hashlib.sha256(text_of(self.made[other]).encode()).hexdigest()}]
+            if any(x['ref'] == RUN for x in more.get('evidence', e['evidence'])) and RUN in self.files:
+                e['used'] = e['used'] + [{'path': RUN, 'part': 'file', 'sha256': files_hash(self.files[RUN])}]
             out['results'].append(e | more)
         self.made[name] = out
         return {f'{REG}/results/{name}.json': out}
@@ -97,13 +100,14 @@ class Project:
 
 
 def task(**more):
-    return {'id': TASK, 'title': 'Add a word', 'objective': 'The list has one more word', 'type': 'CHORE', 'domain': 'DOC', 'priority': 'P3', 'complexity': 'LOW', 'effort': 'S',
+    made = {'id': TASK, 'title': 'Add a word', 'objective': 'The list has one more word', 'type': 'CHORE', 'domain': 'DOC', 'priority': 'P3', 'complexity': 'LOW', 'effort': 'S',
             'requirement_ids': ['REQ-001'], 'request_ref': 'docs/plan.md', 'proposed_solution': 'Add the word at the end', 'affected_files': ['src/', 'docs/', 'README.md'], 'depends_on': [], 'tests': ['Read the list'], 'acceptance_criteria': ['The word is in the list'],
             'validation_command': 'cat src/words.txt', 'work_status': 'IN_REVIEW', 'approval_id': 'APR-001', 'owner': 'implementing agent', 'authors': [AUTHOR], **more}
+    return {k: v for k, v in made.items() if v is not None}
 
 
-def approval(name, scope, end='2027-03-31T00:00:00Z'):
-    return {f'{REG}/approvals/{name}.json': {'id': name, 'approver': OWNER, 'scope': scope, 'granted_at': '2026-12-30T08:00:00Z', 'expires_at': end}}
+def approval(name, scope, conditions='x', end='2027-03-31T00:00:00Z'):
+    return {f'{REG}/approvals/{name}.json': {'id': name, 'approver': OWNER, 'scope': scope, 'conditions': conditions, 'granted_at': '2026-12-30T08:00:00Z', 'expires_at': end}}
 
 
 def waiver(rule):
@@ -116,7 +120,7 @@ def connected_project(folder, harness):
         conventions = json.loads(re.sub(r'"check": "[^"]+"', '"check": "review"', f.read()).replace('docs/backlog.md', 'docs/plan.md'))
     p = Project(folder, harness)
     first = p.commit({APP: 'one\ntwo\n', 'README.md': '# Words\n', 'docs/plan.md': '# Plan\n', 'docs/runs/run.txt': 'ok\n', rv.CONVENTIONS: conventions,
-                      **approval('APR-001', [TASK]), **approval('APR-002', [TASK]), **approval('APR-003', ['TASK-000'])})
+                      **approval('APR-001', [TASK]), **approval('APR-002', [TASK], 'Holds the answers RES-owner, RES-one, RES-c and RES-all-owner'), **approval('APR-003', ['TASK-000'])})
     p.commit({f'{REG}/baseline.json': {'connected': {'date': '2026-12-29', 'approval_id': 'APR-003'}, 'baseline_approval_id': 'APR-003', 'entries': [],
                                        'first_status': {'status': 'PARTLY_ENFORCED', 'commit': first, 'date': '2026-12-29', 'output': f'{REG}/results/status-1.json'}}})
     p.git('checkout', '-q', '-b', 'work')
@@ -132,6 +136,9 @@ def add_change(p, files, declared=(), **more):
     p.commit({'docs/report.md': report, f'{REG}/tasks/{TASK}.json': task(evidence=evidence, reviewers=[REVIEWER], review_outcome='APPROVE', **more)})
 
 
+WORD = {APP: 'one\ntwo\nthree\n'}
+
+
 def answer_all(p):
     """Records that answer every part that stops the merge, each from someone who may answer it."""
     _, o, message = p.run(tasks=[TASK])
@@ -141,8 +148,10 @@ def answer_all(p):
         rule, proof = r['rule'], r['proof']
         if not rule or not proof or rule in ('GOV-AUTH-011', 'GOV-DOD-009') and r['why'] != 'NOT_RUN':
             continue
-        if r['why'] == 'owner has not decided' or proof == 'owner approval':
+        if r['why'] in ('owner has not decided', 'no reviewer has reported') or proof == 'owner approval':
             by.setdefault(('owner', None), []).append((rule, proof, 'PASSED', {}))
+            if proof == 'independent review':
+                by.setdefault(('review', None), []).append((rule, proof, 'PASSED', {}))
         elif proof == 'independent review':
             by.setdefault(('review', None), []).append((rule, proof, 'PASSED', {}))
         elif proof == 'executed test':
@@ -164,7 +173,7 @@ def answer_all(p):
 
 # ---------- the cases ----------
 
-DECIDED, LISTED, SOFT, SOFT_OWNER = 'GOV-SSOT-002', 'GOV-PRIN-008', 'CQ-DEBT-003', 'SEC-LOG-003'  # each with one proof: independent review
+DECIDED, LISTED, SOFT, SOFT_OWNER = 'GOV-SSOT-002', 'GOV-PRIN-008', 'CQ-DEBT-003', 'SEC-LOG-003'  # each with one proof: independent review. DECIDED is only listed today
 SECRETS, REVIEW, RESULTS = 'SEC-SECRETS-002', 'independent review', f'{REG}/results'
 CASES = []
 
@@ -857,11 +866,368 @@ def formats(c):
             pass
 
 
+# ---------- faults that the first independent review found ----------
+
+OTHER = 'TASK-000'
+
+
+def two_tasks(c):
+    """A good change with a second task by another author, which has its own valid approval and review."""
+    p = c.project()
+    second = task(id=OTHER, title='Another task', authors=['session second'], approval_id='APR-003', reviewers=[REVIEWER], review_outcome='APPROVE', affected_files=['docs/'],
+                  evidence=p.files[f'{REG}/tasks/{TASK}.json']['evidence'])
+    p.commit({f'{REG}/tasks/{OTHER}.json': second})
+    return p
+
+
+@case
+def r1_authors_and_approvers(c):
+    """Nobody answers for their own change: not through another task, an older name in the record, a missing name or an approval."""
+    p = two_tasks(c)
+    review = p.files[f'{RESULTS}/RES-review.json']
+    p.commit({f'{RESULTS}/RES-review.json': {**review, 'task_ids': [TASK, OTHER]}})
+    c.verdict(p, 'a change with two tasks', 0)
+    p.commit({f'{RESULTS}/RES-review.json': {**review, 'task_ids': [OTHER], 'source': {'kind': 'review', 'identity': AUTHOR}}})
+    c.verdict(p, 'the author answers under the other task', 1, 'the independent review does not cover the files as they are now', tasks=[TASK])
+    p = c.project()
+    p.commit(p.edit(f'{REG}/tasks/{TASK}.json', lambda t: t.pop('authors')))
+    p.git('commit', '-q', '--amend', '-m', 'x')
+    c.verdict(p, 'the author in an older version of the task still counts', 0)
+    p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r['source'].update(identity=AUTHOR)))
+    c.verdict(p, 'the author reviews after the name was taken out', 1, 'the independent review does not cover the files as they are now')
+    p = c.empty()
+    add_change(p, WORD, authors=None)
+    answer_all(p)
+    c.verdict(p, 'a task without an author', 1, 'the task names no author, so nobody can say who is independent')
+    p = c.project()
+    p.commit(p.edit(f'{REG}/approvals/APR-001.json', lambda a: a.update(approver='SESSION author')))
+    c.verdict(p, 'the author approves the task', 1, 'the task has no valid approval')
+    p = c.project()
+    p.commit(p.edit(f'{REG}/approvals/APR-001.json', lambda a: a.update(granted_at='2026-12-31T08:00:00Z')))
+    c.verdict(p, 'an approval that has not started', 1, 'the task has no valid approval')
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit(p.result('RES-old', 'review', [(LISTED, REVIEW, 'FAILED', {})], tasks=(OTHER,)) | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, authors=['session before'], approval_id='APR-003')})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, WORD)
+    answer_all(p)
+    p.commit(p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-old'})], who=AUTHOR, tasks=(OTHER,), time='2026-12-30T11:00:00Z'))
+    c.verdict(p, 'the author ends an old breach under its old task', 1, 'FAILED', LISTED, tasks=[TASK])
+
+
+@case
+def r2_owner_and_reviewer(c):
+    """For sign-in rules the reviewer reports and the owner decides; the approval has to hold that very answer."""
+    p = c.empty()
+    add_change(p, WORD, ('auth',))
+    answer_all(p)
+    path = f'{RESULTS}/RES-review.json'
+    owner = {(e['rule_id'], e['proof']) for e in p.files[f'{RESULTS}/RES-owner.json']['results']}
+    q = p.copy(p.root + 'norevew')
+    q.commit(q.edit(path, lambda r: r.update(results=[e for e in r['results'] if (e['rule_id'], e['proof']) not in owner])))
+    c.verdict(q, 'the owner alone', 1, 'no reviewer has reported')
+    for label, edit in (('the approval does not name the answer', {'conditions': 'Building the task'}), ('it names one that only begins the same', {'conditions': 'Holds RES-owner-2'}), ('another person approved', {'approver': 'Owner Two'})):
+        q = p.copy(p.root + label.replace(' ', ''))
+        q.commit(q.edit(f'{REG}/approvals/APR-002.json', lambda a: a.update(edit)))
+        c.verdict(q, label, 1, 'owner has not decided')
+
+
+@case
+def r3_ends(c):
+    """An answer ends only the breach that it names: the same rule, proof, finding and files, and never before it was found."""
+    p = c.empty()
+    add_change(p, {APP: 'one\ntwo\nthree\n', 'src/b.txt': 'b\n'})
+    answer_all(p)
+    at = {f: {'files': [{'path': f, 'sha256': p.hashes()[f]}]} for f in (APP, 'src/b.txt')}
+    whole = p.copy(p.root + 'whole')
+    p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {'covers': at[APP]}), (LISTED, REVIEW, 'FAILED', {'covers': at['src/b.txt']})]))
+    end = lambda more, rule=LISTED, proof=REVIEW, time='2026-12-30T11:00:00Z', **m: p.result('RES-end', 'review', [(rule, proof, 'PASSED', {'ends': 'RES-fail', **more})], time=time, **m)
+    for label, files, code in (('one of two files', end({'covers': at[APP]}), 1), ('both files', end({}), 0), ('another rule', end({}, rule=DECIDED), 1), ('before it was found', end({}, time='2026-12-30T08:00:00Z'), 1)):
+        q = p.copy(p.root + label.replace(' ', ''))
+        q.commit(files)
+        c.verdict(q, f'the end of a breach: {label}', code, 'FAILED' if code else None, LISTED if code else None)
+    q.commit(end({}))
+    q.commit({APP: 'one\ntwo\nthree\nfour\n'})
+    c.verdict(q, 'the file changes after the fix was confirmed', 1, 'FAILED', LISTED)
+    whole.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {}), (LISTED, REVIEW, 'FAILED', {'covers': at[APP]})]))
+    whole.commit(end({'covers': at[APP]}))
+    c.verdict(whole, 'the end of one file, and the breach of the whole change stays', 1, 'FAILED', LISTED)
+    rule = next(i for i in sorted(c.harness.rules) if {REVIEW, 'automatic check'} <= set(c.harness.proofs(i)) and c.harness.rules[i]['exception'] != 'none')
+    p = c.project()
+    p.commit(p.result('RES-fail', 'review', [(rule, REVIEW, 'FAILED', {}), (rule, 'automatic check', 'FAILED', {})]))
+    p.commit(p.result('RES-end', 'review', [(rule, REVIEW, 'PASSED', {'ends': 'RES-fail'})], time='2026-12-30T11:00:00Z'))
+    o = c.verdict(p, 'the end of one of two proofs', 1, 'FAILED', rule)
+    c.expect('not exactly one is ended', len(o.get('ended_breaches', [])) == 1, o.get('ended_breaches'))
+    p = c.project()
+    path, linked = 'CHK-SECRETS-TREE', dict(c.harness.rules[SECRETS]['checks'])
+    c.harness.rules[SECRETS]['checks']['CHK-TEST-RUN'] = 'reports only'  # as if the map linked a second check
+    p.commit(p.result('RES-fail', 'check', [(SECRETS, 'automatic check', 'FAILED', {})], check=path) | c.without(p, SECRETS, 'automatic check'))
+    for label, more, code in (('the same check', {'check': path}, 0), ('another check', {'check': 'CHK-TEST-RUN'}, 1), ('on other files', {'check': path, 'covers': {'files': [{'path': APP, 'sha256': 'a' * 64}]}}, 1)):
+        q = p.copy(p.root + label.replace(' ', ''))
+        q.commit(q.result('RES-end', 'check', [(SECRETS, 'automatic check', 'PASSED', {})], time='2026-12-30T11:00:00Z', **more))
+        c.verdict(q, f'a check passes after a breach: {label}', 1, 'FAILED' if code else 'NOT_RUN')  # the second check has not run
+    c.harness.rules[SECRETS]['checks'] = linked
+    q = p.copy(p.root + 'linked')
+    q.commit(q.result('RES-end', 'check', [(SECRETS, 'automatic check', 'PASSED', {})], time='2026-12-30T11:00:00Z', check=path))
+    c.verdict(q, 'the only check passes after a breach', 0)
+
+
+@case
+def r4_what_a_check_can_say(c):
+    """A check of this run gives no review, no test and no control of the gateway, and one of several checks is not all of them."""
+    for label, h in (('any project', c.harness),):
+        for rule, r in h.rules.items():
+            if not set(h.proofs(rule)) & set(rv.BY_CHECK):
+                c.expect(f'{rule}: a check counts for {h.proofs(rule)}', h.by_check(rule) == [])
+    p = c.empty()
+    add_change(p, WORD, ('bug-fix',))
+    answer_all(p)
+    p.commit(c.without(p, 'QA-STRAT-007', 'executed test'))
+    o = c.verdict(p, 'a bug fix without its test', 0)
+    c.expect('the missing test is not listed', {'rule': 'QA-STRAT-007', 'state': 'NOT_RUN'} in o.get('listed', []), o.get('listed'))
+    o = c.verdict(c.project(), 'the good project', 0)
+    c.expect('the gateway control is passed', not any(x['proof'] == 'gateway control' and x['state'] == 'PASSED' for x in o['project']['results'] + o['results']))
+    p = c.project()
+    p.commit({'src/key.txt': f'key = {SECRET}\n'} | c.without(p, 'GOV-PRIN-017', 'automatic check'))
+    _, o, _ = p.run()
+    c.expect('one of two checks passes the rule', not any(x['rule'] == 'GOV-PRIN-017' and x['proof'] == 'automatic check' and x['state'] == 'PASSED' for x in o['results']))
+
+
+@case
+def r5_records_that_cannot_be_read(c):
+    """An error never makes the result or the project status better."""
+    fail = lambda p: p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], scope='project', tasks=(OTHER,))
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit(fail(p) | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, approval_id='APR-003', work_status='NOT_STARTED')})
+    code, o, _ = p.run(base=None)
+    c.expect('a breach is not in the status', code == 3 and o['project']['status'] == 'NOT_COMPLIANT', code)
+    text = text_of(p.files[f'{RESULTS}/RES-fail.json'])
+    p.commit({f'{RESULTS}/RES-fail.json': text[:len(text) // 2]})
+    code, o, message = p.run(base=None)
+    c.expect('a status without the record that cannot be read', code == 2 and 'RES-fail.json' in message, (code, message))
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, WORD)
+    answer_all(p)
+    o = c.verdict(p, 'the change leaves the broken record', 1, 'a record cannot be read')
+    c.expect('a project status in spite of it', o['project']['status'] is None and 'no status' in rv.render(o), o['project']['status'])
+    q = p.copy(p.root + 'gone')
+    q.commit({f'{RESULTS}/RES-fail.json': None})
+    c.verdict(q, 'the change removes the broken record', 1, 'no reviewer has compared it')
+    p.commit({f'{RESULTS}/RES-fail.json': text})
+    p.commit(p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-fail', 'used': [{'path': f'{RESULTS}/RES-fail.json', 'part': 'file', 'sha256': files_hash(text)}]})], scope='project', tasks=(TASK,), time='2026-12-30T11:00:00Z'))
+    c.verdict(p, 'the change repairs the record', 1, 'no reviewer has compared it')
+    p.commit(p.result('RES-compared', 'review', [('GOV-DOD-011', REVIEW, 'PASSED', {'used': [{'path': f'{RESULTS}/RES-fail.json', 'part': 'file', 'sha256': files_hash(text)}]})]))
+    c.verdict(p, 'a reviewer compared the repaired record', 0)
+    p = c.project()
+    body = text_of(p.files[f'{RESULTS}/RES-review.json'])
+    p.commit({f'{RESULTS}/RES-extra.json': body[:50]})
+    p.commit({f'{RESULTS}/RES-extra.json': None})
+    c.verdict(p, 'an earlier commit of the change had a broken record', 1, 'no reviewer has compared it')
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit(fail(p) | {f'{REG}/tasks/{OTHER}.json': task(id=OTHER, approval_id='APR-003', work_status='NOT_STARTED')})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, WORD)
+    answer_all(p)
+    p.commit({f'{RESULTS}/RES-fail.json': None})
+    p.git('reset', '-q', '--soft', 'main')
+    p.git('commit', '-q', '-m', 'everything in one commit')
+    c.verdict(p, 'the change removes a breach of the main branch', 1, 'a record of an open breach was removed or changed', LISTED)
+
+
+@case
+def r6_lost_history(c):
+    path = f'{REG}/baseline.json'
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.git('checkout', '-q', '-b', 'older', 'main~1')
+    p.commit({'docs/older.md': 'x\n'})
+    p.git('checkout', '-q', 'main')
+    p.git('merge', '-q', '--no-commit', '--no-ff', 'older')
+    os.remove(os.path.join(p.root, path))
+    p.git('add', '-A')
+    p.git('commit', '-q', '-m', 'merge')
+    p.files.pop(path)
+    p.git('checkout', '-q', '-B', 'work')
+    c.verdict(p, 'a merge commit dropped the baseline', 2, 'the main branch had a baseline file and lost it; the owner has to restore it')
+    c.verdict(p, 'the same for the status', 2, 'the main branch had a baseline file and lost it; the owner has to restore it', base=None)
+    folder = p.root + '-shallow'
+    subprocess.run(['git', 'clone', '-q', '--depth', '1', 'file://' + c.good.root, folder], check=True, capture_output=True)
+    code, o, message = rv.verdict(folder, None, now=NOW)
+    c.expect('a verdict on a part of the history', code == 2 and 'not complete' in message, (code, message))
+
+
+@case
+def r7_runs_and_double_answers(c):
+    p = c.project()
+    p.commit(c.without(p, SECRETS, 'automatic check'))
+    p.commit(p.result('RES-run', 'check', [(SECRETS, 'automatic check', 'PASSED', {})], check='CHK-SECRETS-TREE'))
+    q = p.copy(p.root + 'rewritten')
+    q.commit({RUN: '3 secrets found, FAILED\n'})
+    c.verdict(q, 'the stored run was rewritten', 1, 'NOT_RUN', SECRETS)
+    p.commit(p.edit(f'{RESULTS}/RES-run.json', lambda r: r['results'][0].update(used=[])))
+    c.verdict(p, 'a stored run without its hash', 1, 'NOT_RUN', SECRETS)
+    for order in (('INCONCLUSIVE', 'PASSED'), ('PASSED', 'INCONCLUSIVE')):
+        p = c.project()
+        p.commit(c.without(p, DECIDED))
+        p.commit(p.result('RES-two', 'review', [(DECIDED, REVIEW, x, {}) for x in order]))
+        c.verdict(p, f'two answers in one record: {order}', 1, 'INCONCLUSIVE', DECIDED)
+
+
+@case
+def r8_no_text_of_a_record(c):
+    """Fields with free text are not printed, also when nothing in them looks like a known secret."""
+    word = 'zebra-crossing'
+    p = c.project()
+    p.commit(p.result('RES-c', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {'finding': {'check': 'CHK-SECRETS-TREE', 'place': f'{word}:1', 'context_hash': 'a' * 64}})], check='CHK-SECRETS-TREE'))
+    o = c.verdict(p, 'a finding at a place that does not exist', 1, 'a finding has no answer')
+    c.expect('the place of a finding is printed though no such file exists', word not in json.dumps(o))
+    p = c.project()
+    p.commit(p.result('RES-o', 'owner', [(LISTED, REVIEW, 'PASSED', {})], approval=f'{word} {SECRET}')
+             | p.result('RES-c', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {'finding': {'check': 'CHK-SECRETS-TREE', 'place': f'{word} {SECRET}:1', 'context_hash': 'a' * 64}})], check='CHK-SECRETS-TREE')
+             | p.result('RES-m', 'review', [(LISTED, REVIEW, 'PASSED', {'evidence': [{'kind': 'test_run', 'ref': f'docs/{word}/{SECRET}', 'environment': 'local'}], 'used': [{'path': f'docs/{word}', 'part': 'file', 'sha256': 'a' * 64}]})]))
+    p.commit({f'src/{SECRET}.txt': 'x\n'})
+    _, o, message = p.run()
+    c.expect('no verdict', bool(o), message)
+    for text in (json.dumps(o), rv.render(o)):
+        c.expect('text of a record is printed', word not in text)
+        c.expect('a file name that looks like a secret is printed', SECRET not in text)
+
+
+@case
+def r9_dates_and_scope(c):
+    """Waivers, deviations and outside data count only in their time and for what they name."""
+    p = c.project()
+    p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})]))
+    for label, edit in (('has not started', {'granted_at': '2026-12-31'}), ('is for another task', {'scope': ['TASK-009']}), ('is for another folder', {'scope': ['lib/']})):
+        q = p.copy(p.root + label.replace(' ', ''))
+        q.commit({f'{REG}/waivers/WVR-001.json': {**waiver(LISTED), **edit}})
+        c.verdict(q, f'a waiver that {label}', 1, 'FAILED', LISTED)
+    p = c.project()
+    rule = next(i for i, r in sorted(c.harness.rules.items()) if set(c.harness.expire) & set(r['checks']) and set(c.harness.proofs(i)) & set(rv.BY_CHECK))
+    check = sorted(set(c.harness.expire) & set(c.harness.rules[rule]['checks']))[0]
+    p.commit(p.result('RES-out', 'check', [(rule, c.harness.by_check(rule)[0], 'PASSED', {})], check=check, scope='project'))
+    for days, counts in ((0, True), (c.harness.expire[check] + 1, False)):
+        _, o, message = p.run(now=NOW + datetime.timedelta(days=days))
+        why = [x['why'] for x in o['records_not_counted'] if x['record'] == 'RES-out'] if o else message
+        c.expect(f'outside data after {days} days', (why == []) if counts else why == ['it expired'], why)
+    p = c.project()
+    soft = next(i for i, r in sorted(c.harness.rules.items()) if r['level'] == 'SHOULD' and r['exception'].startswith('deviation') and 'owner' not in r['exception'] and c.harness.proofs(i) == [REVIEW])
+    p.commit(p.result('RES-a', 'author', [(soft, REVIEW, 'DEVIATION_RECORDED', {'look_again_at': '2027-01-31'})], scope='project', tasks=(TASK,), time='2026-12-30T09:00:00Z'))
+    p.commit(p.result('RES-b', 'review', [(soft, REVIEW, 'DEVIATION_RECORDED', {'confirms': 'RES-a', 'look_again_at': '2027-01-31'})], scope='project', tasks=(TASK,)))
+    for when, counts in ((NOW, True), (NOW.replace(year=2027, month=2, day=2), False)):
+        _, o, message = p.run(now=when)
+        why = [x['why'] for x in o['records_not_counted'] if x['record'] == 'RES-b']
+        c.expect(f'the day to look at a deviation again, on {when.date()}', (why == []) if counts else why == ['it expired'], why)
+    feature = next((i for i, r in sorted(c.harness.rules.items()) if 'FEATURE' in r['exception']), None)
+    if feature:
+        p = c.empty()
+        add_change(p, WORD, ('new-behaviour',), type='FEATURE')
+        for tasks in ((TASK,), ()):
+            q = p.copy(p.root + str(len(tasks)))
+            proof = c.harness.proofs(feature)[0]
+            for made in (lambda: q.result('RES-a', 'author', [(feature, proof, 'DEVIATION_RECORDED', {'look_again_at': '2027-01-31'})], scope='project', tasks=tasks, time='2026-12-30T09:00:00Z'),
+                         lambda: q.result('RES-b', 'review', [(feature, proof, 'DEVIATION_RECORDED', {'look_again_at': '2027-01-31', 'confirms': 'RES-a'})], scope='project', tasks=tasks)):
+                files = made()
+                for r in files.values():
+                    r.pop('task_ids', None) if not tasks else None
+                q.commit(files)
+            _, o, message = q.run(tasks=[TASK])
+            c.expect(f'the record of the deviation is broken, tasks {tasks}', not any('format' in r['why'] for r in o['reasons']), o['reasons'])
+            c.expect(f'a deviation in a FEATURE counts, tasks {tasks}', o and not any(x['rule'] == feature and x['state'] == 'DEVIATION_RECORDED' for x in o['results']), message)
+
+
+@case
+def r10_files_and_packages(c):
+    p = c.project()
+    os.chmod(os.path.join(p.root, APP), 0o755)
+    p.commit({}, 'x')
+    c.verdict(p, 'a file that can now be run', 1, 'the independent review does not cover the files as they are now')
+    p = c.project()
+    p.commit(p.edit(f'{REG}/tasks/{TASK}.json', lambda t: t.update(affected_files=['src/', 'docs/report.md', f'{REG}/tasks/'])))
+    p.commit({f'{RESULTS}/status-0.json': 'x\n'})
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{RESULTS}/note.json': '{"a": 1}\n'})
+    p.git('checkout', '-q', 'work')
+    p.git('merge', '-q', 'main', '-m', 'x')
+    p.commit({f'{RESULTS}/note.json': None})
+    o = c.verdict(p, 'a file in the result folder is removed without an approval', 1, 'no approved task lists these files')
+    c.expect('the removed file is not named', any(f'{RESULTS}/note.json' in r['files'] for r in o['reasons']))
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({'package.json': '{"dependencies": {}}\n'})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, {'package.json': '{"dependencies": {"left-pad": "1.0.0"}}\n'}, affected_files=['package.json', 'docs/'])
+    _, o, message = p.run(tasks=[TASK])
+    c.expect('a new package without a record is not a finding', o and any(r['record'].startswith('CHK-NEW-DEP-JUSTIFIED') for r in o['reasons']), message)
+
+
+@case
+def r11_project_status(c):
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{REG}/findings/FND-001.json': '{}\n'})
+    code, o, message = p.run(base=None)
+    c.expect('a failing check that can block does not change the status', code == 3 and o['project']['status'] == 'NOT_COMPLIANT', message or o['project']['status'])
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({**p.result('RES-zz', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project', time='2026-12-30T08:00:00Z'), **p.result('RES-aa', 'review', [(LISTED, REVIEW, 'INCONCLUSIVE', {})], scope='project', who='session other', time='2026-12-30T10:00:00Z')}
+             | {f'{REG}/tasks/{TASK}.json': task()})
+    p.commit({APP: 'one\ntwo\nthree\n'})
+    p.commit(p.result('RES-new', 'review', [(LISTED, REVIEW, 'PASSED', {})]))
+    code, o, message = p.run(base=None)
+    c.expect('the older answer counts because of its name', code == 3 and LISTED in o['project']['open_rules'], message)
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    sql, rule = 'supabase/migrations/1_orders.sql', 'DB-ENG-001'  # a rule that only such a file raises
+    p.commit({sql: 'create table orders (id int);\n'})
+    p.commit(p.result('RES-whole', 'review', [(rule, REVIEW, 'PASSED', {})], scope='project'))
+    q = p.copy(p.root + 'other')
+    q.commit({'src/c.txt': 'c\n'})
+    code, o, message = q.run(base=None)
+    c.expect('another file ends the result', code == 3 and rule not in o['project']['open_rules'], message)
+    p.commit({sql: 'create table orders (id int, paid int);\n'})
+    p.commit({sql: 'create table orders (id int);\n', 'src/c.txt': 'c\n'})
+    code, o, message = p.run(base=None)
+    c.expect('a file that was changed and changed back is not seen', code == 3 and rule in o['project']['open_rules'], message)
+
+
+@case
+def r12_status_without_authors(c):
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    whole = p.result('RES-whole', 'review', [(LISTED, REVIEW, 'PASSED', {})], scope='project', tasks=(TASK, OTHER))
+    second = task(id=OTHER, approval_id='APR-003', authors=['session second'], work_status='NOT_STARTED')
+    p.commit({**whole, f'{REG}/tasks/{TASK}.json': task(), f'{REG}/tasks/{OTHER}.json': second})
+    for label, more, open_ in (('with their authors', {}, False), ('one of them without an author', {'authors': None}, True)):
+        p.commit({f'{REG}/tasks/{TASK}.json': task(**more)})
+        code, o, message = p.run(base=None)
+        c.expect(f'a result for two tasks, {label}', code == 3 and (LISTED in o['project']['open_rules']) == open_, message)
+    p.commit(p.edit(f'{REG}/baseline.json', lambda b: b['entries'].append({'id': 'BSL-1', 'rule_id': LISTED, 'found_by': 'review', 'place': {'project': 'x'}, 'finding_id': 'FND-1', 'task_id': TASK, 'owner_role': 'maintainer',
+                                                                          'fix_by': '2027-02-28', 'case': 'first-baseline', 'confirmed': {'commit': 'a' * 40, 'result_id': 'RES-whole'}, 'approval_id': 'APR-001'})))
+    code, o, message = p.run(base=None)
+    c.expect('a project with a baseline entry', code == 3 and o['project']['status'] == 'NOT_COMPLIANT', message)
+    # a reviewer of the main branch becomes the author of the next change
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    soft = next(i for i, r in sorted(c.harness.rules.items()) if r['level'] == 'SHOULD' and r['exception'].startswith('deviation') and 'owner' not in r['exception'] and c.harness.proofs(i) == [REVIEW]
+                and 'every-change' in rr.rule_triggers(c.harness.rows[i]))
+    p.commit(p.result('RES-a', 'author', [(soft, REVIEW, 'DEVIATION_RECORDED', {'look_again_at': '2027-01-31'})], scope='project', who='session second', tasks=(OTHER,), time='2026-12-30T09:00:00Z') | {f'{REG}/tasks/{OTHER}.json': second})
+    p.commit(p.result('RES-b', 'review', [(soft, REVIEW, 'DEVIATION_RECORDED', {'look_again_at': '2027-01-31', 'confirms': 'RES-a'})], scope='project', who=AUTHOR, tasks=(OTHER,)) | {f'{REG}/tasks/{OTHER}.json': second})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, WORD)
+    answer_all(p)
+    o = c.verdict(p, 'an older answer of the author', 0)
+    c.expect('it counts for the change', not any(x['rule'] == soft and x['state'] == 'DEVIATION_RECORDED' for x in o['results']))
+
+
 def run_case(n, folder, only=None):
     """In a process of its own: the harness is read once, and the good project copied for each case."""
     for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
         del os.environ[k]
     harness = rv.Harness()
+    harness.decided |= {DECIDED}  # no rule for every change is decided by a review alone, so this one is taken as if the owner had added its area
     rv.Harness = lambda: harness
     # the patterns of check_outputs.py instead of Gitleaks: the same result on every machine, and three times as fast
     rv.co.shutil = types.SimpleNamespace(**{**vars(shutil), 'which': lambda name, *a, **k: None if name == 'gitleaks' else shutil.which(name, *a, **k)})
