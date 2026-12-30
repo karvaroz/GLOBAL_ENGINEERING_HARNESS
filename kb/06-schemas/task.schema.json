@@ -388,6 +388,33 @@
         }
       }
     },
+    "verdict": {
+      "type": "object",
+      "description": "Output of rule_verdict.py for a change of a connected project (GOV-DOD-010, D-134)",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "commit",
+        "outcome"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path of the results file (GOV-DOD-011)"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "outcome": {
+          "enum": [
+            "MAY_MERGE",
+            "STOPPED"
+          ]
+        }
+      }
+    },
     "waiver_ids": {
       "type": "array",
       "items": {

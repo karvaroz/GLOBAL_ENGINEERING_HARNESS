@@ -1,0 +1,12 @@
+{
+  "id": "RES-review-1",
+  "scope": "change",
+  "task_ids": ["TASK-001"],
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "covers": {"files": [{"path": "src/orders.ts", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]},
+  "source": {"kind": "review", "identity": "session 2"},
+  "recorded_at": "2026-12-30T10:00:00Z",
+  "results": [
+    {"rule_id": "SEC-LOG-001", "proof": "independent review", "result": "PASSED", "ends": "RES-check-1", "versions": {"rule": "K035 2.0.0", "map_row": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "patterns": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "used": [], "evidence": [{"kind": "command_output", "ref": "docs/test-runs/run-1.txt", "environment": "local"}]}
+  ]
+}

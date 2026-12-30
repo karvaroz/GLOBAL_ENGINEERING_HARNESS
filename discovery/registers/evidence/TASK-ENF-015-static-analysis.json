@@ -1,0 +1,17 @@
+{
+ "about": "Semgrep 1.140.0, rule sets p/python and p/command-injection, 151 rules, scan from the top of a copy of kb/tools at commit f7e4f65; container without write access to the files, metrics off, limit 200 s for each rule",
+ "files": [
+  "kb/tools/check_outputs.py",
+  "kb/tools/gen_rule_index.py",
+  "kb/tools/kb_check.py"
+ ],
+ "errors": [],
+ "results": [
+  {
+   "rule": "python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+   "file": "kb/tools/kb_check.py",
+   "line": 1466,
+   "settled": "Not an injection: an argument list without a shell. The line is older than this change, which does not touch this file"
+  }
+ ]
+}

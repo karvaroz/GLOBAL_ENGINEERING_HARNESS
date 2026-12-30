@@ -1,0 +1,12 @@
+{
+  "id": "RES-check-1",
+  "scope": "change",
+  "task_ids": ["TASK-001"],
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "covers": {"all": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  "source": {"kind": "robot", "identity": "session 1"},
+  "recorded_at": "2026-12-30T10:00:00-05:00",
+  "results": [
+    {"rule_id": "SEC-SUPPLY-001", "proof": "automatic check", "result": "PASSED", "versions": {"rule": "K035 2.0.0", "map_row": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "patterns": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "check": "1.0"}, "used": [], "evidence": [{"kind": "command_output", "ref": "docs/test-runs/run-1.txt", "environment": "local"}], "expires_at": "2027-01-06"}
+  ]
+}

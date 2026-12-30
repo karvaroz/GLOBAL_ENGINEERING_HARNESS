@@ -702,6 +702,22 @@
       "status": "written"
     },
     {
+      "id": "K117",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/rule-result.schema.json",
+      "title": "Rule results schema",
+      "status": "written"
+    },
+    {
+      "id": "K118",
+      "layer": "schema",
+      "layer_order": 6,
+      "path": "06-schemas/baseline.schema.json",
+      "title": "Baseline schema",
+      "status": "written"
+    },
+    {
       "id": "K100",
       "layer": "check",
       "layer_order": 7,

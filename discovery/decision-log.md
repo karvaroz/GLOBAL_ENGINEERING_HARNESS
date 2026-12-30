@@ -2530,6 +2530,24 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | What follows for this repository | It has no conventions record, and the check now warns about that. By K082 step 1, the next task of the type FEATURE or REFACTOR that changes an application stops until the owner has approved a record. TASK-ENF-015, 016, 017 and 019 are FEATURE tasks. TASK-ENF-015 mainly applies texts and formats that the owner approved; its reviewer says whether the rule applies to it |
 | Limits | The check sees whether the record is complete, not whether it is true or whether the code follows it. CHK-DEP-BOUNDARIES is not built. **Nothing new is enforced on an application** |
 
+## D-137 — Verdict, baseline and deviations: texts and formats applied (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/verdict-pack.md` (APR-ENF-023, D-134), `TASK-ENF-015` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Texts | V1 to V6 applied word for word, except the K080 step, which TASK-ENF-017 applies. New rules: GOV-DOD-010, 011 and 012, GOV-EXC-008. GOV-EXC-007 is stricter **in every project**: from today, somebody other than the author confirms each deviation from a recommended rule, and for 20 rules the owner too |
+| Effect | 526 rules become 530: 467 MUST and 63 SHOULD; 95 completion criteria become 96 |
+| Formats | `rule-result.schema.json` (K117) and `baseline.schema.json` (K118), with 103 samples; `verdict` is an optional field of a task (K091) |
+| How far the samples go | 162 constraints of the two formats were loosened one at a time: the samples notice 114. The other 48 are listed in `TASK-ENF-015-loosened-constraints.json` with the evidence |
+| Left to the command | A format cannot see everything. TASK-ENF-016 and 017 have to refuse what it lets through: a confirmation of a record that was changed afterwards; an answer from a source that cannot give that proof; versions or used records that are missing or wrong; `ends` with FAILED or without evidence; a deviation stated by a check; a reviewer's PROOF_NOT_AVAILABLE without a place; outside data without an end date; a day or time that does not exist; a baseline entry without the "not exposed" answers it needs; a double ID; and a first status that does not fit its entries. That a stated identity is true can only be ensured by the gateway |
+| Open point of the design | GOV-DOD-011 says that the command lists every breach that ended as wrong. The format has no field for "fixed" or "wrong". TASK-ENF-016 therefore lists every breach that somebody's answer ended |
+| Changed criterion | The task said "A deviation without the person who confirmed it is invalid". The approved V1 says that a deviation counts only with a confirming record of someone else. An author's proposal is therefore a valid record that does not count |
+| Tool adjusted | `gen_rule_index.py` finds the table of area states by its first two headers, because K100 has a second table that starts with "Area" |
+| Versions | MAJOR: K014, K015, K082, K084. MINOR: K013, K100. Changed without a new version: K091, K099. New: K117, K118 |
+| Review | At `f0ee07d`: approved, general and security pass. At `c2f3e06`: security approved; the general pass asked for the link to the results file in the pull request text. It found that this entry gave versions to K091 and K099, and that limits of the formats were missing here; both are corrected |
+| Limits | No project is connected, and no program reads these records yet. **Nothing new is enforced** |
+
 ## D-NEXT — A missing or outdated report of applicable rules stops a merge in this repository (2026-12-30)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-019` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022). Work began with the owner's words "GO AHEAD WITH STEP 2", on top of D-136.
@@ -2544,7 +2562,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | First review | At `e6ccd4e`: changes requested in the general pass, for one sentence in K100 that this change had made false; the security pass approved. 33 faults of the reviewer's own: the self-test caught 31, one of the others changes nothing, and the last now has a case |
 | Second review | At `06bd605`: approved, general and security pass. Open until the merge: the owner's decision on the condition below |
 | Left from TASK-ENF-018 | A task record that git ignores, or that is outside the repository, now counts as in the change. The four planted faults that its self-test had missed (new files listed as folders only, only GIT_DIR dropped, renames in the list of uncommitted files, a changed record that is a link) are caught, or can no longer occur. Two sentences in its records are corrected |
-| Measured | The last 14 merges to main, each with the rules it had: 0 refused, 12 pass, 2 warn for tasks from before D-124 |
+| Measured | The last 15 merges to main, each with the rules it had: 0 refused, 13 pass, 2 warn for tasks from before D-124 |
 | Condition | The switch is merged only after three real pull requests with step 1 and the owner's acceptance of these counts |
-| Versions | K100 2.30.0 (MINOR) |
+| Conventions record | CQ-CONV-001 asks for this repository's record before this FEATURE task (D-136). The owner approved its content as APR-ENF-025 before the work began, but for TASK-ENF-016, and the file is not on main yet. The author and both reviews missed this; it was found when D-137 was brought in. The switch is not merged before the record is in the repository |
+| Versions | K100 2.31.0 (MINOR) |
 | Limits | It does not see FAILED, NOT_RUN or unanswered rules (TASK-ENF-015 and 016), and it does not judge an answer. A new application file that is added to a started task approved before D-124 gets only a warning, because GOV-DOD-009 does not cover those tasks. When the base branch of a pull request is changed, GitHub does not run the job again by itself (as before; not tested). A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005). When main gains a rule that applies to an open pull request, that pull request must make its report again. **Nothing new is enforced on an application** |

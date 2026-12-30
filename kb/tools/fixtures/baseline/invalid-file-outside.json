@@ -1,0 +1,9 @@
+{
+  "connected": {"date": "2026-12-30", "approval_id": "APR-001"},
+  "baseline_approval_id": "APR-002",
+  "first_status": {"status": "NOT_COMPLIANT", "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "date": "2026-12-30", "output": "docs/registers/results/status-1.json"},
+  "entries": [
+    {"id": "BSL-1", "rule_id": "CQ-QUAL-002", "found_by": {"check": "CHK-LINT-FORMAT-TYPES", "version": "1.0"}, "place": {"file": "../x.ts", "context_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "finding_id": "FND-001", "task_id": "TASK-002", "owner_role": "maintainer", "fix_by": "2027-03-31", "case": "first-baseline", "confirmed": {"commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "result_id": "RES-check-1"}, "approval_id": "APR-002"},
+    {"id": "BSL-2", "rule_id": "SEC-LOG-001", "found_by": "review", "place": {"project": "No retention period for logs"}, "finding_id": "FND-001", "task_id": "TASK-002", "owner_role": "maintainer", "fix_by": "2027-03-31", "case": "already-on-main", "confirmed": {"commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "result_id": "RES-check-1"}, "approval_id": "APR-002", "origin": "Merged before the check existed", "not_exposed": ["RES-review-1", "RES-owner-1"]}
+  ]
+}
