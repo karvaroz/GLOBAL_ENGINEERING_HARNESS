@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `90cda854fde9` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `7ca1c3edeb59` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 13 changed files.
 
 ## Technologies
 
@@ -20,15 +20,15 @@ Compared with commit `90cda854fde9` (where the work parted from `refs/remotes/or
 
 A trigger decides which rules apply.
 
-**Declared:** `new-behaviour`, `delegation`.
+**Declared:** `new-behaviour`, `delegation`, `bug-fix`.
 
 | Detected | Because of |
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `ui` | `kb/tools/check_outputs.py`:1314 |
+| `ui` | `kb/tools/check_outputs.py`:1321 |
 | `data` | `kb/tools/check_outputs.py`:765 |
-| `personal-data` | `kb/tools/check_outputs.py`:1416 |
+| `personal-data` | `kb/tools/check_outputs.py`:1423 |
 | `backend` | `kb/tools/check_outputs.py` |
 | `delivery` | `.github/workflows/kb-check.yml` |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
@@ -56,7 +56,6 @@ A trigger decides which rules apply.
 | `stack:supabase` | The project uses it | No file matched |
 | `stack:vercel` | The project uses it | No file matched |
 | `stack:browser-js` | Pages load JavaScript of the project, with no framework and no build step | No file matched |
-| `bug-fix` | The task corrects a defect | Task type BUGFIX or SECURITY_FIX |
 | `refactor` | Structure changes and behaviour does not | Task type REFACTOR |
 | `new-system-or-module` | A new application or a new top-level module | Not seen in the change |
 | `new-infrastructure` | A queue, cache, CDN, server or service is added | No file matched |
@@ -77,10 +76,12 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 3 files. A person must say which triggers they need, if any.
+No pattern matches 5 files. A person must say which triggers they need, if any.
 
 - `discovery/blocking-merges-pack.md`
 - `discovery/registers/approvals/APR-ENF-022.json`
+- `discovery/registers/evidence/TASK-ENF-018-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-018-rule-results.md`
 - `docs/qa/requirements-traceability.md`
 
 ## Changed files and what each one raised
@@ -93,6 +94,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/blocking-merges-pack.md` | **none** |
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/approvals/APR-ENF-022.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-018-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-018-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-008.json` | planning, removal |
 | `discovery/registers/tasks/TASK-ENF-018.json` | planning |
 | `discovery/registers/tasks/TASK-ENF-019.json` | planning |
@@ -114,9 +117,9 @@ None.
 | Trigger | In or near changed text | Found in | Marked rules |
 |---|---|---|---|
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
-| `ui` | no | `kb/tools/check_outputs.py`:1314 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
+| `ui` | no | `kb/tools/check_outputs.py`:1321 | UX-A11Y-001, FE-ENG-001, SEC-INPUT-001, SEC-INPUT-002, SEC-CLIENT-001, SEC-ERR-001, SEC-BASE-003, SEC-BASE-005, UX-UI-002, UX-UI-003, UX-UI-004 |
 | `data` | no | `kb/tools/check_outputs.py`:765 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `personal-data` | yes | `kb/tools/check_outputs.py`:1759 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `personal-data` | yes | `kb/tools/check_outputs.py`:1769 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `kb/tools/check_outputs.py` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `delivery` | yes | `.github/workflows/kb-check.yml` | OBS-MON-001, OBS-MON-002, SEC-ENV-002, SEC-BASE-002, SEC-BASE-003, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
@@ -128,13 +131,13 @@ None.
 
 ## Rules that apply, by area
 
-280 of 456 mandatory rules apply.
+282 of 456 mandatory rules apply.
 
 | Area | Rules | No check | Reports only | Can block |
 |---|---|---|---|---|
 | authority and approval gates | 10 | 4 | 1 | 5 |
 | classification vocabularies | 5 | 2 | 0 | 3 |
-| definition of done | 6 | 5 | 1 | 0 |
+| definition of done | 7 | 6 | 1 | 0 |
 | evidence and verification model | 13 | 7 | 0 | 6 |
 | exceptions and waivers | 3 | 1 | 1 | 1 |
 | operating principles | 17 | 10 | 4 | 3 |
@@ -169,13 +172,13 @@ None.
 | security baseline | 8 | 7 | 1 | 0 |
 | supply chain security | 2 | 1 | 1 | 0 |
 | threat modeling | 8 | 6 | 1 | 1 |
-| testing and quality assurance | 15 | 10 | 3 | 2 |
+| testing and quality assurance | 16 | 10 | 3 | 3 |
 | ux ui and design system | 13 | 9 | 3 | 1 |
 | profile template | 4 | 4 | 0 | 0 |
 | claude code | 3 | 3 | 0 | 0 |
 | github actions | 7 | 4 | 3 | 0 |
 | php composer | 12 | 4 | 8 | 0 |
-| **All** | 280 | 207 | 39 | 34 |
+| **All** | 282 | 208 | 39 | 35 |
 
 "Can block" means that a linked check exists and can stop work. It may cover only part of its rule, and it was not run here.
 
@@ -215,6 +218,7 @@ Result of every rule: not proven here.
 | GOV-DOD-001 | every-change | validated record + independent review | before done | no check |
 | GOV-DOD-002 | every-change | validated record | before done | no check |
 | GOV-DOD-003 | every-change | gateway control | before done | no check |
+| GOV-DOD-004 | bug-fix | independent review | before done | no check |
 | GOV-DOD-007 | every-change | independent review + executed test + owner approval | before done | no check |
 | GOV-DOD-008 | every-change | validated record + independent review | before done | no check |
 | GOV-DOD-009 | every-change | validated record + independent review | before done | reports only |
@@ -602,6 +606,7 @@ Result of every rule: not proven here.
 | QA-STRAT-004 | every-change | independent review + automatic check | before done | reports only |
 | QA-STRAT-005 | every-change | independent review | before done | no check |
 | QA-STRAT-006 | every-change | gateway control + automatic check | during the run | no check |
+| QA-STRAT-007 | bug-fix | executed test + gateway control | before done | can block |
 | QA-STRAT-009 | every-change | validated record | before done | can block |
 | QA-STRAT-010 | every-change | automatic check + validated record | before done | reports only |
 | QA-STRAT-012 | every-change | independent review | before done | no check |

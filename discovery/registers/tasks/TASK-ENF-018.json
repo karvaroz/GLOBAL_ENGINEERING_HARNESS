@@ -66,25 +66,25 @@
   "evidence": [
     {
       "kind": "command_output",
-      "ref": "discovery/registers/evidence/TASK-ENF-018-rule-report.md, made at b470c27",
+      "ref": "discovery/registers/evidence/TASK-ENF-018-rule-report.md, made at 54ac6fa",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-018-rule-results.md"
     },
     {
       "kind": "command_output",
-      "ref": "check_outputs.py self-test at b470c27, 2026-12-30",
+      "ref": "check_outputs.py self-test at 54ac6fa, 2026-12-30",
       "environment": "local",
-      "description": "Passes. With the old expiry comparison it fails, naming the case \"expired outside the change\". 16 planted faults in the changed functions: 15 caught at first, 16 after one more case"
+      "description": "Passes. With the old expiry comparison it fails, naming the case \"expired outside the change\". 27 faults planted in the changed functions: all caught"
     },
     {
       "kind": "command_output",
-      "ref": "check_outputs.py --strict --diff-base origin/main --today 2027-02-01, 2026-12-30",
+      "ref": "check_outputs.py --registers discovery/registers --strict --diff-base HEAD --today 2027-02-01 at ebb0eed, 2026-12-30",
       "environment": "local",
-      "description": "CHK-APPROVAL-REF warns and names the old tasks; before the change it failed"
+      "description": "The state after merging: exit code 0, CHK-APPROVAL-REF warns. With --diff-base origin/main it fails on this branch, as designed, because the records of TASK-ENF-008 and TASK-ENF-018 are in the change"
     },
     {
       "kind": "command_output",
-      "ref": "the last ten merges to main, run again with --strict in temporary copies, 2026-12-30",
+      "ref": "the last twelve merges to main, run again with --strict and the check of 54ac6fa in temporary copies, 2026-12-30",
       "environment": "local",
       "description": "None would be stopped"
     },
