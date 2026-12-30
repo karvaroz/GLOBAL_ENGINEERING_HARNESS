@@ -1,6 +1,6 @@
 # TASK-JS-001: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-The change is one document (K066), its entries in the rule files, a small change in how `kb/tools/rule_report.py` reads covering profiles, and lists and counts. The answers are the author's proposal until an independent reviewer confirms them.
+The change is one document (K066), its entries in the rule files, a small change in how `kb/tools/rule_report.py` reads covering profiles, and lists and counts. An independent reviewer, in a separate read-only session, confirmed every answer at `73f1099` (third review), except that `auth` and `legal` wait for the owner. The records of that review came later.
 
 ## Report of applicable rules
 

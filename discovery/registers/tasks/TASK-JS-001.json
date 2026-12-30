@@ -65,6 +65,95 @@
       "ref": "discovery/registers/evidence/TASK-JS-001-rule-report.md, made at 1fd5c061953cdd797df439878fe20c2bdabcf714",
       "environment": "local",
       "description": "Report of applicable rules, exit code 0. Command, open points and rule results: discovery/registers/evidence/TASK-JS-001-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "python3 -I kb/tools/kb_check.py at 73f1099, 2026-12-30",
+      "environment": "local",
+      "description": "27 pass, 0 fail, 3 warn (one is the unassigned decision ID)"
+    },
+    {
+      "kind": "command_output",
+      "ref": "17 faults planted by the reviewer in copies, 2026-12-30, at 5610468",
+      "environment": "local",
+      "description": "17 caught"
+    }
+  ],
+  "authors": [
+    "implementing session 2026-12-30 (browser-js-profile)"
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 73f1099: all six criteria met"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "REQ-ENF-006; APR-JS-001, APR-JS-002"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 73f1099: general pass approve, security pass approve. Two earlier reviews had requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 73f1099: verified, with own runs, own planted faults and trials in copies"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb_check.py, check_outputs.py and the self-test pass locally. The run on the platform follows with the pull request"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 73f1099: no function removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 73f1099: no suppression added, no test weakened"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks on the branch: no leaks"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K061, K084, K110, K111, README, requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "Decision log, gap register, rule map, approvals, this record"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "Section 6 of the pack; decision log"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "NOT_MET",
+      "note": "Every result confirmed by the reviewer: discovery/registers/evidence/TASK-JS-001-rule-results.md. Not yet met: the owner has to confirm that auth and legal do not apply"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 73f1099: report reproduced, open points answered"
     }
   ]
 }
