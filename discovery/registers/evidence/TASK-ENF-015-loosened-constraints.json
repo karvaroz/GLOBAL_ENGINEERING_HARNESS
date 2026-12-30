@@ -44,12 +44,11 @@
   },
   {
    "format": "baseline",
-   "loosened": 54,
-   "not_noticed": 15,
+   "loosened": 53,
+   "not_noticed": 14,
    "list": [
     "properties/connected/additionalProperties drop",
     "properties/first_status/additionalProperties drop",
-    "$defs/sha256/pattern drop",
     "$defs/entry/properties/found_by/oneOf/1/additionalProperties drop",
     "$defs/entry/properties/found_by/oneOf/1/required -check",
     "$defs/entry/properties/found_by/oneOf/1/properties/check/pattern drop",

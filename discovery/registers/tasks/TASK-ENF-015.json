@@ -107,7 +107,7 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-015-loosened-constraints.json",
       "environment": "local",
-      "description": "163 constraints loosened one at a time; the samples notice 114; the other 49 are listed"
+      "description": "162 constraints loosened one at a time; the samples notice 114; the other 48 are listed"
     },
     {
       "kind": "command_output",
@@ -116,9 +116,9 @@
       "description": "Semgrep at f7e4f65: one result on an older line, settled"
     }
   ],
-  "reviewer": "independent AI reviewer in a separate read-only session (one review of 2026-12-30)",
+  "reviewer": "independent AI reviewer in a separate read-only session (reviews of 2026-12-30 at f0ee07d and c2f3e06, and a last look at the records)",
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (one review of 2026-12-30)"
+    "independent AI reviewer in a separate read-only session (reviews of 2026-12-30 at f0ee07d and c2f3e06, and a last look at the records)"
   ],
   "review_outcome": "APPROVE",
   "verification_outcome": "VERIFIED",
@@ -137,7 +137,7 @@
     {
       "item": "U3 Reviewed by someone else",
       "status": "MET",
-      "note": "Independent AI reviewer, separate read-only session, at f0ee07d: general pass approve, security pass approve"
+      "note": "Independent AI reviewer, separate read-only session: general and security pass approve at f0ee07d. At c2f3e06 the security pass approved, and the general pass asked only for a change of the pull request text"
     },
     {
       "item": "U4 Verified by someone else",
