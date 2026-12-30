@@ -1813,6 +1813,7 @@ def approval_self_test():
         os.environ['GIT_DIR'] = os.path.join(tmp, '.git')
         try:
             case('under a hook', 'FAIL', failing)
+            case('under a hook, nothing in the change', 'WARN', 'not in this change', base='HEAD')
         finally:
             del os.environ['GIT_DIR']
         real = globals()['git_output']
