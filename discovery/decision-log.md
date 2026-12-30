@@ -2383,14 +2383,16 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Item | Done |
 |---|---|
 | Report | New section "Marked rules": one row for each raised trigger with its marked rules, the place that raised it, and whether that place is within 3 lines of changed text. The marked rules whose trigger was not raised are listed with that reason |
-| What counts as changed | New, deleted and moved files, a new file mode, a match by file name or package, and everything that cannot be compared. A changed file that was not fully read is named, because a "no" does not cover it |
+| What counts as changed | New, deleted and moved files, a new file mode, a match by file name or package, text with letters that cannot be read exactly, and everything else that cannot be compared. A changed file that was not fully read is named, because a "no" does not cover it |
 | GOV-DOD-007 | The approved text, word for word. Rules of one trigger may share one reason. Only the owner rules out `auth` or `legal` when declared or touched by the diff; the reviewer confirms every other facet |
 | GOV-DOD-008 | The approved text, word for word. One results file lists every result other than PASSED with its reason. The task and the pull request link it and list only the open rules and the number of NOT_APPLICABLE |
 | Texts that follow | U12, the Verification lines of both rules, K082 (verifier step and checklist), K099 (T3, point 8) |
 | Trial | The 24 changes, run again in temporary copies: the rule lists are the same as before, so no rule was lost. 10.9 and 9.5 rows on average, against 43 and 38 marked rules. `auth` was raised in 21 changes, in 6 of them only by untouched text |
 | Difference from the proposal | It said 22 and 7 for `auth`. One change no longer raises it, because D-128 reads its records as documents |
 | From D-128 | The three missing tests and the help text of `--stale` are done. Two imprecise sentences in the record of TASK-ENF-007 are corrected |
-| Tests | Self-tests of the three programs. 37 faults planted in copies, all caught; the list is in `TASK-ENF-008-planted-faults.json` |
+| Tests | Self-tests of the three programs. 44 faults planted in copies, all caught; the list is in `TASK-ENF-008-planted-faults.json` |
+| First review | At `d0318e2`: changes requested, general and security. In a file that is not UTF-8, a changed sign-in line could look unchanged, so the row said "no". Also corrected: a new file mode with an edit elsewhere, slow comparison of many equal lines, two missing tests |
+| Older wording | `docs/design/rule-enforcement.md` and `docs/design/harness-gateway.md` still say that only the owner rules out a facet. They are approved designs and record what was decided then; GOV-DOD-007 decides now |
 | Versions | K014 4.0.0 and K082 9.0.0 (MAJOR: who may rule out a facet, and what the verifier checks, changed); K099 1.7.4 (PATCH); K100 2.24.0 (MINOR) |
-| Limits | A shared reason can hide a rule that does apply; the reviewer looks for that. A change can affect code far from its own lines; the rule text and the report say that the row then counts as touched |
+| Limits | A shared reason can hide a rule that does apply; the reviewer looks for that. A change can affect code far from its own lines; the rule text and the report say that the row then counts as touched. Lines are compared, so code that moves past an unchanged sign-in line gives "no"; the reviewer looks for that |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That authors answer better by row is unproven |

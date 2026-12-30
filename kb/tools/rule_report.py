@@ -44,7 +44,7 @@ SEPARATE = 'separate repository: run the report there too'
 TIME_LIMIT = 600  # seconds
 OWNER_FACETS = ('auth', 'legal')  # GOV-DOD-007
 NEAR = 3  # a match this many lines from a changed line counts as touched
-COMPARE_LIMIT = 4_000_000  # old lines times new lines; above it, everything between the first and last change counts as changed
+COMPARE_LIMIT = 4_000_000, 200_000  # old lines times new lines, and pairs of equal lines; above one of them, everything between the first and last change counts as changed
 SPARSE = 'not on disk because of a git flag'
 FULL_NAME = 'give the full name, such as refs/heads/main, refs/remotes/origin/main or refs/tags/v1'
 PROJECT_LIST = 40
@@ -146,7 +146,7 @@ def compare(f):
     """[(text, starts, ends)] of a changed file: where the changed parts, with the lines near them, start and end in the
     text, in order. [] when nothing can be compared."""
     was, out = f['was'], []
-    if was is None or not f['current']:
+    if was is None or not f['current'] or any('\ufffd' in t for t in f['texts']):  # different unreadable letters look alike
         return []
     for text in f['texts']:
         if text == was:
@@ -155,7 +155,8 @@ def compare(f):
         top = next((i for i, (a, b) in enumerate(zip(old, new)) if a != b), min(len(old), len(new)))
         end = next((i for i, (a, b) in enumerate(zip(old[top:][::-1], new[top:][::-1])) if a != b), min(len(old), len(new)) - top)
         a, b = old[top:len(old) - end], new[top:len(new) - end]
-        if len(a) * len(b) > COMPARE_LIMIT:
+        often = collections.Counter(b)
+        if len(a) * len(b) > COMPARE_LIMIT[0] or sum(often[x] for x in a) > COMPARE_LIMIT[1]:
             parts = [(0, len(a), 0, len(b))]
         else:
             parts = [p[1:] for p in difflib.SequenceMatcher(None, a, b).get_opcodes() if p[0] != 'equal']
@@ -466,7 +467,8 @@ class Project:
         if script:  # a program without a file extension
             kind = SCRIPTS[script.group(1)]
             paths.add(f'{rel}.{kind}')
-        return {'rel': rel, 'paths': paths, 'type': kind, 'packages': packages, 'texts': texts, 'current': current, 'was': was}
+        return {'rel': rel, 'paths': paths, 'type': kind, 'packages': packages, 'texts': texts, 'current': current,
+                'was': was if len({m for m, _ in stored}) == 1 else None}  # with a new file mode, the whole file counts as changed
 
 
 def modules(path):
@@ -853,6 +855,24 @@ def self_test():
         check('a new file must count as touching', sheet(go(repo('near-new', app, {'src/lib/x.ts': body}), name='new file'))[0]['auth'][0].startswith('yes'))
         check('a deleted file must count as touching', sheet(go(repo('near-gone', near, {}, ['src/lib/x.ts']), name='deleted'))[0]['auth'][0].startswith('yes'))
         check('a file that was not text must count as touching', sheet(go(repo('near-binary', {**app, 'src/lib/x.ts': b'\0\0'}, {'src/lib/x.ts': body}), name='binary before'))[0]['auth'][0].startswith('yes'))
+        # letters that cannot be read look alike, so a changed line may look unchanged
+        latin = lambda word: '\n'.join([f'if (user.role === "due{word}o") requirePassword()', *rest]).encode('latin-1')
+        r = repo('near-latin', {**app, 'src/lib/x.ts': latin('ñ')}, {'src/lib/x.ts': latin('ø').replace(b'v20 = 20', b'v20 = 21')})
+        check('text that cannot be read exactly must count as touching', sheet(go(r, name='latin-1'))[0]['auth'][0].startswith('yes'))
+        r = repo('near-mode-edit', near, {'src/lib/x.ts': edited(20)})
+        os.chmod(os.path.join(r, 'src/lib/x.ts'), 0o700)
+        run_git(r, 'commit', '-qam', 'three')
+        check('a new file mode with an edit must count as touching', sheet(go(r, 'HEAD~2', name='mode and edit'))[0]['auth'][0].startswith('yes'))
+        # a match over several lines that ends next to the change
+        spread = '\n'.join([*rest[:8], '@POST("items")', *['@Headers("A: b")'] * 5, 'suspend fun a()', *rest[8:]]) + '\n'
+        r = repo('near-spread', {**app, 'app/x.kt': spread}, {'app/x.kt': edited(18, text=spread)})
+        check('the end of a long match must count', sheet(go(r, name='long match'))[0]['integration'][0] == 'yes')
+        r = repo('near-legal', app, {'src/lib/x.ts': '// our privacy policy\n'})
+        check('legal: the owner is not named', sheet(go(r, name='legal'))[0]['legal'][0] == 'yes; only the owner can rule it out')
+        # equal lines are the slow case of a comparison; the limit keeps them fast
+        begun = time.monotonic()
+        compare({'was': 'a\n' + 'x\n' * 20000 + 'b', 'texts': ['c\n' + 'x\ny\n' * 98 + 'd'], 'current': True})
+        check('comparing many equal lines is slow', time.monotonic() - begun < 5)
         r = repo('near-undone', near, {'src/lib/x.ts': edited(20)})
         os.remove(os.path.join(r, 'src/lib/x.ts'))
         check('a file deleted on disk only must count as touching', sheet(go(r, name='deleted on disk'))[0]['auth'][0].startswith('yes'))

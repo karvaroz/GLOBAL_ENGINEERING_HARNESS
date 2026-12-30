@@ -23,16 +23,6 @@
   },
   {
    "file": "rule_report",
-   "old": "if was is None or not f['current']:\n        return []",
-   "new": "if was is None:\n        return []"
-  },
-  {
-   "file": "rule_report",
-   "old": "if was is None or not f['current']:\n        return []",
-   "new": "if not f['current']:\n        return []\n    if was is None:\n        was = ''\n        f['texts'] = f['texts'][:0]"
-  },
-  {
-   "file": "rule_report",
    "old": "for t, spans in ((text, [p[2:] for p in parts]), (was, [p[:2] for p in parts])):",
    "new": "for t, spans in ((text, [p[2:] for p in parts]),):"
   },
@@ -185,6 +175,51 @@
    "file": "rule_report",
    "old": "            touched[n] = (found[0], '')\n",
    "new": "            touched.setdefault(n, (found[-1], ' x'))\n"
+  },
+  {
+   "file": "rule_report",
+   "old": " or any('\\ufffd' in t for t in f['texts'])",
+   "new": ""
+  },
+  {
+   "file": "rule_report",
+   "old": " or not f['current'] or any(",
+   "new": " or any("
+  },
+  {
+   "file": "rule_report",
+   "old": "if was is None or not f['current'] or",
+   "new": "if not f['current'] or"
+  },
+  {
+   "file": "rule_report",
+   "old": "was if len({m for m, _ in stored}) == 1 else None",
+   "new": "was"
+  },
+  {
+   "file": "rule_report",
+   "old": "OWNER_FACETS = ('auth', 'legal')",
+   "new": "OWNER_FACETS = ('auth',)"
+  },
+  {
+   "file": "rule_report",
+   "old": "OWNER_FACETS = ('auth', 'legal')",
+   "new": "OWNER_FACETS = ('legal',)"
+  },
+  {
+   "file": "rule_report",
+   "old": "starts, m.end()) - 1",
+   "new": "starts, m.start()) - 1"
+  },
+  {
+   "file": "rule_report",
+   "old": " or sum(often[x] for x in a) > COMPARE_LIMIT[1]",
+   "new": ""
+  },
+  {
+   "file": "rule_report",
+   "old": "NEAR = 3 ",
+   "new": "NEAR = 1 "
   }
  ]
 }
