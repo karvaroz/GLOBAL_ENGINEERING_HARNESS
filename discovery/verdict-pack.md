@@ -12,10 +12,10 @@ Nothing in `kb/` has changed. TASK-ENF-015 applies the approved texts, word for 
 | V2 | When a result counts, so that nobody can write "passed" by hand or keep an old result (GOV-DOD-011) | New MUST | Approve |
 | V3 | One of three statuses for each connected project (GOV-DOD-012) | New MUST | Approve |
 | V4 | Somebody other than the author confirms a deviation from a recommended rule; for 20 rules the owner too (GOV-EXC-007) | Stricter SHOULD, **for every project** | Approve |
-| V5 | A list of old breaches, so that only new ones stop work (GOV-EXC-008) | New MUST. **Ordinary work stops** until the list, the conventions record and the first status exist, and while a secret is exposed or authorization is missing | Approve |
+| V5 | A list of old breaches, so that only new ones stop work (GOV-EXC-008) | New MUST. **Ordinary work stops** until the list, the conventions record and the first status exist, and while a secret is exposed or authorization is missing. A breach of one of 37 security rules is treated as such until you confirm that it is not | Approve |
 | V6 | Two record formats, and the steps that use them (GOV-DOD-009, K080, K082, K084, K091, K099) | Playbook steps, two schemas | Approve |
 
-**What depends on what.** V1, V2, V3, V5 and V6 are one system. If one of them is rejected, none of the five is applied until its text is corrected and shown again. V4 can be decided alone; without it, V1 treats a deviation as NOT_RUN.
+**What depends on what.** V1, V2, V3, V5 and V6 are one system. If one of them is rejected, none of the five is applied until its text is corrected and shown again. V4 can be decided alone. If it is rejected, V1 is corrected and shown again, because it uses V4 for deviations.
 
 **Count if all are approved:** four new mandatory rules. TASK-ENF-014 runs first and changes the totals too, so TASK-ENF-015 states them.
 
@@ -50,11 +50,11 @@ The design was written before D-130. Each difference, with the proposal:
 
 > ### GOV-DOD-010 · MUST
 >
-> In a connected project, the results of the rules decide whether a change may be merged. There, this rule takes the place of the result table of GOV-DOD-008 and of its points on several parts and on rules that GOV-DOD-007 does not cover. The rest of GOV-DOD-008 stays.
+> In a connected project, the results of the rules decide whether a change may be merged. There, this rule takes the place of the result table of GOV-DOD-008 and of its points on several parts, on waivers and on rules that GOV-DOD-007 does not cover. The rest of GOV-DOD-008 stays.
 >
-> **Connected.** A project is connected from the date in its baseline file on the main branch, which cites the owner's approval (GOV-EXC-008). The connection does not expire with that approval. It ends only when the owner decides so in a recorded approval; removing or changing the file does not end it. A task approved before that date finishes under GOV-DOD-008.
+> **Connected.** A project is connected from the date in its baseline file on the main branch, which cites the owner's approval (GOV-EXC-008). The connection does not expire with that approval. It ends only when the owner decides so in a recorded approval; removing or changing the file does not end it. A task whose approval record was on the main branch before that date finishes under GOV-DOD-008, for the files and the work that the record named then.
 >
-> **Which rules.** Every rule that applies to the change gets one `rule_result` (K013), mandatory or recommended. Each proof that the rule map names for a rule, main or "also needs", is a part of it, for each application file it applies to. A part without an answer is NOT_RUN. Each part is one of two kinds:
+> **Which rules.** Every rule that applies to the change gets one `rule_result` (K013), mandatory or recommended. Each proof that the rule map names for a rule, main or "also needs", is a part of it, for each application file it applies to. Where the report of applicable rules names no changed file for a rule, the rule applies to all application files that the change adds or alters; if there are none, it has one part for the whole change. A part without an answer is NOT_RUN. Each part is one of two kinds:
 >
 > - **Decided:** the rule is covered by GOV-DOD-007; or a check that K100 lists as blocking covers this part; or the area of the rule is ENFORCED, or K100 lists it as decided.
 > - **Listed:** every other part.
@@ -70,12 +70,13 @@ The design was written before D-130. Each difference, with the proposal:
 > | NOT_RUN, BLOCKED, INCONCLUSIVE | No | No | Yes, and listed |
 >
 > - **Confirmed** means: by a reviewer who is not the author, and by the owner where GOV-DOD-007 or GOV-EXC-007 asks for that. While a NOT_APPLICABLE or a deviation is proposed and not confirmed, the change is not merged, for a listed rule too. The author may withdraw the proposal; the part is then NOT_RUN.
-> - **Several parts.** The worst part decides, in this order: FAILED; an unconfirmed proposal; NOT_RUN, BLOCKED or INCONCLUSIVE; PROOF_NOT_AVAILABLE; DEVIATION_RECORDED; PASSED. Only a confirmed NOT_APPLICABLE part is left out of this order. When two answers for the same part differ, the worst counts.
+> - **Several parts.** The worst part decides, in this order: FAILED; an unconfirmed proposal; NOT_RUN, BLOCKED or INCONCLUSIVE; PROOF_NOT_AVAILABLE; DEVIATION_RECORDED; PASSED. Only a confirmed NOT_APPLICABLE part is left out of this order. A later answer of the same check or person replaces its earlier one, except FAILED (GOV-DOD-011), and an answer of a reviewer replaces the author's proposal. When the remaining answers for a part differ, the worst counts.
 > - **Waiver and baseline.** A valid waiver (K015), or an entry of the baseline that the change does not touch (GOV-EXC-008), lifts only the breach in its own scope. Everything else still counts.
 > - **Sign-in and legal.** When a decided rule applies through the `auth` or `legal` facet and its proof includes a review, the reviewer reports and the owner decides, as in GOV-DOD-007, whether or not a proof exists. Leaving out all rules of such a facet one by one is the same as ruling out the facet.
-> - **Findings of a check that only reports.** A reviewer who is not the author says for each one whether it is a breach. A breach is FAILED. Until each has an answer, the change is not merged.
-> - **When it is due.** Results due before work starts, before design approval, during the run or before done are needed for the merge. So are those due before a report is accepted, when the change contains that report. Results due before a release, on a schedule or before an incident closes are listed as due later. A known breach stops the merge whenever it is due.
-> - **Also needed for a merge:** the approval of the task (GOV-AUTH-004), an independent review of the change (GOV-AUTH-011), and an answer to every open point of the report of applicable rules (GOV-DOD-009).
+> - **Findings of a check that only reports.** For each finding that is new, or that is in a file that the change adds or alters and has no answer yet, a reviewer who is not the author says whether it is a breach. A breach is FAILED. Until each has an answer, the change is not merged.
+> - **Work that may go first.** Work that GOV-EXC-008 allows before other work, or while a secret is exposed or authorization is missing, is stopped by breaches that the change itself adds, and not by the old ones.
+> - **When it is due.** Results due before work starts, before design approval, during the run or before done are needed for the merge. So are those due before a report is accepted, when the change contains that report. Results due before a release, on a schedule or before an incident closes are listed as due later. A known breach stops the merge whenever it is due. The same table decides whether a later step, for example a release, may happen, with the results due at that step.
+> - **Also needed for a merge:** a valid approval that covers every changed file (GOV-AUTH-004); an independent review with the outcome APPROVE that covers the application files as they are now (GOV-AUTH-011, CQ-REVIEW-008); and an answer to every open point of the report of applicable rules (GOV-DOD-009).
 > - **Lists.** DEVIATION_RECORDED is listed by rule ID like the other results of GOV-DOD-008. Listed parts without an answer may be given as a number with a link.
 >
 > - **Concepts:** C063
@@ -132,12 +133,12 @@ One paragraph is added directly after the table: "In a connected project, GOV-DO
 > **How long it counts**
 >
 > - A result for a change counts for each file it covers while that file stays the same. A result that covers all application files ends when any of them changes. A commit that changes only other records keeps results, and so does a squash merge that leaves the same application files.
-> - A result for the whole project counts until a change raises its rule again. It stays current after that change only when the change has its own result for the rule: PASSED, or a confirmed NOT_APPLICABLE or deviation. A result for a change never creates one for the project.
+> - A result for the whole project counts until a change raises its rule again. It stays current after that change only when the change has its own result for the rule: PASSED, or a confirmed NOT_APPLICABLE or deviation. A result for a change never creates one for the project. A confirmed deviation for the whole project also answers later changes, until the date on which it is looked at again; then it is NOT_RUN.
 > - Every result ends when something that it used is different, or when its expiry date has passed. A result that depends on outside data expires after the time that K100 gives. An ended result is NOT_RUN.
 >
 > **What never goes away by itself**
 >
-> - FAILED does not end like the others. It ends only when the check that found it passes on the current files, or when a reviewer who is not the author records that it is fixed or was wrong, with evidence. A breach recorded in an earlier commit of the change still counts.
+> - FAILED does not end like the others. It ends only when the check that found it passes on the current files, or when a reviewer who is not the author records that it is fixed or was wrong, with evidence. The command lists every FAILED result that ended as wrong. A breach recorded in an earlier commit of the change still counts.
 > - A record that cannot be read, or that another record names and that is missing, stops the merge. So does a change that removes a record of an open breach from the main branch. No error leads to a better result.
 >
 > The results of GOV-DOD-010, 011 and 012 come from the command's own run, not from a stored result.
@@ -227,7 +228,7 @@ Seven days is our proposal: it matches the weekly run in section 9 of the design
 >
 > A connected project (GOV-DOD-010) lists the known breaches of its main branch in one baseline, so that a new breach stops a change and an old one is worked off. The file is `docs/registers/baseline.json` (format: `baseline.schema.json`). It also records the connection date and the first project status.
 >
-> - **Before other work.** Until the main branch has the connection date, a baseline that the owner approved, a conventions record (CQ-CONV-001) and a first project status (GOV-DOD-012), only work that creates them, or that fixes an exposed secret or missing authorization, may be merged. A new application has all of them before its first implementation; its baseline may be empty.
+> - **Before other work.** Until the main branch has the connection date, a baseline that the owner approved, a conventions record (CQ-CONV-001) and a first project status (GOV-DOD-012), only work that creates them, or that fixes an exposed secret or missing authorization, may be merged. This does not hold for tasks that finish under GOV-DOD-008 (GOV-DOD-010). A new application has all of them before its first implementation; its baseline may be empty.
 > - **First baseline.** It comes from an assessment of the main branch (K080): K071, every check including those that only report, and an answer for each finding.
 > - **Later entries.** They are added only in one of these cases, as one batch that the owner approves:
 >   1. a check starts to work or changes its version, and finds breaches that the main branch already has;
@@ -238,7 +239,7 @@ Seven days is our proposal: it matches the weekly run in section 9 of the design
 > - **What it does not do.** It is not a waiver and excuses nothing. The project stays NOT_COMPLIANT until every entry is fixed or waived. When a change alters the code of an entry, that entry no longer protects it.
 > - **Working it off.** Each entry has a finding, a task, an owner role and a date by which it is to be fixed. An entry past that date is shown as overdue with every status.
 > - **Leaving.** An entry leaves when its breach is fixed, and the fix is confirmed as for any finding (GOV-EVID-006).
-> - **Never in a baseline:** a breach of a rule whose `exception` in the rule map is `none`, and the part of any other rule that GOV-EXC-005 covers: exposed secrets and missing authorization. While such a breach is open, only work that fixes it, or that creates what "Before other work" names, may be merged.
+> - **Never in a baseline:** an exposed secret or missing authorization (GOV-EXC-005). A breach of a rule whose `exception` in the rule map is `none` counts as one, unless a reviewer who is not the author has recorded why it exposes no secret and leaves no authorization missing, and the owner has confirmed it. While such a breach is open, only work that fixes it, or that creates what "Before other work" names, may be merged.
 >
 > - **Concepts:** C062
 > - **Sources:** docs/design/complete-standards-enforcement.md §8; CICD-GHA-008; discovery/verdict-pack.md
@@ -248,7 +249,7 @@ Seven days is our proposal: it matches the weekly run in section 9 of the design
 > - **Enforceability:** E-DET
 > - **Checks:** CHK-RULE-VERDICT
 
-Today 37 rules have the exception `none`. They are about secrets, authorization, and the settings that protect them.
+Today 37 rules have the exception `none`. Most are about secrets and authorization. Some are wider, for example personal data in logs (SEC-LOG-001) and access to preview addresses (SEC-VERCEL-002). For those, the owner can confirm that a breach exposes no secret and leaves no authorization missing; it then goes into the baseline like any other.
 
 ### K100, "How a check moves to blocking", step 4 (MINOR)
 
@@ -313,6 +314,7 @@ One file holds the results that one check run, one reviewer, the owner or the au
 | `case` | `first-baseline`, `check-started`, `already-on-main` or `rule-changed` | Yes |
 | `origin` | How the breach got there | When the case is `already-on-main` |
 | `confirmed` | `commit` of the main branch, and the `result_id` that shows the breach there | Yes |
+| `not_exposed` | IDs of the reviewer's and the owner's answers that the breach exposes no secret and leaves no authorization missing | When the rule map says `none` for the rule |
 | `approval_id` | The approval of the batch | Yes |
 
 An entry with the place `project` protects nothing when the change is about the missing thing itself. A reviewer decides that.
@@ -365,11 +367,11 @@ Each row of the table in section 7 of the design, and the text it follows from. 
 | Finding from a check that only reports | Allowed after a reviewer has answered it; a breach is stopped | 010, "Findings" |
 | Old breach that the change does not touch, in the baseline | Allowed | 010, "Waiver and baseline" |
 | Old breach that is not in the baseline yet | Allowed once a reviewer or a check confirms that `main` has it and the owner approves the entry, in the same change | GOV-EXC-008, "Later entries" and "Which entries count" |
-| The project has an exposed secret or missing authorization | Stopped, except for the work that fixes it or creates the baseline, conventions record or first status | GOV-EXC-008, "Never in a baseline" |
+| The project has an exposed secret or missing authorization | Stopped, except for the work that fixes it or creates the baseline, conventions record or first status | GOV-EXC-008, "Never in a baseline"; 010, "Work that may go first" |
 | Valid waiver | Allowed, and counted. Expired: stopped | 010, "Waiver and baseline"; GOV-EXC-003 |
 | LIGHT change | The owner's one answer to the diff covers the review rows | K084, LIGHT |
 | **New:** a result due at a later step | Allowed, and listed as due | 010, "When it is due" |
-| **New:** the project has no approved baseline, conventions record or first status yet | Stopped, except for the work that creates them or fixes an exposed secret or missing authorization | GOV-EXC-008, "Before other work" (REQ-ENF-021) |
+| **New:** the project has no approved baseline, conventions record or first status yet | Stopped, except for the work that creates them or fixes an exposed secret or missing authorization | GOV-EXC-008, "Before other work" (REQ-ENF-021); 010, "Work that may go first" |
 | **New:** a record cannot be read, or one that is named is missing | Stopped | GOV-DOD-011, "What never goes away by itself" |
 
 ## 11. Rows for the rule map, and the mechanism of the new rules
@@ -379,7 +381,7 @@ Each row of the table in section 7 of the design, and the text it follows from. 
 | GOV-DOD-010, 011, 012 | `every-change` | Automatic check | Independent review | Before done | Tool run, review answer | Owner only | No check, until TASK-ENF-016 |
 | GOV-EXC-008 | `every-change` | Automatic check | Independent review, owner approval | Before done | Tool run, review answer, approval | Owner only | No check, until TASK-ENF-017 |
 
-A new mandatory rule needs a mechanism (K001 section 3.2). Until the check exists, the reviewer answers. In a project that is not connected, the rules are NOT_APPLICABLE.
+A new mandatory rule needs a mechanism (K001 section 3.2). Until the check exists, the reviewer answers. In a project that is not connected, the rules are NOT_APPLICABLE. GOV-EXC-008 is also NOT_APPLICABLE to a change that leaves the baseline as it is, once "Before other work" is met.
 
 | Rule | Question |
 |---|---|
@@ -433,3 +435,4 @@ The approval of these texts gets its own record. TASK-ENF-015 applies V1 to V6 e
 | Round | Reviewer | Outcome |
 |---|---|---|
 | 1, 2026-12-30, at c94a589 | Independent read-only agent session, top tier (CQ-REVIEW-007) | Request changes, general and security: 17 blocking findings. All are worked in here. The main change: connected projects get rules of their own, and GOV-DOD-007 and 008 keep their duties for every other project |
+| 2, 2026-12-30, at 0384953 | The same reviewer | Request changes, general and security: 10 blocking sentences, no earlier finding left open. All are worked in here |
