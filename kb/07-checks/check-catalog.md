@@ -6,12 +6,12 @@ domains: [GOV, CICD, QA]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.23.0
+version: 2.24.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K011, K012, K013, K015, K048]
 related: [K056, K062, K111, K045, K025]
-sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128]
+sources: [discovery/consolidation-plan.md §6, discovery/w6-pilot-report.md, C233, decision-log D-75, decision-log D-80, decision-log D-84, decision-log D-85, decision-log D-87, decision-log D-104, decision-log D-108, decision-log D-112, decision-log D-113, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-121, decision-log D-122, decision-log D-123, decision-log D-124, decision-log D-125, decision-log D-128, decision-log D-130]
 supersedes: []
 ---
 
@@ -139,7 +139,7 @@ The modes below are the harness's assessment modes. A project's own merge gate f
 | CHK-DESIGN-TOKENS | UX-DS-003 | — (new, D-73) | Report-only | `design.md lint` (`@google/design.md`, K111) on the project's DESIGN.md where it exists; exit 1 is a finding. Not applicable where the project keeps tokens in another source (D-73) | — |
 | CHK-LOG-SENSITIVE | SEC-LOG-001 | Not run | Report-only | `check_project.py`: stored test runs (`docs/test-runs`, K016); secret patterns (including LLM provider API keys, D-69) FAIL, personal data (email, card number by Luhn, OS username in paths) WARN. First run: 22 pilot 3 run files, 2 true positives (OS username in stack traces, also noted by that pilot's verifier); 10 false positives (package versions read as emails) fixed before recording. Pilot 4: 4 matches in stage-B run files, all TP by user triage (OS username in home-directory paths) | — |
 | CHK-DIFF-HYGIENE | GOV-PRIN-014, GOV-PRIN-003 | — (new, D-71) | Report-only, WARN only | `check_project.py --diff-base`: files whose mode changed, and text files that gained CRLF line endings, in the committed changes. CRLF that `core.autocrlf` converts on commit never reaches a blob and is not reported | — |
-| CHK-RULE-REPORT | — | — (new, D-123) | Report-only | `rule_report.py [--base]`: lists the mandatory rules that apply to a project or a change, from `kb/policy/`, with the state of each linked check; the technologies without a profile; the triggers not raised; and the paths no pattern explains. It reads no results and proves no rule, so no rule names it. Its patterns come from judgement and can miss a trigger. It reads the same evidence and record files as documents as CHK-REPORT-ATTACHED does, so their words raise only the triggers that read text documents | — |
+| CHK-RULE-REPORT | — | — (new, D-123) | Report-only | `rule_report.py [--base]`: lists the mandatory rules that apply to a project or a change, from `kb/policy/`, with the state of each linked check; the technologies without a profile; the triggers not raised; the paths no pattern explains; and one row for each raised trigger with its marked rules (GOV-DOD-007), which says whether the words that raised it are within 3 lines of changed text. What cannot be compared, including text with letters that cannot be read exactly, counts as changed. It compares lines, so code that moves past an unchanged sign-in line is not seen as touching it; the reviewer looks for that. No rule is left out of the report for that reason. It reads no results and proves no rule, so no rule names it. Its patterns come from judgement and can miss a trigger. It reads the same evidence and record files as documents as CHK-REPORT-ATTACHED does, so their words raise only the triggers that read text documents | — |
 | CHK-SRC-INVISIBLE | GOV-PRIN-011 | — (new, D-77) | Report-only, WARN only | `check_project.py`: tracked text files with raw bidirectional-control, zero-width or NUL characters; reports file, line and code point, never the line. Intended characters are written as escapes | — |
 | CHK-DEAD-CANDIDATES | CQ-DEAD-002 | Not run | Never blocking | Candidates only (§6.1) | — |
 | CHK-DUPLICATION | CQ-QUAL-003, CQ-QUAL-007 | — (new, D-112) | Report-only, permanently | Not implemented by the harness: runs the project's own duplication tool (K111) where it has one. Results are candidates; CQ-QUAL-007 decides whether copies should be merged | Not built |
