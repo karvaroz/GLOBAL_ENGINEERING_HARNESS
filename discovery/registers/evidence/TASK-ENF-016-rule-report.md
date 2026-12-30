@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `0303f51d4c9f` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
+Compared with commit `80d01902ceb2` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 16 changed files.
 
 ## Technologies
 
@@ -138,7 +138,7 @@ None.
 
 ## Rules that apply, by area
 
-266 of 467 mandatory rules apply.
+266 of 468 mandatory rules apply.
 
 | Area | Rules | No check | Reports only | Can block |
 |---|---|---|---|---|
