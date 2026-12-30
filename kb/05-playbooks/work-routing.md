@@ -6,12 +6,12 @@ domains: [GOV, AI-ORCH]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 7.0.1
+version: 8.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010, K011, K012, K013, K014, K088, K090, K091, K093]
 related: [K000, K056, K115, K027, K053, K070, K071, K072, K073, K074, K075, K076, K077, K078, K079, K080, K082, K083, K085]
-sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124]
+sources: [discovery/workflow-routing-p0-pack.md, discovery/knowledge-architecture.md §6, decision-log D-109, decision-log D-110, decision-log D-114, decision-log D-116, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-127]
 supersedes: []
 ---
 
@@ -148,14 +148,14 @@ Load only the rows that apply. Several usually do. A facet applies when the chan
 
 | Facet | It applies when the work touches | Documents |
 |---|---|---|
-| `ui` | Screens, components, styles or interface text | K043, K044; also K112 when a layout or component is chosen |
-| `api` | Endpoints, contracts or untrusted input | K040, K035 |
-| `data` | Tables, migrations, queries or access policies | K041, K034 |
+| `ui` | Screens, components, styles or interface text | K043, K044, K059; also K112 when a layout or component is chosen |
+| `api` | Endpoints, contracts or untrusted input | K040, K035; also K059 for dates and times |
+| `data` | Tables, migrations, queries or access policies | K041, K034; also K059 for dates and times |
 | `auth` | Sign-in, sessions, roles or permissions | K032, K033, K034 |
 | `personal-data` | Personal or sensitive data, including uploaded files | K050, K036, K056; also K115 for Colombia |
 | `legal` | Published legal texts, consent, sales or subscriptions, promotional messages, trackers, ownership of code or assets, or a new country | K056, K050; also K115 for Colombia |
 | `integration` | A third-party service or webhook | K038, K049, K052 |
-| `backend` | Jobs, queues, server functions or money | K055, K038 |
+| `backend` | Jobs, queues, server functions or money | K055, K038; also K059 for dates, times and text sent to people |
 | `performance` | Speed, load or capacity as a goal | K046 |
 | `ai` | A model or agent feature; or agent instructions, skills or tool permissions | K054 |
 | `delivery` | CI, hosting, deployment or monitoring | K048, K049, K026, K047 |

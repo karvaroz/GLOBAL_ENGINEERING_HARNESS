@@ -1,1 +1,6 @@
 rule_id,review_question,gap_approval,gap_task,gap_date
+CQ-CONV-002,For each `review` entry that covers a changed file: does it follow it? Name the file,,,
+ARC-DES-013,"Does the change add an import between modules that the module record does not allow, a cycle, or code outside every recorded module? Name the file",,,
+BE-ENG-002,"Which class of the strategy does each new or changed error path belong to, and does it return and log what that class says?",,,
+UX-I18N-002,"For each new or changed date or time field: is it a moment, a date or a local appointment, and does its type fit?",,,
+UX-I18N-004,"Are there joined messages, or new texts missing in a recorded language?",,,

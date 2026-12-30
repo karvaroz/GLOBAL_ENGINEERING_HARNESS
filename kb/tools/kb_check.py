@@ -225,7 +225,7 @@ def conditional_context_problems(did, body, known):
 
 def unreachable_standards(entries, bodies):
     """Approved lifecycle documents and standards (layers 2 and 3) that no playbook loads, through its
-    depends_on closure or a Conditional context row. entries: {id: (path, status, scope, depends_on)}.
+    depends_on closure, a Conditional context row or a facet of K084. entries: {id: (path, status, scope, depends_on)}.
     Technology profiles are selected from the detected stack (GOV-PROF-001), so they are not checked. K080 is no
     route: it loads almost every standard in order to adopt it."""
     seen = set()
@@ -238,7 +238,8 @@ def unreachable_standards(entries, bodies):
             if k not in seen:
                 seen.add(k)
                 todo += entries.get(k, ('', '', '', []))[3]
-        m = re.search(r'^## Conditional context[ \t]*\n(.*?)(?=^## |\Z)', bodies.get(path, ''), re.S | re.M)
+        heading = '### Facets' if did == 'K084' else '## Conditional context'  # K082 sends the reader to the facets of K084
+        m = re.search('^' + heading + r'[ \t]*\n(.*?)(?=^##|\Z)', bodies.get(path, ''), re.S | re.M)
         for row in (m.group(1).splitlines() if m else []):
             cells = row.strip().strip('|').split('|')
             if row.lstrip().startswith('|') and len(cells) > 1:

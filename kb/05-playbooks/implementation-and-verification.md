@@ -6,12 +6,12 @@ domains: [GOV, AI-VERIFY, QA, CQ]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 9.0.0
+version: 10.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010, K011, K012, K013, K014, K016, K024, K025, K045, K053, K088, K091, K092]
 related: [K061, K099, K100, K081, K043, K044, K079, K055, K046, K049, K084]
-sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-114, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130]
+sources: [discovery/pilot-2-report.md, discovery/pilot-3-report.md, discovery/k082-implementation-playbook-draft.md, decision-log D-47, decision-log D-48, decision-log D-49, decision-log D-71, decision-log D-74, decision-log D-80, decision-log D-104, decision-log D-105, decision-log D-106, decision-log D-109, decision-log D-114, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-127]
 supersedes: []
 ---
 
@@ -117,7 +117,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 
 ### Implementer
 
-1. **Check the approval** is unexpired and names the task. Stop otherwise. Load the documents for the task's facets (Conditional context).
+1. **Check the approval** is unexpired and names the task. Stop otherwise. Load the documents for the task's facets (Conditional context). Read the project's conventions record. When a FEATURE or REFACTOR task finds none, stop and propose the task that creates it (CQ-CONV-001).
 2. **Plan batches.** Before each batch, write what it changes and why (GOV-PRIN-004) in the run log under `evidence_dir`.
 3. **Red.** Add the regression test (QA-STRAT-007). Run it against the unchanged code and store the failing output as a run (`RUN-<YYYY-MM-DD>-<nn>`, K016). Do not commit a failing test on its own *(guidance)*. For a FEATURE, derive the tests from the acceptance criteria (QA-STRAT-008), including the failure and access cases; they are written with the change and need no failing run first.
 4. **Green.** Make the change. For an interface change other than static text, capture the existing screens before the first edit, build from the approved design, then render, compare and fix as UX-UI-016 asks, in at most three rounds unless the task sets another limit (AI-LLMSEC-009). Rerun the test and the suites the approval names, storing each output as a run. Each batch also runs every check of the project's merge gate that needs no running services (tests, lint, types, build, static and security analysis), not a subset (GOV-PRIN-004, D-77); checks that need services run at least before review.
@@ -133,7 +133,7 @@ This playbook applies the rules below. Their text lives only in the referenced s
 ### Verifier (a different session)
 
 1. **Check independence.** Your `session_id` is not in the task's `authors`, and you have not seen the author's context. One non-author session may do both review and verification (GOV-VOC-005).
-2. **Review** the change (K024), including the security pass. When the CI platform cannot run, follow CQ-REVIEW-010.
+2. **Review** the change (K024), including the security pass. When the CI platform cannot run, follow CQ-REVIEW-010. Answer the conventions that the record marks `review` for the changed files (CQ-CONV-002).
 3. **Reproduce "fails before"** without changing code: run the committed test against the previous revision in a throwaway environment, then store the output as a run. Method (D-61): a throwaway worktree of the commit before the fix, **outside the project tree** and in a location the approval names, with the project's dependencies available there (installed, or linked from the project worktree when the dependency files are unchanged); copy the new tests in, run only the test command, then remove the throwaway worktree. The throwaway worktree is recorded in the run's manifest when it is created (AI-ORCH-008), so Finalize can confirm it is gone. A test file that fails to load is not a "fails before": the run must show the new tests themselves failing.
 4. **Verify** (K025): rerun the tests and suites, check every acceptance criterion, check the result against the user's original request, and compare the changed files with the approval. When the task builds or changes an application, answer the K058 condition of each "result must pass" rule that applies, and confirm that the analysis of each other marked rule is complete, by rule ID and with the evidence. Confirm the reason for each marked rule that was left out, and check that the results file lists every rule whose result is not PASSED. Run the report of applicable rules again on the commit under review, compare it with the author's, and confirm the answers to its open points (GOV-DOD-009). For a UI task, also apply UX-UI-009 and UX-A11Y-002. Unless only static text changes, also apply UX-UI-013, with the K079 default rubric where the project has no criteria of its own, and record the round outcome (K079 Roles). For that round, make your own captures; the implementer's are a claim to check, not evidence. When you cannot render the screens, ask the approver for captures of the changed commit; without them the round is BLOCKED and the task is not VERIFIED. Never update a visual-regression baseline (UX-UI-014).
 5. **Decide**, recording `review_outcome` and `verification_outcome` and adding your `session_id` to `reviewers`:

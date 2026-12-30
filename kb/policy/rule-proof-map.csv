@@ -211,7 +211,7 @@ ARC-DES-010,MUST,K030,architecture-and-system-design,new-system-or-module,indepe
 ARC-DES-011,MUST,K030,architecture-and-system-design,new-system-or-module or data or api or auth or significant-decision,validated record,independent review,record + review answer,before design approval,owner only,"listed, not built",CHK-DESIGN-CONSISTENT,define required fields and validate,
 ARC-DES-012,MUST,K030,architecture-and-system-design,data or integration or backend or money,independent review,validated record,review answer + record,before design approval,waiver,no check,,add to the reviewer checklist,
 ARC-DES-007,SHOULD,K030,architecture-and-system-design,every-change,automatic check,,tool run,before done,deviation: reviewer,no check,,build the check,
-ARC-DES-013,SHOULD,K030,architecture-and-system-design,every-change,automatic check,validated record,tool run + record,before done,deviation: reviewer,"listed, not built",CHK-DEP-BOUNDARIES,build the check,
+ARC-DES-013,MUST,K030,architecture-and-system-design,every-change,automatic check,validated record + independent review,tool run + record + review answer,before done,waiver,"listed, not built",CHK-DEP-BOUNDARIES,build the check,
 BE-ENG-001,MUST,K055,backend-engineering,backend,independent review,,review answer,before done,waiver,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 BE-ENG-003,MUST,K055,backend-engineering,backend or integration or api,executed test,independent review,test run + review answer,before done,waiver,no check,,define the test; verifier runs it,
 BE-ENG-004,MUST,K055,backend-engineering,backend,executed test,independent review,test run + review answer,before done,waiver,no check,,define the test; verifier runs it,
@@ -220,7 +220,7 @@ BE-MONEY-001,MUST,K055,backend-engineering,money,independent review,automatic ch
 BE-MONEY-002,MUST,K055,backend-engineering,money,executed test,independent review,test run + review answer,before done,waiver,no check,,define the test; verifier runs it,
 BE-MONEY-003,MUST,K055,backend-engineering,money,executed test,independent review,test run + review answer,before done,waiver,no check,,define the test; verifier runs it,
 BE-MONEY-004,MUST,K055,backend-engineering,money,validated record,executed test,record + test run,before release,waiver,no check,,define required fields and validate,
-BE-ENG-002,SHOULD,K055,backend-engineering,backend or api,independent review,validated record,review answer + record,before done,deviation: reviewer,no check,,add to the reviewer checklist,
+BE-ENG-002,MUST,K055,backend-engineering,backend or api,independent review,validated record,review answer + record,before done,waiver,no check,,add to the reviewer checklist,
 BE-ENG-005,SHOULD,K055,backend-engineering,backend or performance or new-infrastructure or ui or stack:nextjs,validated record,,record,before done,deviation: reviewer,no check,,define required fields and validate,
 BE-ENG-007,SHOULD,K055,backend-engineering,backend or performance or api or data or new-infrastructure or new-system-or-module,executed test,validated record,test run + record,before done,deviation: reviewer and owner,no check,,define the test; verifier runs it,
 CICD-PIPE-001,MUST,K048,ci-cd-and-automation,delivery,automatic check,,tool run,before done,waiver,no check,,build the check,
@@ -239,6 +239,8 @@ CQ-QUAL-004,MUST,K031,code-quality-and-maintainability,delivery,automatic check,
 CQ-QUAL-005,MUST,K031,code-quality-and-maintainability,delivery,independent review,,review answer,before done,waiver,no check,,add to the reviewer checklist,
 CQ-QUAL-006,MUST,K031,code-quality-and-maintainability,every-change,independent review,,review answer,before done,waiver,no check,,add to the reviewer checklist,
 CQ-QUAL-007,MUST,K031,code-quality-and-maintainability,assessment,independent review,,review answer,before a report is accepted,waiver,"listed, not built",CHK-COMPLEXITY CHK-DUPLICATION,add to the reviewer checklist,
+CQ-CONV-001,MUST,K031,code-quality-and-maintainability,project-setup or new-behaviour or refactor,validated record,owner approval,record + approval,before work starts,owner only,"listed, not built",CHK-CONVENTIONS-RECORD,build the check,
+CQ-CONV-002,MUST,K031,code-quality-and-maintainability,every-change,automatic check,independent review,tool run + review answer,before done,waiver,follows project CI,CHK-DEP-BOUNDARIES CHK-LINT-FORMAT-TYPES,gateway runs it itself,
 CQ-DEAD-001,MUST,K031,code-quality-and-maintainability,dead-code,independent review,,review answer,before a report is accepted,waiver,no check,,add to the reviewer checklist,
 CQ-DEAD-002,MUST,K031,code-quality-and-maintainability,dead-code,independent review,,review answer,before a report is accepted,waiver,"reports only, permanently",CHK-DEAD-CANDIDATES,add to the reviewer checklist,
 CQ-DEAD-003,MUST,K031,code-quality-and-maintainability,dead-code,independent review,,review answer,before a report is accepted,waiver,no check,,add to the reviewer checklist,
@@ -281,6 +283,11 @@ LEGAL-IP-001,MUST,K056,legal-and-regulatory-compliance,legal or new-system-or-mo
 LEGAL-SALE-001,MUST,K056,legal-and-regulatory-compliance,legal,executed test,independent review,test run + review answer,before release,owner only,no check,,define the test; verifier runs it,result must pass
 LEGAL-MKT-001,MUST,K056,legal-and-regulatory-compliance,legal,executed test,independent review,test run + review answer,before done,owner only,no check,,define the test; verifier runs it,
 LEGAL-DOC-002,SHOULD,K056,legal-and-regulatory-compliance,legal or personal-data,validated record,,record,before release,deviation: reviewer and owner,no check,,define required fields and validate,
+UX-I18N-001,MUST,K059,internationalization,project-setup or new-behaviour or refactor,validated record,owner approval,record + approval,before work starts,owner only,"listed, not built",CHK-CONVENTIONS-RECORD,build the check,
+UX-I18N-002,MUST,K059,internationalization,data or ui or api or backend,independent review,executed test,review answer + test run,before done,waiver,no check,,add to the reviewer checklist,
+UX-I18N-003,SHOULD,K059,internationalization,ui or backend,independent review,,review answer,before done,deviation: reviewer,no check,,add to the reviewer checklist,
+UX-I18N-004,MUST,K059,internationalization,several-languages,executed test,independent review,test run + review answer,before done,waiver,no check,,define the test; verifier runs it,
+UX-I18N-005,SHOULD,K059,internationalization,several-languages,independent review,,review answer,before done,deviation: reviewer,no check,,add to the reviewer checklist,
 OBS-MON-001,MUST,K047,observability-and-monitoring,delivery or new-system-or-module,independent review,,review answer,before done,waiver,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 OBS-MON-002,MUST,K047,observability-and-monitoring,delivery,independent review,,review answer,before design approval,waiver,no check,,add to the reviewer checklist,"analysis complete, findings settled"
 OBS-MON-003,MUST,K047,observability-and-monitoring,delivery,independent review,validated record,review answer + record,before design approval,waiver,no check,,add to the reviewer checklist,

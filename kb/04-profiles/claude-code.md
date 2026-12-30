@@ -6,12 +6,12 @@ domains: [AI, AI-SPEND, AI-CLAUDE]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.3.0
+version: 1.4.0
 owner: kb-maintainer
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-30
 depends_on: [K061, K052, K053, K054]
 related: [K111, K012]
-sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, code.claude.com/docs/en/permissions.md, code.claude.com/docs/en/skills.md, support.claude.com/en/articles/12429409, decision-log D-82]
+sources: [decision-log D-76, code.claude.com/docs/en/sub-agents.md, code.claude.com/docs/en/cli-reference.md, code.claude.com/docs/en/costs.md, code.claude.com/docs/en/commands.md, code.claude.com/docs/en/settings-reference.md, code.claude.com/docs/en/model-config.md, code.claude.com/docs/en/plugins/, code.claude.com/docs/en/permissions.md, code.claude.com/docs/en/skills.md, support.claude.com/en/articles/12429409, decision-log D-82, decision-log D-127]
 supersedes: []
 ---
 
@@ -37,6 +37,10 @@ Facts were verified on 2026-12-22 against the pages in `sources`; each rule name
 ## Recommended architecture
 
 NOT_APPLICABLE: Claude Code is the agent runtime, not part of the project's architecture.
+
+## Layout and conventions
+
+NOT_APPLICABLE: AI-INSTR-001 and AI-INSTR-002 say which instruction files exist.
 
 ## Coding standards
 

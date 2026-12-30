@@ -390,6 +390,14 @@
       "status": "written"
     },
     {
+      "id": "K059",
+      "layer": "standard",
+      "layer_order": 3,
+      "path": "03-standards/internationalization.md",
+      "title": "Internationalization",
+      "status": "written"
+    },
+    {
       "id": "K060",
       "layer": "profile",
       "layer_order": 4,

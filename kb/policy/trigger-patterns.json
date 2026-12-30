@@ -426,6 +426,17 @@
     "substantial-ui": {
       "declared_only": "Task field interface_change"
     },
+    "several-languages": {
+      "paths": [
+        "(^|/)(locales?|_locales|i18n|lang|messages|translations|values-[a-z]{2,3}(-r?[a-z]{2,4})?)/",
+        "(^|/)(locales?|i18n|lang|messages|translations)([._-][a-z]{2,3}([_-][a-z]{2,4})?)?\\.[a-z]+$",
+        "\\.(po|arb|resx|strings)$"
+      ],
+      "content": [
+        "[\"']languages[\"']\\s*:\\s*\\[\\s*[\"'][^\"']*[\"']\\s*,"
+      ],
+      "scope": "project"
+    },
     "file-upload": {
       "paths": [
         "(^|[^a-z0-9])(uploads?|uploader|attachments?|dropzone|imports?|storage|buckets?)([^a-z0-9]|$)",

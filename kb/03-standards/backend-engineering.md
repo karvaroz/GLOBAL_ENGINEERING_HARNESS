@@ -6,12 +6,12 @@ domains: [BE]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 3.0.0
+version: 4.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 depends_on: [K010, K038, K040]
 related: [K030, K041, K046, K047, K114, K034, K049]
-sources: [D05 §4, D05 §8, D03 §5, D12 §3D, D12 §3E, discovery/missing-coverage.md GAP-BE, decision-log D-85, decision-log D-105]
+sources: [D05 §4, D05 §8, D03 §5, D12 §3D, D12 §3E, discovery/missing-coverage.md GAP-BE, decision-log D-85, decision-log D-105, decision-log D-127]
 supersedes: []
 ---
 
@@ -61,9 +61,9 @@ Assess backend reliability and asynchronous processing, for the parts that exist
 - **Enforceability:** E-JUDG
 - **Checks:** —
 
-### BE-ENG-002 · SHOULD
+### BE-ENG-002 · MUST
 
-Define one error-handling strategy for the backend and follow it everywhere: how errors are classified (for example invalid input, failed dependency, internal fault), what each class returns to the caller, and what is logged.
+Define one error-handling strategy for the backend: how errors are classified (for example invalid input, failed dependency, internal fault), what each class returns to the caller, and what is logged. New and changed code follows it. An existing backend starts from what most of its code does; older code known to differ is listed as technical debt (CQ-DEBT-001). The conventions record links to the strategy, which exists from the same moment (CQ-CONV-001). A project without a backend marks this rule NOT_APPLICABLE.
 
 - **Concepts:** —
 - **Sources:** D05§4; missing-coverage.md GAP-BE
@@ -72,7 +72,7 @@ Define one error-handling strategy for the backend and follow it everywhere: how
 - **Verification:** Code review (K024) against the documented strategy.
 - **Enforceability:** E-JUDG
 - **Checks:** —
-- **Note:** D05 §4 names "Error handling and reliability" as a standard without content. Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack).
+- **Note:** D05 §4 names "Error handling and reliability" as a standard without content. Approved by Karina Vargas Rios on 2026-11-17 (D-36, W4 batch 2 approval pack). Mandatory since 2026-12-30 (D-127, conventions pack).
 
 ### BE-ENG-003 · MUST
 

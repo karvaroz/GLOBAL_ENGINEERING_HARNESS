@@ -6,12 +6,12 @@ domains: [GOV, GOV-PROF]
 scope: template
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.0.3
+version: 2.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K001, K010, K012, K013]
 related: [K062, K060, K064, K065, K066, K111, K051]
-sources: [C089, D05 §5, decision-log D-14]
+sources: [C089, D05 §5, decision-log D-14, decision-log D-127]
 supersedes: []
 ---
 
@@ -32,6 +32,7 @@ A profile is a KB document (K001) with `layer: profile` and `scope: tech`. Its `
 | Purpose | Which technology, when the profile applies, which standards it implements | Yes |
 | Implements | Table: universal rule ID → profile rule ID(s) that implement or tighten it | Yes |
 | Recommended architecture | Technology-specific architecture guidance | Per GOV-PROF-002 |
+| Layout and conventions | A default for each convention topic (K031) that this technology decides, with its source. Defaults are for new projects; an existing project keeps its own | Per GOV-PROF-002 |
 | Coding standards | Conventions, linters, formatters, type checking | Per GOV-PROF-002 |
 | Security requirements | Technology-specific controls for K032–K039, K054 | Per GOV-PROF-002 |
 | Testing strategy | How K045 applies to this technology | Per GOV-PROF-002 |
@@ -59,7 +60,7 @@ Create a technology profile only for a technology the project actually uses and 
 
 ### GOV-PROF-002 · MUST
 
-Each profile defines its recommended architecture, coding standards, security requirements, testing strategy, performance considerations, recommended tooling, automated checks and compatibility requirements, or marks a section NOT_APPLICABLE with a justification.
+Each profile defines its recommended architecture, layout and conventions, coding standards, security requirements, testing strategy, performance considerations, recommended tooling, automated checks and compatibility requirements, or marks a section NOT_APPLICABLE with a justification.
 
 - **Concepts:** C089
 - **Sources:** D05§5
