@@ -1,0 +1,66 @@
+{
+  "id": "TASK-ENF-018",
+  "title": "Failing record checks stop a merge in this repository",
+  "objective": "A pull request whose harness records break a blocking check cannot be merged, and an old approval that expired does not stop unrelated work",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "K100 calls these checks blocking, but GitHub only showed them as a warning. Switched on without the fix, they would refuse every pull request from 2027-02-01",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-004",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-010"
+  ],
+  "affected_files": [
+    "kb/tools/check_outputs.py",
+    ".github/workflows/kb-check.yml",
+    "kb/07-checks/check-catalog.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md",
+    "docs/qa/requirements-traceability.md",
+    "discovery/blocking-merges-pack.md",
+    "discovery/registers/approvals/APR-ENF-022.json",
+    "discovery/registers/tasks/TASK-ENF-018.json",
+    "discovery/registers/tasks/TASK-ENF-019.json",
+    "discovery/registers/tasks/TASK-ENF-008.json",
+    "discovery/registers/evidence/TASK-ENF-018-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-018-rule-results.md"
+  ],
+  "proposed_solution": "F1 of the proposal: with --diff-base, CHK-APPROVAL-REF fails for an expired approval only when the record of the task is in the change; for other tasks it warns. A missing approval, or one that does not name the task, still fails for every task. When git cannot compare, every task is judged as before. The required job kb-check runs check_outputs.py --strict on pull requests, without continue-on-error.",
+  "acceptance_criteria": [
+    "With --diff-base, a task in the change with an expired approval fails",
+    "With --diff-base, a task outside the change with an expired approval warns, and names the task",
+    "A missing approval, or one that does not name the task, fails in and outside the change",
+    "Without --diff-base, or when git cannot compare, the result is as before",
+    "The records of this repository pass --strict --diff-base for 2027-02-01",
+    "On GitHub, a pull request with a planted broken record fails the job kb-check, and the same pull request without it passes",
+    "The report check still only warns"
+  ],
+  "tests": [
+    "check_outputs.py self-test",
+    "Red first: the self-test fails when an expired approval outside the change still fails",
+    "The ten changes of the proposal, run again",
+    "A run on GitHub with a planted broken record in the pull request of this task, which is then removed"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --registers discovery/registers --strict --diff-base origin/main",
+  "risks": [
+    "A pull request can change the check or the workflow that judges it (ADR-005); the reviewer looks for it",
+    "Editing the record of an old task after its approval expired is refused until the owner extends the approval",
+    "A defect in a record check stops merges; its correction can still be merged, because a pull request runs its own version"
+  ],
+  "regression_risk": "Medium: more pull requests can be refused",
+  "work_status": "IN_PROGRESS",
+  "author": "implementing session 2026-12-29 (brave-maxwell-c83e04)",
+  "authors": [
+    "implementing session 2026-12-29 (brave-maxwell-c83e04)"
+  ],
+  "owner": "implementing agent",
+  "interface_change": "NONE",
+  "design_approval_id": "APR-ENF-014",
+  "approval_id": "APR-ENF-022",
+  "request_ref": "discovery/blocking-merges-pack.md"
+}

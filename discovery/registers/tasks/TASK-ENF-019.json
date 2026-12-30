@@ -1,0 +1,53 @@
+{
+  "id": "TASK-ENF-019",
+  "title": "A missing or outdated report of applicable rules stops a merge in this repository",
+  "objective": "An application change without a complete report that was made for it cannot be merged",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "First check on GOV-DOD-009 that can refuse a change; it follows DESIGN-ENF-002 section 7",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-003",
+    "REQ-ENF-004",
+    "REQ-ENF-010"
+  ],
+  "depends_on": [
+    "TASK-ENF-018"
+  ],
+  "affected_files": [
+    "kb/tools/check_outputs.py",
+    ".github/workflows/kb-check.yml",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/05-playbooks/implementation-and-verification.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "F2, F3 and step 2 of the proposal: a task that has not started needs no report and covers no file; a check that cannot finish fails; CHK-REPORT-ATTACHED becomes blocking.",
+  "acceptance_criteria": [
+    "Every row of section 4 of the proposal gives the result of its Step 2 column",
+    "A planned task in the change gives no failure, and does not cover a changed application file",
+    "A crash, a time limit and a comparison that is not possible fail the job",
+    "Step 1 has run on at least three real pull requests, every result is triaged, and the owner accepted the new counts before the switch",
+    "The first run on this repository is green"
+  ],
+  "tests": [
+    "check_outputs.py self-test, with a planted fault for every row",
+    "The changes of the proposal and those since, run again"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "It stops omissions, not a determined bypass (ADR-005)",
+    "It does not judge whether an answer is right"
+  ],
+  "regression_risk": "Medium: more pull requests can be refused",
+  "work_status": "NOT_STARTED",
+  "owner": "implementing agent",
+  "interface_change": "NONE",
+  "design_approval_id": "APR-ENF-014",
+  "approval_id": "APR-ENF-022",
+  "request_ref": "discovery/blocking-merges-pack.md"
+}

@@ -2455,3 +2455,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Order of work | After a rule, version, map row, K100 row, K084 track or criterion changes, the generator is run again (K001 section 3.2) |
 | Versions | K001 1.3.0, K100 2.26.0 (MINOR) |
 | Limits | An entry shows how a rule is meant to be proved, not that it is met. The check cannot tell a good review question from a poor one, or whether the owner gave the approval that a gap names: reviewers read those rows. An existing mandatory rule that is rewritten under its old ID needs no new mechanism, only a new index. Text between two fields of a rule, a made-up field, and an indented criterion after an empty line are not seen. "Failure" says what the rules ask for; `check_state` says whether a program can stop anything. **Nothing new is enforced on an application** |
+
+## D-NEXT — Failing record checks stop a merge in this repository (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/blocking-merges-pack.md`, DESIGN-ENF-001 step C, `TASK-ENF-018` · **Decision:** "Build both steps", with the line "Until 31 Jan 2027, B1 to B4: two pull requests, step 1 first; I ask before each merge" (APR-ENF-022).
+
+| Item | Done |
+|---|---|
+| GitHub | The required job `kb-check` runs `check_outputs.py --strict` on each pull request. K100 already called these checks blocking; GitHub only showed the report check, as a warning. No GitHub setting changed |
+| Defect fixed first | CHK-APPROVAL-REF compared every approval with today. From 2027-02-01 it would have refused every pull request, because of tasks that were merged long before. With `--diff-base`, an expired approval now fails only for a task whose record is in the change; for others it warns. A missing approval, or one that does not name the task, still fails for every task |
+| Measured | The last nine merges and pull request 24: the record checks would have stopped none |
+| Not changed | CHK-REPORT-ATTACHED still only warns. TASK-ENF-019 changes that, after at least three real pull requests with this step and the owner's acceptance of the new counts |
+| Correction | TASK-ENF-008, item U4, now names the commits at which its reviewer ran the planted faults |
+| Versions | K100 2.27.0 (MINOR) |
+| Limits | A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005): this stops mistakes, not a determined bypass. Work whose task record is left out of the change gets only a warning. Correcting the record of an old task needs an approval that is still valid. **Nothing new is enforced on an application** |
