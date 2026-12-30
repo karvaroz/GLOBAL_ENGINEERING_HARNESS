@@ -2325,15 +2325,16 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 
 | Item | Done |
 |---|---|
-| Evidence files | Pictures, video, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv` and `.har` under the top-level `docs/` folder count as documents, for the check and for the report. The list is in one place, `project_common.py` |
+| Evidence files | Pictures, video, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv` and `.har` under the top-level `docs/` folder count as documents, for the check and for the report. The list is in one place, `project_common.py`. `requirements*.txt`, `constraints*.txt` and `CMakeLists.txt` stay application files, because programs are built from them |
 | Records | The report reads data files in `docs/registers/` as records. Their words raise only the triggers that read text documents |
 | Outdated instructions | `gen_adapters.py --stale DIR` compares the rules in a project's `AGENTS.md` with the current ones and tests the harness files it names. It prints one line or nothing, never text of the project, and writes nothing |
 | Session start | One command added to the owner's user-level settings after this merge. It is outside this repository |
 | Left open by D-125 | The message says "not current, or not compared with a change". The missing tests are added |
-| Added while building | In a linked worktree, relative paths are judged from the main folder, and not at all when git cannot read the worktree. Without this, every worktree gave a false line |
+| Added while building | In a linked worktree, relative paths are judged from the main folder, and not at all when git cannot read the worktree. Without this, every worktree gave a false line. A file that is not a regular text file of at most 2 million characters, or any error, gives a line that says the rules were not compared |
+| First review | At `a5b3ca2`: changes requested, general and security. (1) `docs/requirements.txt` and `docs/CMakeLists.txt` counted as documents, beyond the stated limit. (2) The results named a test for an unreadable file that did not exist. (3) `--stale` read a device without end and stopped on a control character in a path. All corrected, with tests |
 | Trial after building | The 24 changes, run again in temporary copies: the rule lists equal those of the proposal. Three differ from D-125, most in a deployment change (30 to 17 marked rules). On the project with task records, "no task covers" stays on the 6 changes with a real gap |
-| Tests | Self-tests of the three programs. 134 faults planted in copies, all caught: 54 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
+| Tests | Self-tests of the three programs. 153 faults planted in copies, all caught: 73 new, 80 from D-125; five of the old list no longer fit the code and have a new form. The list is in `TASK-ENF-007-planted-faults.json` |
 | Versions | K100 2.23.0 (MINOR) |
 | Known false warning | CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes |
-| Limits | A picture or text file that a website publishes from `docs/` is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
+| Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |

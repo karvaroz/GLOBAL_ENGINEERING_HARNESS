@@ -505,16 +505,6 @@
   },
   {
    "file": "project_common",
-   "old": "(path.startswith('docs/') and path.endswith(EVIDENCE_TYPES))",
-   "new": "path.startswith('docs/')"
-  },
-  {
-   "file": "project_common",
-   "old": "(path.startswith('docs/') and path.endswith(EVIDENCE_TYPES))",
-   "new": "(path.startswith('docs/') and path.endswith(RECORD_TYPES))"
-  },
-  {
-   "file": "project_common",
    "old": " and path.endswith(RECORD_TYPES))",
    "new": ")"
   },
@@ -650,16 +640,6 @@
   },
   {
    "file": "gen_adapters",
-   "old": "os.path.expanduser(f))) for p in places",
-   "new": "f)) for p in places"
-  },
-  {
-   "file": "gen_adapters",
-   "old": "os.path.expanduser(f))) for p in places",
-   "new": "'x' + f)) for p in places"
-  },
-  {
-   "file": "gen_adapters",
    "old": "        places = [project, os.path.dirname(common.strip())] if common else []\n",
    "new": "        pass\n"
   },
@@ -669,9 +649,124 @@
    "new": "os.path.dirname((common or '').strip())]"
   },
   {
+   "file": "project_common",
+   "old": " and not BUILD_FILES.search(path)",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "requirements|constraints",
+   "new": "constraints"
+  },
+  {
+   "file": "project_common",
+   "old": "|cmakelists",
+   "new": ""
+  },
+  {
+   "file": "project_common",
+   "old": "(?:^|/)(?:req",
+   "new": "^(?:req"
+  },
+  {
+   "file": "project_common",
+   "old": "(path.startswith('docs/') and path.endswith(EVIDENCE_TYPES) and",
+   "new": "(path.startswith('docs/') and"
+  },
+  {
+   "file": "project_common",
+   "old": "(path.startswith('docs/') and path.endswith(EVIDENCE_TYPES) and",
+   "new": "(path.startswith('docs/') and path.endswith(RECORD_TYPES) and"
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith('docs/') and path.endswith(EV",
+   "new": "'docs/' in path and path.endswith(EV"
+  },
+  {
+   "file": "project_common",
+   "old": ", '.webm')",
+   "new": ")"
+  },
+  {
+   "file": "project_common",
+   "old": "EVIDENCE_TYPES = (",
+   "new": "EVIDENCE_TYPES = ('.css', "
+  },
+  {
+   "file": "project_common",
+   "old": "EVIDENCE_TYPES = (",
+   "new": "EVIDENCE_TYPES = ('.xml', "
+  },
+  {
+   "file": "project_common",
+   "old": "path.startswith(registers.lower()",
+   "new": "path.startswith('docs/registers'.lower()"
+  },
+  {
    "file": "gen_adapters",
-   "old": "    if a.stale:\n        line = stale(a.stale)\n        if line:\n            print(line)\n        return 0\n",
-   "new": "    if a.stale:\n        return 1\n"
+   "old": "        if not os.path.isfile(path):  # a device or a pipe has no end\n            raise OSError(path)\n",
+   "new": ""
+  },
+  {
+   "file": "gen_adapters",
+   "old": "        if len(text) > MAX_BYTES:\n            raise OSError(path)\n",
+   "new": ""
+  },
+  {
+   "file": "gen_adapters",
+   "old": "(OSError, UnicodeDecodeError):\n        return 'HARNESS",
+   "new": "OSError:\n        return 'HARNESS"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "(places or os.path.isabs(full[f]))",
+   "new": "places"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "(places or os.path.isabs(full[f]))",
+   "new": "True"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "a.stale is not None",
+   "new": "a.stale"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "except (Exception, SystemExit) as e",
+   "new": "except Exception as e"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "            print(line)\n        return 0\n    if a.glob",
+   "new": "            pass\n        return 0\n    if a.glob"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "text.split(BEGIN, 1)[1].partition(END)",
+   "new": "text.rsplit(BEGIN, 1)[1].partition(END)"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "{len(gone)} of the {len(files)}",
+   "new": "{len(files)} of the {len(gone)}"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "os.path.expanduser(f) for f in files}",
+   "new": "f for f in files}"
+  },
+  {
+   "file": "gen_adapters",
+   "old": " if gone else []\n",
+   "new": "\n"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "for p in places or [project])]",
+   "new": "for p in places)]"
   }
  ]
 }

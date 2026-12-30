@@ -1522,11 +1522,14 @@ def rule_report_self_test():
         case('a task from before the rule, no base', 'N/A', base=None, task={'approval_id': 'APR-OLD', 'evidence': [], 'dod': []})
         case('a task from before the rule beside the task of the change', 'PASS', 'TASK-1', records=second(approval_id='APR-OLD', affected_files=['app/pay.py'], evidence=[]))
         case('screenshots and data after the report', 'PASS', after=[{f'docs/registers/evidence/a.{t}': 'x\n' for t in ('png', 'jsonl', 'yml', 'pdf', 'html', 'har', 'mp4')}])
-        proof = [f'docs/reviews/1/A.{t}' for t in ('png', 'JPG', 'svg', 'mp4', 'pdf', 'txt', 'log', 'csv', 'tsv', 'har')]
+        proof = [f'docs/reviews/1/A.{t}' for t in ('png', 'JPG', 'svg', 'mp4', 'webm', 'pdf', 'txt', 'log', 'csv', 'tsv', 'har')]
         case('evidence under docs after the report', 'PASS', after=[{p: 'x\n' for p in proof}])
         case('only evidence under docs', 'N/A', change={p: 'x\n' for p in proof}, task=False, text=None)
-        for p in ('docs/app.js', 'docs/index.html', 'docs/site.yml', 'docs/package.json', 'web/docs/a.png', 'docs2/a.txt', 'public/a.png', 'docs/registers2/a.json'):
+        for p in ('docs/app.js', 'docs/index.html', 'docs/site.yml', 'docs/package.json', 'web/docs/a.png', 'docs2/a.txt', 'public/a.png', 'docs/registers2/a.json',
+                  'docs/a.css', 'docs/a.xml', 'docs/requirements.txt', 'docs/x/Requirements-dev.txt', 'docs/constraints.txt', 'docs/CMakeLists.txt'):
             case(f'{p} is not evidence', 'WARN', 'no task', p, change={p: 'x\n'}, task=False, text=None)
+        if not (is_record('own/reg/a.json', 'own/reg/') and is_record('docs/registers/requirements.txt')) or is_record('own/reg/a.json') or is_record('own/reg/a.py', 'own/reg'):
+            problems.append('rule report: the register folder that was given is not used')
         case('an audit', 'N/A', base=None, task={'type': 'AUDIT', 'evidence': []})
         case('not started, no base', 'N/A', base=None, task={'work_status': 'READY', 'evidence': [], 'dod': []})
         case('not an application, with a reason', 'PASS', 'by its own record', 'TASK-1', text=None, task=u13('NOT_APPLICABLE', justification='data of a design document'))

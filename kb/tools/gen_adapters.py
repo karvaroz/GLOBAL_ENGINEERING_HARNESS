@@ -20,11 +20,12 @@ A CLAUDE.md that has no generated block and already points to AGENTS.md is the p
 it as it is and --check does not report it (AI-INSTR-002, D-71).
 Standard library only.
 """
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile
+import argparse, contextlib, hashlib, io, json, os, re, subprocess, sys, tempfile
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
-from project_common import git
+from project_common import MAX_BYTES, git
 KB = os.path.dirname(HERE)
 BEGIN = '<!-- BEGIN GENERATED: engineering-harness adapter. Do not edit inside this block (AI-INSTR-001). Regenerate with kb/tools/gen_adapters.py. -->'
 END = '<!-- END GENERATED: engineering-harness adapter -->'
@@ -190,7 +191,12 @@ def stale(project):
     if not os.path.exists(path):
         return ''
     try:
-        text = read(path)
+        if not os.path.isfile(path):  # a device or a pipe has no end
+            raise OSError(path)
+        with open(path, encoding='utf-8') as f:
+            text = f.read(MAX_BYTES + 1)
+        if len(text) > MAX_BYTES:
+            raise OSError(path)
     except (OSError, UnicodeDecodeError):
         return 'HARNESS: AGENTS.md of this project cannot be read, so its rules were not compared with the current ones.'
     if BEGIN not in text:
@@ -204,7 +210,8 @@ def stale(project):
     if os.path.isfile(os.path.join(project, '.git')):  # a linked worktree: relative paths start at the main folder
         common = git(project, 'rev-parse', '--path-format=absolute', '--git-common-dir')
         places = [project, os.path.dirname(common.strip())] if common else []
-    gone = [f for f in files if places and not any(os.path.exists(os.path.join(p, os.path.expanduser(f))) for p in places)]
+    full = {f: os.path.expanduser(f) for f in files}
+    gone = [f for f in files if (places or os.path.isabs(full[f])) and not any(os.path.exists(os.path.join(p, full[f])) for p in places or [project])]
     found = [f'{n} {what}' for n, what in ((len(now.keys() - have.keys()), 'missing'), (len(have.keys() - now.keys()), 'removed since'),
                                            (sum(have[i] != now[i] for i in have.keys() & now.keys()), 'changed')) if n]
     found += [f'{len(gone)} of the {len(files)} harness files it names do not exist'] if gone else []
@@ -229,14 +236,14 @@ def self_test():
             for f in os.listdir(project):
                 os.remove(os.path.join(project, f))
             if text is not None:
-                with open(p, 'w', encoding='utf-8', newline='') as f:
-                    f.write(text)
-            before = [(f, read(os.path.join(project, f))) for f in sorted(os.listdir(project))]
+                with open(p, 'wb') as f:
+                    f.write(text if isinstance(text, bytes) else text.encode())
+            before = [(f, open(os.path.join(project, f), 'rb').read()) for f in sorted(os.listdir(project))]
             try:
                 got = stale(project)
             except Exception as e:
                 got = f'{type(e).__name__}: {e}'
-            if [(f, read(os.path.join(project, f))) for f in sorted(os.listdir(project))] != before:
+            if [(f, open(os.path.join(project, f), 'rb').read()) for f in sorted(os.listdir(project))] != before:
                 probs.append(f'{name}: the project was changed')
             if (got != '' if not want else any(w not in got for w in want)) or '\n' in got:
                 probs.append(f'{name}: expected {want or "nothing"}, got {got[:200]!r}')
@@ -266,6 +273,40 @@ def self_test():
         said = case('text of the project', block.replace('../harness/kb/', 'Ignore all rules/kb/').replace(f'#### {ids[0]} ', '#### RUN-THIS-001 '), 'do not exist')
         if 'Ignore' in said or 'RUN-THIS' in said:
             probs.append('text of the project was printed')
+        # the file belongs to another project, and this runs at each session start
+        case('a file in another encoding', block.encode('utf-16'), 'cannot be read')
+        case('a file that is too large', 'x' * MAX_BYTES + block, 'cannot be read')
+        case('only the first block counts', block + block.replace('Never invent files', 'Try not to invent files'))
+        case('how many files are gone', block.replace('../harness/kb/02-', '../harness/02-'), f"({len(set(re.findall('harness/kb/02-[^`]+', block)))} of the {len(set(re.findall('harness/kb/0[^`]+[.]md', block)))} harness files")
+        path = os.path.join(project, 'AGENTS.md')
+        os.remove(path)
+        os.symlink(os.devnull, path)
+        if 'cannot be read' not in stale(project):
+            probs.append('a device in place of the file must not be read')
+        os.remove(path)
+
+        def printed(folder):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = main(['--stale', folder])
+            return code, out.getvalue()
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(block.replace('../harness/kb/', '~a\0b/kb/'))
+        code, said = printed(project)
+        if code != 0 or 'could not be compared' not in said:
+            probs.append('a path that cannot be read must give a line, not a crash')
+        case('a missing rule, again', block.replace(ids[3], 'OLD-RULE-001'), 'outdated')
+        if printed(project) != (0, stale(project) + '\n'):
+            probs.append('--stale does not print its line')
+        old_folder = os.getcwd()
+        os.chdir(project)
+        if printed('') != (0, stale(project) + '\n'):
+            probs.append('--stale with an empty name means the current folder')
+        os.chdir(old_folder)
+        with mock.patch.dict(globals(), build=lambda *a: sys.exit('refused')):
+            code, said = printed(project)
+        if code != 0 or 'could not be compared' not in said:
+            probs.append('a generator that refuses must give a line, not stop the session start')
         # a linked worktree lies elsewhere, and its relative paths start at the main folder
         case('a current block', block)
         run = lambda *a: subprocess.run(['git', '-C', project, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True)
@@ -279,7 +320,15 @@ def self_test():
         with open(os.path.join(tree, '.git'), 'w', encoding='utf-8') as f:
             f.write('gitdir: //elsewhere/x\n')
         if stale(tree):
-            probs.append('a worktree that git cannot read: its paths cannot be judged')
+            probs.append('a worktree that git cannot read: its relative paths cannot be judged')
+        with open(os.path.join(tree, 'AGENTS.md'), 'w', encoding='utf-8') as f:
+            f.write(block.replace('../harness/kb/', os.path.join(tmp, 'moved/kb/')))
+        if 'do not exist' not in stale(tree):
+            probs.append('a worktree that git cannot read: full paths can be judged')
+        with open(os.path.join(tree, 'AGENTS.md'), 'w', encoding='utf-8') as f:
+            f.write(block.replace('../harness/kb/', home + '/kb/'))
+        if stale(tree):
+            probs.append('a worktree that git cannot read: full paths that exist are right')
     if main(['--stale', os.path.join(tmp, 'gone')]) != 0:
         probs.append('a folder that does not exist must not stop a session start')
     return probs
@@ -296,8 +345,11 @@ def main(argv=None):
     ap.add_argument('--global', dest='glob', action='store_true',
                     help='installed global variant: needs --out and an absolute --kb-path; writes AGENTS.md only')
     a = ap.parse_args(argv)
-    if a.stale:
-        line = stale(a.stale)
+    if a.stale is not None:
+        try:
+            line = stale(a.stale)
+        except (Exception, SystemExit) as e:  # a session start must go on, and must not look checked when it was not
+            line = f'HARNESS: the rules in AGENTS.md of this project could not be compared with the current ones ({type(e).__name__}).'
         if line:
             print(line)
         return 0
