@@ -2569,3 +2569,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Conventions record | CQ-CONV-001 asks for this repository's record before this FEATURE task (D-136). The owner approved its content as APR-ENF-025 before the work began, but for TASK-ENF-016, and the file was not on main. The author and both reviews missed this; it was found when D-137 was brought in. By the owner's word it is added here, `docs/engineering/conventions.json`, as approved and unchanged. TASK-ENF-016 has the same file on its branch |
 | Versions | K100 2.31.0 (MINOR) |
 | Limits | It does not see FAILED, NOT_RUN or unanswered rules (TASK-ENF-015 and 016), and it does not judge an answer. A new application file that is added to a started task approved before D-124 gets only a warning, because GOV-DOD-009 does not cover those tasks. When the base branch of a pull request is changed, GitHub does not run the job again by itself (as before; not tested). A pull request can change the check or the workflow that judges it, and the owner's login can change the ruleset (ADR-005). When main gains a rule that applies to an open pull request, that pull request must make its report again. **Nothing new is enforced on an application** |
+
+## D-139 — A command says whether a change may be merged, and the status of a project (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** DESIGN-ENF-002, the approved verdict texts (D-134, D-137), `TASK-ENF-016` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Command | `kb/tools/rule_verdict.py`: for each rule that applies, one result for each proof and changed file; MAY_MERGE or STOPPED with every reason; the project status with its date and "valid until"; and every other rule without an answer, by ID. It reads the commit, never uncommitted files |
+| What counts | A check that ran in the command's own run, or a record of a check, reviewer or owner that still fits: the same files, rule texts, map rows, patterns, check version and used records, and no end date passed. An author's result is only a proposal. A breach stays until a later record of someone else ends it, or a waiver lifts it for a time |
+| Refused as D-137 asked | A confirmation or an end without the hash of the record it names; a kind of source that cannot give the proof; missing or other versions; a check that says "not applicable", "deviation" or "no proof available"; an answer without a place in a file or a stored result; days that do not exist; an ID used twice. The first status and "not exposed" follow with TASK-ENF-017 |
+| Catalog | CHK-RULE-VERDICT, report-only, for GOV-DOD-010, 011 and 012. Their map rows go from "no check" to "reports only" |
+| Tests | 27 groups of cases on a small connected project that may be merged until one thing is broken: E2, E3, E4, E6, E7, E9, E10, E11, E15, E16, E18 to E22, and each row of the merge table without the two baseline rows. `kb_check.py` runs them |
+| How far the tests go | 106 faults planted one at a time in the command: the self-test notices 103, and the other 3 change no outcome. The first run missed 14 of 95; cases were added for them |
+| Trial | Four merged changes (D-128, D-129, D-130, D-136), as if connected: `discovery/registers/evidence/TASK-ENF-016-example-verdict.md`. All are STOPPED, because their records are older than the format. Of the 48 to 56 rules that would stop each change, 37 to 43 were wrong in substance: the reviewer had confirmed that they do not apply. They are listed there |
+| Open point of the design | GOV-DOD-011 asks for a list of every breach that "ended as wrong". A record has no field for "fixed" or "wrong", so the command lists every breach that a record ended |
+| This repository | It is not connected, so GOV-DOD-008 still decides here. The command says so and shows what the verdict would be |
+| Versions | K100 2.32.0, K014 5.1.0 (MINOR) |
+| Limits | It trusts the records in the project: a made-up reviewer, a made-up stored run or a changed command gives a false "may merge" until the gateway works (ADR-005). For that reason it never says FULLY_VERIFIED. It does not know the baseline yet: every recorded breach counts as open (TASK-ENF-017). **Nothing requires it, and nothing new is enforced on an application** |
