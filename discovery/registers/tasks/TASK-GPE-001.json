@@ -66,6 +66,7 @@
   ],
   "regression_risk": "Low: one rule is added and the routing of new products and releases changes",
   "work_status": "VERIFIED",
+  "evidence_level": "VERIFIED_TEST",
   "design_approval_id": "APR-GPE-001",
   "approval_id": "APR-GPE-001",
   "owner": "implementing agent",
