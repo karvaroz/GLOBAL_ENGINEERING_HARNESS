@@ -2538,7 +2538,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Texts | V1 to V6 applied word for word, except the K080 step, which TASK-ENF-017 applies. New rules: GOV-DOD-010, 011 and 012, GOV-EXC-008. GOV-EXC-007 is stricter **in every project**: from today, somebody other than the author confirms each deviation from a recommended rule, and for 20 rules the owner too |
 | Effect | 526 rules become 530: 467 MUST and 63 SHOULD; 95 completion criteria become 96 |
 | Formats | `rule-result.schema.json` (K117) and `baseline.schema.json` (K118), with 103 samples; `verdict` is an optional field of a task (K091) |
-| How far the samples go | 163 constraints of the two formats were loosened one at a time: the samples notice 114. The other 49 are types and forms that another constraint also covers, or that no sample tests |
+| How far the samples go | 163 constraints of the two formats were loosened one at a time: the samples notice 114. The other 49 are listed in `TASK-ENF-015-loosened-constraints.json` with the evidence |
 | Left to the command | A format cannot see everything: that a stated identity is true, that a day exists in its month, and that a rule outside the 37 needs no "not exposed" answer. TASK-ENF-016 and 017 check the last two; the first needs the gateway |
 | Changed criterion | The task said "A deviation without the person who confirmed it is invalid". The approved V1 says that a deviation counts only with a confirming record of someone else. An author's proposal is therefore a valid record that does not count |
 | Tool adjusted | `gen_rule_index.py` finds the table of area states by its first two headers, because K100 has a second table that starts with "Area" |
