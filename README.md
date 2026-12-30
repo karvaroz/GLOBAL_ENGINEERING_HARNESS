@@ -660,7 +660,7 @@ To see whether the rules in another project's `AGENTS.md` are outdated:
 python3 -I kb/tools/gen_adapters.py --stale /path/to/project
 ```
 
-It prints one line when rules are missing, changed or removed, or when a harness file they name does not exist. It prints nothing when they are current or the project has no generated block. It changes nothing.
+It prints one line when rules are missing, changed or removed, or when a harness file they name does not exist. It also prints one line when it cannot read or compare them. It prints nothing when they are current or the project has no generated block. It changes nothing.
 
 ### Global install
 
