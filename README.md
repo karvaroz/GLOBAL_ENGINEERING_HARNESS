@@ -573,6 +573,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`check_project.py`](kb/tools/check_project.py) | Generic repository checks | Only the `--json` file you name |
 | [`check_supabase.py`](kb/tools/check_supabase.py) | Static Supabase checks | Only the `--json` file you name |
 | [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory and recommended rules that apply to a project or a change, and which have a check | No |
+| [`rule_verdict.py`](kb/tools/rule_verdict.py) | Say whether a change may be merged under GOV-DOD-010, what is missing, and the status of the project. Report-only: nothing requires it yet | No |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
 | [`gen_rule_index.py`](kb/tools/gen_rule_index.py) | Generate the index of every rule and completion criterion, check it, or report how the rules are proved | `kb/policy/rule-index.json`; nothing with `--check` or `--report` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
@@ -611,6 +612,14 @@ python3 -I kb/tools/rule_report.py /path/to/project --base main --trigger new-be
 
 `rule_report.py` finds triggers from the changed files. Declare the ones that files cannot show, such as `bug-fix`, with `--trigger`. With `--base`, its section "Marked rules" has one row for each trigger to answer, and says whether the change touches the text that raised it. Without `--base` it looks at the whole project. `--base` takes a branch, `HEAD` or a commit ID, with `~` or `^` if needed. In a clone without a local `main`, use `origin/main`. Write a tag in full, such as `refs/tags/v1`. It reads no test results, so it never says that a rule is satisfied and its status is always "partly enforced". Check its lists of triggers not raised and paths not explained, because a pattern can miss something.
 
+Say whether a change may be merged, with every reason that stops it:
+
+```bash
+python3 -I kb/tools/rule_verdict.py /path/to/project --base main
+```
+
+It reads only what is committed. It returns 0 when the change may be merged, 1 when it is stopped, 2 when it could not finish, and 3 for a project status without a change. No project is connected yet, so nothing requires it, and it can never say `FULLY_VERIFIED`.
+
 See how the rules are proved, by class and by domain, and what is missing:
 
 ```bash
@@ -637,7 +646,7 @@ python3 -I kb/tools/run_cleanup.py reconcile --manifest /path/to/notes/RUN.manif
 
 `kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. `rule_report.py` returns 0 for a finished report and 2 when something could not be read. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
 
-`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all eight, and the self-test of `gen_adapters.py`.
+`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py`, `rule_verdict.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all nine, and the self-test of `gen_adapters.py`.
 
 ### Build scripts
 
