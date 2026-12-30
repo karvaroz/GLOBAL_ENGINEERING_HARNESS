@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: kb-maintainer
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 depends_on: []
 related: [K097, K013]
-sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82, decision-log D-122]
+sources: [discovery/taxonomy.md, discovery/knowledge-architecture.md §3, decision-log D-82, decision-log D-122, decision-log D-132]
 supersedes: []
 ---
 
@@ -102,6 +102,18 @@ A Note explains, traces or dates a rule; it never adds an obligation. A review t
 ### 3.1 Tables that complete a rule
 
 A rule may refer to a table that says exactly what it asks for, in its own document or in another one. The table binds only through that rule. Changing what it asks for changes the obligation: it needs the same approval as a rule change, and a MAJOR version of the document that holds the table.
+
+### 3.2 The index, and what a new mandatory rule needs (D-132)
+
+`kb/policy/rule-index.json` has one entry for each rule and each completion criterion of a playbook. It is generated and never edited by hand. After a change to a rule, a document version, the rule map, a check in K100, a K084 track or a completion criterion, run `python3 -I kb/tools/gen_rule_index.py`. CHK-KB-RULE-INDEX fails until then.
+
+A new mandatory rule, or a recommended one that becomes mandatory, comes with one of these:
+
+- a check in K100 that is built and linked to it;
+- a question in `kb/policy/rule-mechanisms.csv` that a reviewer can answer now, when its proof includes an independent review;
+- the owner's recorded acceptance of the gap, in the same file, with the approval, a task and a date.
+
+A new or changed completion criterion gets its row in `kb/policy/playbook-criteria.csv`: the rules or checks that prove it, or `gap`, and what they leave open.
 
 ## 4. Normative language
 

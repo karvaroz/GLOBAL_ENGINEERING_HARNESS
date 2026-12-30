@@ -2438,3 +2438,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Second review | At `1d96745`: approve. The reviewer accepted one limit: the check does not notice when a rule that nobody may waive is set back to `waiver`, so a reviewer must compare that column with the rule text |
 | Versions | K100 2.25.0 (MINOR) |
 | Limits | GOV-DOD-005 is raised by project setup and planning; a change to a project's Definition of Done at another time is not noticed. A valid row is not a correct one: triggers and exceptions are judgement. **Nothing new is enforced on an application** |
+
+## D-132 — One generated index entry for every rule and every completion criterion (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** DESIGN-ENF-002 section 4 (APR-ENF-014), `TASK-ENF-010` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Index | `kb/policy/rule-index.json`: 519 rules (456 mandatory, 63 recommended) and 95 completion criteria, one line each, without rule text. `gen_rule_index.py` writes it from the documents, the rule map, K100 and K084 |
+| Versions of a rule | Rules have no version of their own, so an entry has a hash of the text and the version of its document. A new line break does not change the hash; a changed word does |
+| Completion criteria | `kb/policy/playbook-criteria.csv` names the rules or checks that prove each one (Judgement). 81 have one, and for 27 of these the file says which part stays open. 14 are gaps: K070-2, K070-4, K071-1 to 4, K071-9, K072-3, K073-1, K075-9, K080-2, K082-1, K084-2 and K084-5 |
+| New mandatory rules | `kb/policy/rule-mechanisms.csv` holds the review question or the accepted gap of a new mandatory rule. It is empty now. The file was not in the task's list and was added to it: the map has no column for this, and 456 rules would have an empty one |
+| CHK-KB-RULE-INDEX | New blocking check of this knowledge base, green on its first run. It fails when the index is old, when a rule or criterion has no row, when a criterion changed, and when a new mandatory rule has no working check, review question or accepted gap. Without git history it says NOT_RUN and fails |
+| Order of work | After a rule, version, map row, K100 row, K084 track or criterion changes, the generator is run again (K001 section 3.2) |
+| Versions | K001 1.3.0, K100 2.26.0 (MINOR) |
+| Limits | An entry shows how a rule is meant to be proved, not that it is met. The check cannot tell a good review question from a poor one, or whether the owner gave the approval that a gap names: reviewers read those rows. "Failure" says what the rules ask for; `check_state` says whether a program can stop anything. **Nothing new is enforced on an application** |

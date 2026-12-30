@@ -188,7 +188,7 @@ To load the rules in *every* project instead, see [the global install](#global-i
 │   ├── 06-schemas/          JSON Schemas and report templates
 │   ├── 07-checks/           Check catalog: every check, its rule and its mode
 │   ├── 08-references/       Pinned standards, tool catalog, pattern libraries
-│   ├── policy/              Rule map: the proof, trigger, evidence and exception of each rule
+│   ├── policy/              Rule map, and the generated index of every rule and criterion
 │   └── tools/               Checkers, generators, session runner, fixtures
 ├── discovery/               Audit trail: decisions, approval packs, pilots, gaps
 │   └── registers/           The harness's own waivers and dependency records
@@ -519,6 +519,7 @@ docs/
 
 - **Structure:** valid JSON and front matter, catalog matches disk, layer direction, no cycles.
 - **Rules:** unique IDs, required fields, recorded sources, links that resolve, no restated text, and one row in the [rule map](kb/policy/rule-proof-map.csv) for each mandatory and recommended rule. The map says which proof and evidence each rule needs, and who may allow an exception. It does not enforce the rules.
+- **Index:** [one generated entry](kb/policy/rule-index.json) for each of these rules and each completion criterion of a playbook, always current. A new mandatory rule needs a working check, a review question or a gap that the owner accepted.
 - **Schemas:** 32 valid fixtures must pass and 55 invalid ones must be *rejected*.
 - **External data:** ASVS IDs and levels, and pinned versions.
 - **Provenance:** archived prompts match their SHA-256, and sampled source content still exists.
@@ -556,7 +557,7 @@ Both only read the repository and only report by default. K100 also lists checks
 
 ### How a check becomes blocking
 
-New checks start as report-only, unless their approval says otherwise (CHK-KB-RULE-PROOF blocks from the start). To block, a check must run on real output, have every result triaged, have its false-positive rate accepted by a named person, and have existing violations fixed or waived. This is why some checks remain report-only permanently.
+New checks start as report-only, unless their approval says otherwise (CHK-KB-RULE-PROOF and CHK-KB-RULE-INDEX block from the start). To block, a check must run on real output, have every result triaged, have its false-positive rate accepted by a named person, and have existing violations fixed or waived. This is why some checks remain report-only permanently.
 
 ## 12. Tool reference
 
@@ -570,6 +571,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`check_supabase.py`](kb/tools/check_supabase.py) | Static Supabase checks | Only the `--json` file you name |
 | [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory and recommended rules that apply to a project or a change, and which have a check | No |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
+| [`gen_rule_index.py`](kb/tools/gen_rule_index.py) | Generate the index of every rule and completion criterion, or check it | `kb/policy/rule-index.json`; nothing with `--check` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
 | [`run_session.py`](kb/tools/run_session.py) | Run and record a headless Claude Code session | Yes, to `--notes` |
 | [`run_cleanup.py`](kb/tools/run_cleanup.py) | Track and remove a run's temporary resources | Removes only with `--apply` |
@@ -624,7 +626,7 @@ python3 -I kb/tools/run_cleanup.py reconcile --manifest /path/to/notes/RUN.manif
 
 `kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. `rule_report.py` returns 0 for a finished report and 2 when something could not be read. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
 
-`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py` and `rule_report.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all seven, and the self-test of `gen_adapters.py`.
+`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all eight, and the self-test of `gen_adapters.py`.
 
 ### Build scripts
 
@@ -817,7 +819,7 @@ The placeholder exists because parallel branches would otherwise claim the same 
 
 | To add | Also do |
 |---|---|
-| A rule | Use the next free ID in its one home document; include every field. It also needs a row in `kb/policy/rule-proof-map.csv` |
+| A rule | Use the next free ID in its one home document; include every field. It also needs a row in `kb/policy/rule-proof-map.csv`; a mandatory one also needs what K001 section 3.2 lists. Then run `gen_rule_index.py` |
 | A document | Register its `K###` in `catalog.json` |
 | A profile or playbook | Start from K061 or K081 |
 | An allowed value | Update `vocabularies.json`, the K013 text and `common.defs.schema.json` together |
