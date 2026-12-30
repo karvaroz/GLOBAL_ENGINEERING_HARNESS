@@ -22,14 +22,20 @@
     "kb/05-playbooks/implementation-and-verification.md",
     "kb/06-schemas/report-templates.md",
     "kb/07-checks/check-catalog.md",
-    "kb/policy/rule-proof-map.csv",
     "README.md",
     "docs/engineering/implementation-plan.md",
     "docs/qa/requirements-traceability.md",
     "discovery/decision-log.md",
-    "discovery/registers/tasks/TASK-ENF-008.json"
+    "discovery/registers/tasks/TASK-ENF-008.json",
+    "kb/tools/gen_adapters.py",
+    "kb/tools/check_outputs.py",
+    "discovery/registers/tasks/TASK-ENF-007.json",
+    "discovery/registers/evidence/TASK-ENF-007-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-008-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-008-rule-results.md",
+    "discovery/registers/evidence/TASK-ENF-008-planted-faults.json"
   ],
-  "proposed_solution": "Fix 2 of discovery/report-fixes-pack.md, with the two rule texts as approved.",
+  "proposed_solution": "Fix 2 of discovery/report-fixes-pack.md. The two rule texts are used word for word, with no difference from the pack. The pack left the wording of U12, both Verification lines, K082 and K099 open (\"change to match\"); the decision log lists these places. Also what the review of TASK-ENF-007 left open: three tests, one help text, two sentences in its record.",
   "acceptance_criteria": [
     "The report has one row for each raised trigger with its marked rules, where it was found, and whether that is in changed text or only in text the change does not touch",
     "The report lists the marked rules whose trigger was not raised",
@@ -37,14 +43,15 @@
     "GOV-DOD-007 and GOV-DOD-008 have the approved texts, and U12, K082 and K099 match"
   ],
   "tests": [
-    "rule_report.py self-test"
+    "rule_report.py, gen_adapters.py and check_outputs.py self-tests",
+    "The 24 past changes of the trial, in temporary copies"
   ],
-  "validation_command": "python3 -I kb/tools/rule_report.py --self-test",
+  "validation_command": "python3 -I kb/tools/kb_check.py",
   "risks": [
     "A reason shared by a whole row can hide a rule that does apply"
   ],
   "regression_risk": "Medium: two rule texts change",
-  "work_status": "READY",
+  "work_status": "IN_PROGRESS",
   "design_approval_id": "APR-ENF-001",
   "approval_id": "APR-ENF-013",
   "owner": "implementing agent",

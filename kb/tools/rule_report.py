@@ -21,7 +21,7 @@ Git may update time stamps inside .git when the index is split or sparse.
 Exit code 0 for a finished report. Exit code 2 when something could not be read or the time limit was reached; a
 report printed then is marked INCOMPLETE. Standard library only.
 """
-import argparse, collections, csv, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, threading, time, zlib
+import argparse, bisect, collections, csv, difflib, functools, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile, threading, time, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
@@ -42,6 +42,9 @@ SCRIPTS = {'python': 'py', 'ruby': 'rb', 'node': 'js', 'deno': 'ts', 'php': 'php
 SUBMODULE, LINK = '160000', '120000'  # git's file modes
 SEPARATE = 'separate repository: run the report there too'
 TIME_LIMIT = 600  # seconds
+OWNER_FACETS = ('auth', 'legal')  # GOV-DOD-007
+NEAR = 3  # a match this many lines from a changed line counts as touched
+COMPARE_LIMIT = 4_000_000  # old lines times new lines; above it, everything between the first and last change counts as changed
 SPARSE = 'not on disk because of a git flag'
 FULL_NAME = 'give the full name, such as refs/heads/main, refs/remotes/origin/main or refs/tags/v1'
 PROJECT_LIST = 40
@@ -124,6 +127,43 @@ class Matcher:
                 if m:
                     return f':{lineno(text, m.start())}' if i == 0 and f['current'] else ' (stored version)'
         return None
+
+    def touched(self, f, at):
+        """Where the entry matches in or near changed text; None when only text that the change leaves as it was matches.
+        What cannot be compared counts as changed: a new, deleted or unreadable version, or only a new file mode."""
+        changes = f.setdefault('changes', compare(f))
+        if at == '' or not changes:
+            return at
+        for text, starts, ends in changes:
+            for m in self.rx['content'].finditer(text):
+                i = bisect.bisect_right(starts, m.end()) - 1  # the last part that starts before the match ends
+                if i >= 0 and ends[i] >= m.start():
+                    return f':{lineno(text, m.start())}' if f['current'] and text is f['texts'][0] else ' (stored version)'
+        return None
+
+
+def compare(f):
+    """[(text, starts, ends)] of a changed file: where the changed parts, with the lines near them, start and end in the
+    text, in order. [] when nothing can be compared."""
+    was, out = f['was'], []
+    if was is None or not f['current']:
+        return []
+    for text in f['texts']:
+        if text == was:
+            continue
+        old, new = ([x.rstrip('\r') for x in t.split('\n')] for t in (was, text))
+        top = next((i for i, (a, b) in enumerate(zip(old, new)) if a != b), min(len(old), len(new)))
+        end = next((i for i, (a, b) in enumerate(zip(old[top:][::-1], new[top:][::-1])) if a != b), min(len(old), len(new)) - top)
+        a, b = old[top:len(old) - end], new[top:len(new) - end]
+        if len(a) * len(b) > COMPARE_LIMIT:
+            parts = [(0, len(a), 0, len(b))]
+        else:
+            parts = [p[1:] for p in difflib.SequenceMatcher(None, a, b).get_opcodes() if p[0] != 'equal']
+        for t, spans in ((text, [p[2:] for p in parts]), (was, [p[:2] for p in parts])):
+            line = [0, *(m.end() for m in re.finditer('\n', t)), len(t) + 1]  # where each line starts; then the end
+            if spans:
+                out.append((t, [line[max(top + i - NEAR, 0)] for i, _ in spans], [line[min(top + j + NEAR, len(line) - 1)] - 1 for _, j in spans]))
+    return out
 
 
 # ---------- reading the project ----------
@@ -426,7 +466,7 @@ class Project:
         if script:  # a program without a file extension
             kind = SCRIPTS[script.group(1)]
             paths.add(f'{rel}.{kind}')
-        return {'rel': rel, 'paths': paths, 'type': kind, 'packages': packages, 'texts': texts, 'current': current}
+        return {'rel': rel, 'paths': paths, 'type': kind, 'packages': packages, 'texts': texts, 'current': current, 'was': was}
 
 
 def modules(path):
@@ -440,7 +480,8 @@ def modules(path):
 # ---------- which triggers and technologies ----------
 
 def detect(project, patterns, declared):
-    """Triggers raised by files (name -> places), technologies, unexplained paths and unknown file types."""
+    """Triggers raised by files (name -> places), technologies, unexplained paths and unknown file types; and for each
+    trigger the first place that the change touches."""
     documents, locks, plain = (set(patterns[k]) for k in ('text_types', 'lock_files', 'plain_types'))
     pats = patterns['triggers']
     matchers = {n: Matcher(e) for n, e in pats.items() if KINDS & set(e)}
@@ -449,6 +490,7 @@ def detect(project, patterns, declared):
     techs = [(t, Matcher(t)) for t in patterns['technologies'] if KINDS & set(t)]
     subject = set(project.changed if project.changed is not None else project.files)
     raised, used, unknown, unexplained = (collections.defaultdict(list) for _ in range(4))
+    touched = {}
     for rel in sorted(set(project.files) | subject):
         f = project.read(rel)
         f['document'] = f['type'] in documents or os.path.basename(rel) in locks or is_record(rel)
@@ -459,6 +501,10 @@ def detect(project, patterns, declared):
             at = m.where(f)
             if at is not None:
                 raised[name].append((rel, at))
+                if project.changed is not None and rel in subject and name not in touched:
+                    near = m.touched(f, at)
+                    if near is not None:
+                        touched[name] = (rel, near)
                 explained |= {name} - wide
         if rel in subject and not explained:
             unexplained['nothing'].append(rel)
@@ -481,6 +527,7 @@ def detect(project, patterns, declared):
         found = {'files or lines removed': project.removed, 'file in a new module folder': project.new_modules}.get(e.get('change'))
         if found:
             raised[n] = [(p, '') for p in found] + raised[n]
+            touched[n] = (found[0], '')
     raised = {n: v for n, v in raised.items() if v or 'always' in pats[n]}
     by_file = {rel: [] for rel in sorted(subject)}
     for n, v in raised.items():
@@ -490,7 +537,7 @@ def detect(project, patterns, declared):
     missing = {t['name']: used[t['name']] for t, _ in techs if used.get(t['name'])}
     covered = {t['name']: t['covered_by'] for t, _ in techs if t.get('covered_by') in on}
     known = {t['name']: raised.get(t['trigger'], []) for t in patterns['technologies'] if t.get('trigger') in on}
-    return raised, known, missing, covered, unexplained, by_file, dict(unknown)
+    return raised, known, missing, covered, unexplained, by_file, dict(unknown), touched
 
 
 # ---------- the report ----------
@@ -513,7 +560,7 @@ def table(head, rows):
 
 
 def render(project, patterns, triggers, rules, declared):
-    raised, known, found, covered, unexplained, by_file, unknown = detect(project, patterns, declared)
+    raised, known, found, covered, unexplained, by_file, unknown, touched = detect(project, patterns, declared)
     missing = [n for n in found if n not in covered]
     on = set(raised) | set(declared)
     pats, diff = patterns['triggers'], project.changed is not None
@@ -572,6 +619,27 @@ def render(project, patterns, triggers, rules, declared):
         if not diff or p in project.changed or why == SEPARATE or why.startswith(SPARSE):
             by[why].append((p, ''))
     out += [f'- {why}: {count(len(v), "file")}, {places(v, len(v) if diff and not why.startswith(SPARSE) else 3)}' for why, v in sorted(by.items())] or ['None.']
+
+    marked = {r['rule_id']: rule_triggers(r) for r in rules if r['assess_rule_when_building']}
+    left = [i for i, t in marked.items() if not t & on]
+    unread = [p for p in project.not_read if diff and p in project.changed]
+    out += ['', '## Marked rules', '', f'{len(marked) - len(left)} of {len(marked)} marked rules apply. When this work builds or changes an application, '
+            'each one needs a result (GOV-DOD-007). Answer row by row: "does not apply, because ...", or a result for each rule in it. '
+            'A rule that is in several rows is left out only when none of them applies.', '']
+    out += [f'"No" means that the words are only in text more than {NEAR} lines away from any change. The change can still affect its behaviour '
+            'or protection; then the row counts as touched.', ''] if diff else []
+    out += [f"{count(len(unread), 'changed file')} {'was' if len(unread) == 1 else 'were'} not fully read (see above), so a \"no\" does not cover "
+            f"{'it' if len(unread) == 1 else 'them'}.", ''] if unread else []
+    rows = []
+    for t in triggers:
+        ids = [i for i, x in marked.items() if t in x]
+        if t in on and ids:
+            how = 'declared' if t in declared else 'whole project' if not diff else 'yes' if t in touched or not raised[t] else 'no'
+            owner = '; only the owner can rule it out' if t in OWNER_FACETS and how != 'no' else ''
+            at = [touched[t]] if t in touched else raised.get(t, [])
+            rows.append((f'`{t}`', how + owner, places(at, 1) or pats[t].get('always') or 'declared', ', '.join(ids)))
+    out += table(('Trigger', 'In or near changed text', 'Found in', 'Marked rules'), rows)
+    out += [f"**Trigger not raised.** These {len(left)} do not apply, for that reason: {', '.join(left)}."] if left else ['**Trigger not raised.** None.']
 
     match = [r for r in rules if rule_triggers(r) & on]
     areas = collections.OrderedDict()
@@ -745,6 +813,78 @@ def self_test():
         for i, p in enumerate(('docs/site.yml', 'docs/a.json', 'docs/registers/run.py', 'web/docs/a.har', 'docs/a.html', 'x/docs/registers/T.json')):
             check(f'{p} did not raise auth', 'auth' in raised(go(repo(f'no-evidence-{i}', app, {p: word}), name=p)))
         check('a record no longer raises legal', 'legal' in raised(go(repo('legal-record', app, {'docs/registers/a.json': 'our privacy policy\n'}), name='legal-record')))
+        # the marked rules: one row for each trigger, and whether the change touches the text that raised it
+        def sheet(text):
+            part = text.split('\n## Marked rules\n')[-1].split('\n## ')[0]
+            return {n: (touched, place, set(ids.split(', '))) for n, touched, place, ids in
+                    re.findall(r'^\| `([a-z:-]+)` \| (.*?) \| (.*?) \| ([A-Z0-9, -]+) \|$', part, re.M)}, part
+        marked = {x['rule_id']: rule_triggers(x) for x in rules if x['assess_rule_when_building']}
+        guard, rest = 'await requireUser(a)', [f'export const v{i} = {i}' for i in range(2, 21)]
+        body = '\n'.join([guard, *rest]) + '\n'
+
+        def edited(line, new='export const changed = 1', text=body):
+            lines = text.split('\n')
+            lines[line - 1] = new
+            return '\n'.join(lines)
+        near = {**app, 'src/lib/x.ts': body}
+        for name, then, want, place in (
+                ('far', edited(20), 'no', '`src/lib/x.ts`:1'), ('four lines away', edited(5), 'no', '`src/lib/x.ts`:1'), ('three lines away', edited(4), 'yes', '`src/lib/x.ts`:1'),
+                ('the line itself', edited(1, guard + ' // x'), 'yes', '`src/lib/x.ts`:1'), ('the check removed', edited(1), 'yes', '`src/lib/x.ts` (stored version)'),
+                ('line inserted next to it', body.replace(guard, guard + '\nlet a = 1'), 'yes', '`src/lib/x.ts`:1'),
+                ('line deleted next to it', body.replace(rest[0] + '\n', ''), 'yes', '`src/lib/x.ts`:1'),
+                ('a second one', edited(20, guard), 'yes', '`src/lib/x.ts`:20'),
+                ('everything new', '\n'.join(f'let n{i} = {i}' for i in range(3000)) + '\n' + guard + '\n', 'yes', '`src/lib/x.ts`:3001')):
+            got = sheet(go(repo('near-' + name.replace(' ', '-'), near, {'src/lib/x.ts': then}), name=name))[0].get('auth', ('no row', '', set()))
+            check(f'{name}: expected {want}, {place}, got {got[:2]}', got[0].split(';')[0] == want and got[1] == place)
+        last = '\n'.join([*rest, guard]) + '\n'  # the same, with the change above it
+        for line, want in ((1, 'no'), (16, 'no'), (17, 'yes')):
+            got = sheet(go(repo(f'above-{line}', {**app, 'src/lib/x.ts': last}, {'src/lib/x.ts': edited(line, text=last)}), name=f'change in line {line}'))[0]['auth'][0]
+            check(f'change in line {line}, sign-in in line 20: expected {want}, got {got}', got.split(';')[0] == want)
+        # many changed lines: too many to compare one by one, so everything between them counts as changed
+        long = [f'export const a{i} = {i}' for i in range(2500)]
+        r = repo('near-long', {**app, 'src/lib/x.ts': '\n'.join(long[:1200] + [guard] + long[1200:])},
+                 {'src/lib/x.ts': '\n'.join([f'{x} + 1' if i < 1100 or i > 1300 else x for i, x in enumerate(long[:1200] + [guard] + long[1200:])])})
+        check('a large change must count as touching', sheet(go(r, name='large change'))[0]['auth'][0].startswith('yes'))
+        # what cannot be compared counts as changed: a new mode, a new file, a deleted file, a file that was no text before
+        r = repo('near-mode', near)
+        os.chmod(os.path.join(r, 'src/lib/x.ts'), 0o700)
+        run_git(r, 'commit', '-qam', 'two')
+        check('a new file mode must count as touching', sheet(go(r, name='mode'))[0]['auth'][0].startswith('yes'))
+        check('a new file must count as touching', sheet(go(repo('near-new', app, {'src/lib/x.ts': body}), name='new file'))[0]['auth'][0].startswith('yes'))
+        check('a deleted file must count as touching', sheet(go(repo('near-gone', near, {}, ['src/lib/x.ts']), name='deleted'))[0]['auth'][0].startswith('yes'))
+        check('a file that was not text must count as touching', sheet(go(repo('near-binary', {**app, 'src/lib/x.ts': b'\0\0'}, {'src/lib/x.ts': body}), name='binary before'))[0]['auth'][0].startswith('yes'))
+        r = repo('near-undone', near, {'src/lib/x.ts': edited(20)})
+        os.remove(os.path.join(r, 'src/lib/x.ts'))
+        check('a file deleted on disk only must count as touching', sheet(go(r, name='deleted on disk'))[0]['auth'][0].startswith('yes'))
+        # a stored version that differs from the disk, in HEAD and in the index
+        for name, add in (('head', ('commit', '-qam', 'two')), ('index', ('add', '-A'))):
+            r = repo('near-' + name, near)
+            write(r, {'src/lib/x.ts': edited(20, guard)})
+            run_git(r, *add)
+            write(r, {'src/lib/x.ts': edited(20)})
+            check(f'a stored version in {name} must count', sheet(go(r, 'HEAD~1' if name == 'head' else 'HEAD', name=name))[0]['auth'][0].startswith('yes'))
+        r = repo('near-crlf', {**app, '.gitattributes': '* -text\n', 'src/lib/x.ts': body.replace('\n', '\r\n')}, {'src/lib/x.ts': edited(20)})
+        check('line endings alone must not count', sheet(go(r, name='line endings'))[0]['auth'][0] == 'no')
+        check('a path must count', sheet(go(repo('near-path', {**app, 'src/auth/a.ts': '\n'.join(rest)}, {'src/auth/a.ts': '\n'.join(rest) + '\nlet a'}), name='path'))[0]['auth'][:2] == ('yes; only the owner can rule it out', '`src/auth/a.ts`'))
+        # a touched file after an untouched one
+        got = sheet(go(repo('near-two', {**near, 'src/lib/y.ts': body}, {'src/lib/x.ts': edited(20), 'src/lib/y.ts': edited(2)}), name='two files'))[0]['auth']
+        check('the touched place is not shown', got[:2] == ('yes; only the owner can rule it out', '`src/lib/y.ts`:1'))
+        r = repo('near-declared', near, {'src/lib/x.ts': edited(20), 'supabase/migrations/1.sql': 'select 1;\n', 'src/lib/big.ts': 'x' * (MAX_BYTES + 1)})
+        rows, part = sheet(go(r, declared=['auth', 'bug-fix', 'ai'], name='declared sheet'))
+        check('a declared trigger must not look untouched', rows['auth'][0] == 'declared; only the owner can rule it out' and rows['ai'][0] == 'declared')
+        check('a trigger of any change', rows['every-change'][0] == 'yes')
+        found = detect(Project(r, 'HEAD~1'), patterns, [])
+        check('a file outside the change counts as touched', 'stack:nextjs' in found[0] and 'stack:nextjs' not in found[-1])
+        check('a removed line does not count as touched', found[-1].get('removal') == ('src/lib/x.ts', ''))
+        check('data: owner named where no owner is needed', rows['data'][0] == 'yes')
+        check('a file that was not read is not named', '1 changed file was not fully read' in part)
+        on = set(rows) | {'bug-fix'}
+        check('a row does not show its marked rules', all(ids == {i for i, t in marked.items() if n in t} for n, (_, _, ids) in rows.items()))
+        out_ids = set(re.findall(r'[A-Z][A-Z0-9-]*-\d{3}', part.split('**Trigger not raised.**')[-1]))
+        check('a marked rule is missing or twice', out_ids == {i for i, t in marked.items() if not t & on} and out_ids and not out_ids & set().union(*(v[2] for v in rows.values())))
+        check('the numbers of marked rules', f'{len(marked) - len(out_ids)} of {len(marked)} marked rules' in part)
+        text = go(r, None, name='whole project sheet')
+        check('a whole project has no changed text', {v[0].split(';')[0] for v in sheet(text)[0].values()} <= {'whole project'} and sheet(text)[0])
         # work that is not committed, and a path nothing explains
         r = repo('open', app, {'notes.txt': 'other\n'})
         write(r, {'zzz/strange.qqq': 'x\n', 'supabase/migrations/2.sql': 'select 1;\n'})

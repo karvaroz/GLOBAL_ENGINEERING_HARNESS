@@ -14,7 +14,7 @@ Usage:
                                                                             (absolute KB path in the intro and the playbook table; no CLAUDE.md)
   python -I kb/tools/gen_adapters.py --check DIR [--kb-ref TEXT] [--kb-path PATH]  exit 1 if DIR differs from a fresh generation
   python -I kb/tools/gen_adapters.py --stale DIR   one line if the rules in DIR/AGENTS.md are not the current ones, or a harness
-                                                    file they name does not exist; nothing otherwise. Writes nothing, exits 0
+                                                    file they name does not exist, or they cannot be compared; nothing otherwise. Writes nothing, exits 0
 
 A CLAUDE.md that has no generated block and already points to AGENTS.md is the project's own adapter: --out leaves
 it as it is and --check does not report it (AI-INSTR-002, D-71).
@@ -276,6 +276,18 @@ def self_test():
         # the file belongs to another project, and this runs at each session start
         case('a file in another encoding', block.encode('utf-16'), 'cannot be read')
         case('a file that is too large', 'x' * MAX_BYTES + block, 'cannot be read')
+        real, asked = open, []
+
+        def watched(*a, **k):
+            f = real(*a, **k)
+            if str(a[0]).endswith('AGENTS.md'):
+                read_all = f.read
+                f.read = lambda n=-1: asked.append(n) or read_all(n)
+            return f
+        with mock.patch('builtins.open', watched):
+            stale(project)
+        if asked != [MAX_BYTES + 1]:
+            probs.append('the file must be read only up to a limit')
         case('only the first block counts', block + block.replace('Never invent files', 'Try not to invent files'))
         case('how many files are gone', block.replace('../harness/kb/02-', '../harness/02-'), f"({len(set(re.findall('harness/kb/02-[^`]+', block)))} of the {len(set(re.findall('harness/kb/0[^`]+[.]md', block)))} harness files")
         path = os.path.join(project, 'AGENTS.md')
@@ -293,7 +305,7 @@ def self_test():
         with open(path, 'w', encoding='utf-8') as f:
             f.write(block.replace('../harness/kb/', '~a\0b/kb/'))
         code, said = printed(project)
-        if code != 0 or 'could not be compared' not in said:
+        if code != 0 or 'could not be compared' not in said or not said.rstrip().endswith('(ValueError).'):
             probs.append('a path that cannot be read must give a line, not a crash')
         case('a missing rule, again', block.replace(ids[3], 'OLD-RULE-001'), 'outdated')
         if printed(project) != (0, stale(project) + '\n'):
@@ -339,7 +351,7 @@ def main(argv=None):
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--out')
     g.add_argument('--check')
-    g.add_argument('--stale', metavar='DIR', help='print one line when the rules in DIR/AGENTS.md are outdated; writes nothing, always exits 0')
+    g.add_argument('--stale', metavar='DIR', help='print one line when the rules in DIR/AGENTS.md are outdated or cannot be compared; writes nothing, always exits 0')
     ap.add_argument('--kb-ref', default=DEFAULT_KB_REF)
     ap.add_argument('--kb-path', default='kb', help='where the KB lives relative to the target project')
     ap.add_argument('--global', dest='glob', action='store_true',

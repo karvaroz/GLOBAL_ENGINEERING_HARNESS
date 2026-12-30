@@ -2375,3 +2375,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Known false warning | CHK-REPORT-ATTACHED warns that TASK-ENF-008 has no report. That task is only planned in this change (READY); its files overlap with the changed ones. The check does not tell a planned task from a submitted one. Not changed here, because it is not in the approved fixes |
 | Limits | A picture or text file under `docs/` that a website publishes or a program reads is missed. `--stale` compares rules and paths, not the other text of a block, and only sessions on the owner's machine show the line |
 | Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That fewer warnings make people read them is unproven |
+
+## D-NEXT — One row for each trigger to answer, and results listed once (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** read-only trials of D-123 to D-125 on 24 past changes of two projects, `report-fixes-pack.md`, `TASK-ENF-008` · **Decision:** "Approve all three", with the line "Both rule texts and the added command; two pull requests, and I ask before each merge", recorded as APR-ENF-013 under GOV-AUTH-014. This entry covers fix 2; D-128 covers fixes 1 and 3.
+
+| Item | Done |
+|---|---|
+| Report | New section "Marked rules": one row for each raised trigger with its marked rules, the place that raised it, and whether that place is within 3 lines of changed text. The marked rules whose trigger was not raised are listed with that reason |
+| What counts as changed | New, deleted and moved files, a new file mode, a match by file name or package, and everything that cannot be compared. A changed file that was not fully read is named, because a "no" does not cover it |
+| GOV-DOD-007 | The approved text, word for word. Rules of one trigger may share one reason. Only the owner rules out `auth` or `legal` when declared or touched by the diff; the reviewer confirms every other facet |
+| GOV-DOD-008 | The approved text, word for word. One results file lists every result other than PASSED with its reason. The task and the pull request link it and list only the open rules and the number of NOT_APPLICABLE |
+| Texts that follow | U12, the Verification lines of both rules, K082 (verifier step and checklist), K099 (T3, point 8) |
+| Trial | The 24 changes, run again in temporary copies: the rule lists are the same as before, so no rule was lost. 10.9 and 9.5 rows on average, against 43 and 38 marked rules. `auth` was raised in 21 changes, in 6 of them only by untouched text |
+| Difference from the proposal | It said 22 and 7 for `auth`. One change no longer raises it, because D-128 reads its records as documents |
+| From D-128 | The three missing tests and the help text of `--stale` are done. Two imprecise sentences in the record of TASK-ENF-007 are corrected |
+| Tests | Self-tests of the three programs. 37 faults planted in copies, all caught; the list is in `TASK-ENF-008-planted-faults.json` |
+| Versions | K014 4.0.0 and K082 9.0.0 (MAJOR: who may rule out a facet, and what the verifier checks, changed); K099 1.7.4 (PATCH); K100 2.24.0 (MINOR) |
+| Limits | A shared reason can hide a rule that does apply; the reviewer looks for that. A change can affect code far from its own lines; the rule text and the report say that the row then counts as touched |
+| Evidence basis (AI-INSTR-004) | `trial`: the 24 past changes. That authors answer better by row is unproven |

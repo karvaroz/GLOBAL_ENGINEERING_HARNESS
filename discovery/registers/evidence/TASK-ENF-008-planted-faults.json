@@ -1,0 +1,190 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools; the self-tests of the file must fail. file: program name in kb/tools",
+ "new": [
+  {
+   "file": "rule_report",
+   "old": "NEAR = 3 ",
+   "new": "NEAR = 2 "
+  },
+  {
+   "file": "rule_report",
+   "old": "NEAR = 3 ",
+   "new": "NEAR = 4 "
+  },
+  {
+   "file": "rule_report",
+   "old": "if at == '' or not changes:\n            return at",
+   "new": "if not changes:\n            return at"
+  },
+  {
+   "file": "rule_report",
+   "old": "if at == '' or not changes:\n            return at",
+   "new": "if at == '':\n            return at"
+  },
+  {
+   "file": "rule_report",
+   "old": "if was is None or not f['current']:\n        return []",
+   "new": "if was is None:\n        return []"
+  },
+  {
+   "file": "rule_report",
+   "old": "if was is None or not f['current']:\n        return []",
+   "new": "if not f['current']:\n        return []\n    if was is None:\n        was = ''\n        f['texts'] = f['texts'][:0]"
+  },
+  {
+   "file": "rule_report",
+   "old": "for t, spans in ((text, [p[2:] for p in parts]), (was, [p[:2] for p in parts])):",
+   "new": "for t, spans in ((text, [p[2:] for p in parts]),):"
+  },
+  {
+   "file": "rule_report",
+   "old": "for t, spans in ((text, [p[2:] for p in parts]), (was, [p[:2] for p in parts])):",
+   "new": "for t, spans in ((was, [p[:2] for p in parts]),):"
+  },
+  {
+   "file": "rule_report",
+   "old": "[x.rstrip('\\r') for x in t.split('\\n')]",
+   "new": "t.split('\\n')"
+  },
+  {
+   "file": "rule_report",
+   "old": "parts = [(0, len(a), 0, len(b))]",
+   "new": "parts = [(0, 1, 0, 1)]"
+  },
+  {
+   "file": "rule_report",
+   "old": "    for text in f['texts']:\n        if text == was:",
+   "new": "    for text in f['texts'][:1]:\n        if text == was:"
+  },
+  {
+   "file": "rule_report",
+   "old": "if i >= 0 and ends[i] >= m.start():",
+   "new": "if i >= 0:"
+  },
+  {
+   "file": "rule_report",
+   "old": "starts, m.end()) - 1",
+   "new": "starts, m.start()) - 2"
+  },
+  {
+   "file": "rule_report",
+   "old": "line[max(top + i - NEAR, 0)]",
+   "new": "line[max(i - NEAR, 0)]"
+  },
+  {
+   "file": "rule_report",
+   "old": "line[min(top + j + NEAR, len(line) - 1)]",
+   "new": "line[min(top + j, len(line) - 1)]"
+  },
+  {
+   "file": "rule_report",
+   "old": "line[max(top + i - NEAR, 0)]",
+   "new": "line[top + i]"
+  },
+  {
+   "file": "rule_report",
+   "old": "and rel in subject and name not in touched:",
+   "new": "and name not in touched:"
+  },
+  {
+   "file": "rule_report",
+   "old": "and rel in subject and name not in touched:",
+   "new": "and rel in subject and len(raised[name]) == 1:"
+  },
+  {
+   "file": "rule_report",
+   "old": "            touched[n] = (found[0], '')\n",
+   "new": ""
+  },
+  {
+   "file": "rule_report",
+   "old": "'declared' if t in declared else 'whole project' if not diff",
+   "new": "'whole project' if not diff"
+  },
+  {
+   "file": "rule_report",
+   "old": "'whole project' if not diff else 'yes'",
+   "new": "'yes'"
+  },
+  {
+   "file": "rule_report",
+   "old": "'yes' if t in touched or not raised[t] else 'no'",
+   "new": "'yes' if t in touched else 'no'"
+  },
+  {
+   "file": "rule_report",
+   "old": "'yes' if t in touched or not raised[t] else 'no'",
+   "new": "'yes'"
+  },
+  {
+   "file": "rule_report",
+   "old": "if t in OWNER_FACETS and how != 'no' else ''",
+   "new": "if how != 'no' else ''"
+  },
+  {
+   "file": "rule_report",
+   "old": "if t in OWNER_FACETS and how != 'no' else ''",
+   "new": "if t in OWNER_FACETS else ''"
+  },
+  {
+   "file": "rule_report",
+   "old": "if t in OWNER_FACETS and how != 'no' else ''",
+   "new": "if False else ''"
+  },
+  {
+   "file": "rule_report",
+   "old": "at = [touched[t]] if t in touched else raised.get(t, [])",
+   "new": "at = raised.get(t, [])"
+  },
+  {
+   "file": "rule_report",
+   "old": "ids = [i for i, x in marked.items() if t in x]",
+   "new": "ids = [i for i, x in marked.items() if t in x and i in left]"
+  },
+  {
+   "file": "rule_report",
+   "old": "left = [i for i, t in marked.items() if not t & on]",
+   "new": "left = [i for i, t in marked.items() if not t & set(touched)]"
+  },
+  {
+   "file": "rule_report",
+   "old": "left = [i for i, t in marked.items() if not t & on]",
+   "new": "left = [i for i, t in marked.items() if not t & on][1:]"
+  },
+  {
+   "file": "rule_report",
+   "old": "for r in rules if r['assess_rule_when_building']}\n    left",
+   "new": "for r in rules}\n    left"
+  },
+  {
+   "file": "rule_report",
+   "old": "unread = [p for p in project.not_read if diff and p in project.changed]",
+   "new": "unread = []"
+  },
+  {
+   "file": "rule_report",
+   "old": "    out += table(('Trigger', 'In or near changed text', 'Found in', 'Marked rules'), rows)\n",
+   "new": ""
+  },
+  {
+   "file": "gen_adapters",
+   "old": "({type(e).__name__})",
+   "new": "({e})"
+  },
+  {
+   "file": "gen_adapters",
+   "old": "f.read(MAX_BYTES + 1)",
+   "new": "f.read()"
+  },
+  {
+   "file": "project_common",
+   "old": "BUILD_FILES = re.compile(r'(?:^|/)(?:req",
+   "new": "BUILD_FILES = re.compile(r'(?:req"
+  },
+  {
+   "file": "rule_report",
+   "old": "            touched[n] = (found[0], '')\n",
+   "new": "            touched.setdefault(n, (found[-1], ' x'))\n"
+  }
+ ]
+}

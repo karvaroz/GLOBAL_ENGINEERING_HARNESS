@@ -6,12 +6,12 @@ domains: [GOV, DOC]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.7.3
+version: 1.7.4
 owner: kb-maintainer
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 depends_on: [K012, K013]
 related: [K095, K070, K071]
-sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124]
+sources: [C056, C075, D06 §3, D06 §14, D12 §6, D03 §10, D03 §11, D04 §8, decision-log D-64, decision-log D-80, decision-log D-89, decision-log D-105, decision-log D-107, decision-log D-114, decision-log D-117, decision-log D-118, decision-log D-122, decision-log D-124, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -74,7 +74,7 @@ Every item has evidence or is marked UNKNOWN, with its provenance (K013). Discov
 5. Commands executed
 6. Tests performed
 7. Results and evidence (evidence references), including a control-assessment table (K095) for verified controls (D06 §14), and for an application change a link to the report of applicable rules with the answers to its open points (GOV-DOD-009)
-8. Outstanding risks, and every rule whose result is not PASSED, by ID (GOV-DOD-008), or "none"
+8. Outstanding risks; for an application change, the results file, the ID of every rule that is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later, and the number that are NOT_APPLICABLE (GOV-DOD-008); or "none"
 9. Remaining tasks
 10. Recommended next steps
 
