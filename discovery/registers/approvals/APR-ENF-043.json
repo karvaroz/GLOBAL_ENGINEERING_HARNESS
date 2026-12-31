@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-043",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-042"
+  ],
+  "granted_at": "2026-12-31T10:45:10-05:00",
+  "expires_at": "2026-12-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session (worktree enf-009-rule-map-bc8c01) on 2026-12-31. Two answers. 1. \"Open pull request\", in answer to \"Push the branch claude/enf-connect-gaps-pack and open a pull request, without merging?\". 2. \"They don't apply\", in answer to \"Do you decide that the sign-in rules don't apply to pull request 41 (single use)?\". The message with the second question said that 18 of these rules came up through words in the generated index, that the reviewer found no real sign-in, session, permission or legal change, and that the new text requires the owner's confirmation in the one place where it mentions such rules. This is the decision under GOV-DOD-007 for the facet auth. Single use: both answers count for pull request 41 only. Not covered: the merge. granted_at is the system clock when this record was written, because the message times were not available."
+}

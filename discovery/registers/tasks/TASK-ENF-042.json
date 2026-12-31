@@ -50,7 +50,7 @@
     "Until TASK-ENF-028 the command and the rules differ; no project is connected"
   ],
   "regression_risk": "Low: no project is connected",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "owner": "implementing agent",
   "author": "implementing session 2026-12-31 (enf-009-rule-map-bc8c01)",
   "authors": [
@@ -71,6 +71,91 @@
       "ref": "comparison of the changed files with the approved pack, 2026-12-31",
       "environment": "local",
       "description": "The texts put into the versions at f688e25 give the changed files, apart from version and source of K014 and K015 and the new dependency of TASK-ENF-028; the hash of the approved section equals APR-ENF-042"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at cd9c897, 2026-12-31",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub checks of pull request 41 at c504fd7",
+      "environment": "test",
+      "description": "kb-check and GitGuardian: success"
     }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c504fd7: own comparison finds the texts equal; kb-check passes at c504fd7; D-148 names the approval and says that the command does not follow the texts yet"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-042 and 043; discovery/connect-gaps-pack.md; D-148"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c504fd7: general pass approve, security pass approve"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c504fd7: own comparison of the texts and own run of the rule report"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 41 at c504fd7; kb_check.py at cd9c897: 29 pass, 0 fail, 2 warnings"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "No program, permission or check mode changes. In K014 and K015 only version and source differ besides the approved texts"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "No check or test changes. The approved text of GOV-EXC-008 is more lenient under conditions, named to the owner before the approval (APR-ENF-042)"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at c504fd7: no secrets or new private details; the only personal name is the approver's, in dated records"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K014, K015, implementation plan and requirements table. The number of rules is the same, so the README needs no change"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-148; TASK-ENF-028; this record; evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-148, rows \"Command\" and \"Evidence basis\"; sections 5 and 6 of the pack. Two remarks of the reviewer on the wording are harness notes"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-042-rule-results.md. Independent AI reviewer, separate read-only session, at c504fd7: all rows confirmed: one PASSED, 62 NOT_APPLICABLE; auth was ruled out by the owner (APR-ENF-043). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-042-rule-report.md. Independent AI reviewer, separate read-only session, at c504fd7: reproduced; its open points are answered in the results file"
+    }
+  ],
+  "evidence_level": "VERIFIED_LOCAL",
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (review of 2026-12-31 at c504fd7)"
   ]
 }
