@@ -26,12 +26,12 @@
     "discovery/release-verification-pack.md",
     "kb/05-playbooks/greenfield-product-engineering.md",
     "kb/06-schemas/report-templates.md",
-    "kb/05-playbooks/release-verification.md (new, only if the owner chooses it)",
+    "kb/05-playbooks/release-verification.md",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "First a proposal for the owner: extend stage 8 of K119 and its route in K084 (preferred, GOV-PRIN-008), or a separate playbook with the reason why stage 8 is not enough. Then build the option that the owner approves. No rule text is repeated or added. One release of the starter to staging is the trial.",
+  "proposed_solution": "First a proposal for the owner: extend stage 8 of K119 and its route in K084 (preferred, GOV-PRIN-008), or a separate playbook with the reason why stage 8 is not enough. Then build the option that the owner approves. release-verification.md is created only if the owner chooses the separate playbook. No rule text is repeated or added. One release of the starter to staging is the trial.",
   "deliverables": [
     "Proposal, then the chosen change of the playbook and route",
     "Trial record"

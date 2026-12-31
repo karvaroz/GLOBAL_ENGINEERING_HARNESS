@@ -27,7 +27,7 @@ Two limits stay as they are. Until the gateway works, an agent that uses the own
 
 ### Since the approval (2026-12-30)
 
-The rest of this document is as approved. What changed after that:
+The rest of this document is as approved, apart from one corrected count in section 12 (49 instead of 48). What changed after that:
 
 - TASK-ENF-016 is merged (D-140), so `rule_verdict.py` is no longer in review.
 - D-139 added K119. Its stage 8 and the report K099 T15 prepare a release, and K084 routes releases there. TASK-ENF-035 first proposes to extend that stage instead of the new playbook of section 7.

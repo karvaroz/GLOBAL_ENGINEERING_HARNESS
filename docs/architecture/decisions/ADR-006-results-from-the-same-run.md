@@ -10,7 +10,7 @@
 | Related | DESIGN-ENF-003 section 4; ADR-005; REQ-ENF-027, 028; THR-RUN-01, 02 |
 
 ## Context
-`rule_verdict.py` (TASK-ENF-016, in review) reads result records from the commit. It counts a record of a check when its files, rule texts, versions and hashes fit. Its own decision record says that a made-up stored run gives a false "may merge". The author of a change writes the commit, so the author can write such a record.
+`rule_verdict.py` (TASK-ENF-016, in review when this was written; merged since, D-140) reads result records from the commit. It counts a record of a check when its files, rule texts, versions and hashes fit. Its own decision record says that a made-up stored run gives a false "may merge". The author of a change writes the commit, so the author can write such a record.
 
 The command also runs no project code, on purpose (REQ-ENF-017). Something else has to run the project's tests.
 
