@@ -28,9 +28,9 @@ A trigger decides which rules apply.
 | `every-change` | any changed file |
 | `api` | `kb/tools/rule_verdict_test.py`:344 |
 | `data` | `discovery/registers/evidence/TASK-ENF-028-planted-faults.json`:671, `kb/06-schemas/check-plan.schema.json`, `kb/06-schemas/rule-result.schema.json` and 3 more |
-| `auth` | `kb/tools/rule_verdict.py`:748, `kb/tools/rule_verdict_test.py`:1397, `kb/tools/run_checks.py`:54 |
-| `personal-data` | `kb/tools/rule_verdict.py`:1959, `kb/tools/rule_verdict_test.py`:35 |
-| `integration` | `kb/tools/rule_verdict_test.py`:2965 |
+| `auth` | `kb/tools/rule_verdict.py`:748, `kb/tools/rule_verdict_test.py`:1400, `kb/tools/run_checks.py`:54 |
+| `personal-data` | `kb/tools/rule_verdict.py`:1961, `kb/tools/rule_verdict_test.py`:35 |
+| `integration` | `kb/tools/rule_verdict_test.py`:2969 |
 | `backend` | `discovery/registers/evidence/TASK-ENF-028-planted-faults.json`:237, `kb/06-schemas/check-plan.schema.json`:36, `kb/06-schemas/rule-result.schema.json`:423 and 28 more |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
@@ -147,8 +147,8 @@ None.
 | `api` | yes | `kb/tools/rule_verdict_test.py`:344 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | yes | `discovery/registers/evidence/TASK-ENF-028-planted-faults.json`:671 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `kb/tools/rule_verdict.py`:748 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
-| `personal-data` | yes | `kb/tools/rule_verdict.py`:1959 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
-| `integration` | yes | `kb/tools/rule_verdict_test.py`:2965 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
+| `personal-data` | yes | `kb/tools/rule_verdict.py`:1961 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `integration` | yes | `kb/tools/rule_verdict_test.py`:2969 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | yes | `discovery/registers/evidence/TASK-ENF-028-planted-faults.json`:237 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
