@@ -1,0 +1,16 @@
+{
+  "id": "WVR-003",
+  "rule_ids": [
+    "CQ-REVIEW-009"
+  ],
+  "scope": [
+    "Pull request 43 (TASK-ENF-027), squash merge",
+    "GitGuardian incident 45833729, Generic Password: 8a95ebdb56fa31bbd1dfe47aa2e0ed158c32c2e6:kb/tools/run_checks_test.py:297"
+  ],
+  "justification": "False alarm: line 297 of the self-test at 8a95ebd lists only names of environment variables that a check plan may not use, such as SSHPASS and PGPASS, and no value. Verified by reading the line on 2026-12-31 by the author, and by the independent reviewer, who found only names there. Gitleaks finds no leak in the branch. GitGuardian scans every commit of the pull request, so a later edit does not clear it. A new scan at 3b4a10f still showed this one incident as \"Triggered\", after it was reported as marked in the dashboard. The approver's words are in APR-ENF-048.",
+  "risk_accepted": "The pull request is merged while the check GitGuardian is red. A real secret that GitGuardian reports in the same check would be missed if nobody read the finding. Mitigated: the report is read again at the last commit before the merge, and any finding other than this one stops it. No setting of a check changes.",
+  "approver": "Karina Vargas Rios",
+  "granted_at": "2026-12-31",
+  "expires_at": "2027-01-31",
+  "review_at": "2027-01-31"
+}

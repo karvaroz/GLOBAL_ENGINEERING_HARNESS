@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-048",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-027"
+  ],
+  "granted_at": "2026-12-31T11:26:29-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session (worktree dreamy-elbakyan-ec2342) on 2026-12-31. Approving words: \"Merge with a waiver\", with the line \"Until 31 Jan 2027: accept this one false alarm for pull request 43; merge if kb-check is green\", in answer to \"How should I continue with the red GitGuardian check?\". granted_at is the system clock when this record was written, because the message time was not available. It grants waiver WVR-003 and replaces, for that one finding only, the condition of APR-ENF-047 that GitGuardian passes. The rest of APR-ENF-047 stays. Not covered: any other finding of GitGuardian, a merge when kb-check is not green, any change to the settings of a check, any other task or pull request."
+}
