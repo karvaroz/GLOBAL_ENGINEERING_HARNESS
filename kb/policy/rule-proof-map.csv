@@ -52,7 +52,7 @@ GOV-EVID-015,MUST,K012,evidence-and-verification-model,every-run,independent rev
 GOV-EVID-017,MUST,K012,evidence-and-verification-model,every-run,independent review,validated record,review answer + record,during the run,waiver,no check,,add to the reviewer checklist,
 GOV-EXC-001,MUST,K015,exceptions-and-waivers,every-change,owner approval,validated record,approval + record,before done,owner only,can block,CHK-SCHEMA-VALID,add an owner gate,
 GOV-EXC-006,MUST,K015,exceptions-and-waivers,exception,validated record,,record,before done,waiver,can block,CHK-SCHEMA-VALID,run it at the gate,
-GOV-EXC-008,MUST,K015,exceptions-and-waivers,every-change,automatic check,independent review + owner approval,tool run + review answer + approval,before done,owner only,no check,,build the check,
+GOV-EXC-008,MUST,K015,exceptions-and-waivers,every-change,automatic check,independent review + owner approval,tool run + review answer + approval,before done,owner only,reports only,CHK-RULE-VERDICT,"triage results, then make it block",
 GOV-EXC-002,MUST,K015,exceptions-and-waivers,every-change,automatic check,validated record,tool run + record,before done,waiver,reports only,CHK-SUPPRESSION-WAIVER,"triage results, then make it block",
 GOV-EXC-003,MUST,K015,exceptions-and-waivers,exception,automatic check,,tool run,before done,waiver,reports only,CHK-WAIVER-DUE,"triage results, then make it block",
 GOV-EXC-004,MUST,K015,exceptions-and-waivers,exception,validated record,,record,on a schedule,waiver,reports only,CHK-WAIVER-DUE,"triage results, then make it block",

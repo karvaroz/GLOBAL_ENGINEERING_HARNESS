@@ -18,16 +18,18 @@
   ],
   "affected_files": [
     "kb/tools/rule_verdict.py",
-    "kb/tools/check_outputs.py",
-    "kb/tools/output-fixtures/",
     "kb/05-playbooks/framework-bootstrap.md",
-    "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
     "README.md",
-    "discovery/registers/evidence/TASK-ENF-017-planted-faults.json",
     "docs/qa/requirements-traceability.md",
-    "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "kb/tools/rule_verdict_test.py",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/01-governance/exceptions-and-waivers.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-017.json",
+    "discovery/registers/tasks/TASK-ENF-016.json"
   ],
   "proposed_solution": "An option of rule_verdict.py proposes baseline entries from triaged results of the main branch; it writes to standard output, never into the project. The verdict reads the baseline of the main branch and compares it with the one in the change. An added entry counts only when the breach itself is confirmed on the main branch, by a check run or by a reviewer's answer, and the owner has approved it. Exposed secrets and missing authorization are refused as entries; while one is open, only the work named in section 8 passes. K080 gets the step that builds the first baseline.",
   "deliverables": [
@@ -52,10 +54,131 @@
     "Matching by surrounding code can fail in both directions; the measured rate goes to the owner before step 4"
   ],
   "regression_risk": "Low while report-only",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "approval_id": "APR-ENF-020",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-rule-report.md, made at 6d78100",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-017-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "rule_verdict.py --self-test, at 2a997c8, 2026-12-30",
+      "environment": "local",
+      "description": "Every case behaved as expected"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-planted-faults.json",
+      "environment": "local",
+      "description": "167 faults planted one at a time: the self-test notices 165, and the other 2 change no outcome"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-moves-and-edits.json",
+      "environment": "local",
+      "description": "30 planted moves and edits on a temporary copy of the starter, and the trial of the connection"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, at 2a997c8, 2026-12-30",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings that were there before"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-static-analysis.json",
+      "environment": "local",
+      "description": "Semgrep at 2a997c8: three results, all settled"
+    }
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (three reviews of 2026-12-30)"
+  ],
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "evidence_level": "VERIFIED_LOCAL",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 47479af: the acceptance criteria are met and have cases"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-020, 021 and 023; DESIGN-ENF-002 (APR-ENF-014); D-141"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 47479af: general pass approve, security pass approve, after two reviews that requested changes"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 47479af: verified with their own projects and runs; 58 faults of their own planted in three reviews (45 noticed). Cases were added for those missed in the first two reviews that change an outcome"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 34 at 47479af; the reviewer ran kb_check.py: 29 pass, 0 fail, 2 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 47479af: no rule, file or check removed"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 47479af: no suppression and no weakened test. The size of the pull request (CQ-REVIEW-005) deviates from the recommended limit; the reviewer agrees that it cannot be split usefully"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 47479af: Gitleaks found no leaks; no personal data"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K015, K080, K100, README and requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-141, corrected after the reviews; this record; evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-141, rows \"Gaps of D-140\", \"Moves and edits\", \"Third review\" and \"Limits\""
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-017-rule-results.md. Independent AI reviewer, separate read-only session, at 47479af: all results confirmed: five PASSED, two analyses complete, 56 NOT_APPLICABLE; auth and legal were ruled out by the owner (APR-ENF-021). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-017-rule-report.md. Independent AI reviewer, separate read-only session, at 47479af: reproduced"
+    },
+    {
+      "item": "FEATURE extra: documented criteria and automated tests for them",
+      "status": "MET",
+      "note": "Cases for the baseline in the self-test, run by kb_check.py; E5, E17 and E22 among them"
+    }
+  ]
 }

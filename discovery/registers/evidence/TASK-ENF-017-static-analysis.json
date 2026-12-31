@@ -1,0 +1,29 @@
+{
+ "about": "Semgrep 1.140.0, rule sets p/python and p/command-injection, 151 rules, on three programs of kb/tools at commit 2a997c8; container without write access to the files, metrics off, limit 200 s for each rule",
+ "files": [
+  "kb/tools/kb_check.py",
+  "kb/tools/rule_verdict.py",
+  "kb/tools/rule_verdict_test.py"
+ ],
+ "errors": [],
+ "results": [
+  {
+   "rule": "python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+   "file": "kb/tools/kb_check.py",
+   "line": 1466,
+   "settled": "Not an injection: an argument list without a shell. The path is that of the knowledge base the operator checks. The line is older than this change"
+  },
+  {
+   "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+   "file": "kb/tools/rule_verdict_test.py",
+   "line": 816,
+   "settled": "No risk: the self-test makes its own planted script executable, in its own temporary folder, to show that the command never runs it"
+  },
+  {
+   "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+   "file": "kb/tools/rule_verdict_test.py",
+   "line": 1162,
+   "settled": "No risk: a planted change in a temporary project of the self-test, to show that a file that can now be run needs a new review"
+  }
+ ]
+}

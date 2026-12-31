@@ -6,12 +6,12 @@ domains: [GOV, AI, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 6.0.0
+version: 7.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K070, K010, K011, K012, K013, K015, K016, K017, K022, K045, K048, K053, K061, K062, K071, K072, K073, K079, K078, K110, K111]
 related: [K077, K100]
-sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107, decision-log D-108, decision-log D-118, decision-log D-127, decision-log D-139]
+sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107, decision-log D-108, decision-log D-118, decision-log D-127, decision-log D-134, decision-log D-139]
 supersedes: []
 ---
 
@@ -104,6 +104,8 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | F | Verification *(implementation stage)* | Run the checks and report the actual results (K099 T3). |
 | G | Enforcement *(implementation stage)* | Switch checks to blocking one at a time, using the baseline-diff gate (CICD-GHA-008). Existing violations are baselined; any suppression must carry a waiver ID (GOV-EXC-002). `check_outputs.py` blocks through `--strict`. |
 | H | Continuous improvement *(implementation stage)* | Keep standards, findings, tests, debt and waivers under review. |
+
+**Connect** (only with the owner's approval): record the connection date in the baseline file, make the conventions record, assess the main branch, propose the first baseline (GOV-EXC-008), have the owner approve it, and run `rule_verdict.py` for the first project status.
 
 **Starter (D-65).** When the `starter` parameter names a starter, each stage uses it as follows:
 
