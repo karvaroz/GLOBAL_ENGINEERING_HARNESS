@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-045",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-043"
+  ],
+  "granted_at": "2026-12-31T10:58:46-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session (worktree enf-009-rule-map-bc8c01) on 2026-12-31. Approving words: \"Approve all three\", in answer to \"Approve W1 to W3 until 31 January 2027, including a pull request without merging?\". granted_at is the system clock when this record was written, because the message time was not available. Covers the texts W1, W2 and W3 of discovery/connect-wording-pack.md word for word (SHA-256 of its section 3 as in commit 3ae1ed5: 6ffabc2b8ab29870776649e9fa11c46d7abfe7778ab9d1b1aa63bdd529f88514), putting them into GOV-DOD-010, GOV-EXC-008 and TASK-ENF-028, the push and the pull request. Not covered: the merge, any other rule text, a change to a program, building TASK-ENF-028, and connecting or publishing the starter."
+}
