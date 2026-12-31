@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "unit-tests",
       "command": [
         "npm",
         "run",
@@ -14,7 +14,8 @@
       "tests": [
         {
           "test_case": "TC-SIGNIN-1",
-          "name": "refuses a wrong password"
+          "name": "refuses a wrong password",
+          "classname": " "
         }
       ],
       "proves": [
