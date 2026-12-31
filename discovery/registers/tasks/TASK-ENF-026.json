@@ -26,7 +26,9 @@
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md",
-    "discovery/registers/evidence/"
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-026.json",
+    "discovery/registers/approvals/APR-ENF-030.json"
   ],
   "proposed_solution": "Apply texts T1 to T9 of discovery/same-run-results-pack.md word for word, as approved in APR-ENF-029; raise the version of K014 (MAJOR) and K100 (PATCH); write into the CHK-RULE-VERDICT row of K100 that the command is more lenient than the rule until TASK-ENF-028; generate the index and the adapters again.",
   "deliverables": [
@@ -71,5 +73,6 @@
       "environment": "local",
       "description": "Texts T1 to T9 put into the version at 68b3b57 give the changed files, apart from version, date and source of K014; the hash of the approved section equals APR-ENF-029"
     }
-  ]
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (review of 2026-12-31 at 02f35f4)"
 }

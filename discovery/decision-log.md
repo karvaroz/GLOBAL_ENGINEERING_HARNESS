@@ -2669,5 +2669,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Who is affected | Connected projects only, and there is none. This repository stays under GOV-DOD-008 |
 | Command | Not changed. Until TASK-ENF-028 it is more lenient than the rules, because it still counts a stored PASSED. K100 says so, and nothing requires the command |
 | Left for later | The "Connect" step of K080 does not name the workflow, the check plan and the checks that have to exist before the connection date. The plan has it as a condition of TASK-ENF-031 |
+| Open for the owner | GOV-DOD-011 now says "A results file is never an input of the command", but the command reads the stored output of the first project status to compare it with the baseline (D-141). Proposed by the reviewer, not approved: "One exception: the command compares the stored output of the first project status with the baseline file (GOV-EXC-008); it takes no result from it." To settle before TASK-ENF-028 |
+| Review | Independent, read-only, at 02f35f4: general and security pass approved, five smaller points. Three are corrected, one is the open point above, and the number of this decision comes at the merge |
 | Evidence basis (AI-INSTR-004) | `observed` for the problem (D-140: a made-up stored run gives a false "may merge"). No trial ran |
 | Versions | K014 6.0.0 (MAJOR), K100 2.33.1 (PATCH) |
