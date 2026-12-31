@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `525a121e2402` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 17 changed files.
+Compared with commit `aaa47c2ad380` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 17 changed files.
 
 ## Technologies
 
