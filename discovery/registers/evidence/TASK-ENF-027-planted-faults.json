@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/run_checks.py after the fixes of the first independent review. 'noticed' says whether the self-test failed or did not end. 'by' says who thought of it: the author before the review, the reviewer, or the author for the code that the review changed. The self-test first missed 8 and 6 in the author's two rounds, 23 of the reviewer's 50, and 6 in the changed code. Cases were added for all but the ones with a note. 17 faults are not in the list because their code is gone. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/run_checks.py after the fixes of the first independent review. 'noticed' says whether the self-test failed or did not end. 'by' says who thought of it: the author before the review, the reviewer, or the author for the code that the review changed. The self-test first missed 8 and 6 in the author's two rounds, 23 of the reviewer's 50, 6 in the changed code, 9 of the reviewer's 33 in the second round, and 3 of 14 in the code that changed after it. The faults before that round were not planted again after it. Cases were added for all but the ones with a note. 22 faults are not in the list because their code is gone. A list that the author plants says little by itself",
  "faults": [
   {
    "old": "'executed test' in [r['proof'], *r['also_needs'].split(' + ')]",
@@ -901,36 +901,6 @@
    "noticed": true
   },
   {
-   "old": "or self.altered_submodules('normal')",
-   "new": "",
-   "by": "author, after the review",
-   "noticed": true
-  },
-  {
-   "old": " or self.altered_submodules('no')",
-   "new": "",
-   "by": "author, after the review",
-   "noticed": true
-  },
-  {
-   "old": "altered_submodules('normal')",
-   "new": "altered_submodules('no')",
-   "by": "author, after the review",
-   "noticed": true
-  },
-  {
-   "old": "altered_submodules('no')",
-   "new": "altered_submodules('normal')",
-   "by": "author, after the review",
-   "noticed": true
-  },
-  {
-   "old": "--untracked-files={new_files}') != ''",
-   "new": "--untracked-files={new_files}') is None",
-   "by": "author, after the review",
-   "noticed": true
-  },
-  {
    "old": "for t in tasks if t['id'] in a['scope'] for",
    "new": "for t in () for",
    "by": "author, after the review",
@@ -1036,6 +1006,91 @@
    "old": "t[2] = 'failed'",
    "new": "t[2] = t[2]",
    "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "(?<![\\w.-])([\\w.-]+)\\s*=",
+   "new": "([\\w.-]+)\\s*=",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "(?=\\s*\\S)')",
+   "new": "\\s*\\S')",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "COLON_VALUE.search(c) or ",
+   "new": "",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "\\s*:\\s*[^\\s:]",
+   "new": "\\s*:\\s*\\S",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "return new_files and set(module.files) - set(files) or any(",
+   "new": "return any(",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "p not in module.sparse and not module.same(p, stored) or ",
+   "new": "",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "stored[0] == rr.SUBMODULE and checked_out(module.root, p) and altered(",
+   "new": "False and altered(",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "            except CannotFinish:\n                return True",
+   "new": "            except CannotFinish:\n                return False",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "mode == rr.SUBMODULE and checked_out(root, p)",
+   "new": "mode == rr.SUBMODULE",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "and altered(os.path.join(root, p))]",
+   "new": "and self.project.git('-C', p, 'status', '--porcelain')]",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "rr.with_time_limit(rr.TIME_LIMIT, lambda: change.plan(tested_rules()))",
+   "new": "change.plan(tested_rules())",
+   "by": "author, after the second review",
+   "noticed": false,
+   "note": "A time limit; a case would take as long as the limit"
+  },
+  {
+   "old": "self.altered_submodules(True)",
+   "new": "self.altered_submodules()",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "for t in tasks if t['id'] in a['scope'] for",
+   "new": "for t in tasks for",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "in ('-', '+')",
+   "new": "== '-'",
+   "by": "author, after the second review",
    "noticed": true
   }
  ]

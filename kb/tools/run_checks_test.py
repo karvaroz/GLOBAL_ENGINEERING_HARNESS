@@ -123,6 +123,11 @@ def unchanged_plan(c):
     c.expect('the problem is named', o['plan']['problems'], ['a test case is named more than once'])
     p = c.project(plan())
     p.git('checkout', '-q', 'main')
+    p.commit({f'{REG}/tasks/TASK-007.json': t.task(id='TASK-007', authors=[OWNER])})
+    p.git('checkout', '-q', '-b', 'next')
+    c.which('on the main branch, the approver is an author of another task', p, 'main branch', False, 0, [('unit', True)])
+    p = c.project(plan())
+    p.git('checkout', '-q', 'main')
     p.commit({f'{REG}/tasks/TASK-000.json': t.task(id='TASK-000', authors=['x'], author='x, ' + OWNER)})
     p.git('checkout', '-q', '-b', 'next')
     c.which('on the main branch, the approver is an author of the task', p, 'none', False, 1)
@@ -297,13 +302,19 @@ def f11_plan_rules(c):
     for name in ('SERVICE_TOKEN', 'my_secret', 'API_KEY', 'DB_PASSWORD', 'DB_PASS', 'GITHUB_PAT', 'NPM_AUTH', 'SENTRY_DSN', 'SESSION_COOKIE', 'CREDENTIALS', 'MYSQL_PWD', 'SSHPASS', 'PGPASS', 'CI_JOB_JWT', 'BEARER'):
         wrong(f'F20, the variable {name}', 'credential', entry(variables=[name]))
     for more in ([SECRET], ['--token=abc'], ['--api-key', 'abc'], ['PASSWORD=abc'], ['postgres://me:word@host/db'], ['--db-password', 'abc'], ['--db-pass', 'abc'], ['db.pass=abc'], ['SECRET_KEY=abc'], ['DB_PASS=abc'], ['GITHUB_PAT=abc'], ['MYSQL_PWD=abc'],
-                 ['--key', 'abc'], ['--access-key=abc'], ['--auth', 'abc'], ['-Dsonar.token=abc'], ['passphrase: abc'], ['-H', 'Authorization: Bearer abcdef'], ['https://host/?api_key=abc']):
+                 ['--key', 'abc'], ['--access-key=abc'], ['--auth', 'abc'], ['-Dsonar.token=abc'], ['passphrase: abc'], ['-H', 'Authorization: Bearer abcdef'], ['https://host/?api_key=abc'], ['--env=TOKEN=abc'], ['--env=PASS=abc'], ['--define=JWT=abc'], ['A=b', 'x=y,SECRET = abc'], ['X-Api-Key:abc'], ['password: abc']):
         wrong(f'F20, the argument {more[0][:12]}', 'credential', entry(command=['x', *more]))
     for good in (['PATH', 'HOME', 'NODE_ENV', 'PATTERN', 'COMPASS', 'AUTHOR', 'PWD', 'KEYBOARD'],):
         c.expect('variables that hold no credential', problems(plan(entry(variables=good))), [])
+    for good in ('tests/test_auth.py::test_login', 'tests/test_x.py::TestToken::test_y', ':auth:test', 'auth:test', 'auth: refuses a wrong password', '--key=', 'a==b'):
+        c.expect(f'an argument that holds no credential: {good}', problems(plan(entry(command=['x', good]))), [])
+    began = time.monotonic()
+    for long in ('a' * 200_000, '=' * 200_000, 'a=' * 100_000, 'a' + ' ' * 200_000, 'token' * 40_000, 'a.' * 100_000):
+        problems(plan(entry(command=['x', long])))
+    c.expect('long arguments take no long time', time.monotonic() - began < 10)
     for line_ in (['bash', '-c', 'x'], ['/bin/sh', '-ec', 'x'], ['env', 'bash', '-cx', 'x'], ['bash', '-o', 'pipefail', '-c', 'x'], ['npx', '-c', 'x'], ['npx', '--yes', '--call', 'x'], ['npm', 'exec', '--call=x'], ['npm', 'exec', '-c', 'x'], ['npx', '-p', 'a', '-c', 'x'], ['npx', '--package', 'a', '-c', 'x'],
                   ['npm', '--prefix', 'a', 'exec', '-c', 'x'], ['pnpm', '-c', 'exec', 'a && b'], ['pnpm', '--dir', 'a', 'dlx', '--shell-mode', 'x'], ['env', '-S', 'bash -c x'], ['env', '-u', 'A', '--split-string=x'],
-                  ['bash', '-eo', 'pipefail', '-c', 'x'], ['bash', '--rcfile', 'f', '-c', 'x'], ['bash', '-p', '-c', 'x']):
+                  ['bash', '-eo', 'pipefail', '-c', 'x'], ['bash', '--rcfile', 'f', '-c', 'x'], ['bash', '-p', '-c', 'x'], ['bash', '+e', '-c', 'x']):
         wrong(f'a line for a shell: {line_}', 'shell', entry(command=line_))
     for good in (['bash', 'scripts/test.sh'], ['npx', 'vitest', 'run', '-c', 'vitest.config.ts'], ['npm', 'run', 'test', '--', '-c', 'x'], ['x', '--token', '--other'], ['x', '-t', 'refuses an old token'], ['./sh.py', '-c'], ['bash', 'test.sh', '-c', 'x'], ['bash', 'scripts/run.sh', '-ci'], ['bash', '--', '-c', 'x'],
                  ['npm', 'test', '-c', 'x'], ['npx', '--', 'vitest', '-c', 'x'], ['npm', 'exec', 'vitest', '-c', 'x'], ['env', 'A=b', 'prog', '-S'], ['npx', 'vitest', '--outputFile=out/unit.xml', 'http://localhost:3000']):
@@ -341,6 +352,7 @@ def results(c):
             ('F12, renamed', [('one more', ''), ('One', '')], '', 'NOT_RUN', 'not in the report'),
             ('F12, no test ran', [], '', 'NOT_RUN', 'not in the report'),
             ('it passed after it failed', [('one', '<flakyFailure/>')], '', 'FAILED', 'failed'),
+            ('twice, one skipped and one with something that is not known', [('one', '<timeout/>'), ('one', skip)], '', 'NOT_RUN', 'skipped'),
             ('it holds something that is not known', [('one', '<timeout/>')], '', 'INCONCLUSIVE', 'not known'),
             ('another test failed', [('one', ''), ('two', fail)], 'sys.exit(1)', 'INCONCLUSIVE', 'exit code is 1'),
             ('another test failed, and the exit code is 0', [('one', ''), ('two', fail)], '', 'PASSED', '')):
@@ -670,6 +682,34 @@ def repositories_that_cannot_be_judged(c):
     c.does(q, "open('lib/new.txt', 'w').write('x')")
     c.test('the command makes a new file in a submodule', q, 'PASSED')
     refused('a new file in a submodule', q, 'not committed')
+    os.remove(os.path.join(lib, 'new.txt'))
+    in_lib = lambda *args: subprocess.run(['git', '-C', lib, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *args], check=True, capture_output=True)
+    c.does(q, f"subprocess.run(['git', '-C', 'lib', 'update-index', '--assume-unchanged', {APP!r}], check=True); open('lib/{APP}', 'a').write('x')")
+    c.test('the command hides the change from git', q, 'INCONCLUSIVE', 'not as in the commit')
+    in_lib('update-index', '--no-assume-unchanged', APP)
+    in_lib('checkout', '-q', '.')
+    # a filter in the configuration of the submodule would run with the whole environment of the runner
+    c.does(q, "subprocess.run(['git', '-C', 'lib', 'config', 'filter.x.clean', 'touch ../out/filter; cat'], check=True); open('lib/.git/info/attributes', 'w').write('* filter=x'); os.utime('lib/tool.py')")
+    c.test('the command sets a filter', q, 'PASSED')
+    c.expect('the filter does not run', os.path.exists(os.path.join(q.root, 'out', 'filter')), False)
+    os.remove(os.path.join(lib, '.git', 'info', 'attributes'))
+    inner = os.path.join(lib, 'inner')
+    subprocess.run(['git', '-c', 'protocol.file.allow=always', 'clone', '-q', p.root, inner], check=True, capture_output=True)
+    in_lib('add', 'inner')
+    in_lib('commit', '-q', '-m', 'x')
+    q.commit()
+    c.does(q)
+    c.test('a submodule in a submodule', q, 'PASSED')
+    c.does(q, f"open('lib/inner/{APP}', 'a').write('x')")
+    c.test('the command changes a file in it', q, 'INCONCLUSIVE', 'not as in the commit')
+    c.does(q, "open('lib/.git/index', 'w').write('x')")
+    subprocess.run(['git', '-C', inner, 'checkout', '-q', '.'], check=True)
+    c.test('the command breaks a submodule', q, 'INCONCLUSIVE', 'not as in the commit')
+    q = c.project(plan())
+    os.mkdir(os.path.join(q.root, 'lib'))
+    q.git('update-index', '--add', '--cacheinfo', '160000,' + '1' * 40 + ',lib')
+    q.git('commit', '-q', '-m', 'x')
+    c.test('a submodule that is not checked out', q, 'PASSED')
     before, rc.rr.TIME_LIMIT = rc.rr.TIME_LIMIT, 0.001
     refused('it takes too long', p, 'time limit')
     rc.rr.TIME_LIMIT = before

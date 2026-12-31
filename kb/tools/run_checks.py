@@ -52,7 +52,8 @@ HIDDEN = '[hidden: looks like a secret]'
 KEY_BLOCK = re.compile('-----BEGIN [A-Z ]{0,30}PRIV' + 'ATE KEY.*?(?:-----END [A-Z ]{0,40}-----|\\Z)', re.S)
 LOGIN_IN_URL = re.compile(r'://[^/\s:@]{0,200}:[^/\s@]{1,500}@')
 CREDENTIAL = re.compile(r'TOKEN|SECRET|PASSW|PASSPHRASE|CREDENTIAL|KEY(?!BOARD|WORD|STROKE|FRAME)|COOKIE|DSN|SSHPASS|PGPASS|JWT|BEARER|_PWD(?:_|$)|(?:^|_)(?:PASS|PAT|PW|AUTH)(?:_|$)', re.I)
-NAMED_VALUE = re.compile(r'([\w.-]+)\s*[=:]\s*\S')
+NAMED_VALUE = re.compile(r'(?<![\w.-])([\w.-]+)\s*=(?=\s*\S)')
+COLON_VALUE = re.compile(r'(?:token|secret|passw(?:or)?d|passphrase|credentials?|api[-_]?key)\s*:\s*[^\s:]', re.I)  # fewer names: test names hold colons too
 LOGIN_HEADER = re.compile(r'authorization\s*:\s*(?:bearer|basic|token)\s+\S', re.I)
 SHELLS = {'sh', 'bash', 'dash', 'zsh', 'ksh', 'fish', 'ash'}
 SHELL_LINE = re.compile(r'-[a-z]*c[a-z]*', re.I)  # bash -c, sh -ec
@@ -92,7 +93,7 @@ def credential(entry):
     command = entry['command']
     names = [*entry.get('variables', ()), *(m for c in command for m in NAMED_VALUE.findall(c)),
              *(a for a, b in zip(command, command[1:]) if re.fullmatch(r'--?[\w-]+', a) and not b.startswith('-'))]
-    return any(CREDENTIAL.search(re.sub(r'[-.]', '_', x.lstrip('-'))) for x in names) or any(LOGIN_HEADER.search(c) or looks_secret(c) for c in command)
+    return any(CREDENTIAL.search(re.sub(r'[-.]', '_', x.lstrip('-'))) for x in names) or any(COLON_VALUE.search(c) or LOGIN_HEADER.search(c) or looks_secret(c) for c in command)
 
 
 def looks_secret(text):
@@ -151,7 +152,7 @@ class Change(rv.Verdict):
             raise CannotFinish('the history of the repository is not complete; fetch all of it')
         self.read_records()
         self.changed_tasks(())
-        if self.not_committed(project) or self.altered_submodules('normal'):
+        if self.not_committed(project) or self.altered_submodules(True):
             raise CannotFinish('there are files that are not committed, so a run would not be about the commit')
         if project.problems:
             raise CannotFinish(project.problems[0])
@@ -213,16 +214,27 @@ class Change(rv.Verdict):
         said, counted = of_base('the check plan of this change is not valid' if bad else 'the change adds or alters the check plan without an approval of its hash', True, bad)
         return said, counted, [e for e in entries if e not in counted]
 
-    def altered_submodules(self, new_files):
-        """Submodules that are checked out and hold something else than their commit."""
-        links = [p for p, (mode, _) in sorted(self.repo.tree(self.head).items()) if mode == rr.SUBMODULE and os.path.lexists(os.path.join(self.project.root, p, '.git'))]
-        return [p for p in links if self.project.git('--no-optional-locks', '-C', p, 'status', '--porcelain', '--ignore-submodules=none', f'--untracked-files={new_files}') != '']
+    def altered_submodules(self, new_files=False):
+        """Submodules that are checked out and hold something else than their commit. `new_files`: or a file that is not in it."""
+        def altered(folder):
+            try:
+                module = rr.Project(folder)
+                files = module.tree('HEAD')
+                return new_files and set(module.files) - set(files) or any(
+                    p not in module.sparse and not module.same(p, stored) or stored[0] == rr.SUBMODULE and checked_out(module.root, p) and altered(os.path.join(module.root, p))
+                    for p, [stored] in files.items())
+            except CannotFinish:
+                return True
+
+        checked_out = lambda root, p: os.path.lexists(os.path.join(root, p, '.git'))
+        root = self.project.root
+        return [p for p, (mode, _) in sorted(self.repo.tree(self.head).items()) if mode == rr.SUBMODULE and checked_out(root, p) and altered(os.path.join(root, p))]
 
     def altered(self):
         """Files of the commit that are different on disk now."""
         if (self.project.git('rev-parse', '--verify', '--quiet', 'HEAD^{commit}') or '').strip() != self.head:
             return ['HEAD']
-        return [p for p, entry in sorted(self.repo.tree(self.head).items()) if p not in self.project.sparse and not self.project.same(p, entry)] or self.altered_submodules('no')
+        return [p for p, entry in sorted(self.repo.tree(self.head).items()) if p not in self.project.sparse and not self.project.same(p, entry)] or self.altered_submodules()
 
 
 # ---------- the report of a test tool: untrusted input ----------
@@ -410,7 +422,7 @@ def run(root, folder, base=None, stage='change', now=None):
     try:
         started = clock()
         change = rr.with_time_limit(rr.TIME_LIMIT, lambda: Change(root, base, now))
-        said, counted, shown = change.plan(tested_rules())
+        said, counted, shown = rr.with_time_limit(rr.TIME_LIMIT, lambda: change.plan(tested_rules()))
         folder = new_folder(change.project, folder)
         entries, spoiled = [], []
         for counts, e in [(True, e) for e in counted] + [(False, e) for e in shown]:
