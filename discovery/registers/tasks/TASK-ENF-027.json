@@ -117,7 +117,7 @@
     }
   ],
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2, fef4be3, 77a5dab and 6f6239a)"
+    "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2 and fef4be3 and 77a5dab and 6f6239a and f611adc)"
   ],
   "review_outcome": "APPROVE",
   "dod": [
@@ -189,5 +189,5 @@
   ],
   "evidence_level": "VERIFIED_LOCAL",
   "verification_outcome": "VERIFIED",
-  "reviewer": "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2, fef4be3, 77a5dab and 6f6239a)"
+  "reviewer": "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2 and fef4be3 and 77a5dab and 6f6239a and f611adc)"
 }
