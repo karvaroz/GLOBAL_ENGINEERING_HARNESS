@@ -2664,7 +2664,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 |---|---|
 | Approval | "Approve part A", in answer to "Approve part A of the step 4 plan (TASK-ENF-039) until 31 January 2027?" (APR-ENF-030) |
 | What it allows | Records in the starter on one branch, and a trial on a temporary copy, as part A of `discovery/step-4-starter-plan.md` says. Merging the plan (pull request 36) after an independent review |
-| Still the owner's | The starter's conventions record, the entries of its baseline, any fix of its code |
+| Corrected after the review of the plan | Part A assesses more than the approved plan said: a K071 audit, the checks that only report, and 27 more rules without exceptions (GOV-EXC-008). It ends with an unmerged branch and a preview of the status, because merging the baseline file connects the starter. TASK-ENF-031 depends on TASK-ENF-039 and does the connection |
+| Still the owner's | The starter's conventions record, the entries of its baseline, any fix of its code, and the connection with its date |
 | Not approved | Publishing the starter, TASK-ENF-031 and TASK-ENF-032 |
 | Evidence basis (AI-INSTR-004) | `observed` for the counts in the plan (starter commit a73a6d3, harness commit 68b3b57). No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, the starter |

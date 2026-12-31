@@ -4,7 +4,7 @@
 
 ## In short
 
-The starter gets its conventions record, a review of the rules that decide a merge, a list of its known problems that the owner has approved, and its first project status. Then a check runs on its pull requests. The check only reports at first. It is made required only after the owner has seen how often it stops a change without a good reason.
+The starter gets a full assessment, a conventions record, a list of its known problems that the owner has approved, and a preview of its first project status. All of this stays on one branch. Merging that branch connects the starter, and needs a separate word of the owner. Then a check runs on its pull requests. The check only reports at first. It is made required only after the owner has seen how often it stops a change without a good reason.
 
 **This will not make the starter compliant.** The first status will probably be "not compliant" or "partly enforced". Until the gateway works, an agent with write access can also make up records (ADR-005).
 
@@ -15,7 +15,7 @@ A second design, `DESIGN-ENF-003` (D-142), was approved on 2026-12-30 as a direc
 | Part | Task | Where | Size | After |
 |---|---|---|---|---|
 | A. Assess, and propose the first baseline | **TASK-ENF-039 (new)** | Starter: records only | M | 017 |
-| B. Report-only check on pull requests | TASK-ENF-031 | Starter: one workflow, check plan | M | A, 026 to 029, repository on GitHub |
+| B. Connect: merge the branch of A, store the first status, then a report-only check on pull requests | TASK-ENF-031 | Starter: records, one workflow, check plan | M | A, 026 to 029, repository on GitHub |
 | C. Make it required | TASK-ENF-032 | One GitHub setting | S | B, owner accepts the counts |
 
 ## Part A, step by step
@@ -23,21 +23,26 @@ A second design, `DESIGN-ENF-003` (D-142), was approved on 2026-12-30 as a direc
 | # | Step | Result | Who decides |
 |---|---|---|---|
 | 1 | Conventions record, from the trial record of TASK-ENF-014 | `docs/engineering/conventions.json` in the starter | Owner approves the record |
-| 2 | Assess the main branch, in the order below | One result per rule, with its evidence, by one agent; confirmed by another | Reviewer |
+| 2 | Assess the main branch: a K071 audit fitted to the size of the starter, every check that can run here, also those that only report, and the 91 rules below one by one | One result per rule, with its evidence, by one agent; confirmed by another. An answer for each finding | Reviewer |
 | 3 | Look at each breach: real, false or unclear | Counts, and corrections to triggers proposed as harness notes | Reviewer; owner for unclear ones |
-| 4 | Fix exposed secrets and missing authorization, if any | They can never be in the baseline (GOV-EXC-008) | Owner approves each fix |
+| 4 | Report breaches that may never be in the baseline: exposed secrets, missing authorization, and any breach of a rule without exceptions, unless a reviewer has recorded why it exposes nothing and the owner has confirmed that (GOV-EXC-008) | Fixed before the starter is connected | Owner approves each fix |
 | 5 | Propose the baseline with `--propose-baseline`; add a task and a date to each entry | List of known problems | Owner approves, naming the entries |
-| 6 | First project status, stored | Status with its date | Computed |
-| 7 | Trial on a copy: five small changes, two of them with a planted breach | Time per change, stops without a good reason, breaches missed | - |
+| 6 | Preview of the first project status, from a copy where the branch is merged; its output is stored on the branch | Status with its date | Computed |
+| 7 | Trial on a copy where the branch is merged: five small changes, two of them with a planted breach | Time per change, stops without a good reason, breaches missed | - |
+
+**Part A ends with a branch that is not merged.** The baseline file holds the connection date, so the starter is connected as soon as that file is on its main branch (GOV-DOD-010). The final first status can only be made after that merge, because it must name a commit of the main branch. Both are the first step of part B. The owner then approves the connection by name, with its date.
 
 **What has to be assessed (measured on 2026-12-30).** 355 rules apply to the starter. 15 pass by a record check already. 340 are open:
 
 | Rules | Number | In part A |
 |---|---|---|
 | Decide a merge | 64 | All. Their proofs: 36 need a review, 30 an executed test, 14 a record check, 13 an automatic check, 2 the owner. Some need more than one |
-| Only listed | 276 | Not assessed. The status shows them as not run, by ID |
+| Only listed, no exception allowed (rule map: `none`) | 27 | All, because a breach may never be in the baseline. Examples: committed secrets, row-level security, server boundaries |
+| Only listed, the others | 249 | Through the K071 audit and the checks that can run. A rule that gets no answer stays "not run", listed by ID |
 
-The executed tests stay "not run" until TASK-ENF-027 and 028 exist: a program has to run them, and an agent's word does not count. So a complete result for the 64 rules needs part B.
+Of the 340 rules, 36 allow no exception: the 27 above and 9 of the 64.
+
+The executed tests stay "not run" until TASK-ENF-027 and 028 exist: a program has to run them, and an agent's word does not count. So a complete result for the 64 rules needs part B. A test run by hand can still show a breach, and then it is recorded.
 
 ## Measures, and when to go on
 
@@ -48,15 +53,17 @@ The executed tests stay "not run" until TASK-ENF-027 and 028 exist: a program ha
 | Old problem taken for a new one | 4 of 18 edits that did not touch it | Reported; the owner decides whether it is acceptable |
 | Changed, copied or worsened breach not noticed | 6 of 12 | Reported; only the independent review can find these |
 | Extra time for a small change | Not known | Owner decides with the number |
+| Known gaps of the verdict command (D-140) | Open | All closed (TASK-ENF-028, acceptance criterion of TASK-ENF-032) |
 
 If the first measure stays high, the triggers are corrected before anything else. The check is not made required to "see what happens".
 
 ## What part A may and may not do
 
-- May: add records in the starter on one branch, and run its existing tests on this machine with invented data.
-- May not: change its code, except a fix that the owner approves by name; publish it; create a repository; change a GitHub setting; deploy; add a dependency.
+- May: add records in the starter on one branch, and run its existing tests and checks on this machine with invented data.
+- May not: merge that branch, or connect the starter in another way; change its code, except a fix that the owner approves by name; publish it; create a repository; change a GitHub setting; deploy; add a dependency.
 - Limits: standard model for the assessment and top model for the review; at most five agents at a time; stop and ask after three failed attempts at a step.
-- Undo: remove the branch. The starter works as before.
+- Undo of part A: remove the branch. The starter works as before.
+- After the merge in part B this is no longer enough: removing the baseline file does not end the connection, only a recorded decision of the owner does.
 
 ## Risks
 
@@ -64,15 +71,15 @@ If the first measure stays high, the triggers are corrected before anything else
 |---|---|
 | The assessment calls something fine that is not | A second session confirms each result; an author's own result does not count |
 | The baseline hides real problems | Each entry has a place, a task and a date; the owner approves the list; the status stays "not compliant" |
-| Two sessions work on step 4 | Part A is only in this plan, B and C only in the other; TASK-ENF-031 then starts from the approved baseline |
+| Two sessions work on step 4 | Part A is only in this plan, B and C only in the other; TASK-ENF-031 now depends on TASK-ENF-039 and starts from its branch |
 | The starter changes while it is assessed | The results name the commit; changed files are assessed again |
 
 ## What the owner decides
 
-Decision 1 was answered on 2026-12-31: "Approve part A" (APR-ENF-030, D-143). Decisions 2 and 3 are open.
+Decision 1 was answered on 2026-12-31: "Approve part A" (APR-ENF-030, D-143). After that the independent review corrected part A: it assesses more rules and does not connect the starter. Decisions 2 and 3 are open.
 
 | # | Decision | Recommendation |
 |---|---|---|
 | 1 | Approve part A (TASK-ENF-039), with an end date | Yes, until 31 January 2027 |
-| 2 | Publish the starter as a public repository, for part B | Yes, but only when part B starts. The owner accepted this direction as P4 of `DESIGN-ENF-003`, and publishing still needs a word of its own. TASK-ENF-030 found nothing private. GitHub requires checks for free only in public repositories; private ones need a paid plan. Publishing cannot be undone |
+| 2 | Publish the starter as a public repository, for part B | Yes, but only when part B starts. The owner accepted this direction as P4 of `DESIGN-ENF-003`, and publishing still needs a word of its own. TASK-ENF-030 found no secret and no private name, but two points to settle first: there is no licence file, and the commits show a personal email address. GitHub requires checks for free only in public repositories; private ones need a paid plan. Publishing cannot be undone |
 | 3 | Parts B and C | Not now. Each needs its own approval later |

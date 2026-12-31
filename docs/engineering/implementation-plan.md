@@ -147,7 +147,7 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 | [TASK-ENF-028](../../discovery/registers/tasks/TASK-ENF-028.json) Verdict from the results of the same run | 2 | P0 | M | 027 | - | Sequential |
 | [TASK-ENF-029](../../discovery/registers/tasks/TASK-ENF-029.json) Reusable workflow for projects | 2 | P1 | M | 028 | A repository or branch for the tests | Sequential |
 | [TASK-ENF-030](../../discovery/registers/tasks/TASK-ENF-030.json) Look for private content in the starter before it is published | 2 | P1 | S | - | - | **Parallel, can start first** |
-| [TASK-ENF-031](../../discovery/registers/tasks/TASK-ENF-031.json) Connect the starter, report-only | 2 | P1 | M | 029, 030 | P4: GitHub repository; approval of conventions, baseline and plan | Sequential, other repository |
+| [TASK-ENF-031](../../discovery/registers/tasks/TASK-ENF-031.json) Connect the starter, report-only | 2 | P1 | M | 029, 030, 039 | P4: GitHub repository; approval of the connection and the plan | Sequential, other repository |
 | [TASK-ENF-032](../../discovery/registers/tasks/TASK-ENF-032.json) Make the verdict required in the starter | 2 | P2 | S | 031 | Owner accepts the counts | Sequential, setting |
 | [TASK-ENF-033](../../discovery/registers/tasks/TASK-ENF-033.json) Release record and its check | 3 | P1 | M | 027 | - | Sequential |
 | [TASK-ENF-034](../../discovery/registers/tasks/TASK-ENF-034.json) Verdict before a release | 3 | P1 | M | 028, 029, 033 | - | Sequential |

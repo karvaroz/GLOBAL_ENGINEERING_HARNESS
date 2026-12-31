@@ -15,7 +15,8 @@
   ],
   "depends_on": [
     "TASK-ENF-029",
-    "TASK-ENF-030"
+    "TASK-ENF-030",
+    "TASK-ENF-039"
   ],
   "affected_files": [
     "nextjs-supabase-starter (other repository): .github/workflows/harness.yml",
@@ -26,7 +27,7 @@
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "In the starter: conventions record, baseline (K080 step of TASK-ENF-017), check plan with named test cases for the marked rules that apply, and the call of the workflow pinned to a commit. The owner approves conventions, baseline and plan. Follow the starter's own AGENTS.md. Before starting, the exact files of the starter are listed and approved.",
+  "proposed_solution": "In the starter: merge the branch of TASK-ENF-039 (conventions record and baseline), which connects the starter, and store the first project status; then check plan with named test cases for the marked rules that apply, and the call of the workflow pinned to a commit. The owner approves the connection with its date, and the plan; conventions and baseline are approved in TASK-ENF-039. Results that are out of date by then are made again. Follow the starter's own AGENTS.md. Before starting, the exact files of the starter are listed and approved.",
   "deliverables": [
     "Connected starter, report-only",
     "Trial report with the effort and every result triaged"
