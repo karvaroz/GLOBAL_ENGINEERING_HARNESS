@@ -67,7 +67,7 @@ So the stop worked in both cases, because somebody has to answer. It depends on 
 | 6 | Connecting the starter would stop at 4 of the 14 entries, although the project status counts them: a check exists for their rules, so a run has to show the problem (GOV-EXC-008). For QA-STRAT-010 and CQ-QUAL-002 the existing check does not look at that problem at all | Accept a reviewer's answer where the check cannot see the problem; this changes the text of GOV-EXC-008, so the owner decides. For the others, the runs of TASK-ENF-026 to 029 |
 | 7 | "Does not apply" is not counted as the answer to a finding of a check, only "passed". The missing ASVS level of the starter would therefore stop every change, against the decision of the owner | Count a confirmed "does not apply" |
 
-TASK-ENF-032 (make it required) should wait until 1 to 3 are settled, and connecting the starter (TASK-ENF-031) until 6 and 7 are. For 5, a text is proposed in `discovery/public-endpoint-rule-pack.md`.
+TASK-ENF-032 (make it required) should wait until 1 to 3 are settled, and connecting the starter (TASK-ENF-031) also until 6 and 7 are, besides the conditions in the implementation plan. For 5, a text is proposed in `discovery/public-endpoint-rule-pack.md`.
 
 **Data:** [the stops of each change, the answers of the reviewer and the output of the other checks](TASK-ENF-039-trial-data.json). The fingerprints of findings are cut to 40 characters there.
 
