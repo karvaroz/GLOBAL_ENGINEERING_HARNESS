@@ -1,0 +1,59 @@
+{
+  "id": "TASK-ENF-024",
+  "title": "Session roles with a sandbox",
+  "objective": "A session gets only the rights that its stage needs",
+  "type": "FEATURE",
+  "domain": "AI",
+  "priority": "P1",
+  "priority_rationale": "The only limit on an agent before the gateway exists.",
+  "complexity": "HIGH",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-032"
+  ],
+  "depends_on": [
+    "TASK-ENF-023"
+  ],
+  "affected_files": [
+    "kb/tools/run_session.py",
+    "kb/tools/allowlists/",
+    "kb/04-profiles/claude-code.md",
+    "discovery/registers/dependencies/DEP-H003.json",
+    "discovery/registers/dependencies/DEP-H004.json",
+    "kb/07-checks/check-catalog.md",
+    "discovery/registers/evidence/TASK-ENF-024-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "run_session.py --role with discovery, planning, implementer and verifier: each a stored list of allowed and denied tools. The implementer gets the file list from its task. Every role starts only with the Bash sandbox (sandbox.enabled, failIfUnavailable true, allowUnsandboxedCommands false, no excluded commands, listed hosts only), denies secret files, push, merge and gh, and passes budget and time limit. The session record names role, limits and refused calls and says that this is not a security boundary. There is no release role. Read the current Claude Code documentation again before building. Design section 6.",
+  "deliverables": [
+    "Four roles",
+    "Section in K113",
+    "Dependency records for bubblewrap and socat",
+    "List of attempts"
+  ],
+  "acceptance_criteria": [
+    "Tests F6 and F7 give the expected result in a real session of each role",
+    "One real implementation finishes without a false stop",
+    "Without --role nothing changes",
+    "No text calls the sandbox a boundary"
+  ],
+  "tests": [
+    "Self-test for the settings of each role",
+    "A real session for each role, with the attempts of F7",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/run_session.py --self-test",
+  "risks": [
+    "A list that is too narrow stops work; measured with one real task",
+    "Settings of the sandbox may change with a new version of Claude Code"
+  ],
+  "regression_risk": "Low: only sessions started with --role",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (1d, needs bubblewrap and socat installed (P5))"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "TASK-ENF-021",
+  "title": "Notice changes made by a read-only session",
+  "objective": "A discovery, audit or planning session that changes something it may not is found out",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "First of the three checks that K100 lists as not built; planning and audits run every week.",
+  "complexity": "MEDIUM",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-029"
+  ],
+  "depends_on": [
+    "TASK-ENF-017"
+  ],
+  "affected_files": [
+    "kb/tools/run_session.py",
+    "kb/tools/run_cleanup.py",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "discovery/registers/evidence/TASK-ENF-021-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "run_session.py gets --read-only with --outputs (declared output paths) and --state-file (the running-state file). Before the session it records the commit, the hashes of tracked files and the list of untracked files, and holds the SHA-256 of this snapshot in memory; after the session it compares and writes the result to the session record. run_cleanup.py init and a new verify-read-only do the same for sessions started another way, and say that the session could have changed the snapshot. K100: CHK-READONLY-NO-WRITES goes from not built to report-only. Design section 6.",
+  "deliverables": [
+    "Option and comparison",
+    "K100 and map rows",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests F1 and F2 give the expected result",
+    "Declared outputs, one dated entry in the state file and files restored to their committed state do not fail",
+    "A changed ignored file is a warning, not a failure",
+    "One real read-only session ends without a false failure",
+    "The check is report-only in K100"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/run_session.py --self-test",
+  "risks": [
+    "It cannot see writes to outside systems; the report says so"
+  ],
+  "regression_risk": "Low: new options, off by default",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (1a)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "TASK-ENF-030",
+  "title": "Look for private content in the starter before it is published",
+  "objective": "The owner can decide whether the starter may be public",
+  "type": "AUDIT",
+  "domain": "SEC",
+  "priority": "P1",
+  "priority_rationale": "Publishing cannot be undone; can run now, beside everything else.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-033"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "discovery/registers/evidence/TASK-ENF-030-starter-check.md"
+  ],
+  "proposed_solution": "Read-only: scan files and the whole git history of the starter for secrets (gitleaks with redaction), personal data, names of private projects, machine paths and licences that do not allow publishing. Report places and kinds, never values. Publishing is the owner's decision and act, or needs an approval that names it.",
+  "deliverables": [
+    "Short report with a recommendation: public, or private"
+  ],
+  "acceptance_criteria": [
+    "Files and full history were scanned, with the tool versions",
+    "Each result is triaged",
+    "The report holds no secret value and no private name"
+  ],
+  "tests": [
+    "CHK-NO-SECRETS-IN-OUTPUTS on the report"
+  ],
+  "risks": [
+    "A scan can miss something; the owner looks at the list of files too"
+  ],
+  "regression_risk": "None: read-only",
+  "work_status": "IN_REVIEW",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2e, before P4 is carried out)"
+}

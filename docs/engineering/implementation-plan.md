@@ -126,3 +126,67 @@ For each, all acceptance criteria are met with recorded evidence, a session that
 | The approval expires before the work is done | Medium | Low | Milestones can stop after each task | Ask for a new date |
 
 No cost beyond model use, no new dependency, no personal data and no outside service are planned.
+
+# Implementation Plan: Check Runs, Session Limits and Production Assurance
+
+**Design approved** on 2026-12-30 for `DESIGN-ENF-003`, until 2027-01-31 ([APR-ENF-027](../../discovery/registers/approvals/APR-ENF-027.json)): the [design](../design/check-runs-and-production-assurance.md) revision 3, decisions P1 to P7, REQ-ENF-027 to 038 without 035, the [threat model](../security/threat-model-check-runs-and-production.md) with ASVS L2 and risks R4 to R6, and [ADR-006](../architecture/decisions/ADR-006-results-from-the-same-run.md).
+
+**No task is approved for building.** TASK-ENF-025 is done: the [rule texts](../../discovery/same-run-results-pack.md) are approved (APR-ENF-029) and not applied. TASK-ENF-030 waits for the owner, with the [check of the starter](../../discovery/registers/evidence/TASK-ENF-030-starter-check.md). Package 5 (checks of the running system) and the gateway are not planned here.
+
+| Task | Package | Priority | Effort | After | Also needs | Kind |
+|---|---|---|---|---|---|---|
+| [TASK-ENF-021](../../discovery/registers/tasks/TASK-ENF-021.json) Notice changes made by a read-only session | 1 | P1 | S | 017 | - | Sequential |
+| [TASK-ENF-022](../../discovery/registers/tasks/TASK-ENF-022.json) Compare deletions with the approval | 1 | P1 | M | 021 | - | Sequential |
+| [TASK-ENF-023](../../discovery/registers/tasks/TASK-ENF-023.json) Compare a run's resources with its cleanup report | 1 | P2 | S | 022 | - | Sequential |
+| [TASK-ENF-024](../../discovery/registers/tasks/TASK-ENF-024.json) Session roles with a sandbox | 1 | P1 | M | 023 | P5: two programs installed | Sequential |
+| [TASK-ENF-025](../../discovery/registers/tasks/TASK-ENF-025.json) Draft the rule texts for results of the same run | 2 | P0 | S | - | - | **Parallel, can start first** |
+| [TASK-ENF-026](../../discovery/registers/tasks/TASK-ENF-026.json) Apply the approved rule texts | 2 | P0 | S | 025, 017 | Texts approved (APR-ENF-029); approval to apply them | Sequential |
+| [TASK-ENF-027](../../discovery/registers/tasks/TASK-ENF-027.json) Check plan and runner | 2 | P0 | L | 026 | - | Sequential |
+| [TASK-ENF-028](../../discovery/registers/tasks/TASK-ENF-028.json) Verdict from the results of the same run | 2 | P0 | M | 027 | - | Sequential |
+| [TASK-ENF-029](../../discovery/registers/tasks/TASK-ENF-029.json) Reusable workflow for projects | 2 | P1 | M | 028 | A repository or branch for the tests | Sequential |
+| [TASK-ENF-030](../../discovery/registers/tasks/TASK-ENF-030.json) Look for private content in the starter before it is published | 2 | P1 | S | - | - | **Parallel, can start first** |
+| [TASK-ENF-031](../../discovery/registers/tasks/TASK-ENF-031.json) Connect the starter, report-only | 2 | P1 | M | 029, 030 | P4: GitHub repository; approval of conventions, baseline and plan | Sequential, other repository |
+| [TASK-ENF-032](../../discovery/registers/tasks/TASK-ENF-032.json) Make the verdict required in the starter | 2 | P2 | S | 031 | Owner accepts the counts | Sequential, setting |
+| [TASK-ENF-033](../../discovery/registers/tasks/TASK-ENF-033.json) Release record and its check | 3 | P1 | M | 027 | - | Sequential |
+| [TASK-ENF-034](../../discovery/registers/tasks/TASK-ENF-034.json) Verdict before a release | 3 | P1 | M | 028, 029, 033 | - | Sequential |
+| [TASK-ENF-035](../../discovery/registers/tasks/TASK-ENF-035.json) Steps for release verification | 3 | P2 | M | 031, 034 | Approval of the texts; a staging environment | Sequential |
+| [TASK-ENF-036](../../discovery/registers/tasks/TASK-ENF-036.json) Triage the dependency checks in two projects | 4 | P2 | M | 031 | Name of the second project | Parallel with package 3 |
+| [TASK-ENF-037](../../discovery/registers/tasks/TASK-ENF-037.json) Missing proofs of the dependency area | 4 | P2 | M | 036 | Owner accepts the rate of each check | Sequential |
+| [TASK-ENF-038](../../discovery/registers/tasks/TASK-ENF-038.json) Switch the dependency area to ENFORCED | 4 | P2 | S | 037 | Owner names the area | Sequential |
+
+**Critical path** to the first application with a verdict: TASK-ENF-016, 017, 026, 027, 028, 029, 031. The texts of TASK-ENF-025 are approved.
+
+**Changed after the design.** D-139 added K119, whose stage 8 prepares a release and is already routed by K084. TASK-ENF-035 therefore first proposes to extend that stage instead of a new playbook, and TASK-ENF-033 keeps its record apart from the report T15. The owner decides with that proposal. D-140 lists gaps of the verdict command; TASK-ENF-028 closes them, and TASK-ENF-032 makes nothing required before that.
+
+**Shared files.** Most tasks change K100, the rule map or one of `check_outputs.py`, `run_session.py` and `rule_verdict.py`, so tasks marked "Sequential" never run at the same time, in this package or another. When packages 1 and 2 are both open, package 2 goes first.
+
+**Smallest useful result:** package 2 up to TASK-ENF-031. Package 1 is useful on its own and can be moved.
+
+| Milestone | Tasks (TASK-ENF-) | Done when |
+|---|---|---|
+| Sessions are limited | 021, 022, 023, 024 | F1 to F7 have run with stored results, and one real session of each role finished without a false stop |
+| First application has a verdict | 025, 026, 027, 028, 029, 030, 031 | F8 to F20, F25 to F27 have run, and three real pull requests were triaged |
+| The verdict is required there | 032 | A planted breach cannot be merged |
+| Releases are verified | 033, 034, 035 | F21 to F24 have run, and one release to staging went through all steps |
+| First area is ENFORCED | 036, 037, 038 | The conditions of K100 are shown, and the owner has decided |
+
+For each, all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it.
+
+| Needed | For (TASK-ENF-) | Who | Can work go on without it? |
+|---|---|---|---|
+| TASK-ENF-017 built (016 is merged, D-140) | All but 025, 030 | The session that builds them; owner | Yes: those two |
+| Approval to build | All but the two of type AUDIT (030, 036) | Owner | Yes: 030 |
+| `bubblewrap` and `socat` installed | 024 | Owner | Yes |
+| GitHub repository for the starter | 031 | Owner, after 030 | Yes, up to 029 |
+| Second project for the triage | 036 | Owner | Yes: packages 1 to 3 |
+| Staging environment for the starter | 035 | Owner; whether one exists was not checked | Yes |
+
+| Risk | Likelihood | Impact | Mitigation | If it happens |
+|---|---|---|---|---|
+| Another session changes the same commands | High | Medium | Start only after TASK-ENF-017; look at open branches first | Merge one, redo the other on top |
+| Too many answers for a small change | High | High | Measured in TASK-ENF-031; not required before it is lower | Correct the triggers first |
+| A named test does not show its rule | High | High | Owner's approval, reviewer's confirmation, planted faults | Remove the pair; the rule is NOT_RUN |
+| The sandbox or the verdict is taken for a boundary | Medium | High | Every output says that it is not | Correct the wording; bring the gateway forward |
+| The approval ends before the work is done | High | Low | Each milestone is useful alone | Ask for a new date |
+
+No paid service is planned, except possibly a GitHub plan if the starter stays private. Time and model cost are not estimated.

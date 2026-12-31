@@ -1,0 +1,55 @@
+{
+  "id": "TASK-ENF-029",
+  "title": "Reusable workflow for projects",
+  "objective": "A project is connected with a few lines",
+  "type": "FEATURE",
+  "domain": "CICD",
+  "priority": "P1",
+  "priority_rationale": "Needed to connect any project.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-033"
+  ],
+  "depends_on": [
+    "TASK-ENF-028"
+  ],
+  "affected_files": [
+    ".github/workflows/harness-gate.yml",
+    "kb/04-profiles/github-actions.md",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "discovery/registers/evidence/TASK-ENF-029-workflow-tests.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "One workflow for workflow_call with three jobs: records (harness checks and scanners that run no project code), project-checks (run_checks.py; no secrets, read-only token) and verdict (always runs; anything but success of the others counts as missing). Tools come from the commit of the workflow; a mismatch stops the job. It also runs on pushes to the main branch for the project status. The checks of the marked rules that the verdict cannot run itself come into the records job. The run folder is kept 90 days. Actions pinned to commits. Report-only. Read the current GitHub documentation again before building. Design section 5. The verdict job passes the tasks of the change with --task. For each check that cannot run without project code or a running application, such as CHK-SEC-HEADERS, CHK-DUPLICATION and CHK-COMPLEXITY, a list for the owner says how the part is answered, for example PROOF_NOT_AVAILABLE confirmed by a reviewer.",
+  "deliverables": [
+    "Workflow",
+    "Section in K062",
+    "Stored results of the tests"
+  ],
+  "acceptance_criteria": [
+    "Tests F18, F19 and F20 give the expected result in a test repository or branch that the owner names",
+    "Failed, cancelled and skipped are tested one by one",
+    "The rights of each job are the lowest that work",
+    "The list of marked rules without a check in the workflow is empty, or the owner has accepted each",
+    "A change whose author answers under another task is STOPPED in the workflow"
+  ],
+  "tests": [
+    "Runs for each case on GitHub",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "risks": [
+    "That a repository of another owner can call the workflow is documented in general but not tested",
+    "Cost of GitHub minutes in private repositories"
+  ],
+  "regression_risk": "None here: nothing calls it yet",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2d)"
+}

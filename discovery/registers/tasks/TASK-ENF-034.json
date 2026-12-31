@@ -1,0 +1,58 @@
+{
+  "id": "TASK-ENF-034",
+  "title": "Verdict before a release",
+  "objective": "The owner sees whether a release is ready, and why not",
+  "type": "FEATURE",
+  "domain": "REL",
+  "priority": "P1",
+  "priority_rationale": "34 rules are due before a release and nothing evaluates them.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-034"
+  ],
+  "depends_on": [
+    "TASK-ENF-028",
+    "TASK-ENF-033",
+    "TASK-ENF-029"
+  ],
+  "affected_files": [
+    "kb/tools/rule_verdict.py",
+    "kb/tools/rule_verdict_test.py",
+    "kb/07-checks/check-catalog.md",
+    ".github/workflows/harness-gate.yml",
+    "kb/04-profiles/github-actions.md",
+    "discovery/registers/evidence/TASK-ENF-034-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "rule_verdict.py --stage release: the table of GOV-DOD-010 for the rules due before a release, the release record, and the run of the entries of stage release. The workflow gets a run started by hand for the release commit, with run_checks.py --stage release and the release verdict. READY or STOPPED with reasons; exit codes as today. The owner still decides and deploys. Design section 7. How it is shown that the files were judged (D-142): the command works out the hash of the application files at the release commit itself and compares it with the release record; the files count as judged only when the run folder for that commit is given and its verdict is not STOPPED; no results file is read.",
+  "deliverables": [
+    "Option",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests F21 to F23 give the expected result",
+    "Results due on a schedule or before an incident closes stay listed as due later",
+    "No access to production and no network",
+    "F19 also holds for the release run",
+    "F22 is tested with the meaning of judged from D-142: other files than those of the run, no run folder, a run folder for another commit, and a results file written by hand each give STOPPED"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
+  "risks": [
+    "To settle before this task is approved: 'its verdict' means the verdict of the release run. Recommended: that run also runs the entries of stage change, and results that were due before the merge and are missing stop the release too, so that a commit merged without a passing verdict is not READY.",
+    "READY is read as permission to deploy; the output says who decides"
+  ],
+  "regression_risk": "Low: a new option",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (3b)"
+}
