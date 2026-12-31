@@ -2752,7 +2752,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 
 | Item | Decision |
 |---|---|
-| W1, GOV-DOD-010 | "No breach" cites its evidence and is never the answer when a rule does not apply. Each linked rule that the report raises gets its own answer. This also corrects D-148: a check with several rules, of which only some apply, had no valid answer |
+| W1, GOV-DOD-010 | "No breach" cites its evidence and is never the answer when a rule does not apply. Each linked rule that the report raises gets its own answer; when it raises none, the rule closest to what the check reports gets one. This also corrects D-148: a check with several rules, of which only some apply, had no valid answer |
 | W2, GOV-EXC-008 | The reviewer says why no run of a check can count, and the owner's record names that reason. A run that is missing, did not finish or was never set up is no reason |
 | W3 | One acceptance criterion of TASK-ENF-028 is corrected and one is added. Building it is not approved yet |
 | Not chosen | The owner also confirms every "no breach" on a sign-in or legal rule. That would close the gap completely, but many small questions make each answer less careful. A wrong answer is still possible; its evidence shows it |
