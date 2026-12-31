@@ -47,8 +47,9 @@ from rule_report import CannotFinish
 GITLEAKS = 'ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f'  # v8.30.1
 SEMGREP = 'semgrep/semgrep@sha256:4372a1de903521f9f10f877b6caf15d150d17e1ca592582682c8d02b77cbd4f6'  # 1.140.0; the workflow pins its rules
 LIMIT = 600  # seconds for one tool
-LANGUAGES = {'python': ('.py',), 'javascript': ('.js', '.jsx', '.mjs', '.cjs', '.vue', '.ts', '.tsx', '.mts', '.cts'), 'typescript': ('.ts', '.tsx', '.mts', '.cts'), 'php': ('.php',), 'java': ('.java',),
-             'csharp': ('.cs',), 'go': ('.go',), 'ruby': ('.rb', '.erb'), 'kotlin': ('.kt', '.kts'), 'scala': ('.scala',), 'c': ('.c', '.h'), 'bash': ('.sh', '.bash'), 'html': ('.html', '.htm'),
+# Only what the pinned Semgrep reads with a security rule of severity ERROR; a file that no rule is for would never count as read.
+LANGUAGES = {'python': ('.py',), 'javascript': ('.js', '.jsx', '.mjs', '.cjs', '.vue', '.ts', '.tsx', '.mts', '.cts'), 'typescript': ('.ts', '.tsx'), 'php': ('.php',), 'java': ('.java',),
+             'csharp': ('.cs',), 'go': ('.go',), 'ruby': ('.rb',), 'kotlin': ('.kt', '.kts'), 'scala': ('.scala',), 'c': ('.c', '.h'),
              'dockerfile': ('dockerfile', '.dockerfile'), 'yaml': ('.yml', '.yaml'), 'terraform': ('.tf',)}
 LOCKFILES = {'package.json': ('package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'), 'composer.json': ('composer.lock',),
              'pyproject.toml': ('uv.lock', 'poetry.lock', 'pdm.lock'), 'Pipfile': ('Pipfile.lock',), 'Gemfile': ('Gemfile.lock',), 'Cargo.toml': ('Cargo.lock',), 'go.mod': ('go.sum',)}
@@ -60,6 +61,7 @@ OF_PROJECT = ('CHK-CI-LOCAL-PARITY', 'CHK-LOG-SENSITIVE', 'CHK-DIFF-HYGIENE', 'C
 OF_SUPABASE = ('CHK-RLS-ENABLED', 'CHK-SECDEF-INVENTORY', 'CHK-SERVICE-KEY-CLIENT', 'CHK-SUPA-ADVISORS')
 JOBS = {'checks': 'records', 'project': 'project-checks'}  # the folder that each job of the workflow hands over
 TASK = r'TASK-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*'
+NOT_COMPLETE = '# This run is not complete'
 MAX_SUMMARY = 900_000  # GitHub takes 1 MiB for one step
 
 
@@ -446,7 +448,7 @@ def last_job(root, parts, name, base=None, needs='', title='', body='', out=None
         code, o, message = rv.verdict(root, base, run=(folder, name), tasks=tasks, **more)
     text = rv.render(o) if o else f'# Rule verdict\n\n**No verdict:** {message}\n'
     if problems:
-        text = '\n'.join(['# This run is not complete', '', '**The change may not be merged on this run.**' if base else '**This run gives no status that counts.**', '', *(f'- {p}' for p in problems), '', text])
+        text = '\n'.join([NOT_COMPLETE, '', '**The change may not be merged on this run.**' if base else '**This run gives no status that counts.**', '', *(f'- {p}' for p in problems), '', text])
     return (2 if code == 2 else 1 if problems else {3: 0}.get(code, code)), o, text
 
 
@@ -466,7 +468,7 @@ def main():
     a.add_argument('--parts', metavar='FOLDER', required=True, help='folder with checks/ and project/')
     a.add_argument('--run-name', metavar='NAME', required=True)
     a.add_argument('--base')
-    a.add_argument('--output', metavar='FOLDER', help='new folder for what counted in this run, and verdict.json')
+    a.add_argument('--output', metavar='FOLDER', help='new folder for what counted in this run, and verdict.json, or not-a-verdict.json when the run is not complete')
     a = ap.parse_args()
     if a.self_test:
         return subprocess.call([sys.executable, '-I', os.path.join(HERE, 'harness_gate_test.py')])
@@ -485,9 +487,10 @@ def main():
         run = os.path.join(a.output, 'run') if a.output else None
         code, o, text = last_job(a.repository, a.parts, a.run_name, a.base or None, os.environ.get('NEEDS', ''), *pull_request(os.environ.get('GITHUB_EVENT_PATH', '')), run)
         if a.output and o:
-            with open(os.path.join(a.output, 'verdict.json'), 'x', encoding='utf-8') as f:
+            # the outcome in it can be MAY_MERGE while the run is not complete, so it does not get the name of a verdict
+            with open(os.path.join(a.output, 'not-a-verdict.json' if text.startswith(NOT_COMPLETE) else 'verdict.json'), 'x', encoding='utf-8') as f:
                 f.write(json.dumps(o, indent=1) + '\n')
-        print(text if len(text.encode()) < MAX_SUMMARY else text.encode()[:MAX_SUMMARY].decode('utf-8', 'ignore') + '\n\n**The rest is left out here. All of it is in verdict.json.**')
+        print(text if len(text.encode()) < MAX_SUMMARY else text.encode()[:MAX_SUMMARY].decode('utf-8', 'ignore') + '\n\n**The rest is left out here. All of it is in the stored file.**')
         return code
     ap.error('name a step')
 

@@ -118,7 +118,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-E
 | REQ-ENF-028 | 025, 026 (texts applied, D-144), 040 (exception for the first status), 042 and 043 (known problems that a check cannot show), 028, 031 | Forged outcomes of the first job (R4). Until 031 no project calls the workflow of 029, so every real output is a preview |
 | REQ-ENF-029, 030, 031 | 021; 022; 023 | Blocking, after K100's procedure |
 | REQ-ENF-032 | 024 | A real boundary: the gateway |
-| REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter. The workflow of 029 is built and has not run on GitHub: the owner names the place |
+| REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter. The workflow of 029 has run on GitHub with a made-up project (F18 to F20) |
 | REQ-ENF-034 | 033, 034, 035 | - |
 | REQ-ENF-035 | Not planned | Package 5 |
 | REQ-ENF-036 | 027 | Defect found with TASK-ENF-027, not feasible in full: a program cannot recognize every credential. It refuses usual names and known patterns, and the owner reads the plan |

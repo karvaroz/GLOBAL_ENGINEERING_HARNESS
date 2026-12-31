@@ -247,7 +247,7 @@ def static_analysis(c):
             ('an old result in a file that moved', ({'src/a.py': None, 'src/b.py': evil}, {'src/a.py': evil}), [('PASSED', None)]), ('a second one beside an old one', ({'src/a.py': evil + 'EVIL(1)  # nosemgrep\n'}, {'src/a.py': evil}), [('FAILED', ['src/a.py:3'])]),
             ('an old result in a file that the change leaves alone', ({'src/b.py': 'x\n'}, {'src/a.py': evil}), [('PASSED', None)]), ('the same without --base', ({'src/b.py': 'x\n'}, {'src/a.py': evil}, None), [('FAILED', ['src/a.py:2'])]),
             ('a file that was removed', ({'src/a.py': None}, {'src/a.py': evil}), []), ('a file that is not read', ({'src/unread.py': 'x\n'},), [('INCONCLUSIVE', None)]), ('a file that is read in part', ({'src/a.py': 'HALF\n'},), [('INCONCLUSIVE', None)]),
-            ('a result beside a file that is not read', ({'src/a.py': evil, 'src/unread.py': 'x\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a result beside a file that is read in part', ({'src/a.py': evil, 'src/b.py': 'HALF\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a language without rules', ({'src/a.go': 'x\n'},), [('INCONCLUSIVE', None)])):
+            ('a result beside a file that is not read', ({'src/a.py': evil, 'src/unread.py': 'x\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a result beside a file that is read in part', ({'src/a.py': evil, 'src/b.py': 'HALF\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a file that no rule is for', ({'src/a.sh': evil, 'src/a.html': evil},), []), ('a language without rules', ({'src/a.go': 'x\n'},), [('INCONCLUSIVE', None)])):
         c.expect(label, got(*args) == want, got(*args))
 
 
@@ -459,7 +459,7 @@ def command_line(c):
     r = call(*args, '--output', end, NEEDS=jobs(parts), GITHUB_EVENT_PATH=event)
     c.expect('the verdict', r.returncode in (0, 1) and r.stdout.startswith('# ') and json.loads(open(os.path.join(end, 'verdict.json')).read())['run'] and os.path.isfile(os.path.join(end, 'run', 'checks', 'run.json')), r.stdout[:300] + r.stderr[-300:])
     c.expect('the task of the event is not used', 'names no task' not in r.stdout and 'names no task' in call(*args, NEEDS=jobs(parts)).stdout)
-    c.expect('the verdict without the results of the jobs', call(*args).returncode == 1)
+    c.expect('the verdict without the results of the jobs', call(*args, '--output', end + '-none').returncode == 1 and 'not-a-verdict.json' in os.listdir(end + '-none') and 'verdict.json' not in os.listdir(end + '-none'))
     c.expect('a name of a run with other characters', call(*args[:-1], 'a b').returncode == 2)
     c.expect('no step', call().returncode == 2)
 

@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-029-rule-report.md) was made at commit `9714707`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-029-rule-report.md) was made at commit `0000000`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation --trigger dependency
 
@@ -14,7 +14,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | AWS deployment has no profile | Not used. Only the pattern file contains the words |
 | Paths that no pattern explains | The approval, the dependency records, the evidence and the requirements table are records of the change; `dependency` is declared for the scanners and actions |
 | Conventions record (CQ-CONV-001, CQ-CONV-002) | Followed: only the standard library and `kb/tools/`; a program and its self-test in two files; planted faults |
-| Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `delegation` (reviewer agent), `dependency`. `dynamic-test` is not declared: nothing has run on GitHub yet |
+| Triggers that files cannot show | Declared: `new-behaviour` (task type FEATURE), `delegation` (reviewer agent), `dependency`. `dynamic-test` is not declared: the runs on GitHub test the workflow itself, with a made-up project, and send no request to an application |
 | `removal` was detected | Lines were replaced. No file, check or rule is removed |
 | `several-languages`, `exception` were detected | Samples and words in the self-test |
 
@@ -33,9 +33,9 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | REQ-ENF-033 has cases for F19, F20 and the rights of each job. **Not complete:** its runs on GitHub are open (TASK-ENF-029-workflow-tests.md) |
+| REQ-ENG-003 | REQ-ENF-033 has cases for F19, F20 and the rights of each job. They ran on GitHub too (TASK-ENF-029-workflow-tests.md). No open defect of a requirement was found |
 | BE-ENG-001 | No service. One program for each step; nothing is repeated on its own, and each call has a time limit |
-| SEC-ENV-002 | Each job may only read the repository, the clone keeps no token, and the workflow takes no secret. Checked by `workflow_file`; the real rights are read from the log of the first run on GitHub |
+| SEC-ENV-002 | Each job may only read the repository, the clone keeps no token, and the workflow takes no secret. Checked by `workflow_file`; the log of every job on GitHub says `Contents: read` and `Metadata: read` |
 | SEC-SUPPLY-001 | Both scanners, the rules and the actions are pinned to a digest or commit, with a record each (DEP-H002, H005 to H007). The images themselves were not scanned; they run without network and rights |
 | SEC-SUPPLY-003 | Untrusted updates: every pin is a full commit or digest, and the tools must come from the commit of the workflow. The build machine `ubuntu-24.04`, with its npm, Composer and Docker, is kept by GitHub and not pinned. A pull request can change the call and its pin until the gateway works (THR-RUN-05, R5) |
 | SEC-INTEG-002 | Tampering between the jobs: the hash of each folder is an output of its job, which code of the project in another job cannot change |
@@ -60,4 +60,4 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Open
 
-No rule is FAILED, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later. REQ-ENG-003 is not complete before the runs on GitHub, so the task stays IN_REVIEW.
+No rule is FAILED, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later. The task stays IN_REVIEW until the owner has answered the list of marked rules without a check.

@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews, and after the runs on GitHub, all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
  "faults": [
   {
    "file": "kb/tools/harness_gate.py",
@@ -1050,6 +1050,24 @@
    "old": "os.environ.get('GITHUB_EVENT_PATH', '')",
    "new": "os.environ.get('GITHUB_EVENT', '')",
    "case": "command_line",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'not-a-verdict.json' if text.startswith(NOT_COMPLETE) else 'verdict.json'",
+   "new": "'verdict.json'",
+   "case": "command_line",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'scala': ('.scala',)",
+   "new": "'bash': ('.sh',), 'scala': ('.scala',)",
+   "case": "static_analysis",
    "noticed": true,
    "by": "author",
    "after_review": true

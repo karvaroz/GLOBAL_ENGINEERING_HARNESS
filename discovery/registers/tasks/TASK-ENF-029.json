@@ -88,13 +88,13 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-029-workflow-tests.md",
    "environment": "local",
-   "description": "A run with the real scanners on this machine, and the runs on GitHub that are still open"
+   "description": "Runs of F18 to F20 on GitHub in a private test repository, 2026-12-31, and a run with the real scanners on this machine"
   },
   {
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-029-planted-faults.json",
    "environment": "local",
-   "description": "117 faults, all noticed by the named case"
+   "description": "119 faults, all noticed by the named case"
   }
  ],
  "reviewer": "independent reviewer session of TASK-ENF-029 (separate read-only agent, opus), 2026-12-31",

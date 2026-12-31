@@ -1,17 +1,39 @@
 # TASK-ENF-029: tests of the reusable workflow
 
-**The workflow has not run on GitHub yet.** The task asks for runs in a repository or branch that the owner names, and none is named. Until those runs exist, F18 to F20 are shown only by the self-test and by the runs on one machine below, and the task cannot be VERIFIED.
+**The workflow has run on GitHub**, in a private test repository that the owner approved on 2026-12-31 ("New test repository", "I create a small private repository, run F18 to F20 there, and don't merge"). It holds a made-up project: a list of words, one test, a check plan and the answers of made-up persons. No pull request there is merged.
 
-## Runs on GitHub: open
+## Runs on GitHub, 2026-12-31
 
-| Case | What is done | Expected |
-|---|---|---|
-| F18 | A pull request changes the calling workflow, its pin, or the check plan: one each | The file is listed and needs a reviewer's answer; an altered plan without approval stops the change |
-| F19 | `project-checks` fails, is cancelled, is skipped: one each | STOPPED, and the job `verdict` is red |
-| F20 | The call uses a branch instead of a commit; the plan names a secret | The jobs stop; the plan is invalid |
-| Author under another task | The author's own answer, with another task's ID in the pull request | STOPPED |
-| Rights | The log of each job, "GITHUB_TOKEN Permissions" | Contents: read (and Metadata: read, which GitHub always gives) |
-| Hand-over | A normal run | The three `job.workflow_*` values are filled, and the hashes agree |
+The workflow was pinned to `4388cad`, except where a case says something else. For each run, the results of the jobs and the stored verdict were read, not only the colour.
+
+| Case | Run | What was done | What happened |
+|---|---|---|---|
+| A normal change | 53036600618 | Everything is answered, the test passes | All jobs green, MAY_MERGE, no reasons. About 30 seconds |
+| Main branch | 53036591891 | A push | Green, a status |
+| F18, call | 53036864062 | The calling workflow is changed | STOPPED. The file is listed as watched, and a reviewer has to answer |
+| F18, pin | 53036868030 | The pin points to another commit | The same |
+| F18, plan | 53036872544 | The check plan is changed without an approval | STOPPED: "no valid approval of the owner names it" |
+| F19, failed | 53036876476 | The test kills the runner | `project-checks` failed (137); `verdict` red: the job handed over nothing |
+| F19, cancelled | 53037140028, attempt 2 | The normal change, cancelled at the start | Both jobs cancelled; `verdict` still ran and is red, only because the run folder is missing |
+| F19, skipped | 53036886671 | A copy of the workflow in which `project-checks` is skipped | `project-checks` skipped; `verdict` red |
+| F20, tools | 53036890350 | The call names a branch | All three jobs stop: "Pin this workflow to a full commit hash" |
+| F20, secret | 53036893751 | The approved plan names `API_TOKEN` | The plan is not valid: "it names or holds a credential". Nothing of it runs; STOPPED |
+| Author under another task | 53036898024 | The author's answers stand under TASK-002, which the pull request names | STOPPED |
+| Another branch (THR-RUN-18) | 53036906485 | The commit of the normal change, to another branch | All three jobs stop |
+| No task named | 53036945028 | The title of the normal change is edited | A new run starts, and `verdict` is red |
+| Failed jobs run again | 53037140028, attempt 3 | After the cancelled run | All jobs green |
+| Only `verdict` runs again | 53036945028, attempt 2 | After the run without a task | It finds the folders of attempt 1 |
+
+**Rights:** the log of every job says `Contents: read` and `Metadata: read`, which GitHub always gives, and nothing else.
+
+In F18 (call, pin), F19 (failed, skipped) and "Author under another task", the change also has other open answers, because its files are new. Which reason counts there was read from the stored verdict; the self-test has each of these cases without the others.
+
+**Two defects were found by these runs and are fixed:**
+
+- Shell and HTML files made CHK-SAST-NEW INCONCLUSIVE in every change, because the pinned rules have no rule of severity ERROR for them. All extensions in the list were then tried with the real scanner; `.erb` had the same problem.
+- In a run that is not complete, the stored `verdict.json` could still say MAY_MERGE although the job was red. The file is now called `not-a-verdict.json`.
+
+Not tried on GitHub: a pull request from a fork, and code of the project that tries to replace the folder of another job.
 
 ## Self-test, 2026-12-31, on this machine
 
