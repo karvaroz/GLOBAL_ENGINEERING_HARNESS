@@ -27,12 +27,12 @@ Two limits stay as they are. Until the gateway works, an agent that uses the own
 
 ### Since the approval (2026-12-30)
 
-The rest of this document is as approved, apart from one corrected count in section 12 (49 instead of 48). What changed after that:
+The rest of this document is as approved, apart from the meaning of "judged" in section 7 and one corrected count in section 12 (49 instead of 48). What changed after that:
 
 - TASK-ENF-016 is merged (D-140), so `rule_verdict.py` is no longer in review.
 - D-139 added K119. Its stage 8 and the report K099 T15 prepare a release, and K084 routes releases there. TASK-ENF-035 first proposes to extend that stage instead of the new playbook of section 7.
 - The texts of [DESIGN-SAMERUN-001](../../discovery/same-run-results-pack.md) (APR-ENF-029) decide where section 4 differs. They add test **F27:** use an old passed test for a new file that no reviewer confirmed; expected NOT_RUN for that file (TASK-ENF-028).
-- **Open for the owner:** section 7 shows with a results file that the released files were judged. Those texts say that a results file is never an input. TASK-ENF-034 has the recommended way out.
+- "Judged" in section 7 has a new meaning, which the owner decided (D-142). Before, it rested on a stored results file, and the texts above say that a results file is never an input.
 
 ### The proposal compared with the repository (Fact)
 
@@ -270,7 +270,7 @@ One new format, one file for each release in `docs/registers/releases/`. It is a
 
 `rule_verdict.py --stage release` then answers READY or STOPPED, with the table of GOV-DOD-010 for the 34 rules due before a release: 25 mandatory, 9 recommended. The owner still decides and deploys. The entries `release` of the plan run in the same workflow, started by hand for the commit of the release.
 
-"Judged" means: the results file of a verdict names the same hash of the application files. Without such a file, the release is STOPPED.
+"Judged" means: the command works out the hash of the application files at the release commit itself and compares it with the release record. The files count as judged only when the run folder for that commit is given and its verdict is not STOPPED. No results file is read (D-142).
 
 ### Later: checks of the running system
 

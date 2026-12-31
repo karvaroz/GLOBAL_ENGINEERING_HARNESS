@@ -27,7 +27,7 @@
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "rule_verdict.py --stage release: the table of GOV-DOD-010 for the rules due before a release, the release record, and the run of the entries of stage release. The workflow gets a run started by hand for the release commit, with run_checks.py --stage release and the release verdict. READY or STOPPED with reasons; exit codes as today. The owner still decides and deploys. Design section 7. OPEN, for the owner to decide before this task is approved: the design shows that files were judged by reading the results file of an earlier verdict, but the approved text T4 says that a results file is never an input. Recommended, with T4 unchanged: the command works out the hash of the application files at the release commit itself and compares it with the release record; the files count as judged only when the run folder for that commit is given and its verdict is not STOPPED; no results file is read.",
+  "proposed_solution": "rule_verdict.py --stage release: the table of GOV-DOD-010 for the rules due before a release, the release record, and the run of the entries of stage release. The workflow gets a run started by hand for the release commit, with run_checks.py --stage release and the release verdict. READY or STOPPED with reasons; exit codes as today. The owner still decides and deploys. Design section 7. How it is shown that the files were judged (D-142): the command works out the hash of the application files at the release commit itself and compares it with the release record; the files count as judged only when the run folder for that commit is given and its verdict is not STOPPED; no results file is read.",
   "deliverables": [
     "Option",
     "List of planted faults"
@@ -37,7 +37,7 @@
     "Results due on a schedule or before an incident closes stay listed as due later",
     "No access to production and no network",
     "F19 also holds for the release run",
-    "The owner has decided how it is shown that the files were judged, and F22 tests that way"
+    "F22 is tested with the meaning of judged from D-142: other files than those of the run, no run folder, a run folder for another commit, and a results file written by hand each give STOPPED"
   ],
   "tests": [
     "Self-test for each criterion",

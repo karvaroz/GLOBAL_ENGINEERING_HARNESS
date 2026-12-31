@@ -148,7 +148,7 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 | [TASK-ENF-031](../../discovery/registers/tasks/TASK-ENF-031.json) Connect the starter, report-only | 2 | P1 | M | 029, 030 | P4: GitHub repository; approval of conventions, baseline and plan | Sequential, other repository |
 | [TASK-ENF-032](../../discovery/registers/tasks/TASK-ENF-032.json) Make the verdict required in the starter | 2 | P2 | S | 031 | Owner accepts the counts | Sequential, setting |
 | [TASK-ENF-033](../../discovery/registers/tasks/TASK-ENF-033.json) Release record and its check | 3 | P1 | M | 027 | - | Sequential |
-| [TASK-ENF-034](../../discovery/registers/tasks/TASK-ENF-034.json) Verdict before a release | 3 | P1 | M | 028, 029, 033 | Decision: how files count as judged | Sequential |
+| [TASK-ENF-034](../../discovery/registers/tasks/TASK-ENF-034.json) Verdict before a release | 3 | P1 | M | 028, 029, 033 | - | Sequential |
 | [TASK-ENF-035](../../discovery/registers/tasks/TASK-ENF-035.json) Steps for release verification | 3 | P2 | M | 031, 034 | Approval of the texts; a staging environment | Sequential |
 | [TASK-ENF-036](../../discovery/registers/tasks/TASK-ENF-036.json) Triage the dependency checks in two projects | 4 | P2 | M | 031 | Name of the second project | Parallel with package 3 |
 | [TASK-ENF-037](../../discovery/registers/tasks/TASK-ENF-037.json) Missing proofs of the dependency area | 4 | P2 | M | 036 | Owner accepts the rate of each check | Sequential |
