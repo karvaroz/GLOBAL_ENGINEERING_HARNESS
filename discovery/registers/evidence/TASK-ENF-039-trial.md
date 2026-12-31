@@ -7,7 +7,7 @@
 - The starter is sound for a template. Two defects should be fixed before anything is built on it: session cookies in responses that a cache may store, and new database functions that stay open to everyone.
 - Of the 91 rules that decide most, 33 can be closed today. Most of the others need a test or check that a program has to run (TASK-ENF-026 to 028).
 - **The command stops small changes too often: 50 of 117 stops (43 %) had no good reason.** The proposed limit for making it required is 1 in 10.
-- **The command alone does not name a planted breach.** The independent review found both. The rule for row-level security does not stop a change at all; it is only listed.
+- **The command alone does not name a planted breach.** The independent review found both. A recorded breach of any rule stops the change, but a missing answer to the rule for row-level security is only listed, so nobody has to look at it.
 
 ## Assessment
 
@@ -17,18 +17,18 @@
 | Worst answer per rule | 19 passed, 31 do not apply, 7 breaches, 5 unclear for the owner, 29 not run |
 | Closed for the command | 33 of 91. An answer of a reviewer does not replace an executed test |
 | Answers that the second session changed | Among others: 1 breach added (SEC-AUTHZ-006), 1 dropped (SEC-SUPPLY-003), 3 process rules do not apply, 2 are a duty of the harness |
-| Findings | 12: 3 medium, 9 low. Each has a task |
+| Findings | 13: 3 medium, 10 low. Each has a task |
 | Breaches that may not be in a baseline | FND-001 (exposes sessions once there are users). FND-002 only with a statement of the reviewer and the owner |
-| Proposed baseline | 14 entries for 10 findings |
-| Preview of the first status | NOT_COMPLIANT, with 14 entries. 398 rules then apply to the whole project: 31 passed, 30 do not apply, 1 inconclusive, 336 not run |
+| Proposed baseline | 15 entries for 11 findings |
+| Preview of the first status, on a copy that assumes the two fixes and an approved baseline; neither exists yet | NOT_COMPLIANT, with 15 entries. 398 rules then apply to the whole project: 31 passed, 30 do not apply, 1 inconclusive, 336 not run |
 
 The audit report, the findings, the results, both status previews and the evidence are in the starter's branch, under `docs/reviews/` and `docs/registers/`.
 
-**Settled as true, false or unclear, counted by rule over all rules, not only the 91.** The first session reported a breach of 33 rules. The second session called 15 true, 5 unclear and 13 no breach today. It added 1 rule that the first session had passed (SEC-AUTHZ-006). So 16 rules are broken, and the 12 findings cover them.
+**Settled as true, false or unclear, counted by rule over all rules, not only the 91.** The first session reported a breach of 33 rules. The second session called 15 true, 5 unclear and 13 no breach today. It added 1 rule that the first session had passed (SEC-AUTHZ-006). A third session answered the two findings of checks: LEGAL-OBL-001 is broken, SEC-TM-009 depends on the owner's answer about the threat model. So 17 rules are broken, and the 13 findings cover them.
 
 ## Trial of five changes
 
-On a temporary copy with both defects fixed and the baseline in place. Each change had a task and an approval, and no review yet, so that every open answer shows. The reviewer was not told that breaches were planted.
+On a temporary copy with both defects fixed and a baseline of 14 entries in place; the 15th was found after the trial. Each change had a task and an approval, and no review yet, so that every open answer shows. The reviewer was not told that breaches were planted.
 
 | Change | Rules that stop it | With reason | Without | Command | Review found |
 |---|---|---|---|---|---|
@@ -39,15 +39,16 @@ On a temporary copy with both defects fixed and the baseline in place. Each chan
 | 5. New endpoint, **planted: no sign-in check, unchecked input, internal error text** | 32 | 24 | 8 | 1.7 s | The planted breaches, medium |
 | **Total** | **117** | **67** | **50** | | |
 
-- **Time:** the command needs about 2 seconds. The reviewing agent needed 159 seconds for all five, with every rule. The time for the author to write the answers was not measured.
+- **Time:** the command needs about 2 seconds. The reviewing agent needed 159 seconds for all five together. Its time per change is not known, because it judged several at once, and the time for the author to write the answers was not measured.
+- **What was counted:** the 117 stops that name a rule. 17 more name none; 10 of them are not about the change. With them the share is 45 %.
 - **Stops without a reason, most often:** SEC-SECRETS-002 (5 of 5), PLAN-007 (4), SEC-BASE-003, SEC-INPUT-002, SEC-BASE-005 and SEC-CRYPTO-001 (3 each).
-- **Two findings of checks stop every change** although they are about the whole project: CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER.
+- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. One answer on the main branch removes both stops.
 
 **Were the planted breaches noticed?**
 
 | Planted in | Command | Other checks | Review |
 |---|---|---|---|
-| Change 4 | Asks for an answer to SEC-AUTHZ-001 and SEC-AUTHZ-006, which cover it. SEC-SUPA-001 and 002, the rules about exactly this, are only listed | `check_supabase.py` fails and names the table. The command does not run it. Semgrep, lint and types find nothing | Found |
+| Change 4 | Asks for an answer to SEC-AUTHZ-001 and SEC-AUTHZ-006, which cover it. Missing answers to SEC-SUPA-001 and 002, the rules about exactly this, are only listed | `check_supabase.py` fails and names the table. The command does not run it. Semgrep, lint and types find nothing | Found |
 | Change 5 | Asks for SEC-AUTHZ-001, SEC-INPUT-001 and SEC-ERR-001, which cover it. SEC-NEXT-001 is only listed | Semgrep, lint and types find nothing | Found |
 
 So the stop worked in both cases, because somebody has to answer. It depends on the honesty and care of that answer.
@@ -56,14 +57,15 @@ So the stop worked in both cases, because somebody has to answer. It depends on 
 
 | # | Gap | Proposal |
 |---|---|---|
-| 1 | The platform profiles are not decided areas, so rules without any exception, such as SEC-SUPA-001, only get listed | Let every rule with exception `none` decide a merge. Changes rule texts: owner |
+| 1 | A missing answer to an unmarked rule is only listed, because no area is decided yet. That also holds for rules without any exception, such as SEC-SUPA-001 | Let every rule with exception `none` need an answer. Changes rule texts: owner |
 | 2 | 43 % of the stops have no reason | Correct the triggers of the six rules above first |
-| 3 | Two findings about the whole project stop each change | Count them once, in the project status |
-| 4 | The trigger `bug-fix` is not raised by a task of type BUGFIX, so QA-STRAT-007 did not appear | Raise it from the task type |
-| 5 | The command does not run or read `check_supabase.py` | Part of TASK-ENF-026 to 028 |
-| 6 | SEC-NEXT-001 has no way for an endpoint that is public on purpose, such as `/health` | Owner decides on the rule text |
+| 3 | A task of type BUGFIX does not raise the trigger `bug-fix`, so QA-STRAT-007 does not appear | Raise it from the task type. The rule is then listed, not a stop, until its area is decided |
+| 4 | The command does not run or read `check_supabase.py` | Part of TASK-ENF-026 to 028 |
+| 5 | SEC-NEXT-001 has no way for an endpoint that is public on purpose, such as `/health` | Owner decides on the rule text |
 
-TASK-ENF-032 (make it required) should wait until 1 to 4 are settled.
+TASK-ENF-032 (make it required) should wait until 1 to 3 are settled.
+
+**Data:** [the stops of each change, the answers of the reviewer and the output of the other checks](TASK-ENF-039-trial-data.json).
 
 ## Limits
 
