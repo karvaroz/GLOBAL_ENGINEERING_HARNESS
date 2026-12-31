@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py, in the parts that TASK-ENF-017 adds or changes. 'noticed' says whether the self-test failed. Three rounds: the author's first 91, of which the self-test first missed 38; 12 from the last review of TASK-ENF-016 and for the gaps that this task closed; and 42 in the lines that changed after the first review of this task, of which it first missed 14. Cases were added for all but two",
+ "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py, in the parts that TASK-ENF-017 adds or changes. 'noticed' says whether the self-test failed. Four rounds: the author's first 91, of which the self-test first missed 38; 12 from the last review of TASK-ENF-016 and for the gaps that this task closed; 42 in the lines that changed after the first review of this task, of which it first missed 14; and 22 after the second review, of which it first missed 2. Cases were added for all but two",
  "faults": [
   {
    "old": "if len(ids) != len(set(ids)):",
@@ -122,12 +122,12 @@
    "noticed": true
   },
   {
-   "old": "if x.id not in v.results or v.not_counted(x) or not v.shown(",
+   "old": "if x.id not in v.results or v.not_counted(x) or v.by_author(x) or not v.shown(",
    "new": "if x.id not in v.results or not v.shown(",
    "noticed": true
   },
   {
-   "old": "or v.not_counted(x) or not v.shown(x, stored=x.kind == 'check'):",
+   "old": "or v.not_counted(x) or v.by_author(x) or not v.shown(x, stored=x.kind == 'check'):",
    "new": "or v.not_counted(x):",
    "noticed": true
   },
@@ -187,12 +187,12 @@
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
-   "new": "and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "new": "and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
    "new": "and str(x.data.get('reason', '')).strip()}",
    "noticed": true
   },
@@ -519,28 +519,28 @@
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
-   "new": "and str(x.data.get('reason', '')).strip() and (not x.why or False)}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "new": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or False)}",
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
-   "new": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED)}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "new": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED)}",
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
-   "new": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and not self.v.wrong_person(x, ever=True))}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "new": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and not self.v.wrong_person(x, ever=True))}",
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
-   "new": "and str(x.data.get('reason', '')).strip() and (not x.why or x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "new": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
    "noticed": true
   },
   {
-   "old": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
-   "new": "and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
+   "new": "and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.why in AGED and not self.v.wrong_person(x, ever=True))}",
    "noticed": true
   },
   {
@@ -549,12 +549,12 @@
    "noticed": true
   },
   {
-   "old": "x.finding, x.covers, e['evidence']]",
-   "new": "x.finding, x.covers]",
+   "old": "json.dumps([x.id, x.covers, e], sort_keys=True)  #",
+   "new": "json.dumps([x.id, x.rule, x.proof, x.finding, x.covers, e['evidence']], sort_keys=True)  #",
    "noticed": true
   },
   {
-   "old": "        return [x for x in found if x.finding or not wanted or wanted in (self.shown_places(x) or ())] or found",
+   "old": "        return [x for x in found if not wanted or wanted in (self.shown_places(x) or ())] or found",
    "new": "        return found",
    "noticed": true
   },
@@ -564,7 +564,7 @@
    "noticed": true
   },
   {
-   "old": "json.dumps([x.data['evidence'], x.covers], sort_keys=True) for x in self.shows(e)}) == 1",
+   "old": "json.dumps([x.covers, {k: v for k, v in x.data.items() if k != 'proof'}], sort_keys=True) for x in self.shows(e)}) == 1",
    "new": "'' for x in self.shows(e)}) == 1",
    "noticed": true
   },
@@ -579,8 +579,8 @@
    "noticed": true
   },
   {
-   "old": "if 'project' in e['place'] and self.is_one(e)]",
-   "new": "if 'project' in e['place']]",
+   "old": "mine = [e for e in mine if self.is_one(e)]",
+   "new": "pass",
    "noticed": true
   },
   {
@@ -589,18 +589,18 @@
    "noticed": true
   },
   {
-   "old": "return moment(a['granted_at']) > moment(old[name]['granted_at']) if name in old else a['id'] not in old",
+   "old": "return moment(a['granted_at']) > moment(old[name]['granted_at']) if name in old else a['id'] not in {name, *old}",
    "new": "return a['id'] != name",
    "noticed": true
   },
   {
-   "old": "if name in old else a['id'] not in old",
+   "old": "if name in old else a['id'] not in {name, *old}",
    "new": "if name in old else True",
    "noticed": true
   },
   {
-   "old": "return holds(yes) and not holds(no)",
-   "new": "return holds(yes)",
+   "old": "return holds(yes, r'\\bBSL-(\\d{1,9})(?: to BSL-(\\d{1,9}))?(?!\\d)') and not holds(no,",
+   "new": "return holds(yes, r'\\bBSL-(\\d{1,9})(?: to BSL-(\\d{1,9}))?(?!\\d)') or False and holds(no,",
    "noticed": true
   },
   {
@@ -726,6 +726,116 @@
   {
    "old": "and start <= self.now and (ever or self.now <= end)",
    "new": "and (ever or start <= self.now <= end)",
+   "noticed": true
+  },
+  {
+   "old": "json.dumps([x.id, x.covers, e], sort_keys=True)  #",
+   "new": "json.dumps([x.id, x.covers, {**e, 'reason': ''}], sort_keys=True)  #",
+   "noticed": true
+  },
+  {
+   "old": "{k: v for k, v in x.data.items() if k != 'proof'}",
+   "new": "x.data['evidence']",
+   "noticed": true
+  },
+  {
+   "old": "if k != 'proof'}",
+   "new": "if k != 'reason'}",
+   "noticed": true
+  },
+  {
+   "old": "return [x for x in found if not wanted",
+   "new": "return [x for x in found if x.finding or not wanted",
+   "noticed": true
+  },
+  {
+   "old": "mine = [e for e in mine if self.is_one(e)]",
+   "new": "mine = [e for e in mine if 'file' in e['place'] or self.is_one(e)]",
+   "noticed": true
+  },
+  {
+   "old": "or v.by_author(x) or not v.shown",
+   "new": " or not v.shown",
+   "noticed": true
+  },
+  {
+   "old": "and not (fresh and self.v.by_author(x)) and",
+   "new": "and",
+   "noticed": true
+  },
+  {
+   "old": "and not (fresh and self.v.by_author(x)) and",
+   "new": "and not self.v.by_author(x) and",
+   "noticed": true
+  },
+  {
+   "old": "not in {name, *old}",
+   "new": "not in old",
+   "noticed": true
+  },
+  {
+   "old": "|exceptions?|",
+   "new": "|",
+   "noticed": true
+  },
+  {
+   "old": "|reject(?:s|ed)?|refused?|declined?|denied|minus|less|",
+   "new": "|minus|",
+   "noticed": true
+  },
+  {
+   "old": "|minus|less|",
+   "new": "|",
+   "noticed": true
+  },
+  {
+   "old": "not\\s+(?:covered|included|approved)",
+   "new": "not (?:covered|included|approved)",
+   "noticed": true
+  },
+  {
+   "old": "not\\s+(?:covered|included|approved)",
+   "new": "not\\s+(?:covered|approved)",
+   "noticed": true
+  },
+  {
+   "old": "not\\s+(?:covered|included|approved)",
+   "new": "not\\s+(?:covered|included)",
+   "noticed": true
+  },
+  {
+   "old": "(?:to|through|until|-|\\u2013|\\.\\.+)\\s*(?:BSL-)?",
+   "new": "(?:to|through|until|-|\\u2013|\\.\\.+)\\s*(?:BSL-)",
+   "noticed": true
+  },
+  {
+   "old": "(?:to|through|until|-|\\u2013|\\.\\.+)",
+   "new": "(?:to|until|-|\\u2013|\\.\\.+)",
+   "noticed": true
+  },
+  {
+   "old": "return holds(yes, r'\\bBSL-(\\d{1,9})(?: to BSL-(",
+   "new": "return holds(yes, r'\\bBSL-(\\d{1,9})(?: to (?:BSL-)?(",
+   "noticed": true
+  },
+  {
+   "old": "if self.new and {self.new['connected']['approval_id'], self.new.get('baseline_approval_id')} - {None} - set(v.approvals):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "any(state != 'listed, not built' for state",
+   "new": "all(state != 'listed, not built' for state",
+   "noticed": true
+  },
+  {
+   "old": "EXPIRED, APPROVAL, 'the conventions are different now'}",
+   "new": "EXPIRED, APPROVAL}",
+   "noticed": true
+  },
+  {
+   "old": "if old and 'first_status' in old and self.first_status_fits(old, self.main, False) and self.repo.read(",
+   "new": "if old and 'first_status' in old and self.repo.read(",
    "noticed": true
   }
  ]

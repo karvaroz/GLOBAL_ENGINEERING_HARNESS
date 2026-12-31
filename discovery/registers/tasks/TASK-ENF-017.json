@@ -73,7 +73,7 @@
     },
     {
       "kind": "command_output",
-      "ref": "rule_verdict.py --self-test, at c50148e, 2026-12-30",
+      "ref": "rule_verdict.py --self-test, at 2a997c8, 2026-12-30",
       "environment": "local",
       "description": "Every case behaved as expected"
     },
@@ -81,7 +81,7 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-017-planted-faults.json",
       "environment": "local",
-      "description": "145 faults planted one at a time: the self-test notices 143, and the other 2 change no outcome"
+      "description": "167 faults planted one at a time: the self-test notices 165, and the other 2 change no outcome"
     },
     {
       "kind": "command_output",
@@ -91,7 +91,7 @@
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py, at c50148e, 2026-12-30",
+      "ref": "kb_check.py, at 2a997c8, 2026-12-30",
       "environment": "local",
       "description": "29 pass, 0 fail, 2 warnings that were there before"
     },
@@ -99,7 +99,7 @@
       "kind": "command_output",
       "ref": "discovery/registers/evidence/TASK-ENF-017-static-analysis.json",
       "environment": "local",
-      "description": "Semgrep at c50148e: three results, all settled"
+      "description": "Semgrep at 2a997c8: three results, all settled"
     }
   ]
 }
