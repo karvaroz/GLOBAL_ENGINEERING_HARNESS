@@ -2730,3 +2730,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Left for later | QA-NEXT-001, the verification of SEC-NEXT-001 and the architecture row of K065 do not mention the exception; a harness note records it |
 | Evidence basis (AI-INSTR-004) | `observed`: the assessment of the starter found the conflict with OBS-MON-001 (D-146). No trial ran |
 | Version | K065 2.0.0 (MAJOR: an obligation changes) |
+
+## D-148 — Known problems that a check cannot show, and "does not apply" as an answer (2026-12-31)
+
+**Input:** `discovery/connect-gaps-pack.md`, `TASK-ENF-042` · **Decision:** "Approve all three", in answer to "Approve the texts G1, G2 and G3, valid until 31 January 2027?", recorded as APR-ENF-042.
+
+| Item | Decision |
+|---|---|
+| G1, GOV-EXC-008 | A reviewer's answer may prove a known problem although a check exists for the rule: it names each check and says why it cannot show the problem, and the check has finished on the whole main branch without reporting it, or no run of it can count and the owner has accepted that for this entry |
+| G2, GOV-DOD-010 | Three possible answers to a finding of a check: a breach, none, or the rule does not apply. The third is given for each linked rule that applies, and by the owner too for sign-in and legal rules. The worst remaining answer counts |
+| G3 | TASK-ENF-028 builds both. Building it is not approved yet |
+| Command | Not changed, so it does not follow the new texts yet. It still refuses such entries, does not count "does not apply", and accepts an entry that is recorded only as a review, which the rule forbids |
+| Who is affected | Connected projects. There is none today |
+| The starter | Of its 14 entries, nine stay as they are, three can count with a reason (two of them also need the owner's acceptance), and two wait for a run of CHK-DEPS-VULN |
+| Evidence basis (AI-INSTR-004) | `trial`: a changed copy of the command on a copy of the starter. The last additions to the texts were reviewed, not tried; section 5 of the proposal lists what is untested |
+| Versions | K014 8.0.0 and K015 4.0.0 (both MAJOR) |

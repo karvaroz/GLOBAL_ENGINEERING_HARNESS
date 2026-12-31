@@ -1,8 +1,8 @@
 # Two Gaps before the Starter Can Be Connected (Approval Pack)
 
-**Prepared:** 2026-12-31 · **Request:** "Draft the proposal", in answer to "Shall I draft a proposal for the two gaps that block connecting the starter?" · **Applies to:** `main` at `f688e25` · **Input:** gaps 6 and 7 of the [trial report](registers/evidence/TASK-ENF-039-trial.md) · **Approver:** the KB maintainer · **Outcome:** open
+**Prepared:** 2026-12-31 · **Request:** "Draft the proposal", in answer to "Shall I draft a proposal for the two gaps that block connecting the starter?" · **Applies to:** `main` at `f688e25` · **Input:** gaps 6 and 7 of the [trial report](registers/evidence/TASK-ENF-039-trial.md) · **Approver:** the KB maintainer · **Outcome:** all texts approved on 2026-12-31, until 2027-01-31 (APR-ENF-042); applied by TASK-ENF-042 (D-148)
 
-This document changes no rule, program or task. Quoted texts are the wording; everything else explains it.
+This document itself changes no rule, program or task; TASK-ENF-042 applies the texts. Quoted texts are the wording; everything else explains it.
 
 ## 1. In short
 
