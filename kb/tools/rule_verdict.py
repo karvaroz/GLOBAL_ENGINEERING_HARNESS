@@ -1364,8 +1364,10 @@ class Verdict:
             out |= set().union(*(self.altered(n) for n in end))
         if x.known or not self.base:
             first, broken = self.came_with(x.id)
-            if not first or not self.altered(max(first)):
-                return unknown  # the record came without the code that it is about
+            if not first:
+                return unknown
+            if not self.altered(max(first)):  # the record came without the code that it is about: every file that the project had with the end
+                out |= set(self.repo.file_hashes(self.lines[min(end)]) if end else self.files)
             out |= set().union(*(self.altered(n) for n in first + broken if end is None or n >= min(end)))
         return out
 

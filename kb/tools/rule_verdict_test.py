@@ -613,6 +613,7 @@ def e21_what_a_result_used(c):
 def e22_exposed_secret(c):
     p = c.empty()
     p.git('checkout', '-q', 'main')
+    p.commit({'src/second.txt': 'x\n'})
     p.commit(p.result('RES-leak', 'review', [(SECRETS, 'automatic check', 'FAILED', {})], tasks=['TASK-001']) | {f'{REG}/tasks/{TASK}.json': task(affected_files=['src/', 'docs/'])})
     p.git('checkout', '-q', '-B', 'work')
     other = p.copy(p.root + 'other')
@@ -621,8 +622,10 @@ def e22_exposed_secret(c):
     c.verdict(other, 'other work while a secret is exposed', 1, 'other work')
     add_change(p, {APP: 'one\ntwo\nthree\n'}, affected_files=['src/', 'docs/'])
     answer_all(p)
-    fixed = {'files': [{'path': APP, 'sha256': p.hashes()[APP]}]}
-    p.commit(p.result('RES-fixed', 'review', [(SECRETS, 'automatic check', 'NOT_APPLICABLE', {'ends': 'RES-leak'})], time='2026-12-30T11:00:00Z', covers=fixed))
+    fixed = lambda files: p.result('RES-fixed', 'review', [(SECRETS, 'automatic check', 'NOT_APPLICABLE', {'ends': 'RES-leak'})], time='2026-12-30T11:00:00Z', covers={'files': [{'path': f, 'sha256': p.hashes()[f]} for f in files]})
+    p.commit(fixed([APP]))
+    c.verdict(p, 'the record of the leak came without code, and the fix names one file', 1, 'FAILED', SECRETS)
+    p.commit(fixed(p.hashes()))
     o = c.verdict(p, 'the fix itself', 0)
     c.expect('the ended breach is not listed', any(e['record'] == 'RES-leak' for e in o.get('ended_breaches', [])))
     p.commit({'src/more.txt': 'x\n'})
@@ -2898,7 +2901,8 @@ def known_gaps(c):
         _, o, message = p.run()
         c.expect(f'a change ends a breach of the main branch for {label}: ended {not ended}', o and (LISTED not in o['project']['open_breaches']) == ended, message or o['project']['open_breaches'])
     # the code, the record and later commits each on their own, as after a rebase
-    for label, named, before, after, ended in (('one of its two files', ['src/one.txt'], None, None, False), ('both files', list(both), {}, None, True), ('one of its two files, and the record was altered with another file', ['src/one.txt', 'src/three.txt'], None, None, False),
+    for label, named, before, after, ended in (('one of its two files', ['src/one.txt'], None, None, False), ('both files', list(both), {}, None, True), ('every file, for a record that came alone', [APP, *both], None, None, True), ('every file, for a record that came alone, and a new file came later', [APP, *both], None, {'src/five.txt': '5\n'}, True),
+                                               ('one of its two files, and the record was altered with another file', ['src/one.txt', 'src/three.txt'], None, None, False),
                                                ('both files, and an unreadable record came before', list(both), {'src/four.txt': '4\n', f'{RESULTS}/RES-odd.json': '{'}, None, False),
                                                ('both files, and an unreadable record came later', list(both), {}, {'src/four.txt': '4\n', f'{RESULTS}/RES-odd.json': '{'}, True), ('both files, and one was changed later', list(both), {}, {'src/one.txt': '1 more\n'}, True)):
         p = c.empty()

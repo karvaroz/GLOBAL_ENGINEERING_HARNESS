@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py after the fixes of the first independent review. 'noticed' says whether the named case of the self-test failed. The self-test first missed 20 of the author's 108, and 10 of 20 that the reviewer planted; the reviewer's missed ones, and an undo of each fix, are in this list. Cases were added for all but the ones with a note. After the second review, 18 faults were planted in the code that changed again, all noticed; the others were not planted again, and 9 whose code is gone or that are planted anew were left out. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py after the fixes of the first independent review. 'noticed' says whether the named case of the self-test failed. The self-test first missed 20 of the author's 108, and 10 of 20 that the reviewer planted; the reviewer's missed ones, and an undo of each fix, are in this list. Cases were added for all but the ones with a note. After the second review, 21 faults were planted in the code that changed again, 20 noticed; the others were not planted again, and 9 whose code is gone or that are planted anew were left out. A list that the author plants says little by itself",
  "faults": [
   {
    "old": "if os.path.commonpath([root, os.path.realpath(folder)]) == root:",
@@ -887,25 +887,47 @@
    "note": "The program would hold two copies of itself. That matters only when the second copy raises an error that the first does not know"
   },
   {
-   "old": "or not self.altered(max(first)):",
-   "new": "or False:",
+   "old": "if not self.altered(max(first)):",
+   "new": "if False:",
    "case": "known_gaps",
    "noticed": true,
    "by": "author, after the second review"
   },
   {
-   "old": "or not self.altered(max(first)):",
-   "new": "or not self.altered(min(first)):",
+   "old": "if not self.altered(max(first)):",
+   "new": "if not self.altered(min(first)):",
    "case": "known_gaps",
    "noticed": true,
    "by": "author, after the second review"
   },
   {
-   "old": "or not self.altered(max(first)):",
-   "new": "or not any(self.altered(n) for n in first):",
+   "old": "if not self.altered(max(first)):",
+   "new": "if not any(self.altered(n) for n in first):",
    "case": "known_gaps",
    "noticed": true,
    "by": "author, after the second review"
+  },
+  {
+   "old": "set(self.repo.file_hashes(self.lines[min(end)]) if end else self.files)",
+   "new": "set(self.files)",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if end else self.files)",
+   "new": "if end else ())",
+   "case": "e22_exposed_secret",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "            if not first:\n                return unknown\n",
+   "new": "",
+   "case": "known_gaps",
+   "noticed": false,
+   "by": "author, after the second review",
+   "note": "Without this line the command ends with exit code 2 and no verdict, never with a pass"
   },
   {
    "old": " if end is None or n >= min(end)))",

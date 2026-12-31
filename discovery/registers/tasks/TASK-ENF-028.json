@@ -92,7 +92,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
    "environment": "local",
-   "description": "143 planted faults: 133 noticed by the self-test, 10 not, each of these with a note"
+   "description": "146 planted faults: 135 noticed by the self-test, 11 not, each of these with a note"
   },
   {
    "kind": "command_output",
