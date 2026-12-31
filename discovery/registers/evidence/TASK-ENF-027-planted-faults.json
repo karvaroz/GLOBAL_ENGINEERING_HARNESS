@@ -1,0 +1,1097 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/run_checks.py after the fixes of the first independent review. 'noticed' says whether the self-test failed or did not end. 'by' says who thought of it: the author before the review, the reviewer, or the author for the code that the review changed. The self-test first missed 8 and 6 in the author's two rounds, 23 of the reviewer's 50, 6 in the changed code, 9 of the reviewer's 33 in the second round, and 3 of 14 in the code that changed after it. The faults before that round were not planted again after it. Cases were added for all but the ones with a note. 22 faults are not in the list because their code is gone. A list that the author plants says little by itself",
+ "faults": [
+  {
+   "old": "'executed test' in [r['proof'], *r['also_needs'].split(' + ')]",
+   "new": "'executed test' in [r['proof']]",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "rr.load_policy()[2] + rr.load_policy('SHOULD')[2]",
+   "new": "rr.load_policy()[2]",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if len(ids) != len(set(ids)):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if len(cases) != len(set(cases)):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if own and 'report' not in e:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if pair['test_case'] not in own:",
+   "new": "if pair['test_case'] not in cases:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if pair['rule_id'] not in rules:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if shell_line(e['command']):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if credential(e):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "except (ValueError, RecursionError):\n        return [], ['it cannot",
+   "new": "except ValueError:\n        return [], ['it cannot",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": " and not b.startswith('-')",
+   "new": "",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "bool(LOGIN_IN_URL.search(text)) or ",
+   "new": "",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "rr.Project(root, base or 'HEAD')",
+   "new": "rr.Project(root, base or 'main')",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if (project.git('rev-parse', '--is-shallow-repository') or '').strip() != 'false':",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "'--first-parent', ",
+   "new": "",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if line not in a['conditions'].split('\\n') or",
+   "new": "if line not in a['conditions'] or",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if line not in a['conditions'].split('\\n') or",
+   "new": "if line not in [x.strip() for x in a['conditions'].split('\\n')] or",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "start <= max(self.came",
+   "new": "max(self.came",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "self.repo.paths[self.base, 'approvals', name])) <= end:",
+   "new": "self.repo.paths[self.base, 'approvals', name])):",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "<= max(self.came(PLAN), self",
+   "new": "<= min(self.came(PLAN), self",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "max(self.came(PLAN), self.came(self.repo.paths[self.base, 'approvals', name]))",
+   "new": "self.came(PLAN)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "self.old['approvals'].items()",
+   "new": "self.approvals.items()",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if line in a['conditions'].split('\\n') and",
+   "new": "if line in a['conditions'] and",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": " and self.approval(name, self.near):",
+   "new": ":",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "self.approval(name, self.near)",
+   "new": "self.approval(name, self.near, ever=True)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "self.approval(name, self.near)",
+   "new": "self.approval(name, a['scope'])",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "by = None if bad else self.approved_before(line(old))",
+   "new": "by = self.approved_before(line(old))",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "return say('main branch', why + 'the plan of the main branch counts', stops,",
+   "new": "return say('main branch', why + 'the plan of the main branch counts', False,",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "return *of_base('the change removes the check plan without an approval', True), []",
+   "new": "return *of_base('the change removes the check plan without an approval'), []",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if self.approved_now('check-plan removed'):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "by = None if bad else self.approved_now(line(new))",
+   "new": "by = self.approved_now(line(new))",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "without an approval of its hash', True, bad)",
+   "new": "without an approval of its hash', False, bad)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "[e for e in entries if e not in counted]",
+   "new": "entries",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "[e for e in entries if e not in counted]",
+   "new": "[]",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "!= self.head:\n            return ['HEAD']",
+   "new": "== '':\n            return ['HEAD']",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "p.StartDoctypeDeclHandler = p.EntityDeclHandler = refuse",
+   "new": "pass",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if not elements and name not in",
+   "new": "if False and name not in",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if len(elements) >= MAX_DEPTH:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "name = name.rpartition(':')[2].lower()",
+   "new": "name = name.lower()",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "for k in ('status', 'result')",
+   "new": "for k in ('status',)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "for k in ('status', 'result')",
+   "new": "for k in ('result',)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "name.endswith(('failure', 'error'))",
+   "new": "name in ('failure', 'error')",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "name.endswith(('failure', 'error'))",
+   "new": "name.endswith('failure')",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "'failed' if state & {'failed'",
+   "new": "'skipped' if state & {'failed'",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": ".strip().lower() for k",
+   "new": ".strip() for k",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "except (expat.ExpatError, LookupError, UnicodeError):",
+   "new": "except expat.ExpatError:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "p.Parse(data, True)",
+   "new": "p.Parse(data, False)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if not os.path.realpath(os.path.join(project.root, path)).startswith(project.root + os.sep):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if len(data) > MAX_REPORT:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "f.read(MAX_REPORT + 1)",
+   "new": "f.read(MAX_REPORT)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "text = re.sub(r'\\x1b\\[[0-?]*[ -/]*[@-~]', '', data.decode('utf-8', 'replace'))",
+   "new": "text = data.decode('utf-8', 'replace')",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "(KEY_BLOCK, LOGIN_IN_URL, *",
+   "new": "(LOGIN_IN_URL, *",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "(KEY_BLOCK, LOGIN_IN_URL, *",
+   "new": "(KEY_BLOCK, *",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "*rv.co.SECRET_PATTERNS):\n        text",
+   "new": "):\n        text",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "text[:-MARGIN] if cut else text",
+   "new": "text",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "text[:-MARGIN] if cut else text",
+   "new": "text[:-MARGIN]",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "|\\\\Z)', re.S)",
+   "new": ")', re.S)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "env=env, ",
+   "new": "",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT",
+   "new": "stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "cwd=folder, ",
+   "new": "",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "command, cwd=folder",
+   "new": "' '.join(command), shell=True, cwd=folder",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "except FileNotFoundError:\n        return 'the program was not found'",
+   "new": "except ZeroDivisionError:\n        return 'the program was not found'",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if time.monotonic() > stop:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "os.killpg(p.pid, signal.SIGKILL)  #",
+   "new": "p.kill()  #",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if not ended and p.returncode < 0:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "reader.join(5)",
+   "new": "reader.join(0)",
+   "by": "author, before the review",
+   "noticed": false,
+   "note": "depends on timing; not tested"
+  },
+  {
+   "old": "size[0] > MAX_OUTPUT + MARGIN\n",
+   "new": "False\n",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if 'failed' in states:",
+   "new": "if states and states[-1] == 'failed':",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if 'failed' in states:\n        return 'FAILED', 'it failed'\n    if why:\n        return 'INCONCLUSIVE', why",
+   "new": "if why:\n        return 'INCONCLUSIVE', why\n    if 'failed' in states:\n        return 'FAILED', 'it failed'",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if why:\n",
+   "new": "if False:\n",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if not states:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if 'skipped' in states:",
+   "new": "if states[-1] == 'skipped':",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "return ('PASSED', '') if code == 0 else",
+   "new": "return ('PASSED', '') if True else",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if any(looks_secret(x) for x in env.values()):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "spoiled += change.altered()",
+   "new": "pass",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "ended or unusable or changed, code)",
+   "new": "ended or unusable, code)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "ended or unusable or changed, code)",
+   "new": "ended or changed, code)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "ended or unusable or changed, code)",
+   "new": "unusable or changed, code)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "else ('INCONCLUSIVE', changed) if changed else",
+   "new": "else",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "'counts': counts, 'environment'",
+   "new": "'counts': True, 'environment'",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "unset and 'not set: ' + ', '.join(unset)",
+   "new": "''",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "path = os.path.realpath(path)\n    shared",
+   "new": "path = os.path.abspath(path)\n    shared",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if os.listdir(path):",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "os.makedirs(path, mode=0o700, exist_ok=True)",
+   "new": "os.makedirs(path, exist_ok=True)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if e['stage'] == stage:",
+   "new": "if True:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "rv.hide({'format'",
+   "new": "({'format'",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "not said['stops_the_change'] and ",
+   "new": "",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": " and entries and all(",
+   "new": " and all(",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "for x in [e, *e['tests']])",
+   "new": "for x in [e])",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "for x in [e, *e['tests']])",
+   "new": "for x in e['tests'])",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if p['stops_the_change']:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "return ([] if bad else entries), bad",
+   "new": "return entries, bad",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if not was:",
+   "new": "if was and not was:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if was == now or old is not None and old == new:",
+   "new": "if old == new:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if was == now or old is not None and old == new:",
+   "new": "if was == now:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if not spoiled:\n        spoiled +=",
+   "new": "if True:\n        spoiled =",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "signal.signal(signal.SIGTERM",
+   "new": "(lambda *_: 0)(signal.SIGTERM",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "time.sleep(0.02)\n    finally:\n        try:\n            os.killpg(p.pid, signal.SIGKILL)",
+   "new": "time.sleep(0.02)\n    finally:\n        try:\n            p.kill()",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "start_new_session=True",
+   "new": "start_new_session=False",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "[*problems, *bad]",
+   "new": "problems",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if spoiled else ''",
+   "new": "if False else ''",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "{1,500}@",
+   "new": "{1,3}@",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "size[0] < MAX_OUTPUT + MARGIN:",
+   "new": "size[0] < MAX_OUTPUT:",
+   "by": "author, before the review",
+   "noticed": false,
+   "note": "no effect that matters: a few kilobytes less are kept; the folder above is closed to others already"
+  },
+  {
+   "old": "'exit_code': code,",
+   "new": "'exit_code': 0,",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "hashlib.sha256(text).hexdigest()",
+   "new": "hashlib.sha256(data).hexdigest()",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "**({'base': change.base} if base else {})",
+   "new": "'base': change.base",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "run(a.repository, a.output, a.base, a.stage)",
+   "new": "run(a.repository, a.output, a.base)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "run(a.repository, a.output, a.base, a.stage)",
+   "new": "run(a.repository, a.output, None, a.stage)",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "if project.problems:",
+   "new": "if False:",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "os.path.join(path, 'output'), 0o700",
+   "new": "os.path.join(path, 'output')",
+   "by": "author, before the review",
+   "noticed": false,
+   "note": "no effect that matters: a few kilobytes less are kept; the folder above is closed to others already"
+  },
+  {
+   "old": "p not in self.project.sparse and not",
+   "new": "not",
+   "by": "author, before the review",
+   "noticed": true
+  },
+  {
+   "old": "'run', 'completed'}",
+   "new": "'run', 'completed', 'skipped', 'disabled'}",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "'failed' if state &",
+   "new": "'failed' if state <=",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "project.base\n",
+   "new": "repo.commit(base or 'HEAD')\n",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "stops, problems, old, by), entries",
+   "new": "stops, problems, new or old, by), entries",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "if own and 'report' not in e:",
+   "new": "if 'proves' in e and 'report' not in e:",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "'yes' if e['counts'] else 'no'",
+   "new": "'yes'",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "lines += [f'- Problem of the plan: {x}' for x in p['problems']]",
+   "new": "lines += []",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "f'unexpected {type(e).__name__}'",
+   "new": "f'unexpected {e}'",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "rr.with_time_limit(rr.TIME_LIMIT, lambda: Change(root, base, now))",
+   "new": "Change(root, base, now)",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "'ended_at': clock()",
+   "new": "'ended_at': started",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "round(time.monotonic() - began, 1)",
+   "new": "0",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "f':(literal){path}'",
+   "new": "path",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "Only a record whose name holds a sign of a pattern would show it"
+  },
+  {
+   "old": "os.path.lexists(os.path.join(project.root, report))",
+   "new": "os.path.exists(os.path.join(project.root, report))",
+   "by": "reviewer",
+   "noticed": true
+  },
+  {
+   "old": "if start and end and start <=",
+   "new": "if start and start <=",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "No effect: the format of an approval allows no end that cannot be read"
+  },
+  {
+   "old": "start_new_session=True)",
+   "new": "start_new_session=True, close_fds=False)",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "No effect: Python closes the files already"
+  },
+  {
+   "old": "reader.join(5)",
+   "new": "reader.join()",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "Timing only"
+  },
+  {
+   "old": "daemon=True)",
+   "new": ")",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "Shows only when a process that left its group keeps the output open"
+  },
+  {
+   "old": "'replace')",
+   "new": "'ignore')",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "Only signs that are not UTF-8 in printed output are shown in another way"
+  },
+  {
+   "old": "read1(65536)",
+   "new": "read(65536)",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "Timing only"
+  },
+  {
+   "old": "'run.json'), 'x'",
+   "new": "'run.json'), 'w'",
+   "by": "reviewer",
+   "noticed": false,
+   "note": "No effect: the folder is new and empty"
+  },
+  {
+   "old": "if report and os.path.lexists(os.path.join(project.root, report)):",
+   "new": "if False:",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "KEY(?!BOARD|WORD|STROKE|FRAME)",
+   "new": "KEY",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "|SSHPASS|PGPASS|JWT|BEARER|",
+   "new": "|",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "_PWD(?:_|$)|",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "*(m for c in command for m in NAMED_VALUE.findall(c)),",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "re.sub(r'[-.]', '_', x.lstrip('-'))",
+   "new": "x.lstrip('-')",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "LOGIN_HEADER.search(c) or ",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": " and not b.startswith('-'))]",
+   "new": ")]",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "words[n] != '--'",
+   "new": "True",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "n += 2 if takes_value.fullmatch(words[n]) else 1",
+   "new": "n += 1",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "leading(after, SHELL_VALUE)[0]",
+   "new": "after",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "if name == 'env' and",
+   "new": "if False and",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "leading(after, ENV_VALUE)[0]",
+   "new": "after",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "if rest and rest[0] in RUNNERS[name]:",
+   "new": "if False:",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "options = options + leading(rest[1:], RUNNER_VALUE)[0]",
+   "new": "pass",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": ".partition('=')[0] in ('-c'",
+   "new": " in ('-c'",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "'[-+][a-z]*o|--rcfile",
+   "new": "'-o|--rcfile",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "for t in tasks if t['id'] in a['scope'] for",
+   "new": "for t in () for",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "for t in tasks if t['id'] in a['scope'] for",
+   "new": "for t in self.versions_of_tasks.values() if t['id'] in a['scope'] for",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "*str(t.get('author') or '').split(',')",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "tests and name not in HARMLESS and",
+   "new": "tests and name == 'skipped' and",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "'properties', 'property'}",
+   "new": "}",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "'skipped' if name == 'skipped' else 'unclear'",
+   "new": "'skipped'",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "if 'unclear' in states:",
+   "new": "if False:",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": " and test.get('classname', classname) == classname",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "*map(os.path.realpath, trees)",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "p.wait(KILL_TIME)",
+   "new": "p.wait()",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "cut, report = 'not started: the report",
+   "new": "cut, _ = 'not started: the report",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "if not os.path.lexists(os.path.join(project.root, path)):",
+   "new": "if False:",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "LOGIN_HEADER.search(c) or looks_secret(c) for c",
+   "new": "LOGIN_HEADER.search(c) for c",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "self.not_committed(project) or ",
+   "new": "",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "if name == test['name'] and",
+   "new": "if test['name'] in (name or '') and",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "rv.name_of(a['approver']) in authors | {''}",
+   "new": "False",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "if any(x.partition('=')[0] in ('-c'",
+   "new": "if any(x in ('-c'",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "t[2] = 'failed'",
+   "new": "t[2] = t[2]",
+   "by": "author, after the review",
+   "noticed": true
+  },
+  {
+   "old": "(?<![\\w.-])([\\w.-]+)\\s*=",
+   "new": "([\\w.-]+)\\s*=",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "(?=\\s*\\S)')",
+   "new": "\\s*\\S')",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "COLON_VALUE.search(c) or ",
+   "new": "",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "\\s*:\\s*[^\\s:]",
+   "new": "\\s*:\\s*\\S",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "return new_files and set(module.files) - set(files) or any(",
+   "new": "return any(",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "p not in module.sparse and not module.same(p, stored) or ",
+   "new": "",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "stored[0] == rr.SUBMODULE and checked_out(module.root, p) and altered(",
+   "new": "False and altered(",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "            except CannotFinish:\n                return True",
+   "new": "            except CannotFinish:\n                return False",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "mode == rr.SUBMODULE and checked_out(root, p)",
+   "new": "mode == rr.SUBMODULE",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "and altered(os.path.join(root, p))]",
+   "new": "and self.project.git('-C', p, 'status', '--porcelain')]",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "rr.with_time_limit(rr.TIME_LIMIT, lambda: change.plan(tested_rules()))",
+   "new": "change.plan(tested_rules())",
+   "by": "author, after the second review",
+   "noticed": false,
+   "note": "A time limit; a case would take as long as the limit"
+  },
+  {
+   "old": "self.altered_submodules(True)",
+   "new": "self.altered_submodules()",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "for t in tasks if t['id'] in a['scope'] for",
+   "new": "for t in tasks for",
+   "by": "author, after the second review",
+   "noticed": true
+  },
+  {
+   "old": "in ('-', '+')",
+   "new": "== '-'",
+   "by": "author, after the second review",
+   "noticed": true
+  }
+ ]
+}
