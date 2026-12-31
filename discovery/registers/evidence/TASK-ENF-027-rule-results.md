@@ -1,6 +1,6 @@
 # TASK-ENF-027: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change adds the check plan format (K120) with samples, `run_checks.py` with its self-test, and the rows that name them. The answers are the author's proposal until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change adds the check plan format (K120) with samples, `run_checks.py` with its self-test, and the rows that name them. The answers are the author's proposals. The independent reviewer confirmed them at fef4be3, apart from REQ-ENG-003, which was corrected after that, and the rules of the `auth` row, which wait for the owner.
 
 ## Report of applicable rules
 
@@ -23,16 +23,16 @@ This is the results file of the task: every result other than PASSED is here, wi
 | Rule | Evidence |
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. The self-test builds a made-up key from two parts and shows that the runner stores it nowhere (`f13_output`). Gitleaks on the branch: no leaks |
-| SEC-INPUT-001 | Plan, records and test report are untrusted input. The plan is read from the commit, with each key once, and checked against K120 and the rule map; with one problem nothing of it is used. The report must be a regular file inside the project that was not there before the command started, at most 20 MB, without a document type declaration. Cases: `f11_plan_rules`, `f12_report`, `report_as_untrusted_input`, `plan_that_is_a_link` |
+| SEC-INPUT-001 | Plan, records and test report are untrusted input. The plan is read from the commit, with each key once, and checked against K120 and the rule map; with one problem nothing of it is used. The report must be a regular file inside the project that was not there before the command started, at most 20 MB, without a document type declaration. Outputs are JSON and a Markdown table, in which file names are escaped and IDs are limited by their format. Cases: `f11_plan_rules`, `f12_report`, `report_as_untrusted_input`, `plan_that_is_a_link` |
 | SEC-INPUT-002 | Commands are argument lists without a shell, and a plan that hands a line to a shell is refused. git runs with argument lists too. Cases: `f14_no_shell`, `f11_plan_rules`. Semgrep 1.140.0, rule sets p/python and p/command-injection, on both new files: one result, settled: the self-test makes its own temporary plan file executable |
 | SEC-ERR-001 | Every error gives a worse result, never PASSED: exit code 2 without `run.json`, or INCONCLUSIVE or NOT_RUN with a fixed reason. Unexpected errors show only their type. Cases: `repositories_that_cannot_be_judged`, `f12_report`, `starting` |
-| SEC-BIZ-001 | The misuse that matters is a test or plan that counts and should not. Cases: a plan altered, added or removed without an approval, with one that ended, is for another task, is only mentioned or comes from an author; an old report; a test skipped, renamed or in another file; a failure in the report beside a pass; a file of the commit changed during the run. A test that passed when it was repeated is not noticed when the report does not show the first failure. Hostile code of the project can still fake its own job (R4, accepted until 2027-01-31) |
+| SEC-BIZ-001 | The misuse that matters is a test or plan that counts and should not. Cases: a plan altered, added or removed without an approval, with one that ended, is for another task, is only mentioned or comes from an author; an old report; a test skipped or renamed, or of the same name in another file when the plan gives its `classname`; a failure in the report beside a pass; a file of the commit changed during the run. A test that passed when it was repeated is not noticed when the report does not show the first failure. Hostile code of the project can still fake its own job (R4, accepted until 2027-01-31) |
 
 ## Analysis complete, findings settled
 
 | Rule | Analysis |
 |---|---|
-| REQ-ENG-003 | REQ-ENF-027 and 036 have cases: `f10_changed_plan`, `unchanged_plan`, `approval_on_main`, `removed_plan`, `results`; and `f11_plan_rules` (F20: production, credential). F15 belongs to TASK-ENF-028 |
+| REQ-ENG-003 | REQ-ENF-027 and 036 have cases: `f10_changed_plan`, `unchanged_plan`, `approval_on_main`, `removed_plan`, `results`; and `f11_plan_rules` (F20: production, credential). F15 belongs to TASK-ENF-028. Two defects of the requirements were found: REQ-ENF-027, conflicting (who may approve a plan that is not changed), and REQ-ENF-036, not feasible in full (a program cannot recognize every credential). Both are in [the requirements table](../../../docs/qa/requirements-traceability.md), which is where this repository keeps them, and in the decision entry, row "Requirement defects found" |
 | BE-ENG-001 | No service. One program that runs local commands one after the other, each with a time limit; no queue, retry or network of its own |
 
 ## Does not apply

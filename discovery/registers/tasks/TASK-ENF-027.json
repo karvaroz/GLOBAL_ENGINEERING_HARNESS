@@ -68,6 +68,7 @@
   "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2b)",
   "approval_id": "APR-ENF-041",
   "authors": [
+    "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
     "design session 2026-12-31 (dreamy-elbakyan-ec2342)"
   ],
   "evidence": [
@@ -97,7 +98,7 @@
     },
     {
       "kind": "command_output",
-      "ref": "kb_check.py, all parts, at 85137c2, 2026-12-31",
+      "ref": "kb_check.py, all parts, at fef4be3, 2026-12-31",
       "environment": "local",
       "description": "28 pass, 0 fail, 3 warnings; one is the decision number, given at merge"
     },
@@ -109,7 +110,7 @@
     }
   ],
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (review of 2026-12-31 at 85137c2)"
+    "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2 and fef4be3)"
   ],
   "review_outcome": "APPROVE"
 }
