@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-030",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-026"
+  ],
+  "granted_at": "2026-12-31T07:06:53-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session (worktree dreamy-elbakyan-ec2342) on 2026-12-31. Approving words: \"Approve TASK-ENF-026\", with the line \"Until 31 Jan 2027: apply the approved rule texts, once pull request 34 is merged\", in answer to \"What should I do next?\". granted_at is the system clock when this record was written, because the message time was not available. The condition was met before the work began: pull request 34 is merged as 68b3b57. Covers the task as its record says: texts T1 to T9 of APR-ENF-029 word for word, the versions, one sentence in the CHK-RULE-VERDICT row of K100, and the generated files. Not covered: any other rule text, a change to a program, a check that blocks, connecting a project, and a merge."
+}

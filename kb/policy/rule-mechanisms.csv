@@ -5,7 +5,7 @@ BE-ENG-002,"Which class of the strategy does each new or changed error path belo
 UX-I18N-002,"For each new or changed date or time field: is it a moment, a date or a local appointment, and does its type fit?",,,
 UX-I18N-004,"Are there joined messages, or new texts missing in a recorded language?",,,
 GOV-DOD-010,"Does the outcome that the task states follow from the table of the rule, for every decided part, proposal and finding of this change?",,,
-GOV-DOD-011,"Does each result that counts name a stored run or an answer of someone who is not an author, for the files as they are now?",,,
+GOV-DOD-011,"Does each PASSED of a check or test come from the same run, and does each other result that counts come from a check, a waiver, the baseline or an answer of someone who is not an author, for the files as they are now?",,,
 GOV-DOD-012,"Is every status that this change states for a project the output of `rule_verdict.py` at the commit it names, with its date and ""valid until""?",,,
 GOV-EXC-008,"For each baseline entry that this change adds: which run or answer shows the breach on the main branch, and which approval covers the entry?",,,
 REQ-ENG-011,"Pick five passages from the originals, at least one from each class of document: is each in the source register with an outcome that fits, and does each REQUIREMENT outcome lead to a requirement that says the same? Name the file",,,

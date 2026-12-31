@@ -2657,3 +2657,17 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | First two tasks | "Start both tasks" (APR-ENF-028). TASK-ENF-025: the rule texts are drafted in `discovery/same-run-results-pack.md`, with one decision that the design lacks (S3, which files a passed test covers). "Approve S1 to S5", with the line "Until 31 Jan 2027, S3 as option A; record it only, apply no text yet" (APR-ENF-029); no rule changed. TASK-ENF-030: nothing private found in the starter; it has no licence; publishing is not decided |
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read at 0303f51), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
+
+## D-NEXT — A passed check or test counts only from the same run: texts applied (2026-12-31)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/same-run-results-pack.md` (DESIGN-SAMERUN-001, APR-ENF-029), `TASK-ENF-026` · **Decision:** "Approve TASK-ENF-026", with the line "Until 31 Jan 2027: apply the approved rule texts, once pull request 34 is merged", recorded as APR-ENF-030. Pull request 34 was merged first (D-141).
+
+| Item | Done |
+|---|---|
+| Rules | GOV-DOD-010 and 011 have the approved texts T1 to T8, word for word. The review question of GOV-DOD-011 has T9. No rule is added |
+| Comparison | A program put the nine approved texts into the version before the change; the result equals the changed files, apart from version, date and source |
+| Who is affected | Connected projects only, and there is none. This repository stays under GOV-DOD-008 |
+| Command | Not changed. Until TASK-ENF-028 it is more lenient than the rules, because it still counts a stored PASSED. K100 says so, and nothing requires the command |
+| Left for later | The "Connect" step of K080 does not name the workflow, the check plan and the checks that have to exist before the connection date. The plan has it as a condition of TASK-ENF-031 |
+| Evidence basis (AI-INSTR-004) | `observed` for the problem (D-140: a made-up stored run gives a false "may merge"). No trial ran |
+| Versions | K014 6.0.0 (MAJOR), K100 2.33.1 (PATCH) |

@@ -131,7 +131,7 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 
 **Design approved** on 2026-12-30 for `DESIGN-ENF-003`, until 2027-01-31 ([APR-ENF-027](../../discovery/registers/approvals/APR-ENF-027.json)): the [design](../design/check-runs-and-production-assurance.md) revision 3, decisions P1 to P7, REQ-ENF-027 to 038 without 035, the [threat model](../security/threat-model-check-runs-and-production.md) with ASVS L2 and risks R4 to R6, and [ADR-006](../architecture/decisions/ADR-006-results-from-the-same-run.md).
 
-**No task is approved for building.** TASK-ENF-025 is done: the [rule texts](../../discovery/same-run-results-pack.md) are approved (APR-ENF-029) and not applied. TASK-ENF-030 waits for the owner, with the [check of the starter](../../discovery/registers/evidence/TASK-ENF-030-starter-check.md). Package 5 (checks of the running system) and the gateway are not planned here.
+TASK-ENF-025 and 026 are done: the [rule texts](../../discovery/same-run-results-pack.md) are approved (APR-ENF-029) and applied (APR-ENF-030). **No other task is approved for building.** TASK-ENF-030 waits for the owner, with the [check of the starter](../../discovery/registers/evidence/TASK-ENF-030-starter-check.md). Package 5 (checks of the running system) and the gateway are not planned here.
 
 | Task | Package | Priority | Effort | After | Also needs | Kind |
 |---|---|---|---|---|---|---|
@@ -140,7 +140,7 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 | [TASK-ENF-023](../../discovery/registers/tasks/TASK-ENF-023.json) Compare a run's resources with its cleanup report | 1 | P2 | S | 022 | - | Sequential |
 | [TASK-ENF-024](../../discovery/registers/tasks/TASK-ENF-024.json) Session roles with a sandbox | 1 | P1 | M | 023 | P5: two programs installed | Sequential |
 | [TASK-ENF-025](../../discovery/registers/tasks/TASK-ENF-025.json) Draft the rule texts for results of the same run | 2 | P0 | S | - | - | **Parallel, can start first** |
-| [TASK-ENF-026](../../discovery/registers/tasks/TASK-ENF-026.json) Apply the approved rule texts | 2 | P0 | S | 025, 017 | Texts approved (APR-ENF-029); approval to apply them | Sequential |
+| [TASK-ENF-026](../../discovery/registers/tasks/TASK-ENF-026.json) Apply the approved rule texts | 2 | P0 | S | 025, 017 | Approved (APR-ENF-030) | Sequential |
 | [TASK-ENF-027](../../discovery/registers/tasks/TASK-ENF-027.json) Check plan and runner | 2 | P0 | L | 026 | - | Sequential |
 | [TASK-ENF-028](../../discovery/registers/tasks/TASK-ENF-028.json) Verdict from the results of the same run | 2 | P0 | M | 027 | - | Sequential |
 | [TASK-ENF-029](../../discovery/registers/tasks/TASK-ENF-029.json) Reusable workflow for projects | 2 | P1 | M | 028 | A repository or branch for the tests | Sequential |
@@ -156,7 +156,7 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 
 **Critical path** to the first application with a verdict: TASK-ENF-016, 017, 026, 027, 028, 029, 031. The texts of TASK-ENF-025 are approved.
 
-**Changed after the design.** D-139 added K119, whose stage 8 prepares a release and is already routed by K084. TASK-ENF-035 therefore first proposes to extend that stage instead of a new playbook, and TASK-ENF-033 keeps its record apart from the report T15. The owner decides with that proposal. D-140 lists gaps of the verdict command; TASK-ENF-028 closes them, and TASK-ENF-032 makes nothing required before that.
+**Changed after the design.** D-139 added K119, whose stage 8 prepares a release and is already routed by K084. TASK-ENF-035 therefore first proposes to extend that stage instead of a new playbook, and TASK-ENF-033 keeps its record apart from the report T15. The owner decides with that proposal. D-140 lists gaps of the verdict command; TASK-ENF-028 closes them, and TASK-ENF-032 makes nothing required before that. D-141 closed some of them; its row "Gaps of D-140" says which are still open. The "Connect" step of K080 does not yet say that the workflow, the approved check plan and the checks of the marked rules come before the connection date; its text needs the owner's approval before TASK-ENF-031 connects the starter.
 
 **Shared files.** Most tasks change K100, the rule map or one of `check_outputs.py`, `run_session.py` and `rule_verdict.py`, so tasks marked "Sequential" never run at the same time, in this package or another. When packages 1 and 2 are both open, package 2 goes first.
 

@@ -115,7 +115,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-E
 | ID | Planned in (TASK-ENF-) | Still missing after these tasks |
 |---|---|---|
 | REQ-ENF-027 | 027, 031 | Projects other than the starter |
-| REQ-ENF-028 | 025, 026, 028, 031 | Forged outcomes of the first job (R4) |
+| REQ-ENF-028 | 025, 026 (texts applied, D-NEXT), 028, 031 | The command itself, until 028. Forged outcomes of the first job (R4) |
 | REQ-ENF-029, 030, 031 | 021; 022; 023 | Blocking, after K100's procedure |
 | REQ-ENF-032 | 024 | A real boundary: the gateway |
 | REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter |

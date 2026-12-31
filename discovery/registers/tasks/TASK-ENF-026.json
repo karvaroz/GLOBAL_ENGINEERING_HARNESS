@@ -47,10 +47,22 @@
     "A changed rule ends stored results that used it; no project is connected yet"
   ],
   "regression_risk": "Low: no project is connected",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-029",
   "owner": "implementing agent",
   "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a, after the approval of the texts)"
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a, after the approval of the texts)",
+  "approval_id": "APR-ENF-030",
+  "authors": [
+    "design session (dreamy-elbakyan-ec2342), 2026-12-31"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "comparison of K014 and rule-mechanisms.csv with the approved pack, 2026-12-31",
+      "environment": "local",
+      "description": "Texts T1 to T9 put into the version at 68b3b57 give the changed files, apart from version, date and source of K014; the hash of the approved section equals APR-ENF-029"
+    }
+  ]
 }
