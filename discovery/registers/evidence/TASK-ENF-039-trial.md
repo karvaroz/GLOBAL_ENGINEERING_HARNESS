@@ -1,6 +1,6 @@
 # TASK-ENF-039: Assessment of the Starter and Trial of Five Changes
 
-**Date:** 2026-12-31 · **Starter commit:** `a73a6d3` · **Harness commit:** `1442777` · **Approval:** APR-ENF-030 · **Changed in the starter:** nothing on its main branch. The records are on the branch `enf-039-assessment` (commit `028a815`), not merged
+**Date:** 2026-12-31 · **Starter commit:** `a73a6d3` · **Harness commit:** `1442777` · **Approval:** APR-ENF-030 · **Changed in the starter:** nothing on its main branch. The records are on the branch `enf-039-assessment` (last commit named in the task record of the starter), not merged
 
 ## In short
 
@@ -42,7 +42,7 @@ On a temporary copy with both defects fixed and a baseline of 14 entries in plac
 - **Time:** the command needs about 2 seconds. The reviewing agent needed 159 seconds for all five together. Its time per change is not known, because it judged several at once, and the time for the author to write the answers was not measured.
 - **What was counted:** the 117 stops that name a rule. 17 more name none; 10 of them are not about the change. With them the share is 45 %.
 - **Stops without a reason, most often:** SEC-SECRETS-002 (5 of 5), PLAN-007 (4), SEC-BASE-003, SEC-INPUT-002, SEC-BASE-005 and SEC-CRYPTO-001 (3 each).
-- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. One answer on the main branch removes both stops.
+- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. With the answers recorded since then, the stop for the legal register is gone (rerun by a reviewer). The stop for the ASVS level stays on every change until the owner decides about the threat model, because an inconclusive answer does not count.
 
 **Were the planted breaches noticed?**
 
@@ -65,7 +65,7 @@ So the stop worked in both cases, because somebody has to answer. It depends on 
 
 TASK-ENF-032 (make it required) should wait until 1 to 3 are settled.
 
-**Data:** [the stops of each change, the answers of the reviewer and the output of the other checks](TASK-ENF-039-trial-data.json).
+**Data:** [the stops of each change, the answers of the reviewer and the output of the other checks](TASK-ENF-039-trial-data.json). The fingerprints of findings are cut to 40 characters there.
 
 ## Limits
 
