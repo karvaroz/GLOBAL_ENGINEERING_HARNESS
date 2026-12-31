@@ -8,7 +8,6 @@
  "priority_rationale": "The starter cannot fulfil SEC-NEXT-001 and OBS-MON-001 together today.",
  "complexity": "LOW",
  "effort": "S",
- "requirement_ids": [],
  "depends_on": [
   "TASK-ENF-039"
  ],
@@ -39,5 +38,6 @@
  ],
  "regression_risk": "Low: one exception in one rule, and nothing blocks",
  "interface_change": "NONE",
- "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+ "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
+ "request_ref": "APR-ENF-036; discovery/public-endpoint-rule-pack.md, decision H1"
 }
