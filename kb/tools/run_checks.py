@@ -11,7 +11,7 @@ A plan counts only with the owner's approval of its SHA-256. A plan that the cha
 the change; its new entries run and are shown, but do not count. Which rule a test shows is in the plan and not in the
 outcome, so that whoever reads the folder takes it from there.
 
-It is NOT A VERDICT, and no rule is met because of it. rule_verdict.py does not read the folder yet (TASK-ENF-028).
+It is NOT A VERDICT, and no rule is met because of it. rule_verdict.py --run reads the folder.
 What it cannot see:
 - The project's code runs beside this program, so hostile code there can fake any outcome.
 - A passed test does not say that it shows the rule: the owner approves the plan and a reviewer confirms the pair.

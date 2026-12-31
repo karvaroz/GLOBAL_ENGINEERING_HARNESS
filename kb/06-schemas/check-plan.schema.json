@@ -405,6 +405,14 @@
             "null"
           ]
         },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "Where a check that failed found something: file and line of the commit, such as src/a.ts:7. Without it, every run gives a new finding, because only its output tells them apart"
+        },
         "output": {
           "$ref": "#/$defs/output"
         }

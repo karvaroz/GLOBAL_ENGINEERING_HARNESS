@@ -1,7 +1,7 @@
 """Rule verdict (K100 group C, CHK-RULE-VERDICT; GOV-DOD-010, 011 and 012, GOV-EXC-008): may this change be merged, and what is the
 status of the project?
 
-  python3 -I kb/tools/rule_verdict.py REPOSITORY [--base REF] [--json]
+  python3 -I kb/tools/rule_verdict.py REPOSITORY [--base REF] [--run FOLDER --run-name NAME] [--json]
   python3 -I kb/tools/rule_verdict.py REPOSITORY --propose-baseline
   python3 -I kb/tools/rule_verdict.py --self-test
 
@@ -14,6 +14,16 @@ It cannot see whether a record is true: a reviewer, a run or a commit that a rec
 write to the project. It is stricter than the rules in some points: an approver may not be an author of the change, the
 owner's one answer for a LIGHT change is not also the review, and a result record that was broken in an earlier commit
 needs a reviewer who compared it.
+
+--run is the folder that other jobs of the same workflow run handed over: project/ holds what run_checks.py wrote in the job
+that runs code of the project, checks/ the outcomes of harness checks from a job without that code. The workflow has to put
+each in its folder. With it, a stored pass of a check or test counts for nothing. A test counts only when it is in the
+check plan that counts (K120), passed in this run, and a reviewer has confirmed that it shows the rule in that file. A stored
+FAILED counts until it is ended. Each changed file that decides what tests and checks say needs a reviewer's answer: the
+list is WATCHED, and it holds usual names, and what the plan or a package.json names. A file that only another file names, or a whole project that
+a command names as `.`, can be missing from it.
+Without --run the output is a preview: stored runs still count, and it decides nothing. Whoever can change the project's
+code can fake every outcome in project/, also of a test that failed, until the harness gateway works (ADR-006, R4).
 
 An old breach that is in the baseline (K118) does not stop a change that leaves its code alone. The command finds that
 code by the lines of the breach and the three before and after. It cannot see that a change somewhere else makes an old
@@ -33,7 +43,7 @@ hidden, also in a file name.
 Exit code 0: the change may be merged. 1: it is stopped. 2: no verdict, because something could not be read. 3: no --base
 was given, so there is only a project status. Standard library only.
 """
-import argparse, collections, datetime, hashlib, json, os, re, subprocess, sys, tempfile
+import argparse, collections, contextlib, datetime, hashlib, json, os, re, stat, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
@@ -45,10 +55,10 @@ from project_common import is_record
 from rule_report import CannotFinish
 
 KB = os.path.dirname(HERE)
-FORMAT = 'rule-verdict-1'
+FORMAT = 'rule-verdict-2'
 REGISTERS, CONVENTIONS, BASELINE = 'docs/registers', 'docs/engineering/conventions.json', 'baseline.json'
 DELETED = '0' * 64  # the hash of an application file that the change removes
-PNA = 'PROOF_NOT_AVAILABLE'
+PNA, REVIEW = 'PROOF_NOT_AVAILABLE', 'independent review'
 KNOWN = 'in the baseline'  # an old breach that the change does not touch
 # From worst to best (GOV-DOD-010, "Several parts"). The names in lower case are not results (K013) but open points.
 ORDER = ['FAILED', 'unconfirmed proposal', 'no reviewer has reported', 'owner has not decided', 'NOT_RUN', 'BLOCKED', 'INCONCLUSIVE', 'unconfirmed ' + PNA, PNA,
@@ -60,10 +70,35 @@ BY_CHECK = ('automatic check', 'validated record')
 VERSIONS, EXPIRED, APPROVAL = 'the rule, its map row, its pass condition or the patterns are different now', 'it expired', 'no valid approval holds this answer'
 AGED = {VERSIONS, EXPIRED, APPROVAL, 'the conventions are different now'}  # an answer that counted when it was given can end in one of these
 NOT = re.compile(r"(?<![\w-])(?:not?|nor|none|never|nothing|neither|cannot|except|excepting|excludes?|excluded|excluding|exclusions?|exceptions?|reject(?:s|ed)?|refused?|declined?|denied|minus|less|without|unless|but|only|other than|apart from|outside)(?![\w-])|n't\b", re.I)
+PLAN, RUN_FORMAT = f'{REGISTERS}/check-plan.json', 'check-plan.schema.json'
+PARTS = {'project': 'entries', 'checks': 'checks'}  # the workflow puts what a job hands over in one of these folders; what the job wrote never says which job it was
+MAX_RUN = 5000, 300_000_000  # files and bytes of a run folder
+# A run of these reads only what a change adds or alters, so it says nothing about an old breach
+ONLY_THE_CHANGE = {'CHK-REPORT-ATTACHED', 'CHK-APPROVAL-REF', 'CHK-DIFF-IN-SCOPE', 'CHK-SUPPRESSION-WAIVER', 'CHK-NEW-DEP-JUSTIFIED'}
+# Checks of another job that read the whole project in every run. One that is not named here says nothing about an old breach
+READS_ALL = {'CHK-SECRETS-TREE', 'CHK-DEPS-VULN', 'CHK-LOCKFILE', 'CHK-LICENSE', 'CHK-RLS-ENABLED', 'CHK-SECDEF-INVENTORY', 'CHK-SERVICE-KEY-CLIENT'}
+WATCHED = re.compile(r'''(?ix)
+    (?:^|/)(?:(?:[\w.-]+[._-])?tests?(?:[._-][\w.-]+)?|testing|qa|__tests__|specs?|e2e|cypress|playwright|__mocks__|mocks|__snapshots__|fixtures?|testdata|scripts?|bin|ci|\.github|\.circleci|\.husky)/
+    | (?:^|/)(?: [^/]*[._-](?:tests?|specs?|cy|e2e)\.[^/]+ | tests?[._-][^/]* | [^/]*tests?\.(?:php|java|kt|cs|swift) | conftest\.py
+        | [^/]*setup[^/]* | [^/]*(?:tests?|specs?)[._-]?helpers?\.[^/]+ | [^/]*\.(?:conf|config|preset)\.[^/]+ | [^/]*\.(?:feature|snap) | cypress\.json | \.?(?:pre-commit-config|lefthook)[^/]* | \.[\w-]+rc(?:\.\w+)? | \.git\w+ | \.(?:gitleaks|semgrep|trivy|env)[^/]* | \.[\w-]+ignore | [^/]*\.(?:ini|cfg|toml|sh|bash|zsh|ps1|bat|cmd|mk|gradle|kts|neon)
+        | [jt]sconfig[^/]*\.json | package(?:-lock)?\.json | npm-shrinkwrap\.json | yarn\.lock | pnpm-[^/]+ | bun\.lockb? | deno\.jsonc? | composer\.(?:json|lock) | phpunit[^/]* | pom\.xml | project\.json | nx\.json | turbo\.json
+        | requirements[^/]*\.txt | (?:poetry|uv|cargo|pdm)\.lock | pipfile[^/]* | setup\.py | noxfile\.py | gemfile[^/]* | rakefile | go\.(?:mod|sum) | (?:gnu)?makefile | justfile | taskfile[^/]* | dockerfile[^/]* | [^/]*\.dockerfile
+        | (?:docker-)?compose[^/]*\.ya?ml | \.gitlab-ci\.yml | jenkinsfile | azure-pipelines[^/]* | vitest[^/]* | biome\.jsonc? )$''')
+NOT_A_SETTING = {'name', 'version', 'description', 'keywords', 'main', 'module', 'browser', 'types', 'typings', 'exports', 'imports', 'files', 'bin', 'author', 'contributors', 'license', 'workspaces', 'homepage', 'repository', 'bugs', 'engines',
+                 'dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'}  # keys of package.json; all others can configure a tool
+MAX_COMMITS = 5000  # with result records, looked at to see where a breach came from
 HISTORY = 500, 10  # commits looked at, and older versions of the project compared; beyond that a result is out of date
 
 
 # ---------- records ----------
+
+def texts(o):
+    """Every text in a JSON value."""
+    if isinstance(o, str):
+        yield o
+    for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else ():
+        yield from texts(v)
+
 
 def load(data):
     """JSON in which every key occurs once; anything else is an error, never a guess."""
@@ -364,7 +399,7 @@ def is_output(record):
     return isinstance(record, dict) and record.get('format') == FORMAT and set(record) == set(OUTPUT)
 
 
-OUTPUT = ('format', 'commit', 'base', 'harness', 'registers', 'connected', 'outcome', 'reasons', 'results', 'due_later', 'listed', 'warnings', 'ended_breaches', 'tasks',
+OUTPUT = ('format', 'preview', 'run', 'watched', 'commit', 'base', 'harness', 'registers', 'connected', 'outcome', 'reasons', 'results', 'due_later', 'listed', 'warnings', 'ended_breaches', 'tasks',
           'project', 'records_used', 'records_not_counted', 'application', 'versions')
 
 
@@ -382,10 +417,143 @@ class Entry:
         self.covers, self.finding = entry.get('covers', record['covers']), entry.get('finding')
         self.known = known  # the main branch has this record
         self.why = ''  # why it does not count
-        self.only_ends = False
+        self.only_ends = False  # it is no result: it ends a breach, or confirms what a test shows
 
     def paths(self):
         return None if 'all' in self.covers else {f['path'] for f in self.covers['files']}
+
+
+# ---------- the folder of the run ----------
+
+class Run:
+    """What other jobs of the same run handed over (GOV-DOD-011, "Checks and tests: the same run"). Whoever can change the
+    code of the project can write everything in `project/`, so only pairs of the approved plan are taken from there."""
+
+    def __init__(self, v, folder, name):
+        self.v, self.name, self.problems, self.refused = v, name, [], []
+        self.files, self.data, self.sha256 = {}, {}, None  # {path: SHA-256}, the outcomes
+        self.usable, self.started, self.tests, self.checks = set(), None, collections.defaultdict(list), collections.defaultdict(list)
+        if not v.harness.expire:
+            raise CannotFinish('K100 does not say how long a run counts')
+        self.days = min(v.harness.expire.values())
+        self.read(folder)
+        for part in PARTS if self.files else ():
+            self.take(part)
+
+    def read(self, folder):
+        root, size = self.v.repo.project.root, 0
+        if os.path.commonpath([root, os.path.realpath(folder)]) == root:
+            raise CannotFinish('the run folder must be outside the repository')
+
+        def no(error):
+            raise error
+        try:
+            for here, folders, names in os.walk(folder, onerror=no):
+                if any(os.path.islink(os.path.join(here, n)) for n in folders):
+                    raise ValueError
+                for n in names:
+                    path = os.path.join(here, n)
+                    with open(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as f:
+                        size += os.fstat(f.fileno()).st_size
+                        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode) or size > MAX_RUN[1] or len(self.files) >= MAX_RUN[0]:
+                            raise ValueError
+                        data = f.read(MAX_RUN[1])
+                    rel = os.path.relpath(path, folder)
+                    self.files[rel] = digest(data)
+                    if n == 'run.json':
+                        self.data[rel] = data
+        except (OSError, ValueError):
+            self.files = {}
+        if self.files:
+            self.sha256 = Repo.all_hash(self.files)
+        else:
+            self.problems.append('the run folder is missing or empty, or cannot be read')
+
+    def take(self, part):
+        """The outcomes of one job. When something is wrong with them, only what FAILED counts."""
+        data = self.data.get(f'{part}/run.json')
+        if data is None:
+            if part == 'project' or any(f.startswith(part + '/') for f in self.files):
+                self.problems.append(f'the job "{part}" handed over no outcomes')
+            return
+        try:
+            o = load(data)
+        except (ValueError, RecursionError):
+            o = None
+        if not isinstance(o, dict):
+            self.problems.append(f'the outcomes of the job "{part}" cannot be read')
+            return
+        if o.get('commit') != self.v.head:
+            self.problems.append(f'the outcomes of the job "{part}" are for another commit')
+            return
+        why = self.wrong(part, o)
+        if why:
+            self.problems.append(f'the outcomes of the job "{part}" do not count: {why}')
+        else:
+            self.usable.add(part)
+            start = moment(o['started_at'])
+            self.started = min(start, self.started or start)
+            self.v.expiry.append(('run', start + datetime.timedelta(days=self.days)))
+        for kind in PARTS.values():
+            for item in o[kind] if isinstance(o.get(kind), list) else ():
+                if not isinstance(item, dict):
+                    continue
+                if kind != PARTS[part]:
+                    self.refuse(item.get('id'), item.get('check'))
+                elif part == 'project':
+                    self.take_entry(item, bool(why))
+                else:
+                    self.take_check(item, bool(why))
+
+    def wrong(self, part, o):
+        v = self.v
+        if not valid(o, schema(RUN_FORMAT)['$defs']['run'], RUN_FORMAT) or PARTS[part] not in o:
+            return 'they do not follow the format for this job (K120)'
+        if o.get('base') != v.base:
+            return 'they are not for this change, but for a commit on the main branch or for another base' if v.base else 'they are for a change, not for the main branch'
+        start, end = moment(o['started_at']), moment(o['ended_at'])
+        if not start <= end <= v.now + datetime.timedelta(minutes=5):
+            return 'their times cannot be right'
+        if v.now > start + datetime.timedelta(days=self.days):
+            return f'the run is older than {self.days} days'
+        if part == 'project' and o['stage'] != 'change':
+            return 'they are for another stage'
+        if part == 'project' and o['plan'].get('sha256') != v.plan.get('sha256'):
+            return 'they are for another check plan than the one that counts'
+        return ''
+
+    def refuse(self, *names):
+        """Listed, never used. Only what looks like a name is shown."""
+        text = ' '.join(n if isinstance(n, str) and re.fullmatch(r'[\w-]{1,100}', n) else '(no name)' for n in names if n is not None)
+        if text not in self.refused:
+            self.refused.append(text or '(no name)')
+
+    def stored(self, part, item):
+        """Whether the printed output that an outcome names is in the folder."""
+        o = item.get('output')
+        return isinstance(o, dict) and self.files.get(f"{part}/{o['file']}") == o['sha256']
+
+    def take_entry(self, item, broken):
+        name, tests = item.get('id'), item.get('tests')
+        if not isinstance(name, str) or name not in {e for e, _ in self.v.cases} | self.v.shown_only:
+            self.refuse(name)
+        elif item.get('result') != 'PASSED':
+            self.v.warnings.append(f'the entry {name} of the check plan did not pass')
+        for t in tests if isinstance(tests, list) else ():
+            case, result = (t.get('test_case'), t.get('result')) if isinstance(t, dict) else (None, None)
+            if not isinstance(name, str) or not isinstance(case, str) or (name, case) not in self.v.cases:
+                self.refuse(name, case)
+            elif result == 'FAILED':
+                self.tests[case].append('FAILED')
+            elif not broken:
+                self.tests[case].append('INCONCLUSIVE' if result == 'PASSED' and not (item['result'] == 'PASSED' and self.stored('project', item)) else result)
+
+    def take_check(self, item, broken):
+        name, result, rules = item.get('check'), item.get('result'), self.v.harness.rules.values()
+        if not isinstance(name, str) or name == 'CHK-RULE-VERDICT' or not any(r['checks'].get(name, 'listed, not built') != 'listed, not built' for r in rules):
+            self.refuse(name)
+        elif result == 'FAILED' or not broken:
+            self.checks[name].append(('INCONCLUSIVE' if result == 'PASSED' and not self.stored('checks', item) else result, item))
 
 
 # ---------- known breaches of the main branch ----------
@@ -520,12 +688,61 @@ class Baseline:
             check = x.who if x.kind == 'check' else x.finding['check'] if isinstance(x.finding, dict) else ''
             if check != (e['found_by']['check'] if by_check else '') or by_check and e['found_by']['version'] != v.harness.check_version(check):
                 return 'it names another check, or another version, than the result that shows the breach'
-            if not by_check and x.proof in BY_CHECK and any(state != 'listed, not built' for state in rule['checks'].values()):
-                return 'a check for this rule exists, so a run has to show the breach'
+            if x.kind != 'check' and isinstance(x.finding, dict) and not v.shown(x, stored=True) and not self.reported(x):
+                return 'no run of the check shows this finding'
+            why = '' if by_check else self.cannot_show(e, x, rule)
+            if why:
+                return why
             places = self.shown_places(x)
             if places is None or 'file' in e['place'] and e['place']['context_hash'] not in places or 'file' not in e['place'] and isinstance(x.finding, dict) and places:
                 return 'the result does not show the breach at this place'
         return ''
+
+    def reported(self, x):
+        """Whether a run of the check has the finding that a reviewer's record names."""
+        _, places = self.v.whole(x.record['commit']).get(x.finding['check'], ('', None))
+        seen = [self.window(x.record['commit'], p.rpartition(':')[0], int(n), int(n)) for p in places or () for n in [p.rpartition(':')[2]] if n.isdigit()]
+        return any(s and s[0] == x.finding['context_hash'] for s in seen) or any(f['check'] == x.finding['check'] and f['context_hash'] == x.finding['context_hash'] for f, _ in self.v.findings)
+
+    def cannot_show(self, e, x, rule):
+        """GOV-EXC-008, "Proof": why the answer of a reviewer does not count where the rule has a check that is built, or ''."""
+        said = {d['check']: d for d in x.data.get('cannot_show', ())}
+        for check, state in rule['checks'].items():
+            if state == 'listed, not built' or check.startswith('CHK-KB-'):
+                continue
+            if check not in said:
+                return 'a check for this rule exists, and the answer does not say why it cannot show the breach'
+            ran, reason = self.ran_on_all(x, check), said[check].get('no_run_because')
+            if ran == 'reported':
+                return 'a check for this rule exists and has reported something here, so a run has to show the breach'
+            if ran == 'clean':
+                continue
+            if not reason or check in READS_ALL:
+                return 'a check for this rule exists, and it has not finished on the whole main branch'
+            if not any(o.kind == 'owner' and not o.why and o.data.get('stands_in') == {'entry': e['id'], 'rule_id': e['rule_id'], 'check': check, 'reason': reason} for o in self.v.entries):
+                return 'the owner has not accepted that no run of a check for this rule can count'
+        return ''
+
+    def ran_on_all(self, x, check):
+        """What a run of a check on the whole main branch, with the files of the answer, says about a breach: 'clean', 'reported', or '' when there is none.
+        The command runs its own checks again on the commit of the answer. A run that another job handed over counts when the files are the same."""
+        v, commit = self.v, x.record['commit']
+        status, places = v.whole(commit).get(check, ('', None))
+        if status in ('', 'N/A'):
+            same = v.run and check in READS_ALL and v.run.checks.get(check) and self.repo.all_hash(self.repo.file_hashes(commit)) == v.all
+            results = {r for r, _ in v.run.checks[check]} if same else set()
+            return 'reported' if 'FAILED' in results else 'clean' if results == {'PASSED'} else ''
+        if status == 'PASS':
+            return 'clean'
+        mine = self.shown_places(x)
+        if not places or not mine:
+            return 'reported'  # nobody can say that it is something else
+        for h, (size, path) in mine.items():
+            lines = self.lines(commit, path)
+            for i in range(len(lines) - size + 1):
+                if digest(b'\n'.join(lines[i:i + size])) == h and any(p.rpartition(':')[0] == path and i < int(p.rpartition(':')[2]) <= i + size for p in places):
+                    return 'reported'
+        return 'clean'
 
     def not_exposed(self, e, fresh):
         """GOV-EXC-008, "Never in a baseline": for a rule without any exception, two answers say that it exposes no secret and leaves no authorization missing."""
@@ -626,8 +843,8 @@ class Baseline:
             o = load(self.repo.read(commit, first['output']) or b'')
         except (ValueError, RecursionError):
             return False
-        if not is_output(o) or not isinstance(o['project'], dict):
-            return False
+        if not is_output(o) or not isinstance(o['project'], dict) or o['preview'] or o['project'].get('preview') is not False or o['base'] or not (o['run'] or {}).get('sha256'):
+            return False  # a preview, or the output for a change, is not a status (GOV-DOD-011, "Run folder")
         same = (o['project'].get('status'), o['commit'], o['project'].get('date')) == (first['status'], first['commit'], first['date'])
         return same and self.on_main(first['commit']) and (not fresh or o['project'].get('baseline_entries') == len(baseline['entries']) and (
             first['status'] == 'NOT_COMPLIANT' or all(self.over(e) for e in baseline['entries']) and not any(not x.waiver and (x.known or self.proven(x)) for x in self.v.breaches)))
@@ -678,7 +895,7 @@ class Baseline:
 
 
 class Verdict:
-    def __init__(self, root, base=None, declared=(), registers=REGISTERS, conventions=CONVENTIONS, tasks=(), now=None):
+    def __init__(self, root, base=None, declared=(), registers=REGISTERS, conventions=CONVENTIONS, tasks=(), now=None, run=None):
         self.now = now or datetime.datetime.now(datetime.timezone.utc)
         self.today = self.now.date().isoformat()
         self.harness, self.expiry = Harness(), []
@@ -695,9 +912,10 @@ class Verdict:
         self.read_records()
         self.dirty = self.not_committed(project)
         self.changed_tasks(tasks)
+        self.take_run(root, base, run)
         self.count_records()
         self.baseline = Baseline(self)
-        self.live, self.findings, self.declared = {}, [], set(declared)
+        self.live, self.findings, self.declared, self.on_all, self.raises, self.at, self.came, self.lines = {}, [], set(declared), {}, {}, {}, {}, None
         self.run_checks()
         if self.declared - set(self.harness.triggers):
             raise CannotFinish('an unknown trigger is declared')
@@ -709,6 +927,43 @@ class Verdict:
         self.judge_project(rr.Project(root))
         for p in {*project.problems}:
             raise CannotFinish(p)
+
+    def take_run(self, root, base, run):
+        """The folder of the run, and the plan that says which of its tests count. Without a folder the output is a preview, in which stored runs still count,
+        unless the owner has waived the missing run for this commit (CQ-REVIEW-010)."""
+        self.run, self.outage = None, '' if run else self.outage_waiver()
+        self.strict = bool(run or self.outage)
+        self.plan, self.pairs, self.cases, self.shown_only = {}, collections.defaultdict(dict), {}, set()
+        if not self.strict:
+            return
+        import run_checks  # it imports this file
+        self.plan, counted, others = run_checks.Change(root, base, self.now).plan(run_checks.tested_rules())
+        for e in counted:
+            if e['stage'] == 'change':
+                self.shown_only.add(e['id'])
+                tests = {t['test_case']: t for t in e.get('tests', ())}
+                self.cases |= {(e['id'], c): t for c, t in tests.items()}
+                for pair in e.get('proves', ()):
+                    self.pairs[pair['rule_id']][pair['test_case']] = tests[pair['test_case']]
+        if self.plan['counts'] == 'this change':
+            self.expiry.append(('approval', moment(self.approvals[self.plan['approval_id']]['expires_at'], end=True)))
+        if run:
+            self.run = Run(self, *run)
+
+    def outage_waiver(self):
+        """ID of the owner's waiver for a missing run. It names a task of the change and a commit after which only waivers, approvals and results came."""
+        after = tuple(f'{self.repo.registers}/{f}/' for f in ('waivers', 'approvals', 'results'))
+        for i, w in sorted(self.waivers.items()) if self.base else ():
+            start, end = moment(w['granted_at']), moment(w['expires_at'], end=True)
+            if 'CQ-REVIEW-010' not in w['rule_ids'] or not self.change & set(w['scope']) or not (start and end and start <= self.now <= end) or name_of(w['approver']) in self.authors(self.near) | {''}:
+                continue
+            for c in w['scope']:
+                if re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', c) and self.repo.project.git('merge-base', '--is-ancestor', c, self.head) is not None and self.repo.project.git('merge-base', '--is-ancestor', c, self.base) is None:
+                    was, now = self.repo.tree(c), self.repo.tree(self.head)
+                    if all(p.startswith(after) for p in set(was) | set(now) if was.get(p) != now.get(p)):
+                        self.expiry.append(('waiver', end))
+                        return i
+        return ''
 
     def stop(self, why, rule='', proof='', files=(), record='', record_of=None):
         record = f'{record} in {record_of}' if record_of else record
@@ -863,6 +1118,8 @@ class Verdict:
                 return 'the rule map does not link this check to the rule'
             if x.proof not in (*BY_CHECK, 'executed test'):
                 return 'a check does not replace an answer'
+            if self.strict and (x.result == 'PASSED' or x.result != 'FAILED' and not x.finding):
+                return 'a stored run does not count, only a check or test of the same run'
             if x.who in h.catalog and not d['versions'].get('check') == x.record['source']['identity']['version'] == h.check_version(x.who):
                 return 'the check is different now'
             if not self.shown(x, stored=True):
@@ -872,12 +1129,16 @@ class Verdict:
             if wrong and wrong != APPROVAL:
                 return wrong
             if x.result == 'PASSED' and not x.finding and x.proof != {'review': 'independent review'}.get(x.kind) and not (
-                    x.kind == 'owner' and x.proof in ('owner approval', 'independent review')):
+                    x.kind == 'owner' and x.proof in ('owner approval', 'independent review')) and 'test' not in d:
                 x.only_ends = 'ends' in d  # it can say that a breach is over, but it is not the proof itself
                 if not x.only_ends:
                     return 'an answer does not replace this proof'
             if (x.result in ('PASSED', PNA, 'INCONCLUSIVE') or 'ends' in d) and not self.shown(x, stored=False):
                 return 'it names no place in a file, and no stored result with its hash'
+            if 'test' in d:
+                x.only_ends = True
+                if self.now_hash(d['test']['path']) != d['test']['sha256'] or d['test']['sha256'] == DELETED:
+                    return 'the test that it confirms is different now'
             if 'confirms' in d and not any(o['rule_id'] == x.rule and o['proof'] == x.proof and o['result'] == x.result
                                            for o in self.results.get(d['confirms'], {}).get('results', [])):
                 return 'the record that it confirms says something else'
@@ -905,27 +1166,47 @@ class Verdict:
 
     # checks that this command runs itself
 
-    def run_checks(self):
-        """The record checks, and the checks for new suppressions and packages, on a clean copy of the commit."""
-        reg = self.repo.registers
+    @contextlib.contextmanager
+    def clean_copy(self, commit):
         with tempfile.TemporaryDirectory() as t:
-            root = self.repo.export(self.head, os.path.realpath(t))
+            root = self.repo.export(commit, os.path.realpath(t))
             hidden = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith('GIT_')}
             safe = {'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1'}
             os.environ.update(safe)
             try:
-                for t in self.change & set(self.tasks):  # the triggers that the attached report declares
-                    self.declared.update(*(triggers for _, _, triggers, _ in co.attached_reports(root, self.tasks[t])[0]))
-                rows = co.run(root, reg, None, self.base, None, self.today, conventions_record=self.repo.conventions).rows
-                if self.base:
-                    s, m, detail = cp.check_suppressions(root, self.base, [f'{reg}/waivers'], self.today)
-                    rows.append({'check': 'CHK-SUPPRESSION-WAIVER', 'status': s, 'message': m, 'places': [x['location'] for x in detail.get('suppressions', []) if x['problem']]})
-                    s, m, _ = cp.check_new_deps(root, self.base, [f'{reg}/dependencies'])
-                    rows.append({'check': 'CHK-NEW-DEP-JUSTIFIED', 'status': s, 'message': m})
+                yield root
             finally:
                 for k in safe:
                     del os.environ[k]
                 os.environ.update(hidden)
+
+    def whole(self, commit):
+        """{check: (status, places or None)} of the checks that this command can run, on every file of a commit."""
+        if commit not in self.on_all:
+            reg = self.repo.registers
+            with self.clean_copy(commit) as root:
+                rows = co.run(root, reg, None, None, None, self.today, conventions_record=self.repo.conventions).rows
+                more, detail = cp.run(root, None, (f'{reg}/waivers',), (f'{reg}/dependencies',), today=self.today)
+            out = {r['check']: (r['status'], r.get('places')) for r in rows + more}
+            for check, found in (('CHK-SUPPRESSION-WAIVER', [x['location'] for x in detail['CHK-SUPPRESSION-WAIVER'].get('suppressions', ()) if x['problem']]),
+                                 ('CHK-SRC-INVISIBLE', [x.partition(' U+')[0] for x in detail['CHK-SRC-INVISIBLE'].get('hits', ())])):
+                out[check] = out[check][0], found if all(re.fullmatch(r'.+:\d+', p) for p in found) else None
+            self.on_all[commit] = out
+        return self.on_all[commit]
+
+    def run_checks(self):
+        """The record checks, and the checks for new suppressions and packages, on a clean copy of the commit; and what another job of the run handed over."""
+        reg = self.repo.registers
+        with self.clean_copy(self.head) as root:
+            for t in self.change & set(self.tasks):  # the triggers that the attached report declares
+                self.declared.update(*(triggers for _, _, triggers, _ in co.attached_reports(root, self.tasks[t])[0]))
+            rows = co.run(root, reg, None, self.base, None, self.today, conventions_record=self.repo.conventions).rows
+            if self.base:
+                s, m, detail = cp.check_suppressions(root, self.base, [f'{reg}/waivers'], self.today)
+                rows.append({'check': 'CHK-SUPPRESSION-WAIVER', 'status': s, 'message': m, 'places': [x['location'] for x in detail.get('suppressions', []) if x['problem']]})
+                s, m, _ = cp.check_new_deps(root, self.base, [f'{reg}/dependencies'])
+                rows.append({'check': 'CHK-NEW-DEP-JUSTIFIED', 'status': s, 'message': m})
+        self.own = {r['check'] for r in rows}
         for r in rows:
             if r['status'] not in ('PASS', 'FAIL', 'WARN', 'N/A'):
                 raise CannotFinish('a check gave an unknown result')
@@ -937,35 +1218,88 @@ class Verdict:
             elif r['status'] != 'N/A':
                 places = r.get('places') or ['records']
                 for p in places:
-                    finding = {'check': r['check'], 'place': p, 'context_hash': self.context_hash(p) if p != 'records' else digest(r['message'].encode())}
-                    self.findings.append((finding, ''))
-                    mine.append(finding)
+                    self.found(r['check'], p, r['message'])
+        for check, outcomes in self.run.checks.items() if self.run else ():
+            for result, item in outcomes:
+                if result in ('PASSED', 'NOT_RUN') and check in self.own:
+                    self.run.refuse(check)  # what this command found itself decides
+                elif result != 'FAILED' or result == 'FAILED' and check in co.BLOCKING:
+                    self.live.setdefault(check, []).append(result)
+                elif result == 'FAILED':
+                    places = item.get('places')
+                    for p in places if isinstance(places, list) and all(isinstance(p, str) and self.place(p) for p in places) and places else ['records']:
+                        self.found(check, p, json.dumps([item.get('reason'), item.get('output')], sort_keys=True))
 
-    def context_hash(self, place):
-        path, _, line = place.rpartition(':')
-        seen = self.baseline.window(self.head, path, int(line), int(line))
-        if not seen:
+    def found(self, check, place, message):
+        finding = {'check': check, 'place': place, 'context_hash': digest(message.encode()) if place == 'records' else self.place(place)}
+        if place != 'records' and not finding['context_hash']:
             raise CannotFinish('a check names a place that does not exist')
-        return seen[0]
+        self.findings.append((finding, ''))
+        self.live.setdefault(check, []).append(finding)
 
-    def answer(self, finding):
-        """What a reviewer or the owner said about a finding: PASSED (it is none), FAILED, waived, in the baseline, or nothing."""
-        open_ = [x for x in self.breaches if x.finding == finding or x.lifted and isinstance(finding, dict) and isinstance(x.finding, dict)
-                 and (x.finding['check'], x.finding['context_hash']) == (finding['check'], finding['context_hash'])]  # the same code in another line or file
+    def place(self, place):
+        """Hash of the code at a place such as src/a.py:7, or None."""
+        path, _, line = place.rpartition(':')
+        seen = self.baseline.window(self.head, path, int(line), int(line)) if re.fullmatch(r'[0-9]{1,9}', line) else None
+        return seen and seen[0]
+
+    def now_hash(self, path):
+        """SHA-256 of any file of the commit as it is now; the hash of a removed one is all zeros."""
+        mode, sha = self.repo.tree(self.head).get(path, (None, None))
+        data = self.repo.read(self.head, path)
+        return DELETED if not mode else self.files.get(path) or digest(f'{mode} {sha}'.encode() if data is None else data)
+
+    def answer(self, finding, rule):
+        """What is known about a finding for one rule: FAILED, waived, in the baseline, PASSED (it is no breach), NOT_APPLICABLE, or nothing."""
+        open_ = [x for x in self.breaches if x.rule == rule and (x.finding == finding or x.lifted and isinstance(finding, dict) and isinstance(x.finding, dict)
+                 and (x.finding['check'], x.finding['context_hash']) == (finding['check'], finding['context_hash']))]  # the same code in another line or file
         if open_:
             return 'FAILED' if not all(x.waiver or x.lifted for x in open_) else 'waived' if all(x.waiver for x in open_) else KNOWN
-        return 'PASSED' if any(x.finding == finding and x.kind in ('review', 'owner') and x.result == 'PASSED' and not x.why for x in self.entries) else ''
+        last = {}
+        for x in sorted(self.entries, key=lambda x: x.time):
+            if x.rule == rule and x.finding == finding and x.kind in ('review', 'owner') and x.result != 'FAILED' and not x.why and not (self.base and self.by_author(x)):
+                mine = last.setdefault((x.kind, x.who), [])
+                if mine and x.time > mine[0].time:
+                    mine.clear()
+                mine.append(x)
+        said = {(x.kind, x.result) for xs in last.values() for x in xs}
+        results = {r for _, r in said}
+        if not results or results - {'PASSED', 'NOT_APPLICABLE'}:
+            return ''
+        if self.raises.get(rule, set()) & set(rr.OWNER_FACETS) and 'NOT_APPLICABLE' in results and not {('review', 'NOT_APPLICABLE'), ('owner', 'NOT_APPLICABLE')} <= said:
+            return ''  # only the owner rules out sign-in and legal rules
+        return min(results, key=ORDER.index)
+
+    def answered(self, finding, check):
+        """Whether each rule behind a finding has its answer: the linked rules that the report raises, or when it raises none, one of the linked rules."""
+        linked = [i for i, r in self.harness.rules.items() if check in r['checks']]
+        raised = [i for i in linked if i in self.raises]
+        return all(self.answer(finding, i) for i in raised) if raised else any(self.answer(finding, i) for i in linked or self.harness.rules)
 
     def checked(self, rule, proof):
         """Results of this run's own checks for one part of a rule."""
         if proof not in self.harness.by_check(rule):
             return []
+        return [((s if isinstance(s, str) else self.answer(s, rule)) or 'INCONCLUSIVE', c) for c in self.harness.rules[rule]['checks'] for s in self.live.get(c, [])]
+
+    def tested(self, rule, place, tasks):
+        """Results of the tests of the plan for one rule and file. One that failed counts everywhere, any other only where a reviewer has confirmed that it shows the rule."""
         out = []
-        for c in self.harness.rules[rule]['checks']:
-            for s in self.live.get(c, []):
-                answer = s if isinstance(s, str) else self.answer(s)
-                out.append((answer or 'INCONCLUSIVE', c))
+        for case, test in self.pairs.get(rule, {}).items():
+            results = self.run and self.run.tests.get(case) or ['NOT_RUN']
+            if 'FAILED' in results:
+                out.append(('FAILED', case))
+            elif self.confirmed(rule, test, place, tasks):
+                out.append((min(results, key=ORDER.index), case))
         return out
+
+    def confirmed(self, rule, test, place, tasks):
+        return any(x.rule == rule and not x.why and {k: v for k, v in x.data.get('test', {}).items() if k not in ('path', 'sha256')} == test and self.covers(x, place)
+                   and (not tasks or (x.scope == 'project' or x.tasks & tasks) and not self.by_author(x)) for x in self.entries)
+
+    def test_failed(self):
+        """{rule: test cases} that failed in this run."""
+        return {r: failed for r, cases in self.pairs.items() for failed in [sorted(c for c in cases if self.run and 'FAILED' in self.run.tests.get(c, ()))] if failed}
 
     # breaches
 
@@ -1004,12 +1338,66 @@ class Verdict:
                 # on the main branch the fix was confirmed for the files of that time; in a change, for the files as they are now
                 if all(y.paths() is None or p in y.paths() for p in files) if y.known else all(self.covers(y, p) for p in files):
                     return y.id
-                changed = {p for p in self.repo.project.changed or () if self.repo.application(p)}
-                if x.paths() is None and y.paths() and self.only_one(x) and (y.known or changed <= set(y.paths()) and all(self.covers(y, p) for p in y.paths())):
+                if x.paths() is None and y.paths() and self.only_one(x) and (y.known or all(self.covers(y, p) for p in y.paths())) and self.files_of(x, y) <= set(y.paths()):
                     return y.id
             if x.kind == y.kind == 'check' and x.who == y.who and y.result == 'PASSED' and all(self.covers(y, p) for p in files):
                 return y.id
+        if self.strict and x.kind == 'check':
+            if x.proof == 'executed test' and x.who in self.pairs.get(x.rule, {}) and self.run and set(self.run.tests.get(x.who, ())) == {'PASSED'}:
+                return f'{x.who} in this run'
+            old = x.known or not self.base or self.baseline.proven(x)
+            reads_all = x.who in READS_ALL or x.who in self.own and (not self.base or x.who not in ONLY_THE_CHANGE)
+            if x.proof in self.harness.by_check(x.rule) and x.who in self.harness.rules[x.rule]['checks'] and self.live.get(x.who) and all(s == 'PASSED' for s in self.live[x.who]) and (reads_all or not old):
+                return f'{x.who} in this run'
         return ''
+
+    def files_of(self, x, y):
+        """The application files that the end `y` of a breach `x` of a whole change has to name: those of this change, and those of the commits of the
+        main branch that brought or altered one of the two records. Commits after the end do not matter: what is ended stays ended."""
+        unknown = set(self.files) | {''}  # nobody can say it, so no list of files is enough
+        out = {p for p in self.repo.project.changed or () if self.repo.application(p)} if not y.known else set()
+        end = None
+        if y.known or not self.base:
+            end = self.came_with(y.id)[0]
+            if not end:
+                return unknown
+            out |= set().union(*(self.altered(n) for n in end))
+        if x.known or not self.base:
+            first, broken = self.came_with(x.id)
+            if not first:
+                return unknown
+            if not self.altered(max(first)):  # the record came without the code that it is about: every file that the project had with the end
+                out |= set(self.repo.file_hashes(self.lines[min(end)]) if end else self.files)
+            out |= set().union(*(self.altered(n) for n in first + broken if end is None or n >= min(end)))
+        return out
+
+    def result_commits(self):
+        """The commits of the main branch that altered result records, the newest first. None when there are too many."""
+        if self.lines is None:
+            self.lines = (self.repo.project.git('rev-list', '--first-parent', self.base or self.head, '--', f':(literal){self.repo.registers}/results') or '').split()
+        return self.lines if len(self.lines) <= MAX_COMMITS else []
+
+    def parent(self, n):
+        return (self.repo.project.git('rev-parse', '--verify', '--quiet', self.lines[n] + '^1') or '').strip()
+
+    def altered(self, n):
+        """The application files that one of these commits altered."""
+        now, was = self.repo.file_hashes(self.lines[n]), self.repo.file_hashes(self.parent(n)) if self.parent(n) else {}
+        return {p for p in set(now) | set(was) if now.get(p) != was.get(p)}
+
+    def came_with(self, name):
+        """Which of these commits brought a result record or altered what it says, and which have a record that cannot be read. A file can be moved or written anew, so the record is compared, not the file."""
+        if name not in self.came:
+            real, broken = [], []
+            for n, line in enumerate(self.result_commits()):
+                bad, before = [], self.parent(n)
+                now = self.repo.records(line, 'results', 'rule-result', bad).get(name)
+                if now and now != (self.repo.records(before, 'results', 'rule-result', []).get(name) if before else None):
+                    real.append(n)
+                elif bad:
+                    broken.append(n)
+            self.came[name] = real, broken
+        return self.came[name]
 
     @staticmethod
     def only_one(x):
@@ -1056,7 +1444,7 @@ class Verdict:
                     mine.clear()
                 mine.append(x)  # two answers of one time both count
         said = [x for k, xs in latest.items() for x in xs if not k[0]]
-        states = self.checked(rule, proof)
+        states = self.checked(rule, proof) + (self.tested(rule, place, tasks) if proof == 'executed test' else [])
         if proof in self.harness.by_check(rule) and (states or said) and not any(x.kind in ('review', 'owner') for x in said):  # one of several checks is not all of them
             ran = set(self.live) | {x.who for x in said if x.kind == 'check'}
             states += [('NOT_RUN', c) for c, state in self.harness.rules[rule]['checks'].items() if state != 'listed, not built' and not c.startswith('CHK-KB-') and c not in ran]
@@ -1099,6 +1487,9 @@ class Verdict:
         on = set(raised) | set(declared)
         changed = {p for p in project.changed or () if self.repo.application(p)}
         out = {}
+        if project.changed is None:  # the files that raise each rule in the whole project; none when a trigger names no file
+            at = {t: {p for p, _ in raised.get(t, []) if self.repo.application(p)} for t in on}
+            self.at = {i: set().union(*(at[t] for t in mine)) if all(at[t] for t in mine) else set() for i, row in self.harness.rows.items() for mine in [rr.rule_triggers(row) & on]}
         for i, row in self.harness.rows.items():
             mine = rr.rule_triggers(row) & on
             if mine:
@@ -1111,6 +1502,7 @@ class Verdict:
     def judge_change(self, project):
         rules, touched = self.applicable(project, self.declared)
         changed, self.applies = self.changed, rules
+        self.raises = {i: triggers for i, (triggers, _) in rules.items()}
         for path, why in self.bad:
             self.stop(f'a record {why}', files=[path])
         for path, why in sorted(self.bad_before.items()):
@@ -1128,7 +1520,12 @@ class Verdict:
         self.connection()
         self.approved(project)
         self.reviewed(changed)
-        na = collections.defaultdict(list)
+        self.watched_files(project)
+        if self.plan.get('stops_the_change'):
+            self.stop('the change adds, alters or removes the check plan, and no valid approval of the owner names it', 'GOV-DOD-010', files=[PLAN])
+        for why in self.run.problems if self.run else ():
+            self.stop(why, 'GOV-DOD-011')
+        na, failed = collections.defaultdict(list), self.test_failed()
         for rule, (triggers, files) in rules.items():
             if rule in OWN_RUN:
                 continue
@@ -1144,6 +1541,9 @@ class Verdict:
                             if not any(x.kind == kind for x in rests):
                                 state = min(state, open_point, key=ORDER.index)
                     self.file_state(rule, proof, place, state)
+            for case in failed.pop(rule, ()):
+                if not any(r['why'] == 'FAILED' and r['rule'] == rule for r in self.reasons):
+                    self.stop('FAILED', rule, 'executed test', files, case)
             for f in facets & touched:
                 na[f].append((triggers == {f}, answers))
         for f, rows in sorted(na.items()):
@@ -1151,6 +1551,8 @@ class Verdict:
             said = set().union(*(a for alone, a in rows if alone or not any(only for only, _ in rows)))
             if {r for _, r in said} == {'NOT_APPLICABLE'} and any(kind != 'owner' for kind, _ in said):
                 self.stop(f'every rule of the facet {f} is left out, which only the owner can do')
+        for rule, cases in failed.items():
+            self.stop('FAILED', rule, 'executed test', record=cases[0])  # a rule that the change does not raise
         self.findings_answered()
         for x in self.breaches:  # also breaches that no part of this change shows
             if not x.waiver and not x.lifted and not any(r['why'] == 'FAILED' and r['rule'] == x.rule for r in self.reasons):
@@ -1160,8 +1562,18 @@ class Verdict:
                 self.stop('a check that can block failed', record=check)
         self.watch(project)
 
+    def only_the_run_is_missing(self, rule, proof, place):
+        """With the owner's waiver for a run that the platform could not make: whether that run could have given this part."""
+        if not self.outage:
+            return False
+        if proof == 'executed test':
+            return any(self.confirmed(rule, t, place, self.change) for t in self.pairs.get(rule, {}).values())
+        return proof in self.harness.by_check(rule) and any(s != 'listed, not built' and c not in self.own for c, s in self.harness.rules[rule]['checks'].items())
+
     def file_state(self, rule, proof, place, state):
         answer = self.merge(rule, proof, state)
+        if answer == 'no' and state == 'NOT_RUN' and self.only_the_run_is_missing(rule, proof, place):
+            answer = 'listed'
         if self.harness.rules[rule]['due'] in LATER and state not in ('FAILED', 'unconfirmed proposal'):
             if answer != 'yes':
                 self.later.setdefault(rule, state)
@@ -1194,11 +1606,19 @@ class Verdict:
             place = str(finding if isinstance(finding, str) else finding['place'])
             path = place.rpartition(':')[0] or place
             path = path if path in self.repo.tree(self.head) else ''  # what a record says is not printed
-            if x and x.known and not any(re.search(rf'(?<![\w-]){re.escape(p)}(?!\w|-(?!\d+\b)|[./]\w)', place) for p in self.changed):
+            if x and x.known and not any(self.names(place, p) for p in self.changed):
                 continue  # it was there before, and the change does not alter, move or delete its file
-            if not self.answer(finding):
+            if not self.answered(finding, x.who if x else finding['check']):
                 self.stop('a finding has no answer', record=finding if isinstance(finding, str) else f"{finding['check']} {finding['context_hash']}",
                           files=[place] if path and re.fullmatch(r'(?::\d+)?', place[len(path):]) else [], record_of=x and x.id)
+
+    def names(self, place, path):
+        """Whether a place in a record names a file. Another file whose path only ends like it is not meant, when the project has or had that one."""
+        for m in re.finditer(rf'(?<![\w-]){re.escape(path)}(?!\w|-(?!\d+\b)|[./]\w)', place):
+            full = (re.search(r'[^\s:#(),;]*$', place[:m.start()])[0] + path).removeprefix('./')
+            if full == path or full not in self.repo.tree(self.head) and full not in self.repo.tree(self.base or self.head):
+                return True
+        return False
 
     def baseline_was_lost(self, commit):
         path = f'{self.repo.registers}/{BASELINE}'
@@ -1311,6 +1731,32 @@ class Verdict:
         if changed and self.live.get('CHK-REPORT-ATTACHED') != ['PASSED']:
             self.stop('the report of applicable rules is not attached, or not for this change', 'GOV-DOD-009')
 
+    def watched_files(self, project):
+        """GOV-DOD-010, "Also needed": a reviewer's answer for every changed file that decides what the tests and checks say. In doubt, a file is watched."""
+        named = {x.data['test']['path'] for x in self.entries if 'test' in x.data}
+        trees = {p for c in (self.base, self.head) for p in self.repo.tree(c)}
+        for c in (self.base, self.head):
+            for path in self.repo.tree(c):
+                if path != PLAN and os.path.basename(path) != 'package.json':
+                    continue
+                try:
+                    o = load(self.repo.read(c, path) or b'')
+                    lines = [w for e in o['entries'] for w in e['command']] if path == PLAN else list(texts({k: v for k, v in o.items() if k not in NOT_A_SETTING}))
+                    words = {re.split(r'::|:\d', w)[0].lstrip('/') for line in lines for w in re.split(r'''[\s'"`=;|&()<>,]+''', line)}
+                except (ValueError, RecursionError, KeyError, TypeError, AttributeError):
+                    continue  # the file itself is watched
+                words |= {w.replace('.', '/') for w in words if re.fullmatch(r'\w+(?:\.\w+)+', w)}  # python -m qa.login
+                words |= {re.split(r'[*?\[{]', w)[0].rpartition('/')[0] for w in words if re.search(r'[*?\[{]', w)}  # qa/**/*.py
+                named |= {os.path.normpath(os.path.join(os.path.dirname(path) if path != PLAN else '', w)) for w in words if w}
+        folders = tuple(f'{w}/' for w in named - {'.'} - trees)
+        self.watched = sorted(p for p in project.changed if p == PLAN or p in named or os.path.splitext(p)[0] in named or p.startswith(folders) or WATCHED.search(p) and not is_record(p, self.repo.registers) and not p.startswith(self.repo.registers + '/'))
+        left = [p for p in self.watched if not any(x.data.get('watched') and x.kind == 'review' and not x.why and x.tasks & self.change and not self.by_author(x)
+                                                  and any(f['path'] == p and f['sha256'] == self.now_hash(p) for f in x.covers['files']) for x in self.entries)]
+        if left and self.strict:
+            self.stop('no reviewer has said that the change to these watched files hides no failure and weakens no test or check', 'GOV-DOD-010', REVIEW, left)
+        elif left:
+            self.warnings.append(f'with the folder of a run, this change needs a reviewer\'s answer for {rr.count(len(left), "watched file")}')
+
     def watch(self, project):
         """Changes to what decides the verdict. Until the gateway exists they are only shown."""
         reg = self.repo.registers
@@ -1325,6 +1771,7 @@ class Verdict:
     def judge_project(self, project):
         rules, _ = self.applicable(project)
         self.project_rules, moved, b = {}, {}, self.baseline
+        self.raises = {i: triggers for i, (triggers, _) in rules.items()}
         records = {x.id: x for x in self.entries if x.scope == 'project' and 'all' in x.covers and not x.why}
         for x in records.values():
             h = x.covers['all']
@@ -1336,6 +1783,10 @@ class Verdict:
             states = []
             for proof in self.harness.proofs(rule):
                 state, rests, names = self.part(rule, proof, None, set())
+                if proof == 'executed test' and self.strict and state == 'NOT_RUN' and self.at.get(rule):  # confirmed file by file, in the changes that were merged
+                    parts = [self.part(rule, proof, p, set()) for p in sorted(self.at[rule])]
+                    state = min((s for s, _, _ in parts), key=ORDER.index)
+                    rests, names = [x for _, xs, _ in parts for x in xs], sorted({n for s, _, ns in parts if s == state for n in ns})
                 here = [x for x in self.by[rule, proof] if x.scope == 'project' and 'all' in x.covers and x.covers['all'] != self.all]
                 if state == 'NOT_RUN' and here:
                     # a result for an earlier version stays current while no change raised the rule, or that change has its own result
@@ -1350,12 +1801,14 @@ class Verdict:
                     self.note(rests)
                 self.rest_on(self.results_of_project, rule, proof, state, names)
             self.project_rules[rule] = min(states, key=ORDER.index)
-        breach = any(not x.waiver for x in self.breaches) or any(not b.shows(e) for e in b.entries(b.new)) or any('FAILED' in s for s in self.live.values())
+        breach = any(not x.waiver for x in self.breaches) or any(not b.shows(e) for e in b.entries(b.new)) or any('FAILED' in s for s in self.live.values()) or bool(self.test_failed())
         self.status = 'NOT_COMPLIANT' if breach else 'PARTLY_ENFORCED'  # FULLY_VERIFIED needs the gateway, which does not exist
         if self.bad or self.bad_before or self.missing:
             if self.base is None:
                 raise CannotFinish('records cannot be used, or name others that are missing: ' + ', '.join(sorted({p for p, _ in self.bad} | self.missing)[:5]))
             self.status = 'NOT_COMPLIANT' if breach else None  # nobody can say it
+        if self.run and not self.base and self.run.problems and not breach:
+            self.status = None
 
     def since(self, wanted, n):
         """What changed since the last commit with these application files: {rule: files}, or None when it cannot be said."""
@@ -1390,17 +1843,30 @@ class Verdict:
 
     # output
 
+    def preview(self):
+        return not self.outage and not (self.run and self.run.usable and not self.run.problems)
+
+    def about_run(self):
+        if not self.strict:
+            return None
+        plan = {k: self.plan[k] for k in ('counts', 'sha256', 'approval_id') if k in self.plan}
+        if self.outage:
+            return {'missing_by_waiver': self.outage, 'plan': plan}
+        r = self.run
+        return {'name': r.name, 'sha256': r.sha256, 'started_at': r.started.isoformat() if r.started else None, 'plan': plan, 'tests': {c: min(x, key=ORDER.index) for c, x in sorted(r.tests.items())},
+                'checks': {c: min((s for s, _ in x), key=ORDER.index) for c, x in sorted(r.checks.items())}, 'problems': r.problems, 'refused': r.refused}
+
     def output(self):
         ends = [e for _, e in self.expiry if e]
         states = collections.Counter(self.project_rules.values())
         judged = self.base is not None
         rules = set(self.project_rules) | set(getattr(self, 'applies', {}))
         return dict(zip(OUTPUT, (
-            FORMAT, self.head, self.base, self.harness.version, self.repo.registers, getattr(self, 'connected', None),
+            FORMAT, self.preview(), self.about_run(), getattr(self, 'watched', []), self.head, self.base, self.harness.version, self.repo.registers, (self.baseline.old or {}).get('connected'),
             ('STOPPED' if self.reasons else 'MAY_MERGE') if judged else None, self.reasons if judged else [], rests(self.results_of_change),
             [{'rule': r, 'state': s} for r, s in sorted(self.later.items())], [{'rule': r, 'state': s} for r, s in sorted(self.listed.items())], self.warnings,
             self.ended, sorted(self.change),
-            {'status': self.status, 'results': rests(self.results_of_project), 'date': self.today, 'valid_until': min(ends).date().isoformat() if ends else None,
+            {'status': self.status, 'preview': bool(self.outage or self.base or self.preview()), 'results': rests(self.results_of_project), 'date': self.today, 'valid_until': min(ends).date().isoformat() if ends else None,
              'waivers': len({x.waiver for x in self.breaches if x.waiver}), 'baseline_entries': len(self.baseline.entries(self.baseline.new)), 'overdue_entries': self.baseline.overdue(),
              'open_breaches': sorted({x.rule for x in self.breaches if not x.waiver}), 'rules': len(self.project_rules), 'by_state': dict(sorted(states.items())),
              'open_rules': sorted(r for r, s in self.project_rules.items() if s not in GOOD), 'never_fully_verified': 'the harness gateway does not exist yet'},
@@ -1425,22 +1891,32 @@ def render(o):
     out = ['# Rule verdict', '', '**Report-only.** Nothing requires this result yet, and it can be gone around until the harness gateway works. '
            'It rests on records that whoever can write to the project can make up.', '',
            f"Commit `{o['commit'][:12]}`, harness version `{o['harness']}`, registers in {show(o['registers'])}.", '']
+    run = o['run']
+    if o['preview'] and o['connected'] is not None:
+        out += ['**This is a preview.** It does not have the folder of a run that can be used, so it decides no merge and no later step, and is not a project status (GOV-DOD-011).', '']
+    if run and 'missing_by_waiver' in run:
+        out += [f"**There is no run.** The waiver {show(run['missing_by_waiver'])} stands in for it, and only for it. What the run would have shown is NOT_RUN.", '']
+    elif run:
+        out += [f"Run {show(run['name'])}, folder SHA-256 `{run['sha256'] or 'none'}`, started {run['started_at'] or 'unknown'}. Check plan that counts: {run['plan']['counts']}.", '', *(f'- Problem: {x}' for x in run['problems']),
+                *(f'- Refused, not in the plan or not allowed for its job: {show(x)}' for x in run['refused']), '']
     if o['outcome']:
         out += [f"## This change: {o['outcome']}", '', f"Compared with `{o['base'][:12]}`. Tasks: {', '.join(o['tasks']) or 'none'}.", '']
         if not o['connected']:
             out += ['**This project is not connected**, so GOV-DOD-008 decides about the merge. This is what the verdict would be if it were connected.', '']
         rows = [(r['why'], r['rule'] or '-', r['proof'] or '-', rr.places([(f, '') for f in r['files']]) or '-', show(r['record']) if r['record'] else '-') for r in o['reasons']]
         out += [f'Stopped for {rr.count(len(rows), "reason")}:', ''] + rr.table(('Reason', 'Rule', 'Proof', 'Files', 'Record'), rows) if rows else ['No reason to stop it was found.', '']
+        if o['watched']:
+            out += ['### Watched files of the change', '', *(f'- {show(p)}' for p in o['watched']), '']
         for title, key in (('Listed, and not stopping the merge', 'listed'), ('Due at a later step', 'due_later')):
             by = collections.defaultdict(list)
             for x in o[key]:
                 by[x['state']].append(x['rule'])
             out += [f'### {title}', ''] + ([f"- {s}: {len(r)}: {', '.join(r)}" for s, r in sorted(by.items())] or ['None.']) + ['']
-        out += ['### What each result rests on', '', 'A check named here ran just now. Everything else is a record.', ''] + rr.table(
+        out += ['### What each result rests on', '', 'A check or test case (TC) named here ran in this run. Everything else is a record.', ''] + rr.table(
             ('Rule', 'Proof', 'Result', 'From'), [(x['rule'], x['proof'], x['state'], ', '.join(map(show, x['from'][:5])) + (' and more' if len(x['from']) > 5 else '')) for x in o['results']])
     else:
         out += ['No change was judged, because `--base` was not given.', '']
-    out += [f"## The project: {p['status'] or 'no status, because records cannot be used'}", '', f"On {p['date']}. Valid until: {p['valid_until'] or 'no result with an end date'}. "
+    out += [f"## The project{' (preview, not a status)' if p['preview'] else ''}: {p['status'] or 'no status, because records or the run cannot be used'}", '', f"On {p['date']}. Valid until: {p['valid_until'] or 'no result with an end date'}. "
             f"Waivers: {p['waivers']}. Baseline entries: {p['baseline_entries']}, overdue: {', '.join(p['overdue_entries']) or 'none'}. Open breaches: {', '.join(p['open_breaches']) or 'none known'}.", '',
             f"FULLY_VERIFIED is not possible: {p['never_fully_verified']}.", '', f"{p['rules']} rules apply to the whole project:", '',
             *(f'- {s}: {n}' for s, n in p['by_state'].items()), '', f"Without a current result ({len(p['open_rules'])}): {', '.join(p['open_rules']) or 'none'}.", '']
@@ -1481,6 +1957,8 @@ def main():
     ap = argparse.ArgumentParser(description='May this change be merged, and what is the status of the project? Read-only and report-only.')
     ap.add_argument('repository', nargs='?', help='top folder of the project')
     ap.add_argument('--base', help='the main branch; without it there is only a project status')
+    ap.add_argument('--run', metavar='FOLDER', help='folder of this run: project/ from the job that runs project code, checks/ from the job of the harness checks; without it the output is a preview')
+    ap.add_argument('--run-name', metavar='NAME', help='what identifies the run, for example its address; needed with --run')
     ap.add_argument('--json', action='store_true', help='print JSON, with the hashes that result records need')
     ap.add_argument('--registers', default=REGISTERS, help=f'register folder (default {REGISTERS})')
     ap.add_argument('--conventions-record', default=CONVENTIONS, help=f'conventions record (default {CONVENTIONS})')
@@ -1495,7 +1973,9 @@ def main():
         ap.error('name the repository')
     if a.propose_baseline and a.base:
         ap.error('--propose-baseline looks at the main branch, so give it without --base')
-    code, o, message = verdict(a.repository, a.base, propose=a.propose_baseline, declared=a.trigger, registers=a.registers.rstrip('/'), conventions=a.conventions_record, tasks=a.task)
+    if (a.run, a.run_name) != (None, None) and not (a.run and re.fullmatch(r'[\w./:@#-]{1,300}', a.run_name or '')):
+        ap.error('--run and --run-name belong together, and the name is an address or a number')
+    code, o, message = verdict(a.repository, a.base, run=(a.run, a.run_name) if a.run else None, propose=a.propose_baseline, declared=a.trigger, registers=a.registers.rstrip('/'), conventions=a.conventions_record, tasks=a.task)
     sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
     if o:
         sys.stdout.write(json.dumps(o, indent=1, ensure_ascii=True) + '\n' if a.json or a.propose_baseline else render(o))
@@ -1505,4 +1985,5 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    import rule_verdict  # one copy of this file, also for run_checks.py, which imports it
+    sys.exit(rule_verdict.main())

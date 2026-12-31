@@ -1,0 +1,1038 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py after the fixes of the first independent review. 'noticed' says whether the named case of the self-test failed. The self-test first missed 20 of the author's 108, and 10 of 20 that the reviewer planted; the reviewer's missed ones, and an undo of each fix, are in this list. Cases were added for all but the ones with a note. After the second review, 21 faults were planted in the code that changed again, 20 noticed; the others were not planted again, and 9 whose code is gone or that are planted anew were left out. A list that the author plants says little by itself",
+ "faults": [
+  {
+   "old": "if os.path.commonpath([root, os.path.realpath(folder)]) == root:",
+   "new": "if False:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if any(os.path.islink(os.path.join(here, n)) for n in folders):",
+   "new": "if False:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK",
+   "new": "os.O_RDONLY | os.O_NONBLOCK",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "not stat.S_ISREG(os.fstat(f.fileno()).st_mode) or ",
+   "new": "",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if o.get('commit') != self.v.head:",
+   "new": "if False:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if o.get('base') != v.base:",
+   "new": "if o.get('base') and o.get('base') != v.base:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if o.get('base') != v.base:",
+   "new": "if bool(o.get('base')) != bool(v.base):",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if o.get('base') != v.base:",
+   "new": "if v.base and o.get('base') != v.base:",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "not valid(o, schema(RUN_FORMAT)['$defs']['run'], RUN_FORMAT) or ",
+   "new": "",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or PARTS[part] not in o:",
+   "new": ":",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not start <= end <= v.now + datetime.timedelta(minutes=5):",
+   "new": "if not start <= end:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not start <= end <= v.now + datetime.timedelta(minutes=5):",
+   "new": "if end > v.now + datetime.timedelta(minutes=5):",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if v.now > start + datetime.timedelta(days=self.days):",
+   "new": "if False:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if v.now > start + datetime.timedelta(days=self.days):",
+   "new": "if v.now >= start + datetime.timedelta(days=self.days):",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if part == 'project' and o['stage'] != 'change':",
+   "new": "if False:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if part == 'project' and o['plan'].get('sha256') != v.plan.get('sha256'):",
+   "new": "if False:",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if kind != PARTS[part]:",
+   "new": "if False:",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "elif part == 'project':",
+   "new": "elif kind == 'entries':",
+   "case": "what_test_code_can_write",
+   "noticed": false,
+   "by": "author",
+   "note": "No other behaviour: outcomes of the wrong kind are refused one line above"
+  },
+  {
+   "old": "return isinstance(o, dict) and self.files.get(f\"{part}/{o['file']}\") == o['sha256']",
+   "new": "return True",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "return isinstance(o, dict) and self.files.get(f\"{part}/{o['file']}\") == o['sha256']",
+   "new": "return True",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "or (name, case) not in self.v.cases:",
+   "new": "or case not in {k for _, k in self.v.cases}:",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "or (name, case) not in self.v.cases:",
+   "new": "or False:",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "elif result == 'FAILED':\n                self.tests",
+   "new": "elif result == 'FAILED' and not broken:\n                self.tests",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "elif not broken:\n                self.tests",
+   "new": "else:\n                self.tests",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "not (item['result'] == 'PASSED' and self.stored('project', item))",
+   "new": "not self.stored('project', item)",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "or name == 'CHK-RULE-VERDICT' or",
+   "new": "or",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "r['checks'].get(name, 'listed, not built') != 'listed, not built' for r in rules",
+   "new": "name.startswith('CHK-') for r in rules",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "re.fullmatch(r'[\\w-]{1,100}', n)",
+   "new": "True",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "self.v.warnings.append(f'the entry {name}",
+   "new": "(lambda x: 0)(f'the entry {name}",
+   "case": "what_test_code_can_write",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "self.v.expiry.append(('run', start",
+   "new": "(lambda x: 0)(('run', start",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.strict and (x.result == 'PASSED' or x.result != 'FAILED' and not x.finding):",
+   "new": "if False:",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.strict and (x.result == 'PASSED' or x.result != 'FAILED' and not x.finding):",
+   "new": "if self.strict and x.result == 'PASSED':",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.strict and (x.result == 'PASSED' or x.result != 'FAILED' and not x.finding):",
+   "new": "if self.strict:",
+   "case": "baseline_found_by_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.now_hash(d['test']['path']) != d['test']['sha256'] or",
+   "new": "if",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or d['test']['sha256'] == DELETED:",
+   "new": ":",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "            if 'test' in d:\n                x.only_ends = True",
+   "new": "            if 'test' in d:\n                pass",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "elif self.confirmed(rule, test, place, tasks):",
+   "new": "elif True:",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if 'FAILED' in results:\n                out",
+   "new": "if 'FAILED' in results and self.confirmed(rule, test, place, tasks):\n                out",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "out.append((min(results, key=ORDER.index), case))",
+   "new": "out.append((max(results, key=ORDER.index), case))",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "out.append((min(results, key=ORDER.index), case))",
+   "new": "out.append((results[0], case))",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "x.rule == rule and not x.why and {k: v",
+   "new": "not x.why and {k: v",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if k not in ('path', 'sha256')} == test and",
+   "new": "if k == 'test_case'} == {'test_case': test['test_case']} and",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if k not in ('path', 'sha256')} == test and",
+   "new": "if k == 'name'} == {'name': test['name']} and",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "} == test and self.covers(x, place)",
+   "new": "} == test",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "(x.scope == 'project' or x.tasks & tasks) and not self.by_author(x)) for x",
+   "new": "(x.scope == 'project' or x.tasks & tasks)) for x",
+   "case": "files_that_a_test_covers",
+   "noticed": false,
+   "by": "author",
+   "note": "A second guard: a record of an author already counts for nothing"
+  },
+  {
+   "old": "self.stop('FAILED', rule, 'executed test', record=cases[0])",
+   "new": "pass",
+   "case": "files_that_a_test_covers",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.plan.get('stops_the_change'):",
+   "new": "if False:",
+   "case": "which_plan",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if e['stage'] == 'change':",
+   "new": "if True:",
+   "case": "which_plan",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "for e in counted:",
+   "new": "for e in counted + others:",
+   "case": "which_plan",
+   "noticed": false,
+   "by": "author",
+   "note": "A second guard: the entries that do not count belong to another plan hash, or the change is stopped for the plan"
+  },
+  {
+   "old": "if result in ('PASSED', 'NOT_RUN') and check in self.own:",
+   "new": "if False:",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "result == 'FAILED' and check in co.BLOCKING:",
+   "new": "False:",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if x.proof == 'executed test' and x.who in self.pairs.get(x.rule, {}) and self.run and set(self.run.tests.get(x.who, ())) == {'PASSED'}:",
+   "new": "if x.proof == 'executed test':",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "and all(s == 'PASSED' for s in self.live[x.who]) and",
+   "new": "and",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.strict and x.kind == 'check':",
+   "new": "if self.strict:",
+   "case": "run_of_a_change",
+   "noticed": false,
+   "by": "author",
+   "note": "No other behaviour: names of people are compared in lower case, so a reviewer cannot have the name of a check"
+  },
+  {
+   "old": "if left and self.strict:",
+   "new": "if False:",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "x.data.get('watched') and x.kind == 'review' and not x.why and",
+   "new": "not x.why and x.kind == 'review' and x.rule == 'GOV-DOD-010' and x.record['covers'].get('files') is not None and 'files' in x.covers and",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "and x.tasks & self.change and not self.by_author(x)\n",
+   "new": "and x.tasks & self.change\n",
+   "case": "files_that_are_watched",
+   "noticed": false,
+   "by": "author",
+   "note": "A second guard, as for the confirmation of a test"
+  },
+  {
+   "old": "f['path'] == p and f['sha256'] == self.now_hash(p) for f",
+   "new": "f['path'] == p for f",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "p == PLAN or p in named or os",
+   "new": "p == PLAN or os",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "p == PLAN or p in named or os",
+   "new": "p in named or os",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or o['preview'] or",
+   "new": " or",
+   "case": "first_status_is_no_preview",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or o['project'].get('preview') is not False",
+   "new": "",
+   "case": "first_status_is_no_preview",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "or o['project'].get('preview') is not False",
+   "new": "or o['project'].get('preview')",
+   "case": "first_status_is_no_preview",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or o['base'] or not",
+   "new": " or not",
+   "case": "first_status_is_no_preview",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or not (o['run'] or {}).get('sha256'):",
+   "new": ":",
+   "case": "first_status_is_no_preview",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "'CQ-REVIEW-010' not in w['rule_ids'] or ",
+   "new": "",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "not self.change & set(w['scope']) or ",
+   "new": "",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "start and end and start <= self.now <= end",
+   "new": "start and end and start <= self.now",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "start and end and start <= self.now <= end",
+   "new": "start and end and self.now <= end",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or name_of(w['approver']) in self.authors(self.near) | {''}",
+   "new": "",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " and self.repo.project.git('merge-base', '--is-ancestor', c, self.base) is None",
+   "new": "",
+   "case": "outage",
+   "noticed": false,
+   "by": "author",
+   "note": "No other behaviour that matters: after such a commit only waivers, approvals and results could have changed"
+  },
+  {
+   "old": "if all(p.startswith(after) for p",
+   "new": "if any(True for p",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not self.outage:\n            return False",
+   "new": "if False:\n            return False",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "return any(self.confirmed(rule, t, place, self.change) for t in self.pairs.get(rule, {}).values())",
+   "new": "return True",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if answer == 'no' and state == 'NOT_RUN' and",
+   "new": "if answer == 'no' and",
+   "case": "outage",
+   "noticed": false,
+   "by": "author",
+   "note": "A second guard: an open breach stops the change by itself"
+  },
+  {
+   "old": "self.run, self.outage = None, '' if run else self.outage_waiver()",
+   "new": "self.run, self.outage = None, self.outage_waiver()",
+   "case": "outage",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.run and not self.base and self.run.problems and not breach:",
+   "new": "if False:",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or bool(self.test_failed())",
+   "new": "",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "state == 'NOT_RUN' and self.at.get(rule):",
+   "new": "False:",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "state = min((s for s, _, _ in parts), key=ORDER.index)",
+   "new": "state = max((s for s, _, _ in parts), key=ORDER.index)",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "bool(self.outage or self.base or self.preview())",
+   "new": "False",
+   "case": "f26_status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "return all(self.answer(finding, i) for i in raised) if raised",
+   "new": "return any(self.answer(finding, i) for i in raised) if raised",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not results or results - {'PASSED', 'NOT_APPLICABLE'}:",
+   "new": "if not results:",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "x.result != 'FAILED' and not x.why and not (self.base",
+   "new": "x.result != 'FAILED' and not (self.base",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " and not (self.base and self.by_author(x)):",
+   "new": ":",
+   "case": "answers_to_a_finding",
+   "noticed": false,
+   "by": "author",
+   "note": "A second guard: a record of an author already counts for nothing. The reviewer could not show another outcome either"
+  },
+  {
+   "old": "last.setdefault((x.kind, x.who), [])",
+   "new": "last.setdefault(x.kind, [])",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "last.setdefault((x.kind, x.who), [])",
+   "new": "last.setdefault(x.id, [])",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if self.raises.get(rule, set()) & set(rr.OWNER_FACETS) and",
+   "new": "if False and",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "not {('review', 'NOT_APPLICABLE'), ('owner', 'NOT_APPLICABLE')} <= said",
+   "new": "not {('owner', 'NOT_APPLICABLE')} <= said",
+   "case": "answers_to_a_finding",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if check not in said:",
+   "new": "if False:",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if ran == 'reported':",
+   "new": "if False:",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not reason or check in READS_ALL:",
+   "new": "if not reason:",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not reason or check in READS_ALL:",
+   "new": "if check in READS_ALL:",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "o.kind == 'owner' and not o.why and o.data.get('stands_in') == {'entry': e['id'], 'rule_id': e['rule_id'], 'check': check, 'reason': reason}",
+   "new": "o.data.get('stands_in')",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " and self.repo.all_hash(self.repo.file_hashes(commit)) == v.all",
+   "new": "",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "'reported' if 'FAILED' in results else 'clean' if results == {'PASSED'} else ''",
+   "new": "'reported' if 'FAILED' in results else 'clean' if results else ''",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "'reported' if 'FAILED' in results else",
+   "new": "'reported' if results and results != {'PASSED'} else",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if not places or not mine:\n            return 'reported'",
+   "new": "if not places or not mine:\n            return 'clean'",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "        return 'clean'\n\n    def not_exposed",
+   "new": "        return 'reported'\n\n    def not_exposed",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "and i < int(p.rpartition(':')[2]) <= i + size for p",
+   "new": "and False for p",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "and not v.shown(x, stored=True) and not self.reported(x)",
+   "new": "and False",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "co.run(root, reg, None, None, None,",
+   "new": "co.run(root, reg, None, self.base, None,",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": false,
+   "by": "author",
+   "note": "No check that this run does itself has a rule for which it shows; the same fault for the checks of check_project.py is noticed"
+  },
+  {
+   "old": "cp.run(root, None, (f'{reg}/waivers',)",
+   "new": "cp.run(root, 'HEAD', (f'{reg}/waivers',)",
+   "case": "baseline_proof_beside_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " and self.files_of(x, y) <= set(y.paths()):",
+   "new": " and (y.known or self.files_of(x, y) <= set(y.paths())):",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "elif result != 'FAILED' or result == 'FAILED' and",
+   "new": "elif result in ('PASSED', 'INCONCLUSIVE') or result == 'FAILED' and",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "set(self.run.tests.get(x.who, ())) == {'PASSED'}:",
+   "new": "'PASSED' in set(self.run.tests.get(x.who, ())):",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " and (reads_all or not old):",
+   "new": ":",
+   "case": "baseline_found_by_a_check",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "self.expiry.append(('approval', moment(self.approvals[self.plan",
+   "new": "(lambda x: 0)(('approval', moment(self.approvals[self.plan",
+   "case": "which_plan",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or size > MAX_RUN[1]",
+   "new": "",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or len(self.files) >= MAX_RUN[0]",
+   "new": "",
+   "case": "folder_that_cannot_be_used",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "for c in (self.base, self.head):\n            for path",
+   "new": "for c in (self.head,):\n            for path",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "words |= {w.replace('.', '/')",
+   "new": "words |= {w",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "words |= {re.split(r'[*?\\[{]', w)[0].rpartition('/')[0]",
+   "new": "words |= {w",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or os.path.splitext(p)[0] in named",
+   "new": "",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or p.startswith(folders)",
+   "new": "",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "list(texts({k: v for k, v in o.items() if k not in NOT_A_SETTING}))",
+   "new": "list(o['scripts'].values())",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if k not in NOT_A_SETTING",
+   "new": "if True",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "[^/]*setup[^/]* | ",
+   "new": "",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "(?:conf|config|preset)",
+   "new": "(?:config)",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "(?:feature|snap)",
+   "new": "(?:feature)",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "if full == path or full not in",
+   "new": "if True or full not in",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": " or full not in self.repo.tree(self.head) and full not in self.repo.tree(self.base or self.head):",
+   "new": ":",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "(a.run, a.run_name) != (None, None) and",
+   "new": "(a.run or a.run_name) and",
+   "case": "command_line_of_a_run",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "re.fullmatch(r'[\\w./:@#-]{1,300}', a.run_name or '')",
+   "new": "a.run_name",
+   "case": "command_line_of_a_run",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "old": "    import rule_verdict  # one copy",
+   "new": "    rule_verdict = sys.modules['__main__']  # one copy",
+   "case": "command_line_of_a_run",
+   "noticed": false,
+   "by": "author",
+   "note": "The program would hold two copies of itself. That matters only when the second copy raises an error that the first does not know"
+  },
+  {
+   "old": "if not self.altered(max(first)):",
+   "new": "if False:",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if not self.altered(max(first)):",
+   "new": "if not self.altered(min(first)):",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if not self.altered(max(first)):",
+   "new": "if not any(self.altered(n) for n in first):",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "set(self.repo.file_hashes(self.lines[min(end)]) if end else self.files)",
+   "new": "set(self.files)",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if end else self.files)",
+   "new": "if end else ())",
+   "case": "e22_exposed_secret",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "            if not first:\n                return unknown\n",
+   "new": "",
+   "case": "known_gaps",
+   "noticed": false,
+   "by": "author, after the second review",
+   "note": "Without this line the command ends with exit code 2 and no verdict, never with a pass"
+  },
+  {
+   "old": " if end is None or n >= min(end)))",
+   "new": "))",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "for n in first + broken if",
+   "new": "for n in first if",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "for n in first + broken if",
+   "new": "for n in first[-1:] + broken if",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "out |= set().union(*(self.altered(n) for n in end))",
+   "new": "pass",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if self.repo.application(p)} if not y.known else set()",
+   "new": "if self.repo.application(p)}",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if y.known or not self.base:\n            end",
+   "new": "if not self.base:\n            end",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if x.known or not self.base:\n            first",
+   "new": "if not self.base:\n            first",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "            if not end:\n                return unknown",
+   "new": "            if not end:\n                return set()",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if len(self.lines) <= MAX_COMMITS else []",
+   "new": "if True else []",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if now and now != (",
+   "new": "if now and not (",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "and (y.known or all(self.covers(y, p) for p in y.paths()))",
+   "new": "and all(self.covers(y, p) for p in y.paths())",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": " and self.files_of(x, y) <= set(y.paths()):",
+   "new": ":",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "re.split(r'::|:\\d', w)[0]",
+   "new": "w.split('::')[0]",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "'license', 'workspaces',",
+   "new": "'license',",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if result in ('PASSED', 'NOT_RUN') and check in self.own:",
+   "new": "if result == 'PASSED' and check in self.own:",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author, after the second review"
+  }
+ ]
+}

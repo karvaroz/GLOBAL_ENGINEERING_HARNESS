@@ -1,0 +1,54 @@
+{
+  "id": "RES-review-1",
+  "scope": "change",
+  "task_ids": [
+    "TASK-001"
+  ],
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "covers": {
+    "files": [
+      {
+        "path": "src/orders.ts",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "source": {
+    "kind": "review",
+    "identity": "session 2"
+  },
+  "recorded_at": "2026-12-30T10:00:00Z",
+  "results": [
+    {
+      "rule_id": "SEC-AUTHN-001",
+      "proof": "automatic check",
+      "result": "PASSED",
+      "versions": {
+        "rule": "K035 2.0.0",
+        "map_row": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "patterns": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "used": [
+        {
+          "path": "docs/registers/tasks/TASK-001.json",
+          "part": "proposed_solution",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "command_output",
+          "ref": "docs/test-runs/run-1.txt",
+          "environment": "local"
+        }
+      ],
+      "test": {
+        "test_case": "TC-1",
+        "name": "refuses a visitor",
+        "classname": "tests/orders.test.ts",
+        "path": "tests/orders.test.ts",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}

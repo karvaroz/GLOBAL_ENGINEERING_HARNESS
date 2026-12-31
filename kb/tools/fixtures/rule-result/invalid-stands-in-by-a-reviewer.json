@@ -1,0 +1,50 @@
+{
+  "id": "RES-owner-1",
+  "scope": "project",
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "covers": {
+    "files": [
+      {
+        "path": "src/orders.ts",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "source": {
+    "kind": "review",
+    "identity": "s"
+  },
+  "recorded_at": "2026-12-30T10:00:00Z",
+  "results": [
+    {
+      "rule_id": "GOV-EXC-008",
+      "proof": "owner approval",
+      "result": "PASSED",
+      "versions": {
+        "rule": "K035 2.0.0",
+        "map_row": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "patterns": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "used": [
+        {
+          "path": "docs/registers/tasks/TASK-001.json",
+          "part": "proposed_solution",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "command_output",
+          "ref": "docs/test-runs/run-1.txt",
+          "environment": "local"
+        }
+      ],
+      "stands_in": {
+        "entry": "BSL-4",
+        "rule_id": "UX-A11Y-001",
+        "check": "CHK-A11Y-AUTO",
+        "reason": "It needs the running application"
+      }
+    }
+  ]
+}

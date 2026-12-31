@@ -1,0 +1,60 @@
+{
+  "id": "RES-review-1",
+  "scope": "change",
+  "task_ids": [
+    "TASK-001"
+  ],
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "covers": {
+    "files": [
+      {
+        "path": "src/orders.ts",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "source": {
+    "kind": "owner",
+    "identity": "J. Doe"
+  },
+  "recorded_at": "2026-12-30T10:00:00Z",
+  "results": [
+    {
+      "rule_id": "QA-STRAT-010",
+      "proof": "independent review",
+      "result": "FAILED",
+      "versions": {
+        "rule": "K035 2.0.0",
+        "map_row": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "patterns": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "used": [
+        {
+          "path": "docs/registers/tasks/TASK-001.json",
+          "part": "proposed_solution",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "command_output",
+          "ref": "docs/test-runs/run-1.txt",
+          "environment": "local"
+        }
+      ],
+      "reason": "A retry hides a failure",
+      "cannot_show": [
+        {
+          "check": "CHK-SUPPRESSION-WAIVER",
+          "why": "It looks for skipped tests, not for retries"
+        },
+        {
+          "check": "CHK-A11Y-AUTO",
+          "why": "It sees that a title exists",
+          "no_run_because": "It needs the running application, which is code of the project"
+        }
+      ]
+    }
+  ],
+  "approval_id": "APR-1"
+}
