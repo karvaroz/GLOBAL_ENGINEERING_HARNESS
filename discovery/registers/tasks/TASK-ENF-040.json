@@ -61,5 +61,19 @@
   "approval_id": "APR-ENF-035",
   "authors": [
     "design session (dreamy-elbakyan-ec2342), 2026-12-31"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-040-rule-report.md, made at ff60ded",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-040-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of the changed files with the approved pack, 2026-12-31",
+      "environment": "local",
+      "description": "The eight texts put into the versions at fe3811a give the changed files, apart from version, date and source of K014, K015 and K080 and the new dependency of TASK-ENF-031; the hash of the approved section equals APR-ENF-035"
+    }
   ]
 }
