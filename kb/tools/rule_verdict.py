@@ -84,8 +84,9 @@ WATCHED = re.compile(r'''(?ix)
         | [jt]sconfig[^/]*\.json | package(?:-lock)?\.json | npm-shrinkwrap\.json | yarn\.lock | pnpm-[^/]+ | bun\.lockb? | deno\.jsonc? | composer\.(?:json|lock) | phpunit[^/]* | pom\.xml | project\.json | nx\.json | turbo\.json
         | requirements[^/]*\.txt | (?:poetry|uv|cargo|pdm)\.lock | pipfile[^/]* | setup\.py | noxfile\.py | gemfile[^/]* | rakefile | go\.(?:mod|sum) | (?:gnu)?makefile | justfile | taskfile[^/]* | dockerfile[^/]* | [^/]*\.dockerfile
         | (?:docker-)?compose[^/]*\.ya?ml | \.gitlab-ci\.yml | jenkinsfile | azure-pipelines[^/]* | vitest[^/]* | biome\.jsonc? )$''')
-NOT_A_SETTING = {'name', 'version', 'description', 'keywords', 'main', 'module', 'browser', 'types', 'typings', 'exports', 'imports', 'files', 'bin', 'author', 'contributors', 'license', 'homepage', 'repository', 'bugs', 'engines',
+NOT_A_SETTING = {'name', 'version', 'description', 'keywords', 'main', 'module', 'browser', 'types', 'typings', 'exports', 'imports', 'files', 'bin', 'author', 'contributors', 'license', 'workspaces', 'homepage', 'repository', 'bugs', 'engines',
                  'dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'}  # keys of package.json; all others can configure a tool
+MAX_COMMITS = 5000  # with result records, looked at to see where a breach came from
 HISTORY = 500, 10  # commits looked at, and older versions of the project compared; beyond that a result is out of date
 
 
@@ -914,7 +915,7 @@ class Verdict:
         self.take_run(root, base, run)
         self.count_records()
         self.baseline = Baseline(self)
-        self.live, self.findings, self.declared, self.on_all, self.raises, self.at, self.came = {}, [], set(declared), {}, {}, {}, {}
+        self.live, self.findings, self.declared, self.on_all, self.raises, self.at, self.came, self.lines = {}, [], set(declared), {}, {}, {}, {}, None
         self.run_checks()
         if self.declared - set(self.harness.triggers):
             raise CannotFinish('an unknown trigger is declared')
@@ -1351,31 +1352,49 @@ class Verdict:
         return ''
 
     def files_of(self, x, y):
-        """The application files that the end `y` of a breach `x` of a whole change has to name: those of the changes that brought or altered one of the two records."""
-        at, out = self.base or self.head, set()
-        if self.base and not y.known:
-            out |= {p for p in self.repo.project.changed or () if self.repo.application(p)}
-        for r in (x, y) if y.known or not self.base else (x,) if x.known else ():
-            commits = self.came_with(r.id, at)
-            if not commits:
-                return set(self.files) | {''}  # nobody can say it, so no list of files is enough
-            for line in commits:
-                before = (self.repo.project.git('rev-parse', '--verify', '--quiet', line + '^1') or '').strip()
-                now, was = self.repo.file_hashes(line), self.repo.file_hashes(before) if before else {}
-                out |= {p for p in set(now) | set(was) if now.get(p) != was.get(p)}
+        """The application files that the end `y` of a breach `x` of a whole change has to name: those of this change, and those of the commits of the
+        main branch that brought or altered one of the two records. Commits after the end do not matter: what is ended stays ended."""
+        unknown = set(self.files) | {''}  # nobody can say it, so no list of files is enough
+        out = {p for p in self.repo.project.changed or () if self.repo.application(p)} if not y.known else set()
+        end = None
+        if y.known or not self.base:
+            end = self.came_with(y.id)[0]
+            if not end:
+                return unknown
+            out |= set().union(*(self.altered(n) for n in end))
+        if x.known or not self.base:
+            first, broken = self.came_with(x.id)
+            if not first or not self.altered(max(first)):
+                return unknown  # the record came without the code that it is about
+            out |= set().union(*(self.altered(n) for n in first + broken if end is None or n >= min(end)))
         return out
 
-    def came_with(self, name, at):
-        """The commits of the main branch that brought a result record or altered what it says. Its file can be moved or written anew, so the record is compared, not the file."""
+    def result_commits(self):
+        """The commits of the main branch that altered result records, the newest first. None when there are too many."""
+        if self.lines is None:
+            self.lines = (self.repo.project.git('rev-list', '--first-parent', self.base or self.head, '--', f':(literal){self.repo.registers}/results') or '').split()
+        return self.lines if len(self.lines) <= MAX_COMMITS else []
+
+    def parent(self, n):
+        return (self.repo.project.git('rev-parse', '--verify', '--quiet', self.lines[n] + '^1') or '').strip()
+
+    def altered(self, n):
+        """The application files that one of these commits altered."""
+        now, was = self.repo.file_hashes(self.lines[n]), self.repo.file_hashes(self.parent(n)) if self.parent(n) else {}
+        return {p for p in set(now) | set(was) if now.get(p) != was.get(p)}
+
+    def came_with(self, name):
+        """Which of these commits brought a result record or altered what it says, and which have a record that cannot be read. A file can be moved or written anew, so the record is compared, not the file."""
         if name not in self.came:
-            lines = (self.repo.project.git('rev-list', '--first-parent', at, '--', f':(literal){self.repo.registers}/results') or '').split()
-            out = [] if len(lines) <= HISTORY[0] else None
-            for line in lines if out is not None else ():
-                bad, before = [], (self.repo.project.git('rev-parse', '--verify', '--quiet', line + '^1') or '').strip()
+            real, broken = [], []
+            for n, line in enumerate(self.result_commits()):
+                bad, before = [], self.parent(n)
                 now = self.repo.records(line, 'results', 'rule-result', bad).get(name)
-                if bad or now and now != (self.repo.records(before, 'results', 'rule-result', []).get(name) if before else None):
-                    out.append(line)
-            self.came[name] = out
+                if now and now != (self.repo.records(before, 'results', 'rule-result', []).get(name) if before else None):
+                    real.append(n)
+                elif bad:
+                    broken.append(n)
+            self.came[name] = real, broken
         return self.came[name]
 
     @staticmethod
@@ -1721,7 +1740,7 @@ class Verdict:
                 try:
                     o = load(self.repo.read(c, path) or b'')
                     lines = [w for e in o['entries'] for w in e['command']] if path == PLAN else list(texts({k: v for k, v in o.items() if k not in NOT_A_SETTING}))
-                    words = {w.split('::')[0].lstrip('/') for line in lines for w in re.split(r'''[\s'"`=;|&()<>,]+''', line)}
+                    words = {re.split(r'::|:\d', w)[0].lstrip('/') for line in lines for w in re.split(r'''[\s'"`=;|&()<>,]+''', line)}
                 except (ValueError, RecursionError, KeyError, TypeError, AttributeError):
                     continue  # the file itself is watched
                 words |= {w.replace('.', '/') for w in words if re.fullmatch(r'\w+(?:\.\w+)+', w)}  # python -m qa.login

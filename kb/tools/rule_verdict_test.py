@@ -2406,8 +2406,8 @@ def run_of_a_change(c):
     in_run(c, q, 'both parts of the check passed', 0, checks={'CHK-SECRETS-TREE': 'PASSED'}, harness=parts('PASSED', 'PASSED'))
     in_run(c, q, 'the test passed once and did not run once, and its breach is open', 1, 'FAILED', TESTED, checks={'CHK-SECRETS-TREE': 'PASSED'}, project=lambda r: r['entries'].append({**r['entries'][0], 'tests': [{'test_case': TC, 'result': 'NOT_RUN', 'reason': ''}]}))
     in_run(c, q, 'the check is not clear in this run', 1, 'FAILED', SECRETS, checks={'CHK-SECRETS-TREE': 'INCONCLUSIVE'})
-    o = in_run(c, p, 'a check that this command runs itself', 0, checks={'CHK-SUPPRESSION-WAIVER': 'PASSED'})
-    c.expect('a pass of it is taken from the folder', o['run']['refused'] == ['CHK-SUPPRESSION-WAIVER'], o['run'])
+    o = in_run(c, p, 'a check that this command runs itself', 0, checks={'CHK-SUPPRESSION-WAIVER': 'PASSED', 'CHK-NEW-DEP-JUSTIFIED': 'NOT_RUN'})
+    c.expect('a pass of it is taken from the folder', o['run']['refused'] == ['CHK-SUPPRESSION-WAIVER', 'CHK-NEW-DEP-JUSTIFIED'], o['run'])
     q.commit(q.result('RES-bad', 'review', [(SECRETS, 'automatic check', 'FAILED', {})], who='CHK-SECRETS-TREE', time='2026-12-30T09:00:00Z'))
     in_run(c, q, 'a check does not end what a reviewer found', 1, 'FAILED', SECRETS, checks={'CHK-SECRETS-TREE': 'PASSED'})
 
@@ -2609,9 +2609,9 @@ def files_that_are_watched(c):
         o = in_run(c, p, f'F15: {label}, and a reviewer has answered', 0 if label != 'the workflow' else 1)
         c.expect(f'F15: {label}, and a reviewer has answered: something else is open', {r['rule'] for r in o['reasons']} <= {TESTED}, o['reasons'])  # a workflow raises a rule that needs a test
         c.expect(f'a preview mentions a watched file that is answered: {label}', 'watched' not in ' '.join(p.run()[1]['warnings']))
-    plan = check_plan(command=['pytest', 'qa', 'more/checks.py::test_x', '-m', 'odd.login', 'deep/**/*.py'])
-    jest = '{"main": "src/words.txt", "jest": {"setupFiles": ["<rootDir>/lib/prepare"]}}\n'
-    for path in ('qa/login.py', 'more/checks.py', 'odd/login.py', 'deep/a/b.py', 'lib/prepare.js'):
+    plan = check_plan(command=['pytest', 'qa', 'more/checks.py::test_x', 'line/a.py:7', '-m', 'odd.login', 'deep/**/*.py'])
+    jest = '{"main": "src/words.txt", "workspaces": ["src/*"], "jest": {"setupFiles": ["<rootDir>/lib/prepare"]}}\n'
+    for path in ('qa/login.py', 'more/checks.py', 'line/a.py', 'odd/login.py', 'deep/a/b.py', 'lib/prepare.js'):
         p = tested_change(c, files={**WORD, path: 'changed\n'}, main={rv.PLAN: plan, **plan_approval(plan, scope=['TASK-000']), 'package.json': jest, path: 'x\n', TEST_FILE: 'test 1\n'}, more={'affected_files': ['src/', 'docs/', path]})
         o = in_run(c, p, f'B1: {path}, which the plan or package.json names', 1, silent)
         c.expect(f'B1: {path}: what is watched', o['watched'] == [path], o['watched'])
@@ -2897,6 +2897,36 @@ def known_gaps(c):
         p.commit(p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-fail', 'covers': {'files': [{'path': f, 'sha256': files_hash(both[f])} for f in named]}})], time='2026-12-30T11:00:00Z'))
         _, o, message = p.run()
         c.expect(f'a change ends a breach of the main branch for {label}: ended {not ended}', o and (LISTED not in o['project']['open_breaches']) == ended, message or o['project']['open_breaches'])
+    # the code, the record and later commits each on their own, as after a rebase
+    for label, named, before, after, ended in (('one of its two files', ['src/one.txt'], None, None, False), ('both files', list(both), {}, None, True), ('one of its two files, and the record was altered with another file', ['src/one.txt', 'src/three.txt'], None, None, False),
+                                               ('both files, and an unreadable record came before', list(both), {'src/four.txt': '4\n', f'{RESULTS}/RES-odd.json': '{'}, None, False),
+                                               ('both files, and an unreadable record came later', list(both), {}, {'src/four.txt': '4\n', f'{RESULTS}/RES-odd.json': '{'}, True), ('both files, and one was changed later', list(both), {}, {'src/one.txt': '1 more\n'}, True)):
+        p = c.empty()
+        p.git('checkout', '-q', 'main')
+        p.files.update(both)
+        made = p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], time='2026-12-30T09:00:00Z')
+        old = {f'{REG}/tasks/{TASK}.json': task()}
+        for files in ([{**both, **old}, made] if before is None else [{**both, **old, **made}]):
+            p.commit(files)
+        if 'src/three.txt' in named:
+            (path, r), = made.items()
+            p.made['RES-fail'] = r = {**r, 'recorded_at': '2026-12-30T09:00:01Z'}
+            p.commit({'src/three.txt': '3\n', path: r})
+        if before:
+            p.commit(before)
+            p.commit({f'{RESULTS}/RES-odd.json': None})
+        p.commit(p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-fail', 'covers': {'files': [{'path': f, 'sha256': files_hash(p.files[f])} for f in named]}})], time='2026-12-30T11:00:00Z'))
+        if after:
+            p.commit(after)
+            p.commit({f'{RESULTS}/RES-odd.json': None} if f'{RESULTS}/RES-odd.json' in after else {})
+        p.git('checkout', '-q', '-B', 'work')
+        p.commit(WORD)
+        _, o, message = p.run()
+        c.expect(f'commits of their own: an end for {label}: ended {not ended}', o and (LISTED not in o['project']['open_breaches']) == ended, message or o['project']['open_breaches'])
+    size, rv.MAX_COMMITS = rv.MAX_COMMITS, 0
+    _, o, message = p.run()
+    c.expect('a history that is too long says that a breach is ended', o and LISTED in o['project']['open_breaches'], message or o)
+    rv.MAX_COMMITS = size
     # a new file at the top level, and an old finding in a file of the same name in a folder
     found = lambda p: p.result('RES-found', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {'finding': {'check': 'CHK-SECRETS-TREE', 'place': 'src/x.txt:1', 'context_hash': 'a' * 64}})], check='CHK-SECRETS-TREE', scope='project', time='2026-12-30T09:00:00Z')
     p = c.empty()

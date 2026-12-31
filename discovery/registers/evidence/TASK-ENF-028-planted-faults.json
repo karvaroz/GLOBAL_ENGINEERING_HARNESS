@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py after the fixes of the first independent review. 'noticed' says whether the named case of the self-test failed. The self-test first missed 20 of the author's 108, and 10 of 20 that the reviewer planted; the reviewer's missed ones, and an undo of each fix, are in this list. Cases were added for all but the ones with a note. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py after the fixes of the first independent review. 'noticed' says whether the named case of the self-test failed. The self-test first missed 20 of the author's 108, and 10 of 20 that the reviewer planted; the reviewer's missed ones, and an undo of each fix, are in this list. Cases were added for all but the ones with a note. After the second review, 18 faults were planted in the code that changed again, all noticed; the others were not planted again, and 9 whose code is gone or that are planted anew were left out. A list that the author plants says little by itself",
  "faults": [
   {
    "old": "if os.path.commonpath([root, os.path.realpath(folder)]) == root:",
@@ -733,57 +733,7 @@
   },
   {
    "old": " and self.files_of(x, y) <= set(y.paths()):",
-   "new": ":",
-   "case": "known_gaps",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": " and self.files_of(x, y) <= set(y.paths()):",
    "new": " and (y.known or self.files_of(x, y) <= set(y.paths())):",
-   "case": "known_gaps",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "for r in (x, y) if y.known or not self.base",
-   "new": "for r in (x,) if y.known or not self.base",
-   "case": "known_gaps",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "if bad or now and now != (",
-   "new": "if bad or now and not (",
-   "case": "known_gaps",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "for line in commits:\n                before",
-   "new": "for line in commits[:1]:\n                before",
-   "case": "known_gaps",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "return set(self.files) | {''}  # nobody",
-   "new": "return set()  # nobody",
-   "case": "known_gaps",
-   "noticed": false,
-   "by": "author",
-   "note": "Only for a history of more than 500 commits with results, or one that git cannot read"
-  },
-  {
-   "old": "if self.base and not y.known:",
-   "new": "if self.base:",
-   "case": "known_gaps",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "else (x,) if x.known else ():\n            commits",
-   "new": "else ():\n            commits",
    "case": "known_gaps",
    "noticed": true,
    "by": "author"
@@ -833,20 +783,6 @@
   {
    "old": "for c in (self.base, self.head):\n            for path",
    "new": "for c in (self.head,):\n            for path",
-   "case": "files_that_are_watched",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "w.split('::')[0].lstrip('/')",
-   "new": "w.lstrip('/')",
-   "case": "files_that_are_watched",
-   "noticed": true,
-   "by": "author"
-  },
-  {
-   "old": "w.split('::')[0].lstrip('/')",
-   "new": "w.split('::')[0]",
    "case": "files_that_are_watched",
    "noticed": true,
    "by": "author"
@@ -949,6 +885,132 @@
    "noticed": false,
    "by": "author",
    "note": "The program would hold two copies of itself. That matters only when the second copy raises an error that the first does not know"
+  },
+  {
+   "old": "or not self.altered(max(first)):",
+   "new": "or False:",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "or not self.altered(max(first)):",
+   "new": "or not self.altered(min(first)):",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "or not self.altered(max(first)):",
+   "new": "or not any(self.altered(n) for n in first):",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": " if end is None or n >= min(end)))",
+   "new": "))",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "for n in first + broken if",
+   "new": "for n in first if",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "for n in first + broken if",
+   "new": "for n in first[-1:] + broken if",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "out |= set().union(*(self.altered(n) for n in end))",
+   "new": "pass",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if self.repo.application(p)} if not y.known else set()",
+   "new": "if self.repo.application(p)}",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if y.known or not self.base:\n            end",
+   "new": "if not self.base:\n            end",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if x.known or not self.base:\n            first",
+   "new": "if not self.base:\n            first",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "            if not end:\n                return unknown",
+   "new": "            if not end:\n                return set()",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if len(self.lines) <= MAX_COMMITS else []",
+   "new": "if True else []",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if now and now != (",
+   "new": "if now and not (",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "and (y.known or all(self.covers(y, p) for p in y.paths()))",
+   "new": "and all(self.covers(y, p) for p in y.paths())",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": " and self.files_of(x, y) <= set(y.paths()):",
+   "new": ":",
+   "case": "known_gaps",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "re.split(r'::|:\\d', w)[0]",
+   "new": "w.split('::')[0]",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "'license', 'workspaces',",
+   "new": "'license',",
+   "case": "files_that_are_watched",
+   "noticed": true,
+   "by": "author, after the second review"
+  },
+  {
+   "old": "if result in ('PASSED', 'NOT_RUN') and check in self.own:",
+   "new": "if result == 'PASSED' and check in self.own:",
+   "case": "run_of_a_change",
+   "noticed": true,
+   "by": "author, after the second review"
   }
  ]
 }
