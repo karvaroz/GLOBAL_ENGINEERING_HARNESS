@@ -74,7 +74,7 @@
  "evidence": [
   {
    "kind": "command_output",
-   "ref": "discovery/registers/evidence/TASK-ENF-029-rule-report.md, made at 480afde",
+   "ref": "discovery/registers/evidence/TASK-ENF-029-rule-report.md, made at c24ef07",
    "environment": "local",
    "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-029-rule-results.md"
   },
