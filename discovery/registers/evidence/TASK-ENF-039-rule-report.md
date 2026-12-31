@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `1442777288cb` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 9 changed files.
+Compared with commit `fe3811a1e4d9` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
 
 ## Technologies
 
@@ -77,9 +77,11 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 3 files. A person must say which triggers they need, if any.
+No pattern matches 5 files. A person must say which triggers they need, if any.
 
-- `discovery/registers/approvals/APR-ENF-032.json`
+- `discovery/registers/approvals/APR-ENF-034.json`
+- `discovery/registers/evidence/TASK-ENF-039-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-039-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-039-trial.md`
 - `docs/qa/requirements-traceability.md`
 
@@ -92,7 +94,9 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/public-endpoint-rule-pack.md` | api |
 | `discovery/registers/approvals/APR-ENF-031.json` | personal-data |
-| `discovery/registers/approvals/APR-ENF-032.json` | **none** |
+| `discovery/registers/approvals/APR-ENF-034.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-039-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-039-rule-results.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-039-trial-data.json` | personal-data, auth, money |
 | `discovery/registers/evidence/TASK-ENF-039-trial.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-039.json` | planning, removal |
