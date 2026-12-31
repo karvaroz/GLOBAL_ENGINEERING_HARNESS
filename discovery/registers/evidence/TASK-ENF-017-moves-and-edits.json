@@ -1,0 +1,296 @@
+{
+ "about": "Trial on a temporary copy of the Next.js and Supabase starter, commit a73a6d3, with rule_verdict.py. Two old breaches were recorded and put into a baseline; the records, reviews and the first status were made up for the trial. Then 30 edits, one at a time. 'right' is what a person would say about the breach after the edit, 'said' what the command said",
+ "known_taken_for_new": [
+  4,
+  18
+ ],
+ "new_not_noticed": [
+  6,
+  12
+ ],
+ "trial": [
+  {
+   "step": "propose the baseline",
+   "exit": 3,
+   "entries": 2,
+   "seconds": 1.1,
+   "places": [
+    "src/server/supabase/proxy.ts",
+    "next.config.ts"
+   ]
+  },
+  {
+   "step": "first project status",
+   "exit": 3,
+   "status": "NOT_COMPLIANT",
+   "baseline_entries": 2,
+   "rules": 370,
+   "open_rules": 355,
+   "seconds": 0.5
+  }
+ ],
+ "edits": [
+  {
+   "edit": "comment added at the top of the file",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.9
+  },
+  {
+   "edit": "20 lines added at the top",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.9
+  },
+  {
+   "edit": "a header changed further down",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.9
+  },
+  {
+   "edit": "a header added further down",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.9
+  },
+  {
+   "edit": "poweredByHeader changed",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the last line of the list removed",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the file renamed",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the list moved to its own file",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "white space added at line ends",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 2.3
+  },
+  {
+   "edit": "another old problem fixed in the same file, far away",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 2.3
+  },
+  {
+   "edit": "a line directly below changed (img sources)",
+   "right": "known",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 2.3
+  },
+  {
+   "edit": "the comment directly above reworded",
+   "right": "known",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 2.3
+  },
+  {
+   "edit": "a line added two lines below",
+   "right": "known",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "edit": "the file indented with four spaces",
+   "right": "known",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "edit": "proxy: an import added at the top",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 1.0
+  },
+  {
+   "edit": "proxy: the function renamed",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 1.0
+  },
+  {
+   "edit": "proxy: the last comment removed",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "proxy: the whole file moved",
+   "right": "known",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the problem line made worse (any source)",
+   "right": "new",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the problem line rewritten, still wrong",
+   "right": "new",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the same problem copied into another file",
+   "right": "new",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008",
+    "the change has the breach of a baseline entry once more, or the main branch does not have it GOV-EXC-008"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the same list twice in one file",
+   "right": "new",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.9
+  },
+  {
+   "edit": "the same problem written anew in another file",
+   "right": "new",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "proxy: the problem line changed, still wrong",
+   "right": "new",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "edit": "proxy: a second line with the problem next to it",
+   "right": "new",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "edit": "proxy: the block copied into another function",
+   "right": "new",
+   "said": "new",
+   "exit": 1,
+   "why": [
+    "FAILED GOV-PRIN-008",
+    "the change has the breach of a baseline entry once more, or the main branch does not have it GOV-EXC-008"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "edit": "a variable above now makes the problem worse (eval in production)",
+   "right": "new",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "the header is now sent for one more place with the same list",
+   "right": "new",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.8
+  },
+  {
+   "edit": "proxy: the client above now uses another key",
+   "right": "new",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.7
+  },
+  {
+   "edit": "proxy: all requests get the cookies of the first one",
+   "right": "new",
+   "said": "known",
+   "exit": 0,
+   "why": [],
+   "seconds": 0.7
+  }
+ ]
+}

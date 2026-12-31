@@ -2612,3 +2612,23 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | This repository | It is not connected, so GOV-DOD-008 still decides here. The command says so and shows what the verdict would be |
 | Versions | K100 2.32.0, K014 5.1.0 (MINOR) |
 | Limits | It trusts the records in the project: a made-up reviewer, a made-up stored run, a commit that does not exist or a changed command gives a false "may merge" until the gateway works (ADR-005). For that reason it never says FULLY_VERIFIED. It does not know the baseline yet: every recorded breach counts as open (TASK-ENF-017). **Nothing requires it, and nothing new is enforced on an application** |
+
+## D-141 — A connected project can list its old breaches without letting new ones through (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** DESIGN-ENF-002 §8, the approved baseline text (D-134, D-137), `TASK-ENF-017` · **Decision:** building approved as APR-ENF-020 ("All 8 tasks, to 31 Jan 2027"; "Merge when approved").
+
+| Item | Done |
+|---|---|
+| Baseline | `rule_verdict.py` reads the baseline (K118) of the main branch and of the change. An entry lifts only its own breach, and only while its code is as it was. A lifted breach is no answer for the rest: a changed file still needs a result of its own |
+| Added entries | They count only with a result that shows the breach, at that place, in a commit of the main branch; the owner's approval; a task; a day that exists and has not passed; and one approval for the whole batch. An entry that was altered needs a new approval |
+| Never in a baseline | For a rule without any exception, an entry is refused unless a reviewer and the owner have both recorded why no secret is exposed and no authorization is missing. While such a breach is open, only the work that GOV-EXC-008 names may go first |
+| First status | It counts only when the stored output of the command says the same, for the same commit and number of entries, and the baseline is approved |
+| Proposal | `--propose-baseline` prints entries for the known breaches of the main branch, to standard output only. Task, role, date and approval are left empty, and the format refuses an empty value |
+| How an approval names entries | An approval's `scope` can hold only tasks. So it names the tasks of the entries there, and the entry IDs in its `conditions`, for example "BSL-1 to BSL-40" |
+| K080 | The approved "Connect" step, and the commands for it |
+| Gaps of D-140 | **Closed:** the authors of every task whose record a change adds, alters or removes count as authors of the change, also when the record is gone, and a touched task that names no author stops the change. A place written as `src/x.txt-1` is found. **Still open:** without `--base` the commit is taken for the main branch, so an end that names some files of a breach of the whole change ends it in the project status; a new file at the top level can stop a change without need, because of an old finding in a file with the same name in a folder; who once proposed a result for a rule cannot review that rule again |
+| Tests | E5, E17 and E22, and cases for each criterion of the task, with cases for the nine faults that the last review of TASK-ENF-016 found and the self-test missed. 103 faults planted one at a time: the self-test notices 101, and the other 2 change no outcome. At first the self-test missed 38 of the author's 91. A reviewer's list would probably find more |
+| Moves and edits | 30 planted in two files of a temporary copy of the starter. **An old breach that was not touched was taken for new in 4 of 18**: an edit within three lines of it, or new indentation. **A changed, copied or worsened breach was not noticed in 6 of 12**: the same mistake written in other words, or made worse from another place in the file. In those six the changed file still needs its independent review, and only that review can find them. List: `discovery/registers/evidence/TASK-ENF-017-moves-and-edits.json` |
+| Trial | The temporary copy of the starter was connected: proposal, approval, first status (NOT_COMPLIANT, 2 entries), then changes. The first status and the reviews were made up for the trial. The starter itself was not changed and is not connected |
+| Versions | K080 7.0.0 (MAJOR), K015 2.1.0 and K100 2.33.0 (MINOR) |
+| Limits | It trusts the records in the project until the gateway works (ADR-005). A breach that a blocking record check finds cannot be in the baseline; it has to be fixed. A place given as "project" protects the breach until a reviewer says that the change is about it. **No project is connected, and nothing new is enforced on an application** |

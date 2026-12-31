@@ -18,16 +18,17 @@
   ],
   "affected_files": [
     "kb/tools/rule_verdict.py",
-    "kb/tools/check_outputs.py",
-    "kb/tools/output-fixtures/",
     "kb/05-playbooks/framework-bootstrap.md",
-    "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
     "README.md",
-    "discovery/registers/evidence/TASK-ENF-017-planted-faults.json",
     "docs/qa/requirements-traceability.md",
-    "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "kb/tools/rule_verdict_test.py",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/01-governance/exceptions-and-waivers.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-017.json"
   ],
   "proposed_solution": "An option of rule_verdict.py proposes baseline entries from triaged results of the main branch; it writes to standard output, never into the project. The verdict reads the baseline of the main branch and compares it with the one in the change. An added entry counts only when the breach itself is confirmed on the main branch, by a check run or by a reviewer's answer, and the owner has approved it. Exposed secrets and missing authorization are refused as entries; while one is open, only the work named in section 8 passes. K080 gets the step that builds the first baseline.",
   "deliverables": [
@@ -52,10 +53,52 @@
     "Matching by surrounding code can fail in both directions; the measured rate goes to the owner before step 4"
   ],
   "regression_risk": "Low while report-only",
-  "work_status": "NOT_STARTED",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-014",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (wonderful-payne-56bc94)",
+  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)"
+  "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 3)",
+  "authors": [
+    "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)"
+  ],
+  "approval_id": "APR-ENF-020",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-rule-report.md, made at HASH",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-017-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "rule_verdict.py --self-test, at d903840, 2026-12-30",
+      "environment": "local",
+      "description": "Every case behaved as expected"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-planted-faults.json",
+      "environment": "local",
+      "description": "103 faults planted one at a time: the self-test notices 101, and the other 2 change no outcome"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-moves-and-edits.json",
+      "environment": "local",
+      "description": "30 planted moves and edits on a temporary copy of the starter, and the trial of the connection"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, at d903840, 2026-12-30",
+      "environment": "local",
+      "description": "29 pass, 0 fail, 2 warnings that were there before"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-017-static-analysis.json",
+      "environment": "local",
+      "description": "Semgrep at d903840: three results, all settled"
+    }
+  ]
 }

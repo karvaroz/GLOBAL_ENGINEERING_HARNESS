@@ -1,0 +1,522 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/rule_verdict.py, in the parts that TASK-ENF-017 adds or changes. 'noticed' says whether the self-test failed. The self-test first missed 38 of the author's 91; cases were added for all but two. Of the other 12, nine come from the last review of TASK-ENF-016, and three are for the gaps that this task closed",
+ "faults": [
+  {
+   "old": "if len(ids) != len(set(ids)):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "part = lines[max(first - 4, 0):last + 3]",
+   "new": "part = lines[max(first - 3, 0):last + 3]",
+   "noticed": true
+  },
+  {
+   "old": "part = lines[max(first - 4, 0):last + 3]",
+   "new": "part = lines[max(first - 4, 0):last + 1]",
+   "noticed": true
+  },
+  {
+   "old": "return [x.rstrip() for x in (self.repo.read(commit, path)",
+   "new": "return [x for x in (self.repo.read(commit, path)",
+   "noticed": true
+  },
+  {
+   "old": "if not self.on_main(commit) and commit != self.v.head:\n            return None",
+   "new": "if False:\n            return None",
+   "noticed": true
+  },
+  {
+   "old": "if seen and seen[0] == x.finding['context_hash'] else None",
+   "new": "if seen else None",
+   "noticed": true
+  },
+  {
+   "old": "if m and self.repo.application(path) and (x.paths() is None or path in x.paths()):",
+   "new": "if m and (x.paths() is None or path in x.paths()):",
+   "noticed": true
+  },
+  {
+   "old": "if m and self.repo.application(path) and (x.paths() is None or path in x.paths()):",
+   "new": "if m and self.repo.application(path):",
+   "noticed": true
+  },
+  {
+   "old": "                if not seen:\n                    return None\n                out",
+   "new": "                if not seen:\n                    continue\n                out",
+   "noticed": true
+  },
+  {
+   "old": "'merge-base', '--is-ancestor', commit, self.main) is not None",
+   "new": "'merge-base', commit, self.main) is not None",
+   "noticed": true
+  },
+  {
+   "old": "        if not self.on_main(x.record['commit']):\n            return False\n",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "return x.covers['all'] == self.repo.all_hash(files) if 'all' in x.covers else all(",
+   "new": "return True if 'all' in x.covers else all(",
+   "noticed": true
+  },
+  {
+   "old": "else all(files.get(f['path']) == f['sha256'] for f in x.covers['files'])",
+   "new": "else True",
+   "noticed": true
+  },
+  {
+   "old": "and (not isinstance(x.finding, str) or x.finding == e['finding_id'])\n",
+   "new": "\n",
+   "noticed": true
+  },
+  {
+   "old": "a = v.approval(e['approval_id'], {e['task_id']})",
+   "new": "a = v.approval(e['approval_id'])",
+   "noticed": true
+  },
+  {
+   "old": "if not a or not self.named(a, e['id']) or",
+   "new": "if not a or",
+   "noticed": true
+  },
+  {
+   "old": "name_of(a['approver']) in self.authors(set(scope) | self.near):\n            return None",
+   "new": "False:\n            return None",
+   "noticed": true
+  },
+  {
+   "old": "or before and before['approval_id'] == e['approval_id']:",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "if not (before and before['case'] == e['case']) and (e['case']",
+   "new": "if False and (e['case']",
+   "noticed": true
+  },
+  {
+   "old": "if not moment(e['fix_by']) or e['fix_by'] < v.today:\n            return",
+   "new": "if e['fix_by'] < v.today:\n            return",
+   "noticed": true
+  },
+  {
+   "old": "if not moment(e['fix_by']) or e['fix_by'] < v.today:\n            return",
+   "new": "if not moment(e['fix_by']):\n            return",
+   "noticed": true
+  },
+  {
+   "old": "if e['task_id'] not in v.tasks:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if e['case'] == 'check-started' and not by_check:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "            return 'no result shows the breach on the main branch'",
+   "new": "            return ''",
+   "noticed": true
+  },
+  {
+   "old": "if x.id not in v.results or v.not_counted(x) or not v.shown(",
+   "new": "if x.id not in v.results or not v.shown(",
+   "noticed": true
+  },
+  {
+   "old": "or v.not_counted(x) or not v.shown(x, stored=x.kind == 'check'):",
+   "new": "or v.not_counted(x):",
+   "noticed": true
+  },
+  {
+   "old": "if x.record['commit'] != e['confirmed']['commit'] or not self.proven(x):",
+   "new": "if not self.proven(x):",
+   "noticed": true
+  },
+  {
+   "old": "if x.record['commit'] != e['confirmed']['commit'] or not self.proven(x):",
+   "new": "if x.record['commit'] != e['confirmed']['commit']:",
+   "noticed": true
+  },
+  {
+   "old": "if check != (e['found_by']['check'] if by_check else '') or by_check",
+   "new": "if by_check",
+   "noticed": true
+  },
+  {
+   "old": "or by_check and e['found_by']['version'] != v.harness.check_version(check):",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "if not by_check and x.proof in BY_CHECK and rule['checks']:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if places is None or 'file' in e['place'] and e['place']['context_hash'] not in places or",
+   "new": "if places is None or",
+   "noticed": true
+  },
+  {
+   "old": "or 'file' not in e['place'] and isinstance(x.finding, dict) and places:",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "return {'review', 'owner'} <= kinds",
+   "new": "return bool(kinds)",
+   "noticed": true
+  },
+  {
+   "old": "return {'review', 'owner'} <= kinds",
+   "new": "return True",
+   "noticed": true
+  },
+  {
+   "old": "and x.result == 'PASSED' and x.finding == e['finding_id']\n",
+   "new": "and x.finding == e['finding_id']\n",
+   "noticed": true
+  },
+  {
+   "old": "and x.result == 'PASSED' and x.finding == e['finding_id']\n",
+   "new": "and x.result == 'PASSED'\n",
+   "noticed": true
+  },
+  {
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and x.why)}",
+   "new": "and not (fresh and x.why)}",
+   "noticed": true
+  },
+  {
+   "old": "and str(x.data.get('reason', '')).strip() and not (fresh and x.why)}",
+   "new": "and str(x.data.get('reason', '')).strip()}",
+   "noticed": true
+  },
+  {
+   "old": "x.id in e.get('not_exposed', ()) and x.rule == 'GOV-EXC-008'",
+   "new": "x.rule == 'GOV-EXC-008'",
+   "noticed": true
+  },
+  {
+   "old": "return any(int(a) <= n <= int(b or a) for",
+   "new": "return any(int(a) <= n for",
+   "noticed": true
+  },
+  {
+   "old": "            if {e['confirmed']['result_id'], *e.get('not_exposed', ())} - set(v.results) or e['approval_id'] not in v.approvals:\n",
+   "new": "            if e['approval_id'] not in v.approvals:\n",
+   "noticed": true
+  },
+  {
+   "old": "or e['approval_id'] not in v.approvals:\n                v.missing",
+   "new": "or False:\n                v.missing",
+   "noticed": true
+  },
+  {
+   "old": "why = '' if same else self.problem(e, before)",
+   "new": "why = '' if before else self.problem(e, before)",
+   "noticed": true
+  },
+  {
+   "old": "if not why and not self.not_exposed(e, not same):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "record=e['id'])\n                continue\n            if 'file' in place:",
+   "new": "record=e['id'])\n            if 'file' in place:",
+   "noticed": true
+  },
+  {
+   "old": "if now > was:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "                if not now:\n",
+   "new": "                if False:\n",
+   "noticed": true
+  },
+  {
+   "old": "                    if not same:\n                        v.stop('a baseline entry does not count: the main branch, or",
+   "new": "                    if False:\n                        v.stop('a baseline entry does not count: the main branch, or",
+   "noticed": true
+  },
+  {
+   "old": "if not any(self.count(v.head, [place['file']]",
+   "new": "if any(self.count(v.head, [place['file']]",
+   "noticed": true
+  },
+  {
+   "old": "if len({e['approval_id'] for e in added}) > 1:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "            if not self.over(e):\n                v.stop('the change removes",
+   "new": "            if False:\n                v.stop('the change removes",
+   "noticed": true
+  },
+  {
+   "old": "return bool(found) and not any(x in self.v.breaches for x in found)",
+   "new": "return not any(x in self.v.breaches for x in found)",
+   "noticed": true
+  },
+  {
+   "old": "mine = [e for e in self.active.values() if e['rule_id'] == x.rule]",
+   "new": "mine = list(self.active.values())",
+   "noticed": true
+  },
+  {
+   "old": "and e['found_by']['check'] == x.finding['check'] and e['place']",
+   "new": "and e['place']",
+   "noticed": true
+  },
+  {
+   "old": "and e['place'].get('context_hash') == x.finding['context_hash']]",
+   "new": "]",
+   "noticed": true
+  },
+  {
+   "old": "if (e['confirmed']['result_id'] == x.id or x.known and x.finding) and",
+   "new": "if",
+   "noticed": true
+  },
+  {
+   "old": "(x.finding is None or isinstance(x.finding, dict) or x.finding == e['finding_id'])\n",
+   "new": "True\n",
+   "noticed": true
+  },
+  {
+   "old": "if need and set(need) <= have else [])",
+   "new": "if need and set(need) & have else [])",
+   "noticed": true
+  },
+  {
+   "old": "if not first or 'baseline_approval_id' not in baseline or first['status'] == 'FULLY_VERIFIED':",
+   "new": "if not first or first['status'] == 'FULLY_VERIFIED':",
+   "noticed": true
+  },
+  {
+   "old": "if not first or 'baseline_approval_id' not in baseline or first['status'] == 'FULLY_VERIFIED':",
+   "new": "if not first or 'baseline_approval_id' not in baseline:",
+   "noticed": true
+  },
+  {
+   "old": "if not is_output(o) or not isinstance(o['project'], dict):",
+   "new": "if not isinstance(o['project'], dict):",
+   "noticed": true
+  },
+  {
+   "old": "return same and self.on_main(first['commit'])",
+   "new": "return self.on_main(first['commit'])",
+   "noticed": true
+  },
+  {
+   "old": "return same and self.on_main(first['commit'])",
+   "new": "return same",
+   "noticed": true
+  },
+  {
+   "old": "o['project'].get('baseline_entries') == len(baseline['entries']) and (",
+   "new": "(",
+   "noticed": true
+  },
+  {
+   "old": "first['status'] == 'NOT_COMPLIANT' or all(self.over(e) for e in baseline['entries'])",
+   "new": "True",
+   "noticed": true
+  },
+  {
+   "old": "if old and (not new or new['connected'] != old['connected']):",
+   "new": "if old and not new:",
+   "noticed": true
+  },
+  {
+   "old": "not (a and word in str(a.get('conditions', '')).lower()):",
+   "new": "not a:",
+   "noticed": true
+  },
+  {
+   "old": "if key in holder and not known and not (a and word",
+   "new": "if False and not (a and word",
+   "noticed": true
+  },
+  {
+   "old": "if old and any(key in old and new.get(key) != old[key] for key in ('baseline_approval_id', 'first_status')):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "and not self.first_status_fits(new, v.head, True):",
+   "new": "and False:",
+   "noticed": true
+  },
+  {
+   "old": "if not self.over(e) and (not moment(e['fix_by']) or e['fix_by'] < self.v.today))",
+   "new": "if e['fix_by'] < self.v.today)",
+   "noticed": true
+  },
+  {
+   "old": "            if x.waiver or x.lifted:\n                continue\n            places",
+   "new": "            places",
+   "noticed": true
+  },
+  {
+   "old": "places = self.shown_places(x) if self.proven(x) else None",
+   "new": "places = self.shown_places(x)",
+   "noticed": true
+  },
+  {
+   "old": "for r in new if r['scope'] == 'change' for t in r['task_ids']}",
+   "new": "for r in new for t in r.get('task_ids', [])}",
+   "noticed": true
+  },
+  {
+   "old": "return 'FAILED' if not all(x.waiver or x.lifted for x in open_)",
+   "new": "return 'FAILED' if not any(x.waiver or x.lifted for x in open_)",
+   "noticed": false,
+   "why_not": "No outcome changes: the breach that nothing lifts stops the change itself; only the state of the check differs"
+  },
+  {
+   "old": "                old_only &= bool(x.waiver or x.lifted) and not self.covers(x, place)\n",
+   "new": "                old_only = False\n",
+   "noticed": true
+  },
+  {
+   "old": "if not x.waiver and not x.lifted and not any(r['why'] == 'FAILED'",
+   "new": "if not x.waiver and not any(r['why'] == 'FAILED'",
+   "noticed": true
+  },
+  {
+   "old": "any(not b.shows(e) for e in b.entries(b.new))",
+   "new": "False",
+   "noticed": true
+  },
+  {
+   "old": "b.first_status_fits(b.old, b.main, False) and",
+   "new": "'first_status' in b.old and",
+   "noticed": true
+  },
+  {
+   "old": "b.old.get('baseline_approval_id') in self.approvals and",
+   "new": "True and",
+   "noticed": true
+  },
+  {
+   "old": "b.first_status_fits(b.old, b.main, False) and self.repo.read(b.main, self.repo.conventions))",
+   "new": "b.first_status_fits(b.old, b.main, False))",
+   "noticed": true
+  },
+  {
+   "old": "if self.base and b.old and (not self.ready or self.exposures()) and (self",
+   "new": "if self.base and b.old and (self",
+   "noticed": true
+  },
+  {
+   "old": "(self.creates_records() or self.fixes_exposure()):\n            for x in self.breaches:",
+   "new": "True:\n            for x in self.breaches:",
+   "noticed": true
+  },
+  {
+   "old": "(['the main branch'] if x.known or b.proven(x) else [])",
+   "new": "['the main branch']",
+   "noticed": true
+  },
+  {
+   "old": "and not set(x.lifted) & set(self.baseline.active)\n",
+   "new": "\n",
+   "noticed": true
+  },
+  {
+   "old": "and (x.known or not x.fixed and self.baseline.proven(x))",
+   "new": "and x.known",
+   "noticed": true
+  },
+  {
+   "old": "and not (x.fixed and x.ended_by in self.old['results'])]",
+   "new": "]",
+   "noticed": true
+  },
+  {
+   "old": "KNOWN if x.lifted else 'FAILED', x))",
+   "new": "'FAILED', x))",
+   "noticed": true
+  },
+  {
+   "old": "self.baseline.window(self.head, path, int(line), int(line))\n        if not seen:",
+   "new": "self.baseline.window(self.head, path, int(line), int(line))\n        if False:",
+   "noticed": false,
+   "why_not": "No outcome changes: the command still ends without a verdict (exit code 2), with the type of the error in place of the message"
+  },
+  {
+   "old": "return 3, hide(rr.with_time_limit(rr.TIME_LIMIT, lambda: run().baseline.proposal())), ''",
+   "new": "return 3, rr.with_time_limit(rr.TIME_LIMIT, lambda: run().baseline.proposal()), ''",
+   "noticed": true
+  },
+  {
+   "old": "name_of(a['approver']) in self.authors(set(scope) | self.near):",
+   "new": "name_of(a['approver']) in self.authors(set(scope) | self.change):",
+   "noticed": true
+  },
+  {
+   "old": "not in self.authors(x.tasks | self.near):",
+   "new": "not in self.authors(x.tasks | self.change):",
+   "noticed": true
+  },
+  {
+   "old": "x.kind != 'author' and x.who in self.authors(self.near)",
+   "new": "x.kind != 'author' and x.who in self.authors(self.change)",
+   "noticed": true
+  },
+  {
+   "old": "if i not in self.tasks or self.old['tasks'].get(i) != self.tasks[i]}",
+   "new": "if i not in self.old['tasks']}",
+   "noticed": true
+  },
+  {
+   "old": "if i not in self.tasks or self.old['tasks'].get(i) != self.tasks[i]}",
+   "new": "if i in self.tasks and self.old['tasks'].get(i) != self.tasks[i]}",
+   "noticed": true
+  },
+  {
+   "old": "self.near = self.change | {i",
+   "new": "self.near = {i",
+   "noticed": true
+  },
+  {
+   "old": "changed <= set(y.paths()) and all(self.covers(y, p) for p in y.paths())):",
+   "new": "changed <= set(y.paths())):",
+   "noticed": true
+  },
+  {
+   "old": "                found.add(name_of(r['source']['identity']))\n",
+   "new": "                pass\n",
+   "noticed": true
+  },
+  {
+   "old": "if x.time == last[x.kind, x.who]]",
+   "new": "if x.time == min(z.time for z in here if (z.kind, z.who) == (x.kind, x.who))]",
+   "noticed": true
+  },
+  {
+   "old": "e['proof']) for r in self.seen if",
+   "new": "e['proof']) for r in self.results.values() if",
+   "noticed": true
+  },
+  {
+   "old": "for t in sorted(self.near & {r['id'] for r in self.versions_of_tasks.values()}):",
+   "new": "for t in sorted(self.change & set(self.tasks)):",
+   "noticed": true
+  },
+  {
+   "old": "(?!\\w|-(?!\\d+\\b)|[./]\\w)', place)",
+   "new": "(?![\\w-]|[./]\\w)', place)",
+   "noticed": true
+  }
+ ]
+}
