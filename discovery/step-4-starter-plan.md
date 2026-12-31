@@ -59,7 +59,7 @@ If the first measure stays high, the triggers are corrected before anything else
 
 ## What part A may and may not do
 
-- May: add records in the starter on one branch, and run its existing tests and checks on this machine with invented data.
+- May: add records in the starter on one branch, and run its existing tests and checks on this machine with invented data. For that, only the starter's own web server and its local Supabase stack may start; they are stopped afterwards. Checks use tools that are already on this machine; a check whose tool is missing is listed as not run.
 - May not: merge that branch, or connect the starter in another way; change its code, except a fix that the owner approves by name; publish it; create a repository; change a GitHub setting; deploy; add a dependency.
 - Limits: standard model for the assessment and top model for the review; at most five agents at a time; stop and ask after three failed attempts at a step.
 - Undo of part A: remove the branch. The starter works as before.
@@ -81,5 +81,5 @@ Decision 1 was answered on 2026-12-31: "Approve part A" (APR-ENF-030, D-143). Af
 | # | Decision | Recommendation |
 |---|---|---|
 | 1 | Approve part A (TASK-ENF-039), with an end date | Yes, until 31 January 2027 |
-| 2 | Publish the starter as a public repository, for part B | Yes, but only when part B starts. The owner accepted this direction as P4 of `DESIGN-ENF-003`, and publishing still needs a word of its own. TASK-ENF-030 found no secret and no private name, but two points to settle first: there is no licence file, and the commits show a personal email address. GitHub requires checks for free only in public repositories; private ones need a paid plan. Publishing cannot be undone |
+| 2 | Publish the starter as a public repository, for part B | Yes, but only when part B starts. The owner accepted this direction as P4 of `DESIGN-ENF-003`, and publishing still needs a word of its own. TASK-ENF-030 found no secret and no private name, but two points to settle first: there is no licence file, and the commits show a personal email address. After part A, publishing also shows the audit and the list of known problems. GitHub requires checks for free only in public repositories; private ones need a paid plan. Publishing cannot be undone |
 | 3 | Parts B and C | Not now. Each needs its own approval later |

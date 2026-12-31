@@ -9,6 +9,7 @@
   "complexity": "MEDIUM",
   "effort": "M",
   "requirement_ids": [
+    "REQ-ENF-021",
     "REQ-ENF-027",
     "REQ-ENF-028",
     "REQ-ENF-033"
@@ -33,6 +34,8 @@
     "Trial report with the effort and every result triaged"
   ],
   "acceptance_criteria": [
+    "Breaches that may never be in the baseline are fixed before the connection, or a reviewer has recorded why they expose nothing and the owner has confirmed it",
+    "The connection has its date and an approval that names it, and the first status on the main branch equals the output of the command",
     "Three real pull requests have a verdict",
     "Every result is triaged as true, false or unclear, with counts",
     "The share of rules raised without reason is reported, against 37 to 43 of 49 to 56 in the trial of TASK-ENF-016",

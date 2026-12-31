@@ -18,6 +18,7 @@
  ],
  "affected_files": [
   "nextjs-supabase-starter (other repository): docs/registers/",
+  "nextjs-supabase-starter (other repository): docs/reviews/",
   "nextjs-supabase-starter (other repository): docs/engineering/conventions.json",
   "discovery/registers/evidence/TASK-ENF-039-trial.md",
   "discovery/step-4-starter-plan.md",
