@@ -44,7 +44,7 @@ On a temporary copy with both defects fixed and a baseline of 14 entries in plac
 - **Time:** the command needs about 2 seconds. The reviewing agent needed 159 seconds for all five together. Its time per change is not known, because it judged several at once, and the time for the author to write the answers was not measured.
 - **What was counted:** the 117 stops that name a rule. 17 more name none; 10 of them are not about the change. With them the share is 45 %.
 - **Stops without a reason, most often:** SEC-SECRETS-002 (5 of 5), PLAN-007 (4), SEC-BASE-003, SEC-INPUT-002, SEC-BASE-005 and SEC-CRYPTO-001 (3 each).
-- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. With the answers recorded since then, the stop for the legal register is gone (rerun by a reviewer). The stop for the ASVS level stays on every change until the owner decides about the threat model, because an inconclusive answer does not count.
+- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. With the answers recorded since then, the stop for the legal register is gone (rerun by a reviewer). The stop for the ASVS level stays on every change. The owner has decided since then that it does not apply to the starter (D-144), but the command does not count that answer (gap 7).
 
 **Were the planted breaches noticed?**
 
@@ -64,7 +64,7 @@ So the stop worked in both cases, because somebody has to answer. It depends on 
 | 3 | A task of type BUGFIX does not raise the trigger `bug-fix`, so QA-STRAT-007 does not appear | Raise it from the task type. The rule is then listed, not a stop, until its area is decided |
 | 4 | The command does not run or read `check_supabase.py` | Part of TASK-ENF-026 to 028 |
 | 5 | SEC-NEXT-001 has no way for an endpoint that is public on purpose, such as `/health` | Owner decides on the rule text |
-| 6 | Connecting the starter would stop at 4 of the 14 entries, although the project status counts them: a check exists for their rules, so a run has to show the problem (GOV-EXC-008). For QA-STRAT-010 and CQ-QUAL-002 the existing check does not look at that problem at all | Accept a reviewer's answer where the check cannot see the problem. For the others, the runs of TASK-ENF-026 to 029 |
+| 6 | Connecting the starter would stop at 4 of the 14 entries, although the project status counts them: a check exists for their rules, so a run has to show the problem (GOV-EXC-008). For QA-STRAT-010 and CQ-QUAL-002 the existing check does not look at that problem at all | Accept a reviewer's answer where the check cannot see the problem; this changes the text of GOV-EXC-008, so the owner decides. For the others, the runs of TASK-ENF-026 to 029 |
 | 7 | "Does not apply" is not counted as the answer to a finding of a check, only "passed". The missing ASVS level of the starter would therefore stop every change, against the decision of the owner | Count a confirmed "does not apply" |
 
 TASK-ENF-032 (make it required) should wait until 1 to 3 are settled, and connecting the starter (TASK-ENF-031) until 6 and 7 are. For 5, a text is proposed in `discovery/public-endpoint-rule-pack.md`.

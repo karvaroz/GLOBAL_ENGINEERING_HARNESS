@@ -12,14 +12,14 @@ A hosting service asks an address such as `/health` whether the application runs
 
 Added to SEC-NEXT-001 after "Each appears in the API contract (K083).":
 
-> A Route Handler may skip the authentication, the authorization and the input schema only when all of this holds: it exports only `GET`; it reads nothing from the request; it calls no data store and no other service; its answer is the same for every caller and contains no version, configuration or personal data; and its entry in the API contract says that it is public and why. A test shows the exact answer without a session.
+> A Route Handler may skip the authentication, the authorization and the input schema only when all of this holds: it exports only `GET`; it reads nothing from the request; it calls no data store and no other service; its answer is a constant written in the code and contains no version, configuration, personal data or other internal information; and its entry in the API contract says that it is public and why. A test shows the exact answer without a session.
 
 ## What changes
 
 | | Today | With the text |
 |---|---|---|
 | `/health` that returns a fixed word | Breach, no exception possible | Allowed, once it is in the API contract with the reason and has its test |
-| `/health` that also asks the database | Breach | Still a breach |
+| `/health` that also asks the database, or returns the uptime or the content of a file | Breach | Still a breach |
 | Any other handler or Server Action | Must check the caller | The same |
 
 The starter would need its list of endpoints (FND-011, TASK-START-011) and a test of the exact answer before the rule is met.
