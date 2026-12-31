@@ -40,5 +40,13 @@
  "regression_risk": "Low: one exception in one rule, and nothing blocks",
  "interface_change": "NONE",
  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
- "request_ref": "APR-ENF-039; discovery/public-endpoint-rule-pack.md, decision H1"
+ "request_ref": "APR-ENF-039; discovery/public-endpoint-rule-pack.md, decision H1",
+ "evidence": [
+  {
+   "kind": "command_output",
+   "ref": "discovery/registers/evidence/TASK-ENF-041-rule-report.md, made at cae45a4",
+   "environment": "local",
+   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-041-rule-results.md"
+  }
+ ]
 }
