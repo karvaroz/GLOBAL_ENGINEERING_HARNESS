@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 5.1.0
+version: 6.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-134]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-134, decision-log D-142]
 supersedes: []
 ---
 
@@ -230,20 +230,31 @@ In a connected project, the results of the rules decide whether a change may be 
 - **Findings of a check that only reports.** For each finding that is new, or that is in a file that the change adds or alters and has no answer yet, a reviewer who is not the author says whether it is a breach. A breach is FAILED. Until each has an answer, the change is not merged.
 - **Work that may go first.** Work that GOV-EXC-008 allows before other work, or while a secret is exposed or authorization is missing, is stopped by breaches that the change itself adds, and not by the old ones.
 - **When it is due.** Results due before work starts, before design approval, during the run or before done are needed for the merge. So are those due before a report is accepted, when the change contains that report. Results due before a release, on a schedule or before an incident closes are listed as due later. A known breach stops the merge whenever it is due. The same table decides whether a later step, for example a release, may happen, with the results due at that step.
-- **Also needed for a merge:** a valid approval that covers every changed file, apart from the result records of GOV-DOD-011 (GOV-AUTH-004); an independent review with the outcome APPROVE that covers the application files as they are now (GOV-AUTH-011, CQ-REVIEW-008); and an answer to every open point of the report of applicable rules (GOV-DOD-009).
+- **Also needed for a merge:** a valid approval that covers every changed file, apart from the result records of GOV-DOD-011 (GOV-AUTH-004); an independent review with the outcome APPROVE that covers the application files as they are now (GOV-AUTH-011, CQ-REVIEW-008); an answer to every open point of the report of applicable rules (GOV-DOD-009); when the change adds, alters or removes the check plan (GOV-DOD-011), the owner's approval of that change to the plan, as "Check plan" in GOV-DOD-011 describes it; and, for each watched file that the change adds, alters or removes, the answer of a reviewer who is not the author, for that file as it is now, that this hides no failure and weakens no test or check. Watched files are the check plan, the tests and their configuration, the scripts that the plan runs, and the workflow that runs the checks. The command lists them. When it is unclear whether a file is watched, it is.
 - **Lists.** DEVIATION_RECORDED is listed by rule ID like the other results of GOV-DOD-008. Listed parts without an answer may be given as a number with a link.
 
 - **Concepts:** C063
 - **Sources:** docs/design/complete-standards-enforcement.md §7; discovery/verdict-pack.md
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** A new run of `rule_verdict.py` on the commit under review gives the outcome that the task and the pull request state.
+- **Verification:** A new run of `rule_verdict.py` on the last commit of the change, with the folder of the run for that commit (GOV-DOD-011), gives the outcome that the task and the pull request state.
 - **Enforceability:** E-DET
 - **Checks:** CHK-RULE-VERDICT
 
 ### GOV-DOD-011 · MUST
 
-In a connected project, a result counts only when `kb/tools/rule_verdict.py` can trace it to a stored check run, a reviewer's answer, the owner's answer, a waiver or the baseline. The command works out all results. Its output is stored unchanged as the results file of GOV-DOD-008.
+In a connected project, a result counts only when `kb/tools/rule_verdict.py` can trace it to a check or test of the same run, a reviewer's answer, the owner's answer, a waiver or the baseline. A stored check run never counts for PASSED. A FAILED or an open finding in it keeps counting. The command works out all results. Its output is stored unchanged as the results file of GOV-DOD-008.
+
+**Checks and tests: the same run**
+
+- **Same run.** PASSED of a check or test counts only when it comes from the same run: one run of the project's own workflow for the harness, on the commit that is judged. Either the command ran the check itself, or another job of that run handed over the outcome in the run folder. PASSED from anywhere else counts for nothing, also when it is stored in the repository.
+- **Nothing usable.** The part is NOT_RUN when the run does not contain the check, when its job did not finish, or when the folder or the outcome is missing, unreadable or for another commit. A FAILED for this commit counts even then, when a check of the run or a pair of the plan gave it.
+- **Code of the project.** This includes its dependencies, its scripts, and configuration that runs as code. A job that runs any of it answers only the proof "executed test", and only with the pairs of rule and test case in the check plan that counts. Anything else that it hands over is refused and listed. The command knows the job from the workflow run, never from what the job wrote.
+- **Check plan.** The plan is `docs/registers/check-plan.json`. The owner approves it in a record (K088) whose `conditions` contain a line of its own that is exactly `check-plan sha256:<64 lower-case hex digits>`: the SHA-256 of the file as git stores it. For the removal of the plan, the line is exactly `check-plan removed`, and the record is valid now, names a task of the change, and its approver is not an author of the change. A plan that the change leaves as it is counts when that record is on the base branch and was valid when the plan or the record, whichever came later, was merged. A plan that the change adds or alters counts when the record is valid now, names a task of the change, and its approver is not an author of the change. Otherwise the approved plan of the base branch counts. Where there is none, every executed test is NOT_RUN.
+- **Which files a test covers.** A passed test answers for an application file only when a reviewer who is not the author has confirmed, for that file and that test as they are now, that the test shows the rule there. The confirmation names the file that holds the test. For every other file, the part is NOT_RUN. Where a part has no file, the confirmation is for the whole change or project. A confirmation given in a merged change also counts for the project status while the file and the test stay the same; it is not a result. A failed test counts for every file to which the rule applies.
+- **Project status.** Here the same run is one on the main branch, on the commit that the status names. Its checks and tests replace those of earlier changes.
+- **Run folder.** The results file names the run and the SHA-256 of its folder, so that a reviewer can repeat the verdict with it. The folder is kept for 90 days, or for less where the host keeps it for less; after that a verdict needs a new run. A results file is never an input of the command. The merge rests on the run for the last commit of the change, and only until the first end date of anything that the run used.
+- **Preview.** Without the folder of such a run, the output of the command is a preview, and says so. It decides no merge and no later step, and gives no project status. When the platform cannot run the workflow, CQ-REVIEW-010 applies: the change may be merged only with the owner's waiver for that change and commit. The waiver stands in only for the missing run. The results stay NOT_RUN, and a FAILED, an open finding, a missing approval or a missing review still stops the merge. Where these rules ask for a run or an output of `rule_verdict.py`, they mean one with that folder.
 
 **Who may say what**
 
@@ -253,17 +264,18 @@ In a connected project, a result counts only when `kb/tools/rule_verdict.py` can
 **What a result belongs to**
 
 - It says whether it covers one change or the whole project, its commit, and the application files it covers (GOV-DOD-007), with their hashes. Harness records are not application files.
-- It keeps a hash of what it used from each record, and the version of its rule, map row, pass condition (K058), trigger patterns, conventions and check. From a task record it uses only what describes the work, not its state, evidence, review or verdict.
+- It keeps a hash of what it used from each record, and the version of its rule, map row, pass condition (K058), trigger patterns, conventions and check. For a check or test of the same run, the command works out the commit, the hashes and the versions itself. From a task record it uses only what describes the work, not its state, evidence, review or verdict.
 
 **How long it counts**
 
+- PASSED of a check or test counts only for the run it comes from, and no longer than the time that K100 gives for outside data, counted from the start of that run. The points on files and on the whole project are about answers of a reviewer or the owner.
 - A result for a change counts for each file it covers while that file stays the same. A result that covers all application files ends when any of them changes. A commit that changes only other records keeps results, and so does a squash merge that leaves the same application files.
 - A result for the whole project counts until a change raises its rule again. It stays current after that change only when the change has its own result for the rule: PASSED, or a confirmed NOT_APPLICABLE or deviation. A result for a change never creates one for the project. A confirmed deviation for the whole project also answers later changes, until the date on which it is looked at again; then it is NOT_RUN.
 - Every result ends when something that it used is different, or when its expiry date has passed. A result that depends on outside data expires after the time that K100 gives. An ended result is NOT_RUN.
 
 **What never goes away by itself**
 
-- FAILED does not end like the others. It ends only when the check that found it passes on the current files, or when a reviewer who is not the author records that it is fixed or was wrong, with evidence. The command lists every FAILED result that ended as wrong. A breach recorded in an earlier commit of the change still counts.
+- FAILED does not end like the others. It ends only when the check or test that found it passes on the current files in the run for the commit that is judged, or when a reviewer who is not the author records that it is fixed or was wrong, with evidence. The command lists every FAILED result that ended as wrong. A breach recorded in an earlier commit of the change still counts.
 - A record that cannot be read, or that another record names and that is missing, stops the merge. So does a change that removes a record of an open breach from the main branch. No error leads to a better result.
 
 The results of GOV-DOD-010, 011 and 012 come from the command's own run, not from a stored result.
@@ -272,7 +284,7 @@ The results of GOV-DOD-010, 011 and 012 come from the command's own run, not fro
 - **Sources:** docs/design/complete-standards-enforcement.md §7; discovery/verdict-pack.md
 - **Origin:** decision
 - **Status:** approved
-- **Verification:** A new run of `rule_verdict.py` on the commit under review gives the same results as the stored file, and each result other than NOT_RUN names the record it comes from.
+- **Verification:** A new run of `rule_verdict.py` on the commit that the stored file names, with the run folder, the harness version and the date that it names, gives the same results, and each result other than NOT_RUN names the record or the outcome it comes from.
 - **Enforceability:** E-DET
 - **Checks:** CHK-RULE-VERDICT
 

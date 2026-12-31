@@ -25,7 +25,11 @@
     "dist/adapters/",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-026.json",
+    "discovery/registers/approvals/APR-ENF-032.json",
+    "discovery/registers/approvals/APR-ENF-033.json"
   ],
   "proposed_solution": "Apply texts T1 to T9 of discovery/same-run-results-pack.md word for word, as approved in APR-ENF-029; raise the version of K014 (MAJOR) and K100 (PATCH); write into the CHK-RULE-VERDICT row of K100 that the command is more lenient than the rule until TASK-ENF-028; generate the index and the adapters again.",
   "deliverables": [
@@ -47,10 +51,114 @@
     "A changed rule ends stored results that used it; no project is connected yet"
   ],
   "regression_risk": "Low: no project is connected",
-  "work_status": "NOT_STARTED",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-029",
   "owner": "implementing agent",
   "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a, after the approval of the texts)"
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a, after the approval of the texts)",
+  "approval_id": "APR-ENF-032",
+  "authors": [
+    "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+    "design session (dreamy-elbakyan-ec2342), 2026-12-31"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-026-rule-report.md, made at 06968d4",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-026-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of K014 and rule-mechanisms.csv with the approved pack, 2026-12-31",
+      "environment": "local",
+      "description": "Texts T1 to T9 put into the version at 68b3b57 give the changed files, apart from version, date and source of K014; the hash of the approved section equals APR-ENF-029"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at a689496, 2026-12-31",
+      "environment": "local",
+      "description": "28 pass, 0 fail, 3 warnings; one is the decision number, which is given at the merge"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub checks of pull request 37 at a689496",
+      "environment": "test",
+      "description": "kb-check and GitGuardian: success"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e89b3f: the reviewer's own program finds T1 to T9 equal to the proposal; kb_check.py passes at a689496; D-144 names the approval of the texts"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-029, 032 and 033; DESIGN-ENF-003 (APR-ENF-027) and DESIGN-SAMERUN-001; D-144"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 02f35f4, bb2b6d8 and 1e89b3f: general pass approve, security pass approve"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e89b3f: verified with the reviewer's own comparison and own run of the rule report"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 37 at a689496; the author ran kb_check.py there: 28 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 02f35f4: no program, workflow or permission changes; apart from the approved texts, only version, date and source differ in K014"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 02f35f4: the texts only make the rules stricter; the one relaxation, the outage waiver, was approved as S5 (APR-ENF-029)"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 1e89b3f: Gitleaks found no leaks; at 02f35f4: no private project name, and only the approver is named, in dated records"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K014, K100, plan and requirements table. The README needs no change: the number of rules is the same"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-144; this record; evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-144, rows \"Command\", \"Left for later\" and \"Open for the owner\"; the plan also says that the order of work of TASK-ENF-031 has to be corrected"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-026-rule-results.md. Independent AI reviewer, separate read-only session, at 02f35f4 and 1e89b3f: all results confirmed: one PASSED, 62 NOT_APPLICABLE; auth was ruled out by the owner (APR-ENF-033). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-026-rule-report.md. Independent AI reviewer, separate read-only session, at 1e89b3f: reproduced; its open points are answered in the results file"
+    }
+  ],
+  "evidence_level": "VERIFIED_LOCAL",
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 02f35f4, bb2b6d8 and 1e89b3f)"
+  ]
 }

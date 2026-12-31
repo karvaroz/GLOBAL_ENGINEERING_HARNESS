@@ -2670,6 +2670,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the counts in the plan (starter commit a73a6d3, harness commit 68b3b57). No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, the starter |
 
+## D-144 — A passed check or test counts only from the same run: texts applied (2026-12-31)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/same-run-results-pack.md` (DESIGN-SAMERUN-001, APR-ENF-029), `TASK-ENF-026` · **Decision:** "Approve TASK-ENF-026", with the line "Until 31 Jan 2027: apply the approved rule texts, once pull request 34 is merged", recorded as APR-ENF-032. Pull request 34 was merged first (D-141).
+
+| Item | Done |
+|---|---|
+| Rules | GOV-DOD-010 and 011 have the approved texts T1 to T8, word for word. The review question of GOV-DOD-011 has T9. No rule is added |
+| Comparison | A program put the nine approved texts into the version before the change; the result equals the changed files, apart from version, date and source |
+| Who is affected | Connected projects only, and there is none. This repository stays under GOV-DOD-008 |
+| Command | Not changed. Until TASK-ENF-028 it is more lenient than the rules, because it still counts a stored PASSED. K100 says so, and nothing requires the command |
+| Left for later | The "Connect" step of K080 does not name the workflow, the check plan and the checks that have to exist before the connection date. The plan has it as a condition of TASK-ENF-031 |
+| Open for the owner | GOV-DOD-011 now says "A results file is never an input of the command", but the command reads the stored output of the first project status to compare it with the baseline (D-141). Proposed by the reviewer, not approved: "One exception: the command compares the stored output of the first project status with the baseline file (GOV-EXC-008); it takes no result from it." To settle before TASK-ENF-028 |
+| Review | Independent, read-only, at 02f35f4: general and security pass approved, five smaller points. Three are corrected, one is the open point above, and the number of this decision comes at the merge |
+| Evidence basis (AI-INSTR-004) | `observed` for the problem (D-140: a made-up stored run gives a false "may merge"). No trial ran |
+| Versions | K014 6.0.0 (MAJOR), K100 2.33.1 (PATCH) |
+
 ## D-145 — The starter is assessed; two defects fixed, known problems listed, not connected (2026-12-31)
 
 | Item | Decision |
