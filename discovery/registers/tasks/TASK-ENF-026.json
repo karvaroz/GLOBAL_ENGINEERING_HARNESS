@@ -28,8 +28,8 @@
     "discovery/decision-log.md",
     "discovery/registers/evidence/",
     "discovery/registers/tasks/TASK-ENF-026.json",
-    "discovery/registers/approvals/APR-ENF-030.json",
-    "discovery/registers/approvals/APR-ENF-031.json"
+    "discovery/registers/approvals/APR-ENF-032.json",
+    "discovery/registers/approvals/APR-ENF-033.json"
   ],
   "proposed_solution": "Apply texts T1 to T9 of discovery/same-run-results-pack.md word for word, as approved in APR-ENF-029; raise the version of K014 (MAJOR) and K100 (PATCH); write into the CHK-RULE-VERDICT row of K100 that the command is more lenient than the rule until TASK-ENF-028; generate the index and the adapters again.",
   "deliverables": [
@@ -57,7 +57,7 @@
   "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
   "interface_change": "NONE",
   "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a, after the approval of the texts)",
-  "approval_id": "APR-ENF-030",
+  "approval_id": "APR-ENF-032",
   "authors": [
     "design session (dreamy-elbakyan-ec2342), 2026-12-31"
   ],
