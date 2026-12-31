@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "check-plan.schema.json",
   "title": "Check plan of a connected project (K120)",
-  "description": "docs/registers/check-plan.json: which of its own checks and tests a project runs, and which rule each named test case shows (GOV-DOD-011, \"Check plan\"). It counts only with the owner's approval of its SHA-256. What this format cannot say, run_checks.py checks: unique names, rules whose map row names the proof \"executed test\", no line for a shell, and no credential. The run folder has its format in $defs/run.",
+  "description": "docs/registers/check-plan.json: which of its own checks and tests a project runs, and which rule each named test case shows (GOV-DOD-011, \"Check plan\"). It counts only with the owner's approval of its SHA-256. What this format cannot say, run_checks.py checks: unique names, rules whose map row names the proof \"executed test\", no line for a shell, and no credential as far as usual names and known patterns show it. The run folder has its format in $defs/run.",
   "x-kb-id": "K120",
   "x-sources": [
     "docs/design/check-runs-and-production-assurance.md §4",
@@ -30,8 +30,8 @@
     },
     "name": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-      "description": "Lower case, so it is never the ID of a harness check"
+      "pattern": "^(?!.{101})[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "description": "Lower case, so it is never the ID of a harness check; at most 100 characters, because the stored output is named after it"
     },
     "path": {
       "type": "string",
@@ -90,7 +90,7 @@
         },
         "report": {
           "$ref": "#/$defs/path",
-          "description": "The test report in JUnit XML that the command writes in every run. git ignores it or does not know it"
+          "description": "The test report in JUnit XML that the command writes in every run. It must not be there before the run. git ignores it or does not know it"
         },
         "tests": {
           "type": "array",
@@ -109,6 +109,10 @@
               "name": {
                 "$ref": "#/$defs/text",
                 "description": "The attribute \"name\" of the test in the report, letter for letter"
+              },
+              "classname": {
+                "$ref": "#/$defs/text",
+                "description": "The attribute \"classname\" of that test, letter for letter. Without it, any test of that name counts, also one in another file"
               }
             }
           }
@@ -158,7 +162,7 @@
             "type": "string",
             "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
           },
-          "description": "Names of the environment variables that the command gets; it gets no other, so PATH and HOME are named too. Never one that holds a credential"
+          "description": "Names of the environment variables that the command gets; it gets no other, so PATH and HOME are named too. Never one that holds a credential; only usual names are recognized"
         }
       }
     },

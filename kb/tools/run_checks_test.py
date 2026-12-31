@@ -72,8 +72,13 @@ class Case:
         with open(os.path.join(p.root, 'do', name), 'w') as f:
             f.write(write + body)
 
-    def run(self, p, base='main', now=NOW, **more):
-        folder = self.path('out')
+    def run(self, p, base='main', now=NOW, keep=False, **more):
+        """One run, as in a fresh checkout: without the reports of the run before, unless `keep`."""
+        folder, reports = self.path('out'), os.path.join(p.root, 'out')
+        for name in [] if keep or not os.path.isdir(reports) else os.listdir(reports):
+            path = os.path.join(reports, name)
+            if name.endswith('.xml'):
+                (os.rmdir if os.path.isdir(path) and not os.path.islink(path) else os.remove)(path)
         code, o, message = rc.run(p.root, folder, base, now=now, **more)
         self.last = folder
         if o and not rv.valid(o, rv.schema(rc.SCHEMA)['$defs']['run'], rc.SCHEMA):
@@ -116,6 +121,14 @@ def unchanged_plan(c):
     bad = plan(entry(), entry('more', proves=None))
     o = c.which('an approved plan on the main branch that is not valid', c.project(bad), 'none', False, 1)
     c.expect('the problem is named', o['plan']['problems'], ['a test case is named more than once'])
+    p = c.project(plan())
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{REG}/tasks/TASK-000.json': t.task(id='TASK-000', authors=['x'], author='x, ' + OWNER)})
+    p.git('checkout', '-q', '-b', 'next')
+    c.which('on the main branch, the approver is an author of the task', p, 'none', False, 1)
+    p = c.project(plan())
+    p.commit({f'{REG}/tasks/TASK-000.json': t.task(id='TASK-000', authors=['earlier author', OWNER])})
+    c.which('the change names the approver as an author of the old task', p, 'main branch', False, 0, [('unit', True)])
     p = c.project(plan())
     p.commit({APP: None})
     p.commit({f'{REG}/approvals/APR-000.json': None})
@@ -182,6 +195,14 @@ def f10_changed_plan(c):
     c.expect('its approval is named', (o['plan']['approval_id'], o['plan']['sha256']), ('APR-001', t.files_hash(new)))
     c.which('F10, without one', changed(plan(), new), 'main branch', True, 1, old_only)
     c.which('F10, the hash in a sentence', changed(plan(), new, t.approval('APR-001', [TASK], 'I looked at ' + line(new))), 'main branch', True, 1, old_only)
+    p = changed(plan(), new)
+    o = c.which('F10, the plan that counts is named', p, 'main branch', True, 1, old_only)
+    c.expect('by its own hash', (o['plan']['approval_id'], o['plan']['sha256']), ('APR-000', t.files_hash(plan())))
+    p = c.project(plan())
+    p.git('checkout', '-q', 'main')
+    p.commit({rc.PLAN: None})
+    p.git('checkout', '-q', 'work')
+    c.which('the main branch has moved on since', p, 'main branch', False, 0, [('unit', True)])
     o = c.which('F10, no plan at all', c.project(), 'none', False, 1)
     c.expect('that is not a problem of a plan', (o['plan']['problems'], o['plan']['reason']), ([], 'the main branch has no check plan'))
     c.which('the first plan, with an approval', changed(None, new, ok()), 'this change', False, 0, both)
@@ -268,18 +289,24 @@ def f11_plan_rules(c):
     c.expect('a rule that also needs a test', 'SEC-AUTHZ-005' in rules)
     c.expect('a recommended rule with a test', any(r['rule_id'] in rules for r in rc.rr.load_policy('SHOULD')[2]))
     wrong('test cases without a report', 'need a report', entry(report=None))
+    wrong('test cases without a report and without a rule', 'need a report', entry(report=None, proves=None))
+    wrong('a very long id', 'format', entry('a' * 101))
     wrong('the same id twice', 'the same id', entry(), entry(**two))
     wrong('the same test case twice', 'more than once', entry(), entry('b', proves=None))
     wrong('F20, production', 'format', entry(environment='production'))
-    for name in ('SERVICE_TOKEN', 'my_secret', 'API_KEY', 'DB_PASSWORD', 'DB_PASS', 'GITHUB_PAT', 'NPM_AUTH', 'SENTRY_DSN', 'SESSION_COOKIE', 'CREDENTIALS'):
+    for name in ('SERVICE_TOKEN', 'my_secret', 'API_KEY', 'DB_PASSWORD', 'DB_PASS', 'GITHUB_PAT', 'NPM_AUTH', 'SENTRY_DSN', 'SESSION_COOKIE', 'CREDENTIALS', 'MYSQL_PWD', 'SSHPASS', 'PGPASS', 'CI_JOB_JWT', 'BEARER'):
         wrong(f'F20, the variable {name}', 'credential', entry(variables=[name]))
-    for more in ([SECRET], ['--token=abc'], ['--api-key', 'abc'], ['PASSWORD=abc'], ['postgres://me:word@host/db'], ['--db-password', 'abc']):
+    for more in ([SECRET], ['--token=abc'], ['--api-key', 'abc'], ['PASSWORD=abc'], ['postgres://me:word@host/db'], ['--db-password', 'abc'], ['--db-pass', 'abc'], ['db.pass=abc'], ['SECRET_KEY=abc'], ['DB_PASS=abc'], ['GITHUB_PAT=abc'], ['MYSQL_PWD=abc'],
+                 ['--key', 'abc'], ['--access-key=abc'], ['--auth', 'abc'], ['-Dsonar.token=abc'], ['passphrase: abc'], ['-H', 'Authorization: Bearer abcdef'], ['https://host/?api_key=abc']):
         wrong(f'F20, the argument {more[0][:12]}', 'credential', entry(command=['x', *more]))
-    for good in (['PATH', 'HOME', 'NODE_ENV', 'PATTERN', 'COMPASS', 'AUTHOR'],):
+    for good in (['PATH', 'HOME', 'NODE_ENV', 'PATTERN', 'COMPASS', 'AUTHOR', 'PWD', 'KEYBOARD'],):
         c.expect('variables that hold no credential', problems(plan(entry(variables=good))), [])
-    for line_ in (['bash', '-c', 'x'], ['/bin/sh', '-ec', 'x'], ['env', 'bash', '-cx', 'x'], ['bash', '-o', 'pipefail', '-c', 'x'], ['npx', '-c', 'x'], ['npx', '--yes', '--call', 'x'], ['npm', 'exec', '--call=x'], ['npm', 'exec', '-c', 'x']):
+    for line_ in (['bash', '-c', 'x'], ['/bin/sh', '-ec', 'x'], ['env', 'bash', '-cx', 'x'], ['bash', '-o', 'pipefail', '-c', 'x'], ['npx', '-c', 'x'], ['npx', '--yes', '--call', 'x'], ['npm', 'exec', '--call=x'], ['npm', 'exec', '-c', 'x'], ['npx', '-p', 'a', '-c', 'x'], ['npx', '--package', 'a', '-c', 'x'],
+                  ['npm', '--prefix', 'a', 'exec', '-c', 'x'], ['pnpm', '-c', 'exec', 'a && b'], ['pnpm', '--dir', 'a', 'dlx', '--shell-mode', 'x'], ['env', '-S', 'bash -c x'], ['env', '-u', 'A', '--split-string=x'],
+                  ['bash', '-eo', 'pipefail', '-c', 'x'], ['bash', '--rcfile', 'f', '-c', 'x'], ['bash', '-p', '-c', 'x']):
         wrong(f'a line for a shell: {line_}', 'shell', entry(command=line_))
-    for good in (['bash', 'scripts/test.sh'], ['npx', 'vitest', 'run', '-c', 'vitest.config.ts'], ['npm', 'run', 'test', '--', '-c', 'x'], ['x', '--token', '--other'], ['x', '-t', 'refuses an old token'], ['./sh.py', '-c']):
+    for good in (['bash', 'scripts/test.sh'], ['npx', 'vitest', 'run', '-c', 'vitest.config.ts'], ['npm', 'run', 'test', '--', '-c', 'x'], ['x', '--token', '--other'], ['x', '-t', 'refuses an old token'], ['./sh.py', '-c'], ['bash', 'test.sh', '-c', 'x'], ['bash', 'scripts/run.sh', '-ci'], ['bash', '--', '-c', 'x'],
+                 ['npm', 'test', '-c', 'x'], ['npx', '--', 'vitest', '-c', 'x'], ['npm', 'exec', 'vitest', '-c', 'x'], ['env', 'A=b', 'prog', '-S'], ['npx', 'vitest', '--outputFile=out/unit.xml', 'http://localhost:3000']):
         c.expect(f'a command: {good}', problems(plan(entry(command=good))), [])
     for what, data in (('not JSON', b'{'), ('a key twice', b'{"entries": [], "entries": []}'), ('not UTF-8', b'\xff'), ('nested too deep', b'[' * 200000)):
         c.expect(what, rc.read_plan(data, rules), ([], ['it cannot be read as JSON']))
@@ -314,6 +341,7 @@ def results(c):
             ('F12, renamed', [('one more', ''), ('One', '')], '', 'NOT_RUN', 'not in the report'),
             ('F12, no test ran', [], '', 'NOT_RUN', 'not in the report'),
             ('it passed after it failed', [('one', '<flakyFailure/>')], '', 'FAILED', 'failed'),
+            ('it holds something that is not known', [('one', '<timeout/>')], '', 'INCONCLUSIVE', 'not known'),
             ('another test failed', [('one', ''), ('two', fail)], 'sys.exit(1)', 'INCONCLUSIVE', 'exit code is 1'),
             ('another test failed, and the exit code is 0', [('one', ''), ('two', fail)], '', 'PASSED', '')):
         c.does(p, body, report_of(*tests))
@@ -326,6 +354,12 @@ def results(c):
     c.does(p, 'sys.exit(3)')
     o = c.test('only the command failed', p, 'INCONCLUSIVE', 'exit code is 3')
     c.expect('the command failed', (o['entries'][0]['result'], o['entries'][0]['reason']), ('FAILED', 'exit code 3'))
+    p = c.project(plan(entry(tests=[{'test_case': 'TC-ONE', 'name': 'one', 'classname': 'a.test'}])))
+    for what, classes, result in (('the file is right', 'a.test', 'PASSED'), ('another file has a test of that name', 'b.test', 'NOT_RUN')):
+        c.does(p, report=f'<testsuite><testcase classname="{classes}" name="one"/></testsuite>')
+        c.test('classname, ' + what, p, result)
+    c.does(p, report=report_of(('one', '')))
+    c.test('classname, the report has none', p, 'NOT_RUN')
 
 
 @case
@@ -334,26 +368,41 @@ def f12_report(c):
     report = os.path.join(p.root, 'out', 'unit.xml')
     c.does(p, report=None)
     c.test('F12, no report', p, 'INCONCLUSIVE', 'wrote no report')
+    # a report that was there before says nothing, also when the command alters its times or writes a new one
+    old = "import shutil; open('out/ran', 'w')\n"
+    for what, body, written in (('is left', '', None), ('gets another mode', "os.chmod('out/unit.xml', 0o600)", None), ('gets a new time', "os.utime('out/unit.xml')", None),
+                                ('is moved away and back', "os.rename('out/unit.xml', 'out/a'); os.rename('out/a', 'out/unit.xml')", None), ('is written again', '', OK)):
+        c.does(p, old + body, written)
+        with open(report, 'w') as f:
+            f.write(OK)
+        o = c.test(f'F12, an old report {what}', p, 'INCONCLUSIVE', 'there already', keep=True)
+        c.expect('the command is not started', (o['entries'][0]['result'], o['entries'][0]['exit_code'], os.path.exists(os.path.join(p.root, 'out', 'ran'))), ('INCONCLUSIVE', None, False))
     with open(report, 'w') as f:
-        f.write(OK)
-    c.test('F12, only an old report', p, 'INCONCLUSIVE', 'before this run')
-    c.does(p, "os.remove('out/unit.xml')", None)
+        f.write(report_of(('one', '<failure/>')))
+    c.test('F12, an old report with a failure', p, 'INCONCLUSIVE', 'there already', keep=True)
+    os.remove(report)
+    os.symlink('nothing', report)
+    c.test('F12, a link that leads nowhere', p, 'INCONCLUSIVE', 'there already', keep=True)
+    os.remove(report)
+    q = c.project(plan(entry(), entry('more', report='out/unit.xml', tests=[{'test_case': 'TC-TWO', 'name': 'one'}], proves=None)))
+    c.does(q, report=None, name='more')
+    o = c.test('F12, two entries with the same report', q, 'PASSED', code=1)
+    c.expect('the second one gets nothing from it', o['entries'][1]['tests'][0]['result'], 'INCONCLUSIVE')
+    c.does(p, "os.remove('out/unit.xml')")
     c.test('F12, the report is deleted', p, 'INCONCLUSIVE', 'wrote no report')
     c.does(p)
-    c.test('the same report, written again', p, 'PASSED')
-    c.test('and once more', p, 'PASSED')
+    c.test('a new report', p, 'PASSED')
     outside = c.path('elsewhere.xml')
     with open(outside, 'w') as f:
         f.write(OK)
     c.does(p, f"os.remove('out/unit.xml'); os.symlink({outside!r}, 'out/unit.xml')")
     c.test('a link to a file outside', p, 'INCONCLUSIVE', 'outside the project')
-    c.does(p, "os.remove('out/unit.xml'); open('out/b.xml', 'w').write(" + repr(OK) + "); os.symlink('b.xml', 'out/unit.xml')", None)
+    c.does(p, "open('out/b.xml', 'w').write(" + repr(OK) + "); os.symlink('b.xml', 'out/unit.xml')", None)
     c.test('a link to a file inside', p, 'INCONCLUSIVE', 'cannot be read')
-    c.does(p, "os.remove('out/unit.xml'); os.mkfifo('out/unit.xml')", None)
+    c.does(p, "os.mkfifo('out/unit.xml')", None)
     c.test('a pipe', p, 'INCONCLUSIVE', 'cannot be read')
-    c.does(p, "os.remove('out/unit.xml'); os.mkdir('out/unit.xml')", None)
+    c.does(p, "os.mkdir('out/unit.xml')", None)
     c.test('a folder', p, 'INCONCLUSIVE', 'cannot be read')
-    os.rmdir(report)
     c.does(p, "open('out/unit.xml', 'w').truncate(20_000_001)", None)
     c.test('a very large file', p, 'INCONCLUSIVE', 'too large')
     c.does(p, report='<testsuite><testcase name="one"/>')
@@ -375,11 +424,15 @@ def report_as_untrusted_input(c):
     refused('an unknown encoding', b'<?xml version="1.0" encoding="x-none"?><testsuite/>', 'well-formed')
     refused('an attribute twice', b'<testsuite><testcase name="a" name="one"/></testsuite>', 'well-formed')
     refused('nothing', b'', 'well-formed')
-    read = lambda inner: rc.read_report(f'<testsuites xmlns:x="u"><testsuite>{inner}</testsuite></testsuites>'.encode())
+    read = lambda inner: [(name, state) for name, _, state in rc.read_report(f'<testsuites xmlns:x="u"><testsuite>{inner}</testsuite></testsuites>'.encode())]
     for what, inner, seen in (
             ('attributes that say passed', '<testcase name="one" status="run" result="completed"/><testcase name="b" status="Passed"/>', [('one', 'passed'), ('b', 'passed')]),
             ('attributes that say failed', '<testcase name="one" status="failed"/><testcase name="b" result="error"/>', [('one', 'failed'), ('b', 'failed')]),
             ('attributes that say it did not run', '<testcase name="one" status="notrun"/><testcase name="b" result="suppressed"/>', [('one', 'skipped'), ('b', 'skipped')]),
+            ('attributes that say skipped', '<testcase name="one" status="skipped"/><testcase name="b" result="disabled"/>', [('one', 'skipped'), ('b', 'skipped')]),
+            ('attributes that say two things', '<testcase name="one" status="failed" result="completed"/>', [('one', 'failed')]),
+            ('something that is not known', '<testcase name="one"><timeout/></testcase><testcase name="b"><timeout/><failure/></testcase>', [('one', 'unclear'), ('b', 'failed')]),
+            ('properties', '<testcase name="one"><properties><property name="a" value="b"/></properties></testcase>', [('one', 'passed')]),
             ('failed and skipped', '<testcase name="one"><failure/><skipped/></testcase><testcase name="b"><skipped/><error/></testcase>', [('one', 'failed'), ('b', 'failed')]),
             ('with a prefix', '<x:testcase name="one"><x:failure/></x:testcase>', [('one', 'failed')]),
             ('printed text', '<testcase name="one"><system-out>failure</system-out><system-err>x</system-err></testcase>', [('one', 'passed')]),
@@ -401,11 +454,21 @@ def f13_time_and_leftovers(c):
     c.does(p, child + 'time.sleep(60)')
     o = c.test('F13, it hangs', p, 'INCONCLUSIVE', 'stopped after 1 seconds')
     c.expect('the command was stopped', (o['entries'][0]['result'], o['entries'][0]['exit_code']), ('INCONCLUSIVE', None))
+    c.expect('how long it took', (1 <= o['entries'][0]['seconds'] < 15, o['started_at'] < o['ended_at']), (True, True))
     c.expect('what it started is stopped too', alive(pid()), False)
     c.does(p, child)
     c.test('it leaves a program running', p, 'PASSED')
     c.expect('that program is stopped', alive(pid()), False)
     c.expect('neither waits for the program', time.monotonic() - began < 15)
+    kill, rc.KILL_TIME = os.killpg, 0.2
+
+    def forbidden(*_):
+        raise PermissionError
+    os.killpg = forbidden
+    c.does(p, "open('out/pid', 'w').write(str(os.getpid())); os.close(1); os.close(2); time.sleep(60)")
+    c.test('it hangs and cannot be killed', p, 'INCONCLUSIVE', 'could not be killed')
+    os.killpg = kill
+    os.kill(pid(), 9)
     p = c.project(plan())
     c.does(p, child + 'time.sleep(60)')
     o = subprocess.Popen([sys.executable, '-I', RUNNER, p.root, '--base', 'main', '--output', c.path('out')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -572,6 +635,7 @@ def output_folder(c):
     tree = c.path('tree')
     p.git('worktree', 'add', '-q', '-b', 'other', tree)
     refused('the main checkout, from a linked worktree', os.path.join(p.root, 'x'), 'outside', tree)
+    refused('another linked worktree', os.path.join(tree, 'x'), 'outside')
     c.expect('beside a linked worktree', rc.run(tree, c.path('new'), 'main', now=NOW)[0], 1)
 
 
@@ -593,6 +657,29 @@ def repositories_that_cannot_be_judged(c):
         os.mkdir(closed, 0)
         refused('a folder that git cannot open', p, 'git ls-files')
         os.rmdir(closed)
+    q = c.project(plan())
+    lib = os.path.join(q.root, 'lib')
+    subprocess.run(['git', '-c', 'protocol.file.allow=always', 'clone', '-q', p.root, lib], check=True, capture_output=True)
+    q.commit({'.gitmodules': '[submodule "lib"]\n\tpath = lib\n\turl = x\n'})
+    c.test('a submodule', q, 'PASSED')
+    c.does(q, f"open('lib/{APP}', 'a').write('x')")
+    c.test('the command changes a file in a submodule', q, 'INCONCLUSIVE', '`lib` is not as in the commit')
+    c.does(q)
+    refused('a changed file in a submodule', q, 'not committed')
+    subprocess.run(['git', '-C', lib, 'checkout', '-q', '.'], check=True)
+    c.does(q, "open('lib/new.txt', 'w').write('x')")
+    c.test('the command makes a new file in a submodule', q, 'PASSED')
+    refused('a new file in a submodule', q, 'not committed')
+    before, rc.rr.TIME_LIMIT = rc.rr.TIME_LIMIT, 0.001
+    refused('it takes too long', p, 'time limit')
+    rc.rr.TIME_LIMIT = before
+    before = rc.tested_rules
+
+    def broken():
+        raise ValueError(SECRET)
+    rc.tested_rules = broken
+    c.expect('a fault of the program: only its kind is said', c.run(p), (2, None, 'unexpected ValueError'))
+    rc.tested_rules = before
     p.git('sparse-checkout', 'set', '--no-cone', '/*', '!/' + APP)
     c.expect('a sparse checkout leaves the file out', os.path.exists(os.path.join(p.root, APP)), False)
     c.test('a sparse checkout', p, 'PASSED')
@@ -614,9 +701,12 @@ def command_line(c):
     call = lambda *args: subprocess.run([sys.executable, '-I', RUNNER, *args], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     r = call(p.root, '--base', 'main', '--output', c.path('out'))
     c.expect('it prints the outcomes', (r.returncode, '**Not a verdict.**' in r.stdout, re.search(r'\| unit +\| TC-ONE +\| PASSED +\| yes ', r.stdout) is not None), (0, True, True))
-    p.commit({rc.PLAN: plan(entry(time_limit=9))})
+    p.commit({rc.PLAN: plan(entry(time_limit=9, report='out/other.xml'))})
+    os.remove(os.path.join(p.root, 'out', 'unit.xml'))
     r = call(p.root, '--base', 'main', '--output', c.path('out'))
-    c.expect('it says that the plan stops the change', (r.returncode, 'stops this change' in r.stdout), (1, True))
+    c.expect('it says that the plan stops the change', (r.returncode, 'stops this change' in r.stdout, re.findall(r'\| TC-ONE +\| \w+ +\| (\w+)', r.stdout)), (1, True, ['yes', 'no']))
+    p.commit({rc.PLAN: plan(entry(environment='production'))})
+    c.expect('it says what is wrong with the plan', 'Problem of the plan: it does not follow' in call(p.root, '--base', 'main', '--output', c.path('out')).stdout)
     c.expect('without a folder', call(p.root).returncode, 2)
     r = call(p.root, '--output', p.root)
     c.expect('a message, and no outcomes', (r.returncode, r.stdout, 'no run: ' in r.stderr), (2, '', True))

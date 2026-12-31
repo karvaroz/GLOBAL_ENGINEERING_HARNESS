@@ -209,7 +209,7 @@ To load the rules in *every* project instead, see [the global install](#global-i
 
 ## 5. Knowledge base architecture
 
-The KB has 96 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **531 approved rules: 468 MUST and 63 SHOULD**.
+The KB has 97 catalogued artifacts, each with a permanent `K###` ID in [`catalog.json`](kb/00-meta/catalog.json). Together they hold **531 approved rules: 468 MUST and 63 SHOULD**.
 
 | Layer | Folder | Artifacts | Rules | Holds |
 |---|---|---:|---:|---|
@@ -487,7 +487,7 @@ Agents write one JSON file per record. By default these go under the target proj
 | [K116](kb/06-schemas/conventions.schema.json) | Conventions record | All 13 topics present, each with a source and a check |
 | [K117](kb/06-schemas/rule-result.schema.json) | Rule results | Scope and hashes present, evidence for passed, failed and inconclusive; the author cannot write "passed" |
 | [K118](kb/06-schemas/baseline.schema.json) | Baseline | Each known breach has a proof on the main branch, a task, a date and an approval |
-| [K120](kb/06-schemas/check-plan.schema.json) | Check plan | Which of its own checks and tests a project runs, and which rule each named test case shows; no production, no credential. Also the format of a run folder |
+| [K120](kb/06-schemas/check-plan.schema.json) | Check plan | Which of its own checks and tests a project runs, and which rule each named test case shows; no production, no credential by its usual name. Also the format of a run folder |
 | [K097](kb/06-schemas/kb-document-and-rule.schema.json) | KB document and rule | Front matter and rule fields |
 
 [`common.defs.schema.json`](kb/06-schemas/common.defs.schema.json) holds the shared enumerations. [K098](kb/06-schemas/adr.template.md) is the decision record template, and [K099](kb/06-schemas/report-templates.md) holds the report templates:
@@ -655,7 +655,7 @@ Run the project's own checks and tests from its check plan, `docs/registers/chec
 python3 -I kb/tools/run_checks.py /path/to/project --base main --output /path/to/new-folder
 ```
 
-The plan counts only with an approval whose `conditions` hold a line that is exactly `check-plan sha256:<hash of the file>`. The commands run in the project folder, which must have no uncommitted files, and get only the environment variables that the plan names, so name `PATH` and usually `HOME`. It returns 0 when a plan counts and everything passed, 1 when something did not pass or the plan stops the change, and 2 when there was no run. `rule_verdict.py` does not read the folder yet.
+The plan counts only with an approval whose `conditions` hold a line that is exactly `check-plan sha256:<hash of the file>`. The commands run in the project folder, which must have no uncommitted files, and get only the environment variables that the plan names, so name `PATH` and usually `HOME`. An entry is not started while its report from an earlier run is still there, so delete it before you repeat a run. It returns 0 when a plan counts and everything passed, 1 when something did not pass or the plan stops the change, and 2 when there are no outcomes that can be used. `rule_verdict.py` does not read the folder yet.
 
 ### Exit codes and self-tests
 
