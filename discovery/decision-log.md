@@ -2686,7 +2686,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the problem (D-140: a made-up stored run gives a false "may merge"). No trial ran |
 | Versions | K014 6.0.0 (MAJOR), K100 2.33.1 (PATCH) |
 
-## D-NEXT — Connecting a project: workflow and check plan first, and one stored file may be compared (2026-12-31)
+## D-145 — Connecting a project: workflow and check plan first, and one stored file may be compared (2026-12-31)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/connect-order-pack.md`, `TASK-ENF-040` · **Decision:** "Approve all texts", with the line "Until 31 Jan 2027: C1, C2, C2a, C3; apply as TASK-ENF-040, open a pull request, no merge", recorded as APR-ENF-035.
 

@@ -1,6 +1,6 @@
 # Connecting a Project: One Exception and the Right Order (Approval Pack)
 
-**Prepared:** 2026-12-31 · **Task to apply it:** TASK-ENF-040 · **Request:** "Draft both corrections", in answer to "What should I do next?" · **Applies to:** `main` at `fe3811a` · **Design:** DESIGN-ENF-003, ADR-006 · **Approver:** the KB maintainer · **Outcome:** all texts approved on 2026-12-31, until 2027-01-31 (APR-ENF-035); applied by TASK-ENF-040 (D-NEXT)
+**Prepared:** 2026-12-31 · **Task to apply it:** TASK-ENF-040 · **Request:** "Draft both corrections", in answer to "What should I do next?" · **Applies to:** `main` at `fe3811a` · **Design:** DESIGN-ENF-003, ADR-006 · **Approver:** the KB maintainer · **Outcome:** all texts approved on 2026-12-31, until 2027-01-31 (APR-ENF-035); applied by TASK-ENF-040 (D-145)
 
 This document itself changes no rule, playbook or task; TASK-ENF-040 does. Quoted texts are the wording; everything else explains it.
 
