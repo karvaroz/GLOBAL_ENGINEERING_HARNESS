@@ -34,7 +34,10 @@
   "discovery/registers/approvals/APR-ENF-034.json",
   "nextjs-supabase-starter (other repository): src/server/supabase/, supabase/ and docs/security/, under APR-ENF-031 and 034",
   "discovery/registers/evidence/TASK-ENF-039-rule-report.md",
-  "discovery/registers/evidence/TASK-ENF-039-rule-results.md"
+  "discovery/registers/evidence/TASK-ENF-039-rule-results.md",
+  "discovery/registers/approvals/APR-ENF-035.json",
+  "discovery/registers/approvals/APR-ENF-036.json",
+  "discovery/registers/tasks/TASK-ENF-040.json"
  ],
  "proposed_solution": "Part A of discovery/step-4-starter-plan.md: conventions record; a K071 audit fitted to its size and every check that can run here, also those that only report, with an answer for each finding; an answer with evidence for the 64 rules that decide a merge and the 27 other rules without exceptions, by one agent and confirmed by another; each breach settled as true, false or unclear; baseline proposed with rule_verdict.py --propose-baseline and approved by the owner; preview of the first project status stored; trial of five small changes on a copy. Records only, on one branch of the starter that is not merged: merging the baseline file connects the starter and belongs to TASK-ENF-031, which starts from this branch.",
  "deliverables": [
@@ -72,7 +75,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-039-rule-report.md, made at 4a6fc28",
    "environment": "local",
-   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-039-rule-results.md"
+   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-039-rule-results.md. Open: SEC-SESS-001 FAILED; SEC-AUTHN-001, 002, 003, 004, SEC-AUTHZ-005, SEC-ABUSE-001 and SEC-CRYPTO-001 NOT_RUN. NOT_APPLICABLE: 3 sign-in rules, and those listed in the results file"
   }
  ]
 }

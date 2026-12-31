@@ -22,22 +22,52 @@ This is the results file of the task for the change in this repository: records,
 |---|---|
 | SEC-SECRETS-002 | No key or credential is in the change. The security pass of the independent review of pull request 38 found no private data |
 
+## Sign-in rules, one by one
+
+The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR-ENF-035). The change itself adds no sign-in, session or permission code. What it reports on, and what this task altered, is the starter, so each rule is answered for the whole starter at its commit `fba00a3`. The later commits there change only records. The answers are those of the independent sessions R1 and R4, stored in the starter as `review-R1.json` and `review-R4.json`. The worst part decides (GOV-DOD-008).
+
+| Rule | Result | Why |
+|---|---|---|
+| SEC-AUTHN-001 | NOT_RUN | Test passed: the only protected resource refuses a caller without sign-in. The automatic check does not exist |
+| SEC-AUTHN-002 | NOT_RUN | No test of repeated failed sign-ins against the sign-in service |
+| SEC-AUTHN-003 | NOT_RUN | Review passed: the settings in the repository are sound. The tests of the sign-in service were not run, and encryption needs a hosted project |
+| SEC-AUTHN-004 | NOT_RUN | No test whether sign-up and recovery reveal that an account exists |
+| SEC-SESS-001 | FAILED | Session cookies lack the Secure attribute (FND-005, low, TASK-START-005, due 28 February 2027, entry BSL-1 of the list that the owner approved). The other session tests were not run |
+| SEC-SESS-002 | NOT_APPLICABLE | No request changes data |
+| SEC-AUTHZ-001 | PASSED | Review and test: the only table refuses every operation |
+| SEC-AUTHZ-002 | NOT_APPLICABLE | The interface shows no restriction |
+| SEC-AUTHZ-004 | PASSED | Test: no access to other people's rows. There are no roles, tenants or administrator functions |
+| SEC-AUTHZ-005 | NOT_RUN | Review and test passed. The decision of the owner on the whole group is open |
+| SEC-AUTHZ-006 | PASSED | Database tests: rights, row-level security and, since the fix of FND-002, new functions |
+| SEC-LOG-002 | NOT_APPLICABLE | The application has no security event yet. It applies with the first sign-in |
+| SEC-ABUSE-001 | NOT_RUN | No test of request limits. The application sets none |
+| SEC-CRYPTO-001 | NOT_RUN | Review passed: the platform does all cryptography, and no key is in the code. The automatic check does not exist |
+| SEC-BASE-005 | PASSED | Review and test, since the fix of FND-001. A real shared cache was not tried |
+| SEC-BASE-011 | PASSED | Review and record: `docs/security/threat-model.md` of the starter |
+| SEC-BASE-016 | PASSED | Review |
+| SEC-TM-003 | PASSED | Review: every element and flow has an answer in every category |
+
+**The proposed text H1** loosens SEC-NEXT-001 for public addresses. It allows no protected operation without sign-in, because the answer must be a constant. SEC-AUTHN-001 asks for a recorded reason for each public address, and the text asks for the same.
+
 ## Does not apply
 
-36 of the 37 marked rules that the report raised, and the 26 whose trigger was not raised. A rule in several rows is left out for every one of them.
+18 of the 37 marked rules that the report raised, and the 26 whose trigger was not raised. The 18 sign-in rules are answered above, also where another row raised them. A rule in several rows is left out for every one of them.
 
 | Row | Reason | Rules left out |
 |---|---|---|
-| `assessment` | The audit is about the starter, and its answers are records there. This change builds no application or workflow | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, SEC-BASE-011 |
-| `api` | A proposed rule text about endpoints. No endpoint is added or changed | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
-| `auth` | Words in the data of the trial. The proposed rule text for a public address, D-145 and APR-ENF-031 also speak about sign-in and permissions. The change has no sign-in, session or permission code, setting or rule in force of this repository. **Only the owner can rule this out; the owner is asked before the merge** | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
-| `personal-data` | Words in a record and in the data of the trial. The trial used invented data | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `assessment` | The audit is about the starter, and its answers are records there. This change builds no application or workflow | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003 |
+| `api` | A proposed rule text about endpoints. No endpoint is added or changed | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-014 |
+| `personal-data` | Words in a record and in the data of the trial. The trial used invented data | LEGAL-DOC-001, PRIV-DATA-001 |
 | `new-behaviour` | Declared for the type of the task. This repository gets no new behaviour; the fixes are in the starter | REQ-ENG-003, SEC-BIZ-001 |
-| `significant-decision` | Raised by the decision log. No new trust boundary, and no decision that needs an ADR | SEC-TM-003 |
-| `money` | Words in the data of the trial and in the plan. Nothing is sold, billed or paid | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
+| `significant-decision` | Raised by the decision log. No new trust boundary, and no decision that needs an ADR | None besides the sign-in rules above |
+| `money` | Words in the data of the trial and in the plan. Nothing is sold, billed or paid | SEC-BIZ-001 |
 | `planning` | One task record and one line of the plan change. No new plan | PLAN-007 |
 | Trigger not raised | That is the reason | The 26 rules that the report lists under "Trigger not raised" |
 
 ## Open
 
-No rule is FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE. The row `auth` waits for the owner.
+- **FAILED (1):** SEC-SESS-001.
+- **NOT_RUN (7):** SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-AUTHZ-005, SEC-ABUSE-001, SEC-CRYPTO-001.
+- **NOT_APPLICABLE:** 3 sign-in rules, and the rules of the section "Does not apply".
+
+These results are due before the task is done. TASK-ENF-039 therefore stays IN_REVIEW and does not become VERIFIED while they are open. The owner decides on the sign-in group after the report of the reviewer (GOV-DOD-007), before the merge.
