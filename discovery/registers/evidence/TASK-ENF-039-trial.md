@@ -9,7 +9,7 @@
 - **The command stops small changes too often: 50 of 117 stops (43 %) had no good reason.** The proposed limit for making it required is 1 in 10.
 - **The command alone does not name a planted breach.** The independent review found both. A recorded breach of any rule stops the change, but a missing answer to the rule for row-level security is only listed, so nobody has to look at it.
 
-**After the assessment, the same day:** the owner approved the fixes of the two defects, the list of known problems and the conventions record (D-145). Both fixes are made, shown with a real test user and a local database, and approved by an independent session. The first version of the cookie fix lost its effect when a session was renewed and refused in the same request; the review found that. 14 entries are left, because the new tests solved one. The counts below describe the state before the fixes.
+**After the assessment, the same day:** the owner approved the fixes of the two defects, the list of known problems and the conventions record (D-145). Both fixes are made, shown with a real test user and a local database, and approved by an independent session. The first version of the cookie fix lost its effect when a session was renewed and refused in the same request; the review found that. 14 entries are left, because the new tests solved one. The counts below describe the state before the fixes. They also use the first answers; a later review made five answers on sign-in rules stricter ([results file](TASK-ENF-039-rule-results.md)). The records of the starter have to follow before it is connected.
 
 ## Assessment
 

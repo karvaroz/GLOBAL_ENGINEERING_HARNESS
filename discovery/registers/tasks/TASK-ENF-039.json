@@ -75,7 +75,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-039-rule-report.md, made at 4a6fc28",
    "environment": "local",
-   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-039-rule-results.md. Open: SEC-SESS-001 FAILED; SEC-AUTHN-001, 002, 003, 004, SEC-AUTHZ-005, SEC-ABUSE-001 and SEC-CRYPTO-001 NOT_RUN. NOT_APPLICABLE: 3 sign-in rules, and those listed in the results file"
+   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-039-rule-results.md. Open: SEC-SESS-001 FAILED; SEC-AUTHN-001, 002, 003 and 004, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001 and SEC-BASE-005 NOT_RUN; SEC-AUTHZ-004 and 005 BLOCKED. NOT_APPLICABLE: 2 sign-in rules, and those listed in the results file"
   }
  ]
 }

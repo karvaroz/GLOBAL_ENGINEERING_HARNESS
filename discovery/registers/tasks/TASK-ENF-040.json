@@ -8,16 +8,14 @@
  "priority_rationale": "The starter cannot fulfil SEC-NEXT-001 and OBS-MON-001 together today.",
  "complexity": "LOW",
  "effort": "S",
- "depends_on": [
-  "TASK-ENF-039"
- ],
+ "depends_on": [],
  "affected_files": [
   "kb/04-profiles/nextjs.md",
   "kb/policy/rule-index.json",
   "discovery/public-endpoint-rule-pack.md",
   "discovery/decision-log.md"
  ],
- "proposed_solution": "Put the text of discovery/public-endpoint-rule-pack.md (H1) word for word into SEC-NEXT-001, after \"Each appears in the API contract (K083).\"",
+ "proposed_solution": "Put the text of discovery/public-endpoint-rule-pack.md (H1) word for word into SEC-NEXT-001, after \"Each appears in the API contract (K083).\" It starts after pull request 38 is merged, because that brings the text to main.",
  "deliverables": [
   "The rule with the approved text"
  ],

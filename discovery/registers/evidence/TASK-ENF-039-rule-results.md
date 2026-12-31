@@ -24,11 +24,11 @@ This is the results file of the task for the change in this repository: records,
 
 ## Sign-in rules, one by one
 
-The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR-ENF-035). The change itself adds no sign-in, session or permission code. What it reports on, and what this task altered, is the starter, so each rule is answered for the whole starter at its commit `fba00a3`. The later commits there change only records. The answers are those of the independent sessions R1 and R4, stored in the starter as `review-R1.json` and `review-R4.json`. The worst part decides (GOV-DOD-008).
+The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR-ENF-035). The change itself adds no sign-in, session or permission code. What it reports on, and what this task altered, is the starter, so each rule is answered for the whole starter at its commit `fba00a3`. The later commits there change only records. The answers are those of the independent sessions R1 and R4, stored in the starter as `review-R1.json` and `review-R4.json`. The worst part decides (GOV-DOD-008). The reviewer of this change compared them with the pass conditions of K058 and made five of them stricter: SEC-AUTHZ-004, 005 and 006, SEC-BASE-005 and SEC-LOG-002. This table has the stricter answers.
 
 | Rule | Result | Why |
 |---|---|---|
-| SEC-AUTHN-001 | NOT_RUN | Test passed: the only protected resource refuses a caller without sign-in. The automatic check does not exist |
+| SEC-AUTHN-001 | NOT_RUN | Test passed: the only protected resource refuses a caller without sign-in. No test uses invalid credentials, and the automatic check does not exist |
 | SEC-AUTHN-002 | NOT_RUN | No test of repeated failed sign-ins against the sign-in service |
 | SEC-AUTHN-003 | NOT_RUN | Review passed: the settings in the repository are sound. The tests of the sign-in service were not run, and encryption needs a hosted project |
 | SEC-AUTHN-004 | NOT_RUN | No test whether sign-up and recovery reveal that an account exists |
@@ -36,13 +36,13 @@ The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR
 | SEC-SESS-002 | NOT_APPLICABLE | No request changes data |
 | SEC-AUTHZ-001 | PASSED | Review and test: the only table refuses every operation |
 | SEC-AUTHZ-002 | NOT_APPLICABLE | The interface shows no restriction |
-| SEC-AUTHZ-004 | PASSED | Test: no access to other people's rows. There are no roles, tenants or administrator functions |
-| SEC-AUTHZ-005 | NOT_RUN | Review and test passed. The decision of the owner on the whole group is open |
-| SEC-AUTHZ-006 | PASSED | Database tests: rights, row-level security and, since the fix of FND-002, new functions |
-| SEC-LOG-002 | NOT_APPLICABLE | The application has no security event yet. It applies with the first sign-in |
+| SEC-AUTHZ-004 | BLOCKED | Test passed: no access to rows of other people. There is no matrix of roles and permissions to test against (QA-PERM-001); each project writes one with its first role |
+| SEC-AUTHZ-005 | BLOCKED | Review and test passed. It waits for the decision of the owner on the whole group |
+| SEC-AUTHZ-006 | NOT_RUN | Database tests passed for rights, row-level security and, since the fix of FND-002, new functions. No test shows that a role cannot raise its own rights, and encrypted connections need a hosted project |
+| SEC-LOG-002 | NOT_RUN | No test shows that sign-ins at the sign-in service and refused permissions are logged. The application itself has no security event yet |
 | SEC-ABUSE-001 | NOT_RUN | No test of request limits. The application sets none |
-| SEC-CRYPTO-001 | NOT_RUN | Review passed: the platform does all cryptography, and no key is in the code. The automatic check does not exist |
-| SEC-BASE-005 | PASSED | Review and test, since the fix of FND-001. A real shared cache was not tried |
+| SEC-CRYPTO-001 | NOT_RUN | Review passed: the platform does all cryptography, and no key is in the code. The list of allowed methods, the records of the keys, the test of encrypted connections and the automatic check do not exist |
+| SEC-BASE-005 | NOT_RUN | Review and tests passed since the fix of FND-001: responses that change the session forbid storing. No test with two users and a real shared cache was made |
 | SEC-BASE-011 | PASSED | Review and record: `docs/security/threat-model.md` of the starter |
 | SEC-BASE-016 | PASSED | Review |
 | SEC-TM-003 | PASSED | Review: every element and flow has an answer in every category |
@@ -67,7 +67,8 @@ The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR
 ## Open
 
 - **FAILED (1):** SEC-SESS-001.
-- **NOT_RUN (7):** SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-AUTHZ-005, SEC-ABUSE-001, SEC-CRYPTO-001.
-- **NOT_APPLICABLE:** 3 sign-in rules, and the rules of the section "Does not apply".
+- **NOT_RUN (9):** SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005.
+- **BLOCKED (2):** SEC-AUTHZ-004, SEC-AUTHZ-005.
+- **NOT_APPLICABLE:** 2 sign-in rules, and the rules of the section "Does not apply".
 
 These results are due before the task is done. TASK-ENF-039 therefore stays IN_REVIEW and does not become VERIFIED while they are open. The owner decides on the sign-in group after the report of the reviewer (GOV-DOD-007), before the merge.
