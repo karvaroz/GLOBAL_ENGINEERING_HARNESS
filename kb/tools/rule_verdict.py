@@ -18,7 +18,9 @@ needs a reviewer who compared it.
 An old breach that is in the baseline (K118) does not stop a change that leaves its code alone. The command finds that
 code by the lines of the breach and the three before and after. It cannot see that a change somewhere else makes an old
 breach worse, or that the same mistake is written anew: a reviewer has to. --propose-baseline prints entries for the
-known breaches of the main branch; what only people can say is left empty.
+known breaches of the main branch; what only people can say is left empty. The scope of an approval can hold only tasks,
+so the owner's approval names the entries in its conditions, for example "baseline BSL-1 to BSL-40". A sentence there
+with a word such as `not` or `except` approves nothing, and neither does anything after "not covered".
 
 REPORT-ONLY. Nothing requires this command yet, and until the harness gateway works an agent can go around it. It
 therefore never says FULLY_VERIFIED.
@@ -55,6 +57,9 @@ GOOD = {'DEVIATION_RECORDED', 'waived', 'PASSED', 'NOT_APPLICABLE'}
 LATER = {'before release', 'on a schedule', 'before an incident closes'}
 OWN_RUN = {'GOV-DOD-010', 'GOV-DOD-011', 'GOV-DOD-012'}
 BY_CHECK = ('automatic check', 'validated record')
+VERSIONS, EXPIRED, APPROVAL = 'the rule, its map row, its pass condition or the patterns are different now', 'it expired', 'no valid approval holds this answer'
+AGED = {VERSIONS, EXPIRED, APPROVAL, 'the conventions are different now'}  # an answer that counted when it was given can end in one of these
+NOT = re.compile(r"(?<![\w-])(?:not?|nor|none|never|nothing|neither|cannot|except|excepting|excludes?|excluded|excluding|exclusions?|without|unless|but|only|other than|apart from|outside)(?![\w-])|n't\b", re.I)
 HISTORY = 500, 10  # commits looked at, and older versions of the project compared; beyond that a result is out of date
 
 
@@ -418,6 +423,8 @@ class Baseline:
 
     def window(self, commit, path, first, last):
         """(hash, number of lines) of some lines with the three before and after, without white space at the line ends."""
+        if path not in self.repo.tree(commit):
+            return None
         lines = self.lines(commit, path)
         if not 0 < first <= last <= len(lines):
             return None
@@ -449,10 +456,11 @@ class Baseline:
                 return {}
             seen = self.window(commit, path, int(line), int(line)) if line.isdigit() else None
             return {seen[0]: (seen[1], path)} if seen and seen[0] == x.finding['context_hash'] else None
-        for e in x.data['evidence']:
-            m = re.match(r'([^\s:#(),;]+)[:#]L?(\d{1,9})(?:-L?(\d{1,9}))?(?!\d)', e['ref'])
-            path = m and m[1].removeprefix('./')
-            if m and self.repo.application(path) and (x.paths() is None or path in x.paths()):
+        for m in (m for e in x.data['evidence'] for m in re.finditer(r'([^\s:#(),;]+)[:#]L?(\d{1,9})(?:-L?(\d{1,9}))?(?!\d)', e['ref'])):
+            path = m[1].removeprefix('./')
+            if m.start() and path not in self.repo.tree(commit):
+                continue  # such as a time of day; only the start of a reference has to be a file
+            if self.repo.application(path) and (x.paths() is None or path in x.paths()):
                 seen = self.window(commit, path, int(m[2]), int(m[3] or m[2]))
                 if not seen:
                     return None
@@ -473,8 +481,15 @@ class Baseline:
 
     def shows(self, e):
         """The FAILED results that an entry names as its proof."""
-        return [x for x in self.v.failed if x.id == e['confirmed']['result_id'] and x.rule == e['rule_id'] and (not isinstance(x.finding, str) or x.finding == e['finding_id'])
-                and (not isinstance(x.finding, dict) or x.finding['context_hash'] == e['place'].get('context_hash', x.finding['context_hash']))]
+        wanted = e['place'].get('context_hash')
+        found = [x for x in self.v.failed if x.id == e['confirmed']['result_id'] and x.rule == e['rule_id'] and (not isinstance(x.finding, str) or x.finding == e['finding_id'])
+                 and (not isinstance(x.finding, dict) or x.finding['context_hash'] == (wanted or x.finding['context_hash']))]
+        # without a finding only the place says which breach of the record is meant
+        return [x for x in found if x.finding or not wanted or wanted in (self.shown_places(x) or ())] or found
+
+    def is_one(self, e):
+        """Whether the proof of an entry shows one breach, so that the entry cannot lift a second one that nobody approved."""
+        return len({x.finding if isinstance(x.finding, str) else x.finding['context_hash'] if x.finding else json.dumps([x.data['evidence'], x.covers], sort_keys=True) for x in self.shows(e)}) == 1
 
     def problem(self, e, before):
         """Why an entry that the change adds or alters does not count, or ''."""
@@ -482,7 +497,7 @@ class Baseline:
         if not rule:
             return 'the rule is unknown'
         a = v.approval(e['approval_id'], {e['task_id']})
-        if not a or not self.named(a, e['id']) or before and before['approval_id'] == e['approval_id']:
+        if not a or not self.named(a, e['id']) or before and not self.is_later(a, before['approval_id']):
             return 'no valid approval of the owner names it'
         if not (before and before['case'] == e['case']) and (e['case'] == 'first-baseline') == bool(self.old and 'baseline_approval_id' in self.old):
             return 'its case does not fit: the first baseline is ' + ('approved already' if e['case'] == 'first-baseline' else 'not approved yet')
@@ -495,6 +510,8 @@ class Baseline:
             return 'its case needs a check'
         if not found:
             return 'no result shows the breach on the main branch'
+        if not self.is_one(e):
+            return 'its result shows more than one breach that fits it; each needs a finding, a place or a record of its own'
         for x in found:
             if x.id not in v.results or v.not_counted(x) or not v.shown(x, stored=x.kind == 'check'):
                 return 'the result that shows the breach does not count'
@@ -503,7 +520,7 @@ class Baseline:
             check = x.who if x.kind == 'check' else x.finding['check'] if isinstance(x.finding, dict) else ''
             if check != (e['found_by']['check'] if by_check else '') or by_check and e['found_by']['version'] != v.harness.check_version(check):
                 return 'it names another check, or another version, than the result that shows the breach'
-            if not by_check and x.proof in BY_CHECK and rule['checks']:
+            if not by_check and x.proof in BY_CHECK and any(state != 'listed, not built' for state in rule['checks'].values()):
                 return 'a check for this rule exists, so a run has to show the breach'
             places = self.shown_places(x)
             if places is None or 'file' in e['place'] and e['place']['context_hash'] not in places or 'file' not in e['place'] and isinstance(x.finding, dict) and places:
@@ -515,14 +532,29 @@ class Baseline:
         if self.v.harness.rules.get(e['rule_id'], {}).get('exception') != 'none':
             return True
         kinds = {x.kind for x in self.v.entries if x.id in e.get('not_exposed', ()) and x.rule == 'GOV-EXC-008' and x.result == 'PASSED' and x.finding == e['finding_id']
-                 and str(x.data.get('reason', '')).strip() and not (fresh and x.why)}
+                 and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}
         return {'review', 'owner'} <= kinds
 
+    def is_later(self, a, name):
+        """Whether an approval was given after the one that the entry had, so that nobody goes back to an older one."""
+        old = self.v.old.get('approvals', {})
+        return moment(a['granted_at']) > moment(old[name]['granted_at']) if name in old else a['id'] not in old
+
     @staticmethod
-    def named(approval, name):
-        """Whether the conditions of an approval name an entry: BSL-7, or BSL-1 to BSL-40. Its scope can hold only tasks."""
-        n, text = int(name[4:]), str(approval.get('conditions', ''))
-        return any(int(a) <= n <= int(b or a) for a, b in re.findall(r'\bBSL-(\d{1,9})(?: to BSL-(\d{1,9}))?(?!\d)', text))
+    def parts(approval):
+        """(what the conditions of an approval allow, what they may exclude). A sentence with a word such as `not` or `except` allows nothing, and neither does anything after "not covered"."""
+        text, _, rest = re.sub(r'(?i)\bnot (?:covered|included|approved)\b', '\0', str(approval.get('conditions', ''))).partition('\0')
+        sentences = re.split(r'(?<=[.!?])\s|\n', text)
+        if rest:  # what stands before these words in their own sentence is about them
+            rest += ' ' + sentences.pop()
+        return ' \n'.join(x for x in sentences if not NOT.search(x)), ' \n'.join([rest, *(x for x in sentences if NOT.search(x))])
+
+    @classmethod
+    def named(cls, approval, name):
+        """Whether the conditions of an approval name an entry and do not exclude it: BSL-7, or BSL-1 to BSL-40. Its scope can hold only tasks."""
+        holds = lambda text: any(int(a) <= int(name[4:]) <= int(b or a) for a, b in re.findall(r'\bBSL-(\d{1,9})(?: to BSL-(\d{1,9}))?(?!\d)', text))
+        yes, no = cls.parts(approval)
+        return holds(yes) and not holds(no)
 
     # the change
 
@@ -533,7 +565,7 @@ class Baseline:
         for e in self.entries(self.new):
             before, place = old.pop(e['id'], None), e['place']
             same = before and {**before, 'place': {**before['place'], 'file': ''}} == {**e, 'place': {**place, 'file': ''}}
-            if {e['confirmed']['result_id'], *e.get('not_exposed', ())} - set(v.results) or e['approval_id'] not in v.approvals:
+            if {e['confirmed']['result_id'], *e.get('not_exposed', ())} - set(v.results) or e['approval_id'] not in v.approvals or e['task_id'] not in v.tasks:
                 v.missing.add(e['id'])
             why = '' if same else self.problem(e, before)
             if not same:
@@ -548,7 +580,7 @@ class Baseline:
                 paths = {place['file'], *changed}
                 was, now = (max([self.count(c, paths, place['context_hash'], n) for n in sizes] or [0]) for c in (self.main, v.head))
                 if now > was:
-                    v.stop('the change has the breach of a baseline entry once more, or the main branch does not have it', 'GOV-EXC-008', files=[place['file']], record=e['id'])
+                    v.stop('the change has the breach of a baseline entry once more, or the main branch does not have it', 'GOV-EXC-008', files={place['file']} & set(self.repo.tree(v.head)), record=e['id'])
                     continue
                 if not now:
                     if not same:
@@ -575,7 +607,7 @@ class Baseline:
             return [e['id'] for e in mine if isinstance(e['found_by'], dict) and e['found_by']['check'] == x.finding['check'] and e['place'].get('context_hash') == x.finding['context_hash']]
         mine = [e for e in mine if (e['confirmed']['result_id'] == x.id or x.known and x.finding) and (x.finding is None or isinstance(x.finding, dict) or x.finding == e['finding_id'])
                 and (not isinstance(x.finding, dict) or e['confirmed']['result_id'] == x.id)]
-        whole = [e['id'] for e in mine if 'project' in e['place']]
+        whole = [e['id'] for e in mine if 'project' in e['place'] and self.is_one(e)]
         need, have = self.shown_places(x), {e['place'].get('context_hash') for e in mine}
         return whole or ([e['id'] for e in mine if e['place']['context_hash'] in need] if need and set(need) <= have else [])
 
@@ -594,7 +626,7 @@ class Baseline:
             return False
         same = (o['project'].get('status'), o['commit'], o['project'].get('date')) == (first['status'], first['commit'], first['date'])
         return same and self.on_main(first['commit']) and (not fresh or o['project'].get('baseline_entries') == len(baseline['entries']) and (
-            first['status'] == 'NOT_COMPLIANT' or all(self.over(e) for e in baseline['entries'])))
+            first['status'] == 'NOT_COMPLIANT' or all(self.over(e) for e in baseline['entries']) and not any(not x.waiver and (x.known or self.proven(x)) for x in self.v.breaches)))
 
     def file_changes(self):
         """What the change does to the connection, the approval and the first status."""
@@ -603,10 +635,15 @@ class Baseline:
             v.stop('the change removes or alters the connection of the project', files=[self.path])
         if not new:
             return
-        for key, holder, known, word in (('approval_id', new['connected'], bool(old), 'connect'), ('baseline_approval_id', new, 'baseline_approval_id' in (old or {}), 'baseline')):
-            a = v.approval(holder[key], v.change) if key in holder and not known else None
-            if key in holder and not known and not (a and word in str(a.get('conditions', '')).lower()):
+        for key, holder, before, word in (('approval_id', new['connected'], (old or {}).get('connected', {}), 'connect'), ('baseline_approval_id', new, old or {}, 'baseline')):
+            if key not in holder or key in before and before[key] in v.old['approvals']:
+                continue
+            # an approval that the main branch names but does not have may be brought back, also when it has ended since
+            a = v.approval(holder[key], set(v.approvals.get(holder[key], {}).get('scope', ())) if key in before else v.change, ever=key in before)
+            if not a or word not in self.parts(a)[0].lower():
                 v.stop('no valid approval of the owner covers the connection or the baseline', 'GOV-EXC-008', record=holder[key])
+        if old and 'first_status' in old and self.first_status_fits(old, self.main, False) and self.repo.read(v.head, old['first_status']['output']) != self.repo.read(self.main, old['first_status']['output']):
+            v.stop('the change removes or alters the stored output of the first status', 'GOV-DOD-011')
         if old and any(key in old and new.get(key) != old[key] for key in ('baseline_approval_id', 'first_status')):
             v.stop('the change alters the approval of the baseline or the first status', 'GOV-EXC-008', files=[self.path])
         elif 'first_status' in new and new.get('first_status') != (old or {}).get('first_status') and not self.first_status_fits(new, v.head, True):
@@ -728,13 +765,14 @@ class Verdict:
                 found.add(name_of(r['source']['identity']))
         return found
 
-    def approval(self, name, scope):
-        """A valid approval, or None. It has to be in force now, to name what it is used for, and to come from someone who is no author of it."""
+    def approval(self, name, scope, ever=False):
+        """A valid approval, or None. It has to be in force now, to name what it is used for, and to come from someone who is no author of it.
+        With `ever`, it may have ended since."""
         a = self.approvals.get(name)
         if not a or not name_of(a['approver']) or not set(scope) & set(a['scope']) or name_of(a['approver']) in self.authors(set(scope) | self.near):
             return None
         start, end = moment(a['granted_at']), moment(a['expires_at'], end=True)
-        return a if start and end and start <= self.now <= end else None
+        return a if start and end and start <= self.now and (ever or self.now <= end) else None
 
     def file_named(self, ref):
         """(path, line) that an evidence reference names, or None when it names no file."""
@@ -781,7 +819,7 @@ class Verdict:
             self.missing.add(x.id)
         current = h.versions(x.rule)
         if any(d['versions'].get(k) != v for k, v in current.items()) or 'pass_condition' in d['versions'] and 'pass_condition' not in current:
-            return 'the rule, its map row, its pass condition or the patterns are different now'
+            return VERSIONS
         if 'conventions' in d['versions']:
             data = self.repo.read(self.head, self.repo.conventions)
             if data is None or digest(data) != d['versions']['conventions']:
@@ -808,7 +846,7 @@ class Verdict:
         if x.kind == 'check' and x.who in h.expire:
             ends.append(x.time + datetime.timedelta(days=h.expire[x.who]))
         if None in ends or any(e < self.now for e in ends):
-            return 'it expired'
+            return EXPIRED
         if x.result == 'DEVIATION_RECORDED' and (h.rules[x.rule]['level'] != 'SHOULD' or 'FEATURE' in h.rules[x.rule]['exception']
                                                   and any(self.tasks.get(t, {}).get('type') == 'FEATURE' for t in x.tasks)):
             return 'a mandatory rule has no deviation, only a waiver'
@@ -826,11 +864,9 @@ class Verdict:
             if not self.shown(x, stored=True):
                 return 'it names no stored run, or does not hold its hash'
         elif x.kind in ('review', 'owner'):
-            tasks = x.tasks if x.known and x.tasks else x.tasks | self.change  # what the main branch has was answered before this change had an author
-            if x.who in self.authors(x.tasks if x.known and x.tasks else x.tasks | self.near) or (x.who, x.rule, x.proof) in self.proposed:
-                return 'an author gave the answer'
-            if any(not self.authors({t}) for t in tasks):
-                return 'a task names no author, so nobody can say who is independent'
+            wrong = self.wrong_person(x)
+            if wrong and wrong != APPROVAL:
+                return wrong
             if x.result == 'PASSED' and not x.finding and x.proof != {'review': 'independent review'}.get(x.kind) and not (
                     x.kind == 'owner' and x.proof in ('owner approval', 'independent review')):
                 x.only_ends = 'ends' in d  # it can say that a breach is over, but it is not the proof itself
@@ -842,13 +878,25 @@ class Verdict:
                                            for o in self.results.get(d['confirms'], {}).get('results', [])):
                 return 'the record that it confirms says something else'
             if x.kind == 'owner':
-                a = self.approval(x.record['approval_id'], tasks)
                 if x.record['approval_id'] not in self.approvals:
                     self.missing.add(x.id)
-                if not a or name_of(a['approver']) != x.who or not re.search(rf'(?<![\w-]){re.escape(x.id)}(?![\w-])', str(a.get('conditions', ''))):
-                    return 'no valid approval holds this answer'
-                ends.append(moment(a['expires_at'], end=True))
+                if wrong:
+                    return wrong
+                ends.append(moment(self.approvals[x.record['approval_id']]['expires_at'], end=True))
         x.ends = ends
+        return ''
+
+    def wrong_person(self, x, ever=False):
+        """Why the person who answered may not answer this, or ''. With `ever`, the approval of an owner's answer may have ended since."""
+        tasks = x.tasks if x.known and x.tasks else x.tasks | self.change  # what the main branch has was answered before this change had an author
+        if x.who in self.authors(x.tasks if x.known and x.tasks else x.tasks | self.near) or (x.who, x.rule, x.proof) in self.proposed:
+            return 'an author gave the answer'
+        if any(not self.authors({t}) for t in tasks):
+            return 'a task names no author, so nobody can say who is independent'
+        if x.kind == 'owner':
+            a = self.approval(x.record['approval_id'], tasks, ever)
+            if not a or name_of(a['approver']) != x.who or not re.search(rf'(?<![\w-]){re.escape(x.id)}(?![\w-])', str(a.get('conditions', ''))):
+                return APPROVAL
         return ''
 
     # checks that this command runs itself
@@ -925,7 +973,7 @@ class Verdict:
             for e in r['results']:
                 if e['result'] == 'FAILED':
                     x = Entry(r, e, any(o['id'] == r['id'] and e in o['results'] for o in old.values()))
-                    key = json.dumps([x.id, x.rule, x.proof, x.finding, x.covers], sort_keys=True)
+                    key = json.dumps([x.id, x.rule, x.proof, x.finding, x.covers, e['evidence']], sort_keys=True)
                     if key in known:
                         continue
                     known.add(key)
@@ -1172,14 +1220,14 @@ class Verdict:
         b = self.baseline
         for x in self.failed:
             x.lifted = []
-        self.ready = bool(b.old and b.old.get('baseline_approval_id') in self.approvals and b.first_status_fits(b.old, b.main, False) and self.repo.read(b.main, self.repo.conventions))
+        self.ready = bool(b.old and b.old.get('baseline_approval_id') in self.approvals and (not self.base or b.old['baseline_approval_id'] in self.old['approvals']) and b.first_status_fits(b.old, b.main, False) and self.repo.read(b.main, self.repo.conventions))
         b.judge(changed)
         for x in self.breaches:
             x.lifted = b.lifts(x)
         if self.base and b.old and (not self.ready or self.exposures()) and (self.creates_records() or self.fixes_exposure()):
             for x in self.breaches:
                 x.lifted = x.lifted or (['the main branch'] if x.known or b.proven(x) else [])
-        if b.new and not self.reasons:  # every entry counts, or its breach is ended; GOV-EXC-008 has this command as its check
+        if b.new and self.ready and not self.reasons and all(x.waiver or set(x.lifted) & set(b.active) for x in self.breaches):  # GOV-EXC-008 has this command as its check
             self.live['CHK-RULE-VERDICT'] = ['PASSED']
 
     def exposures(self):

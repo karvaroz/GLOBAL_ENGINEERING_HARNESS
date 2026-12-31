@@ -107,8 +107,6 @@ Stages follow D05 §15 and GOV-AUTH-010:
 
 **Connect** (only with the owner's approval): record the connection date in the baseline file, make the conventions record, assess the main branch, propose the first baseline (GOV-EXC-008), have the owner approve it, and run `rule_verdict.py` for the first project status.
 
-The commands, on the main branch: `rule_verdict.py REPOSITORY --propose-baseline` prints entries for the breaches that result records (K117) show, and `rule_verdict.py REPOSITORY --json` gives the first status. Neither writes a file. The approval names the tasks of the entries in its `scope`, and in its `conditions` the entry IDs (for example "baseline BSL-1 to BSL-40").
-
 **Starter (D-65).** When the `starter` parameter names a starter, each stage uses it as follows:
 
 | Stage | Use of the starter |
