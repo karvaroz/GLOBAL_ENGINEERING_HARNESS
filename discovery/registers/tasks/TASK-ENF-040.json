@@ -1,0 +1,65 @@
+{
+  "id": "TASK-ENF-040",
+  "title": "Apply the exception and the order of connecting a project",
+  "objective": "A project can be connected and get its first status without breaking a rule",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P0",
+  "priority_rationale": "C1 is needed before TASK-ENF-028, C2 and C3 before TASK-ENF-031.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-021",
+    "REQ-ENF-028"
+  ],
+  "depends_on": [
+    "TASK-ENF-026"
+  ],
+  "affected_files": [
+    "kb/01-governance/definition-of-done.md",
+    "kb/01-governance/exceptions-and-waivers.md",
+    "kb/05-playbooks/framework-bootstrap.md",
+    "kb/policy/rule-index.json",
+    "dist/adapters/",
+    "README.md",
+    "discovery/connect-order-pack.md",
+    "discovery/step-4-starter-plan.md",
+    "discovery/registers/approvals/",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-028.json",
+    "discovery/registers/tasks/TASK-ENF-031.json",
+    "discovery/registers/tasks/TASK-ENF-040.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Apply texts C1 to C3 of discovery/connect-order-pack.md word for word, as far as the owner approves them; raise the versions of K014, K015 and K080 (MAJOR); add to TASK-ENF-028 the acceptance criterion that a preview is refused as the first project status; add TASK-ENF-040 to depends_on of TASK-ENF-028 and TASK-ENF-031, and a row for it in the implementation plan; replace the notes about these open points there, and the sentence that merging the branch of the starter connects it; generate the index and the adapters again. No program changes.",
+  "deliverables": [
+    "Changed rules and playbook step",
+    "Changed plan and task records"
+  ],
+  "acceptance_criteria": [
+    "A program compares the applied texts with the proposal: equal",
+    "kb_check.py passes",
+    "The decision log names the approval of the texts"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Comparison of the texts",
+    "Independent review"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Another session changes the same plan (pull request 38)"
+  ],
+  "regression_risk": "Low: no project is connected",
+  "work_status": "IN_REVIEW",
+  "owner": "implementing agent",
+  "author": "design session (dreamy-elbakyan-ec2342), 2026-12-31",
+  "interface_change": "NONE",
+  "request_ref": "discovery/connect-order-pack.md",
+  "approval_id": "APR-ENF-035",
+  "authors": [
+    "design session (dreamy-elbakyan-ec2342), 2026-12-31"
+  ]
+}

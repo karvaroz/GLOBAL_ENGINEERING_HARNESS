@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.1.0
+version: 3.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 depends_on: [K010, K011, K013]
 related: [K048, K100]
-sources: [C062, C024, D05 §4, D05 §13, decision-log D-108, decision-log D-134]
+sources: [C062, C024, D05 §4, D05 §13, decision-log D-108, decision-log D-134, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -94,7 +94,7 @@ A deviation covers the change it was recorded for. One that is meant to last for
 
 A connected project (GOV-DOD-010) lists the known breaches of its main branch in one baseline, so that a new breach stops a change and an old one is worked off. The file is `docs/registers/baseline.json` (format: `baseline.schema.json`). It also records the connection date and the first project status.
 
-- **Before other work.** Until the main branch has the connection date, a baseline that the owner approved, a conventions record (CQ-CONV-001) and a first project status (GOV-DOD-012), only work that creates them, or that fixes an exposed secret or missing authorization, may be merged. This does not hold for tasks that finish under GOV-DOD-008 (GOV-DOD-010). A new application has all of them before its first implementation; its baseline may be empty.
+- **Before other work.** Until the main branch has the connection date, a baseline that the owner approved, a conventions record (CQ-CONV-001) and a first project status (GOV-DOD-012), only work that creates them, or that fixes an exposed secret or missing authorization, may be merged. This does not hold for tasks that finish under GOV-DOD-008 (GOV-DOD-010). A new application has all of them before its first implementation; its baseline may be empty. Adding the project's workflow for the harness and its check plan (GOV-DOD-011) before the connection does not count as that implementation.
 - **First baseline.** It comes from an assessment of the main branch (K080): K071, every check including those that only report, and an answer for each finding.
 - **Later entries.** They are added only in one of these cases, as one batch that the owner approves:
   1. a check starts to work or changes its version, and finds breaches that the main branch already has;

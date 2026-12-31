@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 6.0.0
+version: 7.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-31
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-134, decision-log D-142]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-134, decision-log D-142, decision-log D-NEXT]
 supersedes: []
 ---
 
@@ -253,7 +253,7 @@ In a connected project, a result counts only when `kb/tools/rule_verdict.py` can
 - **Check plan.** The plan is `docs/registers/check-plan.json`. The owner approves it in a record (K088) whose `conditions` contain a line of its own that is exactly `check-plan sha256:<64 lower-case hex digits>`: the SHA-256 of the file as git stores it. For the removal of the plan, the line is exactly `check-plan removed`, and the record is valid now, names a task of the change, and its approver is not an author of the change. A plan that the change leaves as it is counts when that record is on the base branch and was valid when the plan or the record, whichever came later, was merged. A plan that the change adds or alters counts when the record is valid now, names a task of the change, and its approver is not an author of the change. Otherwise the approved plan of the base branch counts. Where there is none, every executed test is NOT_RUN.
 - **Which files a test covers.** A passed test answers for an application file only when a reviewer who is not the author has confirmed, for that file and that test as they are now, that the test shows the rule there. The confirmation names the file that holds the test. For every other file, the part is NOT_RUN. Where a part has no file, the confirmation is for the whole change or project. A confirmation given in a merged change also counts for the project status while the file and the test stay the same; it is not a result. A failed test counts for every file to which the rule applies.
 - **Project status.** Here the same run is one on the main branch, on the commit that the status names. Its checks and tests replace those of earlier changes.
-- **Run folder.** The results file names the run and the SHA-256 of its folder, so that a reviewer can repeat the verdict with it. The folder is kept for 90 days, or for less where the host keeps it for less; after that a verdict needs a new run. A results file is never an input of the command. The merge rests on the run for the last commit of the change, and only until the first end date of anything that the run used.
+- **Run folder.** The results file names the run and the SHA-256 of its folder, so that a reviewer can repeat the verdict with it. The folder is kept for 90 days, or for less where the host keeps it for less; after that a verdict needs a new run. A results file is never an input of the command, with one exception: the stored output that the baseline file names as the first project status (GOV-EXC-008). The command takes no result of a rule from it. It only checks that the output is not a preview, that it fits the baseline file and the main branch, and that no later change alters it. Without that, the project has no first project status. The merge rests on the run for the last commit of the change, and only until the first end date of anything that the run used.
 - **Preview.** Without the folder of such a run, the output of the command is a preview, and says so. It decides no merge and no later step, and gives no project status. When the platform cannot run the workflow, CQ-REVIEW-010 applies: the change may be merged only with the owner's waiver for that change and commit. The waiver stands in only for the missing run. The results stay NOT_RUN, and a FAILED, an open finding, a missing approval or a missing review still stops the merge. Where these rules ask for a run or an output of `rule_verdict.py`, they mean one with that folder.
 
 **Who may say what**

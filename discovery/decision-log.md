@@ -2685,3 +2685,20 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | Independent, read-only, at 02f35f4: general and security pass approved, five smaller points. Three are corrected, one is the open point above, and the number of this decision comes at the merge |
 | Evidence basis (AI-INSTR-004) | `observed` for the problem (D-140: a made-up stored run gives a false "may merge"). No trial ran |
 | Versions | K014 6.0.0 (MAJOR), K100 2.33.1 (PATCH) |
+
+## D-NEXT — Connecting a project: workflow and check plan first, and one stored file may be compared (2026-12-31)
+
+**Decided by:** Karina Vargas Rios · **Input:** `discovery/connect-order-pack.md`, `TASK-ENF-040` · **Decision:** "Approve all texts", with the line "Until 31 Jan 2027: C1, C2, C2a, C3; apply as TASK-ENF-040, open a pull request, no merge", recorded as APR-ENF-035.
+
+| Item | Decision |
+|---|---|
+| C1, GOV-DOD-011 | The command may read the stored output that the baseline file names as the first project status, only to compare it. It takes no result of a rule from it. This settles the row "Open for the owner" of D-144 |
+| C2, "Connect" in K080 | Five steps in a fixed order. The workflow and the check plan are on the main branch, and have run there, before the project is connected. This settles the row "Left for later" of D-144 |
+| C2a, GOV-EXC-008 | More lenient in one point: a new application may add its workflow and check plan before its baseline |
+| C3 | TASK-ENF-031 and `discovery/step-4-starter-plan.md` follow the same order. This replaces the order that D-143 describes: the starter is connected by merging its baseline file, after the workflow has run |
+| Who is affected | Connected projects, and projects that will be connected. There is none today |
+| Command | Not changed. TASK-ENF-028 has to refuse a preview as the first status |
+| Still open for the owner | Whether copying a starter into a new repository is already the "first implementation" of GOV-EXC-008. Publishing the starter now comes before its connection |
+| Limit | Until the gateway works (ADR-005), someone who can write to the project can make up a first status that fits. A reviewer compares it with the run |
+| Evidence basis (AI-INSTR-004) | `observed`: both conflicts were found by reading the rules against the command. No trial ran |
+| Versions | K014 7.0.0, K015 3.0.0 and K080 8.0.0 (all MAJOR) |
