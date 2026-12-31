@@ -1,0 +1,25 @@
+{
+  "id": "DEP-H006",
+  "dependency_type": "optional",
+  "package": "semgrep/semgrep, with the rules of semgrep/semgrep-rules",
+  "ecosystem": "container-image",
+  "version": "1.140.0@sha256:4372a1de903521f9f10f877b6caf15d150d17e1ca592582682c8d02b77cbd4f6; rules 58d30412abfcfc47500ad2c6ffd5915741b18916",
+  "need": "CHK-SAST-NEW in the reusable workflow for projects (TASK-ENF-029). K111 already chooses Semgrep CE as the default for static analysis (D-15); this record pins what the workflow runs (AI-LLMSEC-005, SEC-SUPPLY-005).",
+  "alternatives": [
+    "CodeQL: free for public repositories only",
+    "The rule packs of the registry: they change without notice, so a result could not be repeated"
+  ],
+  "licence": "LGPL-2.1 (program); Semgrep Rules License v1.0 (rules: internal use, not for a competing product or a service that is sold)",
+  "maintenance": {
+    "last_release": "2026-12-17",
+    "maintainers": 250,
+    "note": "Pinned is 1.140.0 of 2025-10-16, the version that this repository has used since TASK-ENF-014; the newest is 1.190.0. maintainers is the number of contributors on GitHub, not of maintainers"
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-12-31",
+    "tool": "GitHub repository security advisories (gh api)",
+    "known": [],
+    "note": "0 published advisories. The image itself was not scanned. It runs without network, rights or a place to write"
+  },
+  "recorded_at": "2026-12-31"
+}

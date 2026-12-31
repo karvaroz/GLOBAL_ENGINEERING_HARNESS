@@ -115,10 +115,10 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-E
 | ID | Planned in (TASK-ENF-) | Still missing after these tasks |
 |---|---|---|
 | REQ-ENF-027 | 027, 031 | Projects other than the starter. Defect found with TASK-ENF-027, conflicting: section 4 of the design asks for an approver who is no author for every plan, GOV-DOD-011 only for a plan that the change alters. The program follows the design, which is stricter; the text is for the owner to decide |
-| REQ-ENF-028 | 025, 026 (texts applied, D-144), 040 (exception for the first status), 042 and 043 (known problems that a check cannot show), 028, 031 | Forged outcomes of the first job (R4). Until 029 and 031 no workflow hands over a folder, so every real output is a preview |
+| REQ-ENF-028 | 025, 026 (texts applied, D-144), 040 (exception for the first status), 042 and 043 (known problems that a check cannot show), 028, 031 | Forged outcomes of the first job (R4). Until 031 no project calls the workflow of 029, so every real output is a preview |
 | REQ-ENF-029, 030, 031 | 021; 022; 023 | Blocking, after K100's procedure |
 | REQ-ENF-032 | 024 | A real boundary: the gateway |
-| REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter |
+| REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter. The workflow of 029 has run on GitHub with a made-up project (F18 to F20) |
 | REQ-ENF-034 | 033, 034, 035 | - |
 | REQ-ENF-035 | Not planned | Package 5 |
 | REQ-ENF-036 | 027 | Defect found with TASK-ENF-027, not feasible in full: a program cannot recognize every credential. It refuses usual names and known patterns, and the owner reads the plan |

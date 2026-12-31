@@ -148,7 +148,7 @@ The [rule texts](../../discovery/same-run-results-pack.md) of TASK-ENF-025 are a
 | [TASK-ENF-040](../../discovery/registers/tasks/TASK-ENF-040.json) Exception for the first status, and the order of connecting | 2 | P0 | S | 026 | Approved (APR-ENF-035) | Sequential |
 | [TASK-ENF-042](../../discovery/registers/tasks/TASK-ENF-042.json) Known problems that a check cannot show, and "does not apply" | 2 | P0 | S | 039, 040 | Approved (APR-ENF-042) | Sequential |
 | [TASK-ENF-043](../../discovery/registers/tasks/TASK-ENF-043.json) Clearer texts for both | 2 | P0 | S | 042 | Approved (APR-ENF-045) | Sequential |
-| [TASK-ENF-029](../../discovery/registers/tasks/TASK-ENF-029.json) Reusable workflow for projects | 2 | P1 | M | 028 | A repository or branch for the tests | Sequential |
+| [TASK-ENF-029](../../discovery/registers/tasks/TASK-ENF-029.json) Reusable workflow for projects | 2 | P1 | M | 028 | Approved (APR-ENF-051). Open: the owner accepts the list of marked rules without a check (K062) | Sequential |
 | [TASK-ENF-030](../../discovery/registers/tasks/TASK-ENF-030.json) Look for private content in the starter before it is published | 2 | P1 | S | - | - | **Parallel, can start first** |
 | [TASK-ENF-031](../../discovery/registers/tasks/TASK-ENF-031.json) Connect the starter, report-only | 2 | P1 | M | 029, 030, 039, 040 | P4: GitHub repository; approval of the connection and the plan | Sequential, other repository |
 | [TASK-ENF-032](../../discovery/registers/tasks/TASK-ENF-032.json) Make the verdict required in the starter | 2 | P2 | S | 031 | Owner accepts the counts | Sequential, setting |

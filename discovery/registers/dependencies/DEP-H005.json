@@ -1,0 +1,25 @@
+{
+  "id": "DEP-H005",
+  "dependency_type": "optional",
+  "package": "ghcr.io/gitleaks/gitleaks",
+  "ecosystem": "container-image",
+  "version": "v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+  "need": "CHK-SECRETS-TREE in the reusable workflow for projects (TASK-ENF-029). K111 already chooses Gitleaks as the default for secrets (D-15); this record pins what the workflow runs (AI-LLMSEC-005, SEC-SUPPLY-005).",
+  "alternatives": [
+    "The patterns of project_common.py: already there, but far fewer kinds of secrets",
+    "gitleaks-action: needs a licence key for organizations and a token"
+  ],
+  "licence": "MIT",
+  "maintenance": {
+    "last_release": "2026-03-21",
+    "maintainers": 234,
+    "note": "maintainers is the number of contributors on GitHub, not of maintainers"
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-12-31",
+    "tool": "GitHub repository security advisories (gh api)",
+    "known": [],
+    "note": "0 published advisories. The image itself was not scanned. It runs without network, rights or a place to write"
+  },
+  "recorded_at": "2026-12-31"
+}

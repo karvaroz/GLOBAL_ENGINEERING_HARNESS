@@ -1,0 +1,169 @@
+# Harness gate for projects: runs the harness checks and the project's own tests, and says whether the change may be merged.
+# A project calls it with a few lines, pinned to a full commit hash (K062, "Harness gate"). Nothing in this repository calls it.
+# The job "verdict" is red when the change is stopped. Whether that blocks a merge is a setting of the project on GitHub.
+name: Harness gate
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  # Runs no code of the project.
+  records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.run.outputs.sha256 }}
+      name: ${{ steps.run.outputs.name }}
+    steps:
+      - &pin
+        name: Check how this workflow was called
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          MAIN: refs/heads/${{ github.event.repository.default_branch }}
+          TARGET: refs/heads/${{ github.event.pull_request.base.ref }}
+          CALLER: ${{ github.repository }}
+          TOOLS: ${{ job.workflow_repository }}
+          WORKFLOW: ${{ job.workflow_ref }}
+          SHA: ${{ job.workflow_sha }}
+        run: |
+          stop() { echo "::error::$1"; exit 1; }
+          case "$EVENT" in
+            # The result belongs to the commit, so a pull request to another branch, with other rules, would count for the default branch too.
+            pull_request) [ "$TARGET" = "$MAIN" ] || stop "Call this workflow for pull requests to the default branch only." ;;
+            push) [ "$REF" = "$MAIN" ] || stop "Call this workflow for pushes to the default branch only." ;;
+            *) stop "Call this workflow for the events pull_request and push only." ;;
+          esac
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ && -n "$TOOLS" ]] || stop "GitHub does not say which commit this workflow is from."
+          [ "$TOOLS" = "$CALLER" ] || [[ "$WORKFLOW" == *"@$SHA" ]] || stop "Pin this workflow to a full commit hash."
+      - &tools
+        name: Get the harness from the commit of this workflow
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: harness
+          persist-credentials: false
+      - &same
+        name: Stop when the harness is from another commit
+        env:
+          SHA: ${{ job.workflow_sha }}
+        run: |
+          [ "$(git -C harness rev-parse HEAD)" = "$SHA" ] || { echo "::error::The harness tools are not from the commit of the workflow."; exit 1; }
+      - &project
+        name: Get the project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }} # the commit that the records name, not a trial merge
+          path: project
+          fetch-depth: 0
+          persist-credentials: false
+      - &base
+        name: Find the commit that a pull request is compared with
+        env:
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # From the clone: the event can name an older commit of the default branch, also in a new run.
+          [ "$EVENT" = push ] && exit 0
+          base=$(git -C project rev-parse --verify "refs/remotes/origin/$BRANCH^{commit}")
+          echo "BASE=$base" >> "$GITHUB_ENV"
+      - name: Get the rules for Semgrep
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: semgrep/semgrep-rules
+          ref: 58d30412abfcfc47500ad2c6ffd5915741b18916 # 2026-12-30
+          path: semgrep-rules
+          persist-credentials: false
+      - name: Run the harness checks
+        id: run
+        run: |
+          python3 -I harness/kb/tools/harness_gate.py checks project --output "$RUNNER_TEMP/checks" --rules semgrep-rules ${BASE:+--base "$BASE"} >> "$GITHUB_STEP_SUMMARY"
+          echo "sha256=$(python3 -I harness/kb/tools/harness_gate.py hash "$RUNNER_TEMP/checks")" >> "$GITHUB_OUTPUT"
+          echo "name=harness-checks-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT" # stays the same when only later jobs run again
+      - name: Hand over the outcomes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.run.outputs.name }}
+          path: ${{ runner.temp }}/checks
+          if-no-files-found: error
+          retention-days: 90
+
+  # Runs code of the project. It gets no secret, and nothing in it can write to the repository.
+  project-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.run.outputs.sha256 }}
+      name: ${{ steps.run.outputs.name }}
+    steps:
+      - *pin
+      - *tools
+      - *same
+      - *project
+      - *base
+      - name: Run the checks and tests of the check plan
+        id: run
+        run: |
+          code=0
+          python3 -I harness/kb/tools/run_checks.py project --output "$RUNNER_TEMP/project" ${BASE:+--base "$BASE"} >> "$GITHUB_STEP_SUMMARY" || code=$?
+          # 1: the run is complete, and something did not pass. The verdict needs these outcomes, so the job is finished.
+          [ "$code" -le 1 ] || exit "$code"
+          echo "sha256=$(python3 -I harness/kb/tools/harness_gate.py hash "$RUNNER_TEMP/project")" >> "$GITHUB_OUTPUT"
+          echo "name=harness-project-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Hand over the outcomes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.run.outputs.name }}
+          path: ${{ runner.temp }}/project
+          if-no-files-found: error
+          retention-days: 90
+
+  # The check to make required. It always runs: GitHub shows a job that was skipped as passed.
+  verdict:
+    needs: [records, project-checks]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - *pin
+      - *tools
+      - *same
+      - *project
+      - *base
+      - name: Take the outcomes of the harness checks
+        if: ${{ needs.records.result == 'success' }}
+        continue-on-error: true # a missing folder is reported by the next step
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.records.outputs.name }}
+          path: ${{ runner.temp }}/parts/checks
+      - name: Take the outcomes of the project
+        if: ${{ needs.project-checks.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.project-checks.outputs.name }}
+          path: ${{ runner.temp }}/parts/project
+      - name: Give the verdict
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+        run: |
+          python3 -I harness/kb/tools/harness_gate.py verdict project --parts "$RUNNER_TEMP/parts" --output "$RUNNER_TEMP/verdict" --run-name "$RUN" ${BASE:+--base "$BASE"} >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep what the verdict rests on
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: harness-verdict-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verdict
+          if-no-files-found: warn
+          retention-days: 90
