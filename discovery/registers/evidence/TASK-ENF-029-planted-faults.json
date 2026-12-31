@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews, and after the runs on GitHub, all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews, after the runs on GitHub and after the fourth review, all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
  "faults": [
   {
    "file": "kb/tools/harness_gate.py",
@@ -354,12 +354,12 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "unread += [p for p in now if f'/src/head/{p}' not in scanned]",
-   "new": "pass",
+   "old": "*(p for p in now if f'/src/head/{p}' not in scanned)",
+   "new": "*()",
    "case": "static_analysis",
    "noticed": true,
    "by": "author",
-   "after_review": false
+   "after_review": true
   },
   {
    "file": "kb/tools/harness_gate.py",
@@ -669,12 +669,12 @@
   },
   {
    "file": ".github/workflows/harness-gate.yml",
-   "old": "      - *same\n      - *project\n      - name: Take",
-   "new": "      - *project\n      - name: Take",
+   "old": "      - *same\n      - *project\n      - *base\n      - name: Take",
+   "new": "      - *project\n      - *base\n      - name: Take",
    "case": "workflow_file",
    "noticed": true,
    "by": "author",
-   "after_review": false
+   "after_review": true
   },
   {
    "file": ".github/workflows/harness-gate.yml",
@@ -1068,6 +1068,123 @@
    "old": "'scala': ('.scala',)",
    "new": "'bash': ('.sh',), 'scala': ('.scala',)",
    "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'.mts': '.ts', ",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'.vue': '.ts', ",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "real[path], int(",
+   "new": "path, int(",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "mine = sorted(p for p in (self.change.project.changed if self.base else self.files) if code_of(p))",
+   "new": "mine = sorted((p for p in (self.change.project.changed if self.base else self.files) if code_of(p)), reverse=True)",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "data = scripts_of(data)",
+   "new": "pass",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if len(parts) != len(",
+   "new": "if False and len(",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "[b'\\n' * data[at:m.start(1)].count(b'\\n'), ",
+   "new": "[",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "os.path.splitext(p)[1].lower()",
+   "new": "os.path.splitext(p)[1]",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "*([f'other files, for",
+   "new": "*([] and [f'other files, for",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "refs/remotes/origin/$BRANCH^{commit}",
+   "new": "refs/heads/$BRANCH^{commit}",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "[ \"$EVENT\" = push ] && exit 0",
+   "new": "true",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "base=$(git",
+   "new": "base=$(true || git",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "      - *project\n      - *base\n",
+   "new": "      - *project\n",
+   "case": "workflow_file",
    "noticed": true,
    "by": "author",
    "after_review": true

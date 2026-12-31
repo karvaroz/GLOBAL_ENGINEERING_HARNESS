@@ -38,6 +38,7 @@ if any('gitleaks' in x for x in a):
 else:
     assert mounts['/rules'] and '--disable-nosem' in a and '--x-ignore-semgrepignore-files' in a and '--severity ERROR' in ' '.join(a) and '--max-target-bytes 0' in ' '.join(a)
     shown = [f for f in files if 'unread' not in f]
+    assert not [f for f in files if f.lower().endswith(('.mts', '.cts', '.vue', '.phtml'))], 'Semgrep finds nothing in these'
     print(json.dumps({'results': [{'path': '/src/' + os.path.relpath(f, src), 'start': {'line': n}, 'check_id': 'planted'} for f in shown for n in lines(f, 'EVIL')],
                       'errors': [{'path': '/src/' + os.path.relpath(f, src), 'level': 'warn'} for f in shown if lines(f, 'HALF')], 'paths': {'scanned': ['/src/' + os.path.relpath(f, src) for f in shown]}}))
 sys.exit(2 if mode == 'fails late' else 0)
@@ -229,6 +230,9 @@ def vulnerabilities(c):
     found, folder = run(c, change(c, {**npm(), 'node_modules/x/package.json': deps}))
     i, = found['CHK-DEPS-VULN']
     c.expect('copied packages are named', 'node_modules/x/package.json' in open(os.path.join(folder, i['output']['file'])).read(), i)
+    found, folder = run(c, change(c, {'src/a.py': 'x\n', 'src/b.sh': 'x\n'}))
+    i, = found['CHK-SAST-NEW']
+    c.expect('files that no rule is for are named', i['result'] == 'PASSED' and '1\nsrc/b.sh' in open(os.path.join(folder, i['output']['file'])).read(), i)
     php = lambda *names: {'composer.json': {'require': {'a/b': '1'}, 'config': {'audit': {'ignore': ['CVE-2026-1']}}}, 'composer.lock': {'packages': [{'name': n, 'version': '1.2'} for n in names]}}
     c.expect('Composer: nothing known', reasons(php('a/b')) == [('PASSED', '')], reasons(php('a/b')))
     got = reasons(php('a/bad', 'a/old'))
@@ -247,7 +251,10 @@ def static_analysis(c):
             ('an old result in a file that moved', ({'src/a.py': None, 'src/b.py': evil}, {'src/a.py': evil}), [('PASSED', None)]), ('a second one beside an old one', ({'src/a.py': evil + 'EVIL(1)  # nosemgrep\n'}, {'src/a.py': evil}), [('FAILED', ['src/a.py:3'])]),
             ('an old result in a file that the change leaves alone', ({'src/b.py': 'x\n'}, {'src/a.py': evil}), [('PASSED', None)]), ('the same without --base', ({'src/b.py': 'x\n'}, {'src/a.py': evil}, None), [('FAILED', ['src/a.py:2'])]),
             ('a file that was removed', ({'src/a.py': None}, {'src/a.py': evil}), []), ('a file that is not read', ({'src/unread.py': 'x\n'},), [('INCONCLUSIVE', None)]), ('a file that is read in part', ({'src/a.py': 'HALF\n'},), [('INCONCLUSIVE', None)]),
-            ('a result beside a file that is not read', ({'src/a.py': evil, 'src/unread.py': 'x\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a result beside a file that is read in part', ({'src/a.py': evil, 'src/b.py': 'HALF\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a file that no rule is for', ({'src/a.sh': evil, 'src/a.html': evil},), []), ('a language without rules', ({'src/a.go': 'x\n'},), [('INCONCLUSIVE', None)])):
+            ('a result beside a file that is not read', ({'src/a.py': evil, 'src/unread.py': 'x\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a result beside a file that is read in part', ({'src/a.py': evil, 'src/b.py': 'HALF\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a file that no rule is for', ({'src/a.sh': evil, 'src/a.html': evil},), []), ('names that Semgrep does not read', ({'src/a.mts': evil, 'src/b.cts': evil, 'src/c.PHTML': evil},), [('FAILED', ['src/a.mts:2', 'src/b.cts:2', 'src/c.PHTML:2'])]),
+            ('a Vue file', ({'src/a.vue': '<template>EVIL</template>\n<script lang="ts">\nx\n</script>\n<SCRIPT setup>\nEVIL\n</SCRIPT >\n'},), [('FAILED', ['src/a.vue:6'])]), ('a Vue file with a script that does not end', ({'src/a.vue': '<script>\nEVIL\n'},), [('FAILED', ['src/a.vue:2'])]),
+            ('two files with one name', ({'src/a.mts': evil, 'src/a.mts.ts': 'x\n'},), [('INCONCLUSIVE', None)]),
+            ('a language without rules', ({'src/a.go': 'x\n'},), [('INCONCLUSIVE', None)])):
         c.expect(label, got(*args) == want, got(*args))
 
 
@@ -479,18 +486,19 @@ def workflow_file(c):
     c.expect('another event', re.search(r'^on:\n  workflow_call:\n\n', body, re.M))
     # what the author of a pull request writes never becomes part of a script
     scripts = re.findall(r'^( +)run: \|\n((?:\1  .*\n|\n)+)', body + '\n', re.M)
-    c.expect('a value of GitHub inside a script', len(scripts) == 5 and not any('${{' in s for _, s in scripts), len(scripts))
+    c.expect('a value of GitHub inside a script', len(scripts) == 6 and not any('${{' in s for _, s in scripts), len(scripts))
     parts = {name: b for name, b in re.findall(r'^  ([\w-]+):\n((?:    .*\n|\n)+)', body.partition('\njobs:\n')[2] + '\n', re.M)}
     c.expect('the three jobs', list(parts) == [*hg.JOBS.values(), 'verdict'], list(parts))
     c.expect('the last job does not always run', re.search(r'^    needs: \[records, project-checks\]\n    if: \$\{\{ always\(\) \}\}\n', parts['verdict'], re.M))
     c.expect('the last job goes on after a failure of the verdict', parts['verdict'].count('continue-on-error') == 2 and 'continue-on-error' not in parts['records'] + parts['project-checks'])
     c.expect('the job without project code runs some', 'run_checks.py' not in parts['records'] + parts['verdict'] and 'run_checks.py' in parts['project-checks'])
     for job, b in parts.items():
-        c.expect(f'{job}: the pin and the tools are not checked first', re.search(r'steps:\n      - (?:&|\*)pin\b[\s\S]*?- (?:&|\*)tools\b[\s\S]*?- (?:&|\*)same\b[\s\S]*?- (?:&|\*)project\b', b))
+        c.expect(f'{job}: the pin and the tools are not checked first', re.search(r'steps:\n      - (?:&|\*)pin\b[\s\S]*?- (?:&|\*)tools\b[\s\S]*?- (?:&|\*)same\b[\s\S]*?- (?:&|\*)project\b[\s\S]*?- (?:&|\*)base\b[\s\S]*?harness_gate|run_checks', b) and re.search(r'- (?:&|\*)base\b[\s\S]*?name: (?:Run|Give)', b))
         c.expect(f'{job}: no time limit', 'timeout-minutes:' in b)
     c.expect('the branch of the pull request is not looked at', 'TARGET: refs/heads/${{ github.event.pull_request.base.ref }}\n' in body and 'MAIN: refs/heads/${{ github.event.repository.default_branch }}\n' in body)
     c.expect('another commit of the project, or without its history', 'ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          path: project\n          fetch-depth: 0\n' in body)
-    c.expect('the verdict does not get what the jobs said', '          NEEDS: ${{ toJSON(needs) }}\n' in parts['verdict'] and body.count('BASE: ${{ github.event.pull_request.base.sha }}') == 3)
+    c.expect('the verdict does not get what the jobs said', '          NEEDS: ${{ toJSON(needs) }}\n' in parts['verdict'])
+    c.expect('the base comes from the event, which can be old', 'base.sha' not in body and body.count('${BASE:+--base "$BASE"}') == 3)
     c.expect('the folders of the jobs', all(f'name: ${{{{ needs.{job}.outputs.name }}}}\n          path: ${{{{ runner.temp }}}}/parts/{part}\n' in parts['verdict'] for part, job in hg.JOBS.items()) and '--parts "$RUNNER_TEMP/parts"' in parts['verdict'])
     c.expect('the tools are from another commit', 'repository: ${{ job.workflow_repository }}\n          ref: ${{ job.workflow_sha }}' in body)
 
@@ -518,6 +526,16 @@ def f20_how_it_is_called(c):
     os.rename(p.root, os.path.join(c.folder, 'harness'))
     head = subprocess.run(['git', '-C', os.path.join(c.folder, 'harness'), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     same = script('Stop when the harness is from another commit')
+    # the commit that a change is compared with
+    p = change(c, {'src/a.txt': 'x\n'})
+    os.rename(p.root, os.path.join(c.folder, 'project'))
+    git = lambda *a: subprocess.run(['git', '-C', os.path.join(c.folder, 'project'), *a], check=True, capture_output=True, text=True).stdout.strip()
+    old, new = git('rev-parse', 'main'), git('rev-parse', 'work')
+    git('update-ref', 'refs/remotes/origin/main', new)
+    base, told = script('Find the commit that a pull request is compared with'), os.path.join(c.folder, 'told')
+    c.expect('the base of a pull request', run(base, EVENT='pull_request', BRANCH='main', GITHUB_ENV=told).returncode == 0 and open(told).read() == f'BASE={new}\n' and old != new)
+    c.expect('a push has no base', run(base, EVENT='push', BRANCH='main', GITHUB_ENV=told + '2').returncode == 0 and not os.path.exists(told + '2'))
+    c.expect('no such branch', run(base, EVENT='pull_request', BRANCH='none', GITHUB_ENV=told + '2').returncode != 0 and not os.path.exists(told + '2'))
     c.expect('the tools of the same commit', run(same, SHA=head).returncode == 0)
     c.expect('the tools of another commit', run(same, SHA=sha).returncode == 1 and run(same, os.path.join(c.folder, 'harness'), SHA=head).returncode == 1)
 

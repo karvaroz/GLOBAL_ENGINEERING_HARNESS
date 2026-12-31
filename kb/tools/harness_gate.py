@@ -47,10 +47,11 @@ from rule_report import CannotFinish
 GITLEAKS = 'ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f'  # v8.30.1
 SEMGREP = 'semgrep/semgrep@sha256:4372a1de903521f9f10f877b6caf15d150d17e1ca592582682c8d02b77cbd4f6'  # 1.140.0; the workflow pins its rules
 LIMIT = 600  # seconds for one tool
-# Only what the pinned Semgrep reads with a security rule of severity ERROR; a file that no rule is for would never count as read.
-LANGUAGES = {'python': ('.py',), 'javascript': ('.js', '.jsx', '.mjs', '.cjs', '.vue', '.ts', '.tsx', '.mts', '.cts'), 'typescript': ('.ts', '.tsx'), 'php': ('.php',), 'java': ('.java',),
+# Only languages for which the pinned rules have a security rule of severity ERROR; a file that no rule is for would never count as read.
+LANGUAGES = {'python': ('.py',), 'javascript': ('.js', '.jsx', '.mjs', '.cjs', '.vue', '.ts', '.tsx', '.mts', '.cts'), 'typescript': ('.ts', '.tsx', '.mts', '.cts', '.vue'), 'php': ('.php', '.phtml'), 'java': ('.java',),
              'csharp': ('.cs',), 'go': ('.go',), 'ruby': ('.rb',), 'kotlin': ('.kt', '.kts'), 'scala': ('.scala',), 'c': ('.c', '.h'),
              'dockerfile': ('dockerfile', '.dockerfile'), 'yaml': ('.yml', '.yaml'), 'terraform': ('.tf',)}
+READ_AS = {'.mts': '.ts', '.cts': '.ts', '.vue': '.ts', '.phtml': '.php'}  # Semgrep takes the first three and finds nothing in them, and does not know the last
 LOCKFILES = {'package.json': ('package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'), 'composer.json': ('composer.lock',),
              'pyproject.toml': ('uv.lock', 'poetry.lock', 'pdm.lock'), 'Pipfile': ('Pipfile.lock',), 'Gemfile': ('Gemfile.lock',), 'Cargo.toml': ('Cargo.lock',), 'go.mod': ('go.sum',)}
 NPM = ('package-lock.json', 'npm-shrinkwrap.json')
@@ -92,6 +93,17 @@ def read_json(data):
         return json.loads(data)
     except (ValueError, RecursionError):
         return None
+
+
+def scripts_of(data):
+    """The scripts of a .vue file, each line where it was; a file whose scripts cannot be told apart stays whole."""
+    out, at, parts = [], 0, list(re.finditer(rb'(?is)<script\b[^>]*>(.*?)</script\s*>', data))
+    if len(parts) != len(re.findall(rb'(?i)<script\b', data)):
+        return data
+    for m in parts:
+        out += [b'\n' * data[at:m.start(1)].count(b'\n'), m[1], b';']
+        at = m.end(1)
+    return b''.join(out)
 
 
 class Checks:
@@ -283,7 +295,7 @@ class Checks:
 
     def static_analysis(self):
         check, code_of = 'CHK-SAST-NEW', lambda p: {lang for lang, ends in LANGUAGES.items() if os.path.basename(p).lower().endswith(ends)}
-        mine = [p for p in (self.change.project.changed if self.base else self.files) if code_of(p)]
+        mine = sorted(p for p in (self.change.project.changed if self.base else self.files) if code_of(p))
         now = [p for p in mine if self.files.get(p) in ('100644', '100755')]
         if not now:
             return
@@ -293,7 +305,7 @@ class Checks:
         if not configs:
             return self.add(check, 'INCONCLUSIVE', 'there are no rules for these languages')
         with tempfile.TemporaryDirectory() as t:
-            unread, texts = [], {}
+            unread, texts, real = [], {}, {}
             for side, commit in [('head', self.head)] + [('base', self.base)] * bool(self.base):
                 os.makedirs(os.path.join(t, 'src', side))
                 for p in mine:
@@ -302,7 +314,11 @@ class Checks:
                         unread += [p] * (side == 'head' and p in now)
                         continue
                     texts[side, p] = data.decode('utf-8', 'replace').split('\n')
-                    to = os.path.join(t, 'src', side, p)
+                    name = p + READ_AS.get(os.path.splitext(p)[1].lower(), '')
+                    real[name] = p  # in order: a file that really has this name comes later, and the first one is then not read
+                    if p.lower().endswith('.vue'):
+                        data = scripts_of(data)
+                    to = os.path.join(t, 'src', side, name)
                     os.makedirs(os.path.dirname(to), exist_ok=True)
                     with open(to, 'wb') as f:
                         f.write(data)
@@ -311,10 +327,10 @@ class Checks:
                                              *(x for c in configs for x in ('--config', '/rules/' + os.path.relpath(c, self.rules))), '/src'), t)
         o = read_json(data)
         try:
-            hits, scanned = collections.defaultdict(list), set(o['paths']['scanned'])
+            hits, scanned = collections.defaultdict(list), {'/'.join(p.split('/', 3)[:3]) + '/' + real[p.split('/', 3)[3]] for p in o['paths']['scanned']}
             for x in o['results']:
                 _, _, side, path = x['path'].split('/', 3)
-                n = int(x['start']['line'])
+                path, n = real[path], int(x['start']['line'])
                 hits[side].append((path, n, str(x['check_id']), texts[side, path][n - 1].strip()))
             errors = sorted({str(e.get('path', '')).removeprefix('/src/') + ' ' + str(e.get('level')) for e in o['errors']})
         except (TypeError, KeyError, ValueError, AttributeError, IndexError):
@@ -328,9 +344,11 @@ class Checks:
                 old[rule, text] -= 1
             else:
                 new.append((path, n, rule))
-        unread += [p for p in now if f'/src/head/{p}' not in scanned]
+        other = sorted(p for p in (self.change.project.changed if self.base else self.files) if p in self.files and p not in now)
+        unread = sorted({*unread, *(p for p in now if f'/src/head/{p}' not in scanned)})
         lines = [f'Semgrep, {SEMGREP}', f'{len(configs)} folders of rules, severity ERROR', f'{len(now)} files' + (' that the change adds or alters' if self.base else ''), f'{len(new)} results',
-                 *(f'{p}:{n} {rule}' for p, n, rule in new), *(f'not read: {p}' for p in unread), *(f'problem: {e}' for e in errors)]
+                 *(f'{p}:{n} {rule}' for p, n, rule in new), *(f'not read: {p}' for p in unread), *(f'problem: {e}' for e in errors),
+                 *([f'other files, for which there is no rule: {len(other)}', *other[:200]] if other else [])]
         if new:
             self.add(check, 'FAILED', f'{len(new)} results', code, lines, [f'{p}:{n}' for p, n, _ in new])
         if unread or errors or not new:

@@ -9,12 +9,14 @@ The workflow was pinned to `4388cad`, except where a case says something else. F
 | Case | Run | What was done | What happened |
 |---|---|---|---|
 | A normal change | 53036600618 | Everything is answered, the test passes | All jobs green, MAY_MERGE, no reasons. About 30 seconds |
+| The same, title edited | 53037140028, attempt 1 | The task is named again | All jobs green |
 | Main branch | 53036591891 | A push | Green, a status |
 | F18, call | 53036864062 | The calling workflow is changed | STOPPED. The file is listed as watched, and a reviewer has to answer |
 | F18, pin | 53036868030 | The pin points to another commit | The same |
 | F18, plan | 53036872544 | The check plan is changed without an approval | STOPPED: "no valid approval of the owner names it" |
 | F19, failed | 53036876476 | The test kills the runner | `project-checks` failed (137); `verdict` red: the job handed over nothing |
 | F19, cancelled | 53037140028, attempt 2 | The normal change, cancelled at the start | Both jobs cancelled; `verdict` still ran and is red, only because the run folder is missing |
+| F19, cancelled, first try | 53036882207 | A change with a test that sleeps, cancelled | Both jobs cancelled, `verdict` red, but also for other reasons. That is why 53037140028 was done |
 | F19, skipped | 53036886671 | A copy of the workflow in which `project-checks` is skipped | `project-checks` skipped; `verdict` red |
 | F20, tools | 53036890350 | The call names a branch | All three jobs stop: "Pin this workflow to a full commit hash" |
 | F20, secret | 53036893751 | The approved plan names `API_TOKEN` | The plan is not valid: "it names or holds a credential". Nothing of it runs; STOPPED |
@@ -22,16 +24,21 @@ The workflow was pinned to `4388cad`, except where a case says something else. F
 | Another branch (THR-RUN-18) | 53036906485 | The commit of the normal change, to another branch | All three jobs stop |
 | No task named | 53036945028 | The title of the normal change is edited | A new run starts, and `verdict` is red |
 | Failed jobs run again | 53037140028, attempt 3 | After the cancelled run | All jobs green |
-| Only `verdict` runs again | 53036945028, attempt 2 | After the run without a task | It finds the folders of attempt 1 |
+| Only `verdict` runs again | 53036945028, attempt 2 | After the run without a task | It finds the folders of attempt 1. The job is red, but its stored `verdict.json` says MAY_MERGE: the second defect below |
+| Shell and HTML files, pin `df665a6` | 53038641820 | After the first fix | No false INCONCLUSIVE; STOPPED, because nobody has answered for the new files |
+| A Python fault and no task, pin `df665a6` | 53038646273 | After the second fix | CHK-SAST-NEW names file and line; the file is called `not-a-verdict.json` |
+| An old base, pin `4388cad` | 53038647297 | The default branch had moved on before the run started | **Green, which is wrong:** the third defect below |
 
 **Rights:** the log of every job says `Contents: read` and `Metadata: read`, which GitHub always gives, and nothing else.
 
 In F18 (call, pin), F19 (failed, skipped) and "Author under another task", the change also has other open answers, because its files are new. Which reason counts there was read from the stored verdict; the self-test has each of these cases without the others.
 
-**Two defects were found by these runs and are fixed:**
+**Four defects were found with these runs and are fixed.** The independent reviewer found the last two:
 
-- Shell and HTML files made CHK-SAST-NEW INCONCLUSIVE in every change, because the pinned rules have no rule of severity ERROR for them. All extensions in the list were then tried with the real scanner; `.erb` had the same problem.
+- Shell and HTML files made CHK-SAST-NEW INCONCLUSIVE in every change, because the pinned rules have no rule of severity ERROR for them. `.erb` had the same problem.
 - In a run that is not complete, the stored `verdict.json` could still say MAY_MERGE although the job was red. The file is now called `not-a-verdict.json`.
+- GitHub can give a new run an older commit of the default branch as the base of a pull request. The change was then judged against old approvals and rules. The base now comes from the clone.
+- Semgrep lists `.mts`, `.cts` and `.vue` files as read but finds nothing in them, so CHK-SAST-NEW could say PASSED. They are now handed over in a form that it reads. Each extension in the list was then tried with the examples of the pinned rules, and each gives results.
 
 Not tried on GitHub: a pull request from a fork, and code of the project that tries to replace the folder of another job.
 

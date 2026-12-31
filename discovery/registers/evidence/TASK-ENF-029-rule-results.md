@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-029-rule-report.md) was made at commit `1a2c042`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-029-rule-report.md) was made at commit `0000000`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation --trigger dependency
 
@@ -39,7 +39,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | SEC-SUPPLY-001 | Both scanners, the rules and the actions are pinned to a digest or commit, with a record each (DEP-H002, H005 to H007). The images themselves were not scanned; they run without network and rights |
 | SEC-SUPPLY-003 | Untrusted updates: every pin is a full commit or digest, and the tools must come from the commit of the workflow. The build machine `ubuntu-24.04`, with its npm, Composer and Docker, is kept by GitHub and not pinned. A pull request can change the call and its pin until the gateway works (THR-RUN-05, R5) |
 | SEC-INTEG-002 | Tampering between the jobs: the hash of each folder is an output of its job, which code of the project in another job cannot change |
-| SEC-TM-003 | New trust boundary "outcomes between the jobs of a run": in the threat model as THR-RUN-05 to 07. A replaced folder was not foreseen in the design and is added as THR-RUN-17, and a pull request to another branch, found by the review, as THR-RUN-18 |
+| SEC-TM-003 | New trust boundary "outcomes between the jobs of a run": in the threat model as THR-RUN-05 to 07. A replaced folder was not foreseen in the design and is added as THR-RUN-17, and a pull request to another branch, found by the review, as THR-RUN-18, and an old base as THR-RUN-19 |
 
 ## Does not apply
 
