@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-031",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-026"
+  ],
+  "granted_at": "2026-12-31T08:29:43-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session (worktree dreamy-elbakyan-ec2342) on 2026-12-31. Approving words: \"Open a pull request\", with the line \"Until 31 Jan 2027: sign-in rules don't apply to TASK-ENF-026; push and open it, no merge\", in answer to \"How should I continue with TASK-ENF-026?\". granted_at is the system clock when this record was written, because the message time was not available. It is the owner's decision under GOV-DOD-007 that the facet auth does not apply to the pull request of TASK-ENF-026, and it allows the push and the pull request. The independent reviewer found no real sign-in, session, permission or legal text in the change at bb2b6d8. Not covered: the merge, any other task, any rule change, and the open exception for the stored output of the first project status."
+}
