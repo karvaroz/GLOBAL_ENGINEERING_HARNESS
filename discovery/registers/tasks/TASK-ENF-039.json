@@ -49,6 +49,7 @@
  "regression_risk": "Low: records only, and nothing blocks",
  "work_status": "NOT_STARTED",
  "design_approval_id": "APR-ENF-014",
+ "approval_id": "APR-ENF-030",
  "owner": "implementing agent",
  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
  "interface_change": "NONE",

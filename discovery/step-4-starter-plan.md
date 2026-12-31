@@ -1,6 +1,6 @@
 # Plan for Step 4: Connect the First Application
 
-**Status:** proposed, not approved, nothing built · **Date:** 2026-12-30 · **Application:** the Next.js and Supabase starter, commit `a73a6d3` · **Design:** step 4 of `DESIGN-ENF-002`, section 11
+**Status:** part A approved on 2026-12-31 (APR-ENF-030, until 31 January 2027), parts B and C not approved, nothing built · **Date:** 2026-12-30 · **Application:** the Next.js and Supabase starter, commit `a73a6d3` · **Design:** step 4 of `DESIGN-ENF-002`, section 11
 
 ## In short
 
@@ -68,6 +68,8 @@ If the first measure stays high, the triggers are corrected before anything else
 | The starter changes while it is assessed | The results name the commit; changed files are assessed again |
 
 ## What the owner decides
+
+Decision 1 was answered on 2026-12-31: "Approve part A" (APR-ENF-030, D-143). Decisions 2 and 3 are open.
 
 | # | Decision | Recommendation |
 |---|---|---|

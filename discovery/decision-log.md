@@ -2657,3 +2657,14 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | First two tasks | "Start both tasks" (APR-ENF-028). TASK-ENF-025: the rule texts are drafted in `discovery/same-run-results-pack.md`, with one decision that the design lacks (S3, which files a passed test covers). "Approve S1 to S5", with the line "Until 31 Jan 2027, S3 as option A; record it only, apply no text yet" (APR-ENF-029); no rule changed. TASK-ENF-030: nothing private found in the starter; it has no licence; publishing is not decided |
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read at 0303f51), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
+
+## D-143 — Step 4 starts with an assessment of the starter; connecting it comes later (2026-12-31)
+
+| Item | Decision |
+|---|---|
+| Approval | "Approve part A", in answer to "Approve part A of the step 4 plan (TASK-ENF-039) until 31 January 2027?" (APR-ENF-030) |
+| What it allows | Records in the starter on one branch, and a trial on a temporary copy, as part A of `discovery/step-4-starter-plan.md` says. Merging the plan (pull request 36) after an independent review |
+| Still the owner's | The starter's conventions record, the entries of its baseline, any fix of its code |
+| Not approved | Publishing the starter, TASK-ENF-031 and TASK-ENF-032 |
+| Evidence basis (AI-INSTR-004) | `observed` for the counts in the plan (starter commit a73a6d3, harness commit 68b3b57). No trial ran |
+| Not changed | `kb/`, check modes, GitHub settings, the starter |
