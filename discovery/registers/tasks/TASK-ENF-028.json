@@ -64,7 +64,7 @@
   "A false \"may merge\"; report-only until the owner decides otherwise"
  ],
  "regression_risk": "Medium: changes the command of TASK-ENF-016",
- "work_status": "IN_REVIEW",
+ "work_status": "VERIFIED",
  "design_approval_id": "APR-ENF-027",
  "owner": "implementing agent",
  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
