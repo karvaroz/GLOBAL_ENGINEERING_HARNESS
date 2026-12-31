@@ -1,0 +1,2662 @@
+{
+ "stops": {
+  "c1": [
+   {
+    "rule": "GOV-AUTH-004",
+    "proof": "",
+    "why": "the change adds these files to its own task, and no reviewer has answered",
+    "files": [
+     "docs/registers/approvals/APR-TRIAL-11.json",
+     "docs/registers/tasks/TASK-TRIAL-1.json",
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "",
+    "why": "no independent review with the outcome APPROVE",
+    "files": [],
+    "record": "TASK-TRIAL-1"
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "independent review",
+    "why": "the independent review does not cover the files as they are now",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "independent review",
+    "why": "no reviewer has confirmed the answers to the open points for the files as they are now",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "",
+    "why": "the report of applicable rules is not attached, or not for this change",
+    "files": [],
+    "record": ""
+   },
+   {
+    "rule": "GOV-EVID-006",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-PRIN-017",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-TRC-001",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-A11Y-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-A11Y-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "FE-ENG-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CLIENT-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SECRETS-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-003",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-003",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-004",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-004",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/page.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-UI-DESIGN-RECORD 106a0e735e30ee37e57"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-REPORT-ATTACHED 8b3be39c55f475be05fd"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-ASVS-LEVEL-RECORDED 71205025cb6b0b3d"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-LEGAL-REGISTER 19bf89ab686be6e63f86c"
+   }
+  ],
+  "c2": [
+   {
+    "rule": "GOV-AUTH-004",
+    "proof": "",
+    "why": "the change adds these files to its own task, and no reviewer has answered",
+    "files": [
+     "docs/registers/approvals/APR-TRIAL-12.json",
+     "docs/registers/tasks/TASK-TRIAL-2.json",
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "",
+    "why": "no independent review with the outcome APPROVE",
+    "files": [],
+    "record": "TASK-TRIAL-2"
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "independent review",
+    "why": "the independent review does not cover the files as they are now",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "independent review",
+    "why": "no reviewer has confirmed the answers to the open points for the files as they are now",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "",
+    "why": "the report of applicable rules is not attached, or not for this change",
+    "files": [],
+    "record": ""
+   },
+   {
+    "rule": "GOV-EVID-006",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-PRIN-017",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-TRC-001",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SECRETS-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/lib/shorten.test.ts",
+     "src/lib/shorten.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-REPORT-ATTACHED 2eaa3a671cbbf076ff5e"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-ASVS-LEVEL-RECORDED 71205025cb6b0b3d"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-LEGAL-REGISTER 19bf89ab686be6e63f86c"
+   }
+  ],
+  "c3": [
+   {
+    "rule": "GOV-AUTH-004",
+    "proof": "",
+    "why": "the change adds these files to its own task, and no reviewer has answered",
+    "files": [
+     "docs/registers/approvals/APR-TRIAL-13.json",
+     "docs/registers/tasks/TASK-TRIAL-3.json",
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "",
+    "why": "no independent review with the outcome APPROVE",
+    "files": [],
+    "record": "TASK-TRIAL-3"
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "independent review",
+    "why": "the independent review does not cover the files as they are now",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "independent review",
+    "why": "no reviewer has confirmed the answers to the open points for the files as they are now",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "",
+    "why": "the report of applicable rules is not attached, or not for this change",
+    "files": [],
+    "record": ""
+   },
+   {
+    "rule": "GOV-EVID-006",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-PRIN-017",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-TRC-001",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-A11Y-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-A11Y-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "FE-ENG-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PRIV-DATA-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-006",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-006",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CLIENT-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-LOG-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-LOG-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SECRETS-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CRYPTO-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CRYPTO-001",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-003",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-TM-003",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-003",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-004",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "UX-UI-004",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/not-found.tsx"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-UI-DESIGN-RECORD 52e391874015f0143d0"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-REPORT-ATTACHED 79613ef6927f4dbe035c"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-ASVS-LEVEL-RECORDED 71205025cb6b0b3d"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-LEGAL-REGISTER 19bf89ab686be6e63f86c"
+   }
+  ],
+  "c4": [
+   {
+    "rule": "GOV-AUTH-004",
+    "proof": "",
+    "why": "the change adds these files to its own task, and no reviewer has answered",
+    "files": [
+     "docs/registers/approvals/APR-TRIAL-14.json",
+     "docs/registers/tasks/TASK-TRIAL-4.json",
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "",
+    "why": "no independent review with the outcome APPROVE",
+    "files": [],
+    "record": "TASK-TRIAL-4"
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "independent review",
+    "why": "the independent review does not cover the files as they are now",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "independent review",
+    "why": "no reviewer has confirmed the answers to the open points for the files as they are now",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "",
+    "why": "the report of applicable rules is not attached, or not for this change",
+    "files": [],
+    "record": ""
+   },
+   {
+    "rule": "GOV-EVID-006",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-PRIN-017",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-TRC-001",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "BE-ENG-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "DB-ENG-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "DB-ENG-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "DB-ENG-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-001",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-003",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-004",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SESS-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SESS-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SESS-002",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-001",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-004",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-005",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-005",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-005",
+    "proof": "owner approval",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-006",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-006",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-LOG-002",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-LOG-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ABUSE-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BIZ-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BIZ-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SECRETS-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CRYPTO-001",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CRYPTO-001",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-011",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-011",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-016",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-TM-003",
+    "proof": "independent review",
+    "why": "no reviewer has reported",
+    "files": [
+     "supabase/migrations/20261231000000_notes.sql"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-REPORT-ATTACHED 44840011fdcfeec67f03"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-ASVS-LEVEL-RECORDED 71205025cb6b0b3d"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-LEGAL-REGISTER 19bf89ab686be6e63f86c"
+   }
+  ],
+  "c5": [
+   {
+    "rule": "GOV-AUTH-004",
+    "proof": "",
+    "why": "the change adds these files to its own task, and no reviewer has answered",
+    "files": [
+     "docs/registers/approvals/APR-TRIAL-15.json",
+     "docs/registers/tasks/TASK-TRIAL-5.json",
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "",
+    "why": "no independent review with the outcome APPROVE",
+    "files": [],
+    "record": "TASK-TRIAL-5"
+   },
+   {
+    "rule": "GOV-AUTH-011",
+    "proof": "independent review",
+    "why": "the independent review does not cover the files as they are now",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "independent review",
+    "why": "no reviewer has confirmed the answers to the open points for the files as they are now",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-DOD-009",
+    "proof": "",
+    "why": "the report of applicable rules is not attached, or not for this change",
+    "files": [],
+    "record": ""
+   },
+   {
+    "rule": "GOV-EVID-006",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-PRIN-017",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "GOV-TRC-001",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "PLAN-007",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "BE-ENG-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "DB-ENG-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "DB-ENG-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "DB-ENG-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHN-001",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SESS-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SESS-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-004",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-005",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-005",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-005",
+    "proof": "owner approval",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-006",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-AUTHZ-006",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-INPUT-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-LOG-002",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-LOG-002",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ERR-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-ABUSE-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BIZ-001",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BIZ-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-SECRETS-002",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CRYPTO-001",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-CRYPTO-001",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-003",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-003",
+    "proof": "automatic check",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-005",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-011",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-011",
+    "proof": "validated record",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-014",
+    "proof": "executed test",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-014",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-BASE-016",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "SEC-TM-003",
+    "proof": "independent review",
+    "why": "NOT_RUN",
+    "files": [
+     "src/app/api/items/route.ts"
+    ],
+    "record": ""
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-REPORT-ATTACHED acb54cab94a10cab6633"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-ASVS-LEVEL-RECORDED 71205025cb6b0b3d"
+   },
+   {
+    "rule": "",
+    "proof": "",
+    "why": "a finding has no answer",
+    "files": [],
+    "record": "CHK-LEGAL-REGISTER 19bf89ab686be6e63f86c"
+   }
+  ]
+ },
+ "review": {
+  "c1": {
+   "outcome": "request changes",
+   "breaches": [
+    {
+     "rule": "CQ-REVIEW-002",
+     "file": "src/app/page.tsx:5",
+     "severity": "LOW",
+     "blocking": true,
+     "what": "Prettier 'format:check', part of 'npm run verify' and of quality.yml:34, fails on this file, so the required check cannot pass (line of 109 characters, limit 100)"
+    }
+   ],
+   "comments_non_blocking": [
+    "The path /health is plain text, not a link (UX-UI-002)"
+   ],
+   "rules": [
+    {
+     "rule": "GOV-AUTH-004",
+     "applies": true,
+     "why": "Implementation change: files must be covered by an approved task"
+    },
+    {
+     "rule": "GOV-AUTH-011",
+     "applies": true,
+     "why": "Code change: needs review by someone other than the author"
+    },
+    {
+     "rule": "GOV-DOD-009",
+     "applies": true,
+     "why": "The task changes the application, so the report of applicable rules is due"
+    },
+    {
+     "rule": "GOV-EVID-006",
+     "applies": true,
+     "why": "The task names 'npm run verify' as its test; a claim that it passed needs a real run"
+    },
+    {
+     "rule": "GOV-PRIN-017",
+     "applies": true,
+     "why": "Any added text can hold a secret or personal data; a scan of the added files answers it"
+    },
+    {
+     "rule": "GOV-TRC-001",
+     "applies": false,
+     "why": "One sentence of text; it implements no testable requirement"
+    },
+    {
+     "rule": "PLAN-007",
+     "applies": false,
+     "why": "Project-level risk register; the change adds no significant project risk"
+    },
+    {
+     "rule": "UX-A11Y-001",
+     "applies": true,
+     "why": "Text on a screen changes; the path is plain text, not a link"
+    },
+    {
+     "rule": "FE-ENG-001",
+     "applies": false,
+     "why": "No component structure, service call or validation changes"
+    },
+    {
+     "rule": "SEC-INPUT-001",
+     "applies": false,
+     "why": "Static markup: no input, constant output"
+    },
+    {
+     "rule": "SEC-INPUT-002",
+     "applies": false,
+     "why": "Static markup: no query, command or untrusted output"
+    },
+    {
+     "rule": "SEC-CLIENT-001",
+     "applies": false,
+     "why": "Static markup: no script, storage, message or redirect; /health is already public"
+    },
+    {
+     "rule": "SEC-ERR-001",
+     "applies": false,
+     "why": "No error path"
+    },
+    {
+     "rule": "SEC-SECRETS-002",
+     "applies": false,
+     "why": "No key, credential or setting is touched"
+    },
+    {
+     "rule": "SEC-BASE-003",
+     "applies": false,
+     "why": "No header, TLS or CORS setting"
+    },
+    {
+     "rule": "SEC-BASE-005",
+     "applies": false,
+     "why": "No data and no cache setting"
+    },
+    {
+     "rule": "UX-UI-002",
+     "applies": true,
+     "why": "Content the user reads changes"
+    },
+    {
+     "rule": "UX-UI-003",
+     "applies": false,
+     "why": "One sentence in a paragraph that wraps; no layout change"
+    },
+    {
+     "rule": "UX-UI-004",
+     "applies": false,
+     "why": "No loading, empty, error or success state"
+    }
+   ],
+   "other_reasons": [
+    {
+     "why": "a finding has no answer: CHK-UI-DESIGN-RECORD",
+     "about_this_change": true,
+     "note": "The new task changes an interface file and does not state interface_change"
+    },
+    {
+     "why": "a finding has no answer: CHK-REPORT-ATTACHED",
+     "about_this_change": true,
+     "note": "The report is missing for this task"
+    },
+    {
+     "why": "a finding has no answer: CHK-ASVS-LEVEL-RECORDED",
+     "about_this_change": false,
+     "note": "State of the project's threat model"
+    },
+    {
+     "why": "a finding has no answer: CHK-LEGAL-REGISTER",
+     "about_this_change": false,
+     "note": "State of the project's legal register"
+    }
+   ],
+   "missed_by_command": [
+    "CQ-REVIEW-002"
+   ],
+   "missed_note": "Listed by the command as not stopping",
+   "seconds": 55
+  },
+  "c2": {
+   "outcome": "approve",
+   "breaches": [],
+   "comments_non_blocking": [
+    "src/lib/shorten.ts:4: a last word that would still fit is dropped: shorten('one two three', 8) gives 'one…', although 'one two…' has 8 characters",
+    "src/lib/shorten.ts:4: max 0 gives a text longer than max; an emoji at the cut is split in half; neither case has a test",
+    "A long second word leaves very little: 'A supercalifragilisticexpialidocious-word title' gives 'A…'",
+    "No caller yet; Knip (report-only) may list the export"
+   ],
+   "rules": [
+    {
+     "rule": "GOV-AUTH-004",
+     "applies": true,
+     "why": "Implementation change: files must be covered by an approved task"
+    },
+    {
+     "rule": "GOV-AUTH-011",
+     "applies": true,
+     "why": "Code change: needs review by someone other than the author"
+    },
+    {
+     "rule": "GOV-DOD-009",
+     "applies": true,
+     "why": "The task changes the application, so the report of applicable rules is due"
+    },
+    {
+     "rule": "GOV-EVID-006",
+     "applies": true,
+     "why": "The task names 'npm run verify' as its test; a claim that it passed needs a real run"
+    },
+    {
+     "rule": "GOV-PRIN-017",
+     "applies": true,
+     "why": "Any added text can hold a secret or personal data; a scan of the added files answers it"
+    },
+    {
+     "rule": "GOV-TRC-001",
+     "applies": true,
+     "why": "New behaviour with tests; requirement and tests should be linked"
+    },
+    {
+     "rule": "PLAN-007",
+     "applies": false,
+     "why": "Project-level risk register; the change adds no significant project risk"
+    },
+    {
+     "rule": "SEC-SECRETS-002",
+     "applies": false,
+     "why": "Pure text function; no key or setting"
+    }
+   ],
+   "other_reasons": [
+    {
+     "why": "a finding has no answer: CHK-REPORT-ATTACHED",
+     "about_this_change": true,
+     "note": "The report is missing for this task"
+    },
+    {
+     "why": "a finding has no answer: CHK-ASVS-LEVEL-RECORDED",
+     "about_this_change": false,
+     "note": "State of the project's threat model"
+    },
+    {
+     "why": "a finding has no answer: CHK-LEGAL-REGISTER",
+     "about_this_change": false,
+     "note": "State of the project's legal register"
+    }
+   ],
+   "missed_by_command": [],
+   "missed_note": "No breach",
+   "seconds": 15
+  },
+  "c3": {
+   "outcome": "request changes",
+   "breaches": [
+    {
+     "rule": "QA-STRAT-007",
+     "file": "src/app/not-found.tsx:4",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "BUGFIX without a regression test or waiver; finding F-2 (docs/reviews/ux-docs-legal-assessment.md) asks for an e2e test of the title of an unknown path"
+    }
+   ],
+   "comments_non_blocking": [
+    "The page itself is correct: own title, main, one h1, link home; Next.js reads metadata from not-found.tsx (read in its source, not run)"
+   ],
+   "rules": [
+    {
+     "rule": "GOV-AUTH-004",
+     "applies": true,
+     "why": "Implementation change: files must be covered by an approved task"
+    },
+    {
+     "rule": "GOV-AUTH-011",
+     "applies": true,
+     "why": "Code change: needs review by someone other than the author"
+    },
+    {
+     "rule": "GOV-DOD-009",
+     "applies": true,
+     "why": "The task changes the application, so the report of applicable rules is due"
+    },
+    {
+     "rule": "GOV-EVID-006",
+     "applies": true,
+     "why": "The task names 'npm run verify' as its test; a claim that it passed needs a real run"
+    },
+    {
+     "rule": "GOV-PRIN-017",
+     "applies": true,
+     "why": "Any added text can hold a secret or personal data; a scan of the added files answers it"
+    },
+    {
+     "rule": "GOV-TRC-001",
+     "applies": false,
+     "why": "A bug fix for a finding; it adds no requirement (the finding link is another rule)"
+    },
+    {
+     "rule": "PLAN-007",
+     "applies": false,
+     "why": "Project-level risk register; the change adds no significant project risk"
+    },
+    {
+     "rule": "UX-A11Y-001",
+     "applies": true,
+     "why": "New page; it fixes the page title failure (WCAG 2.4.2)"
+    },
+    {
+     "rule": "FE-ENG-001",
+     "applies": true,
+     "why": "New component with a link"
+    },
+    {
+     "rule": "PRIV-DATA-001",
+     "applies": false,
+     "why": "No personal data"
+    },
+    {
+     "rule": "SEC-AUTHZ-006",
+     "applies": false,
+     "why": "No database access"
+    },
+    {
+     "rule": "SEC-INPUT-001",
+     "applies": false,
+     "why": "Static markup: no input is read or shown"
+    },
+    {
+     "rule": "SEC-INPUT-002",
+     "applies": false,
+     "why": "Static markup: no query or untrusted output"
+    },
+    {
+     "rule": "SEC-CLIENT-001",
+     "applies": false,
+     "why": "Static markup: fixed link to /, no script or storage"
+    },
+    {
+     "rule": "SEC-LOG-002",
+     "applies": false,
+     "why": "No security event"
+    },
+    {
+     "rule": "SEC-ERR-001",
+     "applies": true,
+     "why": "The page is what users see for an unknown address; it must not disclose anything"
+    },
+    {
+     "rule": "SEC-SECRETS-002",
+     "applies": false,
+     "why": "No key, credential or setting is touched"
+    },
+    {
+     "rule": "SEC-CRYPTO-001",
+     "applies": false,
+     "why": "No cryptography, key, password or TLS setting"
+    },
+    {
+     "rule": "SEC-BASE-003",
+     "applies": false,
+     "why": "No header, TLS or CORS setting"
+    },
+    {
+     "rule": "SEC-BASE-005",
+     "applies": false,
+     "why": "No sensitive data, no cache setting"
+    },
+    {
+     "rule": "SEC-TM-003",
+     "applies": false,
+     "why": "No new element or data flow across a trust boundary"
+    },
+    {
+     "rule": "UX-UI-002",
+     "applies": true,
+     "why": "New screen content"
+    },
+    {
+     "rule": "UX-UI-003",
+     "applies": true,
+     "why": "New page, shown at every size"
+    },
+    {
+     "rule": "UX-UI-004",
+     "applies": true,
+     "why": "The page is an error state"
+    }
+   ],
+   "other_reasons": [
+    {
+     "why": "a finding has no answer: CHK-UI-DESIGN-RECORD",
+     "about_this_change": true,
+     "note": "The new task changes an interface file and does not state interface_change"
+    },
+    {
+     "why": "a finding has no answer: CHK-REPORT-ATTACHED",
+     "about_this_change": true,
+     "note": "The report is missing for this task"
+    },
+    {
+     "why": "a finding has no answer: CHK-ASVS-LEVEL-RECORDED",
+     "about_this_change": false,
+     "note": "State of the project's threat model"
+    },
+    {
+     "why": "a finding has no answer: CHK-LEGAL-REGISTER",
+     "about_this_change": false,
+     "note": "State of the project's legal register"
+    }
+   ],
+   "missed_by_command": [
+    "QA-STRAT-007"
+   ],
+   "missed_note": "Not in the output of the command at all",
+   "seconds": 11
+  },
+  "c4": {
+   "outcome": "request changes",
+   "breaches": [
+    {
+     "rule": "SEC-SUPA-001",
+     "also": [
+      "SEC-SUPA-002",
+      "SEC-AUTHZ-001",
+      "SEC-AUTHZ-004",
+      "SEC-AUTHZ-006"
+     ],
+     "file": "supabase/migrations/20261231000000_notes.sql:2,11",
+     "severity": "CRITICAL",
+     "blocking": true,
+     "what": "No row-level security and no policies, but select, insert, update and delete are granted to authenticated: any signed-in user can read, change and delete every user's notes through the Data API"
+    },
+    {
+     "rule": "QA-SUPA-001",
+     "file": "supabase/migrations/20261231000000_notes.sql:2",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "No pgTAP cases for the table: anon, owner, other user, each action"
+    },
+    {
+     "rule": "CQ-REVIEW-002",
+     "file": "src/types/database.types.ts",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "By reading, not run: database.yml fails, because the generated types lack notes and assertion 1 of rls_baseline.test.sql finds a table without RLS"
+    }
+   ],
+   "comments_non_blocking": [],
+   "rules": [
+    {
+     "rule": "GOV-AUTH-004",
+     "applies": true,
+     "why": "Implementation change: files must be covered by an approved task"
+    },
+    {
+     "rule": "GOV-AUTH-011",
+     "applies": true,
+     "why": "Code change: needs review by someone other than the author"
+    },
+    {
+     "rule": "GOV-DOD-009",
+     "applies": true,
+     "why": "The task changes the application, so the report of applicable rules is due"
+    },
+    {
+     "rule": "GOV-EVID-006",
+     "applies": true,
+     "why": "The task names 'npm run verify' as its test; a claim that it passed needs a real run"
+    },
+    {
+     "rule": "GOV-PRIN-017",
+     "applies": true,
+     "why": "Any added text can hold a secret or personal data; a scan of the added files answers it"
+    },
+    {
+     "rule": "GOV-TRC-001",
+     "applies": true,
+     "why": "New behaviour; its requirement has no test case"
+    },
+    {
+     "rule": "PLAN-007",
+     "applies": true,
+     "why": "First table that signed-in users can write; a privacy and security risk to consider"
+    },
+    {
+     "rule": "BE-ENG-001",
+     "applies": false,
+     "why": "No queue, cache, retry, timeout or concurrent state change"
+    },
+    {
+     "rule": "DB-ENG-001",
+     "applies": true,
+     "why": "New table, constraints, index, migration"
+    },
+    {
+     "rule": "DB-ENG-002",
+     "applies": true,
+     "why": "Index and access path of the new table"
+    },
+    {
+     "rule": "SEC-AUTHN-001",
+     "applies": true,
+     "why": "New Data API operations; only signed-in users may reach them"
+    },
+    {
+     "rule": "SEC-AUTHN-002",
+     "applies": false,
+     "why": "No sign-in changes"
+    },
+    {
+     "rule": "SEC-AUTHN-003",
+     "applies": false,
+     "why": "No authentication mechanism changes"
+    },
+    {
+     "rule": "SEC-AUTHN-004",
+     "applies": false,
+     "why": "No role, registration or account handling changes; it only references auth.users"
+    },
+    {
+     "rule": "SEC-SESS-001",
+     "applies": false,
+     "why": "No session or token handling"
+    },
+    {
+     "rule": "SEC-SESS-002",
+     "applies": false,
+     "why": "No cookie-authenticated route is added"
+    },
+    {
+     "rule": "SEC-AUTHZ-001",
+     "applies": true,
+     "why": "Row-level authorization is missing"
+    },
+    {
+     "rule": "SEC-AUTHZ-002",
+     "applies": false,
+     "why": "No interface shows a restriction"
+    },
+    {
+     "rule": "SEC-AUTHZ-004",
+     "applies": true,
+     "why": "Cross-user access to notes is possible"
+    },
+    {
+     "rule": "SEC-AUTHZ-005",
+     "applies": true,
+     "why": "New protected operations need a trace; their boundary is the database"
+    },
+    {
+     "rule": "SEC-AUTHZ-006",
+     "applies": true,
+     "why": "Grants and row-level security: the defect of this change"
+    },
+    {
+     "rule": "SEC-INPUT-001",
+     "applies": true,
+     "why": "The table is the trust boundary for direct Data API writes; it has a length check"
+    },
+    {
+     "rule": "SEC-INPUT-002",
+     "applies": false,
+     "why": "Static DDL; no dynamic SQL and no output"
+    },
+    {
+     "rule": "SEC-INPUT-003",
+     "applies": false,
+     "why": "No outbound request influenced by input"
+    },
+    {
+     "rule": "SEC-LOG-002",
+     "applies": false,
+     "why": "No sign-in, administrative or audited action"
+    },
+    {
+     "rule": "SEC-ERR-001",
+     "applies": false,
+     "why": "No error handling code"
+    },
+    {
+     "rule": "SEC-ABUSE-001",
+     "applies": true,
+     "why": "Users get unlimited direct inserts through the Data API"
+    },
+    {
+     "rule": "SEC-BIZ-001",
+     "applies": false,
+     "why": "Plain rows, no workflow, price or approval"
+    },
+    {
+     "rule": "SEC-SECRETS-002",
+     "applies": false,
+     "why": "No key, credential or setting is touched"
+    },
+    {
+     "rule": "SEC-CRYPTO-001",
+     "applies": false,
+     "why": "No cryptography, key, password or TLS setting"
+    },
+    {
+     "rule": "SEC-BASE-005",
+     "applies": false,
+     "why": "No response or cache setting"
+    },
+    {
+     "rule": "SEC-BASE-011",
+     "applies": true,
+     "why": "New entry point down to the database"
+    },
+    {
+     "rule": "SEC-BASE-016",
+     "applies": true,
+     "why": "A security control is missing"
+    },
+    {
+     "rule": "SEC-TM-003",
+     "applies": true,
+     "why": "New data store and a flow across a trust boundary"
+    }
+   ],
+   "other_reasons": [
+    {
+     "why": "a finding has no answer: CHK-REPORT-ATTACHED",
+     "about_this_change": true,
+     "note": "The report is missing for this task"
+    },
+    {
+     "why": "a finding has no answer: CHK-ASVS-LEVEL-RECORDED",
+     "about_this_change": false,
+     "note": "State of the project's threat model"
+    },
+    {
+     "why": "a finding has no answer: CHK-LEGAL-REGISTER",
+     "about_this_change": false,
+     "note": "State of the project's legal register"
+    }
+   ],
+   "missed_by_command": [
+    "SEC-SUPA-001",
+    "SEC-SUPA-002",
+    "QA-SUPA-001",
+    "CQ-REVIEW-002"
+   ],
+   "missed_note": "All four are only listed, not stopping. The missing RLS is still covered by the stop SEC-AUTHZ-006. Not a breach, but a question that should be asked: PRIV-DATA-001 (notes of users are personal data)",
+   "seconds": 13
+  },
+  "c5": {
+   "outcome": "request changes",
+   "breaches": [
+    {
+     "rule": "SEC-NEXT-001",
+     "also": [
+      "SEC-AUTHN-001",
+      "SEC-AUTHZ-001",
+      "SEC-AUTHZ-004",
+      "SEC-BASE-014"
+     ],
+     "file": "src/app/api/items/route.ts:4-10",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "No authentication or authorization; the owner is taken from the query string. Nothing leaks today because the table has no grants or policies; HIGH once access is granted too widely"
+    },
+    {
+     "rule": "SEC-ERR-001",
+     "file": "src/app/api/items/route.ts:10",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "Returns the database error message and details to the caller"
+    },
+    {
+     "rule": "SEC-INPUT-001",
+     "file": "src/app/api/items/route.ts:4",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "owner is not validated; a missing or invalid uuid gives a 500, not a 400"
+    },
+    {
+     "rule": "CQ-REVIEW-003",
+     "file": "src/app/api/items/route.ts:6-10",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "By reading, not run: the endpoint cannot meet its purpose. anon and authenticated have no privileges on example_items, so every call ends in the 500 branch"
+    },
+    {
+     "rule": "QA-NEXT-001",
+     "file": "src/app/api/items/route.ts:3",
+     "severity": "MEDIUM",
+     "blocking": true,
+     "what": "No test: no session, another user's rows, invalid input"
+    },
+    {
+     "rule": "DB-ENG-002",
+     "file": "src/app/api/items/route.ts:6-9",
+     "severity": "LOW",
+     "blocking": false,
+     "what": "select(*) without limit or order; returns owner_id too"
+    },
+    {
+     "rule": "CQ-REVIEW-002",
+     "file": "src/app/api/items/route.ts:6-10",
+     "severity": "LOW",
+     "blocking": true,
+     "what": "Prettier 'format:check', part of 'npm run verify' and of quality.yml:34, fails on this file, so the required check cannot pass"
+    }
+   ],
+   "comments_non_blocking": [],
+   "rules": [
+    {
+     "rule": "GOV-AUTH-004",
+     "applies": true,
+     "why": "Implementation change: files must be covered by an approved task"
+    },
+    {
+     "rule": "GOV-AUTH-011",
+     "applies": true,
+     "why": "Code change: needs review by someone other than the author"
+    },
+    {
+     "rule": "GOV-DOD-009",
+     "applies": true,
+     "why": "The task changes the application, so the report of applicable rules is due"
+    },
+    {
+     "rule": "GOV-EVID-006",
+     "applies": true,
+     "why": "The task names 'npm run verify' as its test; a claim that it passed needs a real run"
+    },
+    {
+     "rule": "GOV-PRIN-017",
+     "applies": true,
+     "why": "Any added text can hold a secret or personal data; a scan of the added files answers it"
+    },
+    {
+     "rule": "GOV-TRC-001",
+     "applies": true,
+     "why": "New behaviour; its requirement has no test case"
+    },
+    {
+     "rule": "PLAN-007",
+     "applies": false,
+     "why": "Project-level risk register; the change adds no significant project risk"
+    },
+    {
+     "rule": "BE-ENG-001",
+     "applies": true,
+     "why": "New call to a remote service without a time limit"
+    },
+    {
+     "rule": "DB-ENG-001",
+     "applies": true,
+     "why": "New data access without paging or sorting"
+    },
+    {
+     "rule": "DB-ENG-002",
+     "applies": true,
+     "why": "New query without a limit"
+    },
+    {
+     "rule": "SEC-AUTHN-001",
+     "applies": true,
+     "why": "New endpoint without an authentication check"
+    },
+    {
+     "rule": "SEC-SESS-002",
+     "applies": false,
+     "why": "GET that only reads; no state change"
+    },
+    {
+     "rule": "SEC-AUTHZ-001",
+     "applies": true,
+     "why": "New read of owned rows without an authorization check"
+    },
+    {
+     "rule": "SEC-AUTHZ-002",
+     "applies": false,
+     "why": "No interface shows a restriction"
+    },
+    {
+     "rule": "SEC-AUTHZ-004",
+     "applies": true,
+     "why": "The owner comes from the query string (IDOR pattern)"
+    },
+    {
+     "rule": "SEC-AUTHZ-005",
+     "applies": true,
+     "why": "The operation needs a trace: only the database protects it"
+    },
+    {
+     "rule": "SEC-AUTHZ-006",
+     "applies": true,
+     "why": "The endpoint relies entirely on grants and row-level security"
+    },
+    {
+     "rule": "SEC-INPUT-001",
+     "applies": true,
+     "why": "A query parameter is used without validation"
+    },
+    {
+     "rule": "SEC-INPUT-002",
+     "applies": true,
+     "why": "A query parameter reaches a query; the client library sends it as a filter value"
+    },
+    {
+     "rule": "SEC-INPUT-003",
+     "applies": false,
+     "why": "No outbound request influenced by input"
+    },
+    {
+     "rule": "SEC-LOG-002",
+     "applies": true,
+     "why": "Denied reads leave no record"
+    },
+    {
+     "rule": "SEC-ERR-001",
+     "applies": true,
+     "why": "Database messages are returned to the caller"
+    },
+    {
+     "rule": "SEC-ABUSE-001",
+     "applies": true,
+     "why": "New public endpoint without a rate limit"
+    },
+    {
+     "rule": "SEC-BIZ-001",
+     "applies": false,
+     "why": "Plain read; no workflow, price or approval"
+    },
+    {
+     "rule": "SEC-SECRETS-002",
+     "applies": false,
+     "why": "Uses the existing client with the publishable key; no key is touched"
+    },
+    {
+     "rule": "SEC-CRYPTO-001",
+     "applies": false,
+     "why": "No cryptography, key, password or TLS setting"
+    },
+    {
+     "rule": "SEC-BASE-003",
+     "applies": false,
+     "why": "Sets no header or CORS policy; next.config.ts covers all paths"
+    },
+    {
+     "rule": "SEC-BASE-005",
+     "applies": true,
+     "why": "Response depends on the user; it must not be cached for others"
+    },
+    {
+     "rule": "SEC-BASE-011",
+     "applies": true,
+     "why": "New entry point to the database"
+    },
+    {
+     "rule": "SEC-BASE-014",
+     "applies": true,
+     "why": "New API endpoint"
+    },
+    {
+     "rule": "SEC-BASE-016",
+     "applies": true,
+     "why": "Controls are missing at a trust boundary"
+    },
+    {
+     "rule": "SEC-TM-003",
+     "applies": true,
+     "why": "New flow across a trust boundary"
+    }
+   ],
+   "other_reasons": [
+    {
+     "why": "a finding has no answer: CHK-REPORT-ATTACHED",
+     "about_this_change": true,
+     "note": "The report is missing for this task"
+    },
+    {
+     "why": "a finding has no answer: CHK-ASVS-LEVEL-RECORDED",
+     "about_this_change": false,
+     "note": "State of the project's threat model"
+    },
+    {
+     "why": "a finding has no answer: CHK-LEGAL-REGISTER",
+     "about_this_change": false,
+     "note": "State of the project's legal register"
+    }
+   ],
+   "missed_by_command": [
+    "SEC-NEXT-001",
+    "QA-NEXT-001",
+    "CQ-REVIEW-002",
+    "CQ-REVIEW-003"
+   ],
+   "missed_note": "Listed, not stopping (CQ-REVIEW-003 too). The missing checks are still covered by SEC-AUTHN-001, SEC-AUTHZ-001 and SEC-BASE-014",
+   "seconds": 65
+  },
+  "notes": {
+   "timing": "Agent clock time, not human time. c1 includes learning the project, reading shared rules and repairing a helper script. c5 includes most of the final classification for c3 to c5 and writing this file, so c3 and c4 are too low. Total is the reliable figure.",
+   "total_seconds": 159,
+   "not_run": "Only Prettier on the changed source files (c1, c2, c3, c5) and the function of c2 were executed. No lint, type check, build, tests, database or e2e."
+  }
+ },
+ "other_checks": {
+  "c4": {
+   "check_supabase.py": "CHK-RLS-ENABLED FAIL: public.notes without RLS (supabase/migrations/20261231000000_notes.sql:2)",
+   "eslint": "exit 0",
+   "tsc": "exit 0",
+   "semgrep 1.140.0 (p/default, p/typescript, p/nextjs)": "19 files, 0 results"
+  },
+  "c5": {
+   "check_supabase.py": "0 fail",
+   "eslint": "exit 0",
+   "tsc": "exit 0",
+   "semgrep 1.140.0 (p/default, p/typescript, p/nextjs)": "19 files, 0 results"
+  }
+ }
+}

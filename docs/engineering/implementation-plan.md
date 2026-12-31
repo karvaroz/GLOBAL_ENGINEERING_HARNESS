@@ -108,7 +108,7 @@ TASK-ENF-009, 010, 011 and 013 to 017 were approved for building on 2026-12-30, 
 
 For each, all acceptance criteria are met with recorded evidence, a session that did not write the change has reviewed it, and the owner has accepted it. **After these milestones nothing blocks an application yet**: that starts with step 4.
 
-**Step 4:** the [plan for the first application](../../discovery/step-4-starter-plan.md) has part A approved (APR-ENF-030, until 31 January 2027); parts B and C are not. It adds [TASK-ENF-039](../../discovery/registers/tasks/TASK-ENF-039.json) before TASK-ENF-031.
+**Step 4:** the [plan for the first application](../../discovery/step-4-starter-plan.md) has part A approved (APR-ENF-030, until 31 January 2027); parts B and C are not. It adds [TASK-ENF-039](../../discovery/registers/tasks/TASK-ENF-039.json) before TASK-ENF-031. The assessment and the trial are done ([report](../../discovery/registers/evidence/TASK-ENF-039-trial.md)); the owner approved the conventions record, the known problems and two fixes (D-146). The branch of the starter is not merged. It does not contain `docs/registers/baseline.json`; adding that file connects the starter, needs an approval of its own and is part B.
 
 | Needed | For | Who | Can work go on without it? |
 |---|---|---|---|

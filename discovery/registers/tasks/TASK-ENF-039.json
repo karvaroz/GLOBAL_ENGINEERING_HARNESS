@@ -27,7 +27,17 @@
   "discovery/registers/tasks/TASK-ENF-039.json",
   "docs/qa/requirements-traceability.md",
   "docs/engineering/implementation-plan.md",
-  "discovery/decision-log.md"
+  "discovery/decision-log.md",
+  "discovery/registers/evidence/TASK-ENF-039-trial-data.json",
+  "discovery/public-endpoint-rule-pack.md",
+  "discovery/registers/approvals/APR-ENF-031.json",
+  "discovery/registers/approvals/APR-ENF-034.json",
+  "nextjs-supabase-starter (other repository): src/server/supabase/, supabase/ and docs/security/, under APR-ENF-031 and 034",
+  "discovery/registers/evidence/TASK-ENF-039-rule-report.md",
+  "discovery/registers/evidence/TASK-ENF-039-rule-results.md",
+  "discovery/registers/approvals/APR-ENF-038.json",
+  "discovery/registers/approvals/APR-ENF-039.json",
+  "discovery/registers/tasks/TASK-ENF-041.json"
  ],
  "proposed_solution": "Part A of discovery/step-4-starter-plan.md: conventions record; a K071 audit fitted to its size and every check that can run here, also those that only report, with an answer for each finding; an answer with evidence for the 64 rules that decide a merge and the 27 other rules without exceptions, by one agent and confirmed by another; each breach settled as true, false or unclear; baseline proposed with rule_verdict.py --propose-baseline and approved by the owner; preview of the first project status stored; trial of five small changes on a copy. Records only, on one branch of the starter that is not merged: merging the baseline file connects the starter and belongs to TASK-ENF-031, which starts from this branch.",
  "deliverables": [
@@ -53,11 +63,19 @@
   "The assessment calls something fine that is not; a second session confirms each result"
  ],
  "regression_risk": "Low: records only, and nothing blocks",
- "work_status": "NOT_STARTED",
+ "work_status": "IN_REVIEW",
  "design_approval_id": "APR-ENF-014",
  "approval_id": "APR-ENF-030",
  "owner": "implementing agent",
  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
  "interface_change": "NONE",
- "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 4)"
+ "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 4)",
+ "evidence": [
+  {
+   "kind": "command_output",
+   "ref": "discovery/registers/evidence/TASK-ENF-039-rule-report.md, made at 2f21e13",
+   "environment": "local",
+   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-039-rule-results.md. Open: SEC-SESS-001 FAILED; SEC-AUTHN-001, 002, 003 and 004, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001 and SEC-BASE-005 NOT_RUN; SEC-AUTHZ-004 and 005 BLOCKED. NOT_APPLICABLE: 2 sign-in rules, and those listed in the results file"
+  }
+ ]
 }

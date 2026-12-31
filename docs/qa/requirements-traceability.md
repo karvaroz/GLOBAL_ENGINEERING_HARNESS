@@ -76,10 +76,10 @@ The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). TASK
 | REQ-ENF-014 | TASK-ENF-012, 014 | Running the project's own checks (step 4) |
 | REQ-ENF-015, 016, 025 | TASK-ENF-013, 015, 016 | "Fully verified" needs the gateway |
 | REQ-ENF-017, 024, 026 | TASK-ENF-016; 011 for the gap list | - |
-| REQ-ENF-018 | TASK-ENF-013, 015, 017 | A real baseline (step 4) |
+| REQ-ENF-018 | TASK-ENF-013, 015, 017, 039 | A connected project: a real baseline of 14 entries is approved; on a copy, the command would refuse 4 of them when the project is connected (TASK-ENF-039, gap 6) |
 | REQ-ENF-019 | TASK-ENF-016, partly | Planted defects for reviewers (step 5) |
 | REQ-ENF-020 | TASK-ENF-013, 016, 017 | GitHub requiring the check (step 4) |
-| REQ-ENF-021 | TASK-ENF-013, 017, 040 (order of connecting) | Connecting a project (step 4) |
+| REQ-ENF-021 | TASK-ENF-013, 017, 039, 040 (order of connecting) | Connecting a project (TASK-ENF-031); conventions record, baseline and first status were tried on a copy (TASK-ENF-039) |
 | REQ-ENF-022 | TASK-ENF-011 (the harness's own parts) | The parts that belong to one project (016 and step 4) |
 | REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |
 
