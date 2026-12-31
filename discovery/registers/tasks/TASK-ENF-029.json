@@ -96,5 +96,10 @@
    "environment": "local",
    "description": "117 faults, all noticed by the named case"
   }
- ]
+ ],
+ "reviewer": "independent reviewer session of TASK-ENF-029 (separate read-only agent, opus), 2026-12-31",
+ "reviewers": [
+  "independent reviewer session of TASK-ENF-029 (separate read-only agent, opus), 2026-12-31"
+ ],
+ "review_outcome": "APPROVE"
 }
