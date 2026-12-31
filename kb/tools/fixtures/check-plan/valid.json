@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "id": "unit-tests",
+      "command": [
+        "npm",
+        "run",
+        "test",
+        "--",
+        "--reporter=junit",
+        "--outputFile=report.xml"
+      ],
+      "report": "report.xml",
+      "tests": [
+        {
+          "test_case": "TC-SIGNIN-1",
+          "name": "refuses a wrong password"
+        }
+      ],
+      "proves": [
+        {
+          "rule_id": "SEC-AUTHN-001",
+          "test_case": "TC-SIGNIN-1"
+        }
+      ],
+      "stage": "change",
+      "environment": "local",
+      "time_limit": 300,
+      "variables": [
+        "PATH",
+        "HOME"
+      ]
+    },
+    {
+      "id": "lint",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "stage": "change",
+      "environment": "local",
+      "time_limit": 120,
+      "variables": [
+        "PATH"
+      ]
+    }
+  ]
+}

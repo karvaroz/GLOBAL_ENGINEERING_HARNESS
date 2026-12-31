@@ -219,7 +219,7 @@ The KB has 96 catalogued artifacts, each with a permanent `K###` ID in [`catalog
 | 3 Standards | `03-standards` | 30 | 286 | Rules by engineering domain |
 | 4 Profiles | `04-profiles` | 8 | 91 | Rules by technology |
 | 5 Playbooks | `05-playbooks` | 17 | 0 | Procedures that cite rules |
-| 6 Schemas | `06-schemas` | 17 | 0 | Record formats and templates |
+| 6 Schemas | `06-schemas` | 18 | 0 | Record formats and templates |
 | 7 Checks | `07-checks` | 1 | 0 | The check catalog |
 | 8 References | `08-references` | 5 | 0 | External standards, tools, patterns, legal facts |
 
@@ -487,6 +487,7 @@ Agents write one JSON file per record. By default these go under the target proj
 | [K116](kb/06-schemas/conventions.schema.json) | Conventions record | All 13 topics present, each with a source and a check |
 | [K117](kb/06-schemas/rule-result.schema.json) | Rule results | Scope and hashes present, evidence for passed, failed and inconclusive; the author cannot write "passed" |
 | [K118](kb/06-schemas/baseline.schema.json) | Baseline | Each known breach has a proof on the main branch, a task, a date and an approval |
+| [K120](kb/06-schemas/check-plan.schema.json) | Check plan | Which of its own checks and tests a project runs, and which rule each named test case shows; no production, no credential. Also the format of a run folder |
 | [K097](kb/06-schemas/kb-document-and-rule.schema.json) | KB document and rule | Front matter and rule fields |
 
 [`common.defs.schema.json`](kb/06-schemas/common.defs.schema.json) holds the shared enumerations. [K098](kb/06-schemas/adr.template.md) is the decision record template, and [K099](kb/06-schemas/report-templates.md) holds the report templates:
@@ -577,6 +578,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`check_supabase.py`](kb/tools/check_supabase.py) | Static Supabase checks | Only the `--json` file you name |
 | [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory and recommended rules that apply to a project or a change, and which have a check | No |
 | [`rule_verdict.py`](kb/tools/rule_verdict.py) | Say whether a change may be merged under GOV-DOD-010, what is missing, and the status of the project. Report-only: nothing requires it yet | No |
+| [`run_checks.py`](kb/tools/run_checks.py) | Run a project's own checks and tests from its approved check plan and store the outcome of each named test case. Not a verdict | Only the `--output` folder, outside the project; the project's commands write what they write |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
 | [`gen_rule_index.py`](kb/tools/gen_rule_index.py) | Generate the index of every rule and completion criterion, check it, or report how the rules are proved | `kb/policy/rule-index.json`; nothing with `--check` or `--report` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
@@ -647,11 +649,19 @@ Preview a cleanup (nothing is removed without `--apply`):
 python3 -I kb/tools/run_cleanup.py reconcile --manifest /path/to/notes/RUN.manifest.jsonl
 ```
 
+Run the project's own checks and tests from its check plan, `docs/registers/check-plan.json` ([K120](kb/06-schemas/check-plan.schema.json)):
+
+```bash
+python3 -I kb/tools/run_checks.py /path/to/project --base main --output /path/to/new-folder
+```
+
+The plan counts only with an approval whose `conditions` hold a line that is exactly `check-plan sha256:<hash of the file>`. The commands run in the project folder, which must have no uncommitted files, and get only the environment variables that the plan names, so name `PATH` and usually `HOME`. It returns 0 when a plan counts and everything passed, 1 when something did not pass or the plan stops the change, and 2 when there was no run. `rule_verdict.py` does not read the folder yet.
+
 ### Exit codes and self-tests
 
 `kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. `rule_report.py` returns 0 for a finished report and 2 when something could not be read. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
 
-`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py`, `rule_verdict.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all nine, and the self-test of `gen_adapters.py`.
+`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py`, `rule_verdict.py`, `run_checks.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all ten, and the self-test of `gen_adapters.py`.
 
 ### Build scripts
 

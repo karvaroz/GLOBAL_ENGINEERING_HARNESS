@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "check-plan.schema.json",
+  "title": "Check plan of a connected project (K120)",
+  "description": "docs/registers/check-plan.json: which of its own checks and tests a project runs, and which rule each named test case shows (GOV-DOD-011, \"Check plan\"). It counts only with the owner's approval of its SHA-256. What this format cannot say, run_checks.py checks: unique names, rules whose map row names the proof \"executed test\", no line for a shell, and no credential. The run folder has its format in $defs/run.",
+  "x-kb-id": "K120",
+  "x-sources": [
+    "docs/design/check-runs-and-production-assurance.md §4",
+    "discovery/same-run-results-pack.md",
+    "decision-log D-144"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entries"
+  ],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "description": "Lower case, so it is never the ID of a harness check"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!(.*/)?\\.\\.(/|$))\\S(.*\\S)?$",
+      "description": "Path from the top of the repository"
+    },
+    "test_case": {
+      "type": "string",
+      "pattern": "^TC-[A-Za-z0-9-]+$",
+      "description": "ID of the test case record (K092)"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage": {
+      "enum": [
+        "change",
+        "release"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "PASSED",
+        "FAILED",
+        "NOT_RUN",
+        "INCONCLUSIVE"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "command",
+        "stage",
+        "environment",
+        "time_limit"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\x00]+$"
+          },
+          "description": "The program and each of its arguments. No shell reads them"
+        },
+        "report": {
+          "$ref": "#/$defs/path",
+          "description": "The test report in JUnit XML that the command writes in every run. git ignores it or does not know it"
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_case",
+              "name"
+            ],
+            "properties": {
+              "test_case": {
+                "$ref": "#/$defs/test_case"
+              },
+              "name": {
+                "$ref": "#/$defs/text",
+                "description": "The attribute \"name\" of the test in the report, letter for letter"
+              }
+            }
+          }
+        },
+        "proves": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule_id",
+              "test_case"
+            ],
+            "properties": {
+              "rule_id": {
+                "$ref": "common.defs.schema.json#/$defs/rule_id"
+              },
+              "test_case": {
+                "$ref": "#/$defs/test_case"
+              }
+            }
+          },
+          "description": "Pairs of rule and test case. The proof is always \"executed test\""
+        },
+        "stage": {
+          "$ref": "#/$defs/stage"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "test",
+            "staging"
+          ],
+          "description": "Production is not allowed"
+        },
+        "time_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "Seconds"
+        },
+        "variables": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "description": "Names of the environment variables that the command gets; it gets no other, so PATH and HOME are named too. Never one that holds a credential"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "description": "run.json in the run folder: the outcomes of one job. run_checks.py writes the form with `plan` and `entries`. A job that runs no project code writes the form with `checks`. The reader knows from the workflow which job wrote it (GOV-DOD-011), so the file does not say it",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "commit",
+        "started_at",
+        "ended_at"
+      ],
+      "properties": {
+        "format": {
+          "const": "check-run-1"
+        },
+        "commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "base": {
+          "$ref": "#/$defs/commit"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "stage": {
+          "$ref": "#/$defs/stage"
+        },
+        "plan": {
+          "$ref": "#/$defs/plan_used"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry_run"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check_run"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "stage",
+            "plan",
+            "entries"
+          ],
+          "not": {
+            "required": [
+              "checks"
+            ]
+          }
+        },
+        {
+          "required": [
+            "checks"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "plan"
+                ]
+              },
+              {
+                "required": [
+                  "entries"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "plan_used": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counts",
+        "reason",
+        "stops_the_change",
+        "problems"
+      ],
+      "properties": {
+        "counts": {
+          "enum": [
+            "this change",
+            "main branch",
+            "none"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "approval_id": {
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "stops_the_change": {
+          "type": "boolean"
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "sha256",
+        "cut"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/path",
+          "description": "Path in the run folder"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "cut": {
+          "type": "boolean",
+          "description": "Only the first part is kept"
+        }
+      }
+    },
+    "entry_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "counts",
+        "environment",
+        "result",
+        "reason",
+        "exit_code",
+        "seconds",
+        "tests"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "counts": {
+          "type": "boolean",
+          "description": "Whether the entry is in the plan that counts. Any other is only shown"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "test",
+            "staging"
+          ]
+        },
+        "result": {
+          "$ref": "#/$defs/outcome",
+          "description": "Of the command itself. It answers no rule"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "output": {
+          "$ref": "#/$defs/output"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_case",
+              "result",
+              "reason"
+            ],
+            "properties": {
+              "test_case": {
+                "$ref": "#/$defs/test_case"
+              },
+              "result": {
+                "$ref": "#/$defs/outcome"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "check_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check",
+        "result",
+        "reason",
+        "exit_code"
+      ],
+      "properties": {
+        "check": {
+          "type": "string",
+          "pattern": "^CHK-[A-Z0-9-]+$"
+        },
+        "result": {
+          "$ref": "#/$defs/outcome"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "output": {
+          "$ref": "#/$defs/output"
+        }
+      }
+    }
+  }
+}

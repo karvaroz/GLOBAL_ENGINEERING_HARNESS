@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-040",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-027"
+  ],
+  "granted_at": "2026-12-31T09:44:01-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session (worktree dreamy-elbakyan-ec2342) on 2026-12-31. Approving words: \"Approve TASK-ENF-027\", with the line \"Until 31 Jan 2027: build check plan and runner, open a pull request, no merge\", in answer to \"What should I do next?\". granted_at is the system clock when this record was written, because the message time was not available. Covers the task as its record says, the push and the pull request. Not covered: the merge, TASK-ENF-028 and later tasks, any change of a rule text, a check that blocks, connecting or publishing a project, and any change in the starter itself (the trial of this task uses a temporary copy)."
+}

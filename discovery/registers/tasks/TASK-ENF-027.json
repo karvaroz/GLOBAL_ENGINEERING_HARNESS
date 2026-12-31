@@ -24,12 +24,15 @@
     "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
     "README.md",
-    "kb/policy/rule-proof-map.csv",
     "kb/policy/rule-index.json",
     "discovery/registers/evidence/TASK-ENF-027-planted-faults.json",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "discovery/registers/approvals/APR-ENF-040.json",
+    "discovery/registers/tasks/TASK-ENF-027.json",
+    "discovery/registers/evidence/TASK-ENF-027-rule-report.md",
+    "discovery/registers/evidence/TASK-ENF-027-rule-results.md"
   ],
   "proposed_solution": "New format of the check plan as in design section 4, in docs/registers/check-plan.json of a project. run_checks.py works out which plan counts (table \"Which plan counts\"), runs the entries of one stage without a shell, with a time limit and only the named variables, reads the JUnit XML report as untrusted input, redacts secret patterns, and writes outcomes and output to a folder outside the repository. The approval counts only with the exact line check-plan sha256:<64 hex> and the conditions of section 4. Reuse the readers of rule_report.py, project_common.py and rule_verdict.py. Standard library only; the XML reader must refuse document type declarations. Follow texts T1 to T9 of DESIGN-SAMERUN-001 (APR-ENF-029, discovery/same-run-results-pack.md); where the design differs, these texts decide. The format of the run folder is defined here, also for the outcomes of checks from the records job.",
   "deliverables": [
@@ -56,11 +59,12 @@
     "A test is said to show a rule that it does not show; the reviewer confirms each pair",
     "Naming a test case for each rule is much work; start with the marked rules"
   ],
-  "regression_risk": "None: a new program",
-  "work_status": "NOT_STARTED",
+  "regression_risk": "Low: a new program that nothing calls. kb_check.py runs one more self-test (about 6 seconds)",
+  "work_status": "IN_PROGRESS",
   "design_approval_id": "APR-ENF-027",
   "owner": "implementing agent",
   "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
   "interface_change": "NONE",
-  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2b)"
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2b)",
+  "approval_id": "APR-ENF-040"
 }

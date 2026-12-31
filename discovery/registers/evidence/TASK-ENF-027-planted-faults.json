@@ -1,0 +1,644 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/run_checks.py. 'noticed' says whether the self-test failed or did not end. First round: 111 by the author, of which the self-test first missed 8. Second round: the ones it missed and 15 new ones, of which it first missed 6. Cases were added for all but the ones with a note. A list that the author plants says little by itself; the reviewer plants others",
+ "faults": [
+  {
+   "old": "'executed test' in [r['proof'], *r['also_needs'].split(' + ')]",
+   "new": "'executed test' in [r['proof']]",
+   "noticed": true
+  },
+  {
+   "old": "rr.load_policy()[2] + rr.load_policy('SHOULD')[2]",
+   "new": "rr.load_policy()[2]",
+   "noticed": true
+  },
+  {
+   "old": "if len(ids) != len(set(ids)):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if len(cases) != len(set(cases)):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if own and 'report' not in e:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if pair['test_case'] not in own:",
+   "new": "if pair['test_case'] not in cases:",
+   "noticed": true
+  },
+  {
+   "old": "if pair['rule_id'] not in rules:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if shell_line(e['command']):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if credential(e):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "except (ValueError, RecursionError):\n        return [], ['it cannot",
+   "new": "except ValueError:\n        return [], ['it cannot",
+   "noticed": true
+  },
+  {
+   "old": "bool(NPM_LINE.match(' '.join(command) + ' ')) or ",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "os.path.basename(c) in SHELLS",
+   "new": "c in SHELLS",
+   "noticed": true
+  },
+  {
+   "old": "for x in command[n + 1:]",
+   "new": "for x in command[n + 1:n + 2]",
+   "noticed": true
+  },
+  {
+   "old": "any(CREDENTIAL_ARGUMENT.search(c) for c in command)",
+   "new": "False",
+   "noticed": true
+  },
+  {
+   "old": "any(CREDENTIAL_OPTION.fullmatch(a) and not b.startswith('-') for a, b in zip(command, command[1:]))",
+   "new": "False",
+   "noticed": true
+  },
+  {
+   "old": " and not b.startswith('-')",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "or any(looks_secret(c) for c in command))",
+   "new": ")",
+   "noticed": true
+  },
+  {
+   "old": "bool(LOGIN_IN_URL.search(text)) or ",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "rr.Project(root, base or 'HEAD')",
+   "new": "rr.Project(root, base or 'main')",
+   "noticed": true
+  },
+  {
+   "old": "if (project.git('rev-parse', '--is-shallow-repository') or '').strip() != 'false':",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if self.not_committed(project):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "'--first-parent', ",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "if line not in a['conditions'].split('\\n') or",
+   "new": "if line not in a['conditions'] or",
+   "noticed": true
+  },
+  {
+   "old": "if line not in a['conditions'].split('\\n') or",
+   "new": "if line not in [x.strip() for x in a['conditions'].split('\\n')] or",
+   "noticed": true
+  },
+  {
+   "old": " or rv.name_of(a['approver']) in self.authors(set(a['scope']))",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "start <= max(self.came",
+   "new": "max(self.came",
+   "noticed": true
+  },
+  {
+   "old": "self.repo.paths[self.base, 'approvals', name])) <= end:",
+   "new": "self.repo.paths[self.base, 'approvals', name])):",
+   "noticed": true
+  },
+  {
+   "old": "<= max(self.came(PLAN), self",
+   "new": "<= min(self.came(PLAN), self",
+   "noticed": true
+  },
+  {
+   "old": "max(self.came(PLAN), self.came(self.repo.paths[self.base, 'approvals', name]))",
+   "new": "self.came(PLAN)",
+   "noticed": true
+  },
+  {
+   "old": "self.old['approvals'].items()",
+   "new": "self.approvals.items()",
+   "noticed": true
+  },
+  {
+   "old": "if line in a['conditions'].split('\\n') and",
+   "new": "if line in a['conditions'] and",
+   "noticed": true
+  },
+  {
+   "old": " and self.approval(name, self.near):",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "self.approval(name, self.near)",
+   "new": "self.approval(name, self.near, ever=True)",
+   "noticed": true
+  },
+  {
+   "old": "self.approval(name, self.near)",
+   "new": "self.approval(name, a['scope'])",
+   "noticed": true
+  },
+  {
+   "old": "by = None if bad else self.approved_before(line(old))",
+   "new": "by = self.approved_before(line(old))",
+   "noticed": true
+  },
+  {
+   "old": "return say('main branch', why + 'the plan of the main branch counts', stops,",
+   "new": "return say('main branch', why + 'the plan of the main branch counts', False,",
+   "noticed": true
+  },
+  {
+   "old": "return *of_base('the change removes the check plan without an approval', True), []",
+   "new": "return *of_base('the change removes the check plan without an approval'), []",
+   "noticed": true
+  },
+  {
+   "old": "if self.approved_now('check-plan removed'):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "by = None if bad else self.approved_now(line(new))",
+   "new": "by = self.approved_now(line(new))",
+   "noticed": true
+  },
+  {
+   "old": "without an approval of its hash', True, bad)",
+   "new": "without an approval of its hash', False, bad)",
+   "noticed": true
+  },
+  {
+   "old": "[e for e in entries if e not in counted]",
+   "new": "entries",
+   "noticed": true
+  },
+  {
+   "old": "[e for e in entries if e not in counted]",
+   "new": "[]",
+   "noticed": true
+  },
+  {
+   "old": "!= self.head:\n            return ['HEAD']",
+   "new": "== '':\n            return ['HEAD']",
+   "noticed": true
+  },
+  {
+   "old": "p.StartDoctypeDeclHandler = p.EntityDeclHandler = refuse",
+   "new": "pass",
+   "noticed": true
+  },
+  {
+   "old": "if not elements and name not in",
+   "new": "if False and name not in",
+   "noticed": true
+  },
+  {
+   "old": "if len(elements) >= MAX_DEPTH:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "name = name.rpartition(':')[2].lower()",
+   "new": "name = name.lower()",
+   "noticed": true
+  },
+  {
+   "old": "for k in ('status', 'result')",
+   "new": "for k in ('status',)",
+   "noticed": true
+  },
+  {
+   "old": "for k in ('status', 'result')",
+   "new": "for k in ('result',)",
+   "noticed": true
+  },
+  {
+   "old": "name.endswith(('failure', 'error'))",
+   "new": "name in ('failure', 'error')",
+   "noticed": true
+  },
+  {
+   "old": "name.endswith(('failure', 'error'))",
+   "new": "name.endswith('failure')",
+   "noticed": true
+  },
+  {
+   "old": " and tests[-1][1] == 'passed':",
+   "new": ":",
+   "noticed": true
+  },
+  {
+   "old": "'failed' if state & {'failed'",
+   "new": "'skipped' if state & {'failed'",
+   "noticed": true
+  },
+  {
+   "old": ".strip().lower() for k",
+   "new": ".strip() for k",
+   "noticed": true
+  },
+  {
+   "old": "except (expat.ExpatError, LookupError, UnicodeError):",
+   "new": "except expat.ExpatError:",
+   "noticed": true
+  },
+  {
+   "old": "p.Parse(data, True)",
+   "new": "p.Parse(data, False)",
+   "noticed": true
+  },
+  {
+   "old": "if after == before:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns",
+   "new": "s.st_size, 0",
+   "noticed": true
+  },
+  {
+   "old": "if not os.path.realpath(os.path.join(project.root, path)).startswith(project.root + os.sep):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if len(data) > MAX_REPORT:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "f.read(MAX_REPORT + 1)",
+   "new": "f.read(MAX_REPORT)",
+   "noticed": true
+  },
+  {
+   "old": "text = re.sub(r'\\x1b\\[[0-?]*[ -/]*[@-~]', '', data.decode('utf-8', 'replace'))",
+   "new": "text = data.decode('utf-8', 'replace')",
+   "noticed": true
+  },
+  {
+   "old": "(KEY_BLOCK, LOGIN_IN_URL, *",
+   "new": "(LOGIN_IN_URL, *",
+   "noticed": true
+  },
+  {
+   "old": "(KEY_BLOCK, LOGIN_IN_URL, *",
+   "new": "(KEY_BLOCK, *",
+   "noticed": true
+  },
+  {
+   "old": "*rv.co.SECRET_PATTERNS):\n        text",
+   "new": "):\n        text",
+   "noticed": true
+  },
+  {
+   "old": "text[:-MARGIN] if cut else text",
+   "new": "text",
+   "noticed": true
+  },
+  {
+   "old": "text[:-MARGIN] if cut else text",
+   "new": "text[:-MARGIN]",
+   "noticed": true
+  },
+  {
+   "old": "|\\\\Z)', re.S)",
+   "new": ")', re.S)",
+   "noticed": true
+  },
+  {
+   "old": "env=env, ",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT",
+   "new": "stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL",
+   "noticed": true
+  },
+  {
+   "old": "cwd=folder, ",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": "command, cwd=folder",
+   "new": "' '.join(command), shell=True, cwd=folder",
+   "noticed": true
+  },
+  {
+   "old": "except FileNotFoundError:\n        return 'the program was not found'",
+   "new": "except ZeroDivisionError:\n        return 'the program was not found'",
+   "noticed": true
+  },
+  {
+   "old": "if time.monotonic() > stop:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "os.killpg(p.pid, signal.SIGKILL)  #",
+   "new": "p.kill()  #",
+   "noticed": true
+  },
+  {
+   "old": "if not ended and p.returncode < 0:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "reader.join(5)",
+   "new": "reader.join(0)",
+   "noticed": false,
+   "note": "depends on timing; not tested"
+  },
+  {
+   "old": "size[0] > MAX_OUTPUT + MARGIN\n",
+   "new": "False\n",
+   "noticed": true
+  },
+  {
+   "old": "if 'failed' in states:",
+   "new": "if states and states[-1] == 'failed':",
+   "noticed": true
+  },
+  {
+   "old": "if 'failed' in states:\n        return 'FAILED', 'it failed'\n    if why:\n        return 'INCONCLUSIVE', why",
+   "new": "if why:\n        return 'INCONCLUSIVE', why\n    if 'failed' in states:\n        return 'FAILED', 'it failed'",
+   "noticed": true
+  },
+  {
+   "old": "if why:\n",
+   "new": "if False:\n",
+   "noticed": true
+  },
+  {
+   "old": "if not states:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "if 'skipped' in states:",
+   "new": "if states[-1] == 'skipped':",
+   "noticed": true
+  },
+  {
+   "old": "return ('PASSED', '') if code == 0 else",
+   "new": "return ('PASSED', '') if True else",
+   "noticed": true
+  },
+  {
+   "old": "states = [state for n, state in tests if n == name]",
+   "new": "states = [state for n, state in tests if n and name in n]",
+   "noticed": true
+  },
+  {
+   "old": "if any(looks_secret(x) for x in env.values()):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "spoiled += change.altered()",
+   "new": "pass",
+   "noticed": true
+  },
+  {
+   "old": "ended or unusable or changed, code)",
+   "new": "ended or unusable, code)",
+   "noticed": true
+  },
+  {
+   "old": "ended or unusable or changed, code)",
+   "new": "ended or changed, code)",
+   "noticed": true
+  },
+  {
+   "old": "ended or unusable or changed, code)",
+   "new": "unusable or changed, code)",
+   "noticed": true
+  },
+  {
+   "old": "else ('INCONCLUSIVE', changed) if changed else",
+   "new": "else",
+   "noticed": true
+  },
+  {
+   "old": "'counts': counts, 'environment'",
+   "new": "'counts': True, 'environment'",
+   "noticed": true
+  },
+  {
+   "old": "unset and 'not set: ' + ', '.join(unset)",
+   "new": "''",
+   "noticed": true
+  },
+  {
+   "old": "(project.root, shared, os.path.dirname(shared) if os.path.basename(shared) == '.git' else shared)",
+   "new": "(project.root,)",
+   "noticed": true
+  },
+  {
+   "old": "path = os.path.realpath(path)\n    shared",
+   "new": "path = os.path.abspath(path)\n    shared",
+   "noticed": true
+  },
+  {
+   "old": "if os.listdir(path):",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "os.makedirs(path, mode=0o700, exist_ok=True)",
+   "new": "os.makedirs(path, exist_ok=True)",
+   "noticed": true
+  },
+  {
+   "old": "if e['stage'] == stage:",
+   "new": "if True:",
+   "noticed": true
+  },
+  {
+   "old": "rv.hide({'format'",
+   "new": "({'format'",
+   "noticed": true
+  },
+  {
+   "old": "said['counts'] != 'none' and ",
+   "new": "",
+   "noticed": false,
+   "note": "the condition could never matter, and was removed from the program"
+  },
+  {
+   "old": "not said['stops_the_change'] and ",
+   "new": "",
+   "noticed": true
+  },
+  {
+   "old": " and entries and all(",
+   "new": " and all(",
+   "noticed": true
+  },
+  {
+   "old": "for x in [e, *e['tests']])",
+   "new": "for x in [e])",
+   "noticed": true
+  },
+  {
+   "old": "for x in [e, *e['tests']])",
+   "new": "for x in e['tests'])",
+   "noticed": true
+  },
+  {
+   "old": "if p['stops_the_change']:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "return ([] if bad else entries), bad",
+   "new": "return entries, bad",
+   "noticed": true
+  },
+  {
+   "old": "if not was:",
+   "new": "if was and not was:",
+   "noticed": true
+  },
+  {
+   "old": "if was == now or old is not None and old == new:",
+   "new": "if old == new:",
+   "noticed": true
+  },
+  {
+   "old": "if was == now or old is not None and old == new:",
+   "new": "if was == now:",
+   "noticed": true
+  },
+  {
+   "old": "if not spoiled:\n        spoiled +=",
+   "new": "if True:\n        spoiled =",
+   "noticed": true
+  },
+  {
+   "old": "signal.signal(signal.SIGTERM",
+   "new": "(lambda *_: 0)(signal.SIGTERM",
+   "noticed": true
+  },
+  {
+   "old": " and entries and all(",
+   "new": " and all(",
+   "noticed": true
+  },
+  {
+   "old": "time.sleep(0.02)\n    finally:\n        try:\n            os.killpg(p.pid, signal.SIGKILL)",
+   "new": "time.sleep(0.02)\n    finally:\n        try:\n            p.kill()",
+   "noticed": true
+  },
+  {
+   "old": "start_new_session=True",
+   "new": "start_new_session=False",
+   "noticed": true
+  },
+  {
+   "old": "[*problems, *bad]",
+   "new": "problems",
+   "noticed": true
+  },
+  {
+   "old": "if spoiled else ''",
+   "new": "if False else ''",
+   "noticed": true
+  },
+  {
+   "old": "for t in tests:\n                t[1] = 'failed'",
+   "new": "for t in tests[:0]:\n                t[1] = 'failed'",
+   "noticed": true
+  },
+  {
+   "old": "{1,500}@",
+   "new": "{1,3}@",
+   "noticed": true
+  },
+  {
+   "old": "size[0] < MAX_OUTPUT + MARGIN:",
+   "new": "size[0] < MAX_OUTPUT:",
+   "noticed": false,
+   "note": "no effect that matters: a few kilobytes less are kept; the folder above is closed to others already"
+  },
+  {
+   "old": "'exit_code': code,",
+   "new": "'exit_code': 0,",
+   "noticed": true
+  },
+  {
+   "old": "hashlib.sha256(text).hexdigest()",
+   "new": "hashlib.sha256(data).hexdigest()",
+   "noticed": true
+  },
+  {
+   "old": "**({'base': change.base} if base else {})",
+   "new": "'base': change.base",
+   "noticed": true
+  },
+  {
+   "old": "run(a.repository, a.output, a.base, a.stage)",
+   "new": "run(a.repository, a.output, a.base)",
+   "noticed": true
+  },
+  {
+   "old": "run(a.repository, a.output, a.base, a.stage)",
+   "new": "run(a.repository, a.output, None, a.stage)",
+   "noticed": true
+  },
+  {
+   "old": "if project.problems:",
+   "new": "if False:",
+   "noticed": true
+  },
+  {
+   "old": "os.path.join(path, 'output'), 0o700",
+   "new": "os.path.join(path, 'output')",
+   "noticed": false,
+   "note": "no effect that matters: a few kilobytes less are kept; the folder above is closed to others already"
+  },
+  {
+   "old": "p not in self.project.sparse and not",
+   "new": "not",
+   "noticed": true
+  }
+ ]
+}

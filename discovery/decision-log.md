@@ -2702,3 +2702,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Limit | Until the gateway works (ADR-005), someone who can write to the project can make up a first status that fits. A reviewer compares it with the run |
 | Evidence basis (AI-INSTR-004) | `observed`: both conflicts were found by reading the rules against the command. No trial ran |
 | Versions | K014 7.0.0, K015 3.0.0 and K080 8.0.0 (all MAJOR) |
+
+## D-NEXT — Check plan and runner: a project's own tests are run by a program, report-only (2026-12-31)
+
+**Decided by:** Karina Vargas Rios · **Input:** `docs/design/check-runs-and-production-assurance.md` section 4 (DESIGN-ENF-003), `TASK-ENF-027` · **Decision:** "Approve TASK-ENF-027", with the line "Until 31 Jan 2027: build check plan and runner, open a pull request, no merge", recorded as APR-ENF-040.
+
+| Item | Done |
+|---|---|
+| Format | K120: the check plan of a project, and in its `$defs/run` the format of a run folder, also for a job that runs harness checks |
+| Program | `run_checks.py`: decides which plan counts, runs its entries without a shell, and stores the outcome of each named test case outside the project. K100 row CHK-PLAN-RUN, report-only. No rule text changes |
+| Chosen while building | The run refuses a repository with files that are not committed. A report counts only when the command wrote it in this run. A test that failed first and passed when repeated is FAILED. A command that changes a file of the commit makes its own passes and all later ones INCONCLUSIVE. Variables whose name looks like a credential are refused in the plan, and values that look like one stop the entry |
+| Exit code | 1 means that the run is complete and something did not pass. The workflow of TASK-ENF-029 has to treat 1 as a finished job, or a failed test would make every other result of the job missing |
+| Limits | Nothing reads the folder until TASK-ENF-028, so no rule gets a result yet. Code of the project can fake every outcome of its job (R4). Until the gateway works, the approval of a plan can be made up (R5). Only known kinds of secrets are hidden in stored output. A process that leaves its process group is not stopped. Linux only |
+| Trial | On a temporary copy of the starter at a73a6d3, with its real test, lint and type commands: passed, tested file missing, test skipped, wrong test name, and plan without approval each gave the expected result. The starter itself is not changed |
+| Evidence basis (AI-INSTR-004) | `observed` for the program (self-test, planted faults, trial above). The effect on real pull requests is not measured |
+| Versions | K120 new, K100 2.34.0 (MINOR) |

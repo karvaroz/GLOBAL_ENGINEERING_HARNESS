@@ -95,7 +95,7 @@ Source: the owner's request of 2026-12-30 and `discovery/greenfield-playbook-pac
 
 ## Check runs, session limits and production assurance (DESIGN-ENF-003)
 
-Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-ENF-035, which waits for package 5. Source for every entry: the owner's request of 2026-12-30; the Source column gives its milestone. Sections and tests F1 to F26 are in the [design](../design/check-runs-and-production-assurance.md). Kind: F functional, S security, O operational. Status: NOT_STARTED for all.
+Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-ENF-035, which waits for package 5. Source for every entry: the owner's request of 2026-12-30; the Source column gives its milestone. Sections and tests F1 to F26 are in the [design](../design/check-runs-and-production-assurance.md). Kind: F functional, S security, O operational. Status: NOT_STARTED for all but 027 and 036, whose program is built with TASK-ENF-027; 027 still needs a project that uses it (TASK-ENF-031).
 
 | ID | Kind | The system … | Acceptance criterion | Source | Design | Tests |
 |---|---|---|---|---|---|---|
