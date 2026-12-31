@@ -2761,7 +2761,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed`: reviewers found the points in the merged texts and in the draft. Nothing was tried |
 | Versions | K014 9.0.0 and K015 5.0.0 (both MAJOR) |
 
-## D-NEXT — Check plan and runner: a project's own tests are run by a program, report-only (2026-12-31)
+## D-150 — Check plan and runner: a project's own tests are run by a program, report-only (2026-12-31)
 
 **Decided by:** Karina Vargas Rios · **Input:** `docs/design/check-runs-and-production-assurance.md` section 4 (DESIGN-ENF-003), `TASK-ENF-027` · **Decision:** "Approve TASK-ENF-027", with the line "Until 31 Jan 2027: build check plan and runner, open a pull request, no merge", recorded as APR-ENF-041.
 
@@ -2776,4 +2776,5 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the program (self-test, planted faults, trial above). The effect on real pull requests is not measured |
 | Requirement defects found (REQ-ENG-003) | REQ-ENF-027, conflicting: who may approve a plan that the change leaves as it is (see "Chosen while building"). REQ-ENF-036, technically not feasible in full: a program cannot recognize every credential, so "refuses an entry with a credential" holds for usual names and known patterns, and the owner reads the plan. Both are in the requirements table |
 | Versions | K120 new, K100 2.34.0 (MINOR) |
-| Review | One independent AI reviewer in a separate read-only session, general and security (CQ-REVIEW-004, 007), three rounds. At 75354dd changes requested: an old report could count, credentials in arguments were accepted, and a claim about repeated tests was wrong. At 832243c changes requested: the first fix let `--env=TOKEN=...` through. At 85137c2 approved, both passes |
+| Review | One independent AI reviewer in a separate read-only session, general and security (CQ-REVIEW-004, 007), three rounds. At 75354dd changes requested: an old report could count, credentials in arguments were accepted, and a claim about repeated tests was wrong. At 832243c changes requested: the first fix let `--env=TOKEN=...` through. At 85137c2 approved, both passes; the later records and merges of main confirmed up to 6f6239a |
+| Merge | "Merge once green", with the line "Until 31 Jan 2027: sign-in rules don't apply; number it, squash-merge when all checks pass", recorded as APR-ENF-047 |

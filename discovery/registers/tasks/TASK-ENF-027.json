@@ -30,6 +30,7 @@
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md",
     "discovery/registers/approvals/APR-ENF-041.json",
+    "discovery/registers/approvals/APR-ENF-047.json",
     "discovery/registers/tasks/TASK-ENF-027.json",
     "discovery/registers/evidence/TASK-ENF-027-rule-report.md",
     "discovery/registers/evidence/TASK-ENF-027-rule-results.md"
@@ -60,7 +61,7 @@
     "Naming a test case for each rule is much work; start with the marked rules"
   ],
   "regression_risk": "Low: a new program that nothing calls. kb_check.py runs one more self-test (about 6 seconds)",
-  "work_status": "IN_REVIEW",
+  "work_status": "VERIFIED",
   "design_approval_id": "APR-ENF-027",
   "owner": "implementing agent",
   "author": "design session 2026-12-31 (dreamy-elbakyan-ec2342)",
@@ -107,10 +108,86 @@
       "ref": "Semgrep 1.140.0 (p/python, p/command-injection) and Gitleaks, at 85137c2, 2026-12-31",
       "environment": "local",
       "description": "Semgrep: one result in the self-test, settled (file mode of its own temporary file). Gitleaks: no leaks"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub check kb-check of pull request 43 at 6f6239a",
+      "environment": "test",
+      "description": "success"
     }
   ],
   "reviewers": [
-    "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2, fef4be3 and 77a5dab)"
+    "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2, fef4be3, 77a5dab and 6f6239a)"
   ],
-  "review_outcome": "APPROVE"
+  "review_outcome": "APPROVE",
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 85137c2: self-test, own planted faults and own runs with real report tools. F10 to F14, F20 and F25 have cases. \"With a credential\" is met for usual names and known patterns; D-150 names this as a defect of REQ-ENF-036"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-027, 041 and 047; DESIGN-ENF-003 section 4; D-150"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 85137c2 (code) and 6f6239a (records and merges): general pass approve, security pass approve, after two rounds with changes requested"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 85137c2 and 6f6239a: own runs of the self-test, of old and hostile inputs, and of the rule report"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check passed on pull request 43 at 6f6239a; the author ran kb_check.py at fef4be3: 28 pass, 0 fail, 3 warn. GitGuardian was red there because of a false alarm (names of variables in the self-test); the pull request is merged only when it is green (APR-ENF-047)"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 6f6239a: a new program that nothing calls; kb_check.py runs one more self-test"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "No check, test or rule changes, apart from the new self-test. The new check only reports"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Gitleaks finds nothing. The credentials in the self-test are made up. The only personal name is the approver's, in dated records"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "README, K100, K120, implementation plan and requirements table"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-150; this record; evidence files; two defects of requirements in the requirements table"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-150, row \"Limits\"; the first text of run_checks.py"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-027-rule-results.md. Independent AI reviewer, separate read-only session, at fef4be3 and 77a5dab: all results confirmed: 5 PASSED, 2 analysed, 56 NOT_APPLICABLE; auth was ruled out by the owner (APR-ENF-047). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-027-rule-report.md. Independent AI reviewer, separate read-only session, at fef4be3: reproduced; its open points are answered in the results file"
+    }
+  ],
+  "evidence_level": "VERIFIED_LOCAL",
+  "verification_outcome": "VERIFIED",
+  "reviewer": "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 85137c2, fef4be3, 77a5dab and 6f6239a)"
 }
