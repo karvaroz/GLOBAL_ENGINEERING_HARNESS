@@ -45,6 +45,7 @@
   ],
   "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
   "risks": [
+    "To settle before this task is approved: 'its verdict' means the verdict of the release run. Recommended: that run also runs the entries of stage change, and results that were due before the merge and are missing stop the release too, so that a commit merged without a passing verdict is not READY.",
     "READY is read as permission to deploy; the output says who decides"
   ],
   "regression_risk": "Low: a new option",
