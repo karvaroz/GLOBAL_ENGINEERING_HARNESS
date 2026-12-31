@@ -2717,3 +2717,15 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Still the owner's | Merging the starter's branch; connecting it, which needs the file `docs/registers/baseline.json` and an approval of its own (TASK-ENF-031) |
 | Evidence basis (AI-INSTR-004) | `trial` for the counts, with one author and one reviewing agent; `observed` for the conflict in SEC-NEXT-001 |
 | Not changed | `kb/`, check modes, GitHub settings, the main branch of the starter |
+
+## D-147 — A Next.js address with a fixed answer may be public (2026-12-31)
+
+**Input:** `discovery/public-endpoint-rule-pack.md` (H1), `TASK-ENF-041` · **Decision:** "Approve the text", valid until 31 January 2027, recorded as APR-ENF-039.
+
+| Item | Decision |
+|---|---|
+| Rule | SEC-NEXT-001 has the approved text, word for word. A Route Handler with a constant answer may skip sign-in, permission check and input schema when every condition holds and a test shows the exact answer. No other rule text changes |
+| Who is affected | Next.js projects. No project is connected today. The `/health` address of the starter still needs its entry in the API contract (TASK-START-011) and the test |
+| Not covered | Sign-in, sign-up and incoming webhooks, which read input |
+| Evidence basis (AI-INSTR-004) | `observed`: the assessment of the starter found the conflict with OBS-MON-001 (D-146). No trial ran |
+| Version | K065 2.0.0 (MAJOR: an obligation changes) |

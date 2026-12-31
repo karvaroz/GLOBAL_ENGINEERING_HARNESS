@@ -13,7 +13,10 @@
   "kb/04-profiles/nextjs.md",
   "kb/policy/rule-index.json",
   "discovery/public-endpoint-rule-pack.md",
-  "discovery/decision-log.md"
+  "discovery/decision-log.md",
+  "discovery/registers/tasks/TASK-ENF-041.json",
+  "discovery/registers/evidence/TASK-ENF-041-rule-report.md",
+  "discovery/registers/evidence/TASK-ENF-041-rule-results.md"
  ],
  "proposed_solution": "Put the text of discovery/public-endpoint-rule-pack.md (H1) word for word into SEC-NEXT-001, after \"Each appears in the API contract (K083).\" It starts after pull request 38 is merged, because that brings the text to main.",
  "deliverables": [
@@ -28,7 +31,7 @@
   "Independent review"
  ],
  "validation_command": "python3 -I kb/tools/kb_check.py",
- "work_status": "READY",
+ "work_status": "IN_REVIEW",
  "approval_id": "APR-ENF-039",
  "owner": "implementing agent",
  "risks": [
