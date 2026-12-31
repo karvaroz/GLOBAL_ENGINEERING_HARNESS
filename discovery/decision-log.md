@@ -2658,6 +2658,18 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the counts (read at 0303f51), `reported` for the effect. No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, projects |
 
+## D-143 — Step 4 starts with an assessment of the starter; connecting it comes later (2026-12-31)
+
+| Item | Decision |
+|---|---|
+| Approval | "Approve part A", in answer to "Approve part A of the step 4 plan (TASK-ENF-039) until 31 January 2027?" (APR-ENF-030) |
+| What it allows | Records in the starter on one branch, and a trial on a temporary copy, as part A of `discovery/step-4-starter-plan.md` says. Merging the plan (pull request 36) after an independent review |
+| Corrected after the review of the plan | Part A assesses more than the approved plan said: a K071 audit, the checks that only report, and 27 more rules without exceptions (GOV-EXC-008). It ends with an unmerged branch and a preview of the status, because merging the baseline file connects the starter. TASK-ENF-031 depends on TASK-ENF-039 and does the connection |
+| Still the owner's | The starter's conventions record, the entries of its baseline, any fix of its code, and the connection with its date |
+| Not approved | Publishing the starter, TASK-ENF-031 and TASK-ENF-032 |
+| Evidence basis (AI-INSTR-004) | `observed` for the counts in the plan (starter commit a73a6d3, harness commit 68b3b57). No trial ran |
+| Not changed | `kb/`, check modes, GitHub settings, the starter |
+
 ## D-NEXT — A passed check or test counts only from the same run: texts applied (2026-12-31)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/same-run-results-pack.md` (DESIGN-SAMERUN-001, APR-ENF-029), `TASK-ENF-026` · **Decision:** "Approve TASK-ENF-026", with the line "Until 31 Jan 2027: apply the approved rule texts, once pull request 34 is merged", recorded as APR-ENF-032. Pull request 34 was merged first (D-141).
