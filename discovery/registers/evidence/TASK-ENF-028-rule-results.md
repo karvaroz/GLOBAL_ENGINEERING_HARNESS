@@ -1,6 +1,6 @@
 # TASK-ENF-028: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change lets `rule_verdict.py` read the folder of a run, adds four answers to the result records (K117) with samples, and one field to the outcomes of a run (K120). The answers are the author's proposals until the independent reviewer confirms them. Only the owner can rule out the `auth` row.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change lets `rule_verdict.py` read the folder of a run, adds four answers to the result records (K117) with samples, and one field to the outcomes of a run (K120). The independent reviewer confirmed the answers at 6f523b9, all but the `auth` row. Only the owner can rule that one out, and it is still open.
 
 ## Report of applicable rules
 

@@ -106,5 +106,9 @@
    "environment": "local",
    "description": "Semgrep: two results in the self-test, both older than this change (file mode of its own temporary script). Gitleaks: no leaks"
   }
- ]
+ ],
+ "reviewers": [
+  "independent AI reviewer in a separate read-only session (review of 2026-12-31 at 6f523b9)"
+ ],
+ "review_outcome": "APPROVE"
 }
