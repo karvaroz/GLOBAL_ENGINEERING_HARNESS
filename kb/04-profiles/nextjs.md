@@ -6,12 +6,12 @@ domains: [FE, SEC, QA]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.2.0
+version: 2.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 depends_on: [K061, K042, K040, K031, K032, K033, K034, K035, K036, K037, K045]
 related: [K064, K060, K083, K062, K111, K100]
-sources: [C132, C125, C116, C117, C118, C133, D06 §5, D10 §2, discovery/pilot-3-report.md, nextjs.org/docs, nextjs.org/blog, github.com/vercel/next.js/security/advisories, decision-log D-127]
+sources: [C132, C125, C116, C117, C118, C133, D06 §5, D10 §2, discovery/pilot-3-report.md, nextjs.org/docs, nextjs.org/blog, github.com/vercel/next.js/security/advisories, decision-log D-127, decision-log D-147]
 supersedes: []
 ---
 
@@ -135,7 +135,7 @@ For CQ-QUAL-002: `tsconfig.json` keeps `"strict": true`; `typescript.ignoreBuild
 
 ### SEC-NEXT-001 · MUST
 
-Every exported Route Handler method and every exported `"use server"` function is a public endpoint. Each one, in its body or through a data-access call it makes first, authenticates the caller, authorizes the specific resource and operation, parses its input with the schema from the API-ENG-005 source of truth, and returns only what the client needs. A check in a page, layout or `proxy.ts` does not count. Each appears in the API contract (K083).
+Every exported Route Handler method and every exported `"use server"` function is a public endpoint. Each one, in its body or through a data-access call it makes first, authenticates the caller, authorizes the specific resource and operation, parses its input with the schema from the API-ENG-005 source of truth, and returns only what the client needs. A check in a page, layout or `proxy.ts` does not count. Each appears in the API contract (K083). A Route Handler may skip the authentication, the authorization and the input schema only when all of this holds: it exports only `GET`; it reads nothing from the request; it calls no data store and no other service; its answer is a constant written in the code and contains no version, configuration, personal data or other internal information; and its entry in the API contract says that it is public and why. A test shows the exact answer without a session.
 
 - **Concepts:** C116, C117, C120, C161
 - **Sources:** SEC-AUTHN-001; SEC-AUTHZ-001; SEC-AUTHZ-002; SEC-AUTHZ-005; SEC-INPUT-001; API-ENG-005; nextjs.org/docs/app/api-reference/file-conventions/proxy; nextjs.org/docs/app/guides/data-security (checked 2026-11-18)
@@ -144,7 +144,7 @@ Every exported Route Handler method and every exported `"use server"` function i
 - **Verification:** Handler and action inventory against the API contract; per entry the auth call, authorization check and schema parse; QA-NEXT-001 tests.
 - **Enforceability:** E-JUDG
 - **Checks:** CHK-NEXT-ENDPOINTS, CHK-TESTS-CRITICAL
-- **Note:** Approved by Karina Vargas Rios on 2026-11-18 (D-66, Next.js profile approval pack).
+- **Note:** Approved by Karina Vargas Rios on 2026-11-18 (D-66, Next.js profile approval pack). The exception for a fixed answer was approved on 2026-12-31 (D-147, APR-ENF-039).
 
 ### SEC-NEXT-002 · MUST
 
