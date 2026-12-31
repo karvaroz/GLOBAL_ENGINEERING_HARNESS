@@ -32,7 +32,7 @@ Exit code of `checks`: 0 the outcomes are complete, whatever they say; 2 there a
 merged, or the status of the main branch was worked out; 1 it is stopped, or a job is missing; 2 no verdict.
 Linux only; standard library only. Docker, npm and Composer are used when they are there.
 """
-import argparse, collections, json, os, re, secrets, shutil, subprocess, sys, tempfile
+import argparse, collections, json, os, re, secrets, shutil, subprocess, sys, tempfile, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
@@ -53,7 +53,7 @@ LANGUAGES = {'python': ('.py',), 'javascript': ('.js', '.jsx', '.mjs', '.cjs', '
 LOCKFILES = {'package.json': ('package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'), 'composer.json': ('composer.lock',),
              'pyproject.toml': ('uv.lock', 'poetry.lock', 'pdm.lock'), 'Pipfile': ('Pipfile.lock',), 'Gemfile': ('Gemfile.lock',), 'Cargo.toml': ('Cargo.lock',), 'go.mod': ('go.sum',)}
 NPM = ('package-lock.json', 'npm-shrinkwrap.json')
-OTHERS = re.compile(r'requirements[\w.-]*\.txt|setup\.(py|cfg)|environment\.ya?ml|pom\.xml|build\.(gradle(\.kts)?|sbt)|[\w.-]+\.(cs|fs|vb)proj|packages\.config|pubspec\.yaml|mix\.exs|Package\.swift|Podfile|deno\.jsonc?')  # name packages that nothing here can look up
+OTHERS = re.compile(r'(.*/)?([^/]*requirements[^/]*\.(txt|in)|requirements/[^/]*\.(txt|in)|setup\.(py|cfg)|environment\.ya?ml|pom\.xml|build\.(gradle(\.kts)?|sbt)|[\w.-]+\.(cs|fs|vb)proj|packages\.config|pubspec\.yaml|mix\.exs|Package\.swift|Podfile|deno\.jsonc?)')  # name packages that nothing here can look up
 NPM_KEYS = ('dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies')
 OF_THE_VERDICT = {'CHK-NEW-DEP-JUSTIFIED', 'CHK-SUPPRESSION-WAIVER'}  # rule_verdict.py runs these itself
 OF_PROJECT = ('CHK-CI-LOCAL-PARITY', 'CHK-LOG-SENSITIVE', 'CHK-DIFF-HYGIENE', 'CHK-SRC-INVISIBLE', 'CHK-LICENSE')
@@ -127,12 +127,15 @@ class Checks:
             os.mkdir(tree)
             self.repo.export(self.head, tree)
             shutil.rmtree(os.path.join(tree, '.git'))
-            real, aside = {}, secrets.token_hex(16)  # a name that the project cannot have used
-            os.mkdir(os.path.join(tree, aside))
+            real, word = {}, secrets.token_hex(4)  # as long as the word it stands for, and not known to the project
             for p in self.files:
-                if 'gitleaks' in p.lower() and os.path.isfile(os.path.join(tree, p)):  # Gitleaks would follow it, or leave it out because of its name
-                    real[f'{aside}/{len(real)}'] = p
-                    os.rename(os.path.join(tree, p), os.path.join(tree, aside, str(len(real) - 1)))
+                other = re.sub('gitleaks', word, p, flags=re.I)
+                if other != p and os.path.isfile(os.path.join(tree, p)):  # Gitleaks would follow it, or leave it out because of its name; some rules need the rest of the name
+                    if other in real or os.path.lexists(os.path.join(tree, other)):
+                        return self.not_finished('CHK-SECRETS-TREE', 'two files have the same name but for the word "gitleaks" in other letters', None)
+                    os.makedirs(os.path.dirname(os.path.join(tree, other)), exist_ok=True)
+                    os.rename(os.path.join(tree, p), os.path.join(tree, other))
+                    real[other] = p
             with open(os.path.join(t, 'config.toml'), 'w') as f:
                 f.write('[extend]\nuseDefault = true\n')
             code, data, why = call(container(GITLEAKS, [(tree, '/src'), (os.path.join(t, 'config.toml'), '/config.toml')], 'dir', '/src', '--config', '/config.toml', '--ignore-gitleaks-allow', '--redact', '--no-banner',
@@ -187,12 +190,24 @@ class Checks:
                     why = 'the lockfile does not name it'
                 elif any((body.get(k) or {}) != (there.get(k) or {}) for k in NPM_KEYS):
                     why = 'the lockfile was made for other packages or versions'
+                elif odd := self.other_address(locked['packages']):
+                    why = f'the lockfile gives {odd} an address of another package or version'
             lines.append(f'{path}: {why or "as in " + lock}')
             if why:
                 bad.append(path)
         lines += self.left_out(copied)
         if manifests:
             self.add('CHK-LOCKFILE', 'FAILED' if bad else 'PASSED', f'{len(bad)} manifests without a lockfile that fits' if bad else '', None, lines, [f'{p}:1' for p in bad])
+
+    @staticmethod
+    def other_address(packages):
+        """A package that npm would fetch as another one than npm audit looks up. Addresses that do not have the form of the registry are not judged."""
+        for place, x in packages.items():
+            x = x if isinstance(x, dict) else {}
+            name, url = str(x.get('name') or place.rpartition('node_modules/')[2]), urllib.parse.unquote(str(x.get('resolved') or '')).partition('#')[0].partition('?')[0]
+            if '/-/' in url and not url.endswith(f"/{name}/-/{name.rpartition('/')[2]}-{str(x.get('version')).partition('+')[0]}.tgz"):
+                return name
+        return None
 
     @staticmethod
     def left_out(copied):
@@ -205,7 +220,7 @@ class Checks:
         # every lockfile, not only the one next to a manifest: a second one could hide what is installed
         locks = sorted(p for p in self.files if os.path.basename(p) in known_names and 'node_modules' not in p.split('/'))
         read, found = [], 0
-        for why, paths in (('there is no lockfile for', [p for p, (_, own) in manifests.items() if not own]), ('nothing here can look up the packages of', [p for p in sorted(self.files) if OTHERS.fullmatch(os.path.basename(p)) and 'node_modules' not in p.split('/')])):
+        for why, paths in (('there is no lockfile for', [p for p, (_, own) in manifests.items() if not own]), ('nothing here can look up the packages of', [p for p in sorted(self.files) if OTHERS.fullmatch(p) and 'node_modules' not in p.split('/')])):
             if paths:
                 self.add(check, 'INCONCLUSIVE', f'{why} {len(paths)} files, such as {paths[0]}', None, paths)
         for lock in locks:
@@ -405,7 +420,7 @@ def pull_request(path):
 
 def named_tasks(title, body):
     """The tasks that a pull request names: in its title, and in lines of its text that start with "Task:" or "Tasks:"."""
-    lines = re.findall(r'(?im)^[ \t>*-]*\**tasks?\**[ \t]*:(.*)$', body or '')
+    lines = re.findall(r'(?im)^[ \t>*-]*tasks?\**[ \t]*:(.*)$', body or '')
     return sorted({t for text in [title or '', *lines] for t in re.findall(rf'(?<![\w-]){TASK}', text)})
 
 

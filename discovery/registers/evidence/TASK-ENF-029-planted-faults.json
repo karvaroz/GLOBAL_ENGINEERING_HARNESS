@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After the first independent review all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
  "faults": [
   {
    "file": "kb/tools/harness_gate.py",
@@ -12,8 +12,8 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "if 'gitleaks' in p.lower()",
-   "new": "if 'gitleaksignore' in p.lower()",
+   "old": "re.sub('gitleaks', word, p, flags=re.I)",
+   "new": "re.sub('gitleaksignore', word, p, flags=re.I)",
    "case": "secrets",
    "noticed": true,
    "by": "author",
@@ -21,8 +21,8 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "if 'gitleaks' in p.lower()",
-   "new": "if 'gitleaks.toml' in p.lower()",
+   "old": "re.sub('gitleaks', word, p, flags=re.I)",
+   "new": "re.sub('gitleaks.toml', word, p, flags=re.I)",
    "case": "secrets",
    "noticed": true,
    "by": "author",
@@ -30,8 +30,26 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "if 'gitleaks' in p.lower()",
-   "new": "if 'gitleaks' in p",
+   "old": "word, p, flags=re.I)",
+   "new": "word, p)",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "re.sub('gitleaks', word, p, flags=re.I)",
+   "new": "re.sub('.*gitleaks.*', word, p, flags=re.I)",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if other in real or os.path.lexists(os.path.join(tree, other)):",
+   "new": "if False:",
    "case": "secrets",
    "noticed": true,
    "by": "author",
@@ -198,6 +216,15 @@
    "noticed": true,
    "by": "author",
    "after_review": false
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "and folder and name == 'package.json'",
+   "new": "and folder",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
   },
   {
    "file": "kb/tools/harness_gate.py",
@@ -750,6 +777,15 @@
   },
   {
    "file": ".github/workflows/harness-gate.yml",
+   "old": "            pull_request) [",
+   "new": "            pull_request*) [",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
    "old": " && -n \"$TOOLS\"",
    "new": "",
    "case": "f20_how_it_is_called",
@@ -804,7 +840,7 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "if OTHERS.fullmatch(os.path.basename(p))",
+   "old": "if OTHERS.fullmatch(p)",
    "new": "if False",
    "case": "vulnerabilities",
    "noticed": true,
@@ -860,6 +896,15 @@
    "file": "kb/tools/harness_gate.py",
    "old": "KeyError, TypeError, AttributeError):\n        return '', ''",
    "new": "KeyError):\n        return '', ''",
+   "case": "command_line",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "str(of.get('title') or '')",
+   "new": "''",
    "case": "command_line",
    "noticed": true,
    "by": "author",
@@ -939,26 +984,71 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "and folder and name == 'package.json'",
-   "new": "and folder",
+   "old": "elif odd := self.other_address(locked['packages']):",
+   "new": "elif odd := None:",
    "case": "lockfiles",
    "noticed": true,
    "by": "author",
    "after_review": true
   },
   {
-   "file": ".github/workflows/harness-gate.yml",
-   "old": "            pull_request) [",
-   "new": "            pull_request*) [",
-   "case": "f20_how_it_is_called",
+   "file": "kb/tools/harness_gate.py",
+   "old": "x.get('name') or place",
+   "new": "place",
+   "case": "lockfiles",
    "noticed": true,
    "by": "author",
    "after_review": true
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "str(of.get('title') or '')",
-   "new": "''",
+   "old": "f\"/{name}/-/",
+   "new": "f\"/-/",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": ".tgz\"):",
+   "new": ".tgz\") and False:",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if '/-/' in url and",
+   "new": "if url and",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "requirements/[^/]*",
+   "new": "requirementsx/[^/]*",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "([^/]*requirements",
+   "new": "(requirements",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "os.environ.get('GITHUB_EVENT_PATH', '')",
+   "new": "os.environ.get('GITHUB_EVENT', '')",
    "case": "command_line",
    "noticed": true,
    "by": "author",

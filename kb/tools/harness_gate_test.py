@@ -34,7 +34,7 @@ if any('gitleaks' in x for x in a):
         print('[]'); sys.exit(0)
     assert open(mounts['/config.toml']).read() == '[extend]\nuseDefault = true\n'
     skip = '--ignore-gitleaks-allow' not in a
-    print(json.dumps([{'File': '/src/' + os.path.relpath(f, src), 'StartLine': n, 'RuleID': 'planted'} for f in files if 'gitleaks.toml' not in f.lower() for n in lines(f, 'PLANTED') if not skip]))
+    print(json.dumps([{'File': '/src/' + os.path.relpath(f, src), 'StartLine': n, 'RuleID': 'planted'} for f in files if 'gitleaks.toml' not in f.lower() for n in lines(f, 'PLANTED') + (lines(f, 'NAMED') if f.endswith('.config') else []) if not skip]))
 else:
     assert mounts['/rules'] and '--disable-nosem' in a and '--x-ignore-semgrepignore-files' in a and '--severity ERROR' in ' '.join(a) and '--max-target-bytes 0' in ' '.join(a)
     shown = [f for f in files if 'unread' not in f]
@@ -130,11 +130,14 @@ def secrets(c):
     for label, files, places in (('no secret', {'src/a.txt': 'x\n'}, None), ('a secret', {'src/a.txt': line}, ['src/a.txt:2']), ('a secret that the project ignores', {'src/a.txt': line, '.gitleaksignore': 'src/a.txt\n'}, ['src/a.txt:2']),
                                  ('a secret, with a setting that allows all', {'src/a.txt': line, '.gitleaks.toml': '[allowlist]\npaths = [".*"]\n'}, ['src/a.txt:2']), ('a secret in the settings', {'.gitleaksignore': 'PLANTED\n'}, ['.gitleaksignore:1']),
                                  ('a secret in the other settings', {'.gitleaks.toml': 'PLANTED\n'}, ['.gitleaks.toml:1']), ('settings in a folder', {'a/.gitleaks.toml': 'PLANTED\n'}, ['a/.gitleaks.toml:1']), ('a folder with that name', {'Gitleaks.toml/x.txt': 'PLANTED\n'}, ['Gitleaks.toml/x.txt:1']),
+                                 ('a rule for a name, in a folder with that word', {'gitleaks/nuget.config': 'NAMED\n', 'a/gitleaks.config': 'NAMED\n'}, ['a/gitleaks.config:1', 'gitleaks/nuget.config:1']),
                                  ('two of them', {'.gitleaksignore': 'x\n', '.gitleaks.toml': 'PLANTED\n', 'settings-of-the-project.gitleaksignore.txt': 'PLANTED\n'}, ['.gitleaks.toml:1', 'settings-of-the-project.gitleaksignore.txt:1'])):
         found, folder = run(c, change(c, files))
         i, = found['CHK-SECRETS-TREE']
         c.expect(label, i['result'] == ('FAILED' if places else 'PASSED') and i.get('places') == places and i['output'], i)
         c.expect(f'{label}: the stored output', hashlib.sha256(open(os.path.join(folder, i['output']['file']), 'rb').read()).hexdigest() == i['output']['sha256'])
+    two = {'a/gitleaks': 'x\n', 'a/GITLEAKS': 'PLANTED\n'}
+    c.expect('two names that become one', results(run(c, change(c, two))[0], 'CHK-SECRETS-TREE') == ['INCONCLUSIVE'])
     p = change(c, {'src/a.txt': line})
     c.expect('a secret of the main branch is not found without --base', results(run(c, p, None)[0], 'CHK-SECRETS-TREE') == ['FAILED'])
 
@@ -188,6 +191,9 @@ def lockfiles(c):
             ('a workspace that the lockfile names', {'package.json': deps, 'package-lock.json': lock(deps, {'apps/a': other}), 'apps/a/package.json': other}, ['PASSED'], None),
             ('a workspace that it does not name', {'package.json': deps, 'package-lock.json': lock(deps), 'apps/a/package.json': other}, ['FAILED'], ['apps/a/package.json:1']),
             ('Composer without a lockfile', {'composer.json': {'require': {'x/y': '1'}}}, ['FAILED'], ['composer.json:1']), ('Composer with a lockfile in the folder above', {'composer.json': {}, 'composer.lock': '{"packages": []}', 'a/composer.json': {'require': {'x/y': '1'}}}, ['FAILED'], ['a/composer.json:1']),
+            *((f'an address {label}', {'package.json': deps, 'package-lock.json': lock(deps, {'node_modules/@s/x': {'version': '1.2.8', **more}})}, [result], ['package.json:1'] if result == 'FAILED' else None) for label, more, result in (
+                ('of the same package', {'resolved': 'https://registry.npmjs.org/@s/x/-/x-1.2.8.tgz'}, 'PASSED'), ('of another version', {'resolved': 'https://registry.npmjs.org/@s/x/-/x-0.0.8.tgz'}, 'FAILED'),
+                ('of another package', {'resolved': 'https://registry.npmjs.org/y/-/x-1.2.8.tgz'}, 'FAILED'), ('of an alias', {'name': 'y', 'resolved': 'https://registry.npmjs.org/y/-/y-1.2.8.tgz'}, 'PASSED'), ('of git', {'resolved': 'git+ssh://git@example.invalid/x.git#1'}, 'PASSED'))),
             ('two lockfiles', {'package.json': deps, 'package-lock.json': lock(deps), 'npm-shrinkwrap.json': lock(deps)}, ['FAILED'], ['package.json:1']), ('a folder of the project called vendor', {'apps/vendor/package.json': deps, 'apps/vendor/package-lock.json': lock(other)}, ['FAILED'], ['apps/vendor/package.json:1']),
             ('Python with uv', {'pyproject.toml': '[project]\n', 'uv.lock': 'x\n'}, ['PASSED'], None), ('Python without a lockfile', {'pyproject.toml': '[project]\n'}, ['FAILED'], ['pyproject.toml:1'])):
         i = run(c, change(c, files))[0].get('CHK-LOCKFILE', [])
@@ -218,7 +224,7 @@ def vulnerabilities(c):
     for label, more in (('that npm takes first', {'npm-shrinkwrap.json': lock(deps, bad('GHSA-1'))}), ('in a folder called vendor', {'apps/vendor/package.json': deps, 'apps/vendor/package-lock.json': lock(deps, bad('GHSA-1'))}),
                         ('above a workspace, without packages of its own', {'package.json': {'workspaces': ['apps/a']}, 'package-lock.json': lock({}, bad('GHSA-1')), 'apps/a/package.json': deps, 'apps/a/package-lock.json': lock(deps)})):
         c.expect(f'a second lockfile {label}', [r for r, _ in reasons({**npm(), **more})] == ['FAILED'], reasons({**npm(), **more}))
-    for label, more in (('yarn', {'yarn.lock': 'x\n'}), ('Python', {'api/requirements.txt': 'x==1\n'}), ('.NET', {'api/x.csproj': 'x\n'}), ('a manifest without a lockfile', {'go/go.mod': 'x\n'})):
+    for label, more in (('yarn', {'yarn.lock': 'x\n'}), ('Python', {'api/requirements.txt': 'x==1\n'}), ('Python for development', {'api/dev-requirements.txt': 'x==1\n'}), ('Python in a folder', {'requirements/base.txt': 'x==1\n'}), ('.NET', {'api/x.csproj': 'x\n'}), ('a manifest without a lockfile', {'go/go.mod': 'x\n'})):
         c.expect(f'beside a good lockfile, {label}', sorted(r for r, _ in reasons({**npm(), **more})) == ['INCONCLUSIVE', 'PASSED'], reasons({**npm(), **more}))
     found, folder = run(c, change(c, {**npm(), 'node_modules/x/package.json': deps}))
     i, = found['CHK-DEPS-VULN']
@@ -452,6 +458,7 @@ def command_line(c):
     args = ('verdict', p.root, '--parts', parts, '--base', 'main', '--run-name', 'https://example.invalid/runs/1')
     r = call(*args, '--output', end, NEEDS=jobs(parts), GITHUB_EVENT_PATH=event)
     c.expect('the verdict', r.returncode in (0, 1) and r.stdout.startswith('# ') and json.loads(open(os.path.join(end, 'verdict.json')).read())['run'] and os.path.isfile(os.path.join(end, 'run', 'checks', 'run.json')), r.stdout[:300] + r.stderr[-300:])
+    c.expect('the task of the event is not used', 'names no task' not in r.stdout and 'names no task' in call(*args, NEEDS=jobs(parts)).stdout)
     c.expect('the verdict without the results of the jobs', call(*args).returncode == 1)
     c.expect('a name of a run with other characters', call(*args[:-1], 'a b').returncode == 2)
     c.expect('no step', call().returncode == 2)
