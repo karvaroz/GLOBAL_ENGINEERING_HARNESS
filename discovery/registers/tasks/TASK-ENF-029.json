@@ -33,7 +33,9 @@
   "discovery/registers/tasks/TASK-ENF-029.json",
   "discovery/registers/evidence/TASK-ENF-029-planted-faults.json",
   "discovery/registers/evidence/TASK-ENF-029-rule-report.md",
-  "discovery/registers/evidence/TASK-ENF-029-rule-results.md"
+  "discovery/registers/evidence/TASK-ENF-029-rule-results.md",
+  "docs/security/threat-model-check-runs-and-production.md",
+  "kb/policy/rule-index.json"
  ],
  "proposed_solution": "One workflow for workflow_call with three jobs: records (harness checks and scanners that run no project code), project-checks (run_checks.py; no secrets, read-only token) and verdict (always runs; anything but success of the others counts as missing). Tools come from the commit of the workflow; a mismatch stops the job. It also runs on pushes to the main branch for the project status. The checks of the marked rules that the verdict cannot run itself come into the records job. The run folder is kept 90 days. Actions pinned to commits. Report-only. Read the current GitHub documentation again before building. Design section 5. The verdict job passes the tasks of the change with --task. For each check that cannot run without project code or a running application, such as CHK-SEC-HEADERS, CHK-DUPLICATION and CHK-COMPLEXITY, a list for the owner says how the part is answered, for example PROOF_NOT_AVAILABLE confirmed by a reviewer.",
  "deliverables": [
@@ -92,7 +94,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-029-planted-faults.json",
    "environment": "local",
-   "description": "FILL"
+   "description": "86 faults, all noticed by the named case"
   }
  ]
 }

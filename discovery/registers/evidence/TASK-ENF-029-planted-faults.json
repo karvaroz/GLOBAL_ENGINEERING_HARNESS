@@ -1,0 +1,693 @@
+{
+ "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. Planted before the independent review. A list that the author plants says little by itself",
+ "faults": [
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'--ignore-gitleaks-allow', ",
+   "new": "",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "for name in ('.gitleaksignore', '.gitleaks.toml')",
+   "new": "for name in ('.gitleaks.toml',)",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'FAILED' if hits else 'PASSED', f'{len(hits)} possible",
+   "new": "'PASSED', f'{len(hits)} possible",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "[f'{p}:{n}' for p, n, _ in hits]",
+   "new": "()",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "shutil.rmtree(os.path.join(tree, '.git'))",
+   "new": "pass",
+   "case": "secrets",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if code != 0 or hits is None:\n            return self.not_finished('CHK-SECRETS",
+   "new": "if hits is None:\n            return self.not_finished('CHK-SECRETS",
+   "case": "tools_that_do_not_work",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if code != 0 or hits is None:\n            return self.not_finished(check",
+   "new": "if hits is None:\n            return self.not_finished(check",
+   "case": "tools_that_do_not_work",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'NOT_RUN' if why == 'the program was not found' else 'INCONCLUSIVE'",
+   "new": "'PASSED'",
+   "case": "tools_that_do_not_work",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "return self.add(check, 'NOT_RUN', 'no folder with the rules was given')",
+   "new": "return None",
+   "case": "tools_that_do_not_work",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": ", timeout=LIMIT)",
+   "new": ")",
+   "case": "tools_that_do_not_work",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'--network', 'none', ",
+   "new": "",
+   "case": "a_container_can_do_nothing_else",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'--cap-drop', 'ALL', ",
+   "new": "",
+   "case": "a_container_can_do_nothing_else",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'--read-only', ",
+   "new": "",
+   "case": "a_container_can_do_nothing_else",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": ":ro')",
+   "new": ":rw')",
+   "case": "a_container_can_do_nothing_else",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'no-new-privileges', ",
+   "new": "'x', ",
+   "case": "a_container_can_do_nothing_else",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "gitleaks/gitleaks@sha256:c00b",
+   "new": "gitleaks/gitleaks:v8 # @sha256:c00b",
+   "case": "a_container_can_do_nothing_else",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "why = '' if lock else 'no lockfile'",
+   "new": "why = ''",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "elif any((body.get(k) or {}) != (there.get(k) or {}) for k in NPM_KEYS):",
+   "new": "elif False:",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if not isinstance(there, dict):",
+   "new": "if False:",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if not folder or name != 'package.json':",
+   "new": "if not folder:",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "path.endswith('.json') and not isinstance(body, dict)",
+   "new": "False",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "NPM_KEYS = ('dependencies', 'devDependencies',",
+   "new": "NPM_KEYS = ('dependencies',",
+   "case": "lockfiles",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "or (code == 0) != (not rows)",
+   "new": "",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "            found += len(rows)\n",
+   "new": "",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "}: {\", \".join(known)}'",
+   "new": "}'",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "{\" \".join(versions) or \"(version not known)\"}",
+   "new": "",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "{k: body[k] for k in keep if k in body}",
+   "new": "body",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "known[name].add('abandoned')",
+   "new": "pass",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "self.add(check, 'INCONCLUSIVE', f'nothing here",
+   "new": "print(f'nothing here",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if manifests else None\n        for lock",
+   "new": "if False else None\n        for lock",
+   "case": "vulnerabilities",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'--disable-nosem',",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'--x-ignore-semgrepignore-files', ",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if old[rule, text]:",
+   "new": "if False:",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "old[rule, text] -= 1",
+   "new": "pass",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "(self.change.project.changed if self.base else self.files)",
+   "new": "(self.change.project.changed)",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "unread += [p for p in now if f'/src/head/{p}' not in scanned]",
+   "new": "pass",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if unread or errors or not new:",
+   "new": "if unread or not new:",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'INCONCLUSIVE' if unread or errors else 'PASSED', 'some",
+   "new": "'PASSED', 'some",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if unread or errors or not new:",
+   "new": "if not new:",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "return self.add(check, 'INCONCLUSIVE', 'there are no rules",
+   "new": "return print('there are no rules",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "change.base if on_a_branch else None",
+   "new": "change.base",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'WARN': 'FAILED'",
+   "new": "'WARN': 'PASSED'",
+   "case": "of_the_harness",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": " or r['status'] == 'N/A':",
+   "new": ":",
+   "case": "of_the_harness",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "r['check'] in OF_THE_VERDICT or ",
+   "new": "",
+   "case": "of_the_harness",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "                except Exception:",
+   "new": "                except ZeroDivisionError:",
+   "case": "of_the_harness",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "'FAIL': 'FAILED', ",
+   "new": "'FAIL': 'PASSED', ",
+   "case": "of_the_harness",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "name = rv.digest(json.dumps([i.get('reason'), i.get('output')]",
+   "new": "name = rv.digest(json.dumps([i.get('reason')]",
+   "case": "checks_and_verdict",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "**({'base': change.base} if base else {}), ",
+   "new": "",
+   "case": "checks_and_verdict",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "item['output'] = {",
+   "new": "item['x'] = {",
+   "case": "checks_and_verdict",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if state.get('result') != 'success':",
+   "new": "if state.get('result') == 'failure':",
+   "case": "f19_a_job_that_did_not_end_well",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "1 if problems else",
+   "new": "1 if False else",
+   "case": "f19_a_job_that_did_not_end_well",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "JOBS = {'checks': 'records', ",
+   "new": "JOBS = {",
+   "case": "f19_a_job_that_did_not_end_well",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "elif not expected or folder_hash(os.path.join(parts, part)) != expected:",
+   "new": "elif not expected:",
+   "case": "a_folder_that_was_replaced",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "elif not expected or folder",
+   "new": "elif folder",
+   "case": "a_folder_that_was_replaced",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if os.path.islink(path) or n in names",
+   "new": "if n in names",
+   "case": "hash_of_a_folder",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if files else ''",
+   "new": "",
+   "case": "hash_of_a_folder",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "files[os.path.relpath(path, folder)]",
+   "new": "files[n]",
+   "case": "hash_of_a_folder",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "        if base and not tasks:",
+   "new": "        if False:",
+   "case": "which_tasks",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "tasks=tasks, **more",
+   "new": "**more",
+   "case": "which_tasks",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "(?<![\\w-]){TASK}",
+   "new": "{TASK}",
+   "case": "which_tasks",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "[title or '', *lines]",
+   "new": "[title or '', body or '']",
+   "case": "which_tasks",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "tasks=tasks, **more",
+   "new": "tasks=['TASK-002'], **more",
+   "case": "an_author_who_answers_under_another_task",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "{3: 0}.get(code, code)",
+   "new": "code",
+   "case": "status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "2 if code == 2 else",
+   "new": "0 if code == 2 else",
+   "case": "status_of_the_main_branch",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "        return 2, None, rv.hide(str(e))\n    except Exception as e:",
+   "new": "        return 0, None, rv.hide(str(e))\n    except Exception as e:",
+   "case": "no_outcomes",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "        return code\n    if a.step == 'verdict'",
+   "new": "        return 0\n    if a.step == 'verdict'",
+   "case": "command_line",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if not re.fullmatch(r'[\\w./:@#-]{1,300}', a.run_name):",
+   "new": "if False:",
+   "case": "command_line",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "    if: ${{ always() }}\n",
+   "new": "",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "permissions: {}\n",
+   "new": "permissions: write-all\n",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2\n        with:\n          name: harness-verdict",
+   "new": "actions/upload-artifact@v7\n        with:\n          name: harness-verdict",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "      - *same\n      - *project\n      - name: Take",
+   "new": "      - *project\n      - name: Take",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "      - name: Give the verdict\n",
+   "new": "      - name: Give the verdict\n        continue-on-error: true\n",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "  workflow_call:\n",
+   "new": "  workflow_call:\n  pull_request_target:\n",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "--run-name \"$RUN\"",
+   "new": "--run-name \"${{ github.event.pull_request.title }}\"",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "needs: [records, project-checks]",
+   "new": "needs: [records]",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "          fetch-depth: 0\n          persist-credentials: false",
+   "new": "          fetch-depth: 0",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "ref: ${{ job.workflow_sha }}",
+   "new": "ref: main",
+   "case": "workflow_file",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "[ \"$REF\" = \"$MAIN\" ] || stop",
+   "new": "true || stop",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "|| [[ \"$WORKFLOW\" == *\"@$SHA\" ]] || stop",
+   "new": "|| true || stop",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "^[0-9a-f]{40}$",
+   "new": "^[0-9a-f]*$",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": " = \"$SHA\" ] || {",
+   "new": " != \"\" ] || {",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "            pull_request) ;;",
+   "new": "            pull_request*) ;;",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": " && -n \"$TOOLS\"",
+   "new": "",
+   "case": "f20_how_it_is_called",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "[ \"$code\" -le 1 ]",
+   "new": "[ \"$code\" -le 0 ]",
+   "case": "end_of_the_job_with_project_code",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "          [ \"$code\" -le 1 ] || exit \"$code\"\n",
+   "new": "",
+   "case": "end_of_the_job_with_project_code",
+   "noticed": true,
+   "by": "author"
+  },
+  {
+   "file": ".github/workflows/harness-gate.yml",
+   "old": "--output \"$RUNNER_TEMP/project\" ${BASE:+--base \"$BASE\"}",
+   "new": "--output \"$RUNNER_TEMP/project\"",
+   "case": "end_of_the_job_with_project_code",
+   "noticed": true,
+   "by": "author"
+  }
+ ]
+}
