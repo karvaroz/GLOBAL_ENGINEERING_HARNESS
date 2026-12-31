@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-046",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-043"
+  ],
+  "granted_at": "2026-12-31T11:02:23-05:00",
+  "expires_at": "2026-12-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session (worktree enf-009-rule-map-bc8c01) from the approver's answers to a question form in this session on 2026-12-31. Two answers. 1. Question: \"Harness pull request 42 puts your approved texts W1 to W3 in place. 18 sign-in rules came up only through words in the generated index; the independent reviewer found no real sign-in, session, permission or legal change. Do you decide that they don't apply to pull request 42?\" Answer: \"They don't apply (Recommended)\"; its text: \"Single use, for pull request 42 only.\" This is the decision under GOV-DOD-007 for the facet auth. 2. Question: \"May I squash-merge harness pull request 42 into main? The independent review approved it. The check kb-check on GitHub was still running when I asked.\" Answer: \"Yes, merge it (Recommended)\"; its text: \"Single use. First I add your answers as an approval record, add the missing fallback to the D-149 entry and close the task record. I merge only when the reviewer has confirmed that commit and all checks pass on it. If main moves and only record numbers clash, I renumber and have it reviewed again.\" Single use. granted_at is the system clock when this record was written, because the message time was not available."
+}

@@ -2746,6 +2746,21 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `trial`: a changed copy of the command on a copy of the starter. The last additions to the texts were reviewed, not tried; section 5 of the proposal lists what is untested |
 | Versions | K014 8.0.0 and K015 4.0.0 (both MAJOR) |
 
+## D-149 — An answer for each rule behind a finding, and a reason when no run can count (2026-12-31)
+
+**Input:** `discovery/connect-wording-pack.md`, `TASK-ENF-043` · **Decision:** "Approve all three", in answer to "Approve W1 to W3 until 31 January 2027, including a pull request without merging?", recorded as APR-ENF-045.
+
+| Item | Decision |
+|---|---|
+| W1, GOV-DOD-010 | "No breach" cites its evidence and is never the answer when a rule does not apply. Each linked rule that the report raises gets its own answer; when it raises none, the rule closest to what the check reports gets one. This also corrects D-148: a check with several rules, of which only some apply, had no valid answer |
+| W2, GOV-EXC-008 | The reviewer says why no run of a check can count, and the owner's record names that reason. A run that is missing, did not finish or was never set up is no reason |
+| W3 | One acceptance criterion of TASK-ENF-028 is corrected and one is added. Building it is not approved yet |
+| Not chosen | The owner also confirms every "no breach" on a sign-in or legal rule. That would close the gap completely, but many small questions make each answer less careful. A wrong answer is still possible; its evidence shows it |
+| Command | Not changed. It follows neither D-148 nor these texts until TASK-ENF-028 |
+| Who is affected | Connected projects. There is none today. The planned answers of the starter stay the same |
+| Evidence basis (AI-INSTR-004) | `observed`: reviewers found the points in the merged texts and in the draft. Nothing was tried |
+| Versions | K014 9.0.0 and K015 5.0.0 (both MAJOR) |
+
 ## D-NEXT — Check plan and runner: a project's own tests are run by a program, report-only (2026-12-31)
 
 **Decided by:** Karina Vargas Rios · **Input:** `docs/design/check-runs-and-production-assurance.md` section 4 (DESIGN-ENF-003), `TASK-ENF-027` · **Decision:** "Approve TASK-ENF-027", with the line "Until 31 Jan 2027: build check plan and runner, open a pull request, no merge", recorded as APR-ENF-041.
