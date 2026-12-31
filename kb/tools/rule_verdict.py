@@ -59,7 +59,7 @@ OWN_RUN = {'GOV-DOD-010', 'GOV-DOD-011', 'GOV-DOD-012'}
 BY_CHECK = ('automatic check', 'validated record')
 VERSIONS, EXPIRED, APPROVAL = 'the rule, its map row, its pass condition or the patterns are different now', 'it expired', 'no valid approval holds this answer'
 AGED = {VERSIONS, EXPIRED, APPROVAL, 'the conventions are different now'}  # an answer that counted when it was given can end in one of these
-NOT = re.compile(r"(?<![\w-])(?:not?|nor|none|never|nothing|neither|cannot|except|excepting|excludes?|excluded|excluding|exclusions?|without|unless|but|only|other than|apart from|outside)(?![\w-])|n't\b", re.I)
+NOT = re.compile(r"(?<![\w-])(?:not?|nor|none|never|nothing|neither|cannot|except|excepting|excludes?|excluded|excluding|exclusions?|exceptions?|reject(?:s|ed)?|refused?|declined?|denied|minus|less|without|unless|but|only|other than|apart from|outside)(?![\w-])|n't\b", re.I)
 HISTORY = 500, 10  # commits looked at, and older versions of the project compared; beyond that a result is out of date
 
 
@@ -484,12 +484,12 @@ class Baseline:
         wanted = e['place'].get('context_hash')
         found = [x for x in self.v.failed if x.id == e['confirmed']['result_id'] and x.rule == e['rule_id'] and (not isinstance(x.finding, str) or x.finding == e['finding_id'])
                  and (not isinstance(x.finding, dict) or x.finding['context_hash'] == (wanted or x.finding['context_hash']))]
-        # without a finding only the place says which breach of the record is meant
-        return [x for x in found if x.finding or not wanted or wanted in (self.shown_places(x) or ())] or found
+        # one finding can have several places, and without a finding only the place says which breach of the record is meant
+        return [x for x in found if not wanted or wanted in (self.shown_places(x) or ())] or found
 
     def is_one(self, e):
         """Whether the proof of an entry shows one breach, so that the entry cannot lift a second one that nobody approved."""
-        return len({x.finding if isinstance(x.finding, str) else x.finding['context_hash'] if x.finding else json.dumps([x.data['evidence'], x.covers], sort_keys=True) for x in self.shows(e)}) == 1
+        return len({x.finding if isinstance(x.finding, str) else x.finding['context_hash'] if x.finding else json.dumps([x.covers, {k: v for k, v in x.data.items() if k != 'proof'}], sort_keys=True) for x in self.shows(e)}) == 1
 
     def problem(self, e, before):
         """Why an entry that the change adds or alters does not count, or ''."""
@@ -513,7 +513,7 @@ class Baseline:
         if not self.is_one(e):
             return 'its result shows more than one breach that fits it; each needs a finding, a place or a record of its own'
         for x in found:
-            if x.id not in v.results or v.not_counted(x) or not v.shown(x, stored=x.kind == 'check'):
+            if x.id not in v.results or v.not_counted(x) or v.by_author(x) or not v.shown(x, stored=x.kind == 'check'):
                 return 'the result that shows the breach does not count'
             if x.record['commit'] != e['confirmed']['commit'] or not self.proven(x):
                 return 'the result that shows the breach is not about the main branch'
@@ -532,18 +532,18 @@ class Baseline:
         if self.v.harness.rules.get(e['rule_id'], {}).get('exception') != 'none':
             return True
         kinds = {x.kind for x in self.v.entries if x.id in e.get('not_exposed', ()) and x.rule == 'GOV-EXC-008' and x.result == 'PASSED' and x.finding == e['finding_id']
-                 and str(x.data.get('reason', '')).strip() and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}
+                 and str(x.data.get('reason', '')).strip() and not (fresh and self.v.by_author(x)) and (not x.why or not fresh and x.known and x.why in AGED and not self.v.wrong_person(x, ever=True))}
         return {'review', 'owner'} <= kinds
 
     def is_later(self, a, name):
         """Whether an approval was given after the one that the entry had, so that nobody goes back to an older one."""
         old = self.v.old.get('approvals', {})
-        return moment(a['granted_at']) > moment(old[name]['granted_at']) if name in old else a['id'] not in old
+        return moment(a['granted_at']) > moment(old[name]['granted_at']) if name in old else a['id'] not in {name, *old}
 
     @staticmethod
     def parts(approval):
         """(what the conditions of an approval allow, what they may exclude). A sentence with a word such as `not` or `except` allows nothing, and neither does anything after "not covered"."""
-        text, _, rest = re.sub(r'(?i)\bnot (?:covered|included|approved)\b', '\0', str(approval.get('conditions', ''))).partition('\0')
+        text, _, rest = re.sub(r'(?i)\bnot\s+(?:covered|included|approved)\b', '\0', str(approval.get('conditions', ''))).partition('\0')
         sentences = re.split(r'(?<=[.!?])\s|\n', text)
         if rest:  # what stands before these words in their own sentence is about them
             rest += ' ' + sentences.pop()
@@ -552,9 +552,10 @@ class Baseline:
     @classmethod
     def named(cls, approval, name):
         """Whether the conditions of an approval name an entry and do not exclude it: BSL-7, or BSL-1 to BSL-40. Its scope can hold only tasks."""
-        holds = lambda text: any(int(a) <= int(name[4:]) <= int(b or a) for a, b in re.findall(r'\bBSL-(\d{1,9})(?: to BSL-(\d{1,9}))?(?!\d)', text))
+        holds = lambda text, rx: any(int(a) <= int(name[4:]) <= int(b or a) for a, b in re.findall(rx, text))
         yes, no = cls.parts(approval)
-        return holds(yes) and not holds(no)
+        # "BSL-3 to 31 January" does not approve 31 entries, but "not covered: BSL-3 to 5" excludes three
+        return holds(yes, r'\bBSL-(\d{1,9})(?: to BSL-(\d{1,9}))?(?!\d)') and not holds(no, r'\bBSL-(\d{1,9})(?:\s*(?:to|through|until|-|\u2013|\.\.+)\s*(?:BSL-)?(\d{1,9}))?(?!\d)')
 
     # the change
 
@@ -562,6 +563,8 @@ class Baseline:
         """Find the entries that count, and stop for those that do not."""
         v, old = self.v, {e['id']: e for e in self.entries(self.old)}
         added = []
+        if self.new and {self.new['connected']['approval_id'], self.new.get('baseline_approval_id')} - {None} - set(v.approvals):
+            v.missing.add('baseline')
         for e in self.entries(self.new):
             before, place = old.pop(e['id'], None), e['place']
             same = before and {**before, 'place': {**before['place'], 'file': ''}} == {**e, 'place': {**place, 'file': ''}}
@@ -607,7 +610,8 @@ class Baseline:
             return [e['id'] for e in mine if isinstance(e['found_by'], dict) and e['found_by']['check'] == x.finding['check'] and e['place'].get('context_hash') == x.finding['context_hash']]
         mine = [e for e in mine if (e['confirmed']['result_id'] == x.id or x.known and x.finding) and (x.finding is None or isinstance(x.finding, dict) or x.finding == e['finding_id'])
                 and (not isinstance(x.finding, dict) or e['confirmed']['result_id'] == x.id)]
-        whole = [e['id'] for e in mine if 'project' in e['place'] and self.is_one(e)]
+        mine = [e for e in mine if self.is_one(e)]
+        whole = [e['id'] for e in mine if 'project' in e['place']]
         need, have = self.shown_places(x), {e['place'].get('context_hash') for e in mine}
         return whole or ([e['id'] for e in mine if e['place']['context_hash'] in need] if need and set(need) <= have else [])
 
@@ -973,7 +977,7 @@ class Verdict:
             for e in r['results']:
                 if e['result'] == 'FAILED':
                     x = Entry(r, e, any(o['id'] == r['id'] and e in o['results'] for o in old.values()))
-                    key = json.dumps([x.id, x.rule, x.proof, x.finding, x.covers, e['evidence']], sort_keys=True)
+                    key = json.dumps([x.id, x.covers, e], sort_keys=True)  # the whole entry: two that differ in anything are two breaches
                     if key in known:
                         continue
                     known.add(key)
