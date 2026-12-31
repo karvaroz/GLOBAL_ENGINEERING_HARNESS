@@ -31,8 +31,8 @@
   "discovery/registers/evidence/TASK-ENF-039-trial-data.json",
   "discovery/public-endpoint-rule-pack.md",
   "discovery/registers/approvals/APR-ENF-031.json",
-  "discovery/registers/approvals/APR-ENF-032.json",
-  "nextjs-supabase-starter (other repository): src/server/supabase/, supabase/ and docs/security/, under APR-ENF-031 and 032",
+  "discovery/registers/approvals/APR-ENF-034.json",
+  "nextjs-supabase-starter (other repository): src/server/supabase/, supabase/ and docs/security/, under APR-ENF-031 and 034",
   "discovery/registers/evidence/TASK-ENF-039-rule-report.md",
   "discovery/registers/evidence/TASK-ENF-039-rule-results.md"
  ],

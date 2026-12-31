@@ -2670,11 +2670,11 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the counts in the plan (starter commit a73a6d3, harness commit 68b3b57). No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, the starter |
 
-## D-144 — The starter is assessed; two defects fixed, known problems listed, not connected (2026-12-31)
+## D-145 — The starter is assessed; two defects fixed, known problems listed, not connected (2026-12-31)
 
 | Item | Decision |
 |---|---|
-| Approvals | APR-ENF-031, four answers: "Fix both", "Approve both", "Draft a rule change", "Each project". APR-ENF-032: "Write a short one", valid until "31 January 2027". The records of the starter are APR-START-001 to 003 there |
+| Approvals | APR-ENF-031, four answers: "Fix both", "Approve both", "Draft a rule change", "Each project". APR-ENF-034: "Write a short one", valid until "31 January 2027". The records of the starter are APR-START-001 to 003 there |
 | Fixes in the starter | Session cookies in responses that a cache may store (FND-001) and new database functions open to everyone (FND-002). On its branch `enf-039-assessment`, reviewed, not merged |
 | Known problems | BSL-1 to BSL-15 and the conventions record are approved. BSL-6 is gone, because the tests of the first fix solve it; 14 entries are left |
 | Threat model | Each project built from the starter chooses its security level and writes its own design record. SEC-TM-003 allows no exception for a template, so the starter also has a short model of what it ships |
