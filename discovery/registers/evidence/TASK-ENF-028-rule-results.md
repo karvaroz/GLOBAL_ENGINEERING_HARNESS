@@ -1,6 +1,6 @@
 # TASK-ENF-028: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change lets `rule_verdict.py` read the folder of a run, adds four answers to the result records (K117) with samples, and one field to the outcomes of a run (K120). The independent reviewer confirmed the answers at 6f523b9, all but the `auth` row. Only the owner can rule that one out, and it is still open.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change lets `rule_verdict.py` read the folder of a run, adds four answers to the result records (K117) with samples, and one field to the outcomes of a run (K120). The independent reviewer confirmed the answers at 6f523b9. The owner ruled out the `auth` row (APR-ENF-050).
 
 ## Report of applicable rules
 
@@ -43,7 +43,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|---|
 | `api` | A made-up file of an earlier self-test case. No endpoint. The input, error and misuse rules have a result above | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-003, SEC-LOG-002, SEC-ABUSE-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | The word "schema", and a made-up table in a sample: a JSON format. No database. The input and error rules have a result above | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | **For the owner to rule out.** Words: rule IDs, and names of sample tests. No sign-in, session or permission of an application changes | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | Ruled out by the owner (APR-ENF-050). Words: rule IDs, and names of sample tests. No sign-in, session or permission of an application changes | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | Made-up names of the self-test. The output holds IDs, results, times and file names | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `integration` | No other service is called | SEC-INPUT-003, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | BE-ENG-001 and the input, error and misuse rules have a result above. The others need an endpoint, a session or a cache, and there is none | SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-003, SEC-BASE-005 |
@@ -55,4 +55,4 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Open
 
-No rule is FAILED, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later. The `auth` row waits for the owner.
+No rule is FAILED, BLOCKED, INCONCLUSIVE or PROOF_NOT_AVAILABLE, and none is due later.

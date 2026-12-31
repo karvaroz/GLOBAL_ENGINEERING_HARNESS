@@ -2779,7 +2779,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Review | One independent AI reviewer in a separate read-only session, general and security (CQ-REVIEW-004, 007), three rounds. At 75354dd changes requested: an old report could count, credentials in arguments were accepted, and a claim about repeated tests was wrong. At 832243c changes requested: the first fix let `--env=TOKEN=...` through. At 85137c2 approved, both passes; the later records and merges of main confirmed up to 6f6239a |
 | Merge | "Merge once green", with the line "Until 31 Jan 2027: sign-in rules don't apply; number it, squash-merge when all checks pass", recorded as APR-ENF-047. GitGuardian stayed red because of one false alarm, names of variables in the self-test. Then "Merge with a waiver", with the line "Until 31 Jan 2027: accept this one false alarm for pull request 43; merge if kb-check is green", recorded as APR-ENF-048 and WVR-003 |
 
-## D-NEXT — The verdict reads the results of the same run, report-only (2026-12-31)
+## D-151 — The verdict reads the results of the same run, report-only (2026-12-31)
 
 **Decided by:** Karina Vargas Rios · **Input:** `docs/design/check-runs-and-production-assurance.md` section 4 (DESIGN-ENF-003), the texts of `discovery/same-run-results-pack.md`, `TASK-ENF-028` · **Decision:** "Approve TASK-ENF-028", with the line "Until 31 Jan 2027: build the verdict from the same run, open a pull request, no merge", recorded as APR-ENF-049.
 
@@ -2796,3 +2796,4 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the program (self-test with the real runner in one case, planted faults). The effect on real pull requests is not measured |
 | Versions | K100 2.35.0 (MINOR) |
 | Review | One independent AI reviewer in a separate read-only session, general and security (CQ-REVIEW-004, 007), three rounds. At 61aeeb0 changes requested, with three ways to a wrong "may be merged": changed test setup files that nobody was asked about, a check of which one part did not run, and an end that names some files of a breach. At cef0b1d changes requested: the last of these was still possible when the breach record came in a commit of its own. At 6f523b9 approved, both passes |
+| Merge | "Merge once green", with the line "Until 31 Jan 2027: sign-in rules don't apply; number it, squash-merge when all checks pass", recorded as APR-ENF-050 |

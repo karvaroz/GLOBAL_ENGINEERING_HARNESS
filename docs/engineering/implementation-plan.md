@@ -144,7 +144,7 @@ The [rule texts](../../discovery/same-run-results-pack.md) of TASK-ENF-025 are a
 | [TASK-ENF-025](../../discovery/registers/tasks/TASK-ENF-025.json) Draft the rule texts for results of the same run | 2 | P0 | S | - | - | **Parallel, can start first** |
 | [TASK-ENF-026](../../discovery/registers/tasks/TASK-ENF-026.json) Apply the approved rule texts | 2 | P0 | S | 025, 017 | Approved (APR-ENF-032) | Sequential |
 | [TASK-ENF-027](../../discovery/registers/tasks/TASK-ENF-027.json) Check plan and runner | 2 | P0 | L | 026 | Approved (APR-ENF-041, 047) | Sequential |
-| [TASK-ENF-028](../../discovery/registers/tasks/TASK-ENF-028.json) Verdict from the results of the same run | 2 | P0 | M | 027, 040, 042, 043 | Approved (APR-ENF-049) | Sequential |
+| [TASK-ENF-028](../../discovery/registers/tasks/TASK-ENF-028.json) Verdict from the results of the same run | 2 | P0 | M | 027, 040, 042, 043 | Approved (APR-ENF-049, 050) | Sequential |
 | [TASK-ENF-040](../../discovery/registers/tasks/TASK-ENF-040.json) Exception for the first status, and the order of connecting | 2 | P0 | S | 026 | Approved (APR-ENF-035) | Sequential |
 | [TASK-ENF-042](../../discovery/registers/tasks/TASK-ENF-042.json) Known problems that a check cannot show, and "does not apply" | 2 | P0 | S | 039, 040 | Approved (APR-ENF-042) | Sequential |
 | [TASK-ENF-043](../../discovery/registers/tasks/TASK-ENF-043.json) Clearer texts for both | 2 | P0 | S | 042 | Approved (APR-ENF-045) | Sequential |

@@ -34,7 +34,7 @@
   "discovery/registers/tasks/TASK-ENF-028.json",
   "discovery/registers/evidence/TASK-ENF-028-rule-report.md",
   "discovery/registers/evidence/TASK-ENF-028-rule-results.md",
-  "README.md"
+  "discovery/registers/approvals/APR-ENF-050.json"
  ],
  "proposed_solution": "An option that names the folder of the run. With it, a stored PASSED of any check or test counts for nothing, a stored FAILED still counts until it is ended, and the command accepts only entries and pairs of the plan that counts, works out hashes and versions itself, and refuses harness check IDs from the job with project code. New watched paths: plan, tests, test configuration, package scripts and workflow; each needs a reviewer's answer. The same for the project status. Without the option, a connected project gets the line that this is a preview. ADR-006; design section 4. Follow texts T1 to T9 of DESIGN-SAMERUN-001 (APR-ENF-029, discovery/same-run-results-pack.md); where the design differs, these texts decide. The result record (K117) gets a place for a reviewer's confirmation that a named test, in a named file, shows a rule in a named application file, and for the answer to a watched file. The gaps that D-140 lists under \"Known gaps\" are closed here.",
  "deliverables": [
