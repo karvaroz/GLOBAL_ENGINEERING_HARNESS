@@ -1,0 +1,38 @@
+# Public Endpoint with a Fixed Answer: Rule Text (Approval Pack)
+
+**Prepared:** 2026-12-31 · **Approval to draft:** APR-ENF-031, answer 3 · **Applies to:** SEC-NEXT-001 in K065 (`kb/04-profiles/nextjs.md`) at `1442777` · **Approver:** the KB maintainer · **Outcome:** open
+
+No rule is changed by this document. The quoted text is the wording.
+
+## In short
+
+A hosting service asks an address such as `/health` whether the application runs. It cannot sign in. SEC-NEXT-001 asks every handler to check who is calling and has no exception, so the health check of the starter breaks the rule, although it gives nothing away. OBS-MON-001 asks for health checks. This text lets both rules hold.
+
+## Proposed text
+
+Added to SEC-NEXT-001 after "Each appears in the API contract (K083).":
+
+> A Route Handler may skip the authentication, the authorization and the input schema only when all of this holds: it exports only `GET`; it reads nothing from the request; it calls no data store and no other service; its answer is the same for every caller and contains no version, configuration or personal data; and its entry in the API contract says that it is public and why. A test shows the exact answer without a session.
+
+## What changes
+
+| | Today | With the text |
+|---|---|---|
+| `/health` that returns a fixed word | Breach, no exception possible | Allowed, once it is in the API contract with the reason and has its test |
+| `/health` that also asks the database | Breach | Still a breach |
+| Any other handler or Server Action | Must check the caller | The same |
+
+The starter would need its list of endpoints (FND-011, TASK-START-011) and a test of the exact answer before the rule is met.
+
+## Decision
+
+| # | Decision | Recommended |
+|---|---|---|
+| H1 | Add the text to SEC-NEXT-001 | Approve |
+
+## Not covered
+
+- Sign-in, sign-up and incoming webhooks also answer callers without a session. The rule text does not mention them either. They need more thought, because they read input; a harness note records it.
+- The rule stays E-JUDG, its checks stay report-only, and the number of rules does not change.
+
+**Evidence basis (AI-INSTR-004):** `observed`: the assessment of the starter (TASK-ENF-039) found the conflict, and two reviewers could not settle it. No trial ran.

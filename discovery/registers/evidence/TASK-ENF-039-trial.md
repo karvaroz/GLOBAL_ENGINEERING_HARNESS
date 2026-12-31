@@ -9,6 +9,8 @@
 - **The command stops small changes too often: 50 of 117 stops (43 %) had no good reason.** The proposed limit for making it required is 1 in 10.
 - **The command alone does not name a planted breach.** The independent review found both. A recorded breach of any rule stops the change, but a missing answer to the rule for row-level security is only listed, so nobody has to look at it.
 
+**After the assessment, the same day:** the owner approved the fixes of the two defects, the list of known problems and the conventions record (D-144). Both fixes are made, shown with a real test user and a local database, and approved by an independent session. The first version of the cookie fix lost its effect when a session was renewed and refused in the same request; the review found that. 14 entries are left, because the new tests solved one. The counts below describe the state before the fixes.
+
 ## Assessment
 
 | Measure | Result |
@@ -62,8 +64,10 @@ So the stop worked in both cases, because somebody has to answer. It depends on 
 | 3 | A task of type BUGFIX does not raise the trigger `bug-fix`, so QA-STRAT-007 does not appear | Raise it from the task type. The rule is then listed, not a stop, until its area is decided |
 | 4 | The command does not run or read `check_supabase.py` | Part of TASK-ENF-026 to 028 |
 | 5 | SEC-NEXT-001 has no way for an endpoint that is public on purpose, such as `/health` | Owner decides on the rule text |
+| 6 | Connecting the starter would stop at 4 of the 14 entries, although the project status counts them: a check exists for their rules, so a run has to show the problem (GOV-EXC-008). For QA-STRAT-010 and CQ-QUAL-002 the existing check does not look at that problem at all | Accept a reviewer's answer where the check cannot see the problem. For the others, the runs of TASK-ENF-026 to 029 |
+| 7 | "Does not apply" is not counted as the answer to a finding of a check, only "passed". The missing ASVS level of the starter would therefore stop every change, against the decision of the owner | Count a confirmed "does not apply" |
 
-TASK-ENF-032 (make it required) should wait until 1 to 3 are settled.
+TASK-ENF-032 (make it required) should wait until 1 to 3 are settled, and connecting the starter (TASK-ENF-031) until 6 and 7 are. For 5, a text is proposed in `discovery/public-endpoint-rule-pack.md`.
 
 **Data:** [the stops of each change, the answers of the reviewer and the output of the other checks](TASK-ENF-039-trial-data.json). The fingerprints of findings are cut to 40 characters there.
 

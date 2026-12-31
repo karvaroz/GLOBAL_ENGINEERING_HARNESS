@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-032",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-039"
+  ],
+  "granted_at": "2026-12-31T08:46:42-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-30 (worktree enf-009-rule-map-bc8c01), from the approver's answer to a question form in this session on 2026-12-31. The question said that the reviewer does not accept the earlier decision for SEC-TM-003, and asked how to settle it. Answer: \"Write a short one (Recommended)\". Its text: \"I write about one page on the parts the starter ships (browser, server, sign-in, database), on the same unmerged branch, and a reviewer checks it. Each project still adds its own and chooses its security level.\" The form named no end date. Asked for one right after, the approver answered: \"31 January 2027 (Recommended)\". granted_at is the system clock when this record was written, because the message time was not available. Not covered: merging or publishing the branch."
+}
