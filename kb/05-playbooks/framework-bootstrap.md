@@ -6,12 +6,12 @@ domains: [GOV, AI, CICD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 7.0.0
+version: 8.0.0
 owner: kb-maintainer
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 depends_on: [K070, K010, K011, K012, K013, K015, K016, K017, K022, K045, K048, K053, K061, K062, K071, K072, K073, K079, K078, K110, K111]
 related: [K077, K100]
-sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107, decision-log D-108, decision-log D-118, decision-log D-127, decision-log D-134, decision-log D-139]
+sources: [D05, D06, D10, duplicate-analysis DUP-01, decision-log D-06 D-12 D-18 D-20, decision-log D-107, decision-log D-108, decision-log D-118, decision-log D-127, decision-log D-134, decision-log D-139, decision-log D-145]
 supersedes: []
 ---
 
@@ -105,7 +105,13 @@ Stages follow D05 §15 and GOV-AUTH-010:
 | G | Enforcement *(implementation stage)* | Switch checks to blocking one at a time, using the baseline-diff gate (CICD-GHA-008). Existing violations are baselined; any suppression must carry a waiver ID (GOV-EXC-002). `check_outputs.py` blocks through `--strict`. |
 | H | Continuous improvement *(implementation stage)* | Keep standards, findings, tests, debt and waivers under review. |
 
-**Connect** (only with the owner's approval): record the connection date in the baseline file, make the conventions record, assess the main branch, propose the first baseline (GOV-EXC-008), have the owner approve it, and run `rule_verdict.py` for the first project status.
+**Connect** (only with the owner's approval), in this order. Until the baseline file of step 4 is on the main branch, the project is not connected, so GOV-DOD-008 decides about the merges of steps 1 to 4.
+
+1. Merge the conventions record (CQ-CONV-001), the project's workflow for the harness and the check plan that the owner approved (GOV-DOD-011), together with the record of that approval. An application without tests gets its check plan with its first tests. For a new application, GOV-EXC-008 allows this before the baseline. The workflow runs every built check that the rule map links to a rule of GOV-DOD-007 and that applies to the project, or the owner has accepted in a record how that part is answered instead.
+2. Let the workflow run on the main branch. Go on only when none of its jobs was skipped or cancelled, each ran to its end, and `rule_verdict.py` has read the run folder.
+3. Assess the main branch, propose the first baseline (GOV-EXC-008), and have the owner approve it and the connection with its date. Breaches that may never be in a baseline are fixed first.
+4. Merge the baseline file with the connection date and the entries. The project is now connected.
+5. Take the first project status from a finished run of the workflow on the main branch: on the commit of step 4, or on a later one when that run could not finish or the baseline has changed since. Store its output unchanged, and name it in the baseline file, in a second change. A reviewer who is not the author compares it with the output of that run. Until this change is merged, only the work that "Before other work" in GOV-EXC-008 names may be merged.
 
 **Starter (D-65).** When the `starter` parameter names a starter, each stage uses it as follows:
 

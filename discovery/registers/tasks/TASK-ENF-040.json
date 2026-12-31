@@ -1,0 +1,164 @@
+{
+  "id": "TASK-ENF-040",
+  "title": "Apply the exception and the order of connecting a project",
+  "objective": "A project can be connected and get its first status without breaking a rule",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P0",
+  "priority_rationale": "C1 is needed before TASK-ENF-028, C2 and C3 before TASK-ENF-031.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-021",
+    "REQ-ENF-028"
+  ],
+  "depends_on": [
+    "TASK-ENF-026"
+  ],
+  "affected_files": [
+    "kb/01-governance/definition-of-done.md",
+    "kb/01-governance/exceptions-and-waivers.md",
+    "kb/05-playbooks/framework-bootstrap.md",
+    "kb/policy/rule-index.json",
+    "dist/adapters/",
+    "README.md",
+    "discovery/connect-order-pack.md",
+    "discovery/step-4-starter-plan.md",
+    "discovery/registers/approvals/",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-028.json",
+    "discovery/registers/tasks/TASK-ENF-031.json",
+    "discovery/registers/tasks/TASK-ENF-040.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Apply texts C1 to C3 of discovery/connect-order-pack.md word for word, as far as the owner approves them; raise the versions of K014, K015 and K080 (MAJOR); add to TASK-ENF-028 the acceptance criterion that a preview is refused as the first project status; add TASK-ENF-040 to depends_on of TASK-ENF-028 and TASK-ENF-031, and a row for it in the implementation plan; replace the notes about these open points there, and the sentence that merging the branch of the starter connects it; generate the index and the adapters again. No program changes.",
+  "deliverables": [
+    "Changed rules and playbook step",
+    "Changed plan and task records"
+  ],
+  "acceptance_criteria": [
+    "A program compares the applied texts with the proposal: equal",
+    "kb_check.py passes",
+    "The decision log names the approval of the texts"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Comparison of the texts",
+    "Independent review"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Another session changes the same plan (pull request 38)"
+  ],
+  "regression_risk": "Low: no project is connected",
+  "work_status": "VERIFIED",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-31 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "discovery/connect-order-pack.md",
+  "approval_id": "APR-ENF-035",
+  "authors": [
+    "design session 2026-12-31 (dreamy-elbakyan-ec2342)"
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-040-rule-report.md, made at ff60ded",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-040-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of the changed files with the approved pack, 2026-12-31",
+      "environment": "local",
+      "description": "The eight texts put into the versions at fe3811a give the changed files, apart from version, date and source of K014, K015 and K080 and the new dependency of TASK-ENF-031; the hash of the approved section equals APR-ENF-035"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at ff60ded, 2026-12-31",
+      "environment": "local",
+      "description": "28 pass, 0 fail, 3 warnings; one was the decision number, given since then"
+    },
+    {
+      "kind": "command_output",
+      "ref": "GitHub checks of pull request 39 at 7ae8089",
+      "environment": "test",
+      "description": "kb-check and GitGuardian: success"
+    }
+  ],
+  "dod": [
+    {
+      "item": "U1 Acceptance criteria met with evidence",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 62bb70e: the reviewer's own comparison finds all eight texts word for word; kb-check passes at 7ae8089; D-145 names the approval of the texts"
+    },
+    {
+      "item": "U2 Linked (GOV-TRC-003)",
+      "status": "MET",
+      "note": "requirement_ids; APR-ENF-035 and 037; discovery/connect-order-pack.md; D-145"
+    },
+    {
+      "item": "U3 Reviewed by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 62bb70e: general pass approve, security pass approve"
+    },
+    {
+      "item": "U4 Verified by someone else",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 62bb70e: verified with the reviewer's own comparison and own run of the rule report"
+    },
+    {
+      "item": "U5 Tests and checks pass",
+      "status": "MET",
+      "note": "kb-check and GitGuardian passed on pull request 39 at 7ae8089; the author ran kb_check.py at ff60ded: 28 pass, 0 fail, 3 warn"
+    },
+    {
+      "item": "U6 No functionality lost",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 62bb70e: no program, permission or check mode changes; in the three KB files only version, date and source differ besides the approved texts"
+    },
+    {
+      "item": "U7 Nothing suppressed or weakened",
+      "status": "MET",
+      "note": "No check or test changes. The approved texts are more lenient in two points, both named to the owner before the approval (APR-ENF-035): C1, the command may compare one stored file; C2a, a new application may add its workflow and check plan before its baseline"
+    },
+    {
+      "item": "U8 No secrets or personal data",
+      "status": "MET",
+      "note": "Independent AI reviewer, separate read-only session, at 62bb70e: Gitleaks finds nothing; the only personal name is the approver's, in dated records"
+    },
+    {
+      "item": "U9 Documentation updated",
+      "status": "MET",
+      "note": "K014, K015, K080, step 4 plan, implementation plan and requirements table. The README needs no change: the number of rules is the same"
+    },
+    {
+      "item": "U10 Registers updated",
+      "status": "MET",
+      "note": "D-145; TASK-ENF-028 and 031; this record; evidence files"
+    },
+    {
+      "item": "U11 Limitations reported",
+      "status": "MET",
+      "note": "D-145, rows \"Limit\" and \"Still open for the owner\"; section 6 of the pack"
+    },
+    {
+      "item": "U12 Marked rules have a result",
+      "status": "MET",
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-040-rule-results.md. Independent AI reviewer, separate read-only session, at 62bb70e: all results confirmed: one PASSED, 62 NOT_APPLICABLE; auth was ruled out by the owner (APR-ENF-037). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+    },
+    {
+      "item": "U13 Report of applicable rules attached",
+      "status": "MET",
+      "note": "Report: discovery/registers/evidence/TASK-ENF-040-rule-report.md. Independent AI reviewer, separate read-only session, at 62bb70e: reproduced; its open points are answered in the results file"
+    }
+  ],
+  "evidence_level": "VERIFIED_LOCAL",
+  "review_outcome": "APPROVE",
+  "verification_outcome": "VERIFIED",
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (review of 2026-12-31 at 62bb70e)"
+  ]
+}

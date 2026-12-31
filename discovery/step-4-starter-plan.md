@@ -4,7 +4,7 @@
 
 ## In short
 
-The starter gets a full assessment, a conventions record, a list of its known problems that the owner has approved, and a preview of its first project status. All of this stays on one branch. Merging that branch connects the starter, and needs a separate word of the owner. Then a check runs on its pull requests. The check only reports at first. It is made required only after the owner has seen how often it stops a change without a good reason.
+The starter gets a full assessment, a conventions record, a list of its known problems that the owner has approved, and a preview of its first project status. All of this stays on one branch. Merging its baseline file connects the starter, and needs a separate word of the owner. Before that, a check already runs on its pull requests and its main branch, because only such a run can give the first status. The check only reports at first. It is made required only after the owner has seen how often it stops a change without a good reason.
 
 **This will not make the starter compliant.** The first status will probably be "not compliant" or "partly enforced". Until the gateway works, an agent with write access can also make up records (ADR-005).
 
@@ -15,7 +15,7 @@ A second design, `DESIGN-ENF-003` (D-142), was approved on 2026-12-30 as a direc
 | Part | Task | Where | Size | After |
 |---|---|---|---|---|
 | A. Assess, and propose the first baseline | **TASK-ENF-039 (new)** | Starter: records only | M | 017 |
-| B. Connect: merge the branch of A, store the first status, then a report-only check on pull requests | TASK-ENF-031 | Starter: records, one workflow, check plan | M | A, 026 to 029, repository on GitHub |
+| B. Connect: first the check plan and a report-only check, then the baseline file of A, then the first status | TASK-ENF-031 | Starter: records, one workflow, check plan | M | A, 026 to 029, repository on GitHub |
 | C. Make it required | TASK-ENF-032 | One GitHub setting | S | B, owner accepts the counts |
 
 ## Part A, step by step
@@ -30,7 +30,7 @@ A second design, `DESIGN-ENF-003` (D-142), was approved on 2026-12-30 as a direc
 | 6 | Preview of the first project status, from a copy where the branch is merged; its output is stored on the branch | Status with its date | Computed |
 | 7 | Trial on a copy where the branch is merged: five small changes, two of them with a planted breach | Time per change, stops without a good reason, breaches missed | - |
 
-**Part A ends with a branch that is not merged.** The baseline file holds the connection date, so the starter is connected as soon as that file is on its main branch (GOV-DOD-010). The final first status can only be made after that merge, because it must name a commit of the main branch. Both are the first step of part B. The owner then approves the connection by name, with its date.
+**Part A ends with a branch that is not merged.** The baseline file holds the connection date, so the starter is connected as soon as that file is on its main branch (GOV-DOD-010). The final first status can only be made after that merge, because it must name a commit of the main branch. Both belong to part B, after the check plan and the workflow are on the main branch and have run there ("Connect" in K080). The owner then approves the connection by name, with its date.
 
 **What has to be assessed (measured on 2026-12-30).** 355 rules apply to the starter. 15 pass by a record check already. 340 are open:
 

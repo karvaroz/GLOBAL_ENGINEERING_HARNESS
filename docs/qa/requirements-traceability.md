@@ -79,7 +79,7 @@ The texts of TASK-ENF-013 were approved on 2026-12-30 (D-134, APR-ENF-023). TASK
 | REQ-ENF-018 | TASK-ENF-013, 015, 017 | A real baseline (step 4) |
 | REQ-ENF-019 | TASK-ENF-016, partly | Planted defects for reviewers (step 5) |
 | REQ-ENF-020 | TASK-ENF-013, 016, 017 | GitHub requiring the check (step 4) |
-| REQ-ENF-021 | TASK-ENF-013, 017 | Connecting a project (step 4) |
+| REQ-ENF-021 | TASK-ENF-013, 017, 040 (order of connecting) | Connecting a project (step 4) |
 | REQ-ENF-022 | TASK-ENF-011 (the harness's own parts) | The parts that belong to one project (016 and step 4) |
 | REQ-ENF-023 | Not planned here | Gateway, phases 1 to 3 |
 
@@ -115,7 +115,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-E
 | ID | Planned in (TASK-ENF-) | Still missing after these tasks |
 |---|---|---|
 | REQ-ENF-027 | 027, 031 | Projects other than the starter |
-| REQ-ENF-028 | 025, 026 (texts applied, D-144), 028, 031 | The command itself, until 028. Forged outcomes of the first job (R4) |
+| REQ-ENF-028 | 025, 026 (texts applied, D-144), 040 (exception for the first status), 028, 031 | The command itself, until 028. Forged outcomes of the first job (R4) |
 | REQ-ENF-029, 030, 031 | 021; 022; 023 | Blocking, after K100's procedure |
 | REQ-ENF-032 | 024 | A real boundary: the gateway |
 | REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter |

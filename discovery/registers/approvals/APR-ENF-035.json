@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-035",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-040"
+  ],
+  "granted_at": "2026-12-31T09:27:51-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session (worktree dreamy-elbakyan-ec2342) on 2026-12-31. Approving words: \"Approve all texts\", with the line \"Until 31 Jan 2027: C1, C2, C2a, C3; apply as TASK-ENF-040, open a pull request, no merge\", in answer to \"Which of the drafted texts do you approve?\". granted_at is the system clock when this record was written, because the message time was not available. Covers the texts C1, C2, C2a and C3a to C3e of discovery/connect-order-pack.md word for word (SHA-256 of its section 3: 8c9df50e42522b2e7ddab8920db4a5fdc55e521c634f7ff1688e9078e0f7f495), applying them as TASK-ENF-040 says, the push and the pull request. Not covered: the merge, any other rule text, a change to a program, building TASK-ENF-028, connecting or publishing the starter, and TASK-ENF-031 itself."
+}

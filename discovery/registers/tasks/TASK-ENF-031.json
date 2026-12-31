@@ -17,7 +17,8 @@
   "depends_on": [
     "TASK-ENF-029",
     "TASK-ENF-030",
-    "TASK-ENF-039"
+    "TASK-ENF-039",
+    "TASK-ENF-040"
   ],
   "affected_files": [
     "nextjs-supabase-starter (other repository): .github/workflows/harness.yml",
@@ -28,12 +29,13 @@
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "In the starter: merge the branch of TASK-ENF-039 (conventions record and baseline), which connects the starter, and store the first project status; then check plan with named test cases for the marked rules that apply, and the call of the workflow pinned to a commit. The owner approves the connection with its date, and the plan; conventions and baseline are approved in TASK-ENF-039. Results that are out of date by then are made again. Follow the starter's own AGENTS.md. Before starting, the exact files of the starter are listed and approved.",
+  "proposed_solution": "In the starter, in the order of \"Connect\" in K080: first merge what the branch of TASK-ENF-039 contains besides the baseline file (conventions record, assessment records and the fixes that the owner approved), the check plan with named test cases for the marked rules that apply, and the call of the workflow pinned to a commit; let the workflow run on the main branch; make results again that are out of date by then, and correct the baseline where the assessment changed; then merge the baseline file, which connects the starter; then store the first project status from a run on the main branch, as step 5 there says. The owner approves the plan, and the connection with its date; conventions and baseline are approved in TASK-ENF-039, and a corrected baseline is approved again. Follow the starter's own AGENTS.md. Before starting, the exact files of the starter are listed and approved.",
   "deliverables": [
     "Connected starter, report-only",
     "Trial report with the effort and every result triaged"
   ],
   "acceptance_criteria": [
+    "Before the baseline file is merged, the workflow has run on the main branch: no job was skipped or cancelled, and each ran to its end",
     "Breaches that may never be in the baseline are fixed before the connection, or a reviewer has recorded why they expose nothing and the owner has confirmed it",
     "The connection has its date and an approval that names it, and the first status on the main branch equals the output of the command",
     "Three real pull requests have a verdict",
