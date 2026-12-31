@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `525a121e2402` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 15 changed files.
+Compared with commit `525a121e2402` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 17 changed files.
 
 ## Technologies
 
@@ -27,8 +27,8 @@ A trigger decides which rules apply.
 | `every-run` | every run |
 | `every-change` | any changed file |
 | `api` | `kb/tools/rule_verdict_test.py`:342 |
-| `data` | `discovery/registers/evidence/TASK-ENF-017-planted-faults.json`:20, `kb/tools/rule_verdict.py`:194, `kb/tools/rule_verdict_test.py`:73 |
-| `auth` | `discovery/registers/tasks/TASK-ENF-017.json`:33, `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv` and 2 more |
+| `data` | `discovery/registers/evidence/TASK-ENF-017-planted-faults.json`:20, `kb/tools/rule_verdict.py`:199, `kb/tools/rule_verdict_test.py`:73 |
+| `auth` | `discovery/registers/tasks/TASK-ENF-017.json`:34, `kb/policy/rule-index.json`, `kb/policy/rule-proof-map.csv` and 2 more |
 | `personal-data` | `kb/tools/rule_verdict_test.py`:35 |
 | `backend` | `discovery/registers/evidence/TASK-ENF-017-planted-faults.json`:65, `kb/policy/rule-index.json`:14, `kb/tools/rule_verdict.py` and 1 more |
 | `ai` | `kb/policy/rule-index.json`:66 |
@@ -78,10 +78,12 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 6 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/evidence/TASK-ENF-017-moves-and-edits.json`
+- `discovery/registers/evidence/TASK-ENF-017-rule-report.md`
+- `discovery/registers/evidence/TASK-ENF-017-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-017-static-analysis.json`
 - `docs/qa/requirements-traceability.md`
 
@@ -95,6 +97,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/decision-log.md` | significant-decision |
 | `discovery/registers/evidence/TASK-ENF-017-moves-and-edits.json` | **none** |
 | `discovery/registers/evidence/TASK-ENF-017-planted-faults.json` | data, backend |
+| `discovery/registers/evidence/TASK-ENF-017-rule-report.md` | **none** |
+| `discovery/registers/evidence/TASK-ENF-017-rule-results.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-017-static-analysis.json` | **none** |
 | `discovery/registers/tasks/TASK-ENF-016.json` | planning, removal |
 | `discovery/registers/tasks/TASK-ENF-017.json` | planning, auth, removal |
@@ -122,7 +126,7 @@ None.
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
 | `api` | no | `kb/tools/rule_verdict_test.py`:342 | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
 | `data` | yes | `discovery/registers/evidence/TASK-ENF-017-planted-faults.json`:20 | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
-| `auth` | yes; only the owner can rule it out | `discovery/registers/tasks/TASK-ENF-017.json`:33 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | yes; only the owner can rule it out | `discovery/registers/tasks/TASK-ENF-017.json`:34 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | no | `kb/tools/rule_verdict_test.py`:35 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `backend` | yes | `discovery/registers/evidence/TASK-ENF-017-planted-faults.json`:65 | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | no | `kb/policy/rule-index.json`:66 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
