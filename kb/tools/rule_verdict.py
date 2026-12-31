@@ -20,7 +20,8 @@ that runs code of the project, checks/ the outcomes of harness checks from a job
 each in its folder. With it, a stored pass of a check or test counts for nothing. A test counts only when it is in the
 check plan that counts (K120), passed in this run, and a reviewer has confirmed that it shows the rule in that file. A stored
 FAILED counts until it is ended. Each changed file that decides what tests and checks say needs a reviewer's answer: the
-list is WATCHED, and a script that is started in another way than by the plan or by a package script can be missing from it.
+list is WATCHED, and it holds usual names, and what the plan or a package.json names. A file that only another file names, or a whole project that
+a command names as `.`, can be missing from it.
 Without --run the output is a preview: stored runs still count, and it decides nothing. Whoever can change the project's
 code can fake every outcome in project/, also of a test that failed, until the harness gateway works (ADR-006, R4).
 
@@ -77,16 +78,26 @@ ONLY_THE_CHANGE = {'CHK-REPORT-ATTACHED', 'CHK-APPROVAL-REF', 'CHK-DIFF-IN-SCOPE
 # Checks of another job that read the whole project in every run. One that is not named here says nothing about an old breach
 READS_ALL = {'CHK-SECRETS-TREE', 'CHK-DEPS-VULN', 'CHK-LOCKFILE', 'CHK-LICENSE', 'CHK-RLS-ENABLED', 'CHK-SECDEF-INVENTORY', 'CHK-SERVICE-KEY-CLIENT'}
 WATCHED = re.compile(r'''(?ix)
-    (?:^|/)(?:tests?|__tests__|specs?|e2e|cypress|playwright|__mocks__|mocks|fixtures?|testdata|scripts?|bin|ci|\.github|\.circleci|\.husky)/
+    (?:^|/)(?:(?:[\w.-]+[._-])?tests?(?:[._-][\w.-]+)?|testing|qa|__tests__|specs?|e2e|cypress|playwright|__mocks__|mocks|__snapshots__|fixtures?|testdata|scripts?|bin|ci|\.github|\.circleci|\.husky)/
     | (?:^|/)(?: [^/]*[._-](?:tests?|specs?|cy|e2e)\.[^/]+ | tests?[._-][^/]* | [^/]*tests?\.(?:php|java|kt|cs|swift) | conftest\.py
-        | [^/]*\.config\.[^/]+ | \.[\w-]+rc(?:\.\w+)? | \.git\w+ | \.(?:gitleaks|semgrep|trivy|env)[^/]* | \.[\w-]+ignore | [^/]*\.(?:ini|cfg|toml|sh|bash|zsh|ps1|bat|cmd|mk|gradle|kts|neon)
+        | [^/]*setup[^/]* | [^/]*(?:tests?|specs?)[._-]?helpers?\.[^/]+ | [^/]*\.(?:conf|config|preset)\.[^/]+ | [^/]*\.(?:feature|snap) | cypress\.json | \.?(?:pre-commit-config|lefthook)[^/]* | \.[\w-]+rc(?:\.\w+)? | \.git\w+ | \.(?:gitleaks|semgrep|trivy|env)[^/]* | \.[\w-]+ignore | [^/]*\.(?:ini|cfg|toml|sh|bash|zsh|ps1|bat|cmd|mk|gradle|kts|neon)
         | [jt]sconfig[^/]*\.json | package(?:-lock)?\.json | npm-shrinkwrap\.json | yarn\.lock | pnpm-[^/]+ | bun\.lockb? | deno\.jsonc? | composer\.(?:json|lock) | phpunit[^/]* | pom\.xml | project\.json | nx\.json | turbo\.json
         | requirements[^/]*\.txt | (?:poetry|uv|cargo|pdm)\.lock | pipfile[^/]* | setup\.py | noxfile\.py | gemfile[^/]* | rakefile | go\.(?:mod|sum) | (?:gnu)?makefile | justfile | taskfile[^/]* | dockerfile[^/]* | [^/]*\.dockerfile
         | (?:docker-)?compose[^/]*\.ya?ml | \.gitlab-ci\.yml | jenkinsfile | azure-pipelines[^/]* | vitest[^/]* | biome\.jsonc? )$''')
+NOT_A_SETTING = {'name', 'version', 'description', 'keywords', 'main', 'module', 'browser', 'types', 'typings', 'exports', 'imports', 'files', 'bin', 'author', 'contributors', 'license', 'homepage', 'repository', 'bugs', 'engines',
+                 'dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'}  # keys of package.json; all others can configure a tool
 HISTORY = 500, 10  # commits looked at, and older versions of the project compared; beyond that a result is out of date
 
 
 # ---------- records ----------
+
+def texts(o):
+    """Every text in a JSON value."""
+    if isinstance(o, str):
+        yield o
+    for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else ():
+        yield from texts(v)
+
 
 def load(data):
     """JSON in which every key occurs once; anything else is an error, never a guess."""
@@ -718,7 +729,8 @@ class Baseline:
         status, places = v.whole(commit).get(check, ('', None))
         if status in ('', 'N/A'):
             same = v.run and check in READS_ALL and v.run.checks.get(check) and self.repo.all_hash(self.repo.file_hashes(commit)) == v.all
-            return ('clean' if all(r == 'PASSED' for r, _ in v.run.checks[check]) else 'reported') if same else ''
+            results = {r for r, _ in v.run.checks[check]} if same else set()
+            return 'reported' if 'FAILED' in results else 'clean' if results == {'PASSED'} else ''
         if status == 'PASS':
             return 'clean'
         mine = self.shown_places(x)
@@ -902,7 +914,7 @@ class Verdict:
         self.take_run(root, base, run)
         self.count_records()
         self.baseline = Baseline(self)
-        self.live, self.findings, self.declared, self.on_all, self.raises, self.at = {}, [], set(declared), {}, {}, {}
+        self.live, self.findings, self.declared, self.on_all, self.raises, self.at, self.came = {}, [], set(declared), {}, {}, {}, {}
         self.run_checks()
         if self.declared - set(self.harness.triggers):
             raise CannotFinish('an unknown trigger is declared')
@@ -1124,7 +1136,7 @@ class Verdict:
                 return 'it names no place in a file, and no stored result with its hash'
             if 'test' in d:
                 x.only_ends = True
-                if self.now_hash(d['test']['path']) != d['test']['sha256']:
+                if self.now_hash(d['test']['path']) != d['test']['sha256'] or d['test']['sha256'] == DELETED:
                     return 'the test that it confirms is different now'
             if 'confirms' in d and not any(o['rule_id'] == x.rule and o['proof'] == x.proof and o['result'] == x.result
                                            for o in self.results.get(d['confirms'], {}).get('results', [])):
@@ -1208,9 +1220,9 @@ class Verdict:
                     self.found(r['check'], p, r['message'])
         for check, outcomes in self.run.checks.items() if self.run else ():
             for result, item in outcomes:
-                if result == 'PASSED' and check in self.own:
+                if result in ('PASSED', 'NOT_RUN') and check in self.own:
                     self.run.refuse(check)  # what this command found itself decides
-                elif result in ('PASSED', 'INCONCLUSIVE') or result == 'FAILED' and check in co.BLOCKING:
+                elif result != 'FAILED' or result == 'FAILED' and check in co.BLOCKING:
                     self.live.setdefault(check, []).append(result)
                 elif result == 'FAILED':
                     places = item.get('places')
@@ -1325,7 +1337,7 @@ class Verdict:
                 # on the main branch the fix was confirmed for the files of that time; in a change, for the files as they are now
                 if all(y.paths() is None or p in y.paths() for p in files) if y.known else all(self.covers(y, p) for p in files):
                     return y.id
-                if x.paths() is None and y.paths() and self.only_one(x) and (y.known or self.files_of(x, y) <= set(y.paths()) and all(self.covers(y, p) for p in y.paths())):
+                if x.paths() is None and y.paths() and self.only_one(x) and (y.known or all(self.covers(y, p) for p in y.paths())) and self.files_of(x, y) <= set(y.paths()):
                     return y.id
             if x.kind == y.kind == 'check' and x.who == y.who and y.result == 'PASSED' and all(self.covers(y, p) for p in files):
                 return y.id
@@ -1339,17 +1351,32 @@ class Verdict:
         return ''
 
     def files_of(self, x, y):
-        """The application files that the end `y` of a breach `x` of a whole change has to name: those of this change, and those that came to the main branch with the two records."""
-        out = {p for p in self.repo.project.changed or () if self.repo.application(p)}
-        for r in (x, y) if not self.base else (x,) if x.known else ():
-            path = self.repo.paths.get((self.head, 'results', r.id))
-            line = path and (self.repo.project.git('rev-list', '-1', '--first-parent', self.base or self.head, '--', f':(literal){path}') or '').strip()
-            if not line:
+        """The application files that the end `y` of a breach `x` of a whole change has to name: those of the changes that brought or altered one of the two records."""
+        at, out = self.base or self.head, set()
+        if self.base and not y.known:
+            out |= {p for p in self.repo.project.changed or () if self.repo.application(p)}
+        for r in (x, y) if y.known or not self.base else (x,) if x.known else ():
+            commits = self.came_with(r.id, at)
+            if not commits:
                 return set(self.files) | {''}  # nobody can say it, so no list of files is enough
-            before = (self.repo.project.git('rev-parse', '--verify', '--quiet', line + '^1') or '').strip()
-            now, was = self.repo.file_hashes(line), self.repo.file_hashes(before) if before else {}
-            out |= {p for p in set(now) | set(was) if now.get(p) != was.get(p)}
+            for line in commits:
+                before = (self.repo.project.git('rev-parse', '--verify', '--quiet', line + '^1') or '').strip()
+                now, was = self.repo.file_hashes(line), self.repo.file_hashes(before) if before else {}
+                out |= {p for p in set(now) | set(was) if now.get(p) != was.get(p)}
         return out
+
+    def came_with(self, name, at):
+        """The commits of the main branch that brought a result record or altered what it says. Its file can be moved or written anew, so the record is compared, not the file."""
+        if name not in self.came:
+            lines = (self.repo.project.git('rev-list', '--first-parent', at, '--', f':(literal){self.repo.registers}/results') or '').split()
+            out = [] if len(lines) <= HISTORY[0] else None
+            for line in lines if out is not None else ():
+                bad, before = [], (self.repo.project.git('rev-parse', '--verify', '--quiet', line + '^1') or '').strip()
+                now = self.repo.records(line, 'results', 'rule-result', bad).get(name)
+                if bad or now and now != (self.repo.records(before, 'results', 'rule-result', []).get(name) if before else None):
+                    out.append(line)
+            self.came[name] = out
+        return self.came[name]
 
     @staticmethod
     def only_one(x):
@@ -1686,18 +1713,22 @@ class Verdict:
     def watched_files(self, project):
         """GOV-DOD-010, "Also needed": a reviewer's answer for every changed file that decides what the tests and checks say. In doubt, a file is watched."""
         named = {x.data['test']['path'] for x in self.entries if 'test' in x.data}
+        trees = {p for c in (self.base, self.head) for p in self.repo.tree(c)}
         for c in (self.base, self.head):
             for path in self.repo.tree(c):
                 if path != PLAN and os.path.basename(path) != 'package.json':
                     continue
                 try:
                     o = load(self.repo.read(c, path) or b'')
-                    lines = [w for e in o['entries'] for w in e['command']] if path == PLAN else list(o['scripts'].values())
-                    words = {w for line in lines for w in re.split(r'''[\s'"`=;|&()<>,]+''', line)}
+                    lines = [w for e in o['entries'] for w in e['command']] if path == PLAN else list(texts({k: v for k, v in o.items() if k not in NOT_A_SETTING}))
+                    words = {w.split('::')[0].lstrip('/') for line in lines for w in re.split(r'''[\s'"`=;|&()<>,]+''', line)}
                 except (ValueError, RecursionError, KeyError, TypeError, AttributeError):
                     continue  # the file itself is watched
+                words |= {w.replace('.', '/') for w in words if re.fullmatch(r'\w+(?:\.\w+)+', w)}  # python -m qa.login
+                words |= {re.split(r'[*?\[{]', w)[0].rpartition('/')[0] for w in words if re.search(r'[*?\[{]', w)}  # qa/**/*.py
                 named |= {os.path.normpath(os.path.join(os.path.dirname(path) if path != PLAN else '', w)) for w in words if w}
-        self.watched = sorted(p for p in project.changed if p == PLAN or p in named or WATCHED.search(p) and not is_record(p, self.repo.registers) and not p.startswith(self.repo.registers + '/'))
+        folders = tuple(f'{w}/' for w in named - {'.'} - trees)
+        self.watched = sorted(p for p in project.changed if p == PLAN or p in named or os.path.splitext(p)[0] in named or p.startswith(folders) or WATCHED.search(p) and not is_record(p, self.repo.registers) and not p.startswith(self.repo.registers + '/'))
         left = [p for p in self.watched if not any(x.data.get('watched') and x.kind == 'review' and not x.why and x.tasks & self.change and not self.by_author(x)
                                                   and any(f['path'] == p and f['sha256'] == self.now_hash(p) for f in x.covers['files']) for x in self.entries)]
         if left and self.strict:
@@ -1921,7 +1952,7 @@ def main():
         ap.error('name the repository')
     if a.propose_baseline and a.base:
         ap.error('--propose-baseline looks at the main branch, so give it without --base')
-    if bool(a.run) != bool(a.run_name and re.fullmatch(r'[\w./:@#-]{1,300}', a.run_name)):
+    if (a.run, a.run_name) != (None, None) and not (a.run and re.fullmatch(r'[\w./:@#-]{1,300}', a.run_name or '')):
         ap.error('--run and --run-name belong together, and the name is an address or a number')
     code, o, message = verdict(a.repository, a.base, run=(a.run, a.run_name) if a.run else None, propose=a.propose_baseline, declared=a.trigger, registers=a.registers.rstrip('/'), conventions=a.conventions_record, tasks=a.task)
     sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')

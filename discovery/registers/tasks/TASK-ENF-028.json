@@ -92,17 +92,17 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
    "environment": "local",
-   "description": "107 planted faults: 97 noticed by the self-test, 10 not, each of these with a note"
+   "description": "134 planted faults: 123 noticed by the self-test, 11 not, each of these with a note"
   },
   {
    "kind": "command_output",
-   "ref": "kb_check.py, all parts, at 1da5722, 2026-12-31",
+   "ref": "kb_check.py, all parts, 2026-12-31",
    "environment": "local",
    "description": "No failure, 3 warnings; one is the decision number, given at merge"
   },
   {
    "kind": "command_output",
-   "ref": "Semgrep 1.140.0 (p/python, p/command-injection) and Gitleaks, at 1da5722, 2026-12-31",
+   "ref": "Semgrep 1.140.0 (p/python, p/command-injection) and Gitleaks, 2026-12-31",
    "environment": "local",
    "description": "Semgrep: two results in the self-test, both older than this change (file mode of its own temporary script). Gitleaks: no leaks"
   }
