@@ -12,7 +12,8 @@
     "REQ-ENF-028"
   ],
   "depends_on": [
-    "TASK-ENF-027"
+    "TASK-ENF-027",
+    "TASK-ENF-040"
   ],
   "affected_files": [
     "kb/tools/rule_verdict.py",
@@ -39,7 +40,8 @@
     "A folder that is missing, incomplete or for another commit gives no pass",
     "F27: an old passed test and a new file without a confirmation give NOT_RUN for that file; the confirmation ends when the file or the test changes",
     "A run older than the time in K100 gives no pass; an outage waiver for the change and commit replaces only the missing run, and a FAILED, an open finding, a missing approval or a missing review still stops",
-    "Each gap in the row \"Known gaps\" of D-140 has a case in the self-test and is closed"
+    "Each gap in the row \"Known gaps\" of D-140 has a case in the self-test and is closed",
+    "A preview is refused as the first project status (GOV-DOD-011, \"Run folder\")"
   ],
   "tests": [
     "Self-test for each criterion",
