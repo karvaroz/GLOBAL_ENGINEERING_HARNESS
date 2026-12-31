@@ -2670,7 +2670,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the counts in the plan (starter commit a73a6d3, harness commit 68b3b57). No trial ran |
 | Not changed | `kb/`, check modes, GitHub settings, the starter |
 
-## D-NEXT — A passed check or test counts only from the same run: texts applied (2026-12-31)
+## D-144 — A passed check or test counts only from the same run: texts applied (2026-12-31)
 
 **Decided by:** Karina Vargas Rios · **Input:** `discovery/same-run-results-pack.md` (DESIGN-SAMERUN-001, APR-ENF-029), `TASK-ENF-026` · **Decision:** "Approve TASK-ENF-026", with the line "Until 31 Jan 2027: apply the approved rule texts, once pull request 34 is merged", recorded as APR-ENF-032. Pull request 34 was merged first (D-141).
 
