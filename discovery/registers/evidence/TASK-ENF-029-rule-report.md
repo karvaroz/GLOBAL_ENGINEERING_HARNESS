@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `data` | `docs/security/threat-model-check-runs-and-production.md`, `kb/tools/harness_gate.py`:101, `kb/tools/harness_gate_test.py`:154 and 1 more |
+| `data` | `docs/security/threat-model-check-runs-and-production.md`, `kb/tools/harness_gate.py`:103, `kb/tools/harness_gate_test.py`:154 and 1 more |
 | `auth` | `kb/policy/rule-index.json`, `kb/tools/harness_gate_test.py`:262 |
-| `personal-data` | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987, `kb/04-profiles/github-actions.md`, `kb/tools/harness_gate.py`:193 and 2 more |
+| `personal-data` | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987, `kb/04-profiles/github-actions.md`, `kb/tools/harness_gate.py`:195 and 2 more |
 | `integration` | `kb/tools/harness_gate_test.py`:53 |
 | `backend` | `kb/04-profiles/github-actions.md`, `kb/policy/rule-index.json`:14, `kb/tools/harness_gate.py` and 2 more |
 | `ai` | `kb/policy/rule-index.json`:66 |
