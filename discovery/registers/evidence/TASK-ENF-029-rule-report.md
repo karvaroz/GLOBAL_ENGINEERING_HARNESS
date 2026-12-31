@@ -26,10 +26,10 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `data` | `docs/security/threat-model-check-runs-and-production.md`, `kb/tools/harness_gate.py`:103, `kb/tools/harness_gate_test.py`:154 and 1 more |
-| `auth` | `kb/policy/rule-index.json`, `kb/tools/harness_gate_test.py`:262 |
-| `personal-data` | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987, `kb/04-profiles/github-actions.md`, `kb/tools/harness_gate.py`:195 and 2 more |
-| `integration` | `kb/tools/harness_gate_test.py`:53 |
+| `data` | `docs/security/threat-model-check-runs-and-production.md`, `kb/tools/harness_gate.py`:101, `kb/tools/harness_gate_test.py`:155 and 1 more |
+| `auth` | `kb/policy/rule-index.json`, `kb/tools/harness_gate_test.py`:269 |
+| `personal-data` | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987, `kb/04-profiles/github-actions.md`, `kb/tools/harness_gate.py`:207 and 2 more |
+| `integration` | `kb/tools/harness_gate_test.py`:54 |
 | `backend` | `kb/04-profiles/github-actions.md`, `kb/policy/rule-index.json`:14, `kb/tools/harness_gate.py` and 2 more |
 | `ai` | `kb/policy/rule-index.json`:66 |
 | `delivery` | `.github/workflows/harness-gate.yml` |
@@ -40,7 +40,7 @@ A trigger decides which rules apply.
 | `significant-decision` | `discovery/decision-log.md` |
 | `several-languages` | `kb/tools/fixtures/conventions/valid-several-languages.json`:19 |
 | `money` | `docs/engineering/implementation-plan.md` |
-| `exception` | `kb/tools/harness_gate_test.py`:129 |
+| `exception` | `kb/tools/harness_gate_test.py`:130 |
 | `planning` | `discovery/registers/tasks/TASK-ENF-029.json`, `docs/engineering/implementation-plan.md` |
 | `harness` | `kb/04-profiles/github-actions.md`, `kb/07-checks/check-catalog.md`, `kb/policy/rule-index.json` and 3 more |
 
@@ -133,7 +133,7 @@ None.
 | `data` | yes | `docs/security/threat-model-check-runs-and-production.md` | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `kb/policy/rule-index.json` | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | yes | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
-| `integration` | yes | `kb/tools/harness_gate_test.py`:53 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
+| `integration` | yes | `kb/tools/harness_gate_test.py`:54 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | yes | `kb/04-profiles/github-actions.md` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | no | `kb/policy/rule-index.json`:66 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `delivery` | yes | `.github/workflows/harness-gate.yml` | OBS-MON-001, OBS-MON-002, SEC-ENV-002, SEC-BASE-002, SEC-BASE-003, SEC-BASE-013, SEC-BASE-015, SEC-SUPPLY-003 |
