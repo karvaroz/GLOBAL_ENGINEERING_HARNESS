@@ -20,7 +20,7 @@
 | Case | Shown by |
 |---|---|
 | F19 | `f19_a_job_that_did_not_end_well`: each job as failed, cancelled, skipped and missing: STOPPED, exit code 1 |
-| F20, tools | `f20_how_it_is_called`: the text of the first step runs with a branch, a short commit, another event and no repository: exit code 1 |
+| F20, tools | `f20_how_it_is_called`: the text of the first step runs with a branch, a short commit, a pull request to another branch, another event and no repository: exit code 1 |
 | F20, secret in the plan | The self-test of `run_checks.py` (TASK-ENF-027) |
 | Author under another task | `an_author_who_answers_under_another_task`: STOPPED |
 | Rights and pins | `workflow_file`: every job has `contents: read` only, and every action a full commit |
@@ -36,6 +36,15 @@ A made-up repository with one change, on the pinned images and rules, with npm o
 | A shell command built from input, in `src/tests/` | `# nosemgrep` and `.semgrepignore` | CHK-SAST-NEW FAILED, names file and line |
 | The same fault, older than the change, in a file that the change touches | - | Not reported: it is not new |
 | `minimist` 0.0.8 in the lockfile | - | CHK-DEPS-VULN FAILED, names both advisories |
+
+After the independent review, the same day, a second made-up repository held the attacks that the review had found, again with the real tools. All are found now:
+
+| Planted | Before | Now |
+|---|---|---|
+| Tokens in `.gitleaks.toml`, in `sub/.gitleaks.toml`, and in a file with the name that the program used for the settings | PASSED | CHK-SECRETS-TREE FAILED, all three places |
+| `npm-shrinkwrap.json` with `minimist` 0.0.8 beside a clean `package-lock.json` | PASSED | CHK-DEPS-VULN and CHK-LOCKFILE FAILED |
+| The same package in `apps/vendor/` | PASSED | CHK-DEPS-VULN FAILED |
+| `api/requirements.txt` beside a clean npm project | Not mentioned | CHK-DEPS-VULN INCONCLUSIVE |
 
 Composer is not installed here. Its real output, for one old package and from its own container, has the form that the program reads; the program itself has run only with the stand-in.
 

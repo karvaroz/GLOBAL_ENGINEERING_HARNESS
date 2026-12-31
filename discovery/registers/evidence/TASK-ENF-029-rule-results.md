@@ -1,10 +1,10 @@
 # TASK-ENF-029: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a reusable workflow for projects, the program with its steps, and their documents. **The answers are the author's until the independent reviewer has confirmed them, and the `auth` row waits for the owner.**
+This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a reusable workflow for projects, the program with its steps, and their documents. The independent reviewer confirmed the answers at 6c28600, apart from SEC-BIZ-001 and SEC-TM-003, which were changed after that. **The `auth` row waits for the owner.**
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-029-rule-report.md) was made at commit `80c2dce`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-029-rule-report.md) was made at commit `0000000`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation --trigger dependency
 
@@ -27,7 +27,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | SEC-INPUT-002 | Programs start with argument lists, never a shell. The workflow gives values of the event to its steps only as environment variables; `workflow_file` fails when an expression stands inside a command. Title and text of a pull request are searched for task IDs only |
 | SEC-INPUT-003 | The audits go to registry.npmjs.org and packagist.org. Only the names and versions are taken from the manifest, so a registry, repository or ignore setting of the project has no effect (case `vulnerabilities`). The scanners have no network |
 | SEC-ERR-001 | A tool that is missing, stops, takes too long or answers something unexpected gives NOT_RUN or INCONCLUSIVE, never PASSED; a job that did not end with success counts as missing. Cases: `tools_that_do_not_work`, `of_the_harness`, `no_outcomes`, `f19_a_job_that_did_not_end_well` |
-| SEC-BIZ-001 | The misuse that matters is a pass that should not count: a replaced folder, a job that was skipped, a call without a pin, an author who answers under another task, a scanner switched off by the project. Each has a case. Code of the project can still fake its own job (R4, accepted until 2027-01-31) |
+| SEC-BIZ-001 | The misuse that matters is a pass that should not count: a replaced folder, a job that was skipped, a call without a pin, an author who answers under another task, a scanner switched off by the project, a second lockfile, a pull request to another branch. Each has a case; the last three were found or completed by the independent review. Code of the project can still fake its own job (R4, accepted until 2027-01-31) |
 
 ## Analysis complete, findings settled
 
@@ -39,7 +39,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | SEC-SUPPLY-001 | Both scanners, the rules and the actions are pinned to a digest or commit, with a record each (DEP-H002, H005 to H007). The images themselves were not scanned; they run without network and rights |
 | SEC-SUPPLY-003 | Untrusted updates: every pin is a full commit or digest, and the tools must come from the commit of the workflow. The build machine `ubuntu-24.04`, with its npm, Composer and Docker, is kept by GitHub and not pinned. A pull request can change the call and its pin until the gateway works (THR-RUN-05, R5) |
 | SEC-INTEG-002 | Tampering between the jobs: the hash of each folder is an output of its job, which code of the project in another job cannot change |
-| SEC-TM-003 | New trust boundary "outcomes between the jobs of a run": in the threat model as THR-RUN-05 to 07. A replaced folder was not foreseen in the design and is added as THR-RUN-17 |
+| SEC-TM-003 | New trust boundary "outcomes between the jobs of a run": in the threat model as THR-RUN-05 to 07. A replaced folder was not foreseen in the design and is added as THR-RUN-17, and a pull request to another branch, found by the review, as THR-RUN-18 |
 
 ## Does not apply
 

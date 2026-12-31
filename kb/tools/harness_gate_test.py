@@ -34,9 +34,9 @@ if any('gitleaks' in x for x in a):
         print('[]'); sys.exit(0)
     assert open(mounts['/config.toml']).read() == '[extend]\nuseDefault = true\n'
     skip = '--ignore-gitleaks-allow' not in a
-    print(json.dumps([{'File': '/src/' + os.path.relpath(f, src), 'StartLine': n, 'RuleID': 'planted'} for f in files if '/.git/' not in f for n in lines(f, 'PLANTED') if not skip]))
+    print(json.dumps([{'File': '/src/' + os.path.relpath(f, src), 'StartLine': n, 'RuleID': 'planted'} for f in files if 'gitleaks.toml' not in f.lower() for n in lines(f, 'PLANTED') if not skip]))
 else:
-    assert mounts['/rules'] and '--disable-nosem' in a and '--x-ignore-semgrepignore-files' in a
+    assert mounts['/rules'] and '--disable-nosem' in a and '--x-ignore-semgrepignore-files' in a and '--severity ERROR' in ' '.join(a) and '--max-target-bytes 0' in ' '.join(a)
     shown = [f for f in files if 'unread' not in f]
     print(json.dumps({'results': [{'path': '/src/' + os.path.relpath(f, src), 'start': {'line': n}, 'check_id': 'planted'} for f in shown for n in lines(f, 'EVIL')],
                       'errors': [{'path': '/src/' + os.path.relpath(f, src), 'level': 'warn'} for f in shown if lines(f, 'HALF')], 'paths': {'scanned': ['/src/' + os.path.relpath(f, src) for f in shown]}}))
@@ -45,8 +45,8 @@ sys.exit(2 if mode == 'fails late' else 0)
 NPM = r'''
 import json, os, sys
 assert sys.argv[1] == 'audit' and '--package-lock-only' in sys.argv and '--ignore-scripts' in sys.argv
-assert sorted(os.listdir('.')) == ['global', 'package-lock.json', 'package.json', 'user'] and 'scripts' not in json.load(open('package.json'))
-lock = json.load(open('package-lock.json'))
+assert sorted({'npm-shrinkwrap.json': 'package-lock.json'}.get(n, n) for n in os.listdir('.')) == ['global', 'package-lock.json', 'package.json', 'user'] and 'scripts' not in json.load(open('package.json'))
+lock = json.load(open(next(n for n in os.listdir('.') if n in ('package-lock.json', 'npm-shrinkwrap.json'))))
 if 'offline' in lock['name']: print('{"error": {"code": "ENOTFOUND"}}'); sys.exit(1)
 if 'half' in lock['name']: print('{"vulnerabilities": {}}'); sys.exit(1)
 bad = {k: v for k, v in lock['packages'].items() if 'bad' in k}
@@ -128,7 +128,9 @@ def secrets(c):
     tools(c)
     line = 'a = 1\nkey = "PLANTED"  # gitleaks:allow\n'
     for label, files, places in (('no secret', {'src/a.txt': 'x\n'}, None), ('a secret', {'src/a.txt': line}, ['src/a.txt:2']), ('a secret that the project ignores', {'src/a.txt': line, '.gitleaksignore': 'src/a.txt\n'}, ['src/a.txt:2']),
-                                 ('a secret, with a setting that allows all', {'src/a.txt': line, '.gitleaks.toml': '[allowlist]\npaths = [".*"]\n'}, ['src/a.txt:2']), ('a secret in the settings', {'.gitleaksignore': 'PLANTED\n'}, ['.gitleaksignore:1'])):
+                                 ('a secret, with a setting that allows all', {'src/a.txt': line, '.gitleaks.toml': '[allowlist]\npaths = [".*"]\n'}, ['src/a.txt:2']), ('a secret in the settings', {'.gitleaksignore': 'PLANTED\n'}, ['.gitleaksignore:1']),
+                                 ('a secret in the other settings', {'.gitleaks.toml': 'PLANTED\n'}, ['.gitleaks.toml:1']), ('settings in a folder', {'a/.gitleaks.toml': 'PLANTED\n'}, ['a/.gitleaks.toml:1']), ('a folder with that name', {'Gitleaks.toml/x.txt': 'PLANTED\n'}, ['Gitleaks.toml/x.txt:1']),
+                                 ('two of them', {'.gitleaksignore': 'x\n', '.gitleaks.toml': 'PLANTED\n', 'settings-of-the-project.gitleaksignore.txt': 'PLANTED\n'}, ['.gitleaks.toml:1', 'settings-of-the-project.gitleaksignore.txt:1'])):
         found, folder = run(c, change(c, files))
         i, = found['CHK-SECRETS-TREE']
         c.expect(label, i['result'] == ('FAILED' if places else 'PASSED') and i.get('places') == places and i['output'], i)
@@ -186,6 +188,7 @@ def lockfiles(c):
             ('a workspace that the lockfile names', {'package.json': deps, 'package-lock.json': lock(deps, {'apps/a': other}), 'apps/a/package.json': other}, ['PASSED'], None),
             ('a workspace that it does not name', {'package.json': deps, 'package-lock.json': lock(deps), 'apps/a/package.json': other}, ['FAILED'], ['apps/a/package.json:1']),
             ('Composer without a lockfile', {'composer.json': {'require': {'x/y': '1'}}}, ['FAILED'], ['composer.json:1']), ('Composer with a lockfile in the folder above', {'composer.json': {}, 'composer.lock': '{"packages": []}', 'a/composer.json': {'require': {'x/y': '1'}}}, ['FAILED'], ['a/composer.json:1']),
+            ('two lockfiles', {'package.json': deps, 'package-lock.json': lock(deps), 'npm-shrinkwrap.json': lock(deps)}, ['FAILED'], ['package.json:1']), ('a folder of the project called vendor', {'apps/vendor/package.json': deps, 'apps/vendor/package-lock.json': lock(other)}, ['FAILED'], ['apps/vendor/package.json:1']),
             ('Python with uv', {'pyproject.toml': '[project]\n', 'uv.lock': 'x\n'}, ['PASSED'], None), ('Python without a lockfile', {'pyproject.toml': '[project]\n'}, ['FAILED'], ['pyproject.toml:1'])):
         i = run(c, change(c, files))[0].get('CHK-LOCKFILE', [])
         c.expect(label, [x['result'] for x in i] == result and (i[0].get('places') if i else None) == places, i)
@@ -212,6 +215,14 @@ def vulnerabilities(c):
     c.expect('a lockfile that nothing here can look up', [r for r, _ in reasons({'package.json': deps, 'yarn.lock': 'x\n'})] == ['INCONCLUSIVE'])
     both = reasons({**npm(), 'py/pyproject.toml': '[project]\n', 'py/uv.lock': 'x\n'})
     c.expect('a lockfile that nothing can look up beside a good one', sorted(r for r, _ in both) == ['INCONCLUSIVE', 'PASSED'], both)
+    for label, more in (('that npm takes first', {'npm-shrinkwrap.json': lock(deps, bad('GHSA-1'))}), ('in a folder called vendor', {'apps/vendor/package.json': deps, 'apps/vendor/package-lock.json': lock(deps, bad('GHSA-1'))}),
+                        ('above a workspace, without packages of its own', {'package.json': {'workspaces': ['apps/a']}, 'package-lock.json': lock({}, bad('GHSA-1')), 'apps/a/package.json': deps, 'apps/a/package-lock.json': lock(deps)})):
+        c.expect(f'a second lockfile {label}', [r for r, _ in reasons({**npm(), **more})] == ['FAILED'], reasons({**npm(), **more}))
+    for label, more in (('yarn', {'yarn.lock': 'x\n'}), ('Python', {'api/requirements.txt': 'x==1\n'}), ('.NET', {'api/x.csproj': 'x\n'}), ('a manifest without a lockfile', {'go/go.mod': 'x\n'})):
+        c.expect(f'beside a good lockfile, {label}', sorted(r for r, _ in reasons({**npm(), **more})) == ['INCONCLUSIVE', 'PASSED'], reasons({**npm(), **more}))
+    found, folder = run(c, change(c, {**npm(), 'node_modules/x/package.json': deps}))
+    i, = found['CHK-DEPS-VULN']
+    c.expect('copied packages are named', 'node_modules/x/package.json' in open(os.path.join(folder, i['output']['file'])).read(), i)
     php = lambda *names: {'composer.json': {'require': {'a/b': '1'}, 'config': {'audit': {'ignore': ['CVE-2026-1']}}}, 'composer.lock': {'packages': [{'name': n, 'version': '1.2'} for n in names]}}
     c.expect('Composer: nothing known', reasons(php('a/b')) == [('PASSED', '')], reasons(php('a/b')))
     got = reasons(php('a/bad', 'a/old'))
@@ -427,8 +438,19 @@ def command_line(c):
     c.expect('the checks', r.returncode == 0 and '| CHK-SECRETS-TREE | PASSED |' in r.stdout and os.path.isfile(os.path.join(out, 'run.json')), r.stdout[-300:] + r.stderr[-300:])
     c.expect('the checks into a folder that is not empty', call('checks', p.root, '--output', out).returncode == 2)
     end = os.path.join(c.folder, 'end')
+    event = os.path.join(c.folder, 'event.json')
+    with open(event, 'w') as f:
+        json.dump({'pull_request': {'title': None, 'body': '\u20ac' * 65000 + f'\nTask: {TASK}: $(touch {c.folder}/ran) `x`'}}, f)
+    c.expect('a long text, and no title', hg.named_tasks(*hg.pull_request(event)) == [TASK])
+    with open(event + 'x', 'w') as f:
+        json.dump({'pull_request': {'title': f'{TASK}: x', 'body': None}}, f)
+    c.expect('a title, and no text', hg.pull_request(event + 'x') == (f'{TASK}: x', ''))
+    for bad in ('', '[]', '{"pull_request": 1}'):
+        with open(event + 'x', 'w') as f:
+            f.write(bad)
+        c.expect(f'an event that cannot be read: {bad}', hg.pull_request(event + 'x') == ('', ''))
     args = ('verdict', p.root, '--parts', parts, '--base', 'main', '--run-name', 'https://example.invalid/runs/1')
-    r = call(*args, '--output', end, NEEDS=jobs(parts), PR_TITLE=f'{TASK}: $(touch {c.folder}/ran) `x`')
+    r = call(*args, '--output', end, NEEDS=jobs(parts), GITHUB_EVENT_PATH=event)
     c.expect('the verdict', r.returncode in (0, 1) and r.stdout.startswith('# ') and json.loads(open(os.path.join(end, 'verdict.json')).read())['run'] and os.path.isfile(os.path.join(end, 'run', 'checks', 'run.json')), r.stdout[:300] + r.stderr[-300:])
     c.expect('the verdict without the results of the jobs', call(*args).returncode == 1)
     c.expect('a name of a run with other characters', call(*args[:-1], 'a b').returncode == 2)
@@ -459,6 +481,10 @@ def workflow_file(c):
     for job, b in parts.items():
         c.expect(f'{job}: the pin and the tools are not checked first', re.search(r'steps:\n      - (?:&|\*)pin\b[\s\S]*?- (?:&|\*)tools\b[\s\S]*?- (?:&|\*)same\b[\s\S]*?- (?:&|\*)project\b', b))
         c.expect(f'{job}: no time limit', 'timeout-minutes:' in b)
+    c.expect('the branch of the pull request is not looked at', 'TARGET: refs/heads/${{ github.event.pull_request.base.ref }}\n' in body and 'MAIN: refs/heads/${{ github.event.repository.default_branch }}\n' in body)
+    c.expect('another commit of the project, or without its history', 'ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          path: project\n          fetch-depth: 0\n' in body)
+    c.expect('the verdict does not get what the jobs said', '          NEEDS: ${{ toJSON(needs) }}\n' in parts['verdict'] and body.count('BASE: ${{ github.event.pull_request.base.sha }}') == 3)
+    c.expect('the folders of the jobs', all(f'name: ${{{{ needs.{job}.outputs.name }}}}\n          path: ${{{{ runner.temp }}}}/parts/{part}\n' in parts['verdict'] for part, job in hg.JOBS.items()) and '--parts "$RUNNER_TEMP/parts"' in parts['verdict'])
     c.expect('the tools are from another commit', 'repository: ${{ job.workflow_repository }}\n          ref: ${{ job.workflow_sha }}' in body)
 
 
@@ -472,11 +498,11 @@ def script(name):
 
 @case
 def f20_how_it_is_called(c):
-    sha, good = 'a' * 40, {'EVENT': 'pull_request', 'REF': 'refs/pull/1/merge', 'MAIN': 'refs/heads/main', 'CALLER': 'o/project', 'TOOLS': 'o/harness'}
+    sha, good = 'a' * 40, {'EVENT': 'pull_request', 'REF': 'refs/pull/1/merge', 'MAIN': 'refs/heads/main', 'TARGET': 'refs/heads/main', 'CALLER': 'o/project', 'TOOLS': 'o/harness'}
     good |= {'SHA': sha, 'WORKFLOW': f'o/harness/.github/workflows/harness-gate.yml@{sha}'}
     run = lambda text, folder=c.folder, **env: subprocess.run([BASH, '-e', '-c', text], env={'PATH': os.environ['PATH'], **env}, cwd=folder, capture_output=True, text=True)
     pin = script('Check how this workflow was called')
-    for label, more, code in (('a pull request', {}, 0), ('a push to the main branch', {'EVENT': 'push', 'REF': 'refs/heads/main'}, 0), ('a push to another branch', {'EVENT': 'push', 'REF': 'refs/heads/x'}, 1), ('a tag', {'EVENT': 'push', 'REF': 'refs/tags/main'}, 1),
+    for label, more, code in (('a pull request', {}, 0), ('a push to the main branch', {'EVENT': 'push', 'REF': 'refs/heads/main', 'TARGET': 'refs/heads/'}, 0), ('a pull request to another branch', {'TARGET': 'refs/heads/other'}, 1), ('a pull request to no branch', {'TARGET': 'refs/heads/'}, 1), ('a push to another branch', {'EVENT': 'push', 'REF': 'refs/heads/x'}, 1), ('a tag', {'EVENT': 'push', 'REF': 'refs/tags/main'}, 1),
                               ('an event with rights', {'EVENT': 'pull_request_target'}, 1), ('started by hand', {'EVENT': 'workflow_dispatch'}, 1), ('a pin to a branch', {'WORKFLOW': 'o/harness/.github/workflows/harness-gate.yml@refs/heads/main'}, 1),
                               ('no commit', {'SHA': ''}, 1), ('a short commit', {'SHA': 'aaaaaaa'}, 1), ('a short commit in the repository of the harness', {'SHA': 'aaaaaaa', 'CALLER': 'o/harness'}, 1), ('no repository', {'TOOLS': ''}, 1), ('no repository anywhere', {'TOOLS': '', 'CALLER': ''}, 1), ('in the repository of the harness', {'CALLER': 'o/harness', 'WORKFLOW': 'o/harness/.github/workflows/harness-gate.yml@refs/pull/1/merge'}, 0)):
         r = run(pin, **{**good, **more})

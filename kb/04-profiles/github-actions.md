@@ -182,6 +182,7 @@ The reusable workflow `.github/workflows/harness-gate.yml` of the harness reposi
 name: Harness
 on:
   pull_request:
+    branches: [main]
     types: [opened, synchronize, reopened, edited] # edited: the title or text names the task
   push:
     branches: [main] # gives the status of the project
@@ -193,6 +194,7 @@ jobs:
 ```
 
 - The hash pins the workflow and all its tools. A branch or tag instead of a hash stops every job.
+- Only pull requests to the default branch are judged; others stop every job. The result belongs to the commit, so a pull request with the same commit to another branch would otherwise count for the default branch too.
 - Hand over no secret: write no `secrets:` line.
 - The pull request names its task, in the title or in a line of its text that starts with `Task:`. Without that, the change is stopped.
 - Commands of the check plan (K120) run on a fresh machine, in their order, so the first one installs the packages from the lockfile.
@@ -224,6 +226,7 @@ UX-A11Y-001 is not in the list: its proof is a test and a review, and CHK-A11Y-A
 
 - Until the gateway works, a pull request can change the call, its pin and the plan. These files are listed and need a reviewer's answer, but nothing prevents the change (ADR-005). Code of the project can fake every outcome of `project-checks`.
 - Only commits are read, not the history: a secret that was added and removed again in one pull request is not found.
-- Lockfiles other than those of npm and Composer are INCONCLUSIVE for known vulnerabilities. Names and versions of the locked packages go to registry.npmjs.org and packagist.org.
+- Gitleaks leaves out some files by its own rules, and a PASSED says nothing about them: lockfiles, `node_modules/`, some library folders and files such as `jquery*.js`, fonts, images, office and PDF files, `*.bin` and `*.exe`, and any file whose content looks like a binary, an archive or UTF-16. The project cannot add to this list. Submodules and the content of files kept with Git LFS are not read.
+- Every lockfile of npm and Composer is looked up, also a second one beside the first. Other lockfiles, and manifests such as `requirements.txt`, are INCONCLUSIVE for known vulnerabilities. Copied packages in `node_modules/`, and in `vendor/` without a lockfile, are only named in the stored output. Names and versions of the locked packages go to registry.npmjs.org and packagist.org.
 - The status of the project ends after 7 days without a push to the main branch (K100).
 - It runs on machines of GitHub with Linux only. Each run takes minutes of the owner of the project.

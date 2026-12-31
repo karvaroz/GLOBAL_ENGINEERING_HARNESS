@@ -27,6 +27,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
           MAIN: refs/heads/${{ github.event.repository.default_branch }}
+          TARGET: refs/heads/${{ github.event.pull_request.base.ref }}
           CALLER: ${{ github.repository }}
           TOOLS: ${{ job.workflow_repository }}
           WORKFLOW: ${{ job.workflow_ref }}
@@ -34,7 +35,8 @@ jobs:
         run: |
           stop() { echo "::error::$1"; exit 1; }
           case "$EVENT" in
-            pull_request) ;;
+            # The result belongs to the commit, so a pull request to another branch, with other rules, would count for the default branch too.
+            pull_request) [ "$TARGET" = "$MAIN" ] || stop "Call this workflow for pull requests to the default branch only." ;;
             push) [ "$REF" = "$MAIN" ] || stop "Call this workflow for pushes to the default branch only." ;;
             *) stop "Call this workflow for the events pull_request and push only." ;;
           esac
@@ -148,8 +150,6 @@ jobs:
       - name: Give the verdict
         env:
           NEEDS: ${{ toJSON(needs) }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
         run: |
           python3 -I harness/kb/tools/harness_gate.py verdict project --parts "$RUNNER_TEMP/parts" --output "$RUNNER_TEMP/verdict" --run-name "$RUN" ${BASE:+--base "$BASE"} >> "$GITHUB_STEP_SUMMARY"

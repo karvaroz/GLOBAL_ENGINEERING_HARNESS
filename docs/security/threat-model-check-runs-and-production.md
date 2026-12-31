@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.4, 2026-12-31: THR-RUN-17 added while TASK-ENF-029 was built. Before that 0.3, 2026-12-30, approved with the design (APR-ENF-027) |
+| Version | 0.4, 2026-12-31: THR-RUN-17 and 18 added while TASK-ENF-029 was built. Before that 0.3, 2026-12-30, approved with the design (APR-ENF-027) |
 | Author / reviewer | Design session (agent) / independent review recorded with the design |
 | Scope | The runner, check plan, reusable workflow, session roles and release record of [DESIGN-ENF-003](../design/check-runs-and-production-assurance.md). The [verdict](threat-model-standards-enforcement.md) and the [gateway](threat-model-harness-gateway.md) have their own models |
 | Security level | ASVS 5.0.0 level: L2. Reason: the same as the two models above, whose parts it joins. Approved by Karina Vargas Rios, 2026-12-30 (APR-ENF-027) |
@@ -36,6 +36,7 @@ S spoofing, T tampering, R repudiation, I information disclosure, D denial of se
 | THR-RUN-15 | T | Missing or old telemetry is read as healthy | High | NOT_RUN or INCONCLUSIVE; results expire | Package 5 |
 | THR-RUN-16 | R | Nobody can show who approved a release or confirmed it afterwards | Medium | Release record with approval, person and time | REQ-ENF-034, 037; F21, F24 |
 | THR-RUN-17 | T | Code of the project replaces the folder that another job of the same run handed over, because all jobs share one store | High | Each job gives the name and hash of its folder as an output; the verdict counts a folder with another hash as missing | REQ-ENF-033; self-test `a_folder_that_was_replaced` |
+| THR-RUN-18 | E, T | A pull request with the same commit to another branch, whose records and rules are weaker, gives a green verdict that GitHub shows for the commit | High | The workflow stops for a pull request to any branch but the default one. Found by the independent review of TASK-ENF-029 | REQ-ENF-033; self-test `f20_how_it_is_called` |
 
 ## Residual risks
 

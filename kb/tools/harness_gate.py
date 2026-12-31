@@ -20,18 +20,19 @@ A check whose tool is missing is NOT_RUN, and one whose tool did not finish is I
 `verdict` is for the last job. It takes the folders of the other jobs only when those jobs ended with success and the
 folder has the hash that the job gave as its output: a folder can be replaced by code that runs in another job, an output
 cannot. It gives rule_verdict.py the tasks that the pull request names, writes the summary, and passes the exit code on.
-It reads from the environment: NEEDS (the results and outputs of the other jobs, as JSON), PR_TITLE and PR_BODY.
+It reads from the environment: NEEDS (the results and outputs of the other jobs, as JSON) and
+GITHUB_EVENT_PATH (the file in which GitHub describes the event, with the title and text of the pull request).
 
 Limits: lockfiles of npm and Composer only are looked up for known vulnerabilities, others are INCONCLUSIVE. The names and
-versions of packages go to registry.npmjs.org and packagist.org. Gitleaks leaves out some files by its own rules, such as
-lockfiles and images, and only the commit is read, not its history. Semgrep reads the languages in LANGUAGES. The title and
+versions of packages go to registry.npmjs.org and packagist.org. Gitleaks leaves out some files by its own rules (K062,
+"Harness gate", Limits), and only the commit is read, not its history, its submodules or files kept with Git LFS. Semgrep reads the languages in LANGUAGES. The title and
 the text of a pull request are written by its author, so a wrong task there is found by the reviewer, not here.
 
 Exit code of `checks`: 0 the outcomes are complete, whatever they say; 2 there are none. Of `verdict`: 0 the change may be
 merged, or the status of the main branch was worked out; 1 it is stopped, or a job is missing; 2 no verdict.
 Linux only; standard library only. Docker, npm and Composer are used when they are there.
 """
-import argparse, collections, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, collections, json, os, re, secrets, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # sibling helpers; -I does not add it
@@ -52,6 +53,7 @@ LANGUAGES = {'python': ('.py',), 'javascript': ('.js', '.jsx', '.mjs', '.cjs', '
 LOCKFILES = {'package.json': ('package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'), 'composer.json': ('composer.lock',),
              'pyproject.toml': ('uv.lock', 'poetry.lock', 'pdm.lock'), 'Pipfile': ('Pipfile.lock',), 'Gemfile': ('Gemfile.lock',), 'Cargo.toml': ('Cargo.lock',), 'go.mod': ('go.sum',)}
 NPM = ('package-lock.json', 'npm-shrinkwrap.json')
+OTHERS = re.compile(r'requirements[\w.-]*\.txt|setup\.(py|cfg)|environment\.ya?ml|pom\.xml|build\.(gradle(\.kts)?|sbt)|[\w.-]+\.(cs|fs|vb)proj|packages\.config|pubspec\.yaml|mix\.exs|Package\.swift|Podfile|deno\.jsonc?')  # name packages that nothing here can look up
 NPM_KEYS = ('dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies')
 OF_THE_VERDICT = {'CHK-NEW-DEP-JUSTIFIED', 'CHK-SUPPRESSION-WAIVER'}  # rule_verdict.py runs these itself
 OF_PROJECT = ('CHK-CI-LOCAL-PARITY', 'CHK-LOG-SENSITIVE', 'CHK-DIFF-HYGIENE', 'CHK-SRC-INVISIBLE', 'CHK-LICENSE')
@@ -125,51 +127,58 @@ class Checks:
             os.mkdir(tree)
             self.repo.export(self.head, tree)
             shutil.rmtree(os.path.join(tree, '.git'))
-            for name in ('.gitleaksignore', '.gitleaks.toml'):
-                if os.path.isfile(os.path.join(tree, name)):  # Gitleaks would follow them
-                    os.rename(os.path.join(tree, name), os.path.join(tree, f'settings-of-the-project{name}.txt'))
+            real, aside = {}, secrets.token_hex(16)  # a name that the project cannot have used
+            os.mkdir(os.path.join(tree, aside))
+            for p in self.files:
+                if 'gitleaks' in p.lower() and os.path.isfile(os.path.join(tree, p)):  # Gitleaks would follow it, or leave it out because of its name
+                    real[f'{aside}/{len(real)}'] = p
+                    os.rename(os.path.join(tree, p), os.path.join(tree, aside, str(len(real) - 1)))
             with open(os.path.join(t, 'config.toml'), 'w') as f:
                 f.write('[extend]\nuseDefault = true\n')
             code, data, why = call(container(GITLEAKS, [(tree, '/src'), (os.path.join(t, 'config.toml'), '/config.toml')], 'dir', '/src', '--config', '/config.toml', '--ignore-gitleaks-allow', '--redact', '--no-banner',
                                              '--log-level', 'error', '--exit-code', '0', '--report-format', 'json', '--report-path', '-'), t)
         found = read_json(data)
         try:
-            hits = sorted({(re.sub(r'^settings-of-the-project(\.gitleaks(?:ignore|\.toml))\.txt$', r'\1', x['File'].removeprefix('/src/')), int(x['StartLine']), str(x['RuleID'])) for x in found})
+            hits = sorted({(real.get(x['File'].removeprefix('/src/'), x['File'].removeprefix('/src/')), int(x['StartLine']), str(x['RuleID'])) for x in found})
         except (TypeError, KeyError, ValueError, AttributeError):
             hits = None
         if code != 0 or hits is None:
             return self.not_finished('CHK-SECRETS-TREE', why, code)
-        lines = [f'Gitleaks, {GITLEAKS}', f'{len(self.files)} files of the commit {self.head}', f'{len(hits)} results', *(f'{p}:{n} {rule}' for p, n, rule in hits)]
+        lines = [f'Gitleaks, {GITLEAKS}', f'{len(self.files)} files of the commit {self.head} were given to it; it leaves some out by itself (K062, "Harness gate", Limits)', f'{len(hits)} results', *(f'{p}:{n} {rule}' for p, n, rule in hits)]
         self.add('CHK-SECRETS-TREE', 'FAILED' if hits else 'PASSED', f'{len(hits)} possible secrets' if hits else '', code, lines, [f'{p}:{n}' for p, n, _ in hits])
 
     # packages
 
     def manifests(self):
-        """{path of a manifest that names packages: (its content or None, path of its lockfile or None)}."""
-        out = {}
+        """{path of a manifest that names packages: (its content or None, paths of its lockfiles)}, and the manifests of copied packages."""
+        out, copied = {}, []
         for path in sorted(self.files):
             folder, name = os.path.split(path)
-            if name not in LOCKFILES or 'node_modules' in folder.split('/') or 'vendor' in folder.split('/'):
+            if name not in LOCKFILES:
+                continue
+            own = [p for n in LOCKFILES[name] for p in [os.path.join(folder, n)] if p in self.files]
+            if 'node_modules' in folder.split('/') or 'vendor' in folder.split('/') and not own:
+                copied.append(path)
                 continue
             body = read_json(self.text(path) or '') if name.endswith('.json') else None
             keys = NPM_KEYS if name == 'package.json' else ('require', 'require-dev')
             if isinstance(body, dict) and not any(body.get(k) for k in keys):
                 continue
-            lock = None
-            while lock is None:
-                lock = next((p for n in LOCKFILES[name] for p in [os.path.join(folder, n)] if p in self.files), None)
-                if not folder or name != 'package.json':  # only a workspace of npm, yarn or pnpm has its lockfile in a folder above
-                    break
+            while not own and folder and name == 'package.json':  # a workspace of npm, yarn or pnpm has its lockfile in a folder above
                 folder = os.path.dirname(folder)
-            out[path] = body, lock
-        return out
+                own = [p for n in LOCKFILES[name] for p in [os.path.join(folder, n)] if p in self.files]
+            out[path] = body, own
+        return out, copied
 
-    def lockfiles(self, manifests):
+    def lockfiles(self, manifests, copied):
         bad, lines = [], []
-        for path, (body, lock) in manifests.items():
+        for path, (body, locks) in manifests.items():
+            lock = locks[0] if locks else None
             why = '' if lock else 'no lockfile'
             if path.endswith('.json') and not isinstance(body, dict):
                 why = 'it cannot be read'
+            elif len(locks) > 1:  # which one counts depends on the tool
+                why = f'more than one lockfile: {", ".join(locks)}'
             elif lock and os.path.basename(lock) in NPM:
                 locked = read_json(self.text(lock) or '')
                 mine = os.path.relpath(os.path.dirname(path) or '.', os.path.dirname(lock) or '.')
@@ -181,21 +190,30 @@ class Checks:
             lines.append(f'{path}: {why or "as in " + lock}')
             if why:
                 bad.append(path)
+        lines += self.left_out(copied)
         if manifests:
             self.add('CHK-LOCKFILE', 'FAILED' if bad else 'PASSED', f'{len(bad)} manifests without a lockfile that fits' if bad else '', None, lines, [f'{p}:1' for p in bad])
 
-    def vulnerabilities(self, manifests):
+    @staticmethod
+    def left_out(copied):
+        return [f'not looked at, because they are manifests of copied packages in node_modules/ or vendor/: {len(copied)}', *copied[:50]] if copied else []
+
+    def vulnerabilities(self, manifests, copied):
         """One outcome for each package with a known vulnerability, with its version and all its advisories: a new advisory for the same package is a new finding."""
         check = 'CHK-DEPS-VULN'
-        locks, read, found = sorted({lock for _, lock in manifests.values() if lock}), [], 0
-        if not locks:
-            return self.add(check, 'INCONCLUSIVE', 'there is no lockfile to look up') if manifests else None
+        known_names = {n for names in LOCKFILES.values() for n in names}
+        # every lockfile, not only the one next to a manifest: a second one could hide what is installed
+        locks = sorted(p for p in self.files if os.path.basename(p) in known_names and 'node_modules' not in p.split('/'))
+        read, found = [], 0
+        for why, paths in (('there is no lockfile for', [p for p, (_, own) in manifests.items() if not own]), ('nothing here can look up the packages of', [p for p in sorted(self.files) if OTHERS.fullmatch(os.path.basename(p)) and 'node_modules' not in p.split('/')])):
+            if paths:
+                self.add(check, 'INCONCLUSIVE', f'{why} {len(paths)} files, such as {paths[0]}', None, paths)
         for lock in locks:
             folder, name = os.path.split(lock)
             source = os.path.join(folder, 'composer.json' if name == 'composer.lock' else 'package.json')
             body, data = read_json(self.text(source) or ''), self.text(lock)
             if name not in (*NPM, 'composer.lock'):
-                self.add(check, 'INCONCLUSIVE', f'nothing here can look up {rr.show(lock)}')
+                self.add(check, 'INCONCLUSIVE', f'nothing here can look up {lock}')
                 continue
             keep = ('name', 'version', 'workspaces', 'overrides', *NPM_KEYS) if name in NPM else ('require', 'require-dev')  # no setting that could leave something out
             with tempfile.TemporaryDirectory() as t:
@@ -217,7 +235,7 @@ class Checks:
             for package, versions, known in rows:
                 self.add(check, 'FAILED', f'{lock}: {package} {" ".join(versions) or "(version not known)"}: {", ".join(known)}', code)
         if read and not found:
-            self.add(check, 'PASSED', '', 0, read)
+            self.add(check, 'PASSED', '', 0, read + self.left_out(copied))
 
     @staticmethod
     def of_npm(o, lock):
@@ -318,9 +336,9 @@ class Checks:
 
     def run(self):
         self.secrets()
-        found = self.manifests()
-        self.lockfiles(found)
-        self.vulnerabilities(found)
+        found, copied = self.manifests()
+        self.lockfiles(found, copied)
+        self.vulnerabilities(found, copied)
         self.static_analysis()
         self.of_the_harness()
 
@@ -373,6 +391,16 @@ def folder_hash(folder):
     except OSError:
         return ''
     return rv.Repo.all_hash(files) if files else ''
+
+
+def pull_request(path):
+    """(title, text) of the pull request, from the file of the event: a long text does not fit in a variable."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            of = json.load(f)['pull_request']
+        return str(of.get('title') or ''), str(of.get('body') or '')
+    except (OSError, ValueError, RecursionError, KeyError, TypeError, AttributeError):
+        return '', ''
 
 
 def named_tasks(title, body):
@@ -440,7 +468,7 @@ def main():
         if not re.fullmatch(r'[\w./:@#-]{1,300}', a.run_name):
             ap.error('the name of the run is an address or a number')
         run = os.path.join(a.output, 'run') if a.output else None
-        code, o, text = last_job(a.repository, a.parts, a.run_name, a.base or None, os.environ.get('NEEDS', ''), os.environ.get('PR_TITLE', ''), os.environ.get('PR_BODY', ''), run)
+        code, o, text = last_job(a.repository, a.parts, a.run_name, a.base or None, os.environ.get('NEEDS', ''), *pull_request(os.environ.get('GITHUB_EVENT_PATH', '')), run)
         if a.output and o:
             with open(os.path.join(a.output, 'verdict.json'), 'x', encoding='utf-8') as f:
                 f.write(json.dumps(o, indent=1) + '\n')
