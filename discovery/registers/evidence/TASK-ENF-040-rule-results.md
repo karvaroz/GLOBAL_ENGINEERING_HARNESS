@@ -1,6 +1,6 @@
 # TASK-ENF-040: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved texts to two rules, one playbook, one plan and task records, and generates the rule index again. No program changes. The answers are the author's until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change applies approved texts to two rules, one playbook, one plan and task records, and generates the rule index again. No program changes. The independent reviewer confirmed the answers at `62bb70e`; the reason in the row `planning` was corrected as the reviewer asked.
 
 ## Report of applicable rules
 
@@ -35,7 +35,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 | `ai` | Words in the index that the change leaves as they were. No language-model feature | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `significant-decision` | Raised by the decision log. The design is ADR-006 with its threat model, both approved (APR-ENF-027). This change adds no trust boundary | SEC-TM-003 |
 | `money` | A word in the plans. Nothing is sold, billed or paid | SEC-LOG-002, SEC-BIZ-001, SEC-CRYPTO-001, SEC-BASE-011, SEC-BASE-016 |
-| `planning` | Order and dependencies of existing tasks, as approved. No new plan | PLAN-007 |
+| `planning` | One new task that applies approved texts, and the order and dependencies of existing tasks. No new project plan; the limits of the change are in section 6 of the pack | PLAN-007 |
 | Trigger not raised | That is the reason | The 36 rules under "Trigger not raised" in the report |
 
 ## Open
