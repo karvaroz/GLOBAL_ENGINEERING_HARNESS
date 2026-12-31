@@ -53,7 +53,7 @@
   "The assessment calls something fine that is not; a second session confirms each result"
  ],
  "regression_risk": "Low: records only, and nothing blocks",
- "work_status": "NOT_STARTED",
+ "work_status": "IN_PROGRESS",
  "design_approval_id": "APR-ENF-014",
  "approval_id": "APR-ENF-030",
  "owner": "implementing agent",
