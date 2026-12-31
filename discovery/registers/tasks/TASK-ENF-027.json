@@ -69,5 +69,47 @@
   "approval_id": "APR-ENF-041",
   "authors": [
     "design session 2026-12-31 (dreamy-elbakyan-ec2342)"
-  ]
+  ],
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-027-rule-report.md, made at 1b34404",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-027-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "run_checks.py --self-test, at 85137c2, 2026-12-31",
+      "environment": "local",
+      "description": "Every case behaved as expected. The program is the same since then"
+    },
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-027-planted-faults.json",
+      "environment": "local",
+      "description": "180 planted faults: 168 noticed by the self-test, 12 not, each of these with a note"
+    },
+    {
+      "kind": "command_output",
+      "ref": "trial on a temporary copy of the starter (a73a6d3), at 85137c2, 2026-12-31",
+      "environment": "local",
+      "description": "With its real test, lint and type commands: right names passed; wrong names, tested file missing, test skipped, plan without approval and an old report each gave the expected result"
+    },
+    {
+      "kind": "command_output",
+      "ref": "kb_check.py, all parts, at 85137c2, 2026-12-31",
+      "environment": "local",
+      "description": "28 pass, 0 fail, 3 warnings; one is the decision number, given at merge"
+    },
+    {
+      "kind": "command_output",
+      "ref": "Semgrep 1.140.0 (p/python, p/command-injection) and Gitleaks, at 85137c2, 2026-12-31",
+      "environment": "local",
+      "description": "Semgrep: one result in the self-test, settled (file mode of its own temporary file). Gitleaks: no leaks"
+    }
+  ],
+  "reviewers": [
+    "independent AI reviewer in a separate read-only session (review of 2026-12-31 at 85137c2)"
+  ],
+  "review_outcome": "APPROVE"
 }
