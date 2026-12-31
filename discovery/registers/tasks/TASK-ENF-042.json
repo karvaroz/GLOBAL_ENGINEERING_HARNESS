@@ -58,5 +58,19 @@
   ],
   "interface_change": "NONE",
   "request_ref": "discovery/connect-gaps-pack.md",
-  "approval_id": "APR-ENF-042"
+  "approval_id": "APR-ENF-042",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-042-rule-report.md, made at cd9c897",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-042-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of the changed files with the approved pack, 2026-12-31",
+      "environment": "local",
+      "description": "The texts put into the versions at f688e25 give the changed files, apart from version and source of K014 and K015 and the new dependency of TASK-ENF-028; the hash of the approved section equals APR-ENF-042"
+    }
+  ]
 }
