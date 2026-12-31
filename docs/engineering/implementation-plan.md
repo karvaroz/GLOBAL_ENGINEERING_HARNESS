@@ -148,15 +148,15 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 | [TASK-ENF-031](../../discovery/registers/tasks/TASK-ENF-031.json) Connect the starter, report-only | 2 | P1 | M | 029, 030 | P4: GitHub repository; approval of conventions, baseline and plan | Sequential, other repository |
 | [TASK-ENF-032](../../discovery/registers/tasks/TASK-ENF-032.json) Make the verdict required in the starter | 2 | P2 | S | 031 | Owner accepts the counts | Sequential, setting |
 | [TASK-ENF-033](../../discovery/registers/tasks/TASK-ENF-033.json) Release record and its check | 3 | P1 | M | 027 | - | Sequential |
-| [TASK-ENF-034](../../discovery/registers/tasks/TASK-ENF-034.json) Verdict before a release | 3 | P1 | M | 028, 033 | - | Sequential |
-| [TASK-ENF-035](../../discovery/registers/tasks/TASK-ENF-035.json) Playbook for release verification | 3 | P2 | M | 034 | Approval of the texts; a staging environment | Sequential |
+| [TASK-ENF-034](../../discovery/registers/tasks/TASK-ENF-034.json) Verdict before a release | 3 | P1 | M | 028, 029, 033 | Decision: how files count as judged | Sequential |
+| [TASK-ENF-035](../../discovery/registers/tasks/TASK-ENF-035.json) Steps for release verification | 3 | P2 | M | 031, 034 | Approval of the texts; a staging environment | Sequential |
 | [TASK-ENF-036](../../discovery/registers/tasks/TASK-ENF-036.json) Triage the dependency checks in two projects | 4 | P2 | M | 031 | Name of the second project | Parallel with package 3 |
 | [TASK-ENF-037](../../discovery/registers/tasks/TASK-ENF-037.json) Missing proofs of the dependency area | 4 | P2 | M | 036 | Owner accepts the rate of each check | Sequential |
 | [TASK-ENF-038](../../discovery/registers/tasks/TASK-ENF-038.json) Switch the dependency area to ENFORCED | 4 | P2 | S | 037 | Owner names the area | Sequential |
 
 **Critical path** to the first application with a verdict: TASK-ENF-016, 017, 026, 027, 028, 029, 031. The texts of TASK-ENF-025 are approved.
 
-**Changed after the design.** D-139 added K119, whose stage 8 prepares a release and is already routed by K084. TASK-ENF-035 therefore first proposes to extend that stage instead of a new playbook, and TASK-ENF-033 keeps its record apart from the report T15. The owner decides with that proposal.
+**Changed after the design.** D-139 added K119, whose stage 8 prepares a release and is already routed by K084. TASK-ENF-035 therefore first proposes to extend that stage instead of a new playbook, and TASK-ENF-033 keeps its record apart from the report T15. The owner decides with that proposal. D-140 lists gaps of the verdict command; TASK-ENF-028 closes them, and TASK-ENF-032 makes nothing required before that.
 
 **Shared files.** Most tasks change K100, the rule map or one of `check_outputs.py`, `run_session.py` and `rule_verdict.py`, so tasks marked "Sequential" never run at the same time, in this package or another. When packages 1 and 2 are both open, package 2 goes first.
 
@@ -165,7 +165,7 @@ No cost beyond model use, no new dependency, no personal data and no outside ser
 | Milestone | Tasks (TASK-ENF-) | Done when |
 |---|---|---|
 | Sessions are limited | 021, 022, 023, 024 | F1 to F7 have run with stored results, and one real session of each role finished without a false stop |
-| First application has a verdict | 025, 026, 027, 028, 029, 030, 031 | F8 to F20, F25 and F26 have run, and three real pull requests were triaged |
+| First application has a verdict | 025, 026, 027, 028, 029, 030, 031 | F8 to F20, F25 to F27 have run, and three real pull requests were triaged |
 | The verdict is required there | 032 | A planted breach cannot be merged |
 | Releases are verified | 033, 034, 035 | F21 to F24 have run, and one release to staging went through all steps |
 | First area is ENFORCED | 036, 037, 038 | The conditions of K100 are shown, and the owner has decided |

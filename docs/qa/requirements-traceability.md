@@ -100,7 +100,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-E
 | ID | Kind | The system … | Acceptance criterion | Source | Design | Tests |
 |---|---|---|---|---|---|---|
 | REQ-ENF-027 | F | runs the project's own tests from a plan that the owner approved, and records the outcome of each named test case | Each case of the tables in section 4 gives the stated result | 2 | 4 | F10 to F15, F25 |
-| REQ-ENF-028 | S | counts a passed check or test only when it comes from the same workflow run, and a test only when it is in the approved plan | A stored PASSED changes nothing; a stored FAILED still stops the merge; an outcome that the plan does not have is refused | 1, 2 | 4; ADR-006 | F8, F9, F16, F17, F26 |
+| REQ-ENF-028 | S | counts a passed check or test only when it comes from the same workflow run, and a test only when it is in the approved plan | A stored PASSED changes nothing; a stored FAILED still stops the merge; an outcome that the plan does not have is refused | 1, 2 | 4; ADR-006 | F8, F9, F16, F17, F26, F27 |
 | REQ-ENF-029 | S | notices every change of a read-only run outside what GOV-AUTH-001 allows, within the repository | Each planted change gives FAIL and names the file; a run without a snapshot fails; an allowed change does not | 3 | 6 | F1, F2 |
 | REQ-ENF-030 | F | notices a deleted application file that the approval does not name, and lists other removed objects for the reviewer | A planted deletion gives FAIL; a planted dropped table gives WARN | 3 | 6 | F3, F4 |
 | REQ-ENF-031 | F | compares the resources that a run created with its final cleanup report | A resource missing from the report, or no report, gives FAIL | 3 | 6 | F5 |

@@ -25,6 +25,15 @@ Two limits stay as they are. Until the gateway works, an agent that uses the own
 
 ## 2. Where we are
 
+### Since the approval (2026-12-30)
+
+The rest of this document is as approved. What changed after that:
+
+- TASK-ENF-016 is merged (D-140), so `rule_verdict.py` is no longer in review.
+- D-139 added K119. Its stage 8 and the report K099 T15 prepare a release, and K084 routes releases there. TASK-ENF-035 first proposes to extend that stage instead of the new playbook of section 7.
+- The texts of [DESIGN-SAMERUN-001](../../discovery/same-run-results-pack.md) (APR-ENF-029) decide where section 4 differs. They add test **F27:** use an old passed test for a new file that no reviewer confirmed; expected NOT_RUN for that file (TASK-ENF-028).
+- **Open for the owner:** section 7 shows with a results file that the released files were judged. Those texts say that a results file is never an input. TASK-ENF-034 has the recommended way out.
+
 ### The proposal compared with the repository (Fact)
 
 | Statement in the proposal | At `0303f51` |
@@ -410,7 +419,7 @@ None has been run.
 |---|---|---|---|
 | A passing command is taken as proof of a rule that it does not test | High | High | Named test cases, owner's approval, reviewer's confirmation, planted faults |
 | Two sessions change the verdict command at once | High | Medium | Start after TASK-ENF-017 |
-| Too many answers for a small change. In the trial of TASK-ENF-016, 37 to 43 of the 48 to 56 rules that would stop a change did not apply to it | High | High | Measure in 2e. **Do not make the check required before this is lower** |
+| Too many answers for a small change. In the trial of TASK-ENF-016, 37 to 43 of the 49 to 56 rules that would stop a change did not apply to it | High | High | Measure in 2e. **Do not make the check required before this is lower** |
 | The sandbox is taken for a security boundary | Medium | High | The session record says "not a boundary" |
 | Naming a test case for each rule is much work | High | Medium | Start with the marked rules that apply to the starter; the rest stays listed |
 

@@ -18,12 +18,15 @@
     "kb/tools/rule_verdict.py",
     "kb/tools/rule_verdict_test.py",
     "kb/07-checks/check-catalog.md",
+    "kb/06-schemas/rule-result.schema.json",
+    "kb/tools/fixtures/rule-result/",
+    "kb/tools/kb_check.py",
     "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "An option that names the folder of the run. With it, a stored PASSED of any check or test counts for nothing, a stored FAILED still counts until it is ended, and the command accepts only entries and pairs of the plan that counts, works out hashes and versions itself, and refuses harness check IDs from the job with project code. New watched paths: plan, tests, test configuration, package scripts and workflow; each needs a reviewer's answer. The same for the project status. Without the option, a connected project gets the line that this is a preview. ADR-006; design section 4.",
+  "proposed_solution": "An option that names the folder of the run. With it, a stored PASSED of any check or test counts for nothing, a stored FAILED still counts until it is ended, and the command accepts only entries and pairs of the plan that counts, works out hashes and versions itself, and refuses harness check IDs from the job with project code. New watched paths: plan, tests, test configuration, package scripts and workflow; each needs a reviewer's answer. The same for the project status. Without the option, a connected project gets the line that this is a preview. ADR-006; design section 4. Follow texts T1 to T9 of DESIGN-SAMERUN-001 (APR-ENF-029, discovery/same-run-results-pack.md); where the design differs, these texts decide. The result record (K117) gets a place for a reviewer's confirmation that a named test, in a named file, shows a rule in a named application file, and for the answer to a watched file. The gaps that D-140 lists under \"Known gaps\" are closed here.",
   "deliverables": [
     "Option",
     "Watched paths",
@@ -33,7 +36,10 @@
     "Tests F8, F9, F15, F16 and F26 give the expected result",
     "F17 is run and its result, possible before the gateway, is stored",
     "The self-test of TASK-ENF-016 and 017 still passes without the option",
-    "A folder that is missing, incomplete or for another commit gives no pass"
+    "A folder that is missing, incomplete or for another commit gives no pass",
+    "F27: an old passed test and a new file without a confirmation give NOT_RUN for that file; the confirmation ends when the file or the test changes",
+    "A run older than the time in K100 gives no pass; an outage waiver for the change and commit replaces only the missing run, and a FAILED, an open finding, a missing approval or a missing review still stops",
+    "Each gap in the row \"Known gaps\" of D-140 has a case in the self-test and is closed"
   ],
   "tests": [
     "Self-test for each criterion",

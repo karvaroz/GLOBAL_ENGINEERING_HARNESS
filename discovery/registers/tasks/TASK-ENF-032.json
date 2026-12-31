@@ -29,7 +29,8 @@
   "acceptance_criteria": [
     "A pull request with a planted breach cannot be merged",
     "A pull request without the workflow call cannot be merged",
-    "The owner has accepted the counts of the trial in writing"
+    "The owner has accepted the counts of the trial in writing",
+    "No known gap of D-140 is open"
   ],
   "tests": [
     "The two attempts on GitHub"

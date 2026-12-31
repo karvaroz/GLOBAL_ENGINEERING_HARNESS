@@ -1,6 +1,6 @@
 {
   "id": "TASK-ENF-035",
-  "title": "Playbook for release verification",
+  "title": "Steps for release verification",
   "objective": "A request to release is routed to one procedure",
   "type": "DOCS",
   "domain": "REL",
@@ -13,10 +13,10 @@
     "REQ-ENF-037"
   ],
   "depends_on": [
-    "TASK-ENF-034"
+    "TASK-ENF-034",
+    "TASK-ENF-031"
   ],
   "affected_files": [
-    "kb/05-playbooks/release-verification.md",
     "kb/05-playbooks/work-routing.md",
     "kb/00-meta/catalog.json",
     "kb/policy/playbook-criteria.csv",
@@ -24,13 +24,16 @@
     "README.md",
     "dist/adapters/",
     "discovery/release-verification-pack.md",
+    "kb/05-playbooks/greenfield-product-engineering.md",
+    "kb/06-schemas/report-templates.md",
+    "kb/05-playbooks/release-verification.md (new, only if the owner chooses it)",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "One new playbook that orders existing rules: record, checks, verdict, owner's decision, deployment by the owner, confirmation, close. No rule text is repeated or added. K084 gets the route. The exact text comes first as a proposal for the owner. One release of the starter to staging is the trial.",
+  "proposed_solution": "First a proposal for the owner: extend stage 8 of K119 and its route in K084 (preferred, GOV-PRIN-008), or a separate playbook with the reason why stage 8 is not enough. Then build the option that the owner approves. No rule text is repeated or added. One release of the starter to staging is the trial.",
   "deliverables": [
-    "Proposal, then playbook and route",
+    "Proposal, then the chosen change of the playbook and route",
     "Trial record"
   ],
   "acceptance_criteria": [

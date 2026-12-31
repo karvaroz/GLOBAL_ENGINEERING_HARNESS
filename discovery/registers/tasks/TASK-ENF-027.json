@@ -24,12 +24,14 @@
     "kb/tools/kb_check.py",
     "kb/07-checks/check-catalog.md",
     "README.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
     "discovery/registers/evidence/TASK-ENF-027-planted-faults.json",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md"
   ],
-  "proposed_solution": "New format of the check plan as in design section 4, in docs/registers/check-plan.json of a project. run_checks.py works out which plan counts (table \"Which plan counts\"), runs the entries of one stage without a shell, with a time limit and only the named variables, reads the JUnit XML report as untrusted input, redacts secret patterns, and writes outcomes and output to a folder outside the repository. The approval counts only with the exact line check-plan sha256:<64 hex> and the conditions of section 4. Reuse the readers of rule_report.py, project_common.py and rule_verdict.py. Standard library only; the XML reader must refuse document type declarations.",
+  "proposed_solution": "New format of the check plan as in design section 4, in docs/registers/check-plan.json of a project. run_checks.py works out which plan counts (table \"Which plan counts\"), runs the entries of one stage without a shell, with a time limit and only the named variables, reads the JUnit XML report as untrusted input, redacts secret patterns, and writes outcomes and output to a folder outside the repository. The approval counts only with the exact line check-plan sha256:<64 hex> and the conditions of section 4. Reuse the readers of rule_report.py, project_common.py and rule_verdict.py. Standard library only; the XML reader must refuse document type declarations. Follow texts T1 to T9 of DESIGN-SAMERUN-001 (APR-ENF-029, discovery/same-run-results-pack.md); where the design differs, these texts decide. The format of the run folder is defined here, also for the outcomes of checks from the records job.",
   "deliverables": [
     "Format with samples",
     "Runner and self-test",
@@ -41,7 +43,8 @@
     "Each row of the two tables in section 4 has a case",
     "An entry for production, with a credential, or that proves anything but an executed test makes the plan invalid",
     "A name that is in the report more than once passes only when all pass",
-    "The runner writes nothing into the project"
+    "The runner writes nothing into the project",
+    "Removing the plan counts only with the exact line check-plan removed, in a record that is valid now, names a task of the change and is not approved by an author of the change"
   ],
   "tests": [
     "Self-test for each criterion",

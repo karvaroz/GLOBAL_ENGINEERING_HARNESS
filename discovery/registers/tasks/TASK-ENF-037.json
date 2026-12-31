@@ -21,6 +21,7 @@
     "kb/policy/rule-proof-map.csv",
     "kb/policy/rule-index.json",
     "kb/07-checks/check-catalog.md",
+    "discovery/registers/evidence/TASK-ENF-037-triage.md",
     "discovery/registers/evidence/TASK-ENF-037-planted-faults.json",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
@@ -35,7 +36,8 @@
   "acceptance_criteria": [
     "Each of the 7 mandatory rules has a proof that exists, ran on real work and leads to rule and commit",
     "The list equals the rule map and K100 in a second count",
-    "No check blocks without the owner's recorded acceptance of its rate"
+    "No check blocks without the owner's recorded acceptance of its rate",
+    "The new check runs in both projects, and every result is triaged with counts"
   ],
   "tests": [
     "Self-test for the new check",

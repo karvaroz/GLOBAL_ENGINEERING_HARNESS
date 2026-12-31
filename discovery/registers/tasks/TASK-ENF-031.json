@@ -34,7 +34,7 @@
   "acceptance_criteria": [
     "Three real pull requests have a verdict",
     "Every result is triaged as true, false or unclear, with counts",
-    "The share of rules raised without reason is reported, against 37 to 43 of 48 to 56 in the trial of TASK-ENF-016",
+    "The share of rules raised without reason is reported, against 37 to 43 of 49 to 56 in the trial of TASK-ENF-016",
     "The time of a run is reported"
   ],
   "tests": [
