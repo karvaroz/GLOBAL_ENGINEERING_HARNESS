@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-028",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-025"
+  ],
+  "granted_at": "2026-12-30T17:02:19-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree dreamy-elbakyan-ec2342). Approving words: \"Start both tasks\", with the line \"Approve TASK-ENF-025 until 31 Jan 2027 and run the read-only TASK-ENF-030; nothing else\", in answer to \"Which step comes next?\". granted_at is the system clock when this record was written, because the message time was not available. Covers writing the proposal discovery/same-run-results-pack.md with its records in the requirements, the plan and the decision log. TASK-ENF-030 is of type AUDIT and needs no approval (GOV-AUTH-004). Not covered: applying any text, any other task, a commit, a push, a pull request, any change in the starter and publishing it."
+}

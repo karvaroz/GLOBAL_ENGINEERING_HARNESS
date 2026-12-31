@@ -1,0 +1,55 @@
+{
+  "id": "TASK-ENF-023",
+  "title": "Compare a run's resources with its cleanup report",
+  "objective": "A run that leaves something behind without saying so is noticed",
+  "type": "FEATURE",
+  "domain": "AI-ORCH",
+  "priority": "P2",
+  "priority_rationale": "Lower harm than 1a and 1b: leftovers cost memory and disk, not data.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-031"
+  ],
+  "depends_on": [
+    "TASK-ENF-022"
+  ],
+  "affected_files": [
+    "kb/tools/run_cleanup.py",
+    "kb/tools/run_session.py",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "discovery/registers/evidence/TASK-ENF-023-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "run_cleanup.py verify --manifest --report compares the manifest with the final T10 report of the session, not with the dry run that run_session.py writes. run_session.py calls it at the end and stores the outcome in the session record. It does not run on GitHub, because both files are outside the repository. Design section 6.",
+  "deliverables": [
+    "Command verify",
+    "Result in the session record",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Test F5 gives the expected result, for a missing entry and for a missing report",
+    "A removal without its AI-ORCH-009 checks fails",
+    "A resource kept without a reason is a warning",
+    "CHK-RUN-CLEANUP is report-only in K100"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/run_cleanup.py --self-test",
+  "risks": [
+    "Hand-written reports may use other words; such a report is INCONCLUSIVE, not PASS"
+  ],
+  "regression_risk": "Low",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (1c)"
+}

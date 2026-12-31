@@ -1,0 +1,49 @@
+{
+  "id": "TASK-ENF-038",
+  "title": "Switch the dependency area to ENFORCED",
+  "objective": "The first area is enforced",
+  "type": "CHORE",
+  "domain": "GOV",
+  "priority": "P2",
+  "priority_rationale": "Shows that the way from REPORTING to ENFORCED works.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-038"
+  ],
+  "depends_on": [
+    "TASK-ENF-037"
+  ],
+  "affected_files": [
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-index.json",
+    "README.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Record the state in K100 with the owner's decision, after the three conditions of \"How an area becomes ENFORCED\" are shown to be met. The state is the same for every project, so projects without a run of these checks are named to the owner first.",
+  "deliverables": [
+    "Changed state with its decision"
+  ],
+  "acceptance_criteria": [
+    "The conditions of K100 are met, each with its evidence",
+    "The owner has named the area in a recorded approval",
+    "The first enforced run in both projects is green"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Run in both projects"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "The state applies to every project at once"
+  ],
+  "regression_risk": "Medium: results that are missing then stop a merge in connected projects",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (4c)"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "TASK-ENF-032",
+  "title": "Make the verdict required in the starter",
+  "objective": "A change without a passing verdict cannot be merged there",
+  "type": "CHORE",
+  "domain": "CICD",
+  "priority": "P2",
+  "priority_rationale": "Only after the trial shows that it does not stop good work.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-033"
+  ],
+  "depends_on": [
+    "TASK-ENF-031"
+  ],
+  "affected_files": [
+    "nextjs-supabase-starter (other repository): GitHub ruleset on main (setting, no file)",
+    "discovery/registers/evidence/TASK-ENF-032-ruleset.json",
+    "kb/07-checks/check-catalog.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Require the check verdict in a ruleset on main, with the branch up to date and an empty bypass list. The owner sets it, or approves one exact API request. K100 records the counts and the acceptance.",
+  "deliverables": [
+    "Setting, with its stored state"
+  ],
+  "acceptance_criteria": [
+    "A pull request with a planted breach cannot be merged",
+    "A pull request without the workflow call cannot be merged",
+    "The owner has accepted the counts of the trial in writing"
+  ],
+  "tests": [
+    "The two attempts on GitHub"
+  ],
+  "risks": [
+    "The owner's login can still switch it off (R5)"
+  ],
+  "regression_risk": "Medium: it can stop work; undone by one setting",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2f)"
+}

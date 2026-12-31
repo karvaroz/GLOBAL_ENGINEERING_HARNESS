@@ -1,0 +1,64 @@
+{
+  "id": "TASK-ENF-025",
+  "title": "Draft the rule texts for results of the same run",
+  "objective": "The owner can decide on the exact words",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P0",
+  "priority_rationale": "Every other task of package 2 rests on these texts (P7).",
+  "complexity": "MEDIUM",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-028"
+  ],
+  "depends_on": [],
+  "affected_files": [
+    "discovery/same-run-results-pack.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "One proposal with the exact new texts of GOV-DOD-010 and GOV-DOD-011: what a stored check run is, where it is kept and for how long, how a result is reproduced, where the project status takes passed checks from, the changed Verification fields, and two new entries in \"Also needed for a merge\" (an approved check plan; an answer for each watched path). With the effect on TASK-ENF-016 and 017, the version step, and the evidence basis (AI-INSTR-004). No rule is changed.",
+  "deliverables": [
+    "Proposal with old and new texts side by side"
+  ],
+  "acceptance_criteria": [
+    "Each changed sentence is shown with its old text",
+    "A stored FAILED keeps its effect in every text",
+    "The proposal says what happens to projects that are not connected: nothing",
+    "Findings N1 to N4 of the design review are answered by the texts"
+  ],
+  "tests": [
+    "Independent review of the proposal"
+  ],
+  "risks": [
+    "TASK-ENF-016 may still change in its review; compare again before the approval is asked for"
+  ],
+  "regression_risk": "None: a proposal",
+  "work_status": "VERIFIED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a)",
+  "approval_id": "APR-ENF-028",
+  "authors": [
+    "design session 2026-12-30 (dreamy-elbakyan-ec2342)"
+  ],
+  "reviewer": "independent AI reviewer in a separate read-only session (two reviews of 2026-12-30)",
+  "evidence_level": "VERIFIED_LOCAL",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "two independent reviews, 2026-12-30, summarized in discovery/same-run-results-pack.md section 7",
+      "environment": "local",
+      "description": "Request changes (6 blocking), request changes (2 blocking). The last fixes use the wording of the reviewer, who said that no third round is needed; they were not rechecked"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of the texts under \"Today\" with K014 and rule-mechanisms.csv at 0303f51 and eca0457, 2026-12-30",
+      "environment": "local",
+      "description": "Every quoted text is there exactly once"
+    }
+  ]
+}

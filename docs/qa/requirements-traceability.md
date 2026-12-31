@@ -92,3 +92,35 @@ Source: the owner's request of 2026-12-30 and `discovery/greenfield-playbook-pac
 | REQ-GPE-001 | takes a new product from raw material to a release decision through one ordered procedure, without repeating the playbooks it runs | K119 has the eight stages and the owner's five decisions; K084 routes a new product to it; CHK-KB-NO-RESTATE passes | K119, K084 |
 | REQ-GPE-002 | accounts for every statement in the supplied material | Each statement has one outcome, and only the owner defers or rejects one | REQ-ENG-011, K099 T13 |
 | REQ-GPE-003 | prepares a release, also of an existing product, with evidence for each gate | K084 routes a release request to stage 8 of K119, which ends at the owner's authorization | K119 stage 8, K099 T15 |
+
+## Check runs, session limits and production assurance (DESIGN-ENF-003)
+
+Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-ENF-035, which waits for package 5. Source for every entry: the owner's request of 2026-12-30; the Source column gives its milestone. Sections and tests F1 to F26 are in the [design](../design/check-runs-and-production-assurance.md). Kind: F functional, S security, O operational. Status: NOT_STARTED for all.
+
+| ID | Kind | The system … | Acceptance criterion | Source | Design | Tests |
+|---|---|---|---|---|---|---|
+| REQ-ENF-027 | F | runs the project's own tests from a plan that the owner approved, and records the outcome of each named test case | Each case of the tables in section 4 gives the stated result | 2 | 4 | F10 to F15, F25 |
+| REQ-ENF-028 | S | counts a passed check or test only when it comes from the same workflow run, and a test only when it is in the approved plan | A stored PASSED changes nothing; a stored FAILED still stops the merge; an outcome that the plan does not have is refused | 1, 2 | 4; ADR-006 | F8, F9, F16, F17, F26 |
+| REQ-ENF-029 | S | notices every change of a read-only run outside what GOV-AUTH-001 allows, within the repository | Each planted change gives FAIL and names the file; a run without a snapshot fails; an allowed change does not | 3 | 6 | F1, F2 |
+| REQ-ENF-030 | F | notices a deleted application file that the approval does not name, and lists other removed objects for the reviewer | A planted deletion gives FAIL; a planted dropped table gives WARN | 3 | 6 | F3, F4 |
+| REQ-ENF-031 | F | compares the resources that a run created with its final cleanup report | A resource missing from the report, or no report, gives FAIL | 3 | 6 | F5 |
+| REQ-ENF-032 | S | starts an agent session of a role only with the limits of that role | Without the sandbox programs the session does not start; the attempts of F7 are refused; the record says that this is not a boundary | 3 | 6 | F6, F7 |
+| REQ-ENF-033 | S | connects a project through one workflow, pinned to a commit, without secrets for project code | The job that runs project code has no secret and a read-only token; the required check is not green when a job before it failed, was cancelled or was skipped | 4 | 5 | F18 to F20; inspection |
+| REQ-ENF-034 | F | says whether a release is ready, from its record and the rules due before a release | Each planted gap in a mandatory part gives STOPPED; a gap in a recommended part is listed | 5 | 7 | F21 to F23 |
+| REQ-ENF-035 (package 5, not part of the approval) | F | names the objectives of an application only from a requirement with a source and an owner | Package 5: an objective without a source is listed as open and has no result | 5 | 7 | With package 5 |
+| REQ-ENF-036 | S | has no access to production | The plan refuses an entry for production or with a credential | 5 | 7 | F20 |
+| REQ-ENF-037 | F | lets a release be closed only after a person confirmed the running version and its critical paths | A release without that confirmation cannot be closed | 5 | 7 | F24 |
+| REQ-ENF-038 | O | shows for each area what it still needs before it can become ENFORCED | For K037, the list equals the rule map and K100, and the area changes only with the owner's recorded decision | 6 | 8 | Comparison with a second count |
+
+| ID | Planned in (TASK-ENF-) | Still missing after these tasks |
+|---|---|---|
+| REQ-ENF-027 | 027, 031 | Projects other than the starter |
+| REQ-ENF-028 | 025, 026, 028, 031 | Forged outcomes of the first job (R4) |
+| REQ-ENF-029, 030, 031 | 021; 022; 023 | Blocking, after K100's procedure |
+| REQ-ENF-032 | 024 | A real boundary: the gateway |
+| REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter |
+| REQ-ENF-034 | 033, 034, 035 | - |
+| REQ-ENF-035 | Not planned | Package 5 |
+| REQ-ENF-036 | 027 | - |
+| REQ-ENF-037 | 033, 035 | Checks of the running system (package 5) |
+| REQ-ENF-038 | 036, 037, 038 | The other areas |

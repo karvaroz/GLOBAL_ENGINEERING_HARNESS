@@ -1,0 +1,54 @@
+{
+  "id": "TASK-ENF-031",
+  "title": "Connect the starter, report-only",
+  "objective": "The first application gets a verdict that rests on tests that a program ran",
+  "type": "FEATURE",
+  "domain": "CICD",
+  "priority": "P1",
+  "priority_rationale": "First real use; measures effort and false alarms.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-027",
+    "REQ-ENF-028",
+    "REQ-ENF-033"
+  ],
+  "depends_on": [
+    "TASK-ENF-029",
+    "TASK-ENF-030"
+  ],
+  "affected_files": [
+    "nextjs-supabase-starter (other repository): .github/workflows/harness.yml",
+    "nextjs-supabase-starter (other repository): docs/registers/",
+    "nextjs-supabase-starter (other repository): docs/engineering/conventions.json",
+    "discovery/registers/evidence/TASK-ENF-031-trial.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "In the starter: conventions record, baseline (K080 step of TASK-ENF-017), check plan with named test cases for the marked rules that apply, and the call of the workflow pinned to a commit. The owner approves conventions, baseline and plan. Follow the starter's own AGENTS.md. Before starting, the exact files of the starter are listed and approved.",
+  "deliverables": [
+    "Connected starter, report-only",
+    "Trial report with the effort and every result triaged"
+  ],
+  "acceptance_criteria": [
+    "Three real pull requests have a verdict",
+    "Every result is triaged as true, false or unclear, with counts",
+    "The share of rules raised without reason is reported, against 37 to 43 of 48 to 56 in the trial of TASK-ENF-016",
+    "The time of a run is reported"
+  ],
+  "tests": [
+    "Tests F8, F15 and F19 again in the starter",
+    "Independent review"
+  ],
+  "risks": [
+    "Too many answers for a small change; then the triggers are corrected first"
+  ],
+  "regression_risk": "Low: nothing blocks",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2e, needs a GitHub repository (P4))"
+}

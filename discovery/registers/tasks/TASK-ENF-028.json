@@ -1,0 +1,53 @@
+{
+  "id": "TASK-ENF-028",
+  "title": "Verdict from the results of the same run",
+  "objective": "A pass that was typed by hand no longer counts",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P0",
+  "priority_rationale": "Closes the open limit that D-140 records.",
+  "complexity": "HIGH",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-028"
+  ],
+  "depends_on": [
+    "TASK-ENF-027"
+  ],
+  "affected_files": [
+    "kb/tools/rule_verdict.py",
+    "kb/tools/rule_verdict_test.py",
+    "kb/07-checks/check-catalog.md",
+    "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "An option that names the folder of the run. With it, a stored PASSED of any check or test counts for nothing, a stored FAILED still counts until it is ended, and the command accepts only entries and pairs of the plan that counts, works out hashes and versions itself, and refuses harness check IDs from the job with project code. New watched paths: plan, tests, test configuration, package scripts and workflow; each needs a reviewer's answer. The same for the project status. Without the option, a connected project gets the line that this is a preview. ADR-006; design section 4.",
+  "deliverables": [
+    "Option",
+    "Watched paths",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests F8, F9, F15, F16 and F26 give the expected result",
+    "F17 is run and its result, possible before the gateway, is stored",
+    "The self-test of TASK-ENF-016 and 017 still passes without the option",
+    "A folder that is missing, incomplete or for another commit gives no pass"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
+  "risks": [
+    "A false \"may merge\"; report-only until the owner decides otherwise"
+  ],
+  "regression_risk": "Medium: changes the command of TASK-ENF-016",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2c)"
+}

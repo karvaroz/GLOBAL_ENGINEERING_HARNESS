@@ -1,0 +1,55 @@
+{
+  "id": "TASK-ENF-037",
+  "title": "Missing proofs of the dependency area",
+  "objective": "Every mandatory rule of K037 has a working proof",
+  "type": "FEATURE",
+  "domain": "SEC-SUPPLY",
+  "priority": "P2",
+  "priority_rationale": "SEC-SUPPLY-003 has no check, and review questions are missing.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-038"
+  ],
+  "depends_on": [
+    "TASK-ENF-036"
+  ],
+  "affected_files": [
+    "kb/tools/check_project.py",
+    "kb/tools/kb_check.py",
+    "kb/policy/rule-mechanisms.csv",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "kb/07-checks/check-catalog.md",
+    "discovery/registers/evidence/TASK-ENF-037-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "A check for the automatic part of SEC-SUPPLY-003, and review questions for SEC-SUPPLY-001, 003 and 006. K100 rows with the counts of 4a. Which checks become blocking is asked with the counts, one by one.",
+  "deliverables": [
+    "Check",
+    "Review questions",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Each of the 7 mandatory rules has a proof that exists, ran on real work and leads to rule and commit",
+    "The list equals the rule map and K100 in a second count",
+    "No check blocks without the owner's recorded acceptance of its rate"
+  ],
+  "tests": [
+    "Self-test for the new check",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/check_project.py --self-test",
+  "risks": [
+    "SEC-SUPPLY-003 may turn out to need judgement only; then the map is corrected with a reason"
+  ],
+  "regression_risk": "Low while report-only",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (4b)"
+}

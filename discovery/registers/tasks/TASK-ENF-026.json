@@ -1,0 +1,56 @@
+{
+  "id": "TASK-ENF-026",
+  "title": "Apply the approved rule texts",
+  "objective": "The rules say what the command will do",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P0",
+  "priority_rationale": "Needed before the command changes.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-028"
+  ],
+  "depends_on": [
+    "TASK-ENF-025",
+    "TASK-ENF-017"
+  ],
+  "affected_files": [
+    "kb/01-governance/definition-of-done.md",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-mechanisms.csv",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "README.md",
+    "dist/adapters/",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Apply texts T1 to T9 of discovery/same-run-results-pack.md word for word, as approved in APR-ENF-029; raise the version of K014 (MAJOR) and K100 (PATCH); write into the CHK-RULE-VERDICT row of K100 that the command is more lenient than the rule until TASK-ENF-028; generate the index and the adapters again.",
+  "deliverables": [
+    "Changed rules",
+    "Generated index and adapters"
+  ],
+  "acceptance_criteria": [
+    "A program compares the applied texts with the proposal: equal",
+    "kb_check.py passes",
+    "The decision log names the approval of the texts"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Comparison of the texts",
+    "Independent review"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "A changed rule ends stored results that used it; no project is connected yet"
+  ],
+  "regression_risk": "Low: no project is connected",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-029",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2a, after the approval of the texts)"
+}

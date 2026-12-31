@@ -2612,3 +2612,24 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | This repository | It is not connected, so GOV-DOD-008 still decides here. The command says so and shows what the verdict would be |
 | Versions | K100 2.32.0, K014 5.1.0 (MINOR) |
 | Limits | It trusts the records in the project: a made-up reviewer, a made-up stored run, a commit that does not exist or a changed command gives a false "may merge" until the gateway works (ADR-005). For that reason it never says FULLY_VERIFIED. It does not know the baseline yet: every recorded breach counts as open (TASK-ENF-017). **Nothing requires it, and nothing new is enforced on an application** |
+
+## D-NEXT — Check runs, session limits and production assurance: design approved, packages 1 to 4 planned (2026-12-30)
+
+**Decided by:** Karina Vargas Rios · **Input:** the owner's request of 2026-12-30 with a proposal of six milestones, `docs/design/check-runs-and-production-assurance.md` revision 3 · **Decision:** "Approve the design", with the line "Accept P1–P7 as recommended and risks R4–R6, until 31 Jan 2027; plan only, no building", recorded as APR-ENF-027 under GOV-AUTH-014.
+
+| Item | Done |
+|---|---|
+| P1 | The approved designs are extended; there is no second programme and no second matrix |
+| P2 | First project: the Next.js and Supabase starter, as S4 says. The application proposed as the pilot comes second, on staging |
+| P3 | Checks of the running system wait for their own approval. Production stays read-only, and a rollback is only recommended |
+| P4 | The starter becomes a public repository if nothing in it is private. TASK-ENF-030 looks first; publishing needs its own word from the owner |
+| P5 | `bubblewrap` and `socat` may be used. The owner installs them |
+| P6 | First area to become ENFORCED: dependencies and supply chain (K037) |
+| P7 | A passed check or test counts only from the same workflow run. Accepted in principle; the texts of GOV-DOD-010 and 011 needed their own approval (TASK-ENF-025, APR-ENF-029) |
+| Findings | Of the six milestones, only the runner, the shared workflow, limits before the gateway and production assurance had no approved design. The proposal's test journeys in production and automatic rollback are against GOV-AUTH-003, GOV-AUTH-009 and OBS-IR-003 |
+| Limit | Agents can bypass every check until the gateway works (ADR-005), and code of a pull request can forge the outcomes of its own test job (R4) |
+| Review | Independent read-only reviews (CQ-REVIEW-007, top tier) of revisions 1 and 2: request changes both times, 12 and 4 new blocking findings. Revision 3 applies them and was not rechecked; the approver was told |
+| Planned | TASK-ENF-021 to TASK-ENF-038 in `discovery/registers/tasks/`. None is approved for building |
+| First two tasks | "Start both tasks" (APR-ENF-028). TASK-ENF-025: the rule texts are drafted in `discovery/same-run-results-pack.md`, with one decision that the design lacks (S3, which files a passed test covers). "Approve S1 to S5", with the line "Until 31 Jan 2027, S3 as option A; record it only, apply no text yet" (APR-ENF-029); no rule changed. TASK-ENF-030: nothing private found in the starter; it has no licence; publishing is not decided |
+| Evidence basis (AI-INSTR-004) | `observed` for the counts (read at 0303f51), `reported` for the effect. No trial ran |
+| Not changed | `kb/`, check modes, GitHub settings, projects |

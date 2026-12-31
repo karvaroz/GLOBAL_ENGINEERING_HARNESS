@@ -1,0 +1,63 @@
+{
+  "id": "TASK-ENF-027",
+  "title": "Check plan and runner",
+  "objective": "A project's own tests are run by a program, and not reported by an agent",
+  "type": "FEATURE",
+  "domain": "QA",
+  "priority": "P0",
+  "priority_rationale": "Without it no executed test has a result; unlocks 67 mandatory rules.",
+  "complexity": "HIGH",
+  "effort": "L",
+  "requirement_ids": [
+    "REQ-ENF-027",
+    "REQ-ENF-036"
+  ],
+  "depends_on": [
+    "TASK-ENF-026"
+  ],
+  "affected_files": [
+    "kb/tools/run_checks.py",
+    "kb/tools/run_checks_test.py",
+    "kb/06-schemas/check-plan.schema.json",
+    "kb/tools/fixtures/check-plan/",
+    "kb/00-meta/catalog.json",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "README.md",
+    "discovery/registers/evidence/TASK-ENF-027-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "New format of the check plan as in design section 4, in docs/registers/check-plan.json of a project. run_checks.py works out which plan counts (table \"Which plan counts\"), runs the entries of one stage without a shell, with a time limit and only the named variables, reads the JUnit XML report as untrusted input, redacts secret patterns, and writes outcomes and output to a folder outside the repository. The approval counts only with the exact line check-plan sha256:<64 hex> and the conditions of section 4. Reuse the readers of rule_report.py, project_common.py and rule_verdict.py. Standard library only; the XML reader must refuse document type declarations.",
+  "deliverables": [
+    "Format with samples",
+    "Runner and self-test",
+    "K100 entry, report-only",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests F10 to F14 and F25 give the expected result",
+    "Each row of the two tables in section 4 has a case",
+    "An entry for production, with a credential, or that proves anything but an executed test makes the plan invalid",
+    "A name that is in the report more than once passes only when all pass",
+    "The runner writes nothing into the project"
+  ],
+  "tests": [
+    "Self-test for each criterion",
+    "Trial on a temporary copy of the starter",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/run_checks.py --self-test",
+  "risks": [
+    "A test is said to show a rule that it does not show; the reviewer confirms each pair",
+    "Naming a test case for each rule is much work; start with the marked rules"
+  ],
+  "regression_risk": "None: a new program",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2b)"
+}

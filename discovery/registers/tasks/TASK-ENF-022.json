@@ -1,0 +1,55 @@
+{
+  "id": "TASK-ENF-022",
+  "title": "Compare deletions with the approval",
+  "objective": "Removing functionality that the approval does not name is noticed",
+  "type": "FEATURE",
+  "domain": "GOV",
+  "priority": "P1",
+  "priority_rationale": "GOV-AUTH-005 has no check; the reviewer compares by hand today.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-030"
+  ],
+  "depends_on": [
+    "TASK-ENF-021"
+  ],
+  "affected_files": [
+    "kb/tools/check_outputs.py",
+    "kb/tools/output-fixtures/",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "discovery/registers/evidence/TASK-ENF-022-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "CHK-DELETION-NAMED-APPROVAL in check_outputs.py, with --diff-base: a deleted application file must be named in the deletions of a task of the change (K091) whose approval is valid. A move with the same content passes; with changed content it is WARN. Removed functions, exports, endpoints, database objects and permissions are found by patterns and only listed as WARN. Design section 6.",
+  "deliverables": [
+    "Check",
+    "Fixtures",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests F3 and F4 give the expected result",
+    "Records and generated files do not count as deleted functionality",
+    "Run on the last 15 merges to main; every result is triaged and the counts are recorded",
+    "A comparison that is not possible is never PASS"
+  ],
+  "tests": [
+    "Self-test with a planted case for each kind of deletion",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --self-test",
+  "risks": [
+    "Patterns miss objects in some languages (residual risk R6)"
+  ],
+  "regression_risk": "Low while report-only",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (1b)"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "TASK-ENF-033",
+  "title": "Release record and its check",
+  "objective": "Each release says what is released, who approved it and how to go back",
+  "type": "FEATURE",
+  "domain": "REL",
+  "priority": "P1",
+  "priority_rationale": "REL-DEPLOY-004 has no check.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-034",
+    "REQ-ENF-037"
+  ],
+  "depends_on": [
+    "TASK-ENF-027"
+  ],
+  "affected_files": [
+    "kb/06-schemas/release-record.schema.json",
+    "kb/tools/fixtures/release-record/",
+    "kb/tools/check_outputs.py",
+    "kb/tools/output-fixtures/",
+    "kb/00-meta/catalog.json",
+    "kb/02-lifecycle/release-deployment-and-rollback.md",
+    "kb/tools/kb_check.py",
+    "kb/07-checks/check-catalog.md",
+    "kb/policy/rule-proof-map.csv",
+    "kb/policy/rule-index.json",
+    "README.md",
+    "discovery/registers/evidence/TASK-ENF-033-planted-faults.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "New format with the parts of the table in design section 7, one file for each release in docs/registers/releases/. CHK-RELEASE-RECORD in check_outputs.py, report-only: mandatory parts that are missing FAIL; parts of REL-DEPLOY-002 (recommended) WARN; a closed release needs a person's confirmation with name and time. K026 names the format in its Verification fields only; no rule text changes.",
+  "deliverables": [
+    "Format with samples",
+    "Check with fixtures",
+    "List of planted faults"
+  ],
+  "acceptance_criteria": [
+    "Tests F21, F23 and F24 give the expected result at the level of the record",
+    "A recommended part never fails",
+    "A record without migrations is valid",
+    "No rule text of K026 is different"
+  ],
+  "tests": [
+    "Self-test and samples for each row of the table",
+    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+  ],
+  "validation_command": "python3 -I kb/tools/check_outputs.py --self-test",
+  "risks": [
+    "The release record must not repeat the report K099 T15 of K119, which links to it for the rollback plan (D-139)",
+    "The format makes a recommended part mandatory by accident; a sample guards each"
+  ],
+  "regression_risk": "Low while report-only",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (3a)"
+}
