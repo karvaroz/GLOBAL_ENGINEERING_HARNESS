@@ -24,7 +24,7 @@ This is the results file of the task for the change in this repository: records,
 
 ## Sign-in rules, one by one
 
-The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR-ENF-035). The change itself adds no sign-in, session or permission code. What it reports on, and what this task altered, is the starter, so each rule is answered for the whole starter at its commit `fba00a3`. The later commits there change only records. The answers are those of the independent sessions R1 and R4, stored in the starter as `review-R1.json` and `review-R4.json`. The worst part decides (GOV-DOD-008). The reviewer of this change compared them with the pass conditions of K058 and made five of them stricter: SEC-AUTHZ-004, 005 and 006, SEC-BASE-005 and SEC-LOG-002. This table has the stricter answers.
+The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR-ENF-038). The change itself adds no sign-in, session or permission code. What it reports on, and what this task altered, is the starter, so each rule is answered for the whole starter at its commit `fba00a3`. The later commits there change only records. The answers are those of the independent sessions R1 and R4, stored in the starter as `review-R1.json` and `review-R4.json`. The worst part decides (GOV-DOD-008). The reviewer of this change compared them with the pass conditions of K058 and made five of them stricter: SEC-AUTHZ-004, 005 and 006, SEC-BASE-005 and SEC-LOG-002. This table has the stricter answers.
 
 | Rule | Result | Why |
 |---|---|---|

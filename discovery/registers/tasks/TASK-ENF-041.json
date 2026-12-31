@@ -1,5 +1,5 @@
 {
- "id": "TASK-ENF-040",
+ "id": "TASK-ENF-041",
  "title": "Allow a public address with a fixed answer in SEC-NEXT-001",
  "objective": "A hosting service can ask a Next.js application whether it runs, without breaking a rule",
  "type": "DOCS",
@@ -29,7 +29,7 @@
  ],
  "validation_command": "python3 -I kb/tools/kb_check.py",
  "work_status": "READY",
- "approval_id": "APR-ENF-036",
+ "approval_id": "APR-ENF-039",
  "owner": "implementing agent",
  "risks": [
   "The exception is used for more than fixed answers; each condition of the text has to hold"
@@ -37,5 +37,5 @@
  "regression_risk": "Low: one exception in one rule, and nothing blocks",
  "interface_change": "NONE",
  "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
- "request_ref": "APR-ENF-036; discovery/public-endpoint-rule-pack.md, decision H1"
+ "request_ref": "APR-ENF-039; discovery/public-endpoint-rule-pack.md, decision H1"
 }

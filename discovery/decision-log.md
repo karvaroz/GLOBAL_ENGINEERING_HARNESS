@@ -2686,7 +2686,7 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Evidence basis (AI-INSTR-004) | `observed` for the problem (D-140: a made-up stored run gives a false "may merge"). No trial ran |
 | Versions | K014 6.0.0 (MAJOR), K100 2.33.1 (PATCH) |
 
-## D-145 — The starter is assessed; two defects fixed, known problems listed, not connected (2026-12-31)
+## D-146 — The starter is assessed; two defects fixed, known problems listed, not connected (2026-12-31)
 
 | Item | Decision |
 |---|---|
@@ -2694,8 +2694,8 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Fixes in the starter | Session cookies in responses that a cache may store (FND-001) and new database functions open to everyone (FND-002). On its branch `enf-039-assessment`, reviewed, not merged |
 | Known problems | BSL-1 to BSL-15 and the conventions record are approved. BSL-6 is gone, because the tests of the first fix solve it; 14 entries are left |
 | Threat model | Each project built from the starter chooses its security level and writes its own design record. SEC-TM-003 allows no exception for a template, so the starter also has a short model of what it ships |
-| Rule text | The text for a public address with a fixed answer is approved (`discovery/public-endpoint-rule-pack.md`, H1, APR-ENF-036). TASK-ENF-040 applies it in a pull request of its own |
-| Sign-in rules | The owner decided that they apply to this change (APR-ENF-035). Each of the 18 has an answer: 4 passed, 2 do not apply, 9 not run, 2 blocked, 1 failed (`discovery/registers/evidence/TASK-ENF-039-rule-results.md`) |
+| Rule text | The text for a public address with a fixed answer is approved (`discovery/public-endpoint-rule-pack.md`, H1, APR-ENF-039). TASK-ENF-041 applies it in a pull request of its own |
+| Sign-in rules | The owner decided that they apply to this change (APR-ENF-038). Each of the 18 has an answer: 4 passed, 2 do not apply, 9 not run, 2 blocked, 1 failed (`discovery/registers/evidence/TASK-ENF-039-rule-results.md`) |
 | Trial | Five small changes: 50 of 117 stops had no good reason (43 %); the review found both planted breaches (`discovery/registers/evidence/TASK-ENF-039-trial.md`). TASK-ENF-032 waits until gaps 1 to 3 of that report are settled, and TASK-ENF-031 also until gaps 6 and 7 are, besides the conditions in the plan |
 | Still the owner's | Merging the starter's branch; connecting it, which needs the file `docs/registers/baseline.json` and an approval of its own (TASK-ENF-031) |
 | Evidence basis (AI-INSTR-004) | `trial` for the counts, with one author and one reviewing agent; `observed` for the conflict in SEC-NEXT-001 |

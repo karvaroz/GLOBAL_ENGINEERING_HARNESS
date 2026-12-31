@@ -9,7 +9,7 @@
 - **The command stops small changes too often: 50 of 117 stops (43 %) had no good reason.** The proposed limit for making it required is 1 in 10.
 - **The command alone does not name a planted breach.** The independent review found both. A recorded breach of any rule stops the change, but a missing answer to the rule for row-level security is only listed, so nobody has to look at it.
 
-**After the assessment, the same day:** the owner approved the fixes of the two defects, the list of known problems and the conventions record (D-145). Both fixes are made, shown with a real test user and a local database, and approved by an independent session. The first version of the cookie fix lost its effect when a session was renewed and refused in the same request; the review found that. 14 entries are left, because the new tests solved one. The counts below describe the state before the fixes. They also use the first answers; a later review made five answers on sign-in rules stricter ([results file](TASK-ENF-039-rule-results.md)). The records of the starter have to follow before it is connected.
+**After the assessment, the same day:** the owner approved the fixes of the two defects, the list of known problems and the conventions record (D-146). Both fixes are made, shown with a real test user and a local database, and approved by an independent session. The first version of the cookie fix lost its effect when a session was renewed and refused in the same request; the review found that. 14 entries are left, because the new tests solved one. The counts below describe the state before the fixes. They also use the first answers; a later review made five answers on sign-in rules stricter ([results file](TASK-ENF-039-rule-results.md)). The records of the starter have to follow before it is connected.
 
 ## Assessment
 
@@ -44,7 +44,7 @@ On a temporary copy with both defects fixed and a baseline of 14 entries in plac
 - **Time:** the command needs about 2 seconds. The reviewing agent needed 159 seconds for all five together. Its time per change is not known, because it judged several at once, and the time for the author to write the answers was not measured.
 - **What was counted:** the 117 stops that name a rule. 17 more name none; 10 of them are not about the change. With them the share is 45 %.
 - **Stops without a reason, most often:** SEC-SECRETS-002 (5 of 5), PLAN-007 (4), SEC-BASE-003, SEC-INPUT-002, SEC-BASE-005 and SEC-CRYPTO-001 (3 each).
-- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. With the answers recorded since then, the stop for the legal register is gone (rerun by a reviewer). The stop for the ASVS level stays on every change. The owner has decided since then that it does not apply to the starter (D-145), but the command does not count that answer (gap 7).
+- **Two findings of checks stopped every change**, CHK-ASVS-LEVEL-RECORDED and CHK-LEGAL-REGISTER, because the assessment had recorded no answer to them. That was a gap of the assessment. With the answers recorded since then, the stop for the legal register is gone (rerun by a reviewer). The stop for the ASVS level stays on every change. The owner has decided since then that it does not apply to the starter (D-146), but the command does not count that answer (gap 7).
 
 **Were the planted breaches noticed?**
 

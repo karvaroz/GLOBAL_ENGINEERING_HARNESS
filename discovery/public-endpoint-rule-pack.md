@@ -1,6 +1,6 @@
 # Public Endpoint with a Fixed Answer: Rule Text (Approval Pack)
 
-**Prepared:** 2026-12-31 · **Approval to draft:** APR-ENF-031, answer 3 · **Applies to:** SEC-NEXT-001 in K065 (`kb/04-profiles/nextjs.md`) at `1442777` · **Approver:** the KB maintainer · **Outcome:** H1 approved on 2026-12-31 (APR-ENF-036), not applied yet
+**Prepared:** 2026-12-31 · **Approval to draft:** APR-ENF-031, answer 3 · **Applies to:** SEC-NEXT-001 in K065 (`kb/04-profiles/nextjs.md`) at `1442777` · **Approver:** the KB maintainer · **Outcome:** H1 approved on 2026-12-31 (APR-ENF-039), not applied yet
 
 No rule is changed by this document. The quoted text is the wording.
 
