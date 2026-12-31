@@ -1,6 +1,6 @@
 # TASK-ENF-042: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task. The change puts approved texts into GOV-EXC-008, GOV-DOD-010 and TASK-ENF-028, and generates the rule index again. No program changes. The independent reviewer confirmed the answers at `c504fd7`; no rule text has changed since then.
+This is the results file of the task. The change puts approved texts into GOV-EXC-008, GOV-DOD-010 and TASK-ENF-028, and generates the rule index again. No program changes. The independent reviewer confirmed the answers at `c504fd7`, apart from the row `auth`, where the reviewer reported and the owner decided; no rule text has changed since then.
 
 ## Report of applicable rules
 

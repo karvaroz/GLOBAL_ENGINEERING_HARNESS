@@ -94,7 +94,7 @@
     {
       "item": "U2 Linked (GOV-TRC-003)",
       "status": "MET",
-      "note": "requirement_ids; APR-ENF-042 and 043; discovery/connect-gaps-pack.md; D-148"
+      "note": "requirement_ids; APR-ENF-042 to 044; discovery/connect-gaps-pack.md; D-148"
     },
     {
       "item": "U3 Reviewed by someone else",
@@ -144,7 +144,7 @@
     {
       "item": "U12 Marked rules have a result",
       "status": "MET",
-      "note": "Results file: discovery/registers/evidence/TASK-ENF-042-rule-results.md. Independent AI reviewer, separate read-only session, at c504fd7: all rows confirmed: one PASSED, 62 NOT_APPLICABLE; auth was ruled out by the owner (APR-ENF-043). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+      "note": "Results file: discovery/registers/evidence/TASK-ENF-042-rule-results.md. Independent AI reviewer, separate read-only session, at c504fd7: all rows confirmed apart from auth, where the reviewer reported and the owner decided (APR-ENF-043). In total one PASSED, 62 NOT_APPLICABLE. FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
     },
     {
       "item": "U13 Report of applicable rules attached",
