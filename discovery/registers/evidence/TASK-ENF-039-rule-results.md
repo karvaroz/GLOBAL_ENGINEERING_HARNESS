@@ -4,7 +4,7 @@ This is the results file of the task for the change in this repository: records,
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-039-rule-report.md) was made at commit `4a6fc28`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-039-rule-report.md) was made at commit `2f21e13`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation --trigger assessment
 
@@ -37,7 +37,7 @@ The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR
 | SEC-AUTHZ-001 | PASSED | Review and test: the only table refuses every operation |
 | SEC-AUTHZ-002 | NOT_APPLICABLE | The interface shows no restriction |
 | SEC-AUTHZ-004 | BLOCKED | Test passed: no access to rows of other people. There is no matrix of roles and permissions to test against (QA-PERM-001); each project writes one with its first role |
-| SEC-AUTHZ-005 | BLOCKED | Review and test passed. It waits for the decision of the owner on the whole group |
+| SEC-AUTHZ-005 | BLOCKED | Review and test passed. The owner has accepted the results for these records only, not the access design of the starter |
 | SEC-AUTHZ-006 | NOT_RUN | Database tests passed for rights, row-level security and, since the fix of FND-002, new functions. No test shows that a role cannot raise its own rights, and encrypted connections need a hosted project |
 | SEC-LOG-002 | NOT_RUN | No test shows that sign-ins at the sign-in service and refused permissions are logged. The application itself has no security event yet |
 | SEC-ABUSE-001 | NOT_RUN | No test of request limits. The application sets none |
@@ -57,11 +57,11 @@ The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR
 |---|---|---|
 | `assessment` | The audit is about the starter, and its answers are records there. This change builds no application or workflow | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003 |
 | `api` | A proposed rule text about endpoints. No endpoint is added or changed | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-014 |
-| `personal-data` | Words in a record and in the data of the trial. The trial used invented data | LEGAL-DOC-001, PRIV-DATA-001 |
+| `personal-data` | Words in records and in the data of the trial. The trial used invented data | LEGAL-DOC-001, PRIV-DATA-001 |
 | `new-behaviour` | Declared for the type of the task. This repository gets no new behaviour; the fixes are in the starter | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | Raised by the decision log. No new trust boundary, and no decision that needs an ADR | None besides the sign-in rules above |
 | `money` | Words in the data of the trial and in the plan. Nothing is sold, billed or paid | SEC-BIZ-001 |
-| `planning` | One task record and one line of the plan change. No new plan | PLAN-007 |
+| `planning` | Two task records and one line of the plan change. No new plan | PLAN-007 |
 | Trigger not raised | That is the reason | The 26 rules that the report lists under "Trigger not raised" |
 
 ## Open
@@ -71,4 +71,4 @@ The owner decided on 2026-12-31 that the sign-in rules apply to this change (APR
 - **BLOCKED (2):** SEC-AUTHZ-004, SEC-AUTHZ-005.
 - **NOT_APPLICABLE:** 2 sign-in rules, and the rules of the section "Does not apply".
 
-These results are due before the task is done. TASK-ENF-039 therefore stays IN_REVIEW and does not become VERIFIED while they are open. The owner decides on the sign-in group after the report of the reviewer (GOV-DOD-007), before the merge.
+These results are due before the task is done. TASK-ENF-039 therefore stays IN_REVIEW and does not become VERIFIED while they are open. The owner accepted them as a group for the merge of these records, after the report of the reviewer (GOV-DOD-007, APR-ENF-038).

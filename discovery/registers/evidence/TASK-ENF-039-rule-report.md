@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `fe3811a1e4d9` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `9772b73cfc75` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 14 changed files.
 
 ## Technologies
 
@@ -27,8 +27,8 @@ A trigger decides which rules apply.
 | `every-run` | every run |
 | `every-change` | any changed file |
 | `api` | `discovery/public-endpoint-rule-pack.md` |
-| `auth` | `discovery/registers/evidence/TASK-ENF-039-trial-data.json`:2103 |
-| `personal-data` | `discovery/registers/approvals/APR-ENF-031.json`:9, `discovery/registers/evidence/TASK-ENF-039-trial-data.json`:2093 |
+| `auth` | `discovery/registers/approvals/APR-ENF-039.json`:9, `discovery/registers/evidence/TASK-ENF-039-trial-data.json`:2103 |
+| `personal-data` | `discovery/registers/approvals/APR-ENF-031.json`:9, `discovery/registers/evidence/TASK-ENF-039-trial-data.json`:2093, `discovery/registers/tasks/TASK-ENF-041.json`:3 |
 | `stack:php` | `kb/tools/output-fixtures/good/src/orders.php` |
 | `stack:github-actions` | `.github/workflows/kb-check.yml` |
 | `stack:claude-code` | `.claude/skills/grilling/LICENSE-upstream`, `.claude/skills/grilling/SKILL.md`, `.claude/skills/harness-review/SKILL.md` and 1 more |
@@ -36,7 +36,7 @@ A trigger decides which rules apply.
 | `significant-decision` | `discovery/decision-log.md` |
 | `several-languages` | `kb/tools/fixtures/conventions/valid-several-languages.json`:19 |
 | `money` | `discovery/registers/evidence/TASK-ENF-039-trial-data.json`:2335, `docs/engineering/implementation-plan.md` |
-| `planning` | `discovery/registers/tasks/TASK-ENF-039.json`, `docs/engineering/implementation-plan.md` |
+| `planning` | `discovery/registers/tasks/TASK-ENF-039.json`, `discovery/registers/tasks/TASK-ENF-041.json`, `docs/engineering/implementation-plan.md` |
 
 **Not raised.** Confirm that each one really does not apply. If one does, run the report again with `--trigger`.
 
@@ -77,9 +77,10 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 5 files. A person must say which triggers they need, if any.
+No pattern matches 6 files. A person must say which triggers they need, if any.
 
 - `discovery/registers/approvals/APR-ENF-034.json`
+- `discovery/registers/approvals/APR-ENF-038.json`
 - `discovery/registers/evidence/TASK-ENF-039-rule-report.md`
 - `discovery/registers/evidence/TASK-ENF-039-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-039-trial.md`
@@ -95,11 +96,14 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/public-endpoint-rule-pack.md` | api |
 | `discovery/registers/approvals/APR-ENF-031.json` | personal-data |
 | `discovery/registers/approvals/APR-ENF-034.json` | **none** |
+| `discovery/registers/approvals/APR-ENF-038.json` | **none** |
+| `discovery/registers/approvals/APR-ENF-039.json` | auth |
 | `discovery/registers/evidence/TASK-ENF-039-rule-report.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-039-rule-results.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-039-trial-data.json` | personal-data, auth, money |
 | `discovery/registers/evidence/TASK-ENF-039-trial.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-039.json` | planning, removal |
+| `discovery/registers/tasks/TASK-ENF-041.json` | personal-data, planning |
 | `docs/engineering/implementation-plan.md` | money, planning, removal |
 | `docs/qa/requirements-traceability.md` | removal |
 
@@ -118,7 +122,7 @@ None.
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
 | `assessment` | declared | declared | REL-DEPLOY-003, ARC-DES-001, ARC-DES-008, CICD-PIPE-008, CICD-PIPE-009, CQ-QUAL-001, CQ-QUAL-003, SEC-BASE-011 |
 | `api` | yes | `discovery/public-endpoint-rule-pack.md` | SEC-AUTHN-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-LOG-002, SEC-ERR-001, SEC-ABUSE-001, SEC-BIZ-001, SEC-BASE-003, SEC-BASE-005, SEC-BASE-011, SEC-BASE-014, SEC-BASE-016, SEC-TM-003 |
-| `auth` | yes; only the owner can rule it out | `discovery/registers/evidence/TASK-ENF-039-trial-data.json`:2103 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | yes; only the owner can rule it out | `discovery/registers/approvals/APR-ENF-039.json`:9 | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `personal-data` | yes | `discovery/registers/approvals/APR-ENF-031.json`:9 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `new-behaviour` | declared | declared | REQ-ENG-003, SEC-BIZ-001 |
 | `significant-decision` | yes | `discovery/decision-log.md` | SEC-TM-003 |
