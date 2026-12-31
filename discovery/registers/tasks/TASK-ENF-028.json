@@ -108,7 +108,77 @@
   }
  ],
  "reviewers": [
-  "independent AI reviewer in a separate read-only session (review of 2026-12-31 at 6f523b9)"
+  "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 6f523b9 and 93ca79a)"
  ],
- "review_outcome": "APPROVE"
+ "review_outcome": "APPROVE",
+ "dod": [
+  {
+   "item": "U1 Acceptance criteria met with evidence",
+   "status": "MET",
+   "note": "Independent AI reviewer, separate read-only session, at 6f523b9: every criterion met; F15 and the known gaps of D-140 were refused in the first round and are met now. F17 is stored as possible before the gateway"
+  },
+  {
+   "item": "U2 Linked (GOV-TRC-003)",
+   "status": "MET",
+   "note": "requirement_ids; APR-ENF-027, 049 and 050; DESIGN-ENF-003 section 4; D-151"
+  },
+  {
+   "item": "U3 Reviewed by someone else",
+   "status": "MET",
+   "note": "Independent AI reviewer, separate read-only session, at 6f523b9 (code) and 93ca79a (records): general pass approve, security pass approve, after two rounds with changes requested"
+  },
+  {
+   "item": "U4 Verified by someone else",
+   "status": "MET",
+   "note": "Independent AI reviewer, separate read-only session, at 6f523b9: own runs of the complete self-test, own attacks, own planted faults, and the rule report"
+  },
+  {
+   "item": "U5 Tests and checks pass",
+   "status": "MET",
+   "note": "The author ran kb_check.py on the code of 6f523b9: 28 pass, 0 fail, 3 warn. The merge waits for kb-check and GitGuardian on the head commit of pull request 44 (APR-ENF-050)"
+  },
+  {
+   "item": "U6 No functionality lost",
+   "status": "MET",
+   "note": "Independent AI reviewer, separate read-only session, at 61aeeb0 and 6f523b9: without the option the command works as before, apart from what D-151 names"
+  },
+  {
+   "item": "U7 Nothing suppressed or weakened",
+   "status": "MET",
+   "note": "No check, test or rule is weakened. Independent AI reviewer, separate read-only session, at 6f523b9: the existing case that was changed (e22_exposed_secret) asks for more than before"
+  },
+  {
+   "item": "U8 No secrets or personal data",
+   "status": "MET",
+   "note": "Gitleaks finds nothing. The key in the self-test is made up. The only personal name is the approver's, in dated records"
+  },
+  {
+   "item": "U9 Documentation updated",
+   "status": "MET",
+   "note": "K100, the first text of rule_verdict.py and run_checks.py, implementation plan and requirements table"
+  },
+  {
+   "item": "U10 Registers updated",
+   "status": "MET",
+   "note": "D-151; APR-ENF-049 and 050; this record; evidence files"
+  },
+  {
+   "item": "U11 Limitations reported",
+   "status": "MET",
+   "note": "D-151, row \"Known limits\"; the first text of rule_verdict.py"
+  },
+  {
+   "item": "U12 Marked rules have a result",
+   "status": "MET",
+   "note": "Results file: discovery/registers/evidence/TASK-ENF-028-rule-results.md. Independent AI reviewer, separate read-only session, at 6f523b9: all results confirmed: 5 PASSED, 2 analysed, 56 NOT_APPLICABLE; auth was ruled out by the owner (APR-ENF-050). FAILED, NOT_RUN, BLOCKED, INCONCLUSIVE, PROOF_NOT_AVAILABLE or due later: none"
+  },
+  {
+   "item": "U13 Report of applicable rules attached",
+   "status": "MET",
+   "note": "Report: discovery/registers/evidence/TASK-ENF-028-rule-report.md. Independent AI reviewer, separate read-only session, at 6f523b9: reproduced; its open points are answered in the results file"
+  }
+ ],
+ "evidence_level": "VERIFIED_LOCAL",
+ "verification_outcome": "VERIFIED",
+ "reviewer": "independent AI reviewer in a separate read-only session (reviews of 2026-12-31 at 6f523b9 and 93ca79a)"
 }
