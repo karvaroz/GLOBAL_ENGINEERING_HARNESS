@@ -16,7 +16,8 @@
   "discovery/decision-log.md",
   "discovery/registers/tasks/TASK-ENF-041.json",
   "discovery/registers/evidence/TASK-ENF-041-rule-report.md",
-  "discovery/registers/evidence/TASK-ENF-041-rule-results.md"
+  "discovery/registers/evidence/TASK-ENF-041-rule-results.md",
+  "discovery/registers/approvals/APR-ENF-040.json"
  ],
  "proposed_solution": "Put the text of discovery/public-endpoint-rule-pack.md (H1) word for word into SEC-NEXT-001, after \"Each appears in the API contract (K083).\" It starts after pull request 38 is merged, because that brings the text to main.",
  "deliverables": [
@@ -46,7 +47,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-041-rule-report.md, made at cae45a4",
    "environment": "local",
-   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-041-rule-results.md"
+   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-041-rule-results.md. 62 rules are NOT_APPLICABLE, none is failed or not run"
   }
  ]
 }

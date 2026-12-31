@@ -2727,5 +2727,6 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Rule | SEC-NEXT-001 has the approved text, word for word. A Route Handler with a constant answer may skip sign-in, permission check and input schema when every condition holds and a test shows the exact answer. No other rule text changes |
 | Who is affected | Next.js projects. No project is connected today. The `/health` address of the starter still needs its entry in the API contract (TASK-START-011) and the test |
 | Not covered | Sign-in, sign-up and incoming webhooks, which read input |
+| Left for later | QA-NEXT-001, the verification of SEC-NEXT-001 and the architecture row of K065 do not mention the exception; a harness note records it |
 | Evidence basis (AI-INSTR-004) | `observed`: the assessment of the starter found the conflict with OBS-MON-001 (D-146). No trial ran |
 | Version | K065 2.0.0 (MAJOR: an obligation changes) |
