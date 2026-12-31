@@ -1,0 +1,42 @@
+{
+  "id": "TASK-ENF-036",
+  "title": "Triage the dependency checks in two projects",
+  "objective": "The rate of false alarms is known",
+  "type": "AUDIT",
+  "domain": "SEC-SUPPLY",
+  "priority": "P2",
+  "priority_rationale": "First condition of K100 for blocking.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-038"
+  ],
+  "depends_on": [
+    "TASK-ENF-031"
+  ],
+  "affected_files": [
+    "discovery/registers/evidence/TASK-ENF-036-triage.md"
+  ],
+  "proposed_solution": "Run CHK-DEPS-VULN, CHK-LOCKFILE, CHK-NEW-DEP-JUSTIFIED and CHK-LICENSE in the starter and in a second project that the owner names. Triage every result as true, false or unclear, with counts (GOV-EVID-011). Private projects are not named in this repository. Read-only.",
+  "deliverables": [
+    "Triage record with counts"
+  ],
+  "acceptance_criteria": [
+    "Every result has an answer",
+    "The counts of the earlier pilots are included and kept apart",
+    "The owner confirms the triage"
+  ],
+  "tests": [
+    "A second count of the results"
+  ],
+  "risks": [
+    "Few results give a weak rate; the record says so"
+  ],
+  "regression_risk": "None: read-only",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (4a, needs the name of the second project)"
+}

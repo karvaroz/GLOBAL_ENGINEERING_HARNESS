@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-027",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "DESIGN-ENF-003"
+  ],
+  "granted_at": "2026-12-30T16:57:10-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session of 2026-12-30 (worktree dreamy-elbakyan-ec2342). Approving words: \"Approve the design\", with the line \"Accept P1–P7 as recommended and risks R4–R6, until 31 Jan 2027; plan only, no building\", in answer to \"How should I proceed with design DESIGN-ENF-003?\". granted_at is the system clock when this record was written, because the message time was not available. Covers design revision 3 as a direction with decisions P1 to P7 as recommended, requirements REQ-ENF-027 to 038 without 035, the threat model with ASVS level L2 as part of the design set, residual risks R4 to R6, ADR-006, and planning packages 1 to 4. P7 is accepted in principle: the exact rule texts need their own approval. Allows no building, no installation of programs, no rule change, no change to a check's mode or an area, no new or published repository, no GitHub setting, no access to production, no spending and no start of a gateway phase. The approver was told that the reviewer had not rechecked the last fixes in revision 3."
+}

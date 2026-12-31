@@ -1,0 +1,62 @@
+{
+  "id": "TASK-ENF-035",
+  "title": "Steps for release verification",
+  "objective": "A request to release is routed to one procedure",
+  "type": "DOCS",
+  "domain": "REL",
+  "priority": "P2",
+  "priority_rationale": "The commands work without it; the route is missing.",
+  "complexity": "MEDIUM",
+  "effort": "M",
+  "requirement_ids": [
+    "REQ-ENF-034",
+    "REQ-ENF-037"
+  ],
+  "depends_on": [
+    "TASK-ENF-034",
+    "TASK-ENF-031"
+  ],
+  "affected_files": [
+    "kb/05-playbooks/work-routing.md",
+    "kb/00-meta/catalog.json",
+    "kb/policy/playbook-criteria.csv",
+    "kb/policy/rule-index.json",
+    "README.md",
+    "dist/adapters/",
+    "discovery/release-verification-pack.md",
+    "kb/05-playbooks/greenfield-product-engineering.md",
+    "kb/06-schemas/report-templates.md",
+    "kb/05-playbooks/release-verification.md",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "First a proposal for the owner: extend stage 8 of K119 and its route in K084 (preferred, GOV-PRIN-008), or a separate playbook with the reason why stage 8 is not enough. Then build the option that the owner approves. release-verification.md is created only if the owner chooses the separate playbook. No rule text is repeated or added. One release of the starter to staging is the trial.",
+  "deliverables": [
+    "Proposal, then the chosen change of the playbook and route",
+    "Trial record"
+  ],
+  "acceptance_criteria": [
+    "The owner has approved the texts",
+    "Each completion criterion names the rule or record that proves it",
+    "kb_check.py passes",
+    "One release to staging went through all steps"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Independent review",
+    "Trial on staging, under an authorization that names the environment (GOV-AUTH-003)"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Since D-139, stage 8 of K119 (greenfield-product-engineering) and the route in K084 already prepare a release, with the report K099 T15. A second playbook would duplicate them (GOV-PRIN-008): the proposal of this task first shows the owner how to extend stage 8 instead",
+    "The staging environment does not exist yet for the starter (not checked)"
+  ],
+  "regression_risk": "Low",
+  "work_status": "NOT_STARTED",
+  "design_approval_id": "APR-ENF-027",
+  "owner": "implementing agent",
+  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "interface_change": "NONE",
+  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (3c)"
+}
