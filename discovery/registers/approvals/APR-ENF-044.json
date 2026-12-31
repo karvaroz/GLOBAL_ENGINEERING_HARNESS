@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-044",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-042"
+  ],
+  "granted_at": "2026-12-31T10:48:02-05:00",
+  "expires_at": "2026-12-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session (worktree enf-009-rule-map-bc8c01) on 2026-12-31. Approving words: \"Yes, merge it\", in answer to \"Squash-merge pull request 41 into main once the review and all checks pass (single use)?\". The message with the question said that this record is added first and one sentence in the records is corrected, that the reviewer confirms that commit and the checks run again, and that, if main moves and only record numbers clash, the session renumbers and has it reviewed again; for anything bigger it comes back to the owner. Single use. granted_at is the system clock when this record was written, because the message time was not available."
+}

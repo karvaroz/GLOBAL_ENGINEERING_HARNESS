@@ -60,11 +60,14 @@
     "Naming a test case for each rule is much work; start with the marked rules"
   ],
   "regression_risk": "Low: a new program that nothing calls. kb_check.py runs one more self-test (about 6 seconds)",
-  "work_status": "IN_PROGRESS",
+  "work_status": "IN_REVIEW",
   "design_approval_id": "APR-ENF-027",
   "owner": "implementing agent",
-  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "author": "design session 2026-12-31 (dreamy-elbakyan-ec2342)",
   "interface_change": "NONE",
   "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2b)",
-  "approval_id": "APR-ENF-041"
+  "approval_id": "APR-ENF-041",
+  "authors": [
+    "design session 2026-12-31 (dreamy-elbakyan-ec2342)"
+  ]
 }

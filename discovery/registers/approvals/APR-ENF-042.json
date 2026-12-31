@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-042",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-042"
+  ],
+  "granted_at": "2026-12-31T10:18:44-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session (worktree enf-009-rule-map-bc8c01) on 2026-12-31. Approving words: \"Approve all three\", in answer to \"Approve the texts G1, G2 and G3, valid until 31 January 2027?\". granted_at is the system clock when this record was written, because the message time was not available. Covers the texts G1, G2 and G3 of discovery/connect-gaps-pack.md word for word (SHA-256 of its section 3 as in commit bce3022: 360eef5dd385c4b30820a63c7b64e3a7455b192cf0054acd46b4096df0386145) and putting them into GOV-EXC-008, GOV-DOD-010 and TASK-ENF-028. Not covered: a pull request, the merge, any other rule text, a change to a program, building TASK-ENF-028, the acceptances for the entries of the starter, and connecting or publishing the starter."
+}

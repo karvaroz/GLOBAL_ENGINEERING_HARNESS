@@ -6,12 +6,12 @@ domains: [GOV, GOV-DOD]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 7.0.0
+version: 8.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-31
 depends_on: [K011, K012, K013, K016]
 related: [K024, K025, K045, K015, K017]
-sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-134, decision-log D-142, decision-log D-145]
+sources: [C063, D05 §4, D05 §11, discovery/missing-coverage.md GAP-DOD, decision-log D-109, decision-log D-122, decision-log D-124, decision-log D-125, decision-log D-130, decision-log D-134, decision-log D-142, decision-log D-145, decision-log D-148]
 supersedes: []
 ---
 
@@ -227,7 +227,7 @@ In a connected project, the results of the rules decide whether a change may be 
 - **Several parts.** The worst part decides, in this order: FAILED; an unconfirmed proposal; NOT_RUN, BLOCKED or INCONCLUSIVE; PROOF_NOT_AVAILABLE; DEVIATION_RECORDED; PASSED. Only a confirmed NOT_APPLICABLE part is left out of this order. A later answer of the same check or person replaces its earlier one, except FAILED (GOV-DOD-011), and an answer of a reviewer replaces the author's proposal. When the remaining answers for a part differ, the worst counts.
 - **Waiver and baseline.** A valid waiver (K015), or an entry of the baseline that the change does not touch (GOV-EXC-008), lifts only the breach in its own scope. Everything else still counts.
 - **Sign-in and legal.** When a decided rule applies through the `auth` or `legal` facet and its proof includes a review, the reviewer reports and the owner decides, as in GOV-DOD-007, whether or not a proof exists. Leaving out all rules of such a facet one by one is the same as ruling out the facet.
-- **Findings of a check that only reports.** For each finding that is new, or that is in a file that the change adds or alters and has no answer yet, a reviewer who is not the author says whether it is a breach. A breach is FAILED. Until each has an answer, the change is not merged.
+- **Findings of a check that only reports.** For each finding that is new, or that is in a file that the change adds or alters and has no answer yet, a reviewer who is not the author says whether it is a breach. The answer is one of three, with its reason: it is a breach (FAILED); it is none (PASSED); or the rule does not apply (NOT_APPLICABLE, given for each rule that the rule map links to the check and that applies to the change or project; "Confirmed" as described above; for a rule that applies through `auth` or `legal`, the owner confirms it too). When the remaining answers to a finding differ, the worst counts. An open breach of the same finding ends only as GOV-DOD-011 describes. Until each has an answer, the change is not merged.
 - **Work that may go first.** Work that GOV-EXC-008 allows before other work, or while a secret is exposed or authorization is missing, is stopped by breaches that the change itself adds, and not by the old ones.
 - **When it is due.** Results due before work starts, before design approval, during the run or before done are needed for the merge. So are those due before a report is accepted, when the change contains that report. Results due before a release, on a schedule or before an incident closes are listed as due later. A known breach stops the merge whenever it is due. The same table decides whether a later step, for example a release, may happen, with the results due at that step.
 - **Also needed for a merge:** a valid approval that covers every changed file, apart from the result records of GOV-DOD-011 (GOV-AUTH-004); an independent review with the outcome APPROVE that covers the application files as they are now (GOV-AUTH-011, CQ-REVIEW-008); an answer to every open point of the report of applicable rules (GOV-DOD-009); when the change adds, alters or removes the check plan (GOV-DOD-011), the owner's approval of that change to the plan, as "Check plan" in GOV-DOD-011 describes it; and, for each watched file that the change adds, alters or removes, the answer of a reviewer who is not the author, for that file as it is now, that this hides no failure and weakens no test or check. Watched files are the check plan, the tests and their configuration, the scripts that the plan runs, and the workflow that runs the checks. The command lists them. When it is unclear whether a file is watched, it is.
