@@ -115,7 +115,7 @@ Confirmed by the owner with the design on 2026-12-30 (APR-ENF-027), except REQ-E
 | ID | Planned in (TASK-ENF-) | Still missing after these tasks |
 |---|---|---|
 | REQ-ENF-027 | 027, 031 | Projects other than the starter. Defect found with TASK-ENF-027, conflicting: section 4 of the design asks for an approver who is no author for every plan, GOV-DOD-011 only for a plan that the change alters. The program follows the design, which is stricter; the text is for the owner to decide |
-| REQ-ENF-028 | 025, 026 (texts applied, D-144), 040 (exception for the first status), 042 and 043 (known problems that a check cannot show), 028, 031 | The command itself, until 028. Forged outcomes of the first job (R4) |
+| REQ-ENF-028 | 025, 026 (texts applied, D-144), 040 (exception for the first status), 042 and 043 (known problems that a check cannot show), 028, 031 | Forged outcomes of the first job (R4). Until 029 and 031 no workflow hands over a folder, so every real output is a preview |
 | REQ-ENF-029, 030, 031 | 021; 022; 023 | Blocking, after K100's procedure |
 | REQ-ENF-032 | 024 | A real boundary: the gateway |
 | REQ-ENF-033 | 029, 030, 031, 032 | Projects other than the starter |

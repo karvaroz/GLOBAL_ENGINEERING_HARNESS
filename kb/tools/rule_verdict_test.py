@@ -115,7 +115,8 @@ def waiver(rule):
 
 
 def status_output(commit, status, entries):
-    return {**dict.fromkeys(rv.OUTPUT, []), 'format': rv.FORMAT, 'commit': commit, 'project': {'status': status, 'date': '2026-12-29', 'baseline_entries': entries}}
+    return {**dict.fromkeys(rv.OUTPUT, []), 'format': rv.FORMAT, 'preview': False, 'run': {'sha256': 'a' * 64}, 'base': None, 'commit': commit,
+            'project': {'status': status, 'preview': False, 'date': '2026-12-29', 'baseline_entries': entries}}
 
 
 def connected_project(folder, harness):
@@ -167,8 +168,9 @@ def answer_all(p):
     for r in o['reasons']:
         if r['why'] == 'a finding has no answer' and ' in ' not in r['record']:  # one of a stored record stays open
             check, h = r['record'].split()
-            rule = next(i for i, x in sorted(p.harness.rules.items()) if check in x['checks'])
-            review.append((rule, p.harness.proofs(rule)[0], 'PASSED', {'finding': {'check': check, 'place': (r['files'] or ['records'])[0], 'context_hash': h}}))
+            linked = [i for i, x in sorted(p.harness.rules.items()) if check in x['checks']]
+            for rule in [i for i in linked if i in {x['rule'] for x in o['results']}] or linked[:1]:  # each rule that the change raises needs its own answer
+                review.append((rule, p.harness.proofs(rule)[0], 'PASSED', {'finding': {'check': check, 'place': (r['files'] or ['records'])[0], 'context_hash': h}}))
     review += [(r, 'independent review', 'PASSED', {}) for r in ('GOV-AUTH-011', 'GOV-DOD-009') if (r, 'independent review') not in {x[:2] for x in review}]
     files = {}
     for (kind, check), entries in by.items():
@@ -803,7 +805,7 @@ def never_fully_verified(c):
     o = c.verdict(p, 'everything answered', 0)
     c.expect('a rule is still open, so this case shows nothing', not o['project']['open_rules'], o['project']['open_rules'])
     c.expect('the project is fully verified', o['project']['status'] == 'PARTLY_ENFORCED')
-    c.expect('the output says fully verified', '## The project: PARTLY_ENFORCED' in rv.render(o) and 'FULLY_VERIFIED is not possible' in rv.render(o))
+    c.expect('the output says fully verified', '## The project (preview, not a status): PARTLY_ENFORCED' in rv.render(o) and 'FULLY_VERIFIED is not possible' in rv.render(o))
 
 
 @case
@@ -2044,7 +2046,7 @@ def baseline_check_not_built(c):
         proof = old_breach(p, rule)
         change_and_answer(p, WORD)
         p.commit(proof | approval('APR-004', [OLD_TASK], 'BSL-1') | p.edit(BASE, lambda b: b['entries'].append(entry(at, rule))))
-        c.verdict(p, 'a breach of a rule with one check that is built', 1, 'a check for this rule exists, so a run has to show the breach')
+        c.verdict(p, 'a breach of a rule with one check that is built', 1, 'the answer does not say why it cannot show the breach')
     c.expect('no rule has a built and an unbuilt check', rule)
 
 
@@ -2194,6 +2196,8 @@ def baseline_found_by_a_check(c):
     p, at = old_project(c, rule=rule, record=run, **by)
     change_and_answer(p, {OLD: 'x\n' + OLD_CODE})
     c.verdict(p, 'a check found the old breach', 0)
+    o = in_run(c, p, 'a check found the old breach, with the folder of a run', 1)  # the old file raises rules that need a test
+    c.expect('with the folder of a run, the entry does not count any more', 'RES-old' not in {x['record'] for x in o['records_not_counted']} and not any(rule in (r['rule'], 'GOV-EXC-008') or 'baseline' in r['why'] for r in o['reasons']), o['reasons'])
     p.commit(p.result('RES-now', 'check', [(rule, proof, 'FAILED', {'finding': {**finding, 'place': f'{OLD}:16'}})], check='CHK-SUPPRESSION-WAIVER'))
     c.verdict(p, 'the same check finds it one line lower', 0)
     q = p.copy(p.root + 'other')
@@ -2272,6 +2276,595 @@ def baseline_places(c):
     c.expect('a finding whose hash is for another line', places(OLD, finding={**finding, 'place': f'{OLD}:14'}) is None)
 
 
+# ---------- the same run (GOV-DOD-011, DESIGN-ENF-003 section 4): F8 to F27 ----------
+
+TEST_FILE, TC, TESTED = 'tests/page.test.ts', 'TC-1', 'SEC-BASE-003'  # decided, raised by `delivery`, and its other part is answered by a reviewer
+PROVES = (TESTED, 'SEC-LOG-002', 'SEC-BIZ-001')  # the last two because the word "plan" in the name of the check plan raises `money`
+NO_RUN = 'a stored run does not count, only a check or test of the same run'
+THE_TEST = {'test_case': TC, 'name': 'refuses a visitor'}
+
+
+def check_plan(rules=PROVES, **more):
+    return {'entries': [{'id': 'unit', 'command': ['npx', 'vitest', 'run'], 'report': 'build/junit.xml', 'stage': 'change', 'environment': 'local', 'time_limit': 60, 'variables': ['PATH'],
+                         'tests': [THE_TEST], 'proves': [{'rule_id': r, 'test_case': TC} for r in rules], **more}]}
+
+
+def plan_approval(plan, name='APR-009', **more):
+    return approval(name, more.pop('scope', [TASK]), more.pop('conditions', f'The plan.\ncheck-plan sha256:{files_hash(plan)}'), end='2099-01-01T00:00:00Z', **more)
+
+
+def hash_of(p, path):
+    return p.hashes().get(path) or (files_hash(p.files[path]) if path in p.files else rv.DELETED)
+
+
+def confirms(p, rule=TESTED, files=(APP,), name='RES-shows', test=None, **more):
+    """A reviewer says that the test shows the rule in these files."""
+    test = {**THE_TEST, 'path': TEST_FILE, 'sha256': hash_of(p, TEST_FILE), **(test or {})}
+    return p.result(name, 'review', [(r, 'executed test', 'PASSED', {'test': test}) for r in ([rule] if isinstance(rule, str) else rule)],
+                    **{'covers': {'files': [{'path': f, 'sha256': hash_of(p, f)} for f in files]} if files else None, **more})
+
+
+def looked_at(p, files, name='RES-watched', **more):
+    covers = {'files': [{'path': f, 'sha256': hash_of(p, f)} for f in files]}
+    return p.result(name, 'review', [('GOV-DOD-010', REVIEW, 'PASSED', {'watched': True, 'covers': covers})], **more)
+
+
+class Folder:
+    """The folder of a run for the commit that is checked out. `edit` changes run.json of a job before it is written; False leaves the job out."""
+
+    def __init__(self, p, base='main', test='PASSED', checks=None, project=None, harness=None, plan=None, started='2026-12-30T11:00:00Z'):
+        self.root = f'{p.root}-run-{len(os.listdir(os.path.dirname(p.root)))}'
+        text = {'project': b'it ran\n', 'checks': b'no finding\n'}
+        out = lambda job: {'file': 'output/1.txt', 'sha256': hashlib.sha256(text[job]).hexdigest(), 'cut': False}
+        head = {'format': 'check-run-1', 'commit': p.git('rev-parse', 'HEAD'), **({'base': p.git('merge-base', base, 'HEAD')} if base else {}), 'started_at': started, 'ended_at': started}
+        body = plan or p.files.get(rv.PLAN)
+        used = {'counts': 'this change' if body else 'none', 'reason': 'x', 'stops_the_change': False, 'problems': [], **({'sha256': files_hash(body), 'approval_id': 'APR-009'} if body else {})}
+        entries = [{'id': 'unit', 'counts': True, 'environment': 'local', 'result': 'FAILED' if test == 'FAILED' else 'PASSED', 'reason': '', 'exit_code': 1 if test == 'FAILED' else 0, 'seconds': 1, 'output': out('project'),
+                    'tests': [{'test_case': TC, 'result': test, 'reason': ''}]}] if body else []
+        jobs = {'project': (project, {**head, 'stage': 'change', 'plan': used, 'entries': entries}),
+                'checks': (harness, {**head, 'checks': [{'check': k, 'result': r, 'reason': 'x', 'exit_code': 0, 'output': out('checks'), **m} for k, r, m in [(k, *(v if isinstance(v, tuple) else (v, {}))) for k, v in (checks or {}).items()]]})}
+        for job, (edit, run) in jobs.items():
+            if edit is False:
+                continue
+            self.write(f'{job}/output/1.txt', text[job])
+            if callable(edit):
+                run = edit(run) or run
+            self.write(f'{job}/run.json', run if isinstance(run, bytes) else json.dumps(run).encode())
+
+    def write(self, rel, data):
+        path = os.path.join(self.root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'wb') as f:
+            f.write(data)
+
+
+def in_run(c, p, what, code, reason=None, rule=None, base='main', now=NOW, folder=None, tasks=(), **more):
+    folder = folder or Folder(p, base, **more)
+    return c.verdict(p, what, code, reason, rule, base=base, now=now, tasks=tasks, run=(folder.root, 'run/1'))
+
+
+def tested_change(c, files=None, plan=None, main=None, more=None):
+    """A change that may be merged with its run: a tested rule, an approved plan, a test, and the answers of a reviewer."""
+    p, plan = c.empty(), plan or check_plan()
+    if main:
+        p.git('checkout', '-q', 'main')
+        p.commit(main)
+        p.git('checkout', '-q', '-B', 'work')
+    new = files or {**WORD, TEST_FILE: 'test 1\n', rv.PLAN: plan, **plan_approval(plan)}
+    add_change(p, new, ('delivery',), affected_files=['src/', 'docs/', 'tests/', 'lib/', 'package.json', '.github/', 'scripts/'], **(more or {}))
+    answer_all(p)
+    mine = [f for f in new if new[f] is not None and p.hashes().get(f)]
+    look = [f for f in new if f in (TEST_FILE, rv.PLAN)]
+    p.commit(confirms(p, PROVES, mine) | (looked_at(p, look) if look else {}))
+    return p
+
+
+def state_of(o, rule, proof='executed test', part='results'):
+    rows = o.get('project', {}).get('results', []) if part == 'project' else o.get(part, [])
+    return next(((x['state'], x['from']) for x in rows if (x['rule'], x['proof']) == (rule, proof)), ('NOT_RUN', []))
+
+
+@case
+def run_of_a_change(c):
+    """A change with its run may be merged, and what the run says replaces what is stored (F8, F9)."""
+    p = tested_change(c)
+    o = in_run(c, p, 'the good change with its run', 0)
+    c.expect('the result does not come from the test case', state_of(o, TESTED) == ('PASSED', [TC]), o.get('results'))
+    c.expect('it is called a preview', o.get('preview') is False and o['project']['preview'] is True and 'This is a preview' not in rv.render(o))
+    c.expect('the run is not named', o['run']['name'] == 'run/1' and len(o['run']['sha256']) == 64 and o['run']['plan']['approval_id'] == 'APR-009' and 'Run `run/1`' in rv.render(o), o['run'])
+    c.expect('the watched files are not listed', o['watched'] == [rv.PLAN, TEST_FILE], o['watched'])
+    c.expect('the end of the run is not the end of the result', o['project']['valid_until'] == '2027-01-06', o['project']['valid_until'])
+    c.expect('the stored pass is not listed as one that does not count', any(x['why'] == NO_RUN for x in o['records_not_counted']), o['records_not_counted'])
+    o = c.verdict(p, 'the same change without the folder', 0)
+    c.expect('F8: no preview without the folder', o['preview'] is True and o['run'] is None and 'This is a preview' in rv.render(o))
+    # F8: typed passes
+    in_run(c, p, 'F8: a stored pass, and the test is skipped', 1, 'NOT_RUN', TESTED, test='NOT_RUN')
+    q = p.copy(p.root + 'typed')
+    q.commit(c.without(q, SECRETS, 'automatic check'))
+    q.commit(q.result('RES-typed', 'check', [(SECRETS, 'automatic check', 'PASSED', {})], check='CHK-SECRETS-TREE'))
+    c.verdict(q, 'a typed pass of a check in a preview', 0)
+    in_run(c, q, 'F8: a typed pass of an automatic check', 1, 'NOT_RUN', SECRETS)
+    in_run(c, q, 'the check ran in the job of the harness', 0, checks={'CHK-SECRETS-TREE': 'PASSED'})
+    in_run(c, q, 'the check did not finish', 1, 'NOT_RUN', SECRETS, checks={'CHK-SECRETS-TREE': 'NOT_RUN'})
+    in_run(c, q, 'the check is not clear', 1, 'INCONCLUSIVE', SECRETS, checks={'CHK-SECRETS-TREE': 'INCONCLUSIVE'})
+    in_run(c, q, 'the check found something', 1, 'a finding has no answer', checks={'CHK-SECRETS-TREE': 'FAILED'})
+    in_run(c, q, 'the output of the check is not in the folder', 1, 'INCONCLUSIVE', SECRETS, checks={'CHK-SECRETS-TREE': ('PASSED', {'output': {'file': 'output/2.txt', 'sha256': 'a' * 64, 'cut': False}})})
+    in_run(c, q, 'a check that can block failed', 1, 'a check that can block failed', checks={'CHK-SECRETS-TREE': 'PASSED', 'CHK-SCHEMA-VALID': 'FAILED'})
+    q.commit(q.result('RES-typed', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {})], check='CHK-SECRETS-TREE'))
+    in_run(c, q, 'an older unclear run is replaced by this one', 0, checks={'CHK-SECRETS-TREE': 'PASSED'})
+    # F9: a stored FAILED
+    q = p.copy(p.root + 'failed')
+    q.commit(q.result('RES-bad', 'check', [(SECRETS, 'automatic check', 'FAILED', {})], check='CHK-SECRETS-TREE', time='2026-12-30T09:00:00Z') | q.result('RES-red', 'check', [(TESTED, 'executed test', 'FAILED', {})], check=TC, time='2026-12-30T09:00:00Z'))
+    in_run(c, q, 'F9: a stored FAILED of a check, and no result in this run', 1, 'FAILED', SECRETS)
+    in_run(c, q, 'F9: a stored FAILED of a test that is skipped now', 1, 'FAILED', TESTED, test='NOT_RUN', checks={'CHK-SECRETS-TREE': 'PASSED'})
+    o = in_run(c, q, 'both pass in this run', 0, checks={'CHK-SECRETS-TREE': 'PASSED'})
+    c.expect('the ended breaches are not listed', [x['ended_by'] for x in o['ended_breaches']] == ['CHK-SECRETS-TREE in this run', 'TC-1 in this run'], o['ended_breaches'])
+    in_run(c, q, 'the test failed again', 1, 'FAILED', TESTED, test='FAILED')
+    in_run(c, q, 'the check is not clear in this run', 1, 'FAILED', SECRETS, checks={'CHK-SECRETS-TREE': 'INCONCLUSIVE'})
+    o = in_run(c, p, 'a check that this command runs itself', 0, checks={'CHK-SUPPRESSION-WAIVER': 'PASSED'})
+    c.expect('a pass of it is taken from the folder', o['run']['refused'] == ['CHK-SUPPRESSION-WAIVER'], o['run'])
+    q.commit(q.result('RES-bad', 'review', [(SECRETS, 'automatic check', 'FAILED', {})], who='CHK-SECRETS-TREE', time='2026-12-30T09:00:00Z'))
+    in_run(c, q, 'a check does not end what a reviewer found', 1, 'FAILED', SECRETS, checks={'CHK-SECRETS-TREE': 'PASSED'})
+
+
+@case
+def folder_that_cannot_be_used(c):
+    """A folder that is missing, not complete, too old or for something else gives no pass, and a FAILED in it counts."""
+    p = tested_change(c)
+    says = lambda **more: lambda run: {**run, **more}
+    other = 'a' * 40
+    for label, more, why in (
+            ('for another commit', {'project': says(commit=other)}, 'are for another commit'), ('without a base', {'project': lambda r: r.pop('base') and r}, 'not for this change'), ('for another base', {'project': says(base=other)}, 'not for this change'),
+            ('for a release', {'project': says(stage='release')}, 'another stage'), ('for another plan', {'project': lambda r: r['plan'].update(sha256='b' * 64)}, 'another check plan'), ('for no plan', {'project': lambda r: r['plan'].pop('sha256') and None}, 'another check plan'),
+            ('not JSON', {'project': lambda r: b'{'}, 'cannot be read'), ('a list', {'project': lambda r: b'[]'}, 'cannot be read'), ('a key given twice', {'project': lambda r: json.dumps(r).replace('{', '{"commit": "x", ', 1).encode()}, 'cannot be read'),
+            ('with an unknown field', {'project': says(more=1)}, 'do not follow the format'), ('from the future', {'project': says(started_at='2026-12-30T13:00:00Z', ended_at='2026-12-30T13:00:00Z')}, 'times cannot be right'),
+            ('ended before it began', {'project': says(ended_at='2026-12-30T10:00:00Z')}, 'times cannot be right'), ('eight days old', {'started': '2026-12-22T11:00:00Z'}, 'older than 7 days'), ('without the job', {'project': False}, 'handed over no outcomes'),
+            ('without the outcomes of the harness job', {'harness': lambda r: b' '}, 'cannot be read')):
+        o = in_run(c, p, f'a run {label}', 1, why, 'GOV-DOD-011', **more)
+        if 'harness' not in more:
+            c.expect(f'a run {label}: the test counts', state_of(o, TESTED)[0] == 'NOT_RUN' and any(r['why'] == 'NOT_RUN' and r['rule'] == TESTED for r in o['reasons']), state_of(o, TESTED))
+            c.expect(f'a run {label}: not a preview', o['preview'] is True)
+            if label in ('without a base', 'for a release', 'with an unknown field', 'eight days old', 'for another plan'):
+                in_run(c, p, f'a failed test in a run {label}', 1, 'FAILED', TESTED, test='FAILED', **more)
+    in_run(c, p, 'a run that is seven days old', 0, started='2026-12-23T12:00:00Z')
+    o = in_run(c, p, 'a failed test for another commit', 1, 'NOT_RUN', TESTED, test='FAILED', project=says(commit=other))
+    c.expect('a failed test of another commit counts', state_of(o, TESTED)[0] == 'NOT_RUN')
+    for label, change in (('that does not exist', lambda f: shutil.rmtree(f.root)), ('that is empty', lambda f: (shutil.rmtree(f.root), os.mkdir(f.root))), ('with a link to a file', lambda f: os.symlink('/etc/hostname', os.path.join(f.root, 'x'))),
+                          ('with a link to a folder', lambda f: os.symlink('/etc', os.path.join(f.root, 'x'))), ('with a pipe', lambda f: os.mkfifo(os.path.join(f.root, 'x')))):
+        folder = Folder(p)
+        change(folder)
+        o = in_run(c, p, f'a run folder {label}', 1, 'missing or empty, or cannot be read', folder=folder)
+        c.expect(f'a run folder {label} is no preview', o['preview'] is True and o['run']['sha256'] is None)
+    folder = Folder(p)
+    folder.root = os.path.join(p.root, 'run')
+    c.verdict(p, 'a run folder in the repository', 2, 'must be outside the repository', run=(folder.root, 'run/1'))
+    folder = Folder(p)
+    folder.write('project/output/1.txt', b'something else\n')
+    in_run(c, p, 'the stored output is another one', 1, 'INCONCLUSIVE', TESTED, folder=folder)
+    a, b = Folder(p), Folder(p)
+    b.write('project/more.txt', b'x')
+    one, two = (in_run(c, p, 'x', 0, folder=f)['run']['sha256'] for f in (a, b))
+    c.expect('another folder has the same hash', one != two)
+    in_run(c, p, 'the command failed, though the test passed', 1, 'INCONCLUSIVE', TESTED, project=lambda r: r['entries'][0].update(result='INCONCLUSIVE'))
+    in_run(c, p, 'the test is there twice, once not run', 1, 'NOT_RUN', TESTED, project=lambda r: r['entries'].append({**r['entries'][0], 'tests': [{'test_case': TC, 'result': 'NOT_RUN', 'reason': ''}]}))
+
+
+@case
+def what_test_code_can_write(c):
+    """F16: what the plan does not have is refused and listed. F17: another entry of the plan can be faked before the gateway."""
+    p = tested_change(c)
+    q = p.copy(p.root + 'secrets')
+    q.commit(c.without(q, SECRETS, 'automatic check'))
+    harness = [{'check': 'CHK-SECRETS-TREE', 'result': 'PASSED', 'reason': 'x', 'exit_code': 0}]
+    for label, edit, name in (('a list of harness checks', lambda r: r.update(checks=harness), 'CHK-SECRETS-TREE'), ('an entry named like a harness check', lambda r: r['entries'].append({**r['entries'][0], 'id': 'CHK-SECRETS-TREE', 'tests': []}), 'CHK-SECRETS-TREE'),
+                              ('only harness checks', lambda r: {k: v for k, v in r.items() if k not in ('entries', 'plan', 'stage')} | {'checks': harness}, 'CHK-SECRETS-TREE')):
+        o = in_run(c, q, f'F16: {label}', 1, 'NOT_RUN', SECRETS, project=edit)
+        c.expect(f'F16: {label}: not listed as refused', o['run']['refused'] == [name] and f'Refused, not in the plan or not allowed for its job: `{name}`' in rv.render(o), o['run'])
+        c.expect(f'F16: {label}: the test still counts', state_of(o, TESTED)[0] == 'NOT_RUN')
+    for label, edit, name in (('another test case', lambda r: r['entries'][0]['tests'].append({'test_case': 'TC-2', 'result': 'PASSED', 'reason': ''}), 'unit TC-2'), ('another entry', lambda r: r['entries'].append({**r['entries'][0], 'id': 'more', 'tests': []}), 'more'),
+                              ('the test case under another entry', lambda r: r['entries'].append({**r['entries'][0], 'id': 'more', 'tests': [{'test_case': TC, 'result': 'FAILED', 'reason': ''}]}), 'more')):
+        o = in_run(c, p, f'F16: {label}', 0, project=edit)
+        c.expect(f'F16: {label}: not listed as refused', name in o['run']['refused'], o['run'])
+    o = in_run(c, q, 'a check that does not exist, and the command itself', 1, checks={'CHK-NOT-THERE': 'PASSED', 'CHK-RULE-VERDICT': 'PASSED', 'CHK-WAIVER-DUE': 'PASSED'})
+    c.expect('they are not refused', o['run']['refused'] == ['CHK-NOT-THERE', 'CHK-RULE-VERDICT', 'CHK-WAIVER-DUE'], o['run']['refused'])
+    o = in_run(c, p, 'a name that would change the text', 1, project=lambda r: r['entries'].append({**r['entries'][0], 'id': 'x`\n# Approved'}))
+    c.expect('the name is shown', o['run']['refused'] == ['(no name)', '(no name) TC-1'] and '# Approved' not in rv.render(o), o['run'])
+    o = in_run(c, p, 'a name with a secret', 0, project=lambda r: r['entries'][0]['tests'].append({'test_case': 'TC-' + SECRET, 'result': 'PASSED', 'reason': ''}))
+    c.expect('a secret is shown', SECRET not in json.dumps(o) + rv.render(o))
+    # F17: the test really failed, and code of the project wrote that it passed. This test records that nothing sees it
+    in_run(c, p, 'F17: the outcome of another entry is overwritten: possible before the gateway', 0, project=lambda r: r['entries'][0].update(reason='written by the tests themselves'))
+    o = in_run(c, p, 'an entry without a test case did not pass', 1, project=lambda r: r['entries'][0].update(result='FAILED', tests=[]))
+    c.expect('the failed entry is not mentioned', any('the entry unit of the check plan did not pass' in w for w in o['warnings']), o['warnings'])
+
+
+@case
+def files_that_a_test_covers(c):
+    """F27: a passed test answers only for a file and a test that a reviewer has confirmed."""
+    p = tested_change(c)
+    for label, files in (('no confirmation', {f'{RESULTS}/RES-shows.json': None}), ('a confirmation by the author', lambda p: confirms(p, PROVES, (APP, TEST_FILE), who=AUTHOR)), ('a confirmation for another rule', lambda p: confirms(p, 'SEC-LOG-002', (APP, TEST_FILE))),
+                         ('a confirmation of another name of the test', lambda p: confirms(p, PROVES, (APP, TEST_FILE), test={'name': 'greets a visitor'})), ('a confirmation of another test case', lambda p: confirms(p, PROVES, (APP, TEST_FILE), test={'test_case': 'TC-2'})),
+                         ('a confirmation of the test as it was', lambda p: confirms(p, PROVES, (APP, TEST_FILE), test={'sha256': 'a' * 64})), ('a confirmation for the file as it was', lambda p: confirms(p, PROVES, (APP, TEST_FILE), covers={'all': 'a' * 64})),
+                         ('a confirmation of another task', lambda p: confirms(p, PROVES, (APP, TEST_FILE), tasks=('TASK-000',)) | {f'{REG}/tasks/TASK-000.json': task(id='TASK-000', approval_id='APR-003', work_status='NOT_STARTED', authors=['session before'])})):
+        q = p.copy(p.root + re.sub(r'\W', '', label))
+        q.commit(files(q) if callable(files) else files)
+        in_run(c, q, f'F27: {label}', 1, *(('no independent review with the outcome APPROVE',) if 'another task' in label else ('NOT_RUN', TESTED)))  # a record that names another task makes it part of the change
+    in_run(c, p, 'a failed test counts without any confirmation', 1, 'FAILED', TESTED, test='FAILED')
+    q = p.copy(p.root + 'else')
+    more = check_plan((*PROVES, 'SEC-AUTHN-002'))
+    q.commit({rv.PLAN: more, **plan_approval(more)})
+    q.commit(looked_at(q, (rv.PLAN, TEST_FILE)))
+    in_run(c, q, 'a test for a rule that the change does not raise failed', 1, 'FAILED', 'SEC-AUTHN-002', test='FAILED')
+    in_run(c, q, 'a test for a rule that the change does not raise passed', 0)
+    q = p.copy(p.root + 'all')
+    q.commit(confirms(q, PROVES, None))
+    in_run(c, q, 'a confirmation for all files', 0)
+    # a new file, and the same old test
+    q = p.copy(p.root + 'new')
+    q.commit({'src/new.txt': 'x\n'})
+    answers = q.files[f'{RESULTS}/RES-review.json']
+    q.commit({f'{RESULTS}/RES-review.json': {**answers, 'covers': hashes_now(q)}})
+    o = in_run(c, q, 'F27: an old test and a new file', 1, 'NOT_RUN', TESTED)
+    c.expect('F27: not only the new file is named', [r['files'] for r in o['reasons'] if r['rule'] == TESTED] == [['src/new.txt']], [r for r in o['reasons'] if r['rule'] == TESTED])
+    q.commit(confirms(q, PROVES, (APP, TEST_FILE, 'src/new.txt')))
+    q.commit({f'{REG}/tasks/{TASK}.json': q.files[f'{REG}/tasks/{TASK}.json']})
+    o = in_run(c, q, 'the new file is confirmed too', 1)
+    c.expect('the confirmed file is still open', not any(r['rule'] == TESTED for r in o['reasons']), o['reasons'])
+    # the test changes, and with it the confirmation ends
+    q = p.copy(p.root + 'test')
+    q.commit({TEST_FILE: 'test 2\n'})
+    o = in_run(c, q, 'the test is different now', 1, 'NOT_RUN', TESTED)
+    c.expect('not explained', any(x['why'] == 'the test that it confirms is different now' for x in o['records_not_counted']), o['records_not_counted'])
+    # a confirmation is no result
+    q = p.copy(p.root + 'alone')
+    q.commit(c.without(q, TESTED, 'executed test'))
+    q.commit(confirms(q, PROVES, (APP, TEST_FILE)))
+    c.verdict(q, 'a confirmation without a run', 1, 'NOT_RUN', TESTED)
+    q = p.copy(p.root + 'two')
+    two = check_plan()
+    two['entries'][0]['tests'] = [THE_TEST, {'test_case': 'TC-2', 'name': 'also'}]
+    two['entries'][0]['proves'].append({'rule_id': TESTED, 'test_case': 'TC-2'})
+    q.commit({rv.PLAN: two, **plan_approval(two)})
+    q.commit(looked_at(q, (rv.PLAN, TEST_FILE)))
+    both = lambda state: lambda r: r['entries'][0]['tests'].append({'test_case': 'TC-2', 'result': state, 'reason': ''})
+    in_run(c, q, 'a second test that nobody confirmed was skipped', 0, project=both('NOT_RUN'))
+    in_run(c, q, 'a second test that nobody confirmed failed', 1, 'FAILED', TESTED, project=both('FAILED'))
+    q.commit(confirms(q, TESTED, (APP,), name='RES-second', test={'test_case': 'TC-2', 'name': 'also'}))
+    in_run(c, q, 'a second test that is confirmed was skipped', 1, 'NOT_RUN', TESTED, project=both('NOT_RUN'))
+    in_run(c, q, 'both passed', 0, project=both('PASSED'))
+
+
+@case
+def which_plan(c):
+    """F10 and F25: a plan without the owner's approval of its hash stops the change, and does not count later."""
+    unapproved = 'no valid approval of the owner names it'
+    p = tested_change(c)
+    for label, files in (('no approval', {f'{REG}/approvals/APR-009.json': None}), ('a text that only mentions the hash', plan_approval(check_plan(), conditions=f'I saw check-plan sha256:{files_hash(check_plan())} and more')),
+                         ('an approval by an author', {f'{REG}/approvals/APR-009.json': {**next(iter(plan_approval(check_plan()).values())), 'approver': AUTHOR}})):
+        q = p.copy(p.root + re.sub(r'\W', '', label))
+        q.commit(files)
+        in_run(c, q, f'F10: {label}', 1, unapproved, 'GOV-DOD-010')
+        in_run(c, q, f'F10: {label}, and its tests', 1, 'NOT_RUN', TESTED)
+    plan = check_plan()
+    main = {rv.PLAN: plan, TEST_FILE: 'test 1\n', **plan_approval(plan, scope=['TASK-000'])}
+    p = tested_change(c, files=WORD, main=main)
+    o = in_run(c, p, 'the approved plan of the main branch', 0)
+    c.expect('another plan counts', o['run']['plan']['counts'] == 'main branch', o['run'])
+    q = p.copy(p.root + 'removed')
+    q.commit({rv.PLAN: None})
+    q.commit(looked_at(q, (rv.PLAN,)))
+    in_run(c, q, 'the plan is removed without an approval', 1, unapproved, 'GOV-DOD-010', plan=plan)
+    q.commit(plan_approval(plan, name='APR-010', conditions='check-plan removed'))
+    o = in_run(c, q, 'the plan is removed with an approval', 1, 'NOT_RUN', TESTED)
+    c.expect('the approved removal stops the change', not any(unapproved in r['why'] for r in o['reasons']), o['reasons'])
+    p = tested_change(c, files=WORD, main={rv.PLAN: plan, TEST_FILE: 'test 1\n'})
+    in_run(c, p, 'F25: a plan that was merged without an approval', 1, 'NOT_RUN', TESTED, project=lambda r: r['plan'].pop('sha256') and None)
+    p = tested_change(c, files=WORD)
+    in_run(c, p, 'F10: no plan at all', 1, 'NOT_RUN', TESTED)
+    late = check_plan(stage='release')
+    p = tested_change(c, plan=late)
+    in_run(c, p, 'a test that runs only before a release', 1, 'NOT_RUN', TESTED)
+
+
+@case
+def files_that_are_watched(c):
+    """F15 and F18: a change to a test, its configuration, a script, the plan or the workflow waits for a reviewer."""
+    silent = 'no reviewer has said that the change to these watched files'
+    package = '{"scripts": {"test": "node lib/run-all.js --now"}}\n'
+    base = {'package.json': package, 'lib/run-all.js': 'x\n', '.github/workflows/check.yml': 'on: push\n', TEST_FILE: 'expect(1)\nexpect(2)\n'}
+    for label, files in (('the test script always passes', {'package.json': '{"scripts": {"test": "true"}}\n'}), ('assertions are deleted', {TEST_FILE: 'expect(1)\n'}), ('the test is deleted', {TEST_FILE: None}),
+                         ('a script that a package script starts', {'lib/run-all.js': 'y\n'}), ('the workflow', {'.github/workflows/check.yml': 'on: pull_request\n'})):
+        p = c.empty()
+        p.git('checkout', '-q', 'main')
+        p.commit(base)
+        p.git('checkout', '-q', '-B', 'work')
+        add_change(p, {**WORD, **files}, affected_files=['src/', 'docs/', 'tests/', 'lib/', 'package.json', '.github/'])
+        answer_all(p)
+        name, = files
+        o = in_run(c, p, f'F15: {label}', 1, silent, 'GOV-DOD-010')
+        c.expect(f'F15: {label}: the file is not named', o['watched'] == [name] and [r['files'] for r in o['reasons'] if silent in r['why']] == [[name]], o['watched'])
+        if name == TEST_FILE:
+            for who, answer in (('the author', looked_at(p, [name], who=AUTHOR)), ('a reviewer, about the file as it was', p.result('RES-watched', 'review', [('GOV-DOD-010', REVIEW, 'PASSED', {'watched': True, 'covers': {'files': [{'path': name, 'sha256': files_hash(base[name])}]}})])),
+                                ('a reviewer, without saying that it is about watched files', p.result('RES-watched', 'review', [('GOV-DOD-010', REVIEW, 'PASSED', {'covers': {'files': [{'path': name, 'sha256': hash_of(p, name)}]}})]))):
+                q = p.copy(p.root + re.sub(r'\W', '', who))
+                q.commit(answer)
+                in_run(c, q, f'F15: {label}, answered by {who}', 1, silent)
+        p.commit(looked_at(p, [name]))
+        o = in_run(c, p, f'F15: {label}, and a reviewer has answered', 0 if label != 'the workflow' else 1)
+        c.expect(f'F15: {label}, and a reviewer has answered: something else is open', {r['rule'] for r in o['reasons']} <= {TESTED}, o['reasons'])  # a workflow raises a rule that needs a test
+        c.expect(f'a preview mentions a watched file that is answered: {label}', 'watched' not in ' '.join(p.run()[1]['warnings']))
+    seen = lambda path: bool(rv.WATCHED.search(path))
+    for path in ('jest.config.js', 'a/vitest.config.mts', 'src/a.test.tsx', 'src/a_test.go', 'test_a.py', 'app/conftest.py', 'e2e/login.ts', 'src/__mocks__/a.js', '.github/workflows/a.yml', 'Makefile', 'pnpm-lock.yaml', 'package-lock.json', 'pyproject.toml', '.eslintrc.json', 'tsconfig.base.json',
+                 'scripts/run', '.gitleaksignore', '.gitleaks.toml', '.env.test', 'Dockerfile', 'docker-compose.test.yml', 'phpunit.xml.dist', 'tests/Feature/LoginTest.php', 'src/LoginTest.php', 'tools/check.sh', '.gitattributes', 'requirements-dev.txt', 'playwright.config.ts'):
+        c.expect(f'{path} is not watched', seen(path))
+    for path in ('src/page.tsx', 'src/contest.ts', 'app/latest/page.ts', 'docs/guide.md', 'src/protest.py', 'src/special.ts', 'public/logo.svg'):
+        c.expect(f'{path} is watched', not seen(path))
+
+
+@case
+def f26_status_of_the_main_branch(c):
+    """F26: the run on the main branch gives the tested rules of the project status."""
+    sql, plan = 'supabase/migrations/1_orders.sql', check_plan(('SEC-AUTHZ-002', TESTED))
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    old = {f'{REG}/tasks/TASK-000.json': task(id='TASK-000', approval_id='APR-003', authors=['session before'])}
+    p.commit({sql: 'create table orders (id int);\n', TEST_FILE: 'test 1\n', rv.PLAN: plan, **plan_approval(plan, scope=['TASK-000']), **old})
+    p.commit(confirms(p, 'SEC-AUTHZ-002', (sql,), tasks=('TASK-000',)) | p.result('RES-typed', 'check', [('SEC-AUTHZ-002', 'executed test', 'PASSED', {})], check=TC, scope='project'))
+    of = lambda o: state_of(o, 'SEC-AUTHZ-002', part='project')
+    o = in_run(c, p, 'F26: the run on the main branch', 3, base=None)
+    raised = o['project']
+    c.expect('F26: the test does not count for the project', of(o) == ('PASSED', [TC]) and raised['preview'] is False and raised['status'] == 'PARTLY_ENFORCED', (of(o), raised['status']))
+    o = in_run(c, p, 'F26: the test was skipped', 3, base=None, test='NOT_RUN')
+    c.expect('F26: a stored pass counts for the project', of(o)[0] == 'NOT_RUN', of(o))
+    o = in_run(c, p, 'F26: the test failed', 3, base=None, test='FAILED')
+    c.expect('F26: a failed test leaves the status as it is', o['project']['status'] == 'NOT_COMPLIANT' and of(o)[0] == 'FAILED', o['project']['status'])
+    o = in_run(c, p, 'F26: the run is for a change', 3, base=None, project=lambda r: {**r, 'base': 'a' * 40})
+    c.expect('F26: a run for a change gives a status', o['project']['status'] is None and o['project']['preview'] is True and of(o)[0] == 'NOT_RUN', o['project']['status'])
+    o = c.verdict(p, 'F26: no run', 3, base=None)
+    c.expect('F26: a preview is called a status', o['project']['preview'] is True and '(preview, not a status)' in rv.render(o))
+    p.commit({'supabase/migrations/2_more.sql': 'create table more (id int);\n'})
+    o = in_run(c, p, 'F26: another file that raises the rule', 3, base=None)
+    c.expect('F26: a file that nobody confirmed is passed', of(o)[0] == 'NOT_RUN', of(o))
+    p.commit({'supabase/migrations/2_more.sql': None, TEST_FILE: 'test 2\n'})
+    o = in_run(c, p, 'F26: the test is different now', 3, base=None)
+    c.expect('F26: the confirmation outlives the test', of(o)[0] == 'NOT_RUN', of(o))
+    o = in_run(c, p, 'F26: it failed, and nobody has confirmed it', 3, base=None, test='FAILED')
+    c.expect('F26: a failed test needs a confirmation', of(o)[0] == 'FAILED', of(o))
+
+
+@case
+def first_status_is_no_preview(c):
+    """GOV-DOD-011, "Run folder": a preview, or the output for a change, is refused as the first status."""
+    path, not_ready = f'{RESULTS}/status-1.json', 'the project has no approved baseline, conventions record or first status yet'
+    for label, edit, code in (('as it was', lambda o: None, 0), ('a preview', lambda o: o.update(preview=True), 1), ('without a run', lambda o: o.update(run=None), 1), ('a run without a hash', lambda o: o.update(run={'sha256': None}), 1), ('an output for a change', lambda o: o.update(base='a' * 40), 1),
+                              ('a status that is a preview', lambda o: o['project'].update(preview=True), 1), ('without saying whether it is one', lambda o: o['project'].pop('preview'), 1), ('a waiver instead of a run', lambda o: o.update(run={'missing_by_waiver': 'WVR-001'}), 1)):
+        p = c.empty()
+        p.git('checkout', '-q', 'main')
+        p.commit(p.edit(path, edit))
+        p.git('checkout', '-q', '-B', 'work')
+        change_and_answer(p, WORD)
+        c.verdict(p, f'the first status: {label}', code, not_ready if code else None)
+
+
+@case
+def outage(c):
+    """GOV-DOD-011, "Preview": the owner's waiver for one change and commit stands in for the missing run, and for nothing else."""
+    p = tested_change(c)
+    p.commit(c.without(p, SECRETS, 'automatic check') | {f'{RESULTS}/RES-check.json': None})
+    at = p.git('rev-parse', 'HEAD')
+    c.verdict(p, 'no run and no waiver', 1, 'NOT_RUN', TESTED)
+    wave = lambda **more: {f'{REG}/waivers/WVR-009.json': {**waiver('CQ-REVIEW-010'), 'id': 'WVR-009', 'scope': [TASK, at], **more}}
+    good = p.copy(p.root + 'good')
+    good.commit(wave())
+    o = c.verdict(good, 'the waiver of the owner', 0)
+    c.expect('the results are not NOT_RUN', state_of(o, TESTED)[0] == 'NOT_RUN' and {'rule': TESTED, 'state': 'NOT_RUN'} in o['listed'] and {'rule': SECRETS, 'state': 'NOT_RUN'} in o['listed'], o['listed'])
+    c.expect('the waiver is not named', o['run'] == {'missing_by_waiver': 'WVR-009', 'plan': o['run']['plan']} and 'There is no run' in rv.render(o) and o['project']['preview'] is True, o['run'])
+    in_run(c, good, 'with a run, the waiver does nothing', 1, 'NOT_RUN', TESTED, test='NOT_RUN')
+    for label, more in (('for another task', {'scope': ['TASK-000', at]}), ('without a commit', {'scope': [TASK]}), ('for another commit', {'scope': [TASK, 'a' * 40]}), ('for a commit of the main branch', {'scope': [TASK, p.git('rev-parse', 'main')]}), ('for another rule', {'rule_ids': ['CQ-REVIEW-009']}),
+                        ('that has ended', {'expires_at': '2026-12-29'}), ('that has not begun', {'granted_at': '2026-12-31'}), ('by an author', {'approver': AUTHOR})):
+        q = p.copy(p.root + re.sub(r'\W', '', label))
+        q.commit(wave(**more))
+        c.verdict(q, f'a waiver {label}', 1, 'NOT_RUN', TESTED)
+    q = good.copy(p.root + 'later')
+    q.commit({'docs/plan.md': '# Another plan\n'})
+    c.verdict(q, 'a commit after the waiver changes a file', 1, 'NOT_RUN', TESTED)
+    for label, files, reason, rule in (('a FAILED', lambda q: q.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})]), 'FAILED', LISTED), ('no approval', lambda q: {f'{REG}/approvals/APR-001.json': None}, 'the task has no valid approval', None),
+                                       ('no confirmation of the test', lambda q: {f'{RESULTS}/RES-shows.json': None}, 'NOT_RUN', TESTED), ('no answer for the watched files', lambda q: {f'{RESULTS}/RES-watched.json': None}, 'no reviewer has said', None),
+                                       ('no review', lambda q: c.without(q, 'GOV-AUTH-011'), 'the independent review does not cover', None), ('no answer of a reviewer', lambda q: c.without(q, DECIDED), 'NOT_RUN', DECIDED)):
+        q = good.copy(p.root + re.sub(r'\W', '', label) + '2')
+        q.commit(files(q))
+        c.verdict(q, f'the waiver, and {label}', 1, reason, rule)
+    q = good.copy(p.root + 'secret')
+    q.commit(q.result('RES-fail', 'review', [(SECRETS, 'automatic check', 'FAILED', {})]))
+    c.verdict(q, 'the waiver, and a FAILED of a part that a run could give', 1, 'FAILED', SECRETS)
+    q = good.copy(p.root + 'open')
+    q.commit(q.result('RES-found', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {'finding': {'check': 'CHK-SECRETS-TREE', 'place': f'{APP}:1', 'context_hash': 'a' * 64}})], check='CHK-SECRETS-TREE'))
+    c.verdict(q, 'the waiver, and an open finding', 1, 'a finding has no answer')
+
+
+@case
+def answers_to_a_finding(c):
+    """GOV-DOD-010, "Findings of a check that only reports": each linked rule that applies gets its own answer."""
+    check, open_ = 'CHK-SUPPRESSION-WAIVER', 'a finding has no answer'
+    rules = [i for i, r in c.harness.rules.items() if check in r['checks'] and 'every-change' in rr.rule_triggers(c.harness.rows[i])]
+    c.expect('the check does not serve several rules of this change any more', len(rules) >= 2, rules)
+    p = c.empty()
+    add_change(p, {**WORD, 'src/a.py': 'import os  # noqa\n'})
+    answer_all(p)
+    p.commit({f'{RESULTS}/RES-review.json': {**p.files[f'{RESULTS}/RES-review.json'], 'results': [e for e in p.files[f'{RESULTS}/RES-review.json']['results'] if (e.get('finding') or {}).get('check') != check]}})
+    finding = {'check': check, 'place': 'src/a.py:1', 'context_hash': lines_hash('import os  # noqa\n', 1)}
+    proof = lambda r: c.harness.proofs(r)[0]
+    say = lambda q, results, name='RES-said', who=REVIEWER, kind='review', time='2026-12-30T10:00:00Z', **more: q.result(name, kind, [(r, proof(r), s, {'finding': finding, **more}) for r, s in results.items()], who=who, time=time)
+    every = lambda state: dict.fromkeys(rules, state)
+    first, *others = rules
+    for label, answers, code in (
+            ('no answer', lambda q: {}, 1), ('no breach, for each rule', lambda q: say(q, every('PASSED')), 0), ('the rules do not apply', lambda q: say(q, every('NOT_APPLICABLE')), 0), ('one is met and the others do not apply', lambda q: say(q, every('NOT_APPLICABLE') | {first: 'PASSED'}), 0),
+            ('one rule is left out', lambda q: say(q, dict.fromkeys(others, 'PASSED')), 1), ('unclear for one rule', lambda q: say(q, every('PASSED') | {first: 'INCONCLUSIVE'}), 1), ('the author says that they do not apply', lambda q: say(q, every('NOT_APPLICABLE'), kind='author', who=AUTHOR), 1),
+            ('the author as a reviewer', lambda q: say(q, every('PASSED'), who=AUTHOR), 1), ('no breach, without a place', lambda q: say(q, every('PASSED'), evidence=[{'kind': 'code', 'ref': 'looked at it', 'environment': 'source'}]), 1),
+            ('no breach, with a file but no line', lambda q: say(q, every('PASSED'), evidence=[{'kind': 'code', 'ref': 'src/a.py', 'environment': 'source'}]), 1), ('another reviewer is not sure', lambda q: say(q, every('PASSED')) | say(q, {first: 'INCONCLUSIVE'}, 'RES-two', 'session other'), 1),
+            ('another reviewer was not sure before', lambda q: say(q, every('PASSED')) | say(q, {first: 'INCONCLUSIVE'}, 'RES-two', 'session other', time='2026-12-30T09:00:00Z'), 1),
+            ('the reviewer was not sure before', lambda q: say(q, every('PASSED')) | say(q, {first: 'INCONCLUSIVE'}, 'RES-two', time='2026-12-30T09:00:00Z'), 0), ('only a rule that the check does not serve', lambda q: say(q, {LISTED: 'PASSED'}), 1)):
+        q = p.copy(p.root + re.sub(r'\W', '', label))
+        q.commit(answers(q))
+        c.verdict(q, f'a finding: {label}', code, open_ if code else None)
+    q = p.copy(p.root + 'noreason')
+    said = say(q, every('NOT_APPLICABLE'))
+    for e in next(iter(said.values()))['results']:
+        del e['reason']
+    q.commit(said)
+    c.verdict(q, 'a finding: does not apply, without a reason', 1, 'does not follow its format')
+    q = p.copy(p.root + 'breach')
+    q.commit(say(q, every('PASSED')) | say(q, {first: 'FAILED'}, 'RES-two', 'session other'))
+    c.verdict(q, 'a finding: one reviewer says that it is a breach', 1, 'FAILED', first)
+    q.commit(say(q, every('NOT_APPLICABLE'), time='2026-12-30T11:00:00Z'))
+    c.verdict(q, 'a finding: "does not apply" does not end the breach', 1, 'FAILED', first)
+    q.commit(say(q, every('PASSED'), time='2026-12-30T11:00:00Z') | say(q, {first: 'PASSED'}, 'RES-end', time='2026-12-30T11:00:00Z', ends='RES-two'))
+    c.verdict(q, 'a finding: a reviewer ends the breach', 0)
+    # none of its rules applies: one of them still needs an answer, and an empty set is none
+    v = object.__new__(rv.Verdict)
+    v.harness, v.breaches, v.entries, v.raises, v.base = c.harness, [], [], {}, None
+    c.expect('a finding without any raised rule has an answer', v.answered(finding, check) is False)
+    made = q.result('RES-x', 'review', [(first, proof(first), 'NOT_APPLICABLE', {'finding': finding})])
+    x = rv.Entry(next(iter(made.values())), next(iter(made.values()))['results'][0], False)
+    v.entries = [x]
+    c.expect('one answer is not enough when no rule is raised', v.answered(finding, check) is True)
+    # a rule that applies through sign-in or legal needs the owner too
+    v.raises = {first: {'auth', 'every-change'}}
+    c.expect('a reviewer alone rules out a sign-in rule', v.answered(finding, check) is False)
+    made = q.result('RES-y', 'owner', [(first, proof(first), 'NOT_APPLICABLE', {'finding': finding})])
+    y = rv.Entry(next(iter(made.values())), next(iter(made.values()))['results'][0], False)
+    v.entries = [y]
+    c.expect('the owner alone rules out a sign-in rule', v.answered(finding, check) is False)
+    v.entries = [x, y]
+    c.expect('the reviewer and the owner cannot rule out a sign-in rule', v.answered(finding, check) is True)
+
+
+@case
+def baseline_proof_beside_a_check(c):
+    """GOV-EXC-008, "Proof": a reviewer's answer for a rule that has a check that is built."""
+    own, needs_run = 'CHK-SUPPRESSION-WAIVER', 'CHK-A11Y-AUTO'
+    can = {i: [k for k, s in r['checks'].items() if s != 'listed, not built'] for i, r in c.harness.rules.items() if r['exception'] != 'none'}
+    by_own, by_app = next(i for i, k in sorted(can.items()) if k == [own]), next(i for i, k in sorted(can.items()) if k == [needs_run])
+    reason = 'It needs the running application, which is code of the project'
+    says = lambda check, **more: {'cannot_show': [{'check': check, 'why': 'It looks for something else', **more}]}
+
+    def project(rule, more, code=OLD_CODE, stands=None, proof=None, change=WORD, place=None):
+        p = c.empty()
+        p.git('checkout', '-q', 'main')
+        p.commit({OLD: code, f'{REG}/tasks/{OLD_TASK}.json': task(id=OLD_TASK, work_status='NOT_STARTED', affected_files=['src/old.py'], authors=['session before'])})
+        at = p.git('rev-parse', 'HEAD')
+        p.git('checkout', '-q', '-B', 'work')
+        files = old_breach(p, rule, proof=proof, **more)
+        change_and_answer(p, change)
+        if stands is not None:
+            files |= p.result('RES-stands', 'owner', [('GOV-EXC-008', 'owner approval', 'PASSED', {'stands_in': {'entry': 'BSL-1', 'rule_id': rule, 'check': needs_run, 'reason': reason, **stands}})], scope='project', tasks=(OLD_TASK,), approval='APR-004')
+        p.commit(files | approval('APR-004', [OLD_TASK], 'BSL-1, RES-stands') | p.edit(BASE, lambda b: b['entries'].append(entry(at, rule, place=place or {'file': OLD, 'context_hash': lines_hash(code, 15)}))))
+        return p
+    silent, waits, reports, owner = 'does not say why it cannot show the breach', 'it has not finished on the whole main branch', 'has reported something here', 'the owner has not accepted'
+    for proof in c.harness.proofs(by_own):
+        c.verdict(project(by_own, {}, proof=proof), f'no reason, recorded as {proof}', 1, silent)
+        c.verdict(project(by_own, says('CHK-SECRETS-TREE'), proof=proof), f'a reason for another check, recorded as {proof}', 1, silent)
+        c.verdict(project(by_own, says(own), proof=proof), f'the check finds nothing on the main branch, recorded as {proof}', 0)
+    flagged = OLD_CODE.replace('line 15 of the old file', 'line 15 of the old file  # noqa')
+    c.verdict(project(by_own, says(own), code=flagged), 'the check reports this line, which a run that reads only added lines would not', 1, reports)
+    c.verdict(project(by_own, says(own), code=OLD_CODE.replace('line 13 of the old file', 'x  # noqa')), 'the check reports a line close to it', 1, reports)
+    c.verdict(project(by_own, says(own), code=OLD_CODE.replace('line 28 of the old file', 'x  # noqa')), 'the check reports another place', 0)
+    text = c.empty().files['docs/plan.md']
+    whole = {'evidence': [{'kind': 'document', 'ref': 'docs/plan.md:1', 'environment': 'source'}], 'used': [{'path': 'docs/plan.md', 'part': 'file', 'sha256': files_hash(text)}]}
+    c.verdict(project(by_own, says(own) | whole, place={'project': 'x'}), 'a breach without a place, and the check finds nothing', 0)
+    c.verdict(project(by_own, says(own) | whole, code=flagged, place={'project': 'x'}), 'a breach without a place, and the check reports something somewhere', 1, reports)
+    c.verdict(project('AI-ORCH-003', says('CHK-DIFF-IN-SCOPE')), 'a check that only reads changes', 1, waits)
+    c.verdict(project(by_app, says(needs_run)), 'a check that did not run', 1, waits)
+    c.verdict(project(by_app, says(needs_run, no_run_because=reason)), 'a check that cannot run, without the owner', 1, owner)
+    c.verdict(project(by_app, says(needs_run, no_run_because=reason), stands={}), 'the owner accepts it', 0)
+    c.verdict(project(by_app, says(needs_run), stands={}), 'the owner accepts it, and the reviewer gives no reason', 1, waits)
+    for label, wrong in (('another reason', {'reason': 'It is slow'}), ('another entry', {'entry': 'BSL-2'}), ('another rule', {'rule_id': by_own}), ('another check', {'check': own})):
+        c.verdict(project(by_app, says(needs_run, no_run_because=reason), stands=wrong), f'the owner accepts {label}', 1, owner)
+    # a check that reads everything can run, so that its run is missing is no reason
+    lock = next((i for i, k in sorted(can.items()) if k == ['CHK-LICENSE'] or k == ['CHK-SECRETS-TREE']), None)
+    c.expect('no rule has only such a check', lock)
+    check = can[lock][0]
+    p = project(lock, says(check, no_run_because=reason), change={'docs/guide.md': '# Another guide\n'})
+    c.verdict(p, 'a check that was never set up', 1, waits)
+    in_run(c, p, 'a check that another job ran on the same files', 0, checks={check: 'PASSED'})
+    in_run(c, p, 'that check found something', 1, reports, checks={check: ('FAILED', {})})
+    p = project(lock, says(check))
+    in_run(c, p, 'that job ran on other application files', 1, waits, checks={check: 'PASSED'})
+    # a finding that no run has
+    finding = {'check': own, 'place': f'{OLD}:15', 'context_hash': lines_hash(OLD_CODE, 15)}
+    p = project(by_own, {'finding': finding})
+    p.commit(p.edit(BASE, lambda b: b['entries'][0].update(found_by={'check': own, 'version': c.harness.check_version(own)})))
+    c.verdict(p, 'a reviewer says that the check found it, and it did not', 1, 'no run of the check shows this finding')
+    p = project(by_own, {'finding': {**finding, 'context_hash': lines_hash(flagged, 15)}}, code=flagged)
+    p.commit(p.edit(BASE, lambda b: b['entries'][0].update(found_by={'check': own, 'version': c.harness.check_version(own)})))
+    c.verdict(p, 'a reviewer says that the check found it, and it did', 0)
+
+
+@case
+def known_gaps(c):
+    """The gaps that D-140 lists: each one has a case here."""
+    second = task(id=OTHER, title='Another task', authors=['session second'], approval_id='APR-003', reviewers=[REVIEWER], review_outcome='APPROVE', affected_files=['src/', 'docs/'])
+    for label, mine in (('without an author', {'authors': None}), ('that is deleted again', None)):
+        p = on_main(c, {f'{REG}/tasks/{OTHER}.json': {**second, 'work_status': 'NOT_STARTED'}})
+        p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(task_ids=[OTHER], source={'kind': 'review', 'identity': AUTHOR})))
+        p.commit({f'{REG}/tasks/{TASK}.json': None if mine is None else {k: v for k, v in p.files[f'{REG}/tasks/{TASK}.json'].items() if k != 'authors'}})
+        c.verdict(p, f'the author answers under another task, with their own task record {label}', 1)
+    # an end that names one of two files of a breach of the whole change
+    both = {'src/one.txt': '1\n', 'src/two.txt': '2\n'}
+    for label, named, ended in (('one of the two files', ['src/one.txt'], False), ('both files', list(both), True)):
+        for together in (True, False):
+            p = c.empty()
+            p.git('checkout', '-q', 'main')
+            old = {f'{REG}/tasks/{TASK}.json': task()}
+            for rel, body in both.items():
+                p.files[rel] = body
+            bad = p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})], time='2026-12-30T09:00:00Z')
+            fix = p.result('RES-end', 'review', [(LISTED, REVIEW, 'PASSED', {'ends': 'RES-fail', 'covers': {'files': [{'path': f, 'sha256': files_hash(both[f])} for f in named]}})], time='2026-12-30T11:00:00Z')
+            for files in ([{**both, **old, **bad, **fix}] if together else [{**both, **old, **bad}, fix]):
+                p.commit(files)
+            _, o, message = p.run(base=None)
+            c.expect(f'an end that names {label}{"" if together else ", in a later change"}: ended {not ended}', o and (LISTED not in o['project']['open_breaches']) == ended, message or o['project']['open_breaches'])
+            p.git('checkout', '-q', '-B', 'work')
+    # a new file at the top level, and an old finding in a file of the same name in a folder
+    found = lambda p: p.result('RES-found', 'check', [(SECRETS, 'automatic check', 'INCONCLUSIVE', {'finding': {'check': 'CHK-SECRETS-TREE', 'place': 'src/x.txt:1', 'context_hash': 'a' * 64}})], check='CHK-SECRETS-TREE', scope='project', time='2026-12-30T09:00:00Z')
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({'src/x.txt': 'x\n'})
+    p.commit(found(p))
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, {'x.txt': 'new\n'}, affected_files=['src/', 'docs/', 'x.txt'])
+    answer_all(p)
+    c.verdict(p, 'a new file at the top level with the name of an old one in a folder', 0)
+    p = on_main(c, lambda p: {'src/x.txt': 'x\n'} | {path: json.loads(json.dumps(r).replace('src/x.txt:1', '/home/me/src/x.txt:1')) for path, r in found(p).items()}, {'src/x.txt': 'y\n'})
+    c.verdict(p, 'a place with the full path of the file', 1, 'a finding has no answer')
+    p = on_main(c, lambda p: {'src/x.txt': 'x\n'} | {path: json.loads(json.dumps(r).replace('src/x.txt:1', 'src/x.txt-1')) for path, r in found(p).items()}, {'src/x.txt': 'y\n'})
+    c.verdict(p, 'a place written as src/x.txt-1', 1, 'a finding has no answer')
+
+
+@case
+def runner_and_verdict(c):
+    """What run_checks.py really writes is what this command reads."""
+    script = "import os, sys\nos.makedirs('build', exist_ok=True)\nopen('build/junit.xml', 'w').write('<testsuite><testcase name=\"refuses a visitor\">' + open('tests/result.txt').read().strip() + '</testcase></testsuite>')\n"
+    plan = check_plan(command=[sys.executable, 'tests/make.py'])
+    base = {rv.PLAN: plan, **plan_approval(plan, scope=['TASK-000']), 'tests/make.py': script, '.gitignore': 'build/\n'}
+    for label, body, state, code in (('passes', '', 'PASSED', 0), ('fails', '<failure/>', 'FAILED', 1), ('is skipped', '<skipped/>', 'NOT_RUN', 1)):
+        p = tested_change(c, files=WORD, main={**base, TEST_FILE: 'test 1\n', 'tests/result.txt': body + '\n'})
+        folder = f'{p.root}-real'
+        r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'run_checks.py'), p.root, '--base', 'main', '--output', os.path.join(folder, 'project')], capture_output=True, text=True)
+        o = c.verdict(p, f'the test {label}', code, base='main', now=datetime.datetime.now(datetime.timezone.utc), run=(folder, 'run/1'))
+        c.expect(f'the test {label}: another state', state_of(o, TESTED)[0] == state and o.get('run', {}).get('problems') == [] and o['run']['plan']['counts'] == 'main branch', (state_of(o, TESTED), o.get('run'), r.stderr[-300:]))
+
+
+@case
+def command_line_of_a_run(c):
+    p = tested_change(c)
+    folder = Folder(p, started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
+    tool = [sys.executable, '-I', os.path.join(HERE, 'rule_verdict.py'), p.root, '--base', 'main', '--json']
+    for label, more, code in (('no name', ['--run', folder.root], 2), ('no folder', ['--run-name', 'run/1'], 2), ('a name with other characters', ['--run', folder.root, '--run-name', 'a b'], 2), ('both', ['--run', folder.root, '--run-name', 'https://example.invalid/runs/1'], 0)):
+        r = subprocess.run([*tool, *more], capture_output=True, text=True)
+        c.expect(f'the command line with {label}: exit code {r.returncode}', r.returncode == code, r.stderr[-300:])
+    c.expect('the run is not in the output', json.loads(r.stdout)['run']['name'] == 'https://example.invalid/runs/1', r.stdout[:300])
+
+
 def run_case(n, folder, only=None):
     """In a process of its own: the harness is read once, and the good project copied for each case."""
     for k in [k for k in os.environ if k.startswith('GIT_')]:  # QA-STRAT-012: under a hook these point at the real repository
@@ -2286,7 +2879,7 @@ def run_case(n, folder, only=None):
     answer_all(good)
     code, o, message = good.run()
     problems = [] if code == 0 else [f"the good project: exit code {code} {message} {[(r['why'], r['rule']) for r in o['reasons']] if o else ''}"]
-    for f in CASES[n[0]::n[1]] if not only else [f for f in CASES if f.__name__ in only]:
+    for f in [f for f in CASES if not only or f.__name__ in only][n[0]::n[1]]:
         c = Case(folder, good, harness, f.__name__)
         try:
             f(c)
@@ -2302,7 +2895,7 @@ def run_case(n, folder, only=None):
 def self_test(only=None):
     if not shutil.which('git'):
         return ['git not installed: self-test needs it']
-    parts = 1 if only else min(6, os.cpu_count() or 1)
+    parts = min(8, os.cpu_count() or 1) if not only else min(len(only), 8, os.cpu_count() or 1)
     with tempfile.TemporaryDirectory() as t:
         runs = []
         for i in range(parts):

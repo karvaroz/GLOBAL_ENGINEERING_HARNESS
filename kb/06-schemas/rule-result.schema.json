@@ -331,6 +331,76 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "check",
+                  "author",
+                  "owner"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "test": false,
+                "watched": false,
+                "cannot_show": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "check",
+                  "author",
+                  "review"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "stands_in": false
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -538,6 +608,94 @@
         },
         "look_again_at": {
           "$ref": "#/$defs/day"
+        },
+        "test": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "test_case",
+            "name",
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "test_case": {
+              "type": "string",
+              "pattern": "^TC-[A-Za-z0-9-]+$"
+            },
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "classname": {
+              "$ref": "#/$defs/text"
+            },
+            "path": {
+              "$ref": "#/$defs/path"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "description": "A reviewer confirms that this test of the check plan (K120) shows the rule in the files that the entry covers. `name` and `classname` are those of the plan, `path` is the file that holds the test. It is not a result: the outcome comes from the run"
+        },
+        "watched": {
+          "const": true,
+          "description": "A reviewer's answer for watched files (GOV-DOD-010): the change to the files that the entry covers hides no failure and weakens no test or check. A removed file has the hash of 64 zeros"
+        },
+        "cannot_show": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check",
+              "why"
+            ],
+            "properties": {
+              "check": {
+                "type": "string",
+                "pattern": "^CHK-[A-Z0-9-]+$"
+              },
+              "why": {
+                "$ref": "#/$defs/text"
+              },
+              "no_run_because": {
+                "$ref": "#/$defs/text",
+                "description": "Why no run of the check can count here. A run that is missing, did not finish or was never set up is no such reason"
+              }
+            },
+            "description": "One check"
+          },
+          "description": "For a breach that a reviewer found although a check for the rule exists (GOV-EXC-008, \"Proof\"): why each check cannot show it"
+        },
+        "stands_in": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "entry",
+            "rule_id",
+            "check",
+            "reason"
+          ],
+          "properties": {
+            "entry": {
+              "type": "string",
+              "pattern": "^BSL-[0-9]+$"
+            },
+            "rule_id": {
+              "$ref": "common.defs.schema.json#/$defs/rule_id"
+            },
+            "check": {
+              "type": "string",
+              "pattern": "^CHK-[A-Z0-9-]+$"
+            },
+            "reason": {
+              "$ref": "#/$defs/text",
+              "description": "Letter for letter the `no_run_because` of the reviewer"
+            }
+          },
+          "description": "The owner accepts that the reviewer's answer stands in for a run of the check, for one entry of the baseline"
         }
       },
       "allOf": [
@@ -581,6 +739,95 @@
             "required": [
               "reason"
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "test"
+            ]
+          },
+          "then": {
+            "properties": {
+              "proof": {
+                "const": "executed test"
+              },
+              "result": {
+                "const": "PASSED"
+              },
+              "finding": false,
+              "ends": false,
+              "confirms": false,
+              "watched": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "watched"
+            ]
+          },
+          "then": {
+            "required": [
+              "covers"
+            ],
+            "properties": {
+              "rule_id": {
+                "const": "GOV-DOD-010"
+              },
+              "proof": {
+                "const": "independent review"
+              },
+              "result": {
+                "const": "PASSED"
+              },
+              "covers": {
+                "required": [
+                  "files"
+                ]
+              },
+              "finding": false,
+              "ends": false,
+              "confirms": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "cannot_show"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "const": "FAILED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "stands_in"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rule_id": {
+                "const": "GOV-EXC-008"
+              },
+              "proof": {
+                "const": "owner approval"
+              },
+              "result": {
+                "const": "PASSED"
+              },
+              "finding": false,
+              "ends": false,
+              "confirms": false
+            }
           }
         }
       ]

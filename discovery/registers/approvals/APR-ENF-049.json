@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-049",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-028"
+  ],
+  "granted_at": "2026-12-31T11:38:39-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the design session (worktree dreamy-elbakyan-ec2342) on 2026-12-31. Approving words: \"Approve TASK-ENF-028\", with the line \"Until 31 Jan 2027: build the verdict from the same run, open a pull request, no merge\", in answer to \"What should come next?\". granted_at is the system clock when this record was written, because the message time was not available. Not covered: the merge, any change to a rule text, making the command required, TASK-ENF-029 and later, connecting or publishing a project."
+}

@@ -1,66 +1,78 @@
 {
-  "id": "TASK-ENF-028",
-  "title": "Verdict from the results of the same run",
-  "objective": "A pass that was typed by hand no longer counts",
-  "type": "FEATURE",
-  "domain": "GOV",
-  "priority": "P0",
-  "priority_rationale": "Closes the open limit that D-140 records.",
-  "complexity": "HIGH",
-  "effort": "M",
-  "requirement_ids": [
-    "REQ-ENF-028"
-  ],
-  "depends_on": [
-    "TASK-ENF-027",
-    "TASK-ENF-040",
-    "TASK-ENF-042",
-    "TASK-ENF-043"
-  ],
-  "affected_files": [
-    "kb/tools/rule_verdict.py",
-    "kb/tools/rule_verdict_test.py",
-    "kb/07-checks/check-catalog.md",
-    "kb/06-schemas/rule-result.schema.json",
-    "kb/tools/fixtures/rule-result/",
-    "kb/tools/kb_check.py",
-    "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
-    "docs/qa/requirements-traceability.md",
-    "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
-  ],
-  "proposed_solution": "An option that names the folder of the run. With it, a stored PASSED of any check or test counts for nothing, a stored FAILED still counts until it is ended, and the command accepts only entries and pairs of the plan that counts, works out hashes and versions itself, and refuses harness check IDs from the job with project code. New watched paths: plan, tests, test configuration, package scripts and workflow; each needs a reviewer's answer. The same for the project status. Without the option, a connected project gets the line that this is a preview. ADR-006; design section 4. Follow texts T1 to T9 of DESIGN-SAMERUN-001 (APR-ENF-029, discovery/same-run-results-pack.md); where the design differs, these texts decide. The result record (K117) gets a place for a reviewer's confirmation that a named test, in a named file, shows a rule in a named application file, and for the answer to a watched file. The gaps that D-140 lists under \"Known gaps\" are closed here.",
-  "deliverables": [
-    "Option",
-    "Watched paths",
-    "List of planted faults"
-  ],
-  "acceptance_criteria": [
-    "Tests F8, F9, F15, F16 and F26 give the expected result",
-    "F17 is run and its result, possible before the gateway, is stored",
-    "The self-test of TASK-ENF-016 and 017 still passes without the option",
-    "A folder that is missing, incomplete or for another commit gives no pass",
-    "F27: an old passed test and a new file without a confirmation give NOT_RUN for that file; the confirmation ends when the file or the test changes",
-    "A run older than the time in K100 gives no pass; an outage waiver for the change and commit replaces only the missing run, and a FAILED, an open finding, a missing approval or a missing review still stops",
-    "Each gap in the row \"Known gaps\" of D-140 has a case in the self-test and is closed",
-    "A preview is refused as the first project status (GOV-DOD-011, \"Run folder\")",
-    "A baseline entry that a reviewer confirmed for a rule with a built check counts only under the conditions of GOV-EXC-008, \"Proof\", whatever proof it is recorded under; each condition has a case in the self-test, and a run that read only the added lines does not count",
-    "A confirmed NOT_APPLICABLE with a reason answers a finding of a check; an answer of the author, one without a reason, INCONCLUSIVE, and for a rule through `auth` or `legal` one without the owner, do not; neither does a set of answers that leaves out one of the linked rules that the report of applicable rules raises, or that is empty because the report raises none; PASSED for some of these rules and a confirmed NOT_APPLICABLE for the others together answer the finding; when the remaining answers for the same rule differ, the worst counts; an open breach ends only as GOV-DOD-011 describes",
-    "A PASSED answer to a finding that cites no file and line or captured result does not count; neither does an owner's acceptance for a baseline entry that names no reason why no run of the check can count"
-  ],
-  "tests": [
-    "Self-test for each criterion",
-    "Independent review, general and security pass (CQ-REVIEW-004, 007)"
-  ],
-  "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
-  "risks": [
-    "A false \"may merge\"; report-only until the owner decides otherwise"
-  ],
-  "regression_risk": "Medium: changes the command of TASK-ENF-016",
-  "work_status": "NOT_STARTED",
-  "design_approval_id": "APR-ENF-027",
-  "owner": "implementing agent",
-  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
-  "interface_change": "NONE",
-  "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2c)"
+ "id": "TASK-ENF-028",
+ "title": "Verdict from the results of the same run",
+ "objective": "A pass that was typed by hand no longer counts",
+ "type": "FEATURE",
+ "domain": "GOV",
+ "priority": "P0",
+ "priority_rationale": "Closes the open limit that D-140 records.",
+ "complexity": "HIGH",
+ "effort": "M",
+ "requirement_ids": [
+  "REQ-ENF-028"
+ ],
+ "depends_on": [
+  "TASK-ENF-027",
+  "TASK-ENF-040",
+  "TASK-ENF-042",
+  "TASK-ENF-043"
+ ],
+ "affected_files": [
+  "kb/tools/rule_verdict.py",
+  "kb/tools/rule_verdict_test.py",
+  "kb/07-checks/check-catalog.md",
+  "kb/06-schemas/rule-result.schema.json",
+  "kb/tools/fixtures/rule-result/",
+  "kb/tools/kb_check.py",
+  "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
+  "docs/qa/requirements-traceability.md",
+  "docs/engineering/implementation-plan.md",
+  "discovery/decision-log.md",
+  "kb/tools/run_checks.py",
+  "kb/06-schemas/check-plan.schema.json",
+  "discovery/registers/approvals/APR-ENF-049.json",
+  "discovery/registers/tasks/TASK-ENF-028.json",
+  "discovery/registers/evidence/TASK-ENF-028-rule-report.md",
+  "discovery/registers/evidence/TASK-ENF-028-rule-results.md",
+  "README.md"
+ ],
+ "proposed_solution": "An option that names the folder of the run. With it, a stored PASSED of any check or test counts for nothing, a stored FAILED still counts until it is ended, and the command accepts only entries and pairs of the plan that counts, works out hashes and versions itself, and refuses harness check IDs from the job with project code. New watched paths: plan, tests, test configuration, package scripts and workflow; each needs a reviewer's answer. The same for the project status. Without the option, a connected project gets the line that this is a preview. ADR-006; design section 4. Follow texts T1 to T9 of DESIGN-SAMERUN-001 (APR-ENF-029, discovery/same-run-results-pack.md); where the design differs, these texts decide. The result record (K117) gets a place for a reviewer's confirmation that a named test, in a named file, shows a rule in a named application file, and for the answer to a watched file. The gaps that D-140 lists under \"Known gaps\" are closed here.",
+ "deliverables": [
+  "Option",
+  "Watched paths",
+  "List of planted faults"
+ ],
+ "acceptance_criteria": [
+  "Tests F8, F9, F15, F16 and F26 give the expected result",
+  "F17 is run and its result, possible before the gateway, is stored",
+  "The self-test of TASK-ENF-016 and 017 still passes without the option",
+  "A folder that is missing, incomplete or for another commit gives no pass",
+  "F27: an old passed test and a new file without a confirmation give NOT_RUN for that file; the confirmation ends when the file or the test changes",
+  "A run older than the time in K100 gives no pass; an outage waiver for the change and commit replaces only the missing run, and a FAILED, an open finding, a missing approval or a missing review still stops",
+  "Each gap in the row \"Known gaps\" of D-140 has a case in the self-test and is closed",
+  "A preview is refused as the first project status (GOV-DOD-011, \"Run folder\")",
+  "A baseline entry that a reviewer confirmed for a rule with a built check counts only under the conditions of GOV-EXC-008, \"Proof\", whatever proof it is recorded under; each condition has a case in the self-test, and a run that read only the added lines does not count",
+  "A confirmed NOT_APPLICABLE with a reason answers a finding of a check; an answer of the author, one without a reason, INCONCLUSIVE, and for a rule through `auth` or `legal` one without the owner, do not; neither does a set of answers that leaves out one of the linked rules that the report of applicable rules raises, or that is empty because the report raises none; PASSED for some of these rules and a confirmed NOT_APPLICABLE for the others together answer the finding; when the remaining answers for the same rule differ, the worst counts; an open breach ends only as GOV-DOD-011 describes",
+  "A PASSED answer to a finding that cites no file and line or captured result does not count; neither does an owner's acceptance for a baseline entry that names no reason why no run of the check can count"
+ ],
+ "tests": [
+  "Self-test for each criterion",
+  "Independent review, general and security pass (CQ-REVIEW-004, 007)"
+ ],
+ "validation_command": "python3 -I kb/tools/rule_verdict.py --self-test",
+ "risks": [
+  "A false \"may merge\"; report-only until the owner decides otherwise"
+ ],
+ "regression_risk": "Medium: changes the command of TASK-ENF-016",
+ "work_status": "IN_PROGRESS",
+ "design_approval_id": "APR-ENF-027",
+ "owner": "implementing agent",
+ "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+ "interface_change": "NONE",
+ "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2c)",
+ "approval_id": "APR-ENF-049",
+ "authors": [
+  "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
+  "design session 2026-12-31 (dreamy-elbakyan-ec2342)"
+ ]
 }
