@@ -28,8 +28,11 @@ The workflow was pinned to `4388cad`, except where a case says something else. F
 | Shell and HTML files, pin `df665a6` | 53038641820 | After the first fix | No false INCONCLUSIVE; STOPPED, because nobody has answered for the new files |
 | A Python fault and no task, pin `df665a6` | 53038646273 | After the second fix | CHK-SAST-NEW names file and line; the file is called `not-a-verdict.json` |
 | An old base, pin `4388cad` | 53038647297 | The default branch had moved on before the run started | **Green, which is wrong:** the third defect below |
+| A normal change, pin `4060775` | 53041912312 | After all four fixes | All jobs green, MAY_MERGE, no reasons |
+| The same, the default branch has moved on, pin `4060775` | 53042041147 | A commit on the default branch, then only the title is edited. GitHub still names the old base | All jobs use the new commit. STOPPED, only because "the branch does not have the last commits of the base" |
+| Default branch merged into the branch after the review, pin `4060775` | 53041654341 | The merge brings another file | STOPPED: the review does not cover the files as they are now |
 
-**Rights:** the log of every job says `Contents: read` and `Metadata: read`, which GitHub always gives, and nothing else.
+**Rights:** the logs of the first attempts were read. Each job that ran says `Contents: read` and `Metadata: read`, which GitHub always gives, and nothing else. A skipped job has no log.
 
 In F18 (call, pin), F19 (failed, skipped) and "Author under another task", the change also has other open answers, because its files are new. Which reason counts there was read from the stored verdict; the self-test has each of these cases without the others.
 

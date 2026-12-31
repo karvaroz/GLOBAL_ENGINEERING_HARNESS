@@ -35,7 +35,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 |---|---|
 | REQ-ENG-003 | REQ-ENF-033 has cases for F19, F20 and the rights of each job. They ran on GitHub too (TASK-ENF-029-workflow-tests.md). No open defect of a requirement was found |
 | BE-ENG-001 | No service. One program for each step; nothing is repeated on its own, and each call has a time limit |
-| SEC-ENV-002 | Each job may only read the repository, the clone keeps no token, and the workflow takes no secret. Checked by `workflow_file`; the log of every job on GitHub says `Contents: read` and `Metadata: read` |
+| SEC-ENV-002 | Each job may only read the repository, the clone keeps no token, and the workflow takes no secret. Checked by `workflow_file`; the logs of the first attempts on GitHub say `Contents: read` and `Metadata: read` |
 | SEC-SUPPLY-001 | Both scanners, the rules and the actions are pinned to a digest or commit, with a record each (DEP-H002, H005 to H007). The images themselves were not scanned; they run without network and rights |
 | SEC-SUPPLY-003 | Untrusted updates: every pin is a full commit or digest, and the tools must come from the commit of the workflow. The build machine `ubuntu-24.04`, with its npm, Composer and Docker, is kept by GitHub and not pinned. A pull request can change the call and its pin until the gateway works (THR-RUN-05, R5) |
 | SEC-INTEG-002 | Tampering between the jobs: the hash of each folder is an output of its job, which code of the project in another job cannot change |
