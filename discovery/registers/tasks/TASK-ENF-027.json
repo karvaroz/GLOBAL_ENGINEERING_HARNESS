@@ -29,7 +29,7 @@
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
     "discovery/decision-log.md",
-    "discovery/registers/approvals/APR-ENF-040.json",
+    "discovery/registers/approvals/APR-ENF-041.json",
     "discovery/registers/tasks/TASK-ENF-027.json",
     "discovery/registers/evidence/TASK-ENF-027-rule-report.md",
     "discovery/registers/evidence/TASK-ENF-027-rule-results.md"
@@ -66,5 +66,5 @@
   "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
   "interface_change": "NONE",
   "request_ref": "docs/design/check-runs-and-production-assurance.md#9-work-packages (2b)",
-  "approval_id": "APR-ENF-040"
+  "approval_id": "APR-ENF-041"
 }
