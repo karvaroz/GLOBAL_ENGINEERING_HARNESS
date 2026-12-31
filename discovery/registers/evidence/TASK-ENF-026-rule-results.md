@@ -1,10 +1,10 @@
 # TASK-ENF-026: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change applies nine approved texts to two rules and one review question, adds one sentence to the check catalog, and generates the rule index again. No program changes. The answers are the author's until a reviewer confirms them.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change applies nine approved texts to two rules and one review question, adds one sentence to the check catalog, and generates the rule index again. No program changes. The independent reviewer confirmed the answers at `02f35f4`; the marked rules are the same since then.
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-026-rule-report.md) was made at commit `69b5060`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-026-rule-report.md) was made at commit `91df304`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger delegation
 
@@ -29,7 +29,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 | Row | Reason | Rules left out |
 |---|---|---|
-| `auth` | Words in the generated index and in the table of review questions, on or near the changed lines of GOV-DOD-010 and 011. No sign-in, session, permission or role changes. **Only the owner can rule this out; the answer is open** | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
+| `auth` | Words in the generated index and in the table of review questions, on or near the changed lines of GOV-DOD-010 and 011. No sign-in, session, permission or role changes. The reviewer found no real sign-in, session, permission or legal text. **Only the owner can rule this out; the answer is open** | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
 | `backend` | A word in the generated index. No service, endpoint, input, error path or program changes | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | Words in the index that the change leaves as they were. No language-model feature | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
 | `significant-decision` | Raised by the decision log. The decision itself is ADR-006, with its threat model, both approved (APR-ENF-027). This change adds no trust boundary | SEC-TM-003 |
