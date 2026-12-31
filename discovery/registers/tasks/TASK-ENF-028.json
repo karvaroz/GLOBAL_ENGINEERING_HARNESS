@@ -64,7 +64,7 @@
   "A false \"may merge\"; report-only until the owner decides otherwise"
  ],
  "regression_risk": "Medium: changes the command of TASK-ENF-016",
- "work_status": "IN_PROGRESS",
+ "work_status": "IN_REVIEW",
  "design_approval_id": "APR-ENF-027",
  "owner": "implementing agent",
  "author": "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
@@ -74,5 +74,37 @@
  "authors": [
   "design session 2026-12-30 (dreamy-elbakyan-ec2342)",
   "design session 2026-12-31 (dreamy-elbakyan-ec2342)"
+ ],
+ "evidence": [
+  {
+   "kind": "command_output",
+   "ref": "discovery/registers/evidence/TASK-ENF-028-rule-report.md, made at 1da5722",
+   "environment": "local",
+   "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-028-rule-results.md"
+  },
+  {
+   "kind": "command_output",
+   "ref": "rule_verdict.py --self-test, 2026-12-31",
+   "environment": "local",
+   "description": "Every case behaved as expected, also those of TASK-ENF-016 and 017 without the option. One case runs run_checks.py itself. F17: an overwritten outcome of another entry counts; possible before the gateway"
+  },
+  {
+   "kind": "command_output",
+   "ref": "discovery/registers/evidence/TASK-ENF-028-planted-faults.json",
+   "environment": "local",
+   "description": "107 planted faults: 97 noticed by the self-test, 10 not, each of these with a note"
+  },
+  {
+   "kind": "command_output",
+   "ref": "kb_check.py, all parts, at 1da5722, 2026-12-31",
+   "environment": "local",
+   "description": "No failure, 3 warnings; one is the decision number, given at merge"
+  },
+  {
+   "kind": "command_output",
+   "ref": "Semgrep 1.140.0 (p/python, p/command-injection) and Gitleaks, at 1da5722, 2026-12-31",
+   "environment": "local",
+   "description": "Semgrep: two results in the self-test, both older than this change (file mode of its own temporary script). Gitleaks: no leaks"
+  }
  ]
 }
