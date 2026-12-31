@@ -1,10 +1,10 @@
 # TASK-ENF-029: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a reusable workflow for projects, the program with its steps, and their documents. The independent reviewer confirmed the answers at 6c28600, apart from SEC-BIZ-001 and SEC-TM-003, which were changed after that. **The `auth` row waits for the owner.**
+This is the results file of the task: every result other than PASSED is here, with its reason. The change adds a reusable workflow for projects, the program with its steps, and their documents. The independent reviewer confirmed the answers, the last of them at 2b3312b. **The `auth` row waits for the owner.**
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-029-rule-report.md) was made at commit `f109c62`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-029-rule-report.md) was made at commit `0000000`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger new-behaviour --trigger delegation --trigger dependency
 
