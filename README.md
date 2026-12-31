@@ -621,6 +621,8 @@ Say whether a change may be merged, with every reason that stops it:
 python3 -I kb/tools/rule_verdict.py /path/to/project --base main
 ```
 
+On the main branch, without `--base`, it gives the project status; `--propose-baseline` prints baseline entries for the known breaches there. It writes nothing.
+
 It reads only what is committed. It returns 0 when the change may be merged, 1 when it is stopped, 2 when it could not finish, and 3 for a project status without a change. No project is connected yet, so nothing requires it, and it can never say `FULLY_VERIFIED`.
 
 See how the rules are proved, by class and by domain, and what is missing:

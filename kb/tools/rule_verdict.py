@@ -1,7 +1,8 @@
-"""Rule verdict (K100 group C, CHK-RULE-VERDICT; GOV-DOD-010, 011 and 012): may this change be merged, and what is the
+"""Rule verdict (K100 group C, CHK-RULE-VERDICT; GOV-DOD-010, 011 and 012, GOV-EXC-008): may this change be merged, and what is the
 status of the project?
 
   python3 -I kb/tools/rule_verdict.py REPOSITORY [--base REF] [--json]
+  python3 -I kb/tools/rule_verdict.py REPOSITORY --propose-baseline
   python3 -I kb/tools/rule_verdict.py --self-test
 
 It takes the rules that apply from rule_report.py, runs the record checks of check_outputs.py and two checks of
@@ -13,6 +14,11 @@ It cannot see whether a record is true: a reviewer, a run or a commit that a rec
 write to the project. It is stricter than the rules in some points: an approver may not be an author of the change, the
 owner's one answer for a LIGHT change is not also the review, and a result record that was broken in an earlier commit
 needs a reviewer who compared it.
+
+An old breach that is in the baseline (K118) does not stop a change that leaves its code alone. The command finds that
+code by the lines of the breach and the three before and after. It cannot see that a change somewhere else makes an old
+breach worse, or that the same mistake is written anew: a reviewer has to. --propose-baseline prints entries for the
+known breaches of the main branch; what only people can say is left empty.
 
 REPORT-ONLY. Nothing requires this command yet, and until the harness gateway works an agent can go around it. It
 therefore never says FULLY_VERIFIED.
@@ -41,9 +47,10 @@ FORMAT = 'rule-verdict-1'
 REGISTERS, CONVENTIONS, BASELINE = 'docs/registers', 'docs/engineering/conventions.json', 'baseline.json'
 DELETED = '0' * 64  # the hash of an application file that the change removes
 PNA = 'PROOF_NOT_AVAILABLE'
+KNOWN = 'in the baseline'  # an old breach that the change does not touch
 # From worst to best (GOV-DOD-010, "Several parts"). The names in lower case are not results (K013) but open points.
 ORDER = ['FAILED', 'unconfirmed proposal', 'no reviewer has reported', 'owner has not decided', 'NOT_RUN', 'BLOCKED', 'INCONCLUSIVE', 'unconfirmed ' + PNA, PNA,
-         'DEVIATION_RECORDED', 'waived', 'PASSED', 'NOT_APPLICABLE']
+         KNOWN, 'DEVIATION_RECORDED', 'waived', 'PASSED', 'NOT_APPLICABLE']
 GOOD = {'DEVIATION_RECORDED', 'waived', 'PASSED', 'NOT_APPLICABLE'}
 LATER = {'before release', 'on a schedule', 'before an incident closes'}
 OWN_RUN = {'GOV-DOD-010', 'GOV-DOD-011', 'GOV-DOD-012'}
@@ -376,6 +383,259 @@ class Entry:
         return None if 'all' in self.covers else {f['path'] for f in self.covers['files']}
 
 
+# ---------- known breaches of the main branch ----------
+
+class Baseline:
+    """The baseline file (GOV-EXC-008): which entries count for this change, and which breaches they lift."""
+
+    def __init__(self, v):
+        self.v, self.repo, self.path = v, v.repo, f'{v.repo.registers}/{BASELINE}'
+        self.main = v.base or v.head
+        self.new, self.old = self.read(v.head), self.read(self.main)
+        self.active, self.cache = {}, {}
+        ids = [e['id'] for e in self.entries(self.new)]
+        if len(ids) != len(set(ids)):
+            raise CannotFinish('two baseline entries have the same ID')
+
+    def read(self, commit):
+        data = self.repo.read(commit, self.path)
+        if data is None:
+            return None
+        try:
+            found = load(data)
+            good = valid(found, schema('baseline.schema.json'), 'baseline.schema.json')
+        except (ValueError, RecursionError):
+            good = False
+        if not good:
+            raise CannotFinish('the baseline file of the main branch cannot be read' if commit == self.main else 'the baseline file cannot be read')
+        return found
+
+    @staticmethod
+    def entries(baseline):
+        return baseline['entries'] if baseline else []
+
+    # places in the code
+
+    def window(self, commit, path, first, last):
+        """(hash, number of lines) of some lines with the three before and after, without white space at the line ends."""
+        lines = self.lines(commit, path)
+        if not 0 < first <= last <= len(lines):
+            return None
+        part = lines[max(first - 4, 0):last + 3]
+        return digest(b'\n'.join(part)), len(part)
+
+    def lines(self, commit, path):
+        return [x.rstrip() for x in (self.repo.read(commit, path) or b'').replace(b'\r\n', b'\n').split(b'\n')]
+
+    def count(self, commit, paths, wanted, size):
+        """How often the same lines are in these files."""
+        n = 0
+        for p in paths:
+            sha = self.repo.tree(commit).get(p, ('', ''))[1]
+            if (sha, size) not in self.cache:
+                lines = self.lines(commit, p)
+                self.cache[sha, size] = collections.Counter(digest(b'\n'.join(lines[i:i + size])) for i in range(len(lines) - size + 1))
+            n += self.cache[sha, size][wanted]
+        return n
+
+    def shown_places(self, x):
+        """{hash: (lines, file)}: where a record shows its breach, in the files of its own commit. None when that cannot be said."""
+        commit, out = x.record['commit'], {}
+        if not self.on_main(commit) and commit != self.v.head:
+            return None
+        if isinstance(x.finding, dict):
+            path, _, line = str(x.finding['place']).rpartition(':')
+            if not path:
+                return {}
+            seen = self.window(commit, path, int(line), int(line)) if line.isdigit() else None
+            return {seen[0]: (seen[1], path)} if seen and seen[0] == x.finding['context_hash'] else None
+        for e in x.data['evidence']:
+            m = re.match(r'([^\s:#(),;]+)[:#]L?(\d{1,9})(?:-L?(\d{1,9}))?(?!\d)', e['ref'])
+            path = m and m[1].removeprefix('./')
+            if m and self.repo.application(path) and (x.paths() is None or path in x.paths()):
+                seen = self.window(commit, path, int(m[2]), int(m[3] or m[2]))
+                if not seen:
+                    return None
+                out[seen[0]] = seen[1], path
+        return out
+
+    # proof
+
+    def on_main(self, commit):
+        return self.repo.project.git('merge-base', '--is-ancestor', commit, self.main) is not None
+
+    def proven(self, x):
+        """Whether the record of a breach is about files that the main branch had."""
+        if not self.on_main(x.record['commit']):
+            return False
+        files = self.repo.file_hashes(x.record['commit'])
+        return x.covers['all'] == self.repo.all_hash(files) if 'all' in x.covers else all(files.get(f['path']) == f['sha256'] for f in x.covers['files'])
+
+    def shows(self, e):
+        """The FAILED results that an entry names as its proof."""
+        return [x for x in self.v.failed if x.id == e['confirmed']['result_id'] and x.rule == e['rule_id'] and (not isinstance(x.finding, str) or x.finding == e['finding_id'])
+                and (not isinstance(x.finding, dict) or x.finding['context_hash'] == e['place'].get('context_hash', x.finding['context_hash']))]
+
+    def problem(self, e, before):
+        """Why an entry that the change adds or alters does not count, or ''."""
+        v, rule = self.v, self.v.harness.rules.get(e['rule_id'])
+        if not rule:
+            return 'the rule is unknown'
+        a = v.approval(e['approval_id'], {e['task_id']})
+        if not a or not self.named(a, e['id']) or before and before['approval_id'] == e['approval_id']:
+            return 'no valid approval of the owner names it'
+        if not (before and before['case'] == e['case']) and (e['case'] == 'first-baseline') == bool(self.old and 'baseline_approval_id' in self.old):
+            return 'its case does not fit: the first baseline is ' + ('approved already' if e['case'] == 'first-baseline' else 'not approved yet')
+        if not moment(e['fix_by']) or e['fix_by'] < v.today:
+            return 'the date by which it is fixed does not exist or has passed'
+        if e['task_id'] not in v.tasks:
+            return 'its task has no valid record'
+        found, by_check = self.shows(e), isinstance(e['found_by'], dict)
+        if e['case'] == 'check-started' and not by_check:
+            return 'its case needs a check'
+        if not found:
+            return 'no result shows the breach on the main branch'
+        for x in found:
+            if x.id not in v.results or v.not_counted(x) or not v.shown(x, stored=x.kind == 'check'):
+                return 'the result that shows the breach does not count'
+            if x.record['commit'] != e['confirmed']['commit'] or not self.proven(x):
+                return 'the result that shows the breach is not about the main branch'
+            check = x.who if x.kind == 'check' else x.finding['check'] if isinstance(x.finding, dict) else ''
+            if check != (e['found_by']['check'] if by_check else '') or by_check and e['found_by']['version'] != v.harness.check_version(check):
+                return 'it names another check, or another version, than the result that shows the breach'
+            if not by_check and x.proof in BY_CHECK and rule['checks']:
+                return 'a check for this rule exists, so a run has to show the breach'
+            places = self.shown_places(x)
+            if places is None or 'file' in e['place'] and e['place']['context_hash'] not in places or 'file' not in e['place'] and isinstance(x.finding, dict) and places:
+                return 'the result does not show the breach at this place'
+        return ''
+
+    def not_exposed(self, e, fresh):
+        """GOV-EXC-008, "Never in a baseline": for a rule without any exception, two answers say that it exposes no secret and leaves no authorization missing."""
+        if self.v.harness.rules.get(e['rule_id'], {}).get('exception') != 'none':
+            return True
+        kinds = {x.kind for x in self.v.entries if x.id in e.get('not_exposed', ()) and x.rule == 'GOV-EXC-008' and x.result == 'PASSED' and x.finding == e['finding_id']
+                 and str(x.data.get('reason', '')).strip() and not (fresh and x.why)}
+        return {'review', 'owner'} <= kinds
+
+    @staticmethod
+    def named(approval, name):
+        """Whether the conditions of an approval name an entry: BSL-7, or BSL-1 to BSL-40. Its scope can hold only tasks."""
+        n, text = int(name[4:]), str(approval.get('conditions', ''))
+        return any(int(a) <= n <= int(b or a) for a, b in re.findall(r'\bBSL-(\d{1,9})(?: to BSL-(\d{1,9}))?(?!\d)', text))
+
+    # the change
+
+    def judge(self, changed):
+        """Find the entries that count, and stop for those that do not."""
+        v, old = self.v, {e['id']: e for e in self.entries(self.old)}
+        added = []
+        for e in self.entries(self.new):
+            before, place = old.pop(e['id'], None), e['place']
+            same = before and {**before, 'place': {**before['place'], 'file': ''}} == {**e, 'place': {**place, 'file': ''}}
+            if {e['confirmed']['result_id'], *e.get('not_exposed', ())} - set(v.results) or e['approval_id'] not in v.approvals:
+                v.missing.add(e['id'])
+            why = '' if same else self.problem(e, before)
+            if not same:
+                added.append(e)
+            if not why and not self.not_exposed(e, not same):
+                why = 'nobody has said that it exposes no secret and leaves no authorization missing'
+            if why:
+                v.stop(f'a baseline entry does not count: {why}', 'GOV-EXC-008', record=e['id'])
+                continue
+            if 'file' in place:
+                sizes = {p[place['context_hash']][0] for x in self.shows(e) for p in [self.shown_places(x) or {}] if place['context_hash'] in p}
+                paths = {place['file'], *changed}
+                was, now = (max([self.count(c, paths, place['context_hash'], n) for n in sizes] or [0]) for c in (self.main, v.head))
+                if now > was:
+                    v.stop('the change has the breach of a baseline entry once more, or the main branch does not have it', 'GOV-EXC-008', files=[place['file']], record=e['id'])
+                    continue
+                if not now:
+                    if not same:
+                        v.stop('a baseline entry does not count: the main branch, or the change, does not have this code', 'GOV-EXC-008', record=e['id'])
+                    continue  # its code is different now, so it protects nothing
+                if not any(self.count(v.head, [place['file']], place['context_hash'], n) for n in sizes):
+                    v.warnings.append(f"the code of {e['id']} is in another file now; write the new file into the entry")
+            self.active[e['id']] = e
+        if len({e['approval_id'] for e in added}) > 1:
+            v.stop('the baseline entries that the change adds are not one batch with one approval', 'GOV-EXC-008')
+        for e in old.values():
+            if not self.over(e):
+                v.stop('the change removes a baseline entry, and nobody has confirmed that the breach is fixed', 'GOV-EXC-008', record=e['id'])
+
+    def over(self, e):
+        """Whether somebody ended the breach of an entry."""
+        found = self.shows(e)
+        return bool(found) and not any(x in self.v.breaches for x in found)
+
+    def lifts(self, x):
+        """IDs of the entries that lift a breach. Every place that its record shows needs an entry whose code is as it was."""
+        mine = [e for e in self.active.values() if e['rule_id'] == x.rule]
+        if isinstance(x.finding, dict) and x.finding['place'] != 'records':
+            return [e['id'] for e in mine if isinstance(e['found_by'], dict) and e['found_by']['check'] == x.finding['check'] and e['place'].get('context_hash') == x.finding['context_hash']]
+        mine = [e for e in mine if (e['confirmed']['result_id'] == x.id or x.known and x.finding) and (x.finding is None or isinstance(x.finding, dict) or x.finding == e['finding_id'])
+                and (not isinstance(x.finding, dict) or e['confirmed']['result_id'] == x.id)]
+        whole = [e['id'] for e in mine if 'project' in e['place']]
+        need, have = self.shown_places(x), {e['place'].get('context_hash') for e in mine}
+        return whole or ([e['id'] for e in mine if e['place']['context_hash'] in need] if need and set(need) <= have else [])
+
+    # the state of the project
+
+    def first_status_fits(self, baseline, commit, fresh):
+        """The first status is the stored output of this command, for a baseline that the owner approved."""
+        first = (baseline or {}).get('first_status')
+        if not first or 'baseline_approval_id' not in baseline or first['status'] == 'FULLY_VERIFIED':
+            return False
+        try:
+            o = load(self.repo.read(commit, first['output']) or b'')
+        except (ValueError, RecursionError):
+            return False
+        if not is_output(o) or not isinstance(o['project'], dict):
+            return False
+        same = (o['project'].get('status'), o['commit'], o['project'].get('date')) == (first['status'], first['commit'], first['date'])
+        return same and self.on_main(first['commit']) and (not fresh or o['project'].get('baseline_entries') == len(baseline['entries']) and (
+            first['status'] == 'NOT_COMPLIANT' or all(self.over(e) for e in baseline['entries'])))
+
+    def file_changes(self):
+        """What the change does to the connection, the approval and the first status."""
+        v, new, old = self.v, self.new, self.old
+        if old and (not new or new['connected'] != old['connected']):
+            v.stop('the change removes or alters the connection of the project', files=[self.path])
+        if not new:
+            return
+        for key, holder, known, word in (('approval_id', new['connected'], bool(old), 'connect'), ('baseline_approval_id', new, 'baseline_approval_id' in (old or {}), 'baseline')):
+            a = v.approval(holder[key], v.change) if key in holder and not known else None
+            if key in holder and not known and not (a and word in str(a.get('conditions', '')).lower()):
+                v.stop('no valid approval of the owner covers the connection or the baseline', 'GOV-EXC-008', record=holder[key])
+        if old and any(key in old and new.get(key) != old[key] for key in ('baseline_approval_id', 'first_status')):
+            v.stop('the change alters the approval of the baseline or the first status', 'GOV-EXC-008', files=[self.path])
+        elif 'first_status' in new and new.get('first_status') != (old or {}).get('first_status') and not self.first_status_fits(new, v.head, True):
+            v.stop('the first status is not the output of this command for the approved baseline', 'GOV-EXC-008', files=[self.path])
+
+    def overdue(self):
+        return sorted(e['id'] for e in self.entries(self.new) if not self.over(e) and (not moment(e['fix_by']) or e['fix_by'] < self.v.today))
+
+    def proposal(self):
+        """Entries for the known breaches of the main branch that have none. What only people can say is left empty, so that the format refuses it."""
+        n, out, left = max([int(e['id'][4:]) for e in self.entries(self.new)] or [0]), [], []
+        first = 'baseline_approval_id' not in (self.new or {})
+        for x in self.v.breaches:
+            if x.waiver or x.lifted:
+                continue
+            places = self.shown_places(x) if self.proven(x) else None
+            if places is None:
+                left.append({'record': x.id, 'rule': x.rule, 'why': 'it does not show the breach in a commit of this branch'})
+                continue
+            check = x.who if x.kind == 'check' else x.finding['check'] if isinstance(x.finding, dict) else ''
+            for place in [{'file': path, 'context_hash': h} for h, (_, path) in places.items()] or [{'project': ''}]:
+                n += 1
+                out.append({'id': f'BSL-{n}', 'rule_id': x.rule, 'found_by': {'check': check, 'version': self.v.harness.check_version(check) or ''} if check else 'review', 'place': place,
+                            'finding_id': x.finding if isinstance(x.finding, str) else '', 'task_id': '', 'owner_role': '', 'fix_by': '', 'case': 'first-baseline' if first else 'already-on-main',
+                            **({} if first else {'origin': ''}), 'confirmed': {'commit': x.record['commit'], 'result_id': x.id},
+                            **({'not_exposed': []} if self.v.harness.rules.get(x.rule, {}).get('exception') == 'none' else {}), 'approval_id': ''})
+        return {'entries': out, 'without_proof': left}
+
+
 class Verdict:
     def __init__(self, root, base=None, declared=(), registers=REGISTERS, conventions=CONVENTIONS, tasks=(), now=None):
         self.now = now or datetime.datetime.now(datetime.timezone.utc)
@@ -395,11 +655,14 @@ class Verdict:
         self.dirty = self.not_committed(project)
         self.changed_tasks(tasks)
         self.count_records()
+        self.baseline = Baseline(self)
         self.live, self.findings, self.declared = {}, [], set(declared)
         self.run_checks()
         if self.declared - set(self.harness.triggers):
             raise CannotFinish('an unknown trigger is declared')
         self.find_breaches()
+        self.changed = sorted(p for p in project.changed if self.repo.application(p)) if self.base else []
+        self.lift(self.changed)
         if base is not None:
             self.judge_change(project)
         self.judge_project(rr.Project(root))
@@ -450,8 +713,9 @@ class Verdict:
         old = self.old.get('results', {})
         new = [r for i, r in self.results.items() if old.get(i) != r] if self.base else []
         self.change = {t for r in new if r['scope'] == 'change' for t in r['task_ids']} | set(named)
-        # also a task whose record the change adds or alters, though no result names it: its authors are authors of the change
-        self.near = self.change | ({i for i, t in self.tasks.items() if self.old['tasks'].get(i) != t} if self.base else set())
+        # also a task whose record the change adds, alters or removes, though no result names it: its authors are authors of the change
+        ids = {r['id'] for r in self.versions_of_tasks.values()} if self.base else set()
+        self.near = self.change | {i for i in ids if i not in self.tasks or self.old['tasks'].get(i) != self.tasks[i]}
 
     def authors(self, tasks):
         """Everyone whom any version of these tasks, in the change or on the main branch, names as an author, and who proposed results for them."""
@@ -621,22 +885,23 @@ class Verdict:
             elif r['status'] != 'N/A':
                 places = r.get('places') or ['records']
                 for p in places:
-                    finding = {'check': r['check'], 'place': p, 'context_hash': digest(self.context(p) if p != 'records' else r['message'].encode())}
+                    finding = {'check': r['check'], 'place': p, 'context_hash': self.context_hash(p) if p != 'records' else digest(r['message'].encode())}
                     self.findings.append((finding, ''))
                     mine.append(finding)
 
-    def context(self, place):
-        """The line of a place with the three lines before and after, without white space at the line ends."""
+    def context_hash(self, place):
         path, _, line = place.rpartition(':')
-        lines = (self.repo.read(self.head, path) or b'').replace(b'\r\n', b'\n').split(b'\n')
-        n = int(line) - 1
-        return b'\n'.join(x.rstrip() for x in lines[max(n - 3, 0):n + 4])
+        seen = self.baseline.window(self.head, path, int(line), int(line))
+        if not seen:
+            raise CannotFinish('a check names a place that does not exist')
+        return seen[0]
 
     def answer(self, finding):
-        """What a reviewer or the owner said about a finding: PASSED (it is none), FAILED, waived, or nothing."""
-        open_ = [x for x in self.breaches if x.finding == finding]
+        """What a reviewer or the owner said about a finding: PASSED (it is none), FAILED, waived, in the baseline, or nothing."""
+        open_ = [x for x in self.breaches if x.finding == finding or x.lifted and isinstance(finding, dict) and isinstance(x.finding, dict)
+                 and (x.finding['check'], x.finding['context_hash']) == (finding['check'], finding['context_hash'])]  # the same code in another line or file
         if open_:
-            return 'waived' if all(x.waiver for x in open_) else 'FAILED'
+            return 'FAILED' if not all(x.waiver or x.lifted for x in open_) else 'waived' if all(x.waiver for x in open_) else KNOWN
         return 'PASSED' if any(x.finding == finding and x.kind in ('review', 'owner') and x.result == 'PASSED' and not x.why for x in self.entries) else ''
 
     def checked(self, rule, proof):
@@ -654,7 +919,7 @@ class Verdict:
 
     def find_breaches(self):
         """Every recorded FAILED that nobody ended, and whether a waiver lifts it."""
-        self.breaches, self.ended, known = [], [], set()
+        self.breaches, self.failed, self.ended, known = [], [], [], set()
         old = self.old.get('results', {})
         for r in self.seen:
             for e in r['results']:
@@ -664,7 +929,8 @@ class Verdict:
                     if key in known:
                         continue
                     known.add(key)
-                    by = self.end_of(x)
+                    self.failed.append(x)
+                    by = x.ended_by = self.end_of(x)
                     if by:
                         self.ended.append({'record': x.id, 'rule': x.rule, 'ended_by': by})
                         continue
@@ -751,17 +1017,19 @@ class Verdict:
                 states.append(('unconfirmed proposal', x))
             else:
                 states.append((x.result, x))
+        old_only = True  # a breach that was lifted says nothing about files that are different now
         for x in self.breaches:
             if x.rule == rule and x.proof == proof and (x.paths() is None or place is None or place in x.paths()):
-                states.append(('waived' if x.waiver else 'FAILED', x))
-        if not states:
+                states.append(('waived' if x.waiver else KNOWN if x.lifted else 'FAILED', x))
+                old_only &= bool(x.waiver or x.lifted) and not self.covers(x, place)
+        if not states or old_only and all(s in ('waived', KNOWN) and isinstance(x, Entry) for s, x in states):
             return 'NOT_RUN', [], []
         worst = min((s for s, _ in states), key=ORDER.index)
         return worst, [x for _, x in states if isinstance(x, Entry)], sorted({x if isinstance(x, str) else x.id for s, x in states if s == worst})
 
     def merge(self, rule, proof, state):
         """'yes', 'listed' or 'no': the table of GOV-DOD-010."""
-        if state in GOOD:
+        if state in GOOD or state == KNOWN:
             return 'yes'
         if state in ('FAILED', 'unconfirmed proposal', 'no reviewer has reported', 'owner has not decided'):
             return 'no'
@@ -790,8 +1058,7 @@ class Verdict:
 
     def judge_change(self, project):
         rules, touched = self.applicable(project, self.declared)
-        changed = sorted(p for p in project.changed if self.repo.application(p))
-        self.changed, self.applies = changed, rules
+        changed, self.applies = self.changed, rules
         for path, why in self.bad:
             self.stop(f'a record {why}', files=[path])
         for path, why in sorted(self.bad_before.items()):
@@ -799,7 +1066,7 @@ class Verdict:
                 self.stop(f'a result or task record that {why} in an earlier commit or on the main branch, and no reviewer has compared it', 'GOV-DOD-011', files=[path])
         for m in sorted(self.missing):
             self.stop('a record or a stored result that this record names is missing', record=m)
-        for t in sorted(self.change & set(self.tasks)):
+        for t in sorted(self.near & {r['id'] for r in self.versions_of_tasks.values()}):
             if not self.authors({t}):
                 self.stop('the task names no author, so nobody can say who is independent', 'GOV-AUTH-011', record=t)
         if self.dirty:
@@ -834,7 +1101,7 @@ class Verdict:
                 self.stop(f'every rule of the facet {f} is left out, which only the owner can do')
         self.findings_answered()
         for x in self.breaches:  # also breaches that no part of this change shows
-            if not x.waiver and not any(r['why'] == 'FAILED' and r['rule'] == x.rule for r in self.reasons):
+            if not x.waiver and not x.lifted and not any(r['why'] == 'FAILED' and r['rule'] == x.rule for r in self.reasons):
                 self.stop('FAILED', x.rule, x.proof, x.paths() or (), x.id)
         for check, states in self.live.items():
             if 'FAILED' in states:
@@ -853,7 +1120,7 @@ class Verdict:
                 same = self.reasons[-1]
             if place:
                 same['files'].append(place)
-        elif answer == 'listed' or state in (PNA, 'DEVIATION_RECORDED', 'waived', 'NOT_APPLICABLE'):
+        elif answer == 'listed' or state in (PNA, KNOWN, 'DEVIATION_RECORDED', 'waived', 'NOT_APPLICABLE'):
             old = self.listed.get(rule)
             self.listed[rule] = state if not old else min(old, state, key=ORDER.index)
 
@@ -875,7 +1142,7 @@ class Verdict:
             place = str(finding if isinstance(finding, str) else finding['place'])
             path = place.rpartition(':')[0] or place
             path = path if path in self.repo.tree(self.head) else ''  # what a record says is not printed
-            if x and x.known and not any(re.search(rf'(?<![\w-]){re.escape(p)}(?![\w-]|[./]\w)', place) for p in self.changed):
+            if x and x.known and not any(re.search(rf'(?<![\w-]){re.escape(p)}(?!\w|-(?!\d+\b)|[./]\w)', place) for p in self.changed):
                 continue  # it was there before, and the change does not alter, move or delete its file
             if not self.answer(finding):
                 self.stop('a finding has no answer', record=finding if isinstance(finding, str) else f"{finding['check']} {finding['context_hash']}",
@@ -888,46 +1155,39 @@ class Verdict:
 
     def connection(self):
         """GOV-DOD-010, "Connected", and GOV-EXC-008, "Before other work". The main branch decides, not the change."""
-        path = f'{self.repo.registers}/{BASELINE}'
-        now, was = (self.repo.read(c, path) for c in (self.head, self.base))
-        self.connected, self.old_baseline = None, None
-        if was is None:
+        old = self.baseline.old
+        self.connected = old and old['connected']
+        self.baseline.file_changes()
+        if not old:
             return
-        try:
-            self.old_baseline = load(was)
-            good = valid(self.old_baseline, schema('baseline.schema.json'), 'baseline.schema.json')
-        except (ValueError, RecursionError):
-            good = False
-        if not good:
-            raise CannotFinish('the baseline file of the main branch cannot be read')
-        self.connected = self.old_baseline['connected']
-        if self.connected['date'] > self.today:
-            self.warnings.append('the connection date is in the future; it is used as if it had come')
-        try:
-            new = load(now or b'')
-            if not valid(new, schema('baseline.schema.json'), 'baseline.schema.json') or new['connected'] != self.connected:
-                self.stop('the change removes or alters the connection of the project', files=[path])
-        except (ValueError, RecursionError):
-            self.stop('the change removes or alters the connection of the project', files=[path])
-        ready = 'baseline_approval_id' in self.old_baseline and 'first_status' in self.old_baseline and self.repo.read(self.base, self.repo.conventions)
-        if not (ready or self.creates_records() or self.fixes_exposure()):
+        if not moment(self.connected['date']) or self.connected['date'] > self.today:
+            self.warnings.append('the connection date does not exist or is in the future; it is used as if it had come')
+        if not self.ready and not (self.creates_records() or self.fixes_exposure()):
             self.stop('the project has no approved baseline, conventions record or first status yet', 'GOV-EXC-008')
         if self.exposures() and not (self.creates_records() or self.fixes_exposure()):
             self.stop('a secret is exposed or authorization is missing, and this change is other work', 'GOV-EXC-008', record=self.exposures()[0].id)
 
+    def lift(self, changed):
+        """Which breaches the baseline lifts. Work that may go first is not stopped by the old ones (GOV-DOD-010)."""
+        b = self.baseline
+        for x in self.failed:
+            x.lifted = []
+        self.ready = bool(b.old and b.old.get('baseline_approval_id') in self.approvals and b.first_status_fits(b.old, b.main, False) and self.repo.read(b.main, self.repo.conventions))
+        b.judge(changed)
+        for x in self.breaches:
+            x.lifted = b.lifts(x)
+        if self.base and b.old and (not self.ready or self.exposures()) and (self.creates_records() or self.fixes_exposure()):
+            for x in self.breaches:
+                x.lifted = x.lifted or (['the main branch'] if x.known or b.proven(x) else [])
+        if b.new and not self.reasons:  # every entry counts, or its breach is ended; GOV-EXC-008 has this command as its check
+            self.live['CHK-RULE-VERDICT'] = ['PASSED']
+
     def exposures(self):
-        """Breaches of rules without any exception that the main branch has recorded and this change may be fixing."""
-        gone = {(e['record'], e['rule']) for e in self.ended}
-        out = []
-        for r in self.old['results'].values():
-            for e in r['results']:
-                rule = self.harness.rules.get(e['rule_id'])
-                if e['result'] == 'FAILED' and rule and rule['exception'] == 'none' and not any(
-                        o['results'] and r['id'] == p.get('ends') and p['rule_id'] == e['rule_id'] for o in self.old['results'].values() for p in o['results']):
-                    x = Entry(r, e, True)
-                    x.fixed = (r['id'], e['rule_id']) in gone
-                    out.append(x)
-        return out
+        """Breaches of rules without any exception that the main branch has, also when this change ends them."""
+        for x in self.failed:
+            x.fixed = x not in self.breaches
+        return [x for x in self.failed if self.harness.rules.get(x.rule, {}).get('exception') == 'none' and not set(x.lifted) & set(self.baseline.active)
+                and (x.known or not x.fixed and self.baseline.proven(x)) and not (x.fixed and x.ended_by in self.old['results'])]
 
     def creates_records(self):
         """The change is only records, and it brings the baseline, the conventions or results."""
@@ -1012,7 +1272,7 @@ class Verdict:
 
     def judge_project(self, project):
         rules, _ = self.applicable(project)
-        self.project_rules, moved = {}, {}
+        self.project_rules, moved, b = {}, {}, self.baseline
         records = {x.id: x for x in self.entries if x.scope == 'project' and 'all' in x.covers and not x.why}
         for x in records.values():
             h = x.covers['all']
@@ -1038,25 +1298,12 @@ class Verdict:
                     self.note(rests)
                 self.rest_on(self.results_of_project, rule, proof, state, names)
             self.project_rules[rule] = min(states, key=ORDER.index)
-        entries = self.baseline_entries()
-        breach = any(not x.waiver for x in self.breaches) or entries or any('FAILED' in s for s in self.live.values())
+        breach = any(not x.waiver for x in self.breaches) or any(not b.shows(e) for e in b.entries(b.new)) or any('FAILED' in s for s in self.live.values())
         self.status = 'NOT_COMPLIANT' if breach else 'PARTLY_ENFORCED'  # FULLY_VERIFIED needs the gateway, which does not exist
         if self.bad or self.bad_before or self.missing:
             if self.base is None:
                 raise CannotFinish('records cannot be used, or name others that are missing: ' + ', '.join(sorted({p for p, _ in self.bad} | self.missing)[:5]))
             self.status = 'NOT_COMPLIANT' if breach else None  # nobody can say it
-
-    def baseline_entries(self):
-        data = self.repo.read(self.head, f'{self.repo.registers}/{BASELINE}')
-        if data is None:
-            return 0
-        try:
-            found = load(data)
-            if valid(found, schema('baseline.schema.json'), 'baseline.schema.json'):
-                return len(found['entries'])
-        except (ValueError, RecursionError):
-            pass
-        raise CannotFinish('the baseline file cannot be read')
 
     def since(self, wanted, n):
         """What changed since the last commit with these application files: {rule: files}, or None when it cannot be said."""
@@ -1102,7 +1349,7 @@ class Verdict:
             [{'rule': r, 'state': s} for r, s in sorted(self.later.items())], [{'rule': r, 'state': s} for r, s in sorted(self.listed.items())], self.warnings,
             self.ended, sorted(self.change),
             {'status': self.status, 'results': rests(self.results_of_project), 'date': self.today, 'valid_until': min(ends).date().isoformat() if ends else None,
-             'waivers': len({x.waiver for x in self.breaches if x.waiver}), 'baseline_entries': self.baseline_entries(),
+             'waivers': len({x.waiver for x in self.breaches if x.waiver}), 'baseline_entries': len(self.baseline.entries(self.baseline.new)), 'overdue_entries': self.baseline.overdue(),
              'open_breaches': sorted({x.rule for x in self.breaches if not x.waiver}), 'rules': len(self.project_rules), 'by_state': dict(sorted(states.items())),
              'open_rules': sorted(r for r, s in self.project_rules.items() if s not in GOOD), 'never_fully_verified': 'the harness gateway does not exist yet'},
             sorted(self.used), [{'record': x.id, 'rule': x.rule, 'why': x.why} for x in self.entries if x.why],
@@ -1142,7 +1389,7 @@ def render(o):
     else:
         out += ['No change was judged, because `--base` was not given.', '']
     out += [f"## The project: {p['status'] or 'no status, because records cannot be used'}", '', f"On {p['date']}. Valid until: {p['valid_until'] or 'no result with an end date'}. "
-            f"Waivers: {p['waivers']}. Baseline entries: {p['baseline_entries']}. Open breaches: {', '.join(p['open_breaches']) or 'none known'}.", '',
+            f"Waivers: {p['waivers']}. Baseline entries: {p['baseline_entries']}, overdue: {', '.join(p['overdue_entries']) or 'none'}. Open breaches: {', '.join(p['open_breaches']) or 'none known'}.", '',
             f"FULLY_VERIFIED is not possible: {p['never_fully_verified']}.", '', f"{p['rules']} rules apply to the whole project:", '',
             *(f'- {s}: {n}' for s, n in p['by_state'].items()), '', f"Without a current result ({len(p['open_rules'])}): {', '.join(p['open_rules']) or 'none'}.", '']
     if o['ended_breaches']:
@@ -1164,10 +1411,13 @@ def hide(v):
     return '[hidden: looks like a secret]' if isinstance(v, str) and any(rx.search(v) for rx in co.SECRET_PATTERNS) else v
 
 
-def verdict(root, base=None, **more):
+def verdict(root, base=None, propose=False, **more):
     """(exit code, output, message). No error gives an outcome."""
     try:
-        o = rr.with_time_limit(rr.TIME_LIMIT, lambda: Verdict(root, base, **more).output())
+        run = lambda: Verdict(root, base, **more)  # one run for both kinds of output
+        if propose:
+            return 3, hide(rr.with_time_limit(rr.TIME_LIMIT, lambda: run().baseline.proposal())), ''
+        o = rr.with_time_limit(rr.TIME_LIMIT, lambda: run().output())
         return {'MAY_MERGE': 0, 'STOPPED': 1, None: 3}[o['outcome']], hide(o), ''
     except CannotFinish as e:
         return 2, None, hide(str(e))
@@ -1184,16 +1434,19 @@ def main():
     ap.add_argument('--conventions-record', default=CONVENTIONS, help=f'conventions record (default {CONVENTIONS})')
     ap.add_argument('--task', action='append', default=[], metavar='ID', help='a task of this change; the tasks in its new result records are always taken')
     ap.add_argument('--trigger', action='append', default=[], metavar='NAME', help='declare a trigger, as for the report')
+    ap.add_argument('--propose-baseline', action='store_true', help='on the main branch: print entries for its known breaches as JSON; nothing is written')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     if a.self_test:
         return subprocess.call([sys.executable, '-I', os.path.join(HERE, 'rule_verdict_test.py')])
     if not a.repository:
         ap.error('name the repository')
-    code, o, message = verdict(a.repository, a.base, declared=a.trigger, registers=a.registers.rstrip('/'), conventions=a.conventions_record, tasks=a.task)
+    if a.propose_baseline and a.base:
+        ap.error('--propose-baseline looks at the main branch, so give it without --base')
+    code, o, message = verdict(a.repository, a.base, propose=a.propose_baseline, declared=a.trigger, registers=a.registers.rstrip('/'), conventions=a.conventions_record, tasks=a.task)
     sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
     if o:
-        sys.stdout.write(json.dumps(o, indent=1, ensure_ascii=True) + '\n' if a.json else render(o))
+        sys.stdout.write(json.dumps(o, indent=1, ensure_ascii=True) + '\n' if a.json or a.propose_baseline else render(o))
     if message:
         print(f'rule_verdict: no verdict: {message}', file=sys.stderr)
     return code

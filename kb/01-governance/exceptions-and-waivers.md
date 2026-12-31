@@ -6,7 +6,7 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 2.0.0
+version: 2.1.0
 owner: kb-maintainer
 last_reviewed: 2026-12-30
 depends_on: [K010, K011, K013]
@@ -113,7 +113,7 @@ A connected project (GOV-DOD-010) lists the known breaches of its main branch in
 - **Status:** approved
 - **Verification:** The baseline validates; each entry added by a change names its case, the run or answer that confirms the breach on the main branch, and the owner's approval; no entry is for a breach that may never be in a baseline.
 - **Enforceability:** E-DET
-- **Checks:** —
+- **Checks:** CHK-RULE-VERDICT
 
 ### GOV-EXC-002 · MUST
 

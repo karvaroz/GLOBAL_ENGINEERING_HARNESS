@@ -114,6 +114,10 @@ def waiver(rule):
     return {'id': 'WVR-001', 'rule_ids': [rule], 'scope': [TASK], 'justification': 'x', 'risk_accepted': 'x', 'approver': OWNER, 'granted_at': '2026-12-30', 'expires_at': '2027-01-31', 'review_at': '2027-01-31'}
 
 
+def status_output(commit, status, entries):
+    return {**dict.fromkeys(rv.OUTPUT, []), 'format': rv.FORMAT, 'commit': commit, 'project': {'status': status, 'date': '2026-12-29', 'baseline_entries': entries}}
+
+
 def connected_project(folder, harness):
     """The main branch: connected, with an empty baseline, a conventions record and a first status."""
     with open(os.path.join(HERE, 'fixtures', 'conventions', 'valid.json'), encoding='utf-8') as f:
@@ -122,7 +126,8 @@ def connected_project(folder, harness):
     first = p.commit({APP: 'one\ntwo\n', 'README.md': '# Words\n', 'docs/plan.md': '# Plan\n', 'docs/runs/run.txt': 'ok\n', rv.CONVENTIONS: conventions,
                       **approval('APR-001', [TASK]), **approval('APR-002', [TASK], 'Holds the answers RES-owner, RES-one, RES-c and RES-all-owner'), **approval('APR-003', ['TASK-000'])})
     p.commit({f'{REG}/baseline.json': {'connected': {'date': '2026-12-29', 'approval_id': 'APR-003'}, 'baseline_approval_id': 'APR-003', 'entries': [],
-                                       'first_status': {'status': 'PARTLY_ENFORCED', 'commit': first, 'date': '2026-12-29', 'output': f'{REG}/results/status-1.json'}}})
+                                       'first_status': {'status': 'PARTLY_ENFORCED', 'commit': first, 'date': '2026-12-29', 'output': f'{REG}/results/status-1.json'}},
+              f'{REG}/results/status-1.json': status_output(first, 'PARTLY_ENFORCED', 0)})
     p.git('checkout', '-q', '-b', 'work')
     return p
 
@@ -227,7 +232,7 @@ def hashes_now(p):
 
 @case
 def merge_table(c):
-    """One case for each row of the table of GOV-DOD-010 and each kind of rule, without the baseline rows."""
+    """One case for each row of the table of GOV-DOD-010 and each kind of rule, without the baseline rows, which have cases of their own."""
     rows = [('PASSED', 'review', 'yes', 'yes', 'yes'), ('NOT_APPLICABLE', 'review', 'yes', 'yes', 'yes'), ('NOT_APPLICABLE', 'author', 'no', 'no', 'no'),
             ('DEVIATION_RECORDED', 'review', 'yes', 'yes', 'yes'), ('DEVIATION_RECORDED', 'author', 'no', 'no', 'no'), ('PROOF_NOT_AVAILABLE', 'review', 'yes', 'no', 'listed'),
             ('PROOF_NOT_AVAILABLE', 'author', 'no', 'no', 'listed'), ('FAILED', 'review', 'no', 'no', 'no'), (None, '', 'no', 'no', 'listed'), ('BLOCKED', 'author', 'no', 'no', 'listed'),
@@ -530,7 +535,7 @@ def e18_owner_decides(c):
     drop = {e['rule_id'] for r in (out.files[f'{RESULTS}/RES-owner.json'],) for e in r['results']}
     facet = {i for i, row in c.harness.rows.items() if 'auth' in rr.rule_triggers(row)}
     files = {f: {**r, 'results': [e for e in r['results'] if e['rule_id'] not in facet | drop] or [r['results'][0] | {'rule_id': LISTED, 'proof': REVIEW, 'versions': c.harness.versions(LISTED)}]}
-             for f, r in out.files.items() if f.startswith(RESULTS)}
+             for f, r in out.files.items() if f.startswith(RESULTS) and 'source' in r}
     out.commit(files)
     out.commit(out.result('RES-none', 'review', [(i, proof, 'NOT_APPLICABLE', {}) for i in sorted(facet) for proof in c.harness.proofs(i)]))
     c.verdict(out, 'a reviewer leaves out every sign-in rule', 1, 'only the owner')
@@ -1297,7 +1302,7 @@ def s2_findings_of_the_main_branch(c):
                         scope='project', time='2026-12-30T09:00:00Z')
     here = {'src/x.txt': 'x\ny\n'}
     changes = {'altered': {'src/x.txt': 'x\nz\n'}, 'renamed': {'src/x.txt': None, 'src/y.txt': 'x\ny\n'}, 'deleted': {'src/x.txt': None}, 'left alone': WORD}
-    for place in ('src/x.txt:1', 'src/x.txt:1:5', './src/x.txt (line 1)'):
+    for place in ('src/x.txt:1', 'src/x.txt-1', 'src/x.txt:1:5', './src/x.txt (line 1)'):
         for label, files in changes.items():
             p = on_main(c, lambda p: here | finding(p, place), files)
             c.verdict(p, f'a finding at {place}, and the file is {label}', *(0,) if label == 'left alone' else (1, 'a finding has no answer'))
@@ -1448,6 +1453,497 @@ def s7_answers_for_two_versions(c):
     p.commit({'src/c.txt': 'c\n'})
     code, o, message = p.run(base=None)
     c.expect('the answer for the older version still counts', code == 3 and rule not in o['project']['open_rules'], message)
+
+
+@case
+def s8_who_is_an_author(c):
+    """Everyone who worked on a touched task, or proposed results for it, is an author of the change, whatever the answer or approval is."""
+    second, path = task(id=OTHER, authors=['session second'], approval_id='APR-003', work_status='NOT_STARTED'), f'{REG}/tasks/{OTHER}.json'
+    not_covered, nameless = 'the independent review does not cover the files as they are now', 'the task names no author, so nobody can say who is independent'
+
+    def answered_by(p, who, **more):
+        p.commit(p.edit(f'{RESULTS}/RES-review.json', lambda r: r.update(source={'kind': 'review', 'identity': who}, **more)))
+        return p
+    p = c.project()
+    p.commit({path: {**second, 'authors': [OWNER]}})
+    c.verdict(p, 'the approver of the task is an author of another touched task', 1, 'no valid approval')
+    p = c.project()
+    p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})]) | {f'{REG}/waivers/WVR-001.json': {**waiver(LISTED), 'approver': 'session second'}})
+    c.verdict(p, 'a waiver', 0)
+    p.commit({path: second})
+    c.verdict(p, 'the approver of a waiver is an author of another touched task', 1, 'FAILED', LISTED)
+    p = on_main(c, {path: second})
+    c.verdict(answered_by(p, 'session second'), 'an author of a task that is not touched answers', 0)
+    p.commit(p.edit(path, lambda t: t.update(title='Another title')))
+    c.verdict(p, 'an author of an altered task answers', 1, not_covered)
+    p = c.project()
+    answered_by(p, 'session second')
+    p.commit({path: second})
+    p.commit({path: None})
+    c.verdict(p, 'an author answers, and their task record is removed again', 1, not_covered)
+    p = on_main(c, {path: second})
+    p.commit({path: None})
+    c.verdict(answered_by(p, 'session second'), 'an author answers, and the change deletes their task record', 1, not_covered)
+    p = c.project()
+    p.commit({path: {k: v for k, v in second.items() if k not in ('author', 'authors')}})
+    c.verdict(p, 'another touched task names no author', 1, nameless)
+    p = c.project()
+    p.commit(p.result('RES-a', 'author', [('DB-ENG-001', REVIEW, 'NOT_APPLICABLE', {})], who='session third'))
+    c.verdict(answered_by(p, 'session third'), 'a person who proposed results for the task answers', 1, not_covered)
+    # the task of the change is on the main branch already, and only a result names it
+    p = c.project()
+    record = p.files[f'{REG}/tasks/{TASK}.json']
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{REG}/tasks/{TASK}.json': record, path: second})
+    p.git('checkout', '-q', '-B', 'again', 'work')
+    p.git('merge', '-q', '--no-edit', 'main')
+    p.commit(p.result('RES-named', 'review', [(LISTED, REVIEW, 'PASSED', {})]))
+    c.verdict(answered_by(p, AUTHOR, task_ids=[OTHER]), 'the author of a task that only a result names answers under another', 1, not_covered)
+    # an old review on the main branch, by an author of another touched task
+    p = c.project()
+    review = p.files[f'{RESULTS}/RES-review.json']
+    p.git('checkout', '-q', 'main')
+    p.commit({f'{RESULTS}/RES-review.json': {**review, 'source': {'kind': 'review', 'identity': 'session second'}}})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, {APP: 'one\ntwo\nthree\n'})
+    before = {r['why'] for r in p.run(tasks=[TASK])[1]['reasons']}
+    p.commit({path: second})
+    c.expect('an old review on the main branch by an author of a touched task', not_covered not in before and not_covered in {r['why'] for r in p.run(tasks=[TASK])[1]['reasons']}, before)
+    # a proposal that a later commit removed is still a proposal
+    p = c.project()
+    p.commit(p.result('RES-a', 'author', [(DECIDED, REVIEW, 'NOT_APPLICABLE', {})], scope='project', who='session third'))
+    p.commit({f'{RESULTS}/RES-a.json': None})
+    c.verdict(answered_by(p, 'session third'), 'a person answers for the rule that they proposed before', 1, 'NOT_RUN', DECIDED)
+
+
+@case
+def s9_last_answer_and_files_of_an_end(c):
+    """A person's last answer counts, and an end is for the files as they are."""
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({'supabase/migrations/1_orders.sql': 'create table orders (id int);\n'})
+    for name, result, hour in (('RES-zz', 'INCONCLUSIVE', '08'), ('RES-aa', 'PASSED', '10')):
+        p.commit(p.result(name, 'review', [('DB-ENG-001', REVIEW, result, {})], scope='project', who='session one', time=f'2026-12-30T{hour}:00:00Z'))
+    p.commit({'src/c.txt': 'c\n'})
+    _, o, message = p.run(base=None)
+    c.expect('the first answer of a person counts, not the last', o and 'DB-ENG-001' not in o['project']['open_rules'], message)
+    two = {APP: 'one\ntwo\nthree\n', 'src/b.txt': 'b\n'}
+    p = c.empty()
+    add_change(p, two)
+    answer_all(p)
+    p.commit(p.result('RES-fail', 'review', [(LISTED, REVIEW, 'FAILED', {})]))
+    p.commit(end(p, covers={'files': [{'path': APP, 'sha256': files_hash(two[APP])}, {'path': 'src/b.txt', 'sha256': 'a' * 64}]}))
+    c.verdict(p, 'a breach of the whole change, ended for another version of a file', 1, 'FAILED', LISTED)
+
+
+# ---------- the baseline ----------
+
+OLD, OLD_TASK, BASE = 'src/old.py', 'TASK-002', f'{REG}/baseline.json'
+OLD_CODE = ''.join(f'line {i} of the old file\n' for i in range(1, 31))  # the breach is in line 15
+
+
+def old_breach(p, rule=LISTED, place=15, name='RES-old', proof=None, **more):
+    """A record, made on the commit that is checked out, that one line of the old file is a breach."""
+    evidence = [{'kind': 'code', 'ref': f'{OLD}:{place}', 'environment': 'source'}]
+    return p.result(name, 'review', [(rule, proof or p.harness.proofs(rule)[0], 'FAILED', {'finding': 'FND-1', 'evidence': evidence, **more})], scope='project', tasks=(OLD_TASK,),
+                    covers={'files': [{'path': OLD, 'sha256': p.hashes()[OLD]}]}, time='2026-12-30T09:00:00Z')
+
+
+def lines_hash(text, line):
+    n = line - 1
+    return hashlib.sha256('\n'.join(x.rstrip() for x in text.split('\n')[max(n - 3, 0):n + 4]).encode()).hexdigest()
+
+
+def entry(commit, rule=LISTED, **more):
+    return {'id': 'BSL-1', 'rule_id': rule, 'found_by': 'review', 'place': {'file': OLD, 'context_hash': lines_hash(OLD_CODE, 15)}, 'finding_id': 'FND-1', 'task_id': OLD_TASK, 'owner_role': 'maintainer',
+            'fix_by': '2027-02-28', 'case': 'already-on-main', 'origin': 'older than the rule', 'confirmed': {'commit': commit, 'result_id': 'RES-old'}, 'approval_id': 'APR-004', **more}
+
+
+def old_project(c, listed=True, rule=LISTED, record=None, **more):
+    """A connected project whose main branch has one old breach; with `listed`, also its baseline entry. Returns it on its work branch, and the commit with the breach."""
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({OLD: OLD_CODE, f'{REG}/tasks/{OLD_TASK}.json': task(id=OLD_TASK, work_status='NOT_STARTED', affected_files=['src/old.py'], authors=['session before'])})
+    at = p.git('rev-parse', 'HEAD')
+    if listed:
+        p.commit({**(record or old_breach)(p, rule), **approval('APR-004', [OLD_TASK], 'BSL-1'), **p.edit(BASE, lambda b: b['entries'].append(entry(at, rule, **more)))})
+    p.git('checkout', '-q', '-B', 'work')
+    return p, at
+
+
+def change_and_answer(p, files):
+    add_change(p, files, affected_files=['src/', 'docs/', 'lib/'])
+    answer_all(p)
+
+
+@case
+def baseline_known_breach(c):
+    """An old breach that is in the baseline stops nothing, and the project stays not compliant."""
+    p, at = old_project(c)
+    change_and_answer(p, WORD)
+    o = c.verdict(p, 'a change that does not touch the old breach', 0)
+    c.expect('a project with an entry is not NOT_COMPLIANT', o['project']['status'] == 'NOT_COMPLIANT' and o['project']['baseline_entries'] == 1, o['project'])
+    later = NOW.replace(year=2027, month=3)
+    _, o, message = p.run(now=later)
+    c.expect('an overdue entry is not shown', o and o['project']['overdue_entries'] == ['BSL-1'], message)
+    c.expect('the text does not name the overdue entry', 'overdue: BSL-1' in rv.render(o))
+    for label, files, code in (('three lines at the top', {OLD: 'a\nb\nc\n' + OLD_CODE}, 0), ('moved to another file', {OLD: None, 'lib/new.py': 'x\n' + OLD_CODE}, 0),
+                               ('the line itself', {OLD: OLD_CODE.replace('line 15 ', 'row 15 ')}, 1), ('a line two below', {OLD: OLD_CODE.replace('line 17 ', 'row 17 ')}, 1),
+                               ('a line far below', {OLD: OLD_CODE.replace('line 25 ', 'row 25 ')}, 0), ('a copy in another file', {'lib/new.py': OLD_CODE}, 1),
+                               ('a copy in the same file', {OLD: OLD_CODE * 2}, 1), ('only white space at the line ends', {OLD: OLD_CODE.replace('\n', '  \n')}, 0)):
+        p, at = old_project(c)
+        change_and_answer(p, files)
+        o = c.verdict(p, f'the old file is edited: {label}', code)
+        if 'moved' in label:
+            c.expect('no request to write the new file', any('another file' in w for w in o['warnings']), o['warnings'])
+            p.commit(p.edit(BASE, lambda b: b['entries'][0]['place'].update(file='lib/new.py')))
+            c.expect('the new file name is a new entry', not any('another file' in w for w in c.verdict(p, 'only the file name of the entry changes', 0)['warnings']))
+    p, at = old_project(c, rule=DECIDED)
+    change_and_answer(p, {OLD: OLD_CODE.replace('line 25 ', 'row 25 ')})
+    c.verdict(p, 'an old breach of a decided rule', 0)
+    p.commit(c.without(p, DECIDED) | {f'{RESULTS}/RES-old.json': p.files[f'{RESULTS}/RES-old.json']})
+    c.verdict(p, 'the old breach is no answer for the changed file', 1, 'NOT_RUN', DECIDED)
+    p, at = old_project(c)
+    change_and_answer(p, {OLD: 'x\n' + OLD_CODE})
+    p.commit(old_breach(p, name='RES-again') | {})
+    c.verdict(p, 'a reviewer finds the breach in the change', 1, 'FAILED', LISTED)
+
+
+@case
+def e5_breach_with_its_entry(c):
+    """E5: only a breach that the main branch has can get an entry."""
+    def with_entry(p, at, record=None, approvals=None, **more):
+        q = p.copy(p.root + f'-{len(os.listdir(c.folder))}')
+        q.commit({**(record(q) if record else {f'{RESULTS}/RES-old.json': q.made['RES-old']}), **(approval('APR-004', [OLD_TASK], 'BSL-1') if approvals is None else approvals),
+                  **q.edit(BASE, lambda b: b['entries'].append(entry(at, **more)))})
+        return q
+    p, at = old_project(c, listed=False)
+    old_breach(p)
+    change_and_answer(p, WORD)
+    q = p.copy(p.root + 'unlisted')
+    q.commit({f'{RESULTS}/RES-old.json': q.made['RES-old']})
+    c.verdict(q, 'an old breach without an entry', 1, 'FAILED', LISTED)
+    c.verdict(with_entry(p, at), 'an old breach, proven and approved in the change', 0)
+    c.verdict(with_entry(p, at, approvals=approval('APR-004', [OLD_TASK], 'Entries BSL-1 to BSL-9')), 'an approval for a row of entries', 0)
+    other = {'place': {'file': OLD, 'context_hash': lines_hash(OLD_CODE, 20)}}
+    for label, more, why in (
+            ('another place of the same file', other, 'does not show the breach at this place'),
+            ('a file that never had it', {'place': {'file': APP, 'context_hash': lines_hash('one\ntwo\n', 1)}}, 'does not show the breach at this place'),
+            ('an approval for something else', {'approvals': approval('APR-004', [OLD_TASK], 'BSL-2')}, 'no valid approval'), ('an approval that ended', {'approvals': approval('APR-004', [OLD_TASK], 'BSL-1', end='2026-12-30T09:00:00Z')}, 'no valid approval'),
+            ('an approval by an author', {'approvals': {f'{REG}/approvals/APR-004.json': {**next(iter(approval('APR-004', [OLD_TASK], 'BSL-1').values())), 'approver': 'Session  Author'}}}, 'no valid approval'),
+            ('an approval for another task', {'approvals': approval('APR-004', [TASK], 'BSL-1')}, 'no valid approval'), ('an approval for many entries, but not this one', {'approvals': approval('APR-004', [OLD_TASK], 'BSL-2 to BSL-19')}, 'no valid approval'),
+            ('a date in the past', {'fix_by': '2026-12-29'}, 'date'), ('a day that does not exist', {'fix_by': '2027-02-30'}, 'date'), ('no task', {'task_id': 'TASK-404', 'approvals': approval('APR-004', ['TASK-404'], 'BSL-1')}, 'its task'),
+            ('the first baseline again', {'case': 'first-baseline'}, 'its case does not fit'), ('a check that started, without a check', {'case': 'check-started'}, 'needs a check'),
+            ('files that the main branch never had', {'record': lambda q: {f'{RESULTS}/RES-old.json': {**q.made['RES-old'], 'covers': {'all': 'a' * 64}}}}, 'not about the main branch'),
+            ('an approval for a lower number', {'id': 'BSL-3'}, 'no valid approval'),
+            ('found by another check of today', {'found_by': {'check': 'CHK-SECRETS-TREE', 'version': c.harness.check_version('CHK-SECRETS-TREE') or '1'}}, 'another check'),
+            ('another commit', {'confirmed': {'commit': 'a' * 40, 'result_id': 'RES-old'}}, 'not about the main branch'), ('another finding', {'finding_id': 'FND-2'}, 'no result shows'),
+            ('another rule', {'rule': DECIDED}, 'no result shows'), ('found by a check that did not find it', {'found_by': {'check': 'CHK-SECRETS-TREE', 'version': '1'}}, 'another check'),
+            ('a result by the author', {'record': lambda q: q.result('RES-old', 'review', [(LISTED, REVIEW, 'FAILED', {'finding': 'FND-1', 'evidence': [{'kind': 'code', 'ref': f'{OLD}:15', 'environment': 'source'}]})], who=AUTHOR)}, 'that shows the breach does not count'),
+            ('a result without a place or a run', {'place': {'project': 'x'}, 'record': lambda q: {f'{RESULTS}/RES-old.json': json.loads(json.dumps(q.made['RES-old']).replace(f'{OLD}:15', 'looked at it'))}}, 'that shows the breach does not count'),
+            ('a result that says that it is no breach', {'record': lambda q: q.result('RES-old', 'review', [(LISTED, REVIEW, 'PASSED', {'finding': 'FND-1'})])}, 'no result shows')):
+        q = with_entry(p, at, **more)
+        o = c.verdict(q, label, 1)
+        c.expect(f'{label}: not explained', any('does not count' in r['why'] and why in r['why'] for r in o.get('reasons', [])), [r['why'] for r in o.get('reasons', [])])
+    q = with_entry(p, at)
+    q.commit(q.edit(BASE, lambda b: b['entries'].append(b['entries'][0])))
+    c.verdict(q, 'two entries with one ID', 2)
+    q = with_entry(p, at)
+    q.commit({**approval('APR-005', [OLD_TASK], 'BSL-2'), **q.edit(BASE, lambda b: b['entries'].append({**b['entries'][0], 'id': 'BSL-2', 'approval_id': 'APR-005'}))})
+    c.verdict(q, 'two approvals', 1, 'the baseline entries that the change adds are not one batch with one approval')
+    q = with_entry(p, at)
+    q.commit({f'{RESULTS}/RES-old.json': None})
+    c.verdict(q, 'the result of the entry is missing', 1, 'is missing')
+    # the breach is new: the file exists on the main branch, the breach does not
+    p, at = old_project(c, listed=False)
+    bad = OLD_CODE.replace('line 15 ', 'a breach in line 15 ')
+    change_and_answer(p, {OLD: bad})
+    mine = p.git('rev-parse', 'HEAD')
+    here = {'place': {'file': OLD, 'context_hash': lines_hash(bad, 15)}}
+    c.verdict(with_entry(p, mine, record=old_breach, **here), 'E5: a new breach with its entry', 1, 'a baseline entry does not count: the result that shows the breach is not about the main branch')
+
+    def lie(commit, covers=None):
+        def record(q):
+            out = old_breach(q)
+            r = next(iter(out.values()))
+            r['commit'] = commit
+            r['covers'] = covers or r['covers']
+            return out
+        return record
+    c.verdict(with_entry(p, at, record=lie(at), **here), 'E5: the record names the commit of the main branch', 1, 'a baseline entry does not count: the result that shows the breach is not about the main branch')
+    was = {'files': [{'path': OLD, 'sha256': files_hash(OLD_CODE)}]}
+    c.verdict(with_entry(p, at, record=lie(at, was), **here), 'E5: it also names the old file', 1, 'a baseline entry does not count: the result does not show the breach at this place')
+    c.verdict(with_entry(p, at, record=lie(at, was)), 'the entry is for old code that the change altered', 1, 'a baseline entry does not count: the main branch, or the change, does not have this code')
+
+
+@case
+def baseline_lifts_only_its_own(c):
+    """An entry lifts one breach: its rule, its finding, and every place that the record shows."""
+    def with_more(label, code, rule, record):
+        p, at = old_project(c)
+        p.git('checkout', '-q', 'main')
+        p.commit(record(p))
+        p.git('checkout', '-q', '-B', 'work')
+        change_and_answer(p, WORD)
+        c.verdict(p, label, code, 'FAILED' if code else None, rule)
+    with_more('another rule at the same place', 1, DECIDED, lambda p: old_breach(p, DECIDED, name='RES-two'))
+    with_more('another finding at the same place', 1, LISTED, lambda p: old_breach(p, name='RES-two', finding='FND-2'))
+    with_more('the same finding in another record', 0, None, lambda p: old_breach(p, name='RES-two'))
+    with_more('the same finding, with one more place', 1, LISTED, lambda p: old_breach(p, name='RES-two', evidence=[{'kind': 'code', 'ref': f'{OLD}:{n}', 'environment': 'source'} for n in (15, 5)]))
+    p, at = old_project(c, listed=False)
+    p.git('checkout', '-q', 'main')
+    p.commit(old_breach(p))
+    p.git('checkout', '-q', '-B', 'work')
+    p.commit({f'{REG}/tasks/{TASK}.json': task(reviewers=[REVIEWER], review_outcome='APPROVE')} | p.result('RES-note', 'review', [(SOFT, REVIEW, 'PASSED', {})]))
+    c.verdict(p, 'a change of records only, while an old breach has no entry', 1, 'FAILED', LISTED)
+
+
+@case
+def e17_place_of_a_file(c):
+    """E17: a fix in an old file that is in the wrong folder is not stopped for the place of the file."""
+    p, at = old_project(c, place={'project': 'src/old.py is in the wrong folder'})
+    change_and_answer(p, {OLD: OLD_CODE.replace('line 15 ', 'the fixed line 15 ')})
+    c.verdict(p, 'E17', 0)
+    p.commit(p.result('RES-about', 'review', [(LISTED, REVIEW, 'FAILED', {'finding': 'FND-1'})]))
+    c.verdict(p, 'a reviewer says that the change is about it', 1, 'FAILED', LISTED)
+
+
+@case
+def baseline_never(c):
+    """An exposed secret or missing authorization is never in a baseline (GOV-EXC-005)."""
+    def record(p, rule):
+        return old_breach(p, rule, proof=REVIEW)
+    rule = next(i for i, r in sorted(c.harness.rules.items()) if r['exception'] == 'none' and r['proof'] == REVIEW)
+    p, at = old_project(c, rule=rule, record=record)
+    change_and_answer(p, WORD)
+    c.verdict(p, 'an entry for a rule without any exception', 1, 'a baseline entry does not count: nobody has said that it exposes no secret and leaves no authorization missing')
+    c.verdict(p, 'other work while it is open', 1, 'a secret is exposed or authorization is missing, and this change is other work')
+    c.verdict(p, 'and the breach itself', 1, 'FAILED', rule)
+    said = {'finding': 'FND-1', 'reason': 'It is a public example value'}
+    for n, kinds in enumerate((('review',), ('owner',), ('review', 'owner'))):
+        q, at = old_project(c, rule=rule, record=record, not_exposed=['RES-not-owner', 'RES-not-review'])
+        q.git('checkout', '-q', 'main')
+        for kind in ('review', 'owner'):
+            q.commit(q.result(f'RES-not-{kind}', kind, [('GOV-EXC-008', REVIEW if kind == 'review' else 'owner approval', 'PASSED' if kind in kinds else 'INCONCLUSIVE', said)], scope='project', tasks=(OLD_TASK,), approval='APR-004')
+                     | approval('APR-004', [OLD_TASK], 'BSL-1'))
+        q.git('checkout', '-q', '-B', 'work')
+        change_and_answer(q, WORD)
+        c.verdict(q, f'answers of {" and ".join(kinds)}', 0 if len(kinds) == 2 else 1, None if len(kinds) == 2 else 'a baseline entry does not count: nobody has said that it exposes no secret and leaves no authorization missing')
+    # an answer counts only when the entry names it, it is about this finding, it gives a reason, and it is valid when the entry is added
+    for label, wrong in (('about another finding', {'finding': 'FND-2'}), ('with an empty reason', {'reason': ' '}), ('without a reason', {'reason': None}), ('that has expired', {'expires_at': '2026-12-01'}), ('that the entry does not name', {})):
+        q, at = old_project(c, listed=False)
+        proof, others = old_breach(q, rule, proof=REVIEW), {}
+        for kind in ('review', 'owner'):
+            others |= q.result(f'RES-not-{kind}', kind, [('GOV-EXC-008', REVIEW if kind == 'review' else 'owner approval', 'PASSED', {k: v for k, v in (said | (wrong if kind == 'review' else {})).items() if v})], scope='project', tasks=(OLD_TASK,), approval='APR-004')
+        change_and_answer(q, WORD)
+        names = ['RES-not-owner', 'RES-not-review' if wrong else 'RES-old']
+        q.commit(proof | others | approval('APR-004', [OLD_TASK], 'BSL-1, RES-not-owner') | q.edit(BASE, lambda b: b['entries'].append(entry(at, rule, not_exposed=names))))
+        c.verdict(q, f'an answer {label}', 1, 'a baseline entry does not count: nobody has said that it exposes no secret and leaves no authorization missing')
+    # the fix of an exposure may go first, but not with a new breach
+    q, at = old_project(c, listed=False)
+    q.git('checkout', '-q', 'main')
+    q.commit(record(q, rule))
+    q.git('checkout', '-q', '-B', 'work')
+    change_and_answer(q, {OLD: OLD_CODE.replace('line 15 ', 'the fixed line 15 ')})
+    ends = {'finding': 'FND-1', 'ends': 'RES-old', 'covers': {'files': [{'path': OLD, 'sha256': q.hashes()[OLD]}]}}
+    q.commit(q.result('RES-fixed', 'review', [(rule, REVIEW, 'PASSED', ends)], time='2026-12-30T11:00:00Z'))
+    c.verdict(q, 'the change fixes the exposure', 0)
+    q.commit(q.result('RES-new', 'review', [(LISTED, REVIEW, 'FAILED', {})]))
+    c.verdict(q, 'the change fixes the exposure and adds a breach', 1, 'FAILED', LISTED)
+    # a change that only records the exposure may go first; one that adds a breach may not
+    p, at = old_project(c, listed=False)
+    record_only = {**old_breach(p, rule, proof=REVIEW), f'{REG}/tasks/{TASK}.json': task(reviewers=[REVIEWER], review_outcome='APPROVE')}
+    p.commit(record_only)
+    _, o, _ = p.run(tasks=[TASK])
+    c.expect('recording an exposure is stopped by the exposure', not any(r['why'] == 'FAILED' or 'other work' in r['why'] for r in o['reasons']), o['reasons'])
+
+
+@case
+def baseline_leaving(c):
+    p, at = old_project(c)
+    change_and_answer(p, {OLD: OLD_CODE.replace('line 15 ', 'the fixed line 15 ')})
+    c.verdict(p, 'the breach is fixed, and nobody has confirmed it', 1, 'FAILED', LISTED)
+    ends = {'finding': 'FND-1', 'ends': 'RES-old', 'evidence': [{'kind': 'code', 'ref': f'{OLD}:15', 'environment': 'source'}]}
+    p.commit(p.result('RES-fixed', 'review', [(LISTED, REVIEW, 'PASSED', ends)], time='2026-12-30T11:00:00Z'))
+    o = c.verdict(p, 'the fix is confirmed', 0)
+    c.expect('a fixed entry still counts as a breach', o['project']['status'] == 'PARTLY_ENFORCED' and not o['project']['overdue_entries'], o['project']['status'])
+    _, o, message = p.run(now=NOW.replace(year=2027, month=3))
+    c.expect('a fixed entry is overdue', o and not o['project']['overdue_entries'], message)
+    p.commit(p.edit(BASE, lambda b: b['entries'].clear()))
+    c.verdict(p, 'the entry leaves', 0)
+    p, at = old_project(c)
+    change_and_answer(p, WORD)
+    q = p.copy(p.root + 'gone')
+    q.commit(q.edit(BASE, lambda b: b['entries'].clear()))
+    c.verdict(q, 'the entry of an open breach is removed', 1, 'the change removes a baseline entry, and nobody has confirmed that the breach is fixed')
+    q.commit({f'{RESULTS}/RES-old.json': None})
+    c.verdict(q, 'the entry and its proof are removed', 1, 'the change removes a baseline entry, and nobody has confirmed that the breach is fixed')
+    q, at = old_project(c, record=lambda p, rule: {})
+    change_and_answer(q, WORD)
+    q.commit(q.edit(BASE, lambda b: b['entries'].clear()))
+    c.verdict(q, 'an entry whose proof was never there is removed', 1, 'the change removes a baseline entry, and nobody has confirmed that the breach is fixed')
+    q = p.copy(p.root + 'approval')
+    q.commit({f'{REG}/approvals/APR-004.json': None})
+    c.verdict(q, 'the approval of an entry is gone', 1, 'a record or a stored result that this record names is missing')
+    q = p.copy(p.root + 'later')
+    q.commit(q.edit(BASE, lambda b: b['entries'][0].update(fix_by='2028-01-01')))
+    c.verdict(q, 'a later date with the old approval', 1, 'a baseline entry does not count: no valid approval of the owner names it')
+    q.commit({**approval('APR-005', [OLD_TASK], 'BSL-1'), **q.edit(BASE, lambda b: b['entries'][0].update(approval_id='APR-005'))})
+    c.verdict(q, 'a later date with a new approval', 0)
+    q = p.copy(p.root + 'waived')
+    q.commit({f'{REG}/waivers/WVR-001.json': {**waiver(LISTED), 'scope': [OLD_TASK]}})
+    o = c.verdict(q, 'a waiver for the entry', 0)
+    c.expect('a waived entry still counts as an open breach', o['project']['status'] == 'PARTLY_ENFORCED', o['project']['status'])
+
+
+@case
+def baseline_first_status(c):
+    path = f'{RESULTS}/status-1.json'
+    for label, edit in (('the output is missing', None), ('the output says something else', lambda o: o['project'].update(status='NOT_COMPLIANT')), ('the output is for another commit', lambda o: o.update(commit='a' * 40)),
+                        ('the output is for another day', lambda o: o['project'].update(date='2026-12-28'))):
+        p = c.empty()
+        p.git('checkout', '-q', 'main')
+        p.commit({path: None} if not edit else p.edit(path, edit))
+        p.git('checkout', '-q', '-B', 'work')
+        change_and_answer(p, WORD)
+        c.verdict(p, label, 1, 'the project has no approved baseline, conventions record or first status yet')
+    first = 'the first status is not the output of this command for the approved baseline'
+    for label, status, entries, more, why in (('it fits', 'NOT_COMPLIANT', 1, {}, None), ('better than the entries allow', 'PARTLY_ENFORCED', 1, {}, first), ('for another number of entries', 'NOT_COMPLIANT', 0, {}, first),
+                                              ('fully verified', 'FULLY_VERIFIED', 1, {}, first), ('fully verified, with no entry', 'FULLY_VERIFIED', 0, {}, first), ('no entry', 'PARTLY_ENFORCED', 0, {}, None), ('without an approved baseline', 'NOT_COMPLIANT', 1, {'baseline_approval_id': None}, first)):
+        p, at = old_project(c, listed='no entry' not in label)
+        p.git('checkout', '-q', 'main')
+        p.commit(p.edit(BASE, lambda b: (b.pop('first_status'), [b.pop(k) for k in more])))
+        head = p.git('rev-parse', 'HEAD')
+        p.git('checkout', '-q', '-B', 'work')
+        p.commit({path: status_output(head, status, entries), f'{REG}/tasks/{TASK}.json': task(reviewers=[REVIEWER], review_outcome='APPROVE'),
+                  **p.edit(BASE, lambda b: b.update(first_status={'status': status, 'commit': head, 'date': '2026-12-29', 'output': path}))})
+        _, o, message = p.run(tasks=[TASK])
+        found = {r['why'] for r in o['reasons']} if o else {message}
+        c.expect(f'the first status: {label}', (first in found) == bool(why) and 'FAILED' not in found, found)
+    not_ready = 'the project has no approved baseline, conventions record or first status yet'
+    p = c.project()
+    p.commit({f'{REG}/approvals/APR-003.json': None})
+    c.verdict(p, 'the approval of the baseline is gone', 1, not_ready)
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit({rv.CONVENTIONS: None})
+    p.git('checkout', '-q', '-B', 'work')
+    add_change(p, WORD)
+    c.verdict(p, 'the main branch has no conventions record', 1, not_ready, tasks=[TASK])
+    p = c.empty()
+    p.git('checkout', '-q', '-b', 'side', 'main~1')
+    p.commit({'docs/side.md': 'x\n'})
+    side = p.git('rev-parse', 'HEAD')
+    p.git('checkout', '-q', 'main')
+    for label, change, output in (('a commit that is not on the main branch', {'commit': side}, status_output(side, 'PARTLY_ENFORCED', 0)), ('an output without its format', {}, lambda o: {k: v for k, v in o.items() if k != 'format'})):
+        q = p.copy(p.root + label.replace(' ', ''))
+        q.commit({path: output(q.files[path]) if callable(output) else output, **q.edit(BASE, lambda b: b['first_status'].update(change))})
+        q.git('checkout', '-q', '-B', 'work')
+        add_change(q, WORD)
+        c.verdict(q, f'the first status names {label}', 1, not_ready, tasks=[TASK])
+    p = c.project()
+    p.commit(p.edit(BASE, lambda b: b['first_status'].update(date='2026-12-28')))
+    c.verdict(p, 'the change alters the first status', 1, 'the change alters the approval of the baseline or the first status')
+    p = c.empty()
+    p.git('checkout', '-q', 'main')
+    p.commit(p.edit(BASE, lambda b: (b.pop('first_status'), b.pop('baseline_approval_id'))))
+    p.git('checkout', '-q', '-B', 'work')
+    p.commit({f'{REG}/tasks/{TASK}.json': task(reviewers=[REVIEWER], review_outcome='APPROVE'), **p.edit(BASE, lambda b: b.update(baseline_approval_id='APR-003'))})
+    c.verdict(p, 'an approval that names neither the change nor an entry', 1, 'no valid approval of the owner covers the connection or the baseline', tasks=[TASK])
+    p.commit({**approval('APR-004', [TASK], 'builds the task'), **p.edit(BASE, lambda b: b.update(baseline_approval_id='APR-004'))})
+    c.verdict(p, 'an approval of the task that does not speak of a baseline', 1, 'no valid approval of the owner covers the connection or the baseline', tasks=[TASK])
+    p.commit(approval('APR-004', [TASK], 'approve the first baseline'))
+    _, o, _ = p.run(tasks=[TASK])
+    c.expect('an approval of the baseline does not count', not any('covers the connection' in r['why'] for r in o['reasons']), o['reasons'])
+
+
+@case
+def baseline_found_by_a_check(c):
+    rule = next(i for i, r in sorted(c.harness.rules.items()) if r['exception'] != 'none' and 'CHK-SUPPRESSION-WAIVER' in r['checks'])
+    proof = c.harness.by_check(rule)[0]
+    version = c.harness.check_version('CHK-SUPPRESSION-WAIVER')
+    finding = {'check': 'CHK-SUPPRESSION-WAIVER', 'place': f'{OLD}:15', 'context_hash': lines_hash(OLD_CODE, 15)}
+    by = {'found_by': {'check': 'CHK-SUPPRESSION-WAIVER', 'version': version}, 'finding_id': 'FND-9'}
+
+    def run(p, rule, **more):
+        return p.result('RES-old', 'check', [(rule, proof, 'FAILED', {'finding': {**finding, **more}})], check='CHK-SUPPRESSION-WAIVER', scope='project', time='2026-12-30T09:00:00Z')
+    p, at = old_project(c, rule=rule, record=run, **by)
+    change_and_answer(p, {OLD: 'x\n' + OLD_CODE})
+    c.verdict(p, 'a check found the old breach', 0)
+    p.commit(p.result('RES-now', 'check', [(rule, proof, 'FAILED', {'finding': {**finding, 'place': f'{OLD}:16'}})], check='CHK-SUPPRESSION-WAIVER'))
+    c.verdict(p, 'the same check finds it one line lower', 0)
+    q = p.copy(p.root + 'other')
+    q.commit(q.result('RES-now', 'review', [(rule, proof, 'FAILED', {'finding': {**finding, 'check': 'CHK-LINT-FORMAT-TYPES'}})]))
+    c.verdict(q, 'a breach that another check found in the same line', 1, 'FAILED', rule)
+    p.commit(p.result('RES-now', 'check', [(rule, proof, 'FAILED', {'finding': {**finding, 'place': f'{OLD}:20', 'context_hash': lines_hash(OLD_CODE, 19)}})], check='CHK-SUPPRESSION-WAIVER'))
+    c.verdict(p, 'the check finds another place', 1, 'FAILED', rule)
+    for label, record, more, why in (('an entry for the whole project, though the check names a line', run, {'place': {'project': 'x'}}, 'does not show the breach at this place'),
+                                     ('another check with the same version', run, {'found_by': {**by['found_by'], 'check': 'CHK-SECRETS-TREE'}}, 'another check, or another version'),
+                                     ('another version of the check', run, {'found_by': {**by['found_by'], 'version': 'old'}}, 'another check, or another version'),
+                                     ('a place that the hash does not fit', lambda p, rule: run(p, rule, place=f'{OLD}:14'), {}, 'does not show the breach at this place'),
+                                     ('a reviewer instead of the check', lambda p, rule: old_breach(p, rule, proof=proof), {'found_by': 'review', 'finding_id': 'FND-1'}, 'a check for this rule exists')):
+        p, at = old_project(c, listed=False)
+        files = record(p, rule)
+        change_and_answer(p, WORD)
+        p.commit({**files, **approval('APR-004', [OLD_TASK], 'BSL-1'), **p.edit(BASE, lambda b: b['entries'].append(entry(at, rule, **{**by, **more})))})
+        o = c.verdict(p, label, 1)
+        c.expect(f'{label}: not explained', any(why in r['why'] for r in o.get('reasons', [])), [r['why'] for r in o.get('reasons', [])])
+
+
+@case
+def baseline_proposal(c):
+    p, at = old_project(c, listed=False)
+    p.git('checkout', '-q', 'main')
+    p.commit(old_breach(p) | p.result('RES-whole', 'review', [(DECIDED, REVIEW, 'FAILED', {'finding': 'FND-2', 'evidence': [{'kind': 'document', 'ref': 'docs/plan.md', 'environment': 'source'}]})], scope='project', tasks=(OLD_TASK,)))
+    before = rr._snapshot(p.root)
+    code, o, message = p.run(base=None, propose=True)
+    c.expect('no proposal', code == 3 and [e['id'] for e in o['entries']] == ['BSL-1', 'BSL-2'] and not o['without_proof'], message or o)
+    c.expect('the proposal wrote something', before == rr._snapshot(p.root))
+    q = p.copy(p.root + 'odd')
+    q.commit({f'src/{SECRET}.py': OLD_CODE})
+    odd = q.result('RES-name', 'review', [(LISTED, REVIEW, 'FAILED', {'evidence': [{'kind': 'code', 'ref': f'src/{SECRET}.py:15', 'environment': 'source'}]})], scope='project', tasks=(OLD_TASK,))
+    lost = q.result('RES-lost', 'review', [(LISTED, REVIEW, 'FAILED', {'covers': {'all': 'a' * 64}})], scope='project', tasks=(OLD_TASK,))
+    q.commit(odd | lost)
+    _, other, _ = q.run(base=None, propose=True)
+    c.expect('a file name that looks like a secret is proposed', len(other['entries']) == 3 and SECRET not in json.dumps(other), other)
+    c.expect('a record about other files is proposed', [x['record'] for x in other['without_proof']] == ['RES-lost'], other['without_proof'])
+    places = {e['rule_id']: e['place'] for e in o['entries']}
+    c.expect('the place is not the shown one', places == {LISTED: {'file': OLD, 'context_hash': lines_hash(OLD_CODE, 15)}, DECIDED: {'project': ''}}, places)
+    good = lambda b: rv.valid(b, rv.schema('baseline.schema.json'), 'baseline.schema.json')
+    base = p.files[BASE]
+    c.expect('an entry without the answers of people follows the format', not good({**base, 'entries': o['entries'][:1]}))
+    filled = {**o['entries'][0], 'task_id': OLD_TASK, 'owner_role': 'maintainer', 'fix_by': '2027-02-28', 'origin': 'older than the rule', 'approval_id': 'APR-004'}
+    c.expect('a completed entry does not follow the format', good({**base, 'entries': [filled]}))
+    p.commit({**approval('APR-004', [OLD_TASK], 'BSL-1'), BASE: {**base, 'entries': [filled]}})
+    _, o, message = p.run(base=None, propose=True)
+    c.expect('a breach that has an entry is proposed again', o and [(e['id'], e['rule_id']) for e in o['entries']] == [('BSL-2', DECIDED)], o or message)
+
+
+@case
+def baseline_places(c):
+    """Which lines of code a record shows. None means that nobody can say, so nothing is lifted."""
+    p, at = old_project(c, listed=False)
+    p.commit({'src/two.py': OLD_CODE, 'docs/page.md': OLD_CODE})
+    side = p.git('rev-parse', 'HEAD')
+    v = rv.Verdict(p.root, None, now=NOW)
+    v.baseline.main = at  # as if the last commit were another branch
+    both = {'files': [{'path': f, 'sha256': files_hash(OLD_CODE)} for f in (OLD, 'src/two.py')]}
+
+    def places(*refs, commit=at, covers=None, **more):
+        r = next(iter(p.result('RES-x', 'review', [(LISTED, REVIEW, 'FAILED', {'evidence': [{'kind': 'code', 'ref': x, 'environment': 'source'} for x in refs], **more})]).values()))
+        found = v.baseline.shown_places(rv.Entry({**r, 'commit': commit, 'covers': covers or both}, r['results'][0], True))
+        return found and {h: path for h, (_, path) in found.items()}
+    here = {lines_hash(OLD_CODE, 15): OLD}
+    c.expect('the place is not found', places(f'{OLD}:15') == here, places(f'{OLD}:15'))
+    c.expect('a line that does not exist is left out', places(f'{OLD}:15', f'{OLD}:99') is None)
+    v.head = side
+    c.expect('a document is a place in the code', places(f'{OLD}:15', 'docs/page.md:9', commit=side, covers={'all': 'a' * 64}) == here)
+    c.expect('a file that the record is not about is a place', places(f'{OLD}:15', 'src/two.py:9', commit=side, covers={'files': both['files'][:1]}) == here)
+    v.head = at
+    c.expect('a commit that is on neither branch is read', places(f'{OLD}:15', commit=side) is None)
+    finding = {'check': 'CHK-SUPPRESSION-WAIVER', 'place': f'{OLD}:15', 'context_hash': lines_hash(OLD_CODE, 15)}
+    c.expect('the place of a finding is not found', places(OLD, finding=finding) == here)
+    c.expect('a finding whose hash is for another line', places(OLD, finding={**finding, 'place': f'{OLD}:14'}) is None)
 
 
 def run_case(n, folder, only=None):
