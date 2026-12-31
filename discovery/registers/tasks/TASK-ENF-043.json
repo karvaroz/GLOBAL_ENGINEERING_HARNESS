@@ -57,5 +57,19 @@
   ],
   "interface_change": "NONE",
   "request_ref": "discovery/connect-wording-pack.md",
-  "approval_id": "APR-ENF-045"
+  "approval_id": "APR-ENF-045",
+  "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-043-rule-report.md, made at 8006372",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-043-rule-results.md"
+    },
+    {
+      "kind": "command_output",
+      "ref": "comparison of the changed files with the approved pack, 2026-12-31",
+      "environment": "local",
+      "description": "The texts put into the versions at dd6308c give the changed files, apart from version and source of K014 and K015 and the new dependency of TASK-ENF-028; the hash of the approved section equals APR-ENF-045"
+    }
+  ]
 }
