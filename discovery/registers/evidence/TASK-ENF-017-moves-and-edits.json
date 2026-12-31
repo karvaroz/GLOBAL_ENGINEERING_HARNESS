@@ -13,7 +13,7 @@
    "step": "propose the baseline",
    "exit": 3,
    "entries": 2,
-   "seconds": 1.1,
+   "seconds": 0.6,
    "places": [
     "src/server/supabase/proxy.ts",
     "next.config.ts"
@@ -26,7 +26,7 @@
    "baseline_entries": 2,
    "rules": 370,
    "open_rules": 355,
-   "seconds": 0.5
+   "seconds": 0.6
   }
  ],
  "edits": [
@@ -36,7 +36,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "edit": "20 lines added at the top",
@@ -44,7 +44,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "edit": "a header changed further down",
@@ -52,7 +52,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "edit": "a header added further down",
@@ -60,7 +60,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "edit": "poweredByHeader changed",
@@ -68,7 +68,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "the last line of the list removed",
@@ -76,7 +76,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "the file renamed",
@@ -84,7 +84,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "the list moved to its own file",
@@ -92,7 +92,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "white space added at line ends",
@@ -100,7 +100,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 2.3
+   "seconds": 1.1
   },
   {
    "edit": "another old problem fixed in the same file, far away",
@@ -108,7 +108,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 2.3
+   "seconds": 1.1
   },
   {
    "edit": "a line directly below changed (img sources)",
@@ -118,7 +118,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 2.3
+   "seconds": 1.1
   },
   {
    "edit": "the comment directly above reworded",
@@ -128,7 +128,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 2.3
+   "seconds": 1.2
   },
   {
    "edit": "a line added two lines below",
@@ -138,7 +138,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "edit": "the file indented with four spaces",
@@ -148,7 +148,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "edit": "proxy: an import added at the top",
@@ -156,7 +156,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "edit": "proxy: the function renamed",
@@ -164,7 +164,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "edit": "proxy: the last comment removed",
@@ -172,7 +172,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "proxy: the whole file moved",
@@ -180,7 +180,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "the problem line made worse (any source)",
@@ -190,7 +190,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "the problem line rewritten, still wrong",
@@ -200,7 +200,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 0.8
+   "seconds": 1.1
   },
   {
    "edit": "the same problem copied into another file",
@@ -211,7 +211,7 @@
     "FAILED GOV-PRIN-008",
     "the change has the breach of a baseline entry once more, or the main branch does not have it GOV-EXC-008"
    ],
-   "seconds": 0.8
+   "seconds": 3.3
   },
   {
    "edit": "the same list twice in one file",
@@ -219,7 +219,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.9
+   "seconds": 3.4
   },
   {
    "edit": "the same problem written anew in another file",
@@ -227,7 +227,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 3.3
   },
   {
    "edit": "proxy: the problem line changed, still wrong",
@@ -237,7 +237,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 0.8
+   "seconds": 3.4
   },
   {
    "edit": "proxy: a second line with the problem next to it",
@@ -247,7 +247,7 @@
    "why": [
     "FAILED GOV-PRIN-008"
    ],
-   "seconds": 0.8
+   "seconds": 1.2
   },
   {
    "edit": "proxy: the block copied into another function",
@@ -258,7 +258,7 @@
     "FAILED GOV-PRIN-008",
     "the change has the breach of a baseline entry once more, or the main branch does not have it GOV-EXC-008"
    ],
-   "seconds": 0.8
+   "seconds": 1.2
   },
   {
    "edit": "a variable above now makes the problem worse (eval in production)",
@@ -266,7 +266,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.2
   },
   {
    "edit": "the header is now sent for one more place with the same list",
@@ -274,7 +274,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.8
+   "seconds": 1.2
   },
   {
    "edit": "proxy: the client above now uses another key",
@@ -282,7 +282,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.7
+   "seconds": 1.1
   },
   {
    "edit": "proxy: all requests get the cookies of the first one",
@@ -290,7 +290,7 @@
    "said": "known",
    "exit": 0,
    "why": [],
-   "seconds": 0.7
+   "seconds": 1.1
   }
  ]
 }

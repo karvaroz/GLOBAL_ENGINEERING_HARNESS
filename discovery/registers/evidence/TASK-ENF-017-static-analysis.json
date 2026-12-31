@@ -1,5 +1,5 @@
 {
- "about": "Semgrep 1.140.0, rule sets p/python and p/command-injection, 151 rules, on three programs of kb/tools at commit d903840; container without write access to the files, metrics off, limit 200 s for each rule",
+ "about": "Semgrep 1.140.0, rule sets p/python and p/command-injection, 151 rules, on three programs of kb/tools at commit c50148e; container without write access to the files, metrics off, limit 200 s for each rule",
  "files": [
   "kb/tools/kb_check.py",
   "kb/tools/rule_verdict.py",
