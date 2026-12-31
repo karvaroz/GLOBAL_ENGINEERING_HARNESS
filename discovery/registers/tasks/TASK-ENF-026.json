@@ -25,7 +25,8 @@
     "dist/adapters/",
     "docs/qa/requirements-traceability.md",
     "docs/engineering/implementation-plan.md",
-    "discovery/decision-log.md"
+    "discovery/decision-log.md",
+    "discovery/registers/evidence/"
   ],
   "proposed_solution": "Apply texts T1 to T9 of discovery/same-run-results-pack.md word for word, as approved in APR-ENF-029; raise the version of K014 (MAJOR) and K100 (PATCH); write into the CHK-RULE-VERDICT row of K100 that the command is more lenient than the rule until TASK-ENF-028; generate the index and the adapters again.",
   "deliverables": [
@@ -58,6 +59,12 @@
     "design session (dreamy-elbakyan-ec2342), 2026-12-31"
   ],
   "evidence": [
+    {
+      "kind": "command_output",
+      "ref": "discovery/registers/evidence/TASK-ENF-026-rule-report.md, made at 69b5060",
+      "environment": "local",
+      "description": "Report of applicable rules, exit code 0. Results file: discovery/registers/evidence/TASK-ENF-026-rule-results.md"
+    },
     {
       "kind": "command_output",
       "ref": "comparison of K014 and rule-mechanisms.csv with the approved pack, 2026-12-31",
