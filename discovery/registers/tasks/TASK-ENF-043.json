@@ -1,0 +1,61 @@
+{
+  "id": "TASK-ENF-043",
+  "title": "Apply the clearer texts for answers to findings and for checks whose run cannot count",
+  "objective": "No answer to a finding leaves the owner or a rule out, and a missing run is no reason to skip a check",
+  "type": "DOCS",
+  "domain": "GOV",
+  "priority": "P0",
+  "priority_rationale": "Needed before TASK-ENF-028 is built.",
+  "complexity": "LOW",
+  "effort": "S",
+  "requirement_ids": [
+    "REQ-ENF-018",
+    "REQ-ENF-028"
+  ],
+  "depends_on": [
+    "TASK-ENF-042"
+  ],
+  "affected_files": [
+    "kb/01-governance/definition-of-done.md",
+    "kb/01-governance/exceptions-and-waivers.md",
+    "kb/policy/rule-index.json",
+    "dist/adapters/",
+    "discovery/connect-wording-pack.md",
+    "discovery/registers/approvals/",
+    "discovery/registers/evidence/",
+    "discovery/registers/tasks/TASK-ENF-028.json",
+    "discovery/registers/tasks/TASK-ENF-043.json",
+    "docs/qa/requirements-traceability.md",
+    "docs/engineering/implementation-plan.md",
+    "discovery/decision-log.md"
+  ],
+  "proposed_solution": "Apply texts W1 to W3 of discovery/connect-wording-pack.md word for word; raise the versions of K014 and K015 (MAJOR); add TASK-ENF-043 to depends_on of TASK-ENF-028 and a row to the implementation plan; generate the index and the adapters again. No program changes: until TASK-ENF-028, the command is still as before.",
+  "deliverables": [
+    "Changed rules",
+    "Changed plan and task records"
+  ],
+  "acceptance_criteria": [
+    "A program compares the applied texts with the approved proposal: equal",
+    "kb_check.py passes",
+    "The decision log names the approval of the texts and says that the command does not follow them yet"
+  ],
+  "tests": [
+    "kb_check.py",
+    "Comparison of the texts",
+    "Independent review"
+  ],
+  "validation_command": "python3 -I kb/tools/kb_check.py",
+  "risks": [
+    "Until TASK-ENF-028 the command and the rules differ; no project is connected"
+  ],
+  "regression_risk": "Low: no project is connected",
+  "work_status": "IN_REVIEW",
+  "owner": "implementing agent",
+  "author": "implementing session 2026-12-31 (enf-009-rule-map-bc8c01)",
+  "authors": [
+    "implementing session 2026-12-31 (enf-009-rule-map-bc8c01)"
+  ],
+  "interface_change": "NONE",
+  "request_ref": "discovery/connect-wording-pack.md",
+  "approval_id": "APR-ENF-045"
+}

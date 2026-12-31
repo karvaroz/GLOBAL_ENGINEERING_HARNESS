@@ -6,12 +6,12 @@ domains: [GOV]
 scope: universal
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 4.0.0
+version: 5.0.0
 owner: kb-maintainer
 last_reviewed: 2026-12-31
 depends_on: [K010, K011, K013]
 related: [K048, K100]
-sources: [C062, C024, D05 §4, D05 §13, decision-log D-108, decision-log D-134, decision-log D-145, decision-log D-148]
+sources: [C062, C024, D05 §4, D05 §13, decision-log D-108, decision-log D-134, decision-log D-145, decision-log D-148, decision-log D-149]
 supersedes: []
 ---
 
@@ -100,7 +100,7 @@ A connected project (GOV-DOD-010) lists the known breaches of its main branch in
   1. a check starts to work or changes its version, and finds breaches that the main branch already has;
   2. the main branch had the breach before the change; anyone may propose the entry. It says how the breach got there, for example through an expired waiver or a merge without the check;
   3. a rule is new, or its text has changed.
-- **Proof.** For each entry, the breach itself is confirmed on the main branch: by a run of the check there, or by the answer of a reviewer who is not the author. Where the rule map links a built check to the rule, the reviewer's answer counts only when it names each such check and says why that check cannot show the breach. This holds whatever proof the answer is recorded under. In addition, for each of these checks, one of two things is true: the check has finished on the whole main branch, with the same application files as the answer, and did not report the breach; or no run of the check can count here, and the owner has accepted, in a record that names the entry, the rule and the check, that the reviewer's answer stands in for it. A breach that one of these checks has reported is confirmed by its run only. That the file or the line exists there is not enough. A breach that only the change contains is never accepted.
+- **Proof.** For each entry, the breach itself is confirmed on the main branch: by a run of the check there, or by the answer of a reviewer who is not the author. Where the rule map links a built check to the rule, the reviewer's answer counts only when it names each such check and says why that check cannot show the breach. This holds whatever proof the answer is recorded under. In addition, for each of these checks, one of two things is true: the check has finished on the whole main branch, with the same application files as the answer, and did not report the breach; or no run of the check can count here, because of how the check works or because of what GOV-DOD-011 lets it prove. In that case the reviewer says why, and the owner has accepted, in a record that names the entry, the rule, the check and this reason, that the reviewer's answer stands in for it. That a run is missing, did not finish or was never set up is no such reason. A breach that one of these checks has reported is confirmed by its run only. That the file or the line exists there is not enough. A breach that only the change contains is never accepted.
 - **Which entries count for a change.** Those on the main branch, and those that the change adds with that proof and the owner's approval. An entry that the change removes still counts as a known breach until the fix is confirmed.
 - **What it does not do.** It is not a waiver and excuses nothing. The project stays NOT_COMPLIANT until every entry is fixed or waived. When a change alters the code of an entry, that entry no longer protects it.
 - **Working it off.** Each entry has a finding, a task, an owner role and a date by which it is to be fixed. An entry past that date is shown as overdue with every status.

@@ -14,7 +14,8 @@
   "depends_on": [
     "TASK-ENF-027",
     "TASK-ENF-040",
-    "TASK-ENF-042"
+    "TASK-ENF-042",
+    "TASK-ENF-043"
   ],
   "affected_files": [
     "kb/tools/rule_verdict.py",
@@ -44,7 +45,8 @@
     "Each gap in the row \"Known gaps\" of D-140 has a case in the self-test and is closed",
     "A preview is refused as the first project status (GOV-DOD-011, \"Run folder\")",
     "A baseline entry that a reviewer confirmed for a rule with a built check counts only under the conditions of GOV-EXC-008, \"Proof\", whatever proof it is recorded under; each condition has a case in the self-test, and a run that read only the added lines does not count",
-    "A confirmed NOT_APPLICABLE with a reason answers a finding of a check; an answer of the author, one without a reason, INCONCLUSIVE, and for a rule through `auth` or `legal` one without the owner, do not; neither does one given for only some of the rules linked to the check; when the remaining answers differ, the worst counts; an open breach ends only as GOV-DOD-011 describes"
+    "A confirmed NOT_APPLICABLE with a reason answers a finding of a check; an answer of the author, one without a reason, INCONCLUSIVE, and for a rule through `auth` or `legal` one without the owner, do not; neither does a set of answers that leaves out one of the linked rules that the report of applicable rules raises, or that is empty because the report raises none; PASSED for some of these rules and a confirmed NOT_APPLICABLE for the others together answer the finding; when the remaining answers for the same rule differ, the worst counts; an open breach ends only as GOV-DOD-011 describes",
+    "A PASSED answer to a finding that cites no file and line or captured result does not count; neither does an owner's acceptance for a baseline entry that names no reason why no run of the check can count"
   ],
   "tests": [
     "Self-test for each criterion",

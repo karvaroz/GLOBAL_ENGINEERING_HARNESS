@@ -1,8 +1,8 @@
 # Two Unclear Points in the New Texts (Approval Pack)
 
-**Prepared:** 2026-12-31 · **Request:** "Draft them", in answer to "Shall I draft texts for the two unclear points the reviewer found?" · **Applies to:** `main` at `dd6308c` · **Input:** the review of TASK-ENF-042 (D-148) · **Approver:** the KB maintainer · **Outcome:** open
+**Prepared:** 2026-12-31 · **Request:** "Draft them", in answer to "Shall I draft texts for the two unclear points the reviewer found?" · **Applies to:** `main` at `dd6308c` · **Input:** the review of TASK-ENF-042 (D-148) · **Approver:** the KB maintainer · **Outcome:** all texts approved on 2026-12-31, until 2027-01-31 (APR-ENF-045); applied by TASK-ENF-043 (D-149)
 
-This document changes no rule, program or task. Quoted texts are the wording; everything else explains it.
+This document itself changes no rule, program or task; TASK-ENF-043 applies the texts. Quoted texts are the wording; everything else explains it.
 
 ## 1. In short
 
