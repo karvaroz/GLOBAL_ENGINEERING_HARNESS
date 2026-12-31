@@ -1,6 +1,6 @@
 # TASK-ENF-027: open points and results of the marked rules (GOV-DOD-007 to GOV-DOD-009)
 
-This is the results file of the task: every result other than PASSED is here, with its reason. The change adds the check plan format (K120) with samples, `run_checks.py` with its self-test, and the rows that name them. The answers are the author's proposals. The independent reviewer confirmed them at fef4be3, apart from REQ-ENG-003, which was corrected after that, and the rules of the `auth` row, which wait for the owner.
+This is the results file of the task: every result other than PASSED is here, with its reason. The change adds the check plan format (K120) with samples, `run_checks.py` with its self-test, and the rows that name them. The answers are the author's proposals. The independent reviewer confirmed them at fef4be3, and REQ-ENG-003 at 77a5dab, after a correction. Only the rules of the `auth` row wait, for the owner.
 
 ## Report of applicable rules
 
