@@ -259,6 +259,13 @@ def static_analysis(c):
             ('a script in a comment that hides the next one', ({'src/a.vue': '<!--\nOPEN<script>\n-->\n<script>\nEVIL\n</script>\n'},), [('INCONCLUSIVE', None)]),
             ('a script with > in an attribute', ({'src/a.vue': '<script a=">OPEN\n">\nEVIL\n</script>\n<script b=\'>OPEN\'>EVIL</script >\n'},), [('FAILED', ['src/a.vue:3', 'src/a.vue:5'])]),
             ('a script with a quote in a value', ({'src/a.vue': '<script a=b">EVIL</script><p t=">OPEN</script>\n'},), [('FAILED', ['src/a.vue:1']), ('INCONCLUSIVE', None)]),
+            ('a script that Vue does not end where it seems', ({'src/a.vue': '<script>\nx </script/>/.source\nEVIL\n"<script>"</script>\n'},), [('FAILED', ['src/a.vue:3']), ('INCONCLUSIVE', None)]),
+            ('the same with another sign', ({'src/a.vue': '<script>\nx </script\v>/.source\nEVIL\n"<script>"</script>\n'},), [('FAILED', ['src/a.vue:3']), ('INCONCLUSIVE', None)]),
+            ('a script tag in an attribute', ({'src/a.vue': '<script a="</script><script>">\nEVIL\n</script>\n'},), [('FAILED', ['src/a.vue:2']), ('INCONCLUSIVE', None)]),
+            ('a script tag of an unusual kind', ({'src/a.vue': '<script/x>\nEVIL\n"<script>"</script>\n'},), [('FAILED', ['src/a.vue:2']), ('INCONCLUSIVE', None)]),
+            ('an end without a script', ({'src/a.vue': '</script>\n<script>\nEVIL\n</script>\n'},), [('FAILED', ['src/a.vue:3']), ('INCONCLUSIVE', None)]),
+            ('very many scripts', ({'src/a.vue': '<script></script>\n' * 21},), [('INCONCLUSIVE', None)]),
+            ('a folder with the name that a file gets', ({'src/a.vue': '<script>\nEVIL\n</script>\n', 'src/a.vue.ts/b.vue': '<script>\nEVIL\n</script>\n'},), [('FAILED', ['src/a.vue:2', 'src/a.vue.ts/b.vue:2'])]),
             ('a Vue file with another tag', ({'src/a.vue': '<script-loader/>\n'},), [('PASSED', None)]),
             ('two files that could get one name', ({'src/a.mts': evil, 'src/a.mts.ts': evil},), [('FAILED', ['src/a.mts:2', 'src/a.mts.ts:2'])]),
             ('a language without rules', ({'src/a.go': 'x\n'},), [('INCONCLUSIVE', None)])):

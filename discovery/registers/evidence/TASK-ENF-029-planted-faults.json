@@ -1,5 +1,5 @@
 {
- "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews, after the runs on GitHub and after the fourth and fifth review, all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
+ "about": "Faults planted one at a time in a copy of kb/tools/harness_gate.py and .github/workflows/harness-gate.yml. 'noticed' says whether the named case of the self-test failed. At first 8 of the author's 87 were not noticed: cases were added or made sharper for 6, and for 2 the code made no difference and was removed. After each of the first two independent reviews, after the runs on GitHub and after each later review, all were planted again, with new ones for the code that changed and for the gaps that the reviewer found in the self-test (after_review). One of these was not noticed at first, and a case was added. Those whose code is gone were left out or aimed at the new code. A list that the author plants says little by itself",
  "faults": [
   {
    "file": "kb/tools/harness_gate.py",
@@ -1092,15 +1092,6 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "if len(parts) != len(",
-   "new": "if False and len(",
-   "case": "static_analysis",
-   "noticed": true,
-   "by": "author",
-   "after_review": true
-  },
-  {
-   "file": "kb/tools/harness_gate.py",
    "old": "os.path.splitext(p)[1].lower()",
    "new": "os.path.splitext(p)[1]",
    "case": "static_analysis",
@@ -1164,8 +1155,8 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "return [b'\\n' * data[:m.start(1)].count(b'\\n') + m[1] for m in parts]",
-   "new": "return [m[1] for m in parts]",
+   "old": "b'\\n' * data[:start].count(b'\\n') + ",
+   "new": "",
    "case": "static_analysis",
    "noticed": true,
    "by": "author",
@@ -1173,8 +1164,17 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "return [b'\\n' * data[:m.start(1)].count(b'\\n') + m[1] for m in parts]",
-   "new": "return [b'\\n'.join(b'\\n' * data[:m.start(1)].count(b'\\n') + m[1] for m in parts)]",
+   "old": "    return out if start is None else None",
+   "new": "    return [b'\\n'.join(out)]",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "    return out if start is None else None",
+   "new": "    return out",
    "case": "static_analysis",
    "noticed": true,
    "by": "author",
@@ -1191,8 +1191,17 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "n if extra else \"same\"",
+   "old": "len(made) if extra else \"same\"",
    "new": "\"same\"",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "len(made) if extra else \"same\"",
+   "new": "\"0\" if extra else \"same\"",
    "case": "static_analysis",
    "noticed": true,
    "by": "author",
@@ -1218,8 +1227,8 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "rb'(?i)<script(?=[\\s/>])'",
-   "new": "rb'(?i)<script'",
+   "old": "(?![\\w-])')",
+   "new": "')",
    "case": "static_analysis",
    "noticed": true,
    "by": "author",
@@ -1227,8 +1236,62 @@
   },
   {
    "file": "kb/tools/harness_gate.py",
-   "old": "[^\\s\"'=<>`]+",
-   "new": "[^\\s>]+",
+   "old": "(?![\\w-])')",
+   "new": "(?=[\\s>])')",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "if not m or ",
+   "new": "if ",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": " or tag.start() < at",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": " or bool(tag[1]) == (start is None)",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": " or len(out) == MAX_SCRIPTS",
+   "new": "",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "</script[\\t\\n\\f\\r ]*>",
+   "new": "</script\\s*>",
+   "case": "static_analysis",
+   "noticed": true,
+   "by": "author",
+   "after_review": true
+  },
+  {
+   "file": "kb/tools/harness_gate.py",
+   "old": "</script[\\t\\n\\f\\r ]*>",
+   "new": "</script[^>]*>",
    "case": "static_analysis",
    "noticed": true,
    "by": "author",

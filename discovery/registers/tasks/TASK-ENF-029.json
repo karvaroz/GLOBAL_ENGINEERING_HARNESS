@@ -94,7 +94,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-029-planted-faults.json",
    "environment": "local",
-   "description": "143 faults, all noticed by the named case"
+   "description": "150 faults, all noticed by the named case"
   }
  ],
  "reviewer": "independent reviewer session of TASK-ENF-029 (separate read-only agent, opus), 2026-12-31",

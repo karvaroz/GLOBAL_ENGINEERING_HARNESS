@@ -95,15 +95,27 @@ def read_json(data):
         return None
 
 
-SCRIPT = re.compile(rb"""(?is)<script(?:\s+[^\s=<>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*>(.*?)</script(?=[\s/>])""")
+SCRIPT_TAG = re.compile(rb'(?i)<(/?)script(?![\w-])')
+OPENS = re.compile(rb"""(?i)<script(?:[\t\n\f\r ]+[^\s=<>"'/]+(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*[\t\n\f\r ]*>""")
+CLOSES = re.compile(rb'(?i)</script[\t\n\f\r ]*>')
+MAX_SCRIPTS = 20  # Vue takes two
 
 
 def scripts_of(data):
-    """The scripts of a .vue file, each on its own, so that none can hide another, with each line where it was; None when they cannot be told apart."""
-    parts = list(SCRIPT.finditer(data))
-    if len(parts) != len(re.findall(rb'(?i)<script(?=[\s/>])', data)):
-        return None
-    return [b'\n' * data[:m.start(1)].count(b'\n') + m[1] for m in parts]
+    """The scripts of a .vue file, each on its own, so that none can hide another, with each line where it was.
+
+    None unless its script tags are all of the plain kind, one that opens and one that closes in turn: Vue and this program could
+    otherwise see the end of a script in different places."""
+    out, start, at = [], None, 0
+    for tag in SCRIPT_TAG.finditer(data):
+        m = (CLOSES if tag[1] else OPENS).match(data, tag.start())
+        if not m or tag.start() < at or bool(tag[1]) == (start is None) or len(out) == MAX_SCRIPTS:
+            return None
+        at = m.end()
+        if tag[1]:
+            out.append(b'\n' * data[:start].count(b'\n') + data[start:tag.start()])
+        start = None if tag[1] else at
+    return out if start is None else None
 
 
 class Checks:
@@ -322,8 +334,8 @@ class Checks:
                         parts = [data]
                         unread += [p] * (side == 'head' and p in now)
                     extra = READ_AS.get(os.path.splitext(p)[1].lower(), '')
-                    for n, part in enumerate(parts):
-                        to = f'{side}/{n if extra else "same"}/{p}{extra}'  # so that no file gets the name of another one
+                    for part in parts:
+                        to = f'{side}/{len(made) if extra else "same"}/{p}{extra}'  # a file with a new name gets a folder of its own, so that no other one is in its way
                         made[to] = p
                         os.makedirs(os.path.dirname(os.path.join(t, 'src', to)), exist_ok=True)
                         with open(os.path.join(t, 'src', to), 'wb') as f:

@@ -30,6 +30,8 @@ The workflow was pinned to `4388cad`, except where a case says something else. F
 | An old base, pin `4388cad` | 53038647297 | The default branch had moved on before the run started | **Green, which is wrong:** the third defect below |
 | A normal change, pin `4060775` | 53041912312 | After all four fixes | All jobs green, MAY_MERGE, no reasons |
 | The same, the default branch has moved on, pin `4060775` | 53042041147 | A commit on the default branch, then only the title is edited. GitHub still names the old base | All jobs use the new commit. STOPPED, only because "the branch does not have the last commits of the base" |
+| A normal change, pin `ccd35c5` | 53046154782 | After the fifth review | All jobs green, MAY_MERGE, no reasons |
+| A fault in a `.vue` file, hidden by a script in a comment, pin `ccd35c5` | 53046159083 | After the fifth review | CHK-SAST-NEW FAILED, names `lib/a.vue:3`. STOPPED, also because nobody has answered for the new file |
 | Default branch merged into the branch after the review, pin `4060775` | 53041654341 | The merge brings another file | STOPPED: the review does not cover the files as they are now |
 
 **Rights:** the logs of the first attempts were read. Each job that ran says `Contents: read` and `Metadata: read`, which GitHub always gives, and nothing else. A skipped job has no log.
@@ -41,7 +43,7 @@ In F18 (call, pin), F19 (failed, skipped) and "Author under another task", the c
 - Shell and HTML files made CHK-SAST-NEW INCONCLUSIVE in every change, because the pinned rules have no rule of severity ERROR for them. `.erb` had the same problem.
 - In a run that is not complete, the stored `verdict.json` could still say MAY_MERGE although the job was red. The file is now called `not-a-verdict.json`.
 - GitHub can give a new run an older commit of the default branch as the base of a pull request. The change was then judged against old approvals and rules. The base now comes from the clone.
-- Semgrep lists `.mts`, `.cts` and `.vue` files as read but finds nothing in them, so CHK-SAST-NEW could say PASSED. They are now handed over in a form that it reads. The first fix joined the scripts of a `.vue` file, so that an open comment in one could hide the next (found by the fifth review); each script is now a file of its own, and a file whose scripts cannot be told apart is INCONCLUSIVE. Sixteen made-up `.vue` files, thirteen of them with a fault behind a trick or an unusual form, were tried with the real scanner: no fault gave PASSED. Each extension in the list was then tried with the examples of the pinned rules, and each gives results.
+- Semgrep lists `.mts`, `.cts` and `.vue` files as read but finds nothing in them, so CHK-SAST-NEW could say PASSED. They are now handed over in a form that it reads. The first fix joined the scripts of a `.vue` file, so that an open comment in one could hide the next (found by the fifth review); each script is now a file of its own, and a file whose scripts cannot be told apart is INCONCLUSIVE. The sixth review found an end tag that Vue does not take as one (`</script/`), so now every script tag has to be of the plain kind. Twenty made-up `.vue` files, seventeen of them with a fault behind a trick or an unusual form, were tried with the real scanner: no fault gave PASSED. Each extension in the list was then tried with the examples of the pinned rules, and each gives results.
 
 Not tried on GitHub: a pull request from a fork, and code of the project that tries to replace the folder of another job.
 
