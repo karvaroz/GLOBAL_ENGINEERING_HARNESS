@@ -27,7 +27,7 @@ if mode == 'garbage': print('no JSON'); sys.exit(0)
 mounts = {v.split(':')[1]: v.split(':')[0] for f, v in zip(a, a[1:]) if f == '--volume'}
 src = mounts['/src']
 files = sorted(os.path.join(h, n) for h, d, names in os.walk(src) for n in names)
-def lines(f, word): return [n for n, x in enumerate(open(f, encoding='utf-8', errors='replace').read().split('\n'), 1) if word in x]
+def lines(f, word): return [n for n, x in enumerate(open(f, encoding='utf-8', errors='replace').read().partition('OPEN')[0].split('\n'), 1) if word in x]  # OPEN: a comment that hides the rest
 if any('gitleaks' in x for x in a):
     if os.path.exists(os.path.join(src, '.git')): sys.exit('the repository itself was handed over')
     if any(os.path.exists(os.path.join(src, n)) for n in ('.gitleaksignore', '.gitleaks.toml')) and '--config' not in a or os.path.exists(os.path.join(src, '.gitleaksignore')):
@@ -139,6 +139,8 @@ def secrets(c):
         c.expect(f'{label}: the stored output', hashlib.sha256(open(os.path.join(folder, i['output']['file']), 'rb').read()).hexdigest() == i['output']['sha256'])
     two = {'a/gitleaks': 'x\n', 'a/GITLEAKS': 'PLANTED\n'}
     c.expect('two names that become one', results(run(c, change(c, two))[0], 'CHK-SECRETS-TREE') == ['INCONCLUSIVE'])
+    i, = run(c, change(c, {'a/gitleaks/x.txt': 'x\n', 'a/GITLEAKS': 'PLANTED\n'}))[0]['CHK-SECRETS-TREE']
+    c.expect('a file and a folder that become one', i['result'] == 'INCONCLUSIVE' and 'a file and a folder' in i['reason'], i)
     p = change(c, {'src/a.txt': line})
     c.expect('a secret of the main branch is not found without --base', results(run(c, p, None)[0], 'CHK-SECRETS-TREE') == ['FAILED'])
 
@@ -252,8 +254,13 @@ def static_analysis(c):
             ('an old result in a file that the change leaves alone', ({'src/b.py': 'x\n'}, {'src/a.py': evil}), [('PASSED', None)]), ('the same without --base', ({'src/b.py': 'x\n'}, {'src/a.py': evil}, None), [('FAILED', ['src/a.py:2'])]),
             ('a file that was removed', ({'src/a.py': None}, {'src/a.py': evil}), []), ('a file that is not read', ({'src/unread.py': 'x\n'},), [('INCONCLUSIVE', None)]), ('a file that is read in part', ({'src/a.py': 'HALF\n'},), [('INCONCLUSIVE', None)]),
             ('a result beside a file that is not read', ({'src/a.py': evil, 'src/unread.py': 'x\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a result beside a file that is read in part', ({'src/a.py': evil, 'src/b.py': 'HALF\n'},), [('FAILED', ['src/a.py:2']), ('INCONCLUSIVE', None)]), ('a file that no rule is for', ({'src/a.sh': evil, 'src/a.html': evil},), []), ('names that Semgrep does not read', ({'src/a.mts': evil, 'src/b.cts': evil, 'src/c.PHTML': evil},), [('FAILED', ['src/a.mts:2', 'src/b.cts:2', 'src/c.PHTML:2'])]),
-            ('a Vue file', ({'src/a.vue': '<template>EVIL</template>\n<script lang="ts">\nx\n</script>\n<SCRIPT setup>\nEVIL\n</SCRIPT >\n'},), [('FAILED', ['src/a.vue:6'])]), ('a Vue file with a script that does not end', ({'src/a.vue': '<script>\nEVIL\n'},), [('FAILED', ['src/a.vue:2'])]),
-            ('two files with one name', ({'src/a.mts': evil, 'src/a.mts.ts': 'x\n'},), [('INCONCLUSIVE', None)]),
+            ('a Vue file', ({'src/a.vue': '<template>EVIL</template>\n<script lang="ts">\nx\n</script>\n<SCRIPT setup>\nEVIL\n</SCRIPT >\n'},), [('FAILED', ['src/a.vue:6'])]), ('a Vue file with a script that does not end', ({'src/a.vue': '<script>\nEVIL\n'},), [('FAILED', ['src/a.vue:2']), ('INCONCLUSIVE', None)]),
+            ('a script that hides the next one', ({'src/a.vue': '<!-- <script>OPEN</script> -->\n<script>\nEVIL\n</script>\n'},), [('FAILED', ['src/a.vue:3'])]),
+            ('a script in a comment that hides the next one', ({'src/a.vue': '<!--\nOPEN<script>\n-->\n<script>\nEVIL\n</script>\n'},), [('INCONCLUSIVE', None)]),
+            ('a script with > in an attribute', ({'src/a.vue': '<script a=">OPEN\n">\nEVIL\n</script>\n<script b=\'>OPEN\'>EVIL</script >\n'},), [('FAILED', ['src/a.vue:3', 'src/a.vue:5'])]),
+            ('a script with a quote in a value', ({'src/a.vue': '<script a=b">EVIL</script><p t=">OPEN</script>\n'},), [('FAILED', ['src/a.vue:1']), ('INCONCLUSIVE', None)]),
+            ('a Vue file with another tag', ({'src/a.vue': '<script-loader/>\n'},), [('PASSED', None)]),
+            ('two files that could get one name', ({'src/a.mts': evil, 'src/a.mts.ts': evil},), [('FAILED', ['src/a.mts:2', 'src/a.mts.ts:2'])]),
             ('a language without rules', ({'src/a.go': 'x\n'},), [('INCONCLUSIVE', None)])):
         c.expect(label, got(*args) == want, got(*args))
 
@@ -493,7 +500,7 @@ def workflow_file(c):
     c.expect('the last job goes on after a failure of the verdict', parts['verdict'].count('continue-on-error') == 2 and 'continue-on-error' not in parts['records'] + parts['project-checks'])
     c.expect('the job without project code runs some', 'run_checks.py' not in parts['records'] + parts['verdict'] and 'run_checks.py' in parts['project-checks'])
     for job, b in parts.items():
-        c.expect(f'{job}: the pin and the tools are not checked first', re.search(r'steps:\n      - (?:&|\*)pin\b[\s\S]*?- (?:&|\*)tools\b[\s\S]*?- (?:&|\*)same\b[\s\S]*?- (?:&|\*)project\b[\s\S]*?- (?:&|\*)base\b[\s\S]*?harness_gate|run_checks', b) and re.search(r'- (?:&|\*)base\b[\s\S]*?name: (?:Run|Give)', b))
+        c.expect(f'{job}: the pin and the tools are not checked first', re.search(r'steps:\n      - (?:&|\*)pin\b[\s\S]*?- (?:&|\*)tools\b[\s\S]*?- (?:&|\*)same\b[\s\S]*?- (?:&|\*)project\b[\s\S]*?- (?:&|\*)base\b[\s\S]*?(?:harness_gate|run_checks)', b) and re.search(r'- (?:&|\*)base\b[\s\S]*?name: (?:Run|Give)', b))
         c.expect(f'{job}: no time limit', 'timeout-minutes:' in b)
     c.expect('the branch of the pull request is not looked at', 'TARGET: refs/heads/${{ github.event.pull_request.base.ref }}\n' in body and 'MAIN: refs/heads/${{ github.event.repository.default_branch }}\n' in body)
     c.expect('another commit of the project, or without its history', 'ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          path: project\n          fetch-depth: 0\n' in body)

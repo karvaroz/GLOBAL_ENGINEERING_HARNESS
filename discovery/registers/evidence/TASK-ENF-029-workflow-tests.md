@@ -41,7 +41,7 @@ In F18 (call, pin), F19 (failed, skipped) and "Author under another task", the c
 - Shell and HTML files made CHK-SAST-NEW INCONCLUSIVE in every change, because the pinned rules have no rule of severity ERROR for them. `.erb` had the same problem.
 - In a run that is not complete, the stored `verdict.json` could still say MAY_MERGE although the job was red. The file is now called `not-a-verdict.json`.
 - GitHub can give a new run an older commit of the default branch as the base of a pull request. The change was then judged against old approvals and rules. The base now comes from the clone.
-- Semgrep lists `.mts`, `.cts` and `.vue` files as read but finds nothing in them, so CHK-SAST-NEW could say PASSED. They are now handed over in a form that it reads. Each extension in the list was then tried with the examples of the pinned rules, and each gives results.
+- Semgrep lists `.mts`, `.cts` and `.vue` files as read but finds nothing in them, so CHK-SAST-NEW could say PASSED. They are now handed over in a form that it reads. The first fix joined the scripts of a `.vue` file, so that an open comment in one could hide the next (found by the fifth review); each script is now a file of its own, and a file whose scripts cannot be told apart is INCONCLUSIVE. Sixteen made-up `.vue` files, thirteen of them with a fault behind a trick or an unusual form, were tried with the real scanner: no fault gave PASSED. Each extension in the list was then tried with the examples of the pinned rules, and each gives results.
 
 Not tried on GitHub: a pull request from a fork, and code of the project that tries to replace the folder of another job.
 

@@ -95,15 +95,15 @@ def read_json(data):
         return None
 
 
+SCRIPT = re.compile(rb"""(?is)<script(?:\s+[^\s=<>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*>(.*?)</script(?=[\s/>])""")
+
+
 def scripts_of(data):
-    """The scripts of a .vue file, each line where it was; a file whose scripts cannot be told apart stays whole."""
-    out, at, parts = [], 0, list(re.finditer(rb'(?is)<script\b[^>]*>(.*?)</script\s*>', data))
-    if len(parts) != len(re.findall(rb'(?i)<script\b', data)):
-        return data
-    for m in parts:
-        out += [b'\n' * data[at:m.start(1)].count(b'\n'), m[1], b';']
-        at = m.end(1)
-    return b''.join(out)
+    """The scripts of a .vue file, each on its own, so that none can hide another, with each line where it was; None when they cannot be told apart."""
+    parts = list(SCRIPT.finditer(data))
+    if len(parts) != len(re.findall(rb'(?i)<script(?=[\s/>])', data)):
+        return None
+    return [b'\n' * data[:m.start(1)].count(b'\n') + m[1] for m in parts]
 
 
 class Checks:
@@ -147,8 +147,11 @@ class Checks:
                 if other != p and os.path.isfile(os.path.join(tree, p)):  # Gitleaks would follow it, or leave it out because of its name; some rules need the rest of the name
                     if other in real or os.path.lexists(os.path.join(tree, other)):
                         return self.not_finished('CHK-SECRETS-TREE', 'two files have the same name but for the word "gitleaks" in other letters', None)
-                    os.makedirs(os.path.dirname(os.path.join(tree, other)), exist_ok=True)
-                    os.rename(os.path.join(tree, p), os.path.join(tree, other))
+                    try:
+                        os.makedirs(os.path.dirname(os.path.join(tree, other)), exist_ok=True)
+                        os.rename(os.path.join(tree, p), os.path.join(tree, other))
+                    except OSError:
+                        return self.not_finished('CHK-SECRETS-TREE', 'a file and a folder have the same name but for the word "gitleaks" in other letters', None)
                     real[other] = p
             with open(os.path.join(t, 'config.toml'), 'w') as f:
                 f.write('[extend]\nuseDefault = true\n')
@@ -305,7 +308,7 @@ class Checks:
         if not configs:
             return self.add(check, 'INCONCLUSIVE', 'there are no rules for these languages')
         with tempfile.TemporaryDirectory() as t:
-            unread, texts, real = [], {}, {}
+            unread, texts, made = [], {}, {}
             for side, commit in [('head', self.head)] + [('base', self.base)] * bool(self.base):
                 os.makedirs(os.path.join(t, 'src', side))
                 for p in mine:
@@ -314,23 +317,26 @@ class Checks:
                         unread += [p] * (side == 'head' and p in now)
                         continue
                     texts[side, p] = data.decode('utf-8', 'replace').split('\n')
-                    name = p + READ_AS.get(os.path.splitext(p)[1].lower(), '')
-                    real[name] = p  # in order: a file that really has this name comes later, and the first one is then not read
-                    if p.lower().endswith('.vue'):
-                        data = scripts_of(data)
-                    to = os.path.join(t, 'src', side, name)
-                    os.makedirs(os.path.dirname(to), exist_ok=True)
-                    with open(to, 'wb') as f:
-                        f.write(data)
+                    parts = scripts_of(data) if p.lower().endswith('.vue') else [data]
+                    if parts is None:  # read as a whole, for what it may show, but this does not count as read
+                        parts = [data]
+                        unread += [p] * (side == 'head' and p in now)
+                    extra = READ_AS.get(os.path.splitext(p)[1].lower(), '')
+                    for n, part in enumerate(parts):
+                        to = f'{side}/{n if extra else "same"}/{p}{extra}'  # so that no file gets the name of another one
+                        made[to] = p
+                        os.makedirs(os.path.dirname(os.path.join(t, 'src', to)), exist_ok=True)
+                        with open(os.path.join(t, 'src', to), 'wb') as f:
+                            f.write(part)
             code, data, why = call(container(SEMGREP, [(os.path.join(t, 'src'), '/src'), (os.path.realpath(self.rules), '/rules')], 'semgrep', 'scan', '--metrics', 'off', '--disable-version-check', '--disable-nosem',
                                              '--x-ignore-semgrepignore-files', '--no-git-ignore', '--max-target-bytes', '0', '--severity', 'ERROR', '--json', '--quiet',
                                              *(x for c in configs for x in ('--config', '/rules/' + os.path.relpath(c, self.rules))), '/src'), t)
         o = read_json(data)
         try:
-            hits, scanned = collections.defaultdict(list), {'/'.join(p.split('/', 3)[:3]) + '/' + real[p.split('/', 3)[3]] for p in o['paths']['scanned']}
+            hits, scanned = collections.defaultdict(list), {p.removeprefix('/src/') for p in o['paths']['scanned']}
             for x in o['results']:
-                _, _, side, path = x['path'].split('/', 3)
-                path, n = real[path], int(x['start']['line'])
+                to, n = x['path'].removeprefix('/src/'), int(x['start']['line'])
+                side, path = to.split('/')[0], made[to]
                 hits[side].append((path, n, str(x['check_id']), texts[side, path][n - 1].strip()))
             errors = sorted({str(e.get('path', '')).removeprefix('/src/') + ' ' + str(e.get('level')) for e in o['errors']})
         except (TypeError, KeyError, ValueError, AttributeError, IndexError):
@@ -345,7 +351,7 @@ class Checks:
             else:
                 new.append((path, n, rule))
         other = sorted(p for p in (self.change.project.changed if self.base else self.files) if p in self.files and p not in now)
-        unread = sorted({*unread, *(p for p in now if f'/src/head/{p}' not in scanned)})
+        unread = sorted({*unread, *(p for to, p in made.items() if to.startswith('head/') and p in now and to not in scanned)})
         lines = [f'Semgrep, {SEMGREP}', f'{len(configs)} folders of rules, severity ERROR', f'{len(now)} files' + (' that the change adds or alters' if self.base else ''), f'{len(new)} results',
                  *(f'{p}:{n} {rule}' for p, n, rule in new), *(f'not read: {p}' for p in unread), *(f'problem: {e}' for e in errors),
                  *([f'other files, for which there is no rule: {len(other)}', *other[:200]] if other else [])]
