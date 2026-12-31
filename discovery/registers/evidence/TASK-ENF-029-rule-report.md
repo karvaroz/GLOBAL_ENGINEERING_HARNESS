@@ -26,9 +26,9 @@ A trigger decides which rules apply.
 |---|---|
 | `every-run` | every run |
 | `every-change` | any changed file |
-| `data` | `docs/security/threat-model-check-runs-and-production.md`, `kb/tools/harness_gate.py`:101, `kb/tools/harness_gate_test.py`:151 and 1 more |
-| `auth` | `kb/policy/rule-index.json`, `kb/tools/harness_gate_test.py`:256 |
-| `personal-data` | `kb/04-profiles/github-actions.md`, `kb/tools/harness_gate.py`:469, `kb/tools/kb_check.py`:360 |
+| `data` | `docs/security/threat-model-check-runs-and-production.md`, `kb/tools/harness_gate.py`:101, `kb/tools/harness_gate_test.py`:154 and 1 more |
+| `auth` | `kb/policy/rule-index.json`, `kb/tools/harness_gate_test.py`:262 |
+| `personal-data` | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987, `kb/04-profiles/github-actions.md`, `kb/tools/harness_gate.py`:193 and 2 more |
 | `integration` | `kb/tools/harness_gate_test.py`:53 |
 | `backend` | `kb/04-profiles/github-actions.md`, `kb/policy/rule-index.json`:14, `kb/tools/harness_gate.py` and 2 more |
 | `ai` | `kb/policy/rule-index.json`:66 |
@@ -77,14 +77,13 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 10 files. A person must say which triggers they need, if any.
+No pattern matches 9 files. A person must say which triggers they need, if any.
 
 - `README.md`
 - `discovery/registers/approvals/APR-ENF-051.json`
 - `discovery/registers/dependencies/DEP-H005.json`
 - `discovery/registers/dependencies/DEP-H006.json`
 - `discovery/registers/dependencies/DEP-H007.json`
-- `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`
 - `discovery/registers/evidence/TASK-ENF-029-rule-report.md`
 - `discovery/registers/evidence/TASK-ENF-029-rule-results.md`
 - `discovery/registers/evidence/TASK-ENF-029-workflow-tests.md`
@@ -103,7 +102,7 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `discovery/registers/dependencies/DEP-H005.json` | **none** |
 | `discovery/registers/dependencies/DEP-H006.json` | **none** |
 | `discovery/registers/dependencies/DEP-H007.json` | **none** |
-| `discovery/registers/evidence/TASK-ENF-029-planted-faults.json` | **none** |
+| `discovery/registers/evidence/TASK-ENF-029-planted-faults.json` | personal-data |
 | `discovery/registers/evidence/TASK-ENF-029-rule-report.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-029-rule-results.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-029-workflow-tests.md` | **none** |
@@ -114,9 +113,9 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | `kb/04-profiles/github-actions.md` | personal-data, backend, harness, removal |
 | `kb/07-checks/check-catalog.md` | harness, removal |
 | `kb/policy/rule-index.json` | backend, harness, auth, ai, removal |
-| `kb/tools/harness_gate.py` | data, personal-data, backend, harness |
-| `kb/tools/harness_gate_test.py` | data, backend, harness, auth, integration, exception |
-| `kb/tools/kb_check.py` | data, personal-data, backend, harness, removal |
+| `kb/tools/harness_gate.py` | personal-data, data, backend, harness |
+| `kb/tools/harness_gate_test.py` | personal-data, data, backend, harness, auth, integration, exception |
+| `kb/tools/kb_check.py` | personal-data, data, backend, harness, removal |
 
 ## Files not fully read
 
@@ -133,7 +132,7 @@ None.
 | `every-change` | yes | any changed file | SEC-SECRETS-002 |
 | `data` | yes | `docs/security/threat-model-check-runs-and-production.md` | DB-ENG-001, DB-ENG-002, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-INPUT-001, SEC-INPUT-002, SEC-ERR-001, SEC-CRYPTO-001, SEC-BASE-004, SEC-BASE-011 |
 | `auth` | yes; only the owner can rule it out | `kb/policy/rule-index.json` | SEC-AUTHN-001, SEC-AUTHN-002, SEC-AUTHN-003, SEC-AUTHN-004, SEC-SESS-001, SEC-SESS-002, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-AUTHZ-006, SEC-LOG-002, SEC-ABUSE-001, SEC-CRYPTO-001, SEC-BASE-005, SEC-BASE-011, SEC-BASE-016, SEC-TM-003 |
-| `personal-data` | yes | `kb/04-profiles/github-actions.md` | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
+| `personal-data` | yes | `discovery/registers/evidence/TASK-ENF-029-planted-faults.json`:987 | LEGAL-DOC-001, PRIV-DATA-001, SEC-AUTHZ-006, SEC-LOG-002, SEC-CRYPTO-001, SEC-BASE-005, SEC-TM-003 |
 | `integration` | yes | `kb/tools/harness_gate_test.py`:53 | SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-ABUSE-001, SEC-INTEG-001, SEC-INTEG-002, SEC-CRYPTO-001, SEC-BASE-016, SEC-TM-003 |
 | `backend` | yes | `kb/04-profiles/github-actions.md` | BE-ENG-001, SEC-AUTHN-001, SEC-AUTHZ-001, SEC-AUTHZ-002, SEC-AUTHZ-004, SEC-AUTHZ-005, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ERR-001, SEC-BIZ-001, SEC-BASE-005 |
 | `ai` | no | `kb/policy/rule-index.json`:66 | AI-LLMSEC-011, SEC-INPUT-001, SEC-INPUT-002, SEC-INPUT-003, SEC-ABUSE-001, SEC-TM-003 |
