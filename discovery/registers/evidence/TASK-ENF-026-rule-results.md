@@ -4,7 +4,7 @@ This is the results file of the task: every result other than PASSED is here, wi
 
 ## Report of applicable rules
 
-[The report](TASK-ENF-026-rule-report.md) was made at commit `91df304`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
+[The report](TASK-ENF-026-rule-report.md) was made at commit `06968d4`, with no uncommitted files and written outside the repository, with this command. It finished with exit code 0.
 
     python3 -I kb/tools/rule_report.py . --base origin/main --trigger delegation
 

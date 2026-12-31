@@ -4,7 +4,7 @@
 
 **Technologies without a profile: Python, AWS deployment (CDK, SAM, Serverless, Amplify, CodeBuild).** Before design or building, each one needs the owner's recorded answer (K084, step 4).
 
-Compared with commit `68b3b57651ce` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 11 changed files.
+Compared with commit `1442777288cb` (where the work parted from `refs/remotes/origin/main`), uncommitted work included: 12 changed files.
 
 ## Technologies
 
@@ -79,9 +79,10 @@ A trigger decides which rules apply.
 
 ## Paths that no pattern explains
 
-No pattern matches 4 files. A person must say which triggers they need, if any.
+No pattern matches 5 files. A person must say which triggers they need, if any.
 
-- `discovery/registers/approvals/APR-ENF-030.json`
+- `discovery/registers/approvals/APR-ENF-032.json`
+- `discovery/registers/approvals/APR-ENF-033.json`
 - `discovery/registers/evidence/TASK-ENF-026-rule-report.md`
 - `discovery/registers/evidence/TASK-ENF-026-rule-results.md`
 - `docs/qa/requirements-traceability.md`
@@ -93,7 +94,8 @@ Check that nothing is missing in a row. A pattern list is never complete. Trigge
 | File | Triggers |
 |---|---|
 | `discovery/decision-log.md` | significant-decision |
-| `discovery/registers/approvals/APR-ENF-030.json` | **none** |
+| `discovery/registers/approvals/APR-ENF-032.json` | **none** |
+| `discovery/registers/approvals/APR-ENF-033.json` | **none** |
 | `discovery/registers/evidence/TASK-ENF-026-rule-report.md` | **none** |
 | `discovery/registers/evidence/TASK-ENF-026-rule-results.md` | **none** |
 | `discovery/registers/tasks/TASK-ENF-026.json` | planning, removal |
