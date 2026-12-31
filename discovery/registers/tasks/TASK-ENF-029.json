@@ -94,7 +94,7 @@
    "kind": "command_output",
    "ref": "discovery/registers/evidence/TASK-ENF-029-planted-faults.json",
    "environment": "local",
-   "description": "86 faults, all noticed by the named case"
+   "description": "107 faults, all noticed by the named case"
   }
  ]
 }
