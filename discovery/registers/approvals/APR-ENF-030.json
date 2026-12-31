@@ -1,0 +1,10 @@
+{
+  "id": "APR-ENF-030",
+  "approver": "Karina Vargas Rios",
+  "scope": [
+    "TASK-ENF-039"
+  ],
+  "granted_at": "2026-12-31T07:06:42-05:00",
+  "expires_at": "2027-01-31T23:59:59-05:00",
+  "conditions": "Transcribed under GOV-AUTH-014 by the implementing session of 2026-12-30 (worktree enf-009-rule-map-bc8c01), from the approver's answer in this session on 2026-12-31. The question was: \"Approve part A of the step 4 plan (TASK-ENF-039) until 31 January 2027?\" The message with it said that part A assesses the starter, proposes its list of known problems for the approver to approve, and stores its first status, that it adds only records to the starter and changes no code, and: \"If you approve, I'll record it, have the plan reviewed and merge it. Part A starts after that.\" It was answered \"Approve part A\". So this also allows merging pull request 36 (the plan) after an independent review. granted_at is the system clock when this record was written, because the message time was not available. Limits: those of part A in discovery/step-4-starter-plan.md. Not covered: the content of the conventions record of the starter, the entries of its baseline, any fix of its code, publishing it, any GitHub setting, TASK-ENF-031 and TASK-ENF-032. Each needs its own approval."
+}

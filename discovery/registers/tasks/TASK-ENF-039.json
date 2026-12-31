@@ -1,0 +1,63 @@
+{
+ "id": "TASK-ENF-039",
+ "title": "Assess the starter and propose its first baseline",
+ "objective": "The owner has an approved list of the known problems of the first application and a preview of its status, ready to connect",
+ "type": "FEATURE",
+ "domain": "GOV",
+ "priority": "P1",
+ "priority_rationale": "TASK-ENF-031 needs the baseline, and this part can start before the runner exists.",
+ "complexity": "MEDIUM",
+ "effort": "M",
+ "requirement_ids": [
+  "REQ-ENF-018",
+  "REQ-ENF-020",
+  "REQ-ENF-021"
+ ],
+ "depends_on": [
+  "TASK-ENF-017"
+ ],
+ "affected_files": [
+  "nextjs-supabase-starter (other repository): docs/registers/",
+  "nextjs-supabase-starter (other repository): docs/reviews/",
+  "nextjs-supabase-starter (other repository): docs/engineering/conventions.json",
+  "discovery/registers/evidence/TASK-ENF-039-trial.md",
+  "discovery/step-4-starter-plan.md",
+  "discovery/registers/approvals/APR-ENF-030.json",
+  "discovery/registers/tasks/TASK-ENF-031.json",
+  "discovery/registers/tasks/TASK-ENF-039.json",
+  "docs/qa/requirements-traceability.md",
+  "docs/engineering/implementation-plan.md",
+  "discovery/decision-log.md"
+ ],
+ "proposed_solution": "Part A of discovery/step-4-starter-plan.md: conventions record; a K071 audit fitted to its size and every check that can run here, also those that only report, with an answer for each finding; an answer with evidence for the 64 rules that decide a merge and the 27 other rules without exceptions, by one agent and confirmed by another; each breach settled as true, false or unclear; baseline proposed with rule_verdict.py --propose-baseline and approved by the owner; preview of the first project status stored; trial of five small changes on a copy. Records only, on one branch of the starter that is not merged: merging the baseline file connects the starter and belongs to TASK-ENF-031, which starts from this branch.",
+ "deliverables": [
+  "Conventions record, results, baseline and preview of the first status, on an unmerged branch of the starter",
+  "Trial report with counts"
+ ],
+ "acceptance_criteria": [
+  "Each of the 91 rules (64 that decide a merge, 27 others without exceptions) has a confirmed answer, or is listed as not run with the reason",
+  "Each check that applies was run, or is listed with the reason, and each finding has an answer",
+  "Each breach found is settled as true, false or unclear, with counts",
+  "The owner has approved the conventions record and the baseline, naming the entries",
+  "The preview of the first status equals the stored output of the command",
+  "The main branch of the starter is unchanged",
+  "The trial reports stops without a good reason, breaches missed and the time for each change"
+ ],
+ "tests": [
+  "rule_verdict.py on the starter, with and without --base",
+  "Trial of five changes on a temporary copy, two with a planted breach",
+  "Independent review"
+ ],
+ "validation_command": "python3 -I kb/tools/rule_verdict.py <starter>",
+ "risks": [
+  "The assessment calls something fine that is not; a second session confirms each result"
+ ],
+ "regression_risk": "Low: records only, and nothing blocks",
+ "work_status": "NOT_STARTED",
+ "design_approval_id": "APR-ENF-014",
+ "approval_id": "APR-ENF-030",
+ "owner": "implementing agent",
+ "author": "implementing session 2026-12-30 (enf-009-rule-map-bc8c01)",
+ "interface_change": "NONE",
+ "request_ref": "docs/design/complete-standards-enforcement.md#11-order-of-work (step 4)"
+}
