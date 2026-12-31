@@ -2797,3 +2797,22 @@ Not a decision: the result of the pilot D-67 approved. OSV-Scanner v2.7.1 (relea
 | Versions | K100 2.35.0 (MINOR) |
 | Review | One independent AI reviewer in a separate read-only session, general and security (CQ-REVIEW-004, 007), three rounds. At 61aeeb0 changes requested, with three ways to a wrong "may be merged": changed test setup files that nobody was asked about, a check of which one part did not run, and an end that names some files of a breach. At cef0b1d changes requested: the last of these was still possible when the breach record came in a commit of its own. At 6f523b9 approved, both passes |
 | Merge | "Merge once green", with the line "Until 31 Jan 2027: sign-in rules don't apply; number it, squash-merge when all checks pass", recorded as APR-ENF-050 |
+
+## D-NEXT — A reusable workflow hands over the run folder, report-only (2026-12-31)
+
+**Decided by:** Karina Vargas Rios · **Input:** `docs/design/check-runs-and-production-assurance.md` section 5 (DESIGN-ENF-003), ADR-006, `TASK-ENF-029` · **Decision:** "Approve TASK-ENF-029", with the line "Until 31 Jan 2027: build the workflow that hands over the run folder, open a PR, no merge", recorded as APR-ENF-051.
+
+| Item | Done |
+|---|---|
+| Workflow | `.github/workflows/harness-gate.yml`, which a project calls with a few lines, pinned to a full commit hash. Three jobs: `records` (harness checks, no code of the project), `project-checks` (the approved check plan, no secret) and `verdict` (always runs). Each may only read the repository. No rule text changes |
+| Program | `harness_gate.py`, the steps of these jobs: Gitleaks, Semgrep, `npm audit`, `composer audit`, a lockfile check and the checks that the harness has already |
+| Not required | The job `verdict` is red when a change is stopped. No project calls the workflow, and no setting requires it (TASK-ENF-031, 032) |
+| Chosen while building | Each job gives the hash of its folder as an output, because all jobs share one store and code of the project could replace the folder of `records`. The commit of the pull request is judged, not GitHub's trial merge, because the records name it. The pull request names its tasks in the title or in a line `Task:`; without one the change is stopped. A warning of a check counts as FAILED, which here means "needs an answer". Settings, ignore files and comments of the project do not switch a scanner off. The scanners run without network, rights or a place to write. A tool of the harness that stops makes only its own checks INCONCLUSIVE |
+| More files than the task named | The program, its self-test, the list of self-tests in `kb_check.py` and three dependency records (DEP-H005 to H007). The task named only the workflow; a program can be tested on its own, and shell text in a workflow hardly |
+| **Open: runs on GitHub** | F18 to F20 have to run in a repository or branch that the owner names. Until then the task stays IN_REVIEW: the workflow file has never run on GitHub |
+| **Open: marked rules without a check** | K062, "Harness gate", lists 12 marked rules that have a part that no check in the workflow can show, with a proposed answer for each. The owner accepts or changes each one |
+| Known limits | In K062, "Harness gate", "Limits" |
+| Evidence basis (AI-INSTR-004) | `observed` for the program (self-test, planted faults, one run with the real scanners). Nothing is measured on GitHub |
+| Versions | K062 1.2.0 (MINOR), K100 2.36.0 (MINOR) |
+| Review | Pending |
+| Merge | Not approved |

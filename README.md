@@ -579,6 +579,7 @@ All scripts are in [`kb/tools/`](kb/tools/).
 | [`rule_report.py`](kb/tools/rule_report.py) | List the mandatory and recommended rules that apply to a project or a change, and which have a check | No |
 | [`rule_verdict.py`](kb/tools/rule_verdict.py) | Say whether a change may be merged under GOV-DOD-010, what is missing, and the status of the project. Report-only: nothing requires it yet | No |
 | [`run_checks.py`](kb/tools/run_checks.py) | Run a project's own checks and tests from its approved check plan and store the outcome of each named test case. Not a verdict | Only the `--output` folder, outside the project; the project's commands write what they write |
+| [`harness_gate.py`](kb/tools/harness_gate.py) | The steps of the reusable workflow [`harness-gate.yml`](.github/workflows/harness-gate.yml): run the scanners and checks that need no code of the project, and give the verdict on what the jobs handed over | Only the `--output` folder, outside the project |
 | [`gen_adapters.py`](kb/tools/gen_adapters.py) | Generate agent instruction files | Yes, with `--out` |
 | [`gen_rule_index.py`](kb/tools/gen_rule_index.py) | Generate the index of every rule and completion criterion, check it, or report how the rules are proved | `kb/policy/rule-index.json`; nothing with `--check` or `--report` |
 | [`harness_note.py`](kb/tools/harness_note.py) | Record and list feedback notes | Yes, to the inbox |
@@ -657,11 +658,13 @@ python3 -I kb/tools/run_checks.py /path/to/project --base main --output /path/to
 
 The plan counts only with an approval whose `conditions` hold a line that is exactly `check-plan sha256:<hash of the file>`. The commands run in the project folder, which must have no uncommitted files, and get only the environment variables that the plan names, so name `PATH` and usually `HOME`. An entry is not started while its report from an earlier run is still there, so delete it before you repeat a run. It returns 0 when a plan counts and everything passed, 1 when something did not pass or the plan stops the change, and 2 when there are no outcomes that can be used. `rule_verdict.py` does not read the folder yet.
 
+Run all of this for a project on GitHub: a project calls the reusable workflow `harness-gate.yml`, pinned to a full commit hash. [K062, "Harness gate"](kb/04-profiles/github-actions.md) has the lines to copy, what each job does, and which rules no check in it can show. It only reports, and no project calls it yet.
+
 ### Exit codes and self-tests
 
 `kb_check.py` returns 0 when nothing blocking failed, 1 when something did, and 2 when the checker itself broke. `rule_report.py` returns 0 for a finished report and 2 when something could not be read. The project and output checks report without failing unless you pass `--strict`; `check_outputs.py --strict-all` also fails on report-only checks.
 
-`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py`, `rule_verdict.py`, `run_checks.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all ten, and the self-test of `gen_adapters.py`.
+`check_outputs.py`, `check_project.py`, `check_supabase.py`, `harness_note.py`, `run_cleanup.py`, `run_session.py`, `rule_report.py`, `rule_verdict.py`, `run_checks.py`, `harness_gate.py` and `gen_rule_index.py` accept `--self-test`, which plants known problems and confirms they are handled. `kb_check.py` runs all eleven, and the self-test of `gen_adapters.py`.
 
 ### Build scripts
 

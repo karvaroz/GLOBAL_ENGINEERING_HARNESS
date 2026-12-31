@@ -6,11 +6,11 @@ domains: [CICD]
 scope: tech
 modes: [greenfield, brownfield-feature, brownfield-audit]
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: kb-maintainer
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 depends_on: [K048, K061, K037]
-related: [K111, K011]
+related: [K111, K011, K100, K120]
 sources: [D06 §8, D03 §7, decision-log D-14 D-15, decision-log D-127]
 supersedes: []
 ---
@@ -171,3 +171,59 @@ Existing violations are baselined, not hidden (GOV-PRIN-010).
 - **Verification:** Workflow inspection; gate run results.
 - **Enforceability:** E-DET
 - **Checks:** CHK-LINT-FORMAT-TYPES, CHK-SAST-NEW, CHK-SUPPRESSION-WAIVER, CHK-DEPS-VULN, CHK-SECRETS-TREE, CHK-TESTS-CRITICAL, CHK-BUILD
+
+## Harness gate
+
+The reusable workflow `.github/workflows/harness-gate.yml` of the harness repository runs the harness checks and the tests of a project, and gives the verdict of GOV-DOD-010 on that run (D-NEXT). It adds no rule. **It is report-only:** the job `verdict` is red when a change is stopped, and that blocks a merge only when the project makes it a required check, which K100 and the owner decide. Connecting a project needs its own approval ("Connect" in K080).
+
+### How a project calls it
+
+```yaml
+name: Harness
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: the title or text names the task
+  push:
+    branches: [main] # gives the status of the project
+permissions:
+  contents: read
+jobs:
+  harness:
+    uses: karvaroz/GLOBAL_ENGINEERING_HARNESS/.github/workflows/harness-gate.yml@<full commit hash>
+```
+
+- The hash pins the workflow and all its tools. A branch or tag instead of a hash stops every job.
+- Hand over no secret: write no `secrets:` line.
+- The pull request names its task, in the title or in a line of its text that starts with `Task:`. Without that, the change is stopped.
+- Commands of the check plan (K120) run on a fresh machine, in their order, so the first one installs the packages from the lockfile.
+
+### Jobs
+
+| Job | Does | May |
+|---|---|---|
+| `records` | Gitleaks, `npm audit` and `composer audit` on the lockfiles, the lockfile check, Semgrep, and the checks of `check_project.py` and `check_supabase.py`. Runs no code of the project | Read the repository |
+| `project-checks` | `run_checks.py`: the commands of the approved check plan | Read the repository; no secret |
+| `verdict` | `rule_verdict.py` on what both handed over. Always runs. A job that failed, was cancelled or was skipped counts as missing, and the change is stopped | Read the repository |
+
+Each job gives the hash of its folder as an output, and `verdict` compares it. Code of the project can replace a folder of the run, but not the output of another job. The folders are kept for 90 days.
+
+### Marked rules that no check in the workflow shows
+
+A marked rule (K010 to K119, "marked") whose proof includes a check stays NOT_RUN for that part, unless a reviewer who is not the author confirms PROOF_NOT_AVAILABLE for it, with a reason and a file and line or a captured result. That lets a change be merged while the area is REPORTING, and is never counted as passed. The other parts of the proof, a test or a review, are still needed.
+
+| Rule | Why | How the part is answered |
+|---|---|---|
+| SEC-BASE-003 (CHK-CORS-POLICY, CHK-SEC-HEADERS) | Needs the running application | A named test in the check plan; PROOF_NOT_AVAILABLE for the check |
+| CQ-QUAL-003 (CHK-DUPLICATION, CHK-COMPLEXITY) | Not built; uses the project's own tool | PROOF_NOT_AVAILABLE for the check. Due before a report is accepted, so it stops no merge |
+| SEC-BASE-002, SEC-AUTHN-001, SEC-AUTHZ-006, SEC-ENV-002, SEC-CRYPTO-001, SEC-SUPPLY-003, DB-ENG-002 | No check exists for the part "automatic check" | PROOF_NOT_AVAILABLE for the check |
+| PLAN-007, SEC-BASE-011, AI-LLMSEC-011 | No check exists for the part "validated record" | PROOF_NOT_AVAILABLE for the record |
+
+UX-A11Y-001 is not in the list: its proof is a test and a review, and CHK-A11Y-AUTO runs as an entry of the check plan.
+
+### Limits
+
+- Until the gateway works, a pull request can change the call, its pin and the plan. These files are listed and need a reviewer's answer, but nothing prevents the change (ADR-005). Code of the project can fake every outcome of `project-checks`.
+- Only commits are read, not the history: a secret that was added and removed again in one pull request is not found.
+- Lockfiles other than those of npm and Composer are INCONCLUSIVE for known vulnerabilities. Names and versions of the locked packages go to registry.npmjs.org and packagist.org.
+- The status of the project ends after 7 days without a push to the main branch (K100).
+- It runs on machines of GitHub with Linux only. Each run takes minutes of the owner of the project.

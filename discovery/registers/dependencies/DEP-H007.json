@@ -1,0 +1,26 @@
+{
+  "id": "DEP-H007",
+  "package": "actions/upload-artifact and actions/download-artifact",
+  "ecosystem": "github-actions",
+  "version": "cf430e030ddbb5b0abf93d22962f4752f3646cd9 (v7.0.2) and 9000827ccba6bdab643e8b6fd33ac0654aef8333 (v8.0.2)",
+  "dependency_type": "optional",
+  "need": "The jobs of the reusable workflow for projects hand their outcomes to the job that gives the verdict (TASK-ENF-029, ADR-006).",
+  "alternatives": [
+    "Job outputs alone: at most 1 MB for each job, too small for stored output",
+    "A cache: other workflows can write to it",
+    "The gh program: cannot upload an artifact"
+  ],
+  "licence": "MIT",
+  "maintenance": {
+    "last_release": "2026-10-07",
+    "maintainers": 35,
+    "note": "Kept by GitHub, like actions/checkout (DEP-H002). maintainers is the smaller contributor count on GitHub of the two (45 and 35), not a verified maintainer count"
+  },
+  "vulnerabilities": {
+    "checked_at": "2026-12-31",
+    "tool": "GitHub repository security advisories (gh api)",
+    "known": [],
+    "note": "upload-artifact: 0 published advisories. download-artifact: GHSA-cxww-7g56-2vh6 (high) concerns 4.0.0 to 4.1.2; the pinned version is newer. Their own npm packages were not audited"
+  },
+  "recorded_at": "2026-12-31"
+}
